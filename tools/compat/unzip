@@ -1,0 +1,24 @@
+#!/bin/sh
+archive=""
+destination="."
+
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        -d)
+            destination="$2"
+            shift 2
+            ;;
+        -j|-o)
+            shift
+            ;;
+        -*)
+            shift
+            ;;
+        *)
+            archive="$1"
+            shift
+            ;;
+    esac
+done
+
+exec "/c/Program Files/7-Zip/7z.exe" e -y "-o$destination" "$archive" >/dev/null

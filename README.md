@@ -1,928 +1,1009 @@
-PS C:\Users\Ysllan\Harbor> git diff --name-only
+ M src/lib/i18n/locales/es/custom-artwork.ts
+ M src/lib/i18n/locales/es/ebook-sources.ts
+ M src/lib/i18n/locales/es/extra.ts
+ M src/lib/i18n/locales/es/floating-player.ts
+ M src/lib/i18n/locales/es/game-achievements.ts
+ M src/lib/i18n/locales/es/game-archives.ts
+ M src/lib/i18n/locales/es/game-backups.ts
+ M src/lib/i18n/locales/es/game-detail-flow.ts
+ M src/lib/i18n/locales/es/game-discovery-picker.ts
+ M src/lib/i18n/locales/es/game-dock.ts
+ M src/lib/i18n/locales/es/game-download-center.ts
+ M src/lib/i18n/locales/es/game-hack-discovery.ts
+ M src/lib/i18n/locales/es/game-hub.ts
+ M src/lib/i18n/locales/es/game-league.ts
+ M src/lib/i18n/locales/es/game-library-management.ts
+ M src/lib/i18n/locales/es/game-metadata-matching.ts
+ M src/lib/i18n/locales/es/game-minecraft.ts
+ M src/lib/i18n/locales/es/game-mod-updates.ts
+ M src/lib/i18n/locales/es/game-notes.ts
+ M src/lib/i18n/locales/es/game-playtime.ts
+ M src/lib/i18n/locales/es/game-pokemon-ui.ts
+ M src/lib/i18n/locales/es/game-pokemon.ts
+ M src/lib/i18n/locales/es/game-retro.ts
+ M src/lib/i18n/locales/es/game-search.ts
+ M src/lib/i18n/locales/es/game-setup.ts
+ M src/lib/i18n/locales/es/game-sims.ts
+ M src/lib/i18n/locales/es/game-source-alerts.ts
+ M src/lib/i18n/locales/es/game-source-discovery.ts
+ M src/lib/i18n/locales/es/game-stardew.ts
+ M src/lib/i18n/locales/es/game-steam-shortcuts.ts
+ M src/lib/i18n/locales/es/game-store-search.ts
+ M src/lib/i18n/locales/es/game-unified-library.ts
+ M src/lib/i18n/locales/es/game-valorant.ts
+ M src/lib/i18n/locales/es/game-wow.ts
+ M src/lib/i18n/locales/es/library.ts
+ M src/lib/i18n/locales/es/lists.ts
+ M src/lib/i18n/locales/es/live.ts
+ M src/lib/i18n/locales/es/manga.ts
+ M src/lib/i18n/locales/es/misc.ts
+ M src/lib/i18n/locales/es/music-cast.ts
+ M src/lib/i18n/locales/es/music-legal.ts
+ M src/lib/i18n/locales/es/music-listening-lab.ts
+ M src/lib/i18n/locales/es/music-queue.ts
+ M src/lib/i18n/locales/es/music-spotify-library.ts
+ M src/lib/i18n/locales/es/music.ts
+ M src/lib/i18n/locales/es/picker-modern.ts
+ M src/lib/i18n/locales/es/player.ts
+ M src/lib/i18n/locales/es/plugins.ts
+ M src/lib/i18n/locales/es/profile-fill.ts
+ M src/lib/i18n/locales/es/reader-tools.ts
+ M src/lib/i18n/locales/es/settings-fill.ts
+ M src/lib/i18n/locales/es/settings-refinements.ts
+ M src/lib/i18n/locales/es/settings.ts
+ M src/lib/i18n/locales/es/smart-picture.ts
+ M src/lib/i18n/locales/es/sports-api.ts
+ M src/lib/i18n/locales/es/sports-consent.ts
+ M src/lib/i18n/locales/es/sports-hub.ts
+ M src/lib/i18n/locales/es/subtitles.ts
+ M src/lib/i18n/locales/es/sweep.ts
+ M src/lib/i18n/locales/es/sync.ts
+ M src/lib/i18n/locales/es/used.ts
+ M src/lib/i18n/locales/es/warhammer-universe.ts
+ M src/lib/i18n/locales/fr.ts
+ M src/lib/i18n/locales/fr/addons.ts
+ M src/lib/i18n/locales/fr/app-fill.ts
+ M src/lib/i18n/locales/fr/bp-sources.ts
+ M src/lib/i18n/locales/fr/bp-sports.ts
+ M src/lib/i18n/locales/fr/cast-studio.ts
+ M src/lib/i18n/locales/fr/chrome.ts
+ M src/lib/i18n/locales/fr/controllers.ts
+ M src/lib/i18n/locales/fr/coverage.ts
+ M src/lib/i18n/locales/fr/custom-artwork.ts
+ M src/lib/i18n/locales/fr/ebook-sources.ts
+ M src/lib/i18n/locales/fr/extra.ts
+ M src/lib/i18n/locales/fr/floating-player.ts
+ M src/lib/i18n/locales/fr/game-achievements.ts
+ M src/lib/i18n/locales/fr/game-archives.ts
+ M src/lib/i18n/locales/fr/game-backups.ts
+ M src/lib/i18n/locales/fr/game-detail-flow.ts
+ M src/lib/i18n/locales/fr/game-discovery-picker.ts
+ M src/lib/i18n/locales/fr/game-dock.ts
+ M src/lib/i18n/locales/fr/game-download-center.ts
+ M src/lib/i18n/locales/fr/game-hack-discovery.ts
+ M src/lib/i18n/locales/fr/game-hub.ts
+ M src/lib/i18n/locales/fr/game-league.ts
+ M src/lib/i18n/locales/fr/game-library-management.ts
+ M src/lib/i18n/locales/fr/game-metadata-matching.ts
+ M src/lib/i18n/locales/fr/game-minecraft.ts
+ M src/lib/i18n/locales/fr/game-mod-updates.ts
+ M src/lib/i18n/locales/fr/game-notes.ts
+ M src/lib/i18n/locales/fr/game-playtime.ts
+ M src/lib/i18n/locales/fr/game-pokemon-ui.ts
+ M src/lib/i18n/locales/fr/game-pokemon.ts
+ M src/lib/i18n/locales/fr/game-retro.ts
+ M src/lib/i18n/locales/fr/game-search.ts
+ M src/lib/i18n/locales/fr/game-setup.ts
+ M src/lib/i18n/locales/fr/game-sims.ts
+ M src/lib/i18n/locales/fr/game-source-alerts.ts
+ M src/lib/i18n/locales/fr/game-source-discovery.ts
+ M src/lib/i18n/locales/fr/game-stardew.ts
+ M src/lib/i18n/locales/fr/game-steam-shortcuts.ts
+ M src/lib/i18n/locales/fr/game-store-search.ts
+ M src/lib/i18n/locales/fr/game-unified-library.ts
+ M src/lib/i18n/locales/fr/game-valorant.ts
+ M src/lib/i18n/locales/fr/game-wow.ts
+ M src/lib/i18n/locales/fr/inventory.ts
+ M src/lib/i18n/locales/fr/library.ts
+ M src/lib/i18n/locales/fr/lists.ts
+ M src/lib/i18n/locales/fr/live.ts
+ M src/lib/i18n/locales/fr/manga.ts
+ M src/lib/i18n/locales/fr/misc.ts
+ M src/lib/i18n/locales/fr/music-cast.ts
+ M src/lib/i18n/locales/fr/music-legal.ts
+ M src/lib/i18n/locales/fr/music-listening-lab.ts
+ M src/lib/i18n/locales/fr/music-queue.ts
+ M src/lib/i18n/locales/fr/music-spotify-library.ts
+ M src/lib/i18n/locales/fr/music.ts
+ M src/lib/i18n/locales/fr/picker-modern.ts
+ M src/lib/i18n/locales/fr/player.ts
+ M src/lib/i18n/locales/fr/plugins.ts
+ M src/lib/i18n/locales/fr/plurals.ts
+ M src/lib/i18n/locales/fr/profile-fill.ts
+ M src/lib/i18n/locales/fr/reader-tools.ts
+ M src/lib/i18n/locales/fr/settings-fill.ts
+ M src/lib/i18n/locales/fr/settings-refinements.ts
+ M src/lib/i18n/locales/fr/settings.ts
+ M src/lib/i18n/locales/fr/smart-picture.ts
+ M src/lib/i18n/locales/fr/sports-api.ts
+ M src/lib/i18n/locales/fr/sports-consent.ts
+ M src/lib/i18n/locales/fr/sports-hub.ts
+ M src/lib/i18n/locales/fr/subtitles.ts
+ M src/lib/i18n/locales/fr/sweep.ts
+ M src/lib/i18n/locales/fr/sync.ts
+ M src/lib/i18n/locales/fr/used.ts
+ M src/lib/i18n/locales/fr/warhammer-universe.ts
+ M src/lib/i18n/locales/fr/wired.ts
+ M src/lib/i18n/locales/hi.ts
+ M src/lib/i18n/locales/hi/bp-sports.ts
+ M src/lib/i18n/locales/hi/cast-studio.ts
+ M src/lib/i18n/locales/hi/catalog-a-c.ts
+ M src/lib/i18n/locales/hi/catalog-d-f.ts
+ M src/lib/i18n/locales/hi/catalog-g-i.ts
+ M src/lib/i18n/locales/hi/catalog-j-l.ts
+ M src/lib/i18n/locales/hi/catalog-m-o.ts
+ M src/lib/i18n/locales/hi/catalog-p-r.ts
+ M src/lib/i18n/locales/hi/catalog-s-u.ts
+ M src/lib/i18n/locales/hi/catalog-symbols.ts
+ M src/lib/i18n/locales/hi/catalog-v-z.ts
+ M src/lib/i18n/locales/hi/coverage.ts
+ M src/lib/i18n/locales/hi/custom-artwork.ts
+ M src/lib/i18n/locales/hi/ebook-sources.ts
+ M src/lib/i18n/locales/hi/floating-player.ts
+ M src/lib/i18n/locales/hi/game-achievements.ts
+ M src/lib/i18n/locales/hi/game-archives.ts
+ M src/lib/i18n/locales/hi/game-backups.ts
+ M src/lib/i18n/locales/hi/game-companion.ts
+ M src/lib/i18n/locales/hi/game-detail-flow.ts
+ M src/lib/i18n/locales/hi/game-discovery-picker.ts
+ M src/lib/i18n/locales/hi/game-dock.ts
+ M src/lib/i18n/locales/hi/game-download-center.ts
+ M src/lib/i18n/locales/hi/game-hack-discovery.ts
+ M src/lib/i18n/locales/hi/game-hub.ts
+ M src/lib/i18n/locales/hi/game-league.ts
+ M src/lib/i18n/locales/hi/game-library-links.ts
+ M src/lib/i18n/locales/hi/game-library-management.ts
+ M src/lib/i18n/locales/hi/game-metadata-matching.ts
+ M src/lib/i18n/locales/hi/game-minecraft.ts
+ M src/lib/i18n/locales/hi/game-mod-updates.ts
+ M src/lib/i18n/locales/hi/game-notes.ts
+ M src/lib/i18n/locales/hi/game-playtime.ts
+ M src/lib/i18n/locales/hi/game-pokemon-ui.ts
+ M src/lib/i18n/locales/hi/game-recommendations.ts
+ M src/lib/i18n/locales/hi/game-retro.ts
+ M src/lib/i18n/locales/hi/game-roms.ts
+ M src/lib/i18n/locales/hi/game-search.ts
+ M src/lib/i18n/locales/hi/game-setup.ts
+ M src/lib/i18n/locales/hi/game-sims.ts
+ M src/lib/i18n/locales/hi/game-source-alerts.ts
+ M src/lib/i18n/locales/hi/game-source-discovery.ts
+ M src/lib/i18n/locales/hi/game-stardew.ts
+ M src/lib/i18n/locales/hi/game-steam-shortcuts.ts
+ M src/lib/i18n/locales/hi/game-store-search.ts
+ M src/lib/i18n/locales/hi/game-unified-library.ts
+ M src/lib/i18n/locales/hi/game-valorant.ts
+ M src/lib/i18n/locales/hi/game-wow.ts
+ M src/lib/i18n/locales/hi/music-cast.ts
+ M src/lib/i18n/locales/hi/music-legal.ts
+ M src/lib/i18n/locales/hi/music-listening-lab.ts
+ M src/lib/i18n/locales/hi/music-queue.ts
+ M src/lib/i18n/locales/hi/music-spotify-library.ts
+ M src/lib/i18n/locales/hi/music.ts
+ M src/lib/i18n/locales/hi/picker-modern.ts
+ M src/lib/i18n/locales/hi/plugins.ts
+ M src/lib/i18n/locales/hi/reader-tools.ts
+ M src/lib/i18n/locales/hi/settings-refinements.ts
+ M src/lib/i18n/locales/hi/smart-picture.ts
+ M src/lib/i18n/locales/hi/sports-api.ts
+ M src/lib/i18n/locales/hi/sports-consent.ts
+ M src/lib/i18n/locales/hi/sports-hub.ts
+ M src/lib/i18n/locales/hi/subtitles.ts
+ M src/lib/i18n/locales/hi/warhammer-universe.ts
+ M src/lib/i18n/locales/id.ts
+ M src/lib/i18n/locales/id/audit.ts
+ M src/lib/i18n/locales/id/bp-sports.ts
+ M src/lib/i18n/locales/id/cast-studio.ts
+ M src/lib/i18n/locales/id/catalog-01.ts
+ M src/lib/i18n/locales/id/catalog-02.ts
+ M src/lib/i18n/locales/id/catalog-03.ts
+ M src/lib/i18n/locales/id/catalog-04.ts
+ M src/lib/i18n/locales/id/catalog-05.ts
+ M src/lib/i18n/locales/id/catalog-06.ts
+ M src/lib/i18n/locales/id/catalog-07.ts
+ M src/lib/i18n/locales/id/catalog-08.ts
+ M src/lib/i18n/locales/id/catalog-09.ts
+ M src/lib/i18n/locales/id/catalog-10.ts
+ M src/lib/i18n/locales/id/catalog-11.ts
+ M src/lib/i18n/locales/id/catalog-12.ts
+ M src/lib/i18n/locales/id/catalog-13.ts
+ M src/lib/i18n/locales/id/coverage.ts
+ M src/lib/i18n/locales/id/custom-artwork.ts
+ M src/lib/i18n/locales/id/ebook-sources.ts
+ M src/lib/i18n/locales/id/floating-player.ts
+ M src/lib/i18n/locales/id/game-achievements.ts
+ M src/lib/i18n/locales/id/game-archives.ts
+ M src/lib/i18n/locales/id/game-backups.ts
+ M src/lib/i18n/locales/id/game-companion.ts
+ M src/lib/i18n/locales/id/game-detail-flow.ts
+ M src/lib/i18n/locales/id/game-discovery-picker.ts
+ M src/lib/i18n/locales/id/game-dock.ts
+ M src/lib/i18n/locales/id/game-download-center.ts
+ M src/lib/i18n/locales/id/game-hack-discovery.ts
+ M src/lib/i18n/locales/id/game-hub.ts
+ M src/lib/i18n/locales/id/game-league.ts
+ M src/lib/i18n/locales/id/game-library-management.ts
+ M src/lib/i18n/locales/id/game-metadata-matching.ts
+ M src/lib/i18n/locales/id/game-minecraft.ts
+ M src/lib/i18n/locales/id/game-mod-updates.ts
+ M src/lib/i18n/locales/id/game-notes.ts
+ M src/lib/i18n/locales/id/game-playtime.ts
+ M src/lib/i18n/locales/id/game-pokemon-ui.ts
+ M src/lib/i18n/locales/id/game-retro.ts
+ M src/lib/i18n/locales/id/game-search.ts
+ M src/lib/i18n/locales/id/game-setup.ts
+ M src/lib/i18n/locales/id/game-sims.ts
+ M src/lib/i18n/locales/id/game-source-alerts.ts
+ M src/lib/i18n/locales/id/game-source-discovery.ts
+ M src/lib/i18n/locales/id/game-stardew.ts
+ M src/lib/i18n/locales/id/game-steam-shortcuts.ts
+ M src/lib/i18n/locales/id/game-store-search.ts
+ M src/lib/i18n/locales/id/game-unified-library.ts
+ M src/lib/i18n/locales/id/game-valorant.ts
+ M src/lib/i18n/locales/id/game-wow.ts
+ M src/lib/i18n/locales/id/identity-audit.ts
+ M src/lib/i18n/locales/id/music-cast.ts
+ M src/lib/i18n/locales/id/music-legal.ts
+ M src/lib/i18n/locales/id/music-listening-lab.ts
+ M src/lib/i18n/locales/id/music-queue.ts
+ M src/lib/i18n/locales/id/music-spotify-library.ts
+ M src/lib/i18n/locales/id/music.ts
+ M src/lib/i18n/locales/id/picker-modern.ts
+ M src/lib/i18n/locales/id/plugins.ts
+ M src/lib/i18n/locales/id/reader-tools.ts
+ M src/lib/i18n/locales/id/settings-refinements.ts
+ M src/lib/i18n/locales/id/smart-picture.ts
+ M src/lib/i18n/locales/id/sports-api.ts
+ M src/lib/i18n/locales/id/sports-consent.ts
+ M src/lib/i18n/locales/id/sports-hub.ts
+ M src/lib/i18n/locales/id/subtitles.ts
+ M src/lib/i18n/locales/id/warhammer-universe.ts
+ M src/lib/i18n/locales/it.ts
+ M src/lib/i18n/locales/it/bp-sports.ts
+ M src/lib/i18n/locales/it/cast-studio.ts
+ M src/lib/i18n/locales/it/catalog-01.ts
+ M src/lib/i18n/locales/it/catalog-02.ts
+ M src/lib/i18n/locales/it/catalog-03.ts
+ M src/lib/i18n/locales/it/catalog-04.ts
+ M src/lib/i18n/locales/it/catalog-05.ts
+ M src/lib/i18n/locales/it/catalog-06.ts
+ M src/lib/i18n/locales/it/catalog-07.ts
+ M src/lib/i18n/locales/it/catalog-08.ts
+ M src/lib/i18n/locales/it/catalog-09.ts
+ M src/lib/i18n/locales/it/catalog-10.ts
+ M src/lib/i18n/locales/it/catalog-11.ts
+ M src/lib/i18n/locales/it/catalog-12.ts
+ M src/lib/i18n/locales/it/coverage.ts
+ M src/lib/i18n/locales/it/custom-artwork.ts
+ M src/lib/i18n/locales/it/ebook-sources.ts
+ M src/lib/i18n/locales/it/floating-player.ts
+ M src/lib/i18n/locales/it/game-achievements.ts
+ M src/lib/i18n/locales/it/game-archives.ts
+ M src/lib/i18n/locales/it/game-backups.ts
+ M src/lib/i18n/locales/it/game-detail-flow.ts
+ M src/lib/i18n/locales/it/game-discovery-picker.ts
+ M src/lib/i18n/locales/it/game-dock.ts
+ M src/lib/i18n/locales/it/game-download-center.ts
+ M src/lib/i18n/locales/it/game-hack-discovery.ts
+ M src/lib/i18n/locales/it/game-hub.ts
+ M src/lib/i18n/locales/it/game-league.ts
+ M src/lib/i18n/locales/it/game-library-management.ts
+ M src/lib/i18n/locales/it/game-metadata-matching.ts
+ M src/lib/i18n/locales/it/game-minecraft.ts
+ M src/lib/i18n/locales/it/game-mod-updates.ts
+ M src/lib/i18n/locales/it/game-notes.ts
+ M src/lib/i18n/locales/it/game-playtime.ts
+ M src/lib/i18n/locales/it/game-pokemon-ui.ts
+ M src/lib/i18n/locales/it/game-retro.ts
+ M src/lib/i18n/locales/it/game-search.ts
+ M src/lib/i18n/locales/it/game-setup.ts
+ M src/lib/i18n/locales/it/game-sims.ts
+ M src/lib/i18n/locales/it/game-source-alerts.ts
+ M src/lib/i18n/locales/it/game-source-discovery.ts
+ M src/lib/i18n/locales/it/game-stardew.ts
+ M src/lib/i18n/locales/it/game-steam-shortcuts.ts
+ M src/lib/i18n/locales/it/game-store-search.ts
+ M src/lib/i18n/locales/it/game-unified-library.ts
+ M src/lib/i18n/locales/it/game-valorant.ts
+ M src/lib/i18n/locales/it/game-wow.ts
+ M src/lib/i18n/locales/it/music-cast.ts
+ M src/lib/i18n/locales/it/music-legal.ts
+ M src/lib/i18n/locales/it/music-listening-lab.ts
+ M src/lib/i18n/locales/it/music-queue.ts
+ M src/lib/i18n/locales/it/music-spotify-library.ts
+ M src/lib/i18n/locales/it/music.ts
+ M src/lib/i18n/locales/it/picker-modern.ts
+ M src/lib/i18n/locales/it/plugins.ts
+ M src/lib/i18n/locales/it/reader-tools.ts
+ M src/lib/i18n/locales/it/settings-refinements.ts
+ M src/lib/i18n/locales/it/smart-picture.ts
+ M src/lib/i18n/locales/it/sports-api.ts
+ M src/lib/i18n/locales/it/sports-consent.ts
+ M src/lib/i18n/locales/it/sports-hub.ts
+ M src/lib/i18n/locales/it/subtitles.ts
+ M src/lib/i18n/locales/it/warhammer-universe.ts
+ M src/lib/i18n/locales/ja.ts
+ M src/lib/i18n/locales/ja/addons.ts
+ M src/lib/i18n/locales/ja/app-fill.ts
+ M src/lib/i18n/locales/ja/bp-sources.ts
+ M src/lib/i18n/locales/ja/bp-sports.ts
+ M src/lib/i18n/locales/ja/cast-studio.ts
+ M src/lib/i18n/locales/ja/chrome.ts
+ M src/lib/i18n/locales/ja/controllers.ts
+ M src/lib/i18n/locales/ja/coverage.ts
+ M src/lib/i18n/locales/ja/custom-artwork.ts
+ M src/lib/i18n/locales/ja/downloads.ts
+ M src/lib/i18n/locales/ja/ebook-sources.ts
+ M src/lib/i18n/locales/ja/extra.ts
+ M src/lib/i18n/locales/ja/floating-player.ts
+ M src/lib/i18n/locales/ja/game-achievements.ts
+ M src/lib/i18n/locales/ja/game-archives.ts
+ M src/lib/i18n/locales/ja/game-backups.ts
+ M src/lib/i18n/locales/ja/game-companion.ts
+ M src/lib/i18n/locales/ja/game-detail-flow.ts
+ M src/lib/i18n/locales/ja/game-discovery-picker.ts
+ M src/lib/i18n/locales/ja/game-dock.ts
+ M src/lib/i18n/locales/ja/game-download-center.ts
+ M src/lib/i18n/locales/ja/game-hack-discovery.ts
+ M src/lib/i18n/locales/ja/game-hub.ts
+ M src/lib/i18n/locales/ja/game-league.ts
+ M src/lib/i18n/locales/ja/game-library-links.ts
+ M src/lib/i18n/locales/ja/game-library-management.ts
+ M src/lib/i18n/locales/ja/game-minecraft.ts
+ M src/lib/i18n/locales/ja/game-mod-updates.ts
+ M src/lib/i18n/locales/ja/game-notes.ts
+ M src/lib/i18n/locales/ja/game-playtime.ts
+ M src/lib/i18n/locales/ja/game-pokemon-ui.ts
+ M src/lib/i18n/locales/ja/game-pokemon.ts
+ M src/lib/i18n/locales/ja/game-recommendations.ts
+ M src/lib/i18n/locales/ja/game-retro.ts
+ M src/lib/i18n/locales/ja/game-roms.ts
+ M src/lib/i18n/locales/ja/game-search.ts
+ M src/lib/i18n/locales/ja/game-setup.ts
+ M src/lib/i18n/locales/ja/game-sims.ts
+ M src/lib/i18n/locales/ja/game-source-alerts.ts
+ M src/lib/i18n/locales/ja/game-source-discovery.ts
+ M src/lib/i18n/locales/ja/game-stardew.ts
+ M src/lib/i18n/locales/ja/game-steam-shortcuts.ts
+ M src/lib/i18n/locales/ja/game-store-search.ts
+ M src/lib/i18n/locales/ja/game-unified-library.ts
+ M src/lib/i18n/locales/ja/game-valorant.ts
+ M src/lib/i18n/locales/ja/game-wow.ts
+ M src/lib/i18n/locales/ja/gap.ts
+ M src/lib/i18n/locales/ja/library.ts
+ M src/lib/i18n/locales/ja/lists.ts
+ M src/lib/i18n/locales/ja/live.ts
+ M src/lib/i18n/locales/ja/manga.ts
+ M src/lib/i18n/locales/ja/misc.ts
+ M src/lib/i18n/locales/ja/music-cast.ts
+ M src/lib/i18n/locales/ja/music-legal.ts
+ M src/lib/i18n/locales/ja/music-listening-lab.ts
+ M src/lib/i18n/locales/ja/music-queue.ts
+ M src/lib/i18n/locales/ja/music-spotify-library.ts
+ M src/lib/i18n/locales/ja/music.ts
+ M src/lib/i18n/locales/ja/picker-modern.ts
+ M src/lib/i18n/locales/ja/player.ts
+ M src/lib/i18n/locales/ja/plugins.ts
+ M src/lib/i18n/locales/ja/plurals.ts
+ M src/lib/i18n/locales/ja/profile-fill.ts
+ M src/lib/i18n/locales/ja/reader-tools.ts
+ M src/lib/i18n/locales/ja/settings-fill.ts
+ M src/lib/i18n/locales/ja/settings-refinements.ts
+ M src/lib/i18n/locales/ja/settings.ts
+ M src/lib/i18n/locales/ja/smart-picture.ts
+ M src/lib/i18n/locales/ja/sports-api.ts
+ M src/lib/i18n/locales/ja/sports-consent.ts
+ M src/lib/i18n/locales/ja/sports-hub.ts
+ M src/lib/i18n/locales/ja/subtitles.ts
+ M src/lib/i18n/locales/ja/sweep.ts
+ M src/lib/i18n/locales/ja/sync.ts
+ M src/lib/i18n/locales/ja/used.ts
+ M src/lib/i18n/locales/ja/warhammer-universe.ts
+ M src/lib/i18n/locales/ja/wired.ts
+ M src/lib/i18n/locales/ko.ts
+ M src/lib/i18n/locales/ko/bp-sports.ts
+ M src/lib/i18n/locales/ko/cast-studio.ts
+ M src/lib/i18n/locales/ko/catalog-01.ts
+ M src/lib/i18n/locales/ko/catalog-02.ts
+ M src/lib/i18n/locales/ko/catalog-03.ts
+ M src/lib/i18n/locales/ko/catalog-04.ts
+ M src/lib/i18n/locales/ko/catalog-05.ts
+ M src/lib/i18n/locales/ko/catalog-06.ts
+ M src/lib/i18n/locales/ko/catalog-07.ts
+ M src/lib/i18n/locales/ko/catalog-08.ts
+ M src/lib/i18n/locales/ko/catalog-09.ts
+ M src/lib/i18n/locales/ko/catalog-10.ts
+ M src/lib/i18n/locales/ko/catalog-11.ts
+ M src/lib/i18n/locales/ko/catalog-12.ts
+ M src/lib/i18n/locales/ko/catalog-13.ts
+ M src/lib/i18n/locales/ko/coverage.ts
+ M src/lib/i18n/locales/ko/current-tail.ts
+ M src/lib/i18n/locales/ko/custom-artwork.ts
+ M src/lib/i18n/locales/ko/ebook-sources.ts
+ M src/lib/i18n/locales/ko/floating-player.ts
+ M src/lib/i18n/locales/ko/game-achievements.ts
+ M src/lib/i18n/locales/ko/game-archives.ts
+ M src/lib/i18n/locales/ko/game-backups.ts
+ M src/lib/i18n/locales/ko/game-companion.ts
+ M src/lib/i18n/locales/ko/game-detail-flow.ts
+ M src/lib/i18n/locales/ko/game-discovery-picker.ts
+ M src/lib/i18n/locales/ko/game-dock.ts
+ M src/lib/i18n/locales/ko/game-download-center.ts
+ M src/lib/i18n/locales/ko/game-hack-discovery.ts
+ M src/lib/i18n/locales/ko/game-hub.ts
+ M src/lib/i18n/locales/ko/game-league.ts
+ M src/lib/i18n/locales/ko/game-library-links.ts
+ M src/lib/i18n/locales/ko/game-library-management.ts
+ M src/lib/i18n/locales/ko/game-minecraft.ts
+ M src/lib/i18n/locales/ko/game-mod-updates.ts
+ M src/lib/i18n/locales/ko/game-notes.ts
+ M src/lib/i18n/locales/ko/game-playtime.ts
+ M src/lib/i18n/locales/ko/game-pokemon-ui.ts
+ M src/lib/i18n/locales/ko/game-recommendations.ts
+ M src/lib/i18n/locales/ko/game-retro.ts
+ M src/lib/i18n/locales/ko/game-roms.ts
+ M src/lib/i18n/locales/ko/game-search.ts
+ M src/lib/i18n/locales/ko/game-setup.ts
+ M src/lib/i18n/locales/ko/game-sims.ts
+ M src/lib/i18n/locales/ko/game-source-alerts.ts
+ M src/lib/i18n/locales/ko/game-source-discovery.ts
+ M src/lib/i18n/locales/ko/game-stardew.ts
+ M src/lib/i18n/locales/ko/game-steam-shortcuts.ts
+ M src/lib/i18n/locales/ko/game-store-search.ts
+ M src/lib/i18n/locales/ko/game-unified-library.ts
+ M src/lib/i18n/locales/ko/game-valorant.ts
+ M src/lib/i18n/locales/ko/game-wow.ts
+ M src/lib/i18n/locales/ko/music-cast.ts
+ M src/lib/i18n/locales/ko/music-legal.ts
+ M src/lib/i18n/locales/ko/music-listening-lab.ts
+ M src/lib/i18n/locales/ko/music-queue.ts
+ M src/lib/i18n/locales/ko/music-spotify-library.ts
+ M src/lib/i18n/locales/ko/music.ts
+ M src/lib/i18n/locales/ko/picker-modern.ts
+ M src/lib/i18n/locales/ko/plugins.ts
+ M src/lib/i18n/locales/ko/reader-tools.ts
+ M src/lib/i18n/locales/ko/settings-refinements.ts
+ M src/lib/i18n/locales/ko/smart-picture.ts
+ M src/lib/i18n/locales/ko/sports-api.ts
+ M src/lib/i18n/locales/ko/sports-consent.ts
+ M src/lib/i18n/locales/ko/sports-hub.ts
+ M src/lib/i18n/locales/ko/subtitles.ts
+ M src/lib/i18n/locales/ko/warhammer-universe.ts
+ M src/lib/i18n/locales/pl.ts
+ M src/lib/i18n/locales/pl/bp-sports.ts
+ M src/lib/i18n/locales/pl/cast-studio.ts
+ M src/lib/i18n/locales/pl/catalog-01.ts
+ M src/lib/i18n/locales/pl/catalog-02.ts
+ M src/lib/i18n/locales/pl/catalog-03.ts
+ M src/lib/i18n/locales/pl/catalog-04.ts
+ M src/lib/i18n/locales/pl/catalog-05.ts
+ M src/lib/i18n/locales/pl/catalog-06.ts
+ M src/lib/i18n/locales/pl/catalog-07.ts
+ M src/lib/i18n/locales/pl/catalog-08.ts
+ M src/lib/i18n/locales/pl/catalog-09.ts
+ M src/lib/i18n/locales/pl/catalog-10.ts
+ M src/lib/i18n/locales/pl/catalog-11.ts
+ M src/lib/i18n/locales/pl/catalog-12.ts
+ M src/lib/i18n/locales/pl/catalog-13.ts
+ M src/lib/i18n/locales/pl/catalog-14.ts
+ M src/lib/i18n/locales/pl/catalog-15.ts
+ M src/lib/i18n/locales/pl/catalog-16.ts
+ M src/lib/i18n/locales/pl/coverage.ts
+ M src/lib/i18n/locales/pl/custom-artwork.ts
+ M src/lib/i18n/locales/pl/ebook-sources.ts
+ M src/lib/i18n/locales/pl/floating-player.ts
+ M src/lib/i18n/locales/pl/game-achievements.ts
+ M src/lib/i18n/locales/pl/game-archives.ts
+ M src/lib/i18n/locales/pl/game-backups.ts
+ M src/lib/i18n/locales/pl/game-detail-flow.ts
+ M src/lib/i18n/locales/pl/game-discovery-picker.ts
+ M src/lib/i18n/locales/pl/game-dock.ts
+ M src/lib/i18n/locales/pl/game-download-center.ts
+ M src/lib/i18n/locales/pl/game-hack-discovery.ts
+ M src/lib/i18n/locales/pl/game-hub.ts
+ M src/lib/i18n/locales/pl/game-league.ts
+ M src/lib/i18n/locales/pl/game-library-management.ts
+ M src/lib/i18n/locales/pl/game-metadata-matching.ts
+ M src/lib/i18n/locales/pl/game-minecraft.ts
+ M src/lib/i18n/locales/pl/game-mod-updates.ts
+ M src/lib/i18n/locales/pl/game-notes.ts
+ M src/lib/i18n/locales/pl/game-playtime.ts
+ M src/lib/i18n/locales/pl/game-pokemon-ui.ts
+ M src/lib/i18n/locales/pl/game-recommendations.ts
+ M src/lib/i18n/locales/pl/game-retro.ts
+ M src/lib/i18n/locales/pl/game-search.ts
+ M src/lib/i18n/locales/pl/game-setup.ts
+ M src/lib/i18n/locales/pl/game-sims.ts
+ M src/lib/i18n/locales/pl/game-source-alerts.ts
+ M src/lib/i18n/locales/pl/game-source-discovery.ts
+ M src/lib/i18n/locales/pl/game-stardew.ts
+ M src/lib/i18n/locales/pl/game-steam-shortcuts.ts
+ M src/lib/i18n/locales/pl/game-store-search.ts
+ M src/lib/i18n/locales/pl/game-unified-library.ts
+ M src/lib/i18n/locales/pl/game-valorant.ts
+ M src/lib/i18n/locales/pl/game-wow.ts
+ M src/lib/i18n/locales/pl/music-cast.ts
+ M src/lib/i18n/locales/pl/music-legal.ts
+ M src/lib/i18n/locales/pl/music-listening-lab.ts
+ M src/lib/i18n/locales/pl/music-queue.ts
+ M src/lib/i18n/locales/pl/music-spotify-library.ts
+ M src/lib/i18n/locales/pl/music.ts
+ M src/lib/i18n/locales/pl/picker-modern.ts
+ M src/lib/i18n/locales/pl/plugins.ts
+ M src/lib/i18n/locales/pl/plurals.ts
+ M src/lib/i18n/locales/pl/reader-tools.ts
+ M src/lib/i18n/locales/pl/settings-refinements.ts
+ M src/lib/i18n/locales/pl/smart-picture.ts
+ M src/lib/i18n/locales/pl/sports-api.ts
+ M src/lib/i18n/locales/pl/sports-consent.ts
+ M src/lib/i18n/locales/pl/sports-hub.ts
+ M src/lib/i18n/locales/pl/subtitles.ts
+ M src/lib/i18n/locales/pl/warhammer-universe.ts
+ M src/lib/i18n/locales/pt.ts
+ M src/lib/i18n/locales/pt/addons.ts
+ M src/lib/i18n/locales/pt/app-fill.ts
+ M src/lib/i18n/locales/pt/bp-sources.ts
+ M src/lib/i18n/locales/pt/bp-sports.ts
+ M src/lib/i18n/locales/pt/cast-studio.ts
+ M src/lib/i18n/locales/pt/chrome.ts
+ M src/lib/i18n/locales/pt/controllers.ts
+ M src/lib/i18n/locales/pt/coverage.ts
+ M src/lib/i18n/locales/pt/custom-artwork.ts
+ M src/lib/i18n/locales/pt/downloads.ts
+ M src/lib/i18n/locales/pt/ebook-sources.ts
+ M src/lib/i18n/locales/pt/experimental-updates.ts
+ M src/lib/i18n/locales/pt/extra.ts
+ M src/lib/i18n/locales/pt/floating-player.ts
+ M src/lib/i18n/locales/pt/game-achievements.ts
+ M src/lib/i18n/locales/pt/game-archives.ts
+ M src/lib/i18n/locales/pt/game-backups.ts
+ M src/lib/i18n/locales/pt/game-detail-flow.ts
+ M src/lib/i18n/locales/pt/game-discovery-picker.ts
+ M src/lib/i18n/locales/pt/game-dock.ts
+ M src/lib/i18n/locales/pt/game-download-center.ts
+ M src/lib/i18n/locales/pt/game-hack-discovery.ts
+ M src/lib/i18n/locales/pt/game-hub.ts
+ M src/lib/i18n/locales/pt/game-league.ts
+ M src/lib/i18n/locales/pt/game-library-management.ts
+ M src/lib/i18n/locales/pt/game-metadata-matching.ts
+ M src/lib/i18n/locales/pt/game-minecraft.ts
+ M src/lib/i18n/locales/pt/game-mod-updates.ts
+ M src/lib/i18n/locales/pt/game-notes.ts
+ M src/lib/i18n/locales/pt/game-playtime.ts
+ M src/lib/i18n/locales/pt/game-pokemon-ui.ts
+ M src/lib/i18n/locales/pt/game-pokemon.ts
+ M src/lib/i18n/locales/pt/game-recommendations.ts
+ M src/lib/i18n/locales/pt/game-retro.ts
+ M src/lib/i18n/locales/pt/game-search.ts
+ M src/lib/i18n/locales/pt/game-setup.ts
+ M src/lib/i18n/locales/pt/game-sims.ts
+ M src/lib/i18n/locales/pt/game-source-alerts.ts
+ M src/lib/i18n/locales/pt/game-source-discovery.ts
+ M src/lib/i18n/locales/pt/game-stardew.ts
+ M src/lib/i18n/locales/pt/game-steam-shortcuts.ts
+ M src/lib/i18n/locales/pt/game-store-search.ts
+ M src/lib/i18n/locales/pt/game-unified-library.ts
+ M src/lib/i18n/locales/pt/game-valorant.ts
+ M src/lib/i18n/locales/pt/game-wow.ts
+ M src/lib/i18n/locales/pt/library.ts
+ M src/lib/i18n/locales/pt/lists.ts
+ M src/lib/i18n/locales/pt/live.ts
+ M src/lib/i18n/locales/pt/manga.ts
+ M src/lib/i18n/locales/pt/misc.ts
+ M src/lib/i18n/locales/pt/music-cast.ts
+ M src/lib/i18n/locales/pt/music-legal.ts
+ M src/lib/i18n/locales/pt/music-listening-lab.ts
+ M src/lib/i18n/locales/pt/music-queue.ts
+ M src/lib/i18n/locales/pt/music-spotify-library.ts
+ M src/lib/i18n/locales/pt/music.ts
+ M src/lib/i18n/locales/pt/picker-modern.ts
+ M src/lib/i18n/locales/pt/player.ts
+ M src/lib/i18n/locales/pt/plugins.ts
+ M src/lib/i18n/locales/pt/profile-fill.ts
+ M src/lib/i18n/locales/pt/reader-tools.ts
+ M src/lib/i18n/locales/pt/settings-fill.ts
+ M src/lib/i18n/locales/pt/settings-refinements.ts
+ M src/lib/i18n/locales/pt/settings.ts
+ M src/lib/i18n/locales/pt/smart-picture.ts
+ M src/lib/i18n/locales/pt/source-coverage.ts
+ M src/lib/i18n/locales/pt/sports-api.ts
+ M src/lib/i18n/locales/pt/sports-consent.ts
+ M src/lib/i18n/locales/pt/sports-hub.ts
+ M src/lib/i18n/locales/pt/subtitles.ts
+ M src/lib/i18n/locales/pt/sweep.ts
+ M src/lib/i18n/locales/pt/sync.ts
+ M src/lib/i18n/locales/pt/used.ts
+ M src/lib/i18n/locales/pt/warhammer-universe.ts
+ M src/lib/i18n/locales/pt/wired.ts
+ M src/lib/i18n/locales/pt/wiring-sweep-2.ts
+ M src/lib/i18n/locales/pt/wiring-sweep-3.ts
+ M src/lib/i18n/locales/pt/wiring-sweep-4.ts
+ M src/lib/i18n/locales/pt/wiring-sweep.ts
+ M src/lib/i18n/locales/ru.ts
+ M src/lib/i18n/locales/ru/addons.ts
+ M src/lib/i18n/locales/ru/app-fill.ts
+ M src/lib/i18n/locales/ru/bp-sources.ts
+ M src/lib/i18n/locales/ru/bp-sports.ts
+ M src/lib/i18n/locales/ru/cast-studio.ts
+ M src/lib/i18n/locales/ru/chrome.ts
+ M src/lib/i18n/locales/ru/controllers.ts
+ M src/lib/i18n/locales/ru/coverage.ts
+ M src/lib/i18n/locales/ru/custom-artwork.ts
+ M src/lib/i18n/locales/ru/downloads.ts
+ M src/lib/i18n/locales/ru/ebook-sources.ts
+ M src/lib/i18n/locales/ru/experimental-updates.ts
+ M src/lib/i18n/locales/ru/extra.ts
+ M src/lib/i18n/locales/ru/floating-player.ts
+ M src/lib/i18n/locales/ru/game-achievements.ts
+ M src/lib/i18n/locales/ru/game-archives.ts
+ M src/lib/i18n/locales/ru/game-backups.ts
+ M src/lib/i18n/locales/ru/game-detail-flow.ts
+ M src/lib/i18n/locales/ru/game-discovery-picker.ts
+ M src/lib/i18n/locales/ru/game-dock.ts
+ M src/lib/i18n/locales/ru/game-download-center.ts
+ M src/lib/i18n/locales/ru/game-hack-discovery.ts
+ M src/lib/i18n/locales/ru/game-hub.ts
+ M src/lib/i18n/locales/ru/game-league.ts
+ M src/lib/i18n/locales/ru/game-library-management.ts
+ M src/lib/i18n/locales/ru/game-metadata-matching.ts
+ M src/lib/i18n/locales/ru/game-minecraft.ts
+ M src/lib/i18n/locales/ru/game-mod-updates.ts
+ M src/lib/i18n/locales/ru/game-notes.ts
+ M src/lib/i18n/locales/ru/game-playtime.ts
+ M src/lib/i18n/locales/ru/game-pokemon-ui.ts
+ M src/lib/i18n/locales/ru/game-recommendations.ts
+ M src/lib/i18n/locales/ru/game-retro.ts
+ M src/lib/i18n/locales/ru/game-search.ts
+ M src/lib/i18n/locales/ru/game-setup.ts
+ M src/lib/i18n/locales/ru/game-sims.ts
+ M src/lib/i18n/locales/ru/game-source-alerts.ts
+ M src/lib/i18n/locales/ru/game-source-discovery.ts
+ M src/lib/i18n/locales/ru/game-stardew.ts
+ M src/lib/i18n/locales/ru/game-steam-shortcuts.ts
+ M src/lib/i18n/locales/ru/game-store-search.ts
+ M src/lib/i18n/locales/ru/game-unified-library.ts
+ M src/lib/i18n/locales/ru/game-valorant.ts
+ M src/lib/i18n/locales/ru/game-wow.ts
+ M src/lib/i18n/locales/ru/gap.ts
+ M src/lib/i18n/locales/ru/library.ts
+ M src/lib/i18n/locales/ru/lists.ts
+ M src/lib/i18n/locales/ru/live.ts
+ M src/lib/i18n/locales/ru/manga.ts
+ M src/lib/i18n/locales/ru/misc.ts
+ M src/lib/i18n/locales/ru/music-cast.ts
+ M src/lib/i18n/locales/ru/music-legal.ts
+ M src/lib/i18n/locales/ru/music-listening-lab.ts
+ M src/lib/i18n/locales/ru/music-queue.ts
+ M src/lib/i18n/locales/ru/music-spotify-library.ts
+ M src/lib/i18n/locales/ru/music.ts
+ M src/lib/i18n/locales/ru/picker-modern.ts
+ M src/lib/i18n/locales/ru/player.ts
+ M src/lib/i18n/locales/ru/plugins.ts
+ M src/lib/i18n/locales/ru/plurals.ts
+ M src/lib/i18n/locales/ru/profile-fill.ts
+ M src/lib/i18n/locales/ru/reader-tools.ts
+ M src/lib/i18n/locales/ru/repairs.ts
+ M src/lib/i18n/locales/ru/settings-fill.ts
+ M src/lib/i18n/locales/ru/settings-refinements.ts
+ M src/lib/i18n/locales/ru/settings.ts
+ M src/lib/i18n/locales/ru/smart-picture.ts
+ M src/lib/i18n/locales/ru/sports-api.ts
+ M src/lib/i18n/locales/ru/sports-consent.ts
+ M src/lib/i18n/locales/ru/sports-hub.ts
+ M src/lib/i18n/locales/ru/subtitles.ts
+ M src/lib/i18n/locales/ru/surfaces.ts
+ M src/lib/i18n/locales/ru/surfaces2.ts
+ M src/lib/i18n/locales/ru/surfaces3.ts
+ M src/lib/i18n/locales/ru/surfaces4.ts
+ M src/lib/i18n/locales/ru/surfaces5.ts
+ M src/lib/i18n/locales/ru/sweep.ts
+ M src/lib/i18n/locales/ru/sync.ts
+ M src/lib/i18n/locales/ru/used.ts
+ M src/lib/i18n/locales/ru/wired.ts
+ M src/lib/i18n/locales/tr.ts
+ M src/lib/i18n/locales/tr/addons.ts
+ M src/lib/i18n/locales/tr/bp-sports.ts
+ M src/lib/i18n/locales/tr/cast-studio.ts
+ M src/lib/i18n/locales/tr/common.ts
+ M src/lib/i18n/locales/tr/coverage.ts
+ M src/lib/i18n/locales/tr/custom-artwork.ts
+ M src/lib/i18n/locales/tr/ebook-sources.ts
+ M src/lib/i18n/locales/tr/final.ts
+ M src/lib/i18n/locales/tr/floating-player.ts
+ M src/lib/i18n/locales/tr/game-achievements.ts
+ M src/lib/i18n/locales/tr/game-archives.ts
+ M src/lib/i18n/locales/tr/game-backups.ts
+ M src/lib/i18n/locales/tr/game-companion.ts
+ M src/lib/i18n/locales/tr/game-detail-flow.ts
+ M src/lib/i18n/locales/tr/game-discovery-picker.ts
+ M src/lib/i18n/locales/tr/game-dock.ts
+ M src/lib/i18n/locales/tr/game-download-center.ts
+ M src/lib/i18n/locales/tr/game-hack-discovery.ts
+ M src/lib/i18n/locales/tr/game-hub.ts
+ M src/lib/i18n/locales/tr/game-league.ts
+ M src/lib/i18n/locales/tr/game-library-links.ts
+ M src/lib/i18n/locales/tr/game-library-management.ts
+ M src/lib/i18n/locales/tr/game-metadata-matching.ts
+ M src/lib/i18n/locales/tr/game-minecraft.ts
+ M src/lib/i18n/locales/tr/game-mod-updates.ts
+ M src/lib/i18n/locales/tr/game-notes.ts
+ M src/lib/i18n/locales/tr/game-playtime.ts
+ M src/lib/i18n/locales/tr/game-pokemon-ui.ts
+ M src/lib/i18n/locales/tr/game-recommendations.ts
+ M src/lib/i18n/locales/tr/game-retro.ts
+ M src/lib/i18n/locales/tr/game-roms.ts
+ M src/lib/i18n/locales/tr/game-search.ts
+ M src/lib/i18n/locales/tr/game-setup.ts
+ M src/lib/i18n/locales/tr/game-sims.ts
+ M src/lib/i18n/locales/tr/game-source-alerts.ts
+ M src/lib/i18n/locales/tr/game-source-discovery.ts
+ M src/lib/i18n/locales/tr/game-stardew.ts
+ M src/lib/i18n/locales/tr/game-steam-shortcuts.ts
+ M src/lib/i18n/locales/tr/game-store-search.ts
+ M src/lib/i18n/locales/tr/game-unified-library.ts
+ M src/lib/i18n/locales/tr/game-valorant.ts
+ M src/lib/i18n/locales/tr/game-wow.ts
+ M src/lib/i18n/locales/tr/library.ts
+ M src/lib/i18n/locales/tr/misc-a.ts
+ M src/lib/i18n/locales/tr/misc-b.ts
+ M src/lib/i18n/locales/tr/misc-c.ts
+ M src/lib/i18n/locales/tr/music-cast.ts
+ M src/lib/i18n/locales/tr/music-legal.ts
+ M src/lib/i18n/locales/tr/music-listening-lab.ts
+ M src/lib/i18n/locales/tr/music-queue.ts
+ M src/lib/i18n/locales/tr/music-spotify-library.ts
+ M src/lib/i18n/locales/tr/music.ts
+ M src/lib/i18n/locales/tr/personalization.ts
+ M src/lib/i18n/locales/tr/picker-modern.ts
+ M src/lib/i18n/locales/tr/playback.ts
+ M src/lib/i18n/locales/tr/plugins.ts
+ M src/lib/i18n/locales/tr/reader-tools.ts
+ M src/lib/i18n/locales/tr/recent.ts
+ M src/lib/i18n/locales/tr/residual.ts
+ M src/lib/i18n/locales/tr/settings-refinements.ts
+ M src/lib/i18n/locales/tr/settings.ts
+ M src/lib/i18n/locales/tr/smart-picture.ts
+ M src/lib/i18n/locales/tr/social.ts
+ M src/lib/i18n/locales/tr/sports-api.ts
+ M src/lib/i18n/locales/tr/sports-consent.ts
+ M src/lib/i18n/locales/tr/sports-hub.ts
+ M src/lib/i18n/locales/tr/subtitles.ts
+ M src/lib/i18n/locales/tr/warhammer-universe.ts
+ M src/lib/i18n/locales/ui-fallback.ts
+ M src/lib/i18n/locales/vi.ts
+ M src/lib/i18n/locales/vi/addons.ts
+ M src/lib/i18n/locales/vi/app-fill.ts
+ M src/lib/i18n/locales/vi/bp-sources.ts
+ M src/lib/i18n/locales/vi/bp-sports.ts
+ M src/lib/i18n/locales/vi/cast-studio.ts
+ M src/lib/i18n/locales/vi/chrome.ts
+ M src/lib/i18n/locales/vi/common.ts
+ M src/lib/i18n/locales/vi/controllers.ts
+ M src/lib/i18n/locales/vi/coverage.ts
+ M src/lib/i18n/locales/vi/custom-artwork.ts
+ M src/lib/i18n/locales/vi/ebook-sources.ts
+ M src/lib/i18n/locales/vi/extra.ts
+ M src/lib/i18n/locales/vi/floating-player.ts
+ M src/lib/i18n/locales/vi/game-achievements.ts
+ M src/lib/i18n/locales/vi/game-archives.ts
+ M src/lib/i18n/locales/vi/game-backups.ts
+ M src/lib/i18n/locales/vi/game-companion.ts
+ M src/lib/i18n/locales/vi/game-detail-flow.ts
+ M src/lib/i18n/locales/vi/game-discovery-picker.ts
+ M src/lib/i18n/locales/vi/game-dock.ts
+ M src/lib/i18n/locales/vi/game-download-center.ts
+ M src/lib/i18n/locales/vi/game-hack-discovery.ts
+ M src/lib/i18n/locales/vi/game-hub.ts
+ M src/lib/i18n/locales/vi/game-league.ts
+ M src/lib/i18n/locales/vi/game-library-management.ts
+ M src/lib/i18n/locales/vi/game-metadata-matching.ts
+ M src/lib/i18n/locales/vi/game-minecraft.ts
+ M src/lib/i18n/locales/vi/game-mod-updates.ts
+ M src/lib/i18n/locales/vi/game-notes.ts
+ M src/lib/i18n/locales/vi/game-playtime.ts
+ M src/lib/i18n/locales/vi/game-pokemon-ui.ts
+ M src/lib/i18n/locales/vi/game-recommendations.ts
+ M src/lib/i18n/locales/vi/game-retro.ts
+ M src/lib/i18n/locales/vi/game-search.ts
+ M src/lib/i18n/locales/vi/game-setup.ts
+ M src/lib/i18n/locales/vi/game-sims.ts
+ M src/lib/i18n/locales/vi/game-source-alerts.ts
+ M src/lib/i18n/locales/vi/game-source-discovery.ts
+ M src/lib/i18n/locales/vi/game-stardew.ts
+ M src/lib/i18n/locales/vi/game-steam-shortcuts.ts
+ M src/lib/i18n/locales/vi/game-store-search.ts
+ M src/lib/i18n/locales/vi/game-unified-library.ts
+ M src/lib/i18n/locales/vi/game-valorant.ts
+ M src/lib/i18n/locales/vi/game-wow.ts
+ M src/lib/i18n/locales/vi/gap.ts
+ M src/lib/i18n/locales/vi/library.ts
+ M src/lib/i18n/locales/vi/lists.ts
+ M src/lib/i18n/locales/vi/live.ts
+ M src/lib/i18n/locales/vi/manga.ts
+ M src/lib/i18n/locales/vi/misc.ts
+ M src/lib/i18n/locales/vi/music-cast.ts
+ M src/lib/i18n/locales/vi/music-legal.ts
+ M src/lib/i18n/locales/vi/music-listening-lab.ts
+ M src/lib/i18n/locales/vi/music-queue.ts
+ M src/lib/i18n/locales/vi/music-spotify-library.ts
+ M src/lib/i18n/locales/vi/music.ts
+ M src/lib/i18n/locales/vi/picker-modern.ts
+ M src/lib/i18n/locales/vi/player.ts
+ M src/lib/i18n/locales/vi/plugins.ts
+ M src/lib/i18n/locales/vi/plurals.ts
+ M src/lib/i18n/locales/vi/profile-fill.ts
+ M src/lib/i18n/locales/vi/reader-tools.ts
+ M src/lib/i18n/locales/vi/residual-final.ts
+ M src/lib/i18n/locales/vi/residual.ts
+ M src/lib/i18n/locales/vi/settings-fill.ts
+ M src/lib/i18n/locales/vi/settings-refinements.ts
+ M src/lib/i18n/locales/vi/settings.ts
+ M src/lib/i18n/locales/vi/smart-picture.ts
+ M src/lib/i18n/locales/vi/source-wiring.ts
+ M src/lib/i18n/locales/vi/sports-api.ts
+ M src/lib/i18n/locales/vi/sports-consent.ts
+ M src/lib/i18n/locales/vi/sports-hub.ts
+ M src/lib/i18n/locales/vi/subtitles.ts
+ M src/lib/i18n/locales/vi/sweep.ts
+ M src/lib/i18n/locales/vi/sync.ts
+ M src/lib/i18n/locales/vi/used.ts
+ M src/lib/i18n/locales/vi/warhammer-universe.ts
+ M src/lib/i18n/locales/zh.ts
+ M src/lib/i18n/locales/zh/books.ts
+ M src/lib/i18n/locales/zh/bp-sports.ts
+ M src/lib/i18n/locales/zh/cast-studio.ts
+ M src/lib/i18n/locales/zh/core.ts
+ M src/lib/i18n/locales/zh/coverage.ts
+ M src/lib/i18n/locales/zh/custom-artwork.ts
+ M src/lib/i18n/locales/zh/discovery.ts
+ M src/lib/i18n/locales/zh/ebook-sources.ts
+ M src/lib/i18n/locales/zh/floating-player.ts
+ M src/lib/i18n/locales/zh/game-achievements.ts
+ M src/lib/i18n/locales/zh/game-archives.ts
+ M src/lib/i18n/locales/zh/game-backups.ts
+ M src/lib/i18n/locales/zh/game-companion.ts
+ M src/lib/i18n/locales/zh/game-detail-flow.ts
+ M src/lib/i18n/locales/zh/game-discovery-picker.ts
+ M src/lib/i18n/locales/zh/game-dock.ts
+ M src/lib/i18n/locales/zh/game-download-center.ts
+ M src/lib/i18n/locales/zh/game-hack-discovery.ts
+ M src/lib/i18n/locales/zh/game-hub.ts
+ M src/lib/i18n/locales/zh/game-league.ts
+ M src/lib/i18n/locales/zh/game-library-links.ts
+ M src/lib/i18n/locales/zh/game-library-management.ts
+ M src/lib/i18n/locales/zh/game-metadata-matching.ts
+ M src/lib/i18n/locales/zh/game-minecraft.ts
+ M src/lib/i18n/locales/zh/game-mod-updates.ts
+ M src/lib/i18n/locales/zh/game-notes.ts
+ M src/lib/i18n/locales/zh/game-playtime.ts
+ M src/lib/i18n/locales/zh/game-pokemon-ui.ts
+ M src/lib/i18n/locales/zh/game-recommendations.ts
+ M src/lib/i18n/locales/zh/game-retro.ts
+ M src/lib/i18n/locales/zh/game-roms.ts
+ M src/lib/i18n/locales/zh/game-search.ts
+ M src/lib/i18n/locales/zh/game-setup.ts
+ M src/lib/i18n/locales/zh/game-sims.ts
+ M src/lib/i18n/locales/zh/game-source-alerts.ts
+ M src/lib/i18n/locales/zh/game-source-discovery.ts
+ M src/lib/i18n/locales/zh/game-stardew.ts
+ M src/lib/i18n/locales/zh/game-steam-shortcuts.ts
+ M src/lib/i18n/locales/zh/game-store-search.ts
+ M src/lib/i18n/locales/zh/game-unified-library.ts
+ M src/lib/i18n/locales/zh/game-valorant.ts
+ M src/lib/i18n/locales/zh/game-wow.ts
+ M src/lib/i18n/locales/zh/library.ts
+ M src/lib/i18n/locales/zh/live.ts
+ M src/lib/i18n/locales/zh/music-cast.ts
+ M src/lib/i18n/locales/zh/music-legal.ts
+ M src/lib/i18n/locales/zh/music-listening-lab.ts
+ M src/lib/i18n/locales/zh/music-queue.ts
+ M src/lib/i18n/locales/zh/music-spotify-library.ts
+ M src/lib/i18n/locales/zh/music.ts
+ M src/lib/i18n/locales/zh/picker-modern.ts
+ M src/lib/i18n/locales/zh/playback.ts
+ M src/lib/i18n/locales/zh/plugins.ts
+ M src/lib/i18n/locales/zh/reader-tools.ts
+ M src/lib/i18n/locales/zh/residual.ts
+ M src/lib/i18n/locales/zh/settings-refinements.ts
+ M src/lib/i18n/locales/zh/settings.ts
+ M src/lib/i18n/locales/zh/smart-picture.ts
+ M src/lib/i18n/locales/zh/social.ts
+ M src/lib/i18n/locales/zh/sports-api.ts
+ M src/lib/i18n/locales/zh/sports-consent.ts
+ M src/lib/i18n/locales/zh/sports-hub.ts
+ M src/lib/i18n/locales/zh/subtitles.ts
+ M src/lib/i18n/locales/zh/sweep-a.ts
+ M src/lib/i18n/locales/zh/sweep-b.ts
+ M src/lib/i18n/locales/zh/sweep-c.ts
+ M src/lib/i18n/locales/zh/sweep-d.ts
+ M src/lib/i18n/locales/zh/sweep-e.ts
+ M src/lib/i18n/locales/zh/sweep-f.ts
+ M src/lib/i18n/locales/zh/system.ts
+ M src/lib/settings/defaults.ts
+ M src/lib/theme.ts
+ M src/tray/tray-menu.tsx
+ M src/views/detail.tsx
+ M src/views/settings/theme-panel/font-grid.tsx
+ M src/views/settings/theme-panel/theme-studio/chrome-config.ts
+ M src/views/settings/theme-panel/theme-studio/studio-draft.ts
+ M tools/pokemon-engine/fixtures/obj/Debug/net10.0/Fixtures.AssemblyInfo.cs
+ M tools/pokemon-engine/fixtures/obj/Debug/net10.0/Fixtures.AssemblyInfoInputs.cache
+ M tray.html
+PS C:\Users\Ysllan\Harbor> git diff --numstat -- . ':(exclude)src/lib/i18n/locales/**'
 warning: in the working copy of 'tools/pokemon-engine/fixtures/obj/Debug/net10.0/Fixtures.AssemblyInfo.cs', CRLF will be replaced by LF the next time Git touches it
 warning: in the working copy of 'tools/pokemon-engine/fixtures/obj/Debug/net10.0/Fixtures.AssemblyInfoInputs.cache', CRLF will be replaced by LF the next time Git touches it
-android-extension-compat/tools/kc.sh
-index-tv.html
-index.html
-public/favicon.png
-retro-player.html
-src-tauri/icons/128x128.png
-src-tauri/icons/128x128@2x.png
-src-tauri/icons/32x32.png
-src-tauri/icons/64x64.png
-src-tauri/icons/Square107x107Logo.png
-src-tauri/icons/Square142x142Logo.png
-src-tauri/icons/Square150x150Logo.png
-src-tauri/icons/Square284x284Logo.png
-src-tauri/icons/Square30x30Logo.png
-src-tauri/icons/Square310x310Logo.png
-src-tauri/icons/Square44x44Logo.png
-src-tauri/icons/Square71x71Logo.png
-src-tauri/icons/Square89x89Logo.png
-src-tauri/icons/StoreLogo.png
-src-tauri/icons/icon.icns
-src-tauri/icons/icon.ico
-src-tauri/icons/icon.png
-src-tauri/tauri.conf.json
-src/assets/harbor-logo-test.png
-src/assets/harbor-logo-test.svg
-src/assets/harbor-wordmark.svg
-src/assets/theme-previews/harbor.png
-src/chrome/cinematic-overlay.tsx
-src/chrome/dracula-sidebar.tsx
-src/chrome/forest-sidebar.tsx
-src/chrome/hybrid-menu-bar.tsx
-src/chrome/nord-sidebar.tsx
-src/chrome/royal-topbar.tsx
-src/chrome/sidebar.tsx
-src/chrome/siderail.tsx
-src/chrome/topbar.tsx
-src/chrome/topdock.tsx
-src/components/auth-modal.tsx
-src/components/boot-recovery.tsx
-src/components/context-menu/menu-brand-footer.tsx
-src/components/continue-card.tsx
-src/components/dropdown.tsx
-src/components/error-view.tsx
-src/components/featured-banner/side-panel.tsx
-src/components/featured-banner/stepper.tsx
-src/components/harbor-loader.tsx
-src/components/hero.tsx
-src/components/icons/harbor-mark.tsx
-src/components/modal-shell.tsx
-src/components/onboarding.tsx
-src/components/onboarding/splash-step.tsx
-src/components/onboarding/welcome-step.tsx
-src/components/player/buffering-indicator.tsx
-src/components/player/transport/seek-bar-visual.tsx
-src/components/screensaver/screensaver-clock.tsx
-src/index.css
-src/lib/i18n/locales/ar.ts
-src/lib/i18n/locales/ar/addons.ts
-src/lib/i18n/locales/ar/app-fill.ts
-src/lib/i18n/locales/ar/audit.ts
-src/lib/i18n/locales/ar/bp-sources.ts
-src/lib/i18n/locales/ar/bp-sports.ts
-src/lib/i18n/locales/ar/cast-studio.ts
-src/lib/i18n/locales/ar/chrome.ts
-src/lib/i18n/locales/ar/context-actions.ts
-src/lib/i18n/locales/ar/controllers.ts
-src/lib/i18n/locales/ar/coverage.ts
-src/lib/i18n/locales/ar/custom-artwork.ts
-src/lib/i18n/locales/ar/downloads.ts
-src/lib/i18n/locales/ar/dynamic.ts
-src/lib/i18n/locales/ar/ebook-sources.ts
-src/lib/i18n/locales/ar/experimental-updates.ts
-src/lib/i18n/locales/ar/floating-player.ts
-src/lib/i18n/locales/ar/game-achievements.ts
-src/lib/i18n/locales/ar/game-archives.ts
-src/lib/i18n/locales/ar/game-backups.ts
-src/lib/i18n/locales/ar/game-companion.ts
-src/lib/i18n/locales/ar/game-detail-flow.ts
-src/lib/i18n/locales/ar/game-discovery-picker.ts
-src/lib/i18n/locales/ar/game-dock.ts
-src/lib/i18n/locales/ar/game-download-center.ts
-src/lib/i18n/locales/ar/game-hack-discovery.ts
-src/lib/i18n/locales/ar/game-hub.ts
-src/lib/i18n/locales/ar/game-league.ts
-src/lib/i18n/locales/ar/game-library-management.ts
-src/lib/i18n/locales/ar/game-metadata-matching.ts
-src/lib/i18n/locales/ar/game-minecraft.ts
-src/lib/i18n/locales/ar/game-mod-updates.ts
-src/lib/i18n/locales/ar/game-notes.ts
-src/lib/i18n/locales/ar/game-playtime.ts
-src/lib/i18n/locales/ar/game-pokemon-ui.ts
-src/lib/i18n/locales/ar/game-pokemon.ts
-src/lib/i18n/locales/ar/game-retro.ts
-src/lib/i18n/locales/ar/game-search.ts
-src/lib/i18n/locales/ar/game-setup.ts
-src/lib/i18n/locales/ar/game-sims.ts
-src/lib/i18n/locales/ar/game-source-alerts.ts
-src/lib/i18n/locales/ar/game-source-discovery.ts
-src/lib/i18n/locales/ar/game-stardew.ts
-src/lib/i18n/locales/ar/game-steam-shortcuts.ts
-src/lib/i18n/locales/ar/game-store-search.ts
-src/lib/i18n/locales/ar/game-unified-library.ts
-src/lib/i18n/locales/ar/game-valorant.ts
-src/lib/i18n/locales/ar/game-wow.ts
-src/lib/i18n/locales/ar/library.ts
-src/lib/i18n/locales/ar/lists.ts
-src/lib/i18n/locales/ar/live.ts
-src/lib/i18n/locales/ar/manga.ts
-src/lib/i18n/locales/ar/misc.ts
-src/lib/i18n/locales/ar/music-cast.ts
-src/lib/i18n/locales/ar/music-legal.ts
-src/lib/i18n/locales/ar/music-listening-lab.ts
-src/lib/i18n/locales/ar/music-queue.ts
-src/lib/i18n/locales/ar/music-spotify-library.ts
-src/lib/i18n/locales/ar/music.ts
-src/lib/i18n/locales/ar/picker-modern.ts
-src/lib/i18n/locales/ar/player.ts
-src/lib/i18n/locales/ar/plugins.ts
-src/lib/i18n/locales/ar/plurals.ts
-src/lib/i18n/locales/ar/profile-fill.ts
-src/lib/i18n/locales/ar/reader-tools.ts
-src/lib/i18n/locales/ar/settings-fill.ts
-src/lib/i18n/locales/ar/settings-refinements.ts
-src/lib/i18n/locales/ar/settings.ts
-src/lib/i18n/locales/ar/smart-picture.ts
-src/lib/i18n/locales/ar/sports-api.ts
-src/lib/i18n/locales/ar/sports-consent.ts
-src/lib/i18n/locales/ar/sports-hub.ts
-src/lib/i18n/locales/ar/subtitles.ts
-src/lib/i18n/locales/ar/sweep.ts
-src/lib/i18n/locales/ar/sync.ts
-src/lib/i18n/locales/ar/used.ts
-src/lib/i18n/locales/ar/warhammer-universe.ts
-src/lib/i18n/locales/ar/wired.ts
-src/lib/i18n/locales/context-actions-fallback.ts
-src/lib/i18n/locales/de.ts
-src/lib/i18n/locales/de/addons.ts
-src/lib/i18n/locales/de/app-fill.ts
-src/lib/i18n/locales/de/bp-sources.ts
-src/lib/i18n/locales/de/bp-sports.ts
-src/lib/i18n/locales/de/cast-studio.ts
-src/lib/i18n/locales/de/chrome.ts
-src/lib/i18n/locales/de/controllers.ts
-src/lib/i18n/locales/de/coverage.ts
-src/lib/i18n/locales/de/custom-artwork.ts
-src/lib/i18n/locales/de/downloads.ts
-src/lib/i18n/locales/de/dynamic.ts
-src/lib/i18n/locales/de/ebook-sources.ts
-src/lib/i18n/locales/de/extra.ts
-src/lib/i18n/locales/de/floating-player.ts
-src/lib/i18n/locales/de/game-achievements.ts
-src/lib/i18n/locales/de/game-archives.ts
-src/lib/i18n/locales/de/game-backups.ts
-src/lib/i18n/locales/de/game-detail-flow.ts
-src/lib/i18n/locales/de/game-discovery-picker.ts
-src/lib/i18n/locales/de/game-dock.ts
-src/lib/i18n/locales/de/game-download-center.ts
-src/lib/i18n/locales/de/game-hack-discovery.ts
-src/lib/i18n/locales/de/game-hub.ts
-src/lib/i18n/locales/de/game-league.ts
-src/lib/i18n/locales/de/game-library-links.ts
-src/lib/i18n/locales/de/game-library-management.ts
-src/lib/i18n/locales/de/game-metadata-matching.ts
-src/lib/i18n/locales/de/game-minecraft.ts
-src/lib/i18n/locales/de/game-mod-updates.ts
-src/lib/i18n/locales/de/game-playtime.ts
-src/lib/i18n/locales/de/game-pokemon-ui.ts
-src/lib/i18n/locales/de/game-pokemon.ts
-src/lib/i18n/locales/de/game-recommendations.ts
-src/lib/i18n/locales/de/game-retro.ts
-src/lib/i18n/locales/de/game-roms.ts
-src/lib/i18n/locales/de/game-search.ts
-src/lib/i18n/locales/de/game-setup.ts
-src/lib/i18n/locales/de/game-sims.ts
-src/lib/i18n/locales/de/game-source-alerts.ts
-src/lib/i18n/locales/de/game-source-discovery.ts
-src/lib/i18n/locales/de/game-stardew.ts
-src/lib/i18n/locales/de/game-steam-shortcuts.ts
-src/lib/i18n/locales/de/game-unified-library.ts
-src/lib/i18n/locales/de/game-valorant.ts
-src/lib/i18n/locales/de/game-wow.ts
-src/lib/i18n/locales/de/library.ts
-src/lib/i18n/locales/de/lists.ts
-src/lib/i18n/locales/de/live.ts
-src/lib/i18n/locales/de/manga.ts
-src/lib/i18n/locales/de/misc.ts
-src/lib/i18n/locales/de/music-cast.ts
-src/lib/i18n/locales/de/music-legal.ts
-src/lib/i18n/locales/de/music-queue.ts
-src/lib/i18n/locales/de/music-spotify-library.ts
-src/lib/i18n/locales/de/music.ts
-src/lib/i18n/locales/de/picker-modern.ts
-src/lib/i18n/locales/de/player.ts
-src/lib/i18n/locales/de/plugins.ts
-src/lib/i18n/locales/de/profile-fill.ts
-src/lib/i18n/locales/de/reader-tools.ts
-src/lib/i18n/locales/de/settings-fill.ts
-src/lib/i18n/locales/de/settings-refinements.ts
-src/lib/i18n/locales/de/settings.ts
-src/lib/i18n/locales/de/smart-picture.ts
-src/lib/i18n/locales/de/sports-api.ts
-src/lib/i18n/locales/de/sports-consent.ts
-src/lib/i18n/locales/de/sports-hub.ts
-src/lib/i18n/locales/de/subtitles.ts
-src/lib/i18n/locales/de/surfaces.ts
-src/lib/i18n/locales/de/surfaces2.ts
-src/lib/i18n/locales/de/surfaces3.ts
-src/lib/i18n/locales/de/sweep.ts
-src/lib/i18n/locales/de/sync.ts
-src/lib/i18n/locales/de/used.ts
-src/lib/i18n/locales/de/wired.ts
-src/lib/i18n/locales/en.ts
-src/lib/i18n/locales/en/custom-artwork.ts
-src/lib/i18n/locales/en/floating-player.ts
-src/lib/i18n/locales/en/game-achievements.ts
-src/lib/i18n/locales/en/game-archives.ts
-src/lib/i18n/locales/en/game-backups.ts
-src/lib/i18n/locales/en/game-companion.ts
-src/lib/i18n/locales/en/game-detail-flow.ts
-src/lib/i18n/locales/en/game-details.ts
-src/lib/i18n/locales/en/game-discovery-picker.ts
-src/lib/i18n/locales/en/game-discovery.ts
-src/lib/i18n/locales/en/game-dock.ts
-src/lib/i18n/locales/en/game-download-center.ts
-src/lib/i18n/locales/en/game-hack-discovery.ts
-src/lib/i18n/locales/en/game-hub.ts
-src/lib/i18n/locales/en/game-league.ts
-src/lib/i18n/locales/en/game-library-management.ts
-src/lib/i18n/locales/en/game-metadata-matching.ts
-src/lib/i18n/locales/en/game-minecraft.ts
-src/lib/i18n/locales/en/game-mod-updates.ts
-src/lib/i18n/locales/en/game-notes.ts
-src/lib/i18n/locales/en/game-playtime.ts
-src/lib/i18n/locales/en/game-pokemon-ui.ts
-src/lib/i18n/locales/en/game-pokemon.ts
-src/lib/i18n/locales/en/game-recommendations.ts
-src/lib/i18n/locales/en/game-search.ts
-src/lib/i18n/locales/en/game-setup.ts
-src/lib/i18n/locales/en/game-sims.ts
-src/lib/i18n/locales/en/game-source-alerts.ts
-src/lib/i18n/locales/en/game-source-discovery.ts
-src/lib/i18n/locales/en/game-stardew.ts
-src/lib/i18n/locales/en/game-steam-shortcuts.ts
-src/lib/i18n/locales/en/game-store-search.ts
-src/lib/i18n/locales/en/game-unified-library.ts
-src/lib/i18n/locales/en/game-valorant.ts
-src/lib/i18n/locales/en/game-wow.ts
-src/lib/i18n/locales/en/games.ts
-src/lib/i18n/locales/en/music-cast.ts
-src/lib/i18n/locales/en/music-legal.ts
-src/lib/i18n/locales/en/music-listening-lab.ts
-src/lib/i18n/locales/en/music-queue.ts
-src/lib/i18n/locales/en/music-spotify-library.ts
-src/lib/i18n/locales/en/music.ts
-src/lib/i18n/locales/en/reader-tools.ts
-src/lib/i18n/locales/en/settings-refinements.ts
-src/lib/i18n/locales/en/video-cast.ts
-src/lib/i18n/locales/en/warhammer-universe.ts
-src/lib/i18n/locales/es.ts
-src/lib/i18n/locales/es/addons.ts
-src/lib/i18n/locales/es/app-fill.ts
-src/lib/i18n/locales/es/bp-sources.ts
-src/lib/i18n/locales/es/bp-sports.ts
-src/lib/i18n/locales/es/cast-studio.ts
-src/lib/i18n/locales/es/catalog.ts
-src/lib/i18n/locales/es/chrome.ts
-src/lib/i18n/locales/es/controllers.ts
-src/lib/i18n/locales/es/coverage.ts
-src/lib/i18n/locales/es/custom-artwork.ts
-src/lib/i18n/locales/es/ebook-sources.ts
-src/lib/i18n/locales/es/extra.ts
-src/lib/i18n/locales/es/floating-player.ts
-src/lib/i18n/locales/es/game-achievements.ts
-src/lib/i18n/locales/es/game-archives.ts
-src/lib/i18n/locales/es/game-backups.ts
-src/lib/i18n/locales/es/game-detail-flow.ts
-src/lib/i18n/locales/es/game-discovery-picker.ts
-src/lib/i18n/locales/es/game-dock.ts
-src/lib/i18n/locales/es/game-download-center.ts
-src/lib/i18n/locales/es/game-hack-discovery.ts
-src/lib/i18n/locales/es/game-hub.ts
-src/lib/i18n/locales/es/game-league.ts
-src/lib/i18n/locales/es/game-library-management.ts
-src/lib/i18n/locales/es/game-metadata-matching.ts
-src/lib/i18n/locales/es/game-minecraft.ts
-src/lib/i18n/locales/es/game-mod-updates.ts
-src/lib/i18n/locales/es/game-notes.ts
-src/lib/i18n/locales/es/game-playtime.ts
-src/lib/i18n/locales/es/game-pokemon-ui.ts
-src/lib/i18n/locales/es/game-pokemon.ts
-src/lib/i18n/locales/es/game-retro.ts
-src/lib/i18n/locales/es/game-search.ts
-src/lib/i18n/locales/es/game-setup.ts
-src/lib/i18n/locales/es/game-sims.ts
-src/lib/i18n/locales/es/game-source-alerts.ts
-src/lib/i18n/locales/es/game-source-discovery.ts
-src/lib/i18n/locales/es/game-stardew.ts
-src/lib/i18n/locales/es/game-steam-shortcuts.ts
-src/lib/i18n/locales/es/game-store-search.ts
-src/lib/i18n/locales/es/game-unified-library.ts
-src/lib/i18n/locales/es/game-valorant.ts
-src/lib/i18n/locales/es/game-wow.ts
-src/lib/i18n/locales/es/library.ts
-src/lib/i18n/locales/es/lists.ts
-src/lib/i18n/locales/es/live.ts
-src/lib/i18n/locales/es/manga.ts
-src/lib/i18n/locales/es/misc.ts
-src/lib/i18n/locales/es/music-cast.ts
-src/lib/i18n/locales/es/music-legal.ts
-src/lib/i18n/locales/es/music-listening-lab.ts
-src/lib/i18n/locales/es/music-queue.ts
-src/lib/i18n/locales/es/music-spotify-library.ts
-src/lib/i18n/locales/es/music.ts
-src/lib/i18n/locales/es/picker-modern.ts
-src/lib/i18n/locales/es/player.ts
-src/lib/i18n/locales/es/plugins.ts
-src/lib/i18n/locales/es/profile-fill.ts
-src/lib/i18n/locales/es/reader-tools.ts
-src/lib/i18n/locales/es/settings-fill.ts
-src/lib/i18n/locales/es/settings-refinements.ts
-src/lib/i18n/locales/es/settings.ts
-src/lib/i18n/locales/es/smart-picture.ts
-src/lib/i18n/locales/es/sports-api.ts
-src/lib/i18n/locales/es/sports-consent.ts
-src/lib/i18n/locales/es/sports-hub.ts
-src/lib/i18n/locales/es/subtitles.ts
-src/lib/i18n/locales/es/sweep.ts
-src/lib/i18n/locales/es/sync.ts
-src/lib/i18n/locales/es/used.ts
-src/lib/i18n/locales/es/warhammer-universe.ts
-src/lib/i18n/locales/fr.ts
-src/lib/i18n/locales/fr/addons.ts
-src/lib/i18n/locales/fr/app-fill.ts
-src/lib/i18n/locales/fr/bp-sources.ts
-src/lib/i18n/locales/fr/bp-sports.ts
-src/lib/i18n/locales/fr/cast-studio.ts
-src/lib/i18n/locales/fr/chrome.ts
-src/lib/i18n/locales/fr/controllers.ts
-src/lib/i18n/locales/fr/coverage.ts
-src/lib/i18n/locales/fr/custom-artwork.ts
-src/lib/i18n/locales/fr/ebook-sources.ts
-src/lib/i18n/locales/fr/extra.ts
-src/lib/i18n/locales/fr/floating-player.ts
-src/lib/i18n/locales/fr/game-achievements.ts
-src/lib/i18n/locales/fr/game-archives.ts
-src/lib/i18n/locales/fr/game-backups.ts
-src/lib/i18n/locales/fr/game-detail-flow.ts
-src/lib/i18n/locales/fr/game-discovery-picker.ts
-src/lib/i18n/locales/fr/game-dock.ts
-src/lib/i18n/locales/fr/game-download-center.ts
-src/lib/i18n/locales/fr/game-hack-discovery.ts
-src/lib/i18n/locales/fr/game-hub.ts
-src/lib/i18n/locales/fr/game-league.ts
-src/lib/i18n/locales/fr/game-library-management.ts
-src/lib/i18n/locales/fr/game-metadata-matching.ts
-src/lib/i18n/locales/fr/game-minecraft.ts
-src/lib/i18n/locales/fr/game-mod-updates.ts
-src/lib/i18n/locales/fr/game-notes.ts
-src/lib/i18n/locales/fr/game-playtime.ts
-src/lib/i18n/locales/fr/game-pokemon-ui.ts
-src/lib/i18n/locales/fr/game-pokemon.ts
-src/lib/i18n/locales/fr/game-retro.ts
-src/lib/i18n/locales/fr/game-search.ts
-src/lib/i18n/locales/fr/game-setup.ts
-src/lib/i18n/locales/fr/game-sims.ts
-src/lib/i18n/locales/fr/game-source-alerts.ts
-src/lib/i18n/locales/fr/game-source-discovery.ts
-src/lib/i18n/locales/fr/game-stardew.ts
-src/lib/i18n/locales/fr/game-steam-shortcuts.ts
-src/lib/i18n/locales/fr/game-store-search.ts
-src/lib/i18n/locales/fr/game-unified-library.ts
-src/lib/i18n/locales/fr/game-valorant.ts
-src/lib/i18n/locales/fr/game-wow.ts
-src/lib/i18n/locales/fr/inventory.ts
-src/lib/i18n/locales/fr/library.ts
-src/lib/i18n/locales/fr/lists.ts
-src/lib/i18n/locales/fr/live.ts
-src/lib/i18n/locales/fr/manga.ts
-src/lib/i18n/locales/fr/misc.ts
-src/lib/i18n/locales/fr/music-cast.ts
-src/lib/i18n/locales/fr/music-legal.ts
-src/lib/i18n/locales/fr/music-listening-lab.ts
-src/lib/i18n/locales/fr/music-queue.ts
-src/lib/i18n/locales/fr/music-spotify-library.ts
-src/lib/i18n/locales/fr/music.ts
-src/lib/i18n/locales/fr/picker-modern.ts
-src/lib/i18n/locales/fr/player.ts
-src/lib/i18n/locales/fr/plugins.ts
-src/lib/i18n/locales/fr/plurals.ts
-src/lib/i18n/locales/fr/profile-fill.ts
-src/lib/i18n/locales/fr/reader-tools.ts
-src/lib/i18n/locales/fr/settings-fill.ts
-src/lib/i18n/locales/fr/settings-refinements.ts
-src/lib/i18n/locales/fr/settings.ts
-src/lib/i18n/locales/fr/smart-picture.ts
-src/lib/i18n/locales/fr/sports-api.ts
-src/lib/i18n/locales/fr/sports-consent.ts
-src/lib/i18n/locales/fr/sports-hub.ts
-src/lib/i18n/locales/fr/subtitles.ts
-src/lib/i18n/locales/fr/sweep.ts
-src/lib/i18n/locales/fr/sync.ts
-src/lib/i18n/locales/fr/used.ts
-src/lib/i18n/locales/fr/warhammer-universe.ts
-src/lib/i18n/locales/fr/wired.ts
-src/lib/i18n/locales/hi.ts
-src/lib/i18n/locales/hi/bp-sports.ts
-src/lib/i18n/locales/hi/cast-studio.ts
-src/lib/i18n/locales/hi/catalog-a-c.ts
-src/lib/i18n/locales/hi/catalog-d-f.ts
-src/lib/i18n/locales/hi/catalog-g-i.ts
-src/lib/i18n/locales/hi/catalog-j-l.ts
-src/lib/i18n/locales/hi/catalog-m-o.ts
-src/lib/i18n/locales/hi/catalog-p-r.ts
-src/lib/i18n/locales/hi/catalog-s-u.ts
-src/lib/i18n/locales/hi/catalog-symbols.ts
-src/lib/i18n/locales/hi/catalog-v-z.ts
-src/lib/i18n/locales/hi/coverage.ts
-src/lib/i18n/locales/hi/custom-artwork.ts
-src/lib/i18n/locales/hi/ebook-sources.ts
-src/lib/i18n/locales/hi/floating-player.ts
-src/lib/i18n/locales/hi/game-achievements.ts
-src/lib/i18n/locales/hi/game-archives.ts
-src/lib/i18n/locales/hi/game-backups.ts
-src/lib/i18n/locales/hi/game-companion.ts
-src/lib/i18n/locales/hi/game-detail-flow.ts
-src/lib/i18n/locales/hi/game-discovery-picker.ts
-src/lib/i18n/locales/hi/game-dock.ts
-src/lib/i18n/locales/hi/game-download-center.ts
-src/lib/i18n/locales/hi/game-hack-discovery.ts
-src/lib/i18n/locales/hi/game-hub.ts
-src/lib/i18n/locales/hi/game-league.ts
-src/lib/i18n/locales/hi/game-library-links.ts
-src/lib/i18n/locales/hi/game-library-management.ts
-src/lib/i18n/locales/hi/game-metadata-matching.ts
-src/lib/i18n/locales/hi/game-minecraft.ts
-src/lib/i18n/locales/hi/game-mod-updates.ts
-src/lib/i18n/locales/hi/game-notes.ts
-src/lib/i18n/locales/hi/game-playtime.ts
-src/lib/i18n/locales/hi/game-pokemon-ui.ts
-src/lib/i18n/locales/hi/game-recommendations.ts
-src/lib/i18n/locales/hi/game-retro.ts
-src/lib/i18n/locales/hi/game-roms.ts
-src/lib/i18n/locales/hi/game-search.ts
-src/lib/i18n/locales/hi/game-setup.ts
-src/lib/i18n/locales/hi/game-sims.ts
-src/lib/i18n/locales/hi/game-source-alerts.ts
-src/lib/i18n/locales/hi/game-source-discovery.ts
-src/lib/i18n/locales/hi/game-stardew.ts
-src/lib/i18n/locales/hi/game-steam-shortcuts.ts
-src/lib/i18n/locales/hi/game-store-search.ts
-src/lib/i18n/locales/hi/game-unified-library.ts
-src/lib/i18n/locales/hi/game-valorant.ts
-src/lib/i18n/locales/hi/game-wow.ts
-src/lib/i18n/locales/hi/music-cast.ts
-src/lib/i18n/locales/hi/music-legal.ts
-src/lib/i18n/locales/hi/music-listening-lab.ts
-src/lib/i18n/locales/hi/music-queue.ts
-src/lib/i18n/locales/hi/music-spotify-library.ts
-src/lib/i18n/locales/hi/music.ts
-src/lib/i18n/locales/hi/picker-modern.ts
-src/lib/i18n/locales/hi/plugins.ts
-src/lib/i18n/locales/hi/reader-tools.ts
-src/lib/i18n/locales/hi/settings-refinements.ts
-src/lib/i18n/locales/hi/smart-picture.ts
-src/lib/i18n/locales/hi/sports-api.ts
-src/lib/i18n/locales/hi/sports-consent.ts
-src/lib/i18n/locales/hi/sports-hub.ts
-src/lib/i18n/locales/hi/subtitles.ts
-src/lib/i18n/locales/hi/warhammer-universe.ts
-src/lib/i18n/locales/id.ts
-src/lib/i18n/locales/id/audit.ts
-src/lib/i18n/locales/id/bp-sports.ts
-src/lib/i18n/locales/id/cast-studio.ts
-src/lib/i18n/locales/id/catalog-01.ts
-src/lib/i18n/locales/id/catalog-02.ts
-src/lib/i18n/locales/id/catalog-03.ts
-src/lib/i18n/locales/id/catalog-04.ts
-src/lib/i18n/locales/id/catalog-05.ts
-src/lib/i18n/locales/id/catalog-06.ts
-src/lib/i18n/locales/id/catalog-07.ts
-src/lib/i18n/locales/id/catalog-08.ts
-src/lib/i18n/locales/id/catalog-09.ts
-src/lib/i18n/locales/id/catalog-10.ts
-src/lib/i18n/locales/id/catalog-11.ts
-src/lib/i18n/locales/id/catalog-12.ts
-src/lib/i18n/locales/id/catalog-13.ts
-src/lib/i18n/locales/id/coverage.ts
-src/lib/i18n/locales/id/custom-artwork.ts
-src/lib/i18n/locales/id/ebook-sources.ts
-src/lib/i18n/locales/id/floating-player.ts
-src/lib/i18n/locales/id/game-achievements.ts
-src/lib/i18n/locales/id/game-archives.ts
-src/lib/i18n/locales/id/game-backups.ts
-src/lib/i18n/locales/id/game-companion.ts
-src/lib/i18n/locales/id/game-detail-flow.ts
-src/lib/i18n/locales/id/game-discovery-picker.ts
-src/lib/i18n/locales/id/game-dock.ts
-src/lib/i18n/locales/id/game-download-center.ts
-src/lib/i18n/locales/id/game-hack-discovery.ts
-src/lib/i18n/locales/id/game-hub.ts
-src/lib/i18n/locales/id/game-league.ts
-src/lib/i18n/locales/id/game-library-management.ts
-src/lib/i18n/locales/id/game-metadata-matching.ts
-src/lib/i18n/locales/id/game-minecraft.ts
-src/lib/i18n/locales/id/game-mod-updates.ts
-src/lib/i18n/locales/id/game-notes.ts
-src/lib/i18n/locales/id/game-playtime.ts
-src/lib/i18n/locales/id/game-pokemon-ui.ts
-src/lib/i18n/locales/id/game-retro.ts
-src/lib/i18n/locales/id/game-search.ts
-src/lib/i18n/locales/id/game-setup.ts
-src/lib/i18n/locales/id/game-sims.ts
-src/lib/i18n/locales/id/game-source-alerts.ts
-src/lib/i18n/locales/id/game-source-discovery.ts
-src/lib/i18n/locales/id/game-stardew.ts
-src/lib/i18n/locales/id/game-steam-shortcuts.ts
-src/lib/i18n/locales/id/game-store-search.ts
-src/lib/i18n/locales/id/game-unified-library.ts
-src/lib/i18n/locales/id/game-valorant.ts
-src/lib/i18n/locales/id/game-wow.ts
-src/lib/i18n/locales/id/identity-audit.ts
-src/lib/i18n/locales/id/music-cast.ts
-src/lib/i18n/locales/id/music-legal.ts
-src/lib/i18n/locales/id/music-listening-lab.ts
-src/lib/i18n/locales/id/music-queue.ts
-src/lib/i18n/locales/id/music-spotify-library.ts
-src/lib/i18n/locales/id/music.ts
-src/lib/i18n/locales/id/picker-modern.ts
-src/lib/i18n/locales/id/plugins.ts
-src/lib/i18n/locales/id/reader-tools.ts
-src/lib/i18n/locales/id/settings-refinements.ts
-src/lib/i18n/locales/id/smart-picture.ts
-src/lib/i18n/locales/id/sports-api.ts
-src/lib/i18n/locales/id/sports-consent.ts
-src/lib/i18n/locales/id/sports-hub.ts
-src/lib/i18n/locales/id/subtitles.ts
-src/lib/i18n/locales/id/warhammer-universe.ts
-src/lib/i18n/locales/it.ts
-src/lib/i18n/locales/it/bp-sports.ts
-src/lib/i18n/locales/it/cast-studio.ts
-src/lib/i18n/locales/it/catalog-01.ts
-src/lib/i18n/locales/it/catalog-02.ts
-src/lib/i18n/locales/it/catalog-03.ts
-src/lib/i18n/locales/it/catalog-04.ts
-src/lib/i18n/locales/it/catalog-05.ts
-src/lib/i18n/locales/it/catalog-06.ts
-src/lib/i18n/locales/it/catalog-07.ts
-src/lib/i18n/locales/it/catalog-08.ts
-src/lib/i18n/locales/it/catalog-09.ts
-src/lib/i18n/locales/it/catalog-10.ts
-src/lib/i18n/locales/it/catalog-11.ts
-src/lib/i18n/locales/it/catalog-12.ts
-src/lib/i18n/locales/it/coverage.ts
-src/lib/i18n/locales/it/custom-artwork.ts
-src/lib/i18n/locales/it/ebook-sources.ts
-src/lib/i18n/locales/it/floating-player.ts
-src/lib/i18n/locales/it/game-achievements.ts
-src/lib/i18n/locales/it/game-archives.ts
-src/lib/i18n/locales/it/game-backups.ts
-src/lib/i18n/locales/it/game-detail-flow.ts
-src/lib/i18n/locales/it/game-discovery-picker.ts
-src/lib/i18n/locales/it/game-dock.ts
-src/lib/i18n/locales/it/game-download-center.ts
-src/lib/i18n/locales/it/game-hack-discovery.ts
-src/lib/i18n/locales/it/game-hub.ts
-src/lib/i18n/locales/it/game-league.ts
-src/lib/i18n/locales/it/game-library-management.ts
-src/lib/i18n/locales/it/game-metadata-matching.ts
-src/lib/i18n/locales/it/game-minecraft.ts
-src/lib/i18n/locales/it/game-mod-updates.ts
-src/lib/i18n/locales/it/game-notes.ts
-src/lib/i18n/locales/it/game-playtime.ts
-src/lib/i18n/locales/it/game-pokemon-ui.ts
-src/lib/i18n/locales/it/game-retro.ts
-src/lib/i18n/locales/it/game-search.ts
-src/lib/i18n/locales/it/game-setup.ts
-src/lib/i18n/locales/it/game-sims.ts
-src/lib/i18n/locales/it/game-source-alerts.ts
-src/lib/i18n/locales/it/game-source-discovery.ts
-src/lib/i18n/locales/it/game-stardew.ts
-src/lib/i18n/locales/it/game-steam-shortcuts.ts
-src/lib/i18n/locales/it/game-store-search.ts
-src/lib/i18n/locales/it/game-unified-library.ts
-src/lib/i18n/locales/it/game-valorant.ts
-src/lib/i18n/locales/it/game-wow.ts
-src/lib/i18n/locales/it/music-cast.ts
-src/lib/i18n/locales/it/music-legal.ts
-src/lib/i18n/locales/it/music-listening-lab.ts
-src/lib/i18n/locales/it/music-queue.ts
-src/lib/i18n/locales/it/music-spotify-library.ts
-src/lib/i18n/locales/it/music.ts
-src/lib/i18n/locales/it/picker-modern.ts
-src/lib/i18n/locales/it/plugins.ts
-src/lib/i18n/locales/it/reader-tools.ts
-src/lib/i18n/locales/it/settings-refinements.ts
-src/lib/i18n/locales/it/smart-picture.ts
-src/lib/i18n/locales/it/sports-api.ts
-src/lib/i18n/locales/it/sports-consent.ts
-src/lib/i18n/locales/it/sports-hub.ts
-src/lib/i18n/locales/it/subtitles.ts
-src/lib/i18n/locales/it/warhammer-universe.ts
-src/lib/i18n/locales/ja.ts
-src/lib/i18n/locales/ja/addons.ts
-src/lib/i18n/locales/ja/app-fill.ts
-src/lib/i18n/locales/ja/bp-sources.ts
-src/lib/i18n/locales/ja/bp-sports.ts
-src/lib/i18n/locales/ja/cast-studio.ts
-src/lib/i18n/locales/ja/chrome.ts
-src/lib/i18n/locales/ja/controllers.ts
-src/lib/i18n/locales/ja/coverage.ts
-src/lib/i18n/locales/ja/custom-artwork.ts
-src/lib/i18n/locales/ja/downloads.ts
-src/lib/i18n/locales/ja/ebook-sources.ts
-src/lib/i18n/locales/ja/extra.ts
-src/lib/i18n/locales/ja/floating-player.ts
-src/lib/i18n/locales/ja/game-achievements.ts
-src/lib/i18n/locales/ja/game-archives.ts
-src/lib/i18n/locales/ja/game-backups.ts
-src/lib/i18n/locales/ja/game-companion.ts
-src/lib/i18n/locales/ja/game-detail-flow.ts
-src/lib/i18n/locales/ja/game-discovery-picker.ts
-src/lib/i18n/locales/ja/game-dock.ts
-src/lib/i18n/locales/ja/game-download-center.ts
-src/lib/i18n/locales/ja/game-hack-discovery.ts
-src/lib/i18n/locales/ja/game-hub.ts
-src/lib/i18n/locales/ja/game-league.ts
-src/lib/i18n/locales/ja/game-library-links.ts
-src/lib/i18n/locales/ja/game-library-management.ts
-src/lib/i18n/locales/ja/game-minecraft.ts
-src/lib/i18n/locales/ja/game-mod-updates.ts
-src/lib/i18n/locales/ja/game-notes.ts
-src/lib/i18n/locales/ja/game-playtime.ts
-src/lib/i18n/locales/ja/game-pokemon-ui.ts
-src/lib/i18n/locales/ja/game-pokemon.ts
-src/lib/i18n/locales/ja/game-recommendations.ts
-src/lib/i18n/locales/ja/game-retro.ts
-src/lib/i18n/locales/ja/game-roms.ts
-src/lib/i18n/locales/ja/game-search.ts
-src/lib/i18n/locales/ja/game-setup.ts
-src/lib/i18n/locales/ja/game-sims.ts
-src/lib/i18n/locales/ja/game-source-alerts.ts
-src/lib/i18n/locales/ja/game-source-discovery.ts
-src/lib/i18n/locales/ja/game-stardew.ts
-src/lib/i18n/locales/ja/game-steam-shortcuts.ts
-src/lib/i18n/locales/ja/game-store-search.ts
-src/lib/i18n/locales/ja/game-unified-library.ts
-src/lib/i18n/locales/ja/game-valorant.ts
-src/lib/i18n/locales/ja/game-wow.ts
-src/lib/i18n/locales/ja/gap.ts
-src/lib/i18n/locales/ja/library.ts
-src/lib/i18n/locales/ja/lists.ts
-src/lib/i18n/locales/ja/live.ts
-src/lib/i18n/locales/ja/manga.ts
-src/lib/i18n/locales/ja/misc.ts
-src/lib/i18n/locales/ja/music-cast.ts
-src/lib/i18n/locales/ja/music-legal.ts
-src/lib/i18n/locales/ja/music-listening-lab.ts
-src/lib/i18n/locales/ja/music-queue.ts
-src/lib/i18n/locales/ja/music-spotify-library.ts
-src/lib/i18n/locales/ja/music.ts
-src/lib/i18n/locales/ja/picker-modern.ts
-src/lib/i18n/locales/ja/player.ts
-src/lib/i18n/locales/ja/plugins.ts
-src/lib/i18n/locales/ja/plurals.ts
-src/lib/i18n/locales/ja/profile-fill.ts
-src/lib/i18n/locales/ja/reader-tools.ts
-src/lib/i18n/locales/ja/settings-fill.ts
-src/lib/i18n/locales/ja/settings-refinements.ts
-src/lib/i18n/locales/ja/settings.ts
-src/lib/i18n/locales/ja/smart-picture.ts
-src/lib/i18n/locales/ja/sports-api.ts
-src/lib/i18n/locales/ja/sports-consent.ts
-src/lib/i18n/locales/ja/sports-hub.ts
-src/lib/i18n/locales/ja/subtitles.ts
-src/lib/i18n/locales/ja/sweep.ts
-src/lib/i18n/locales/ja/sync.ts
-src/lib/i18n/locales/ja/used.ts
-src/lib/i18n/locales/ja/warhammer-universe.ts
-src/lib/i18n/locales/ja/wired.ts
-src/lib/i18n/locales/ko.ts
-src/lib/i18n/locales/ko/bp-sports.ts
-src/lib/i18n/locales/ko/cast-studio.ts
-src/lib/i18n/locales/ko/catalog-01.ts
-src/lib/i18n/locales/ko/catalog-02.ts
-src/lib/i18n/locales/ko/catalog-03.ts
-src/lib/i18n/locales/ko/catalog-04.ts
-src/lib/i18n/locales/ko/catalog-05.ts
-src/lib/i18n/locales/ko/catalog-06.ts
-src/lib/i18n/locales/ko/catalog-07.ts
-src/lib/i18n/locales/ko/catalog-08.ts
-src/lib/i18n/locales/ko/catalog-09.ts
-src/lib/i18n/locales/ko/catalog-10.ts
-src/lib/i18n/locales/ko/catalog-11.ts
-src/lib/i18n/locales/ko/catalog-12.ts
-src/lib/i18n/locales/ko/catalog-13.ts
-src/lib/i18n/locales/ko/coverage.ts
-src/lib/i18n/locales/ko/current-tail.ts
-src/lib/i18n/locales/ko/custom-artwork.ts
-src/lib/i18n/locales/ko/ebook-sources.ts
-src/lib/i18n/locales/ko/floating-player.ts
-src/lib/i18n/locales/ko/game-achievements.ts
-src/lib/i18n/locales/ko/game-archives.ts
-src/lib/i18n/locales/ko/game-backups.ts
-src/lib/i18n/locales/ko/game-companion.ts
-src/lib/i18n/locales/ko/game-detail-flow.ts
-src/lib/i18n/locales/ko/game-discovery-picker.ts
-src/lib/i18n/locales/ko/game-dock.ts
-src/lib/i18n/locales/ko/game-download-center.ts
-src/lib/i18n/locales/ko/game-hack-discovery.ts
-src/lib/i18n/locales/ko/game-hub.ts
-src/lib/i18n/locales/ko/game-league.ts
-src/lib/i18n/locales/ko/game-library-links.ts
-src/lib/i18n/locales/ko/game-library-management.ts
-src/lib/i18n/locales/ko/game-minecraft.ts
-src/lib/i18n/locales/ko/game-mod-updates.ts
-src/lib/i18n/locales/ko/game-notes.ts
-src/lib/i18n/locales/ko/game-playtime.ts
-src/lib/i18n/locales/ko/game-pokemon-ui.ts
-src/lib/i18n/locales/ko/game-recommendations.ts
-src/lib/i18n/locales/ko/game-retro.ts
-src/lib/i18n/locales/ko/game-roms.ts
-src/lib/i18n/locales/ko/game-search.ts
-src/lib/i18n/locales/ko/game-setup.ts
-src/lib/i18n/locales/ko/game-sims.ts
-src/lib/i18n/locales/ko/game-source-alerts.ts
-src/lib/i18n/locales/ko/game-source-discovery.ts
-src/lib/i18n/locales/ko/game-stardew.ts
-src/lib/i18n/locales/ko/game-steam-shortcuts.ts
-src/lib/i18n/locales/ko/game-store-search.ts
-src/lib/i18n/locales/ko/game-unified-library.ts
-src/lib/i18n/locales/ko/game-valorant.ts
-src/lib/i18n/locales/ko/game-wow.ts
-src/lib/i18n/locales/ko/music-cast.ts
-src/lib/i18n/locales/ko/music-legal.ts
-src/lib/i18n/locales/ko/music-listening-lab.ts
-src/lib/i18n/locales/ko/music-queue.ts
-src/lib/i18n/locales/ko/music-spotify-library.ts
-src/lib/i18n/locales/ko/music.ts
-src/lib/i18n/locales/ko/picker-modern.ts
-src/lib/i18n/locales/ko/plugins.ts
-src/lib/i18n/locales/ko/reader-tools.ts
-src/lib/i18n/locales/ko/settings-refinements.ts
-src/lib/i18n/locales/ko/smart-picture.ts
-src/lib/i18n/locales/ko/sports-api.ts
-src/lib/i18n/locales/ko/sports-consent.ts
-src/lib/i18n/locales/ko/sports-hub.ts
-src/lib/i18n/locales/ko/subtitles.ts
-src/lib/i18n/locales/ko/warhammer-universe.ts
-src/lib/i18n/locales/pl.ts
-src/lib/i18n/locales/pl/bp-sports.ts
-src/lib/i18n/locales/pl/cast-studio.ts
-src/lib/i18n/locales/pl/catalog-01.ts
-src/lib/i18n/locales/pl/catalog-02.ts
-src/lib/i18n/locales/pl/catalog-03.ts
-src/lib/i18n/locales/pl/catalog-04.ts
-src/lib/i18n/locales/pl/catalog-05.ts
-src/lib/i18n/locales/pl/catalog-06.ts
-src/lib/i18n/locales/pl/catalog-07.ts
-src/lib/i18n/locales/pl/catalog-08.ts
-src/lib/i18n/locales/pl/catalog-09.ts
-src/lib/i18n/locales/pl/catalog-10.ts
-src/lib/i18n/locales/pl/catalog-11.ts
-src/lib/i18n/locales/pl/catalog-12.ts
-src/lib/i18n/locales/pl/catalog-13.ts
-src/lib/i18n/locales/pl/catalog-14.ts
-src/lib/i18n/locales/pl/catalog-15.ts
-src/lib/i18n/locales/pl/catalog-16.ts
-src/lib/i18n/locales/pl/coverage.ts
-src/lib/i18n/locales/pl/custom-artwork.ts
-src/lib/i18n/locales/pl/ebook-sources.ts
-src/lib/i18n/locales/pl/floating-player.ts
-src/lib/i18n/locales/pl/game-achievements.ts
-src/lib/i18n/locales/pl/game-archives.ts
-src/lib/i18n/locales/pl/game-backups.ts
-src/lib/i18n/locales/pl/game-detail-flow.ts
-src/lib/i18n/locales/pl/game-discovery-picker.ts
-src/lib/i18n/locales/pl/game-dock.ts
-src/lib/i18n/locales/pl/game-download-center.ts
-src/lib/i18n/locales/pl/game-hack-discovery.ts
-src/lib/i18n/locales/pl/game-hub.ts
-src/lib/i18n/locales/pl/game-league.ts
-src/lib/i18n/locales/pl/game-library-management.ts
-src/lib/i18n/locales/pl/game-metadata-matching.ts
-src/lib/i18n/locales/pl/game-minecraft.ts
-src/lib/i18n/locales/pl/game-mod-updates.ts
-src/lib/i18n/locales/pl/game-notes.ts
-src/lib/i18n/locales/pl/game-playtime.ts
-src/lib/i18n/locales/pl/game-pokemon-ui.ts
-src/lib/i18n/locales/pl/game-recommendations.ts
-src/lib/i18n/locales/pl/game-retro.ts
-src/lib/i18n/locales/pl/game-search.ts
-src/lib/i18n/locales/pl/game-setup.ts
-src/lib/i18n/locales/pl/game-sims.ts
-src/lib/i18n/locales/pl/game-source-alerts.ts
-src/lib/i18n/locales/pl/game-source-discovery.ts
-src/lib/i18n/locales/pl/game-stardew.ts
-src/lib/i18n/locales/pl/game-steam-shortcuts.ts
-src/lib/i18n/locales/pl/game-store-search.ts
-src/lib/i18n/locales/pl/game-unified-library.ts
-src/lib/i18n/locales/pl/game-valorant.ts
-src/lib/i18n/locales/pl/game-wow.ts
-src/lib/i18n/locales/pl/music-cast.ts
-src/lib/i18n/locales/pl/music-legal.ts
-src/lib/i18n/locales/pl/music-listening-lab.ts
-src/lib/i18n/locales/pl/music-queue.ts
-src/lib/i18n/locales/pl/music-spotify-library.ts
-src/lib/i18n/locales/pl/music.ts
-src/lib/i18n/locales/pl/picker-modern.ts
-src/lib/i18n/locales/pl/plugins.ts
-src/lib/i18n/locales/pl/plurals.ts
-src/lib/i18n/locales/pl/reader-tools.ts
-src/lib/i18n/locales/pl/settings-refinements.ts
-src/lib/i18n/locales/pl/smart-picture.ts
-src/lib/i18n/locales/pl/sports-api.ts
-src/lib/i18n/locales/pl/sports-consent.ts
-src/lib/i18n/locales/pl/sports-hub.ts
-src/lib/i18n/locales/pl/subtitles.ts
-src/lib/i18n/locales/pl/warhammer-universe.ts
-src/lib/i18n/locales/pt.ts
-src/lib/i18n/locales/pt/addons.ts
-src/lib/i18n/locales/pt/app-fill.ts
-src/lib/i18n/locales/pt/bp-sources.ts
-src/lib/i18n/locales/pt/bp-sports.ts
-src/lib/i18n/locales/pt/cast-studio.ts
-src/lib/i18n/locales/pt/chrome.ts
-src/lib/i18n/locales/pt/controllers.ts
-src/lib/i18n/locales/pt/coverage.ts
-src/lib/i18n/locales/pt/custom-artwork.ts
-src/lib/i18n/locales/pt/downloads.ts
-src/lib/i18n/locales/pt/ebook-sources.ts
-src/lib/i18n/locales/pt/experimental-updates.ts
-src/lib/i18n/locales/pt/extra.ts
-src/lib/i18n/locales/pt/floating-player.ts
-src/lib/i18n/locales/pt/game-achievements.ts
-src/lib/i18n/locales/pt/game-archives.ts
-src/lib/i18n/locales/pt/game-backups.ts
-src/lib/i18n/locales/pt/game-detail-flow.ts
-src/lib/i18n/locales/pt/game-discovery-picker.ts
-src/lib/i18n/locales/pt/game-dock.ts
-src/lib/i18n/locales/pt/game-download-center.ts
-src/lib/i18n/locales/pt/game-hack-discovery.ts
-src/lib/i18n/locales/pt/game-hub.ts
-src/lib/i18n/locales/pt/game-league.ts
-src/lib/i18n/locales/pt/game-library-management.ts
-src/lib/i18n/locales/pt/game-metadata-matching.ts
-src/lib/i18n/locales/pt/game-minecraft.ts
-src/lib/i18n/locales/pt/game-mod-updates.ts
-src/lib/i18n/locales/pt/game-notes.ts
-src/lib/i18n/locales/pt/game-playtime.ts
-src/lib/i18n/locales/pt/game-pokemon-ui.ts
-src/lib/i18n/locales/pt/game-pokemon.ts
-src/lib/i18n/locales/pt/game-recommendations.ts
-src/lib/i18n/locales/pt/game-retro.ts
-src/lib/i18n/locales/pt/game-search.ts
-src/lib/i18n/locales/pt/game-setup.ts
-src/lib/i18n/locales/pt/game-sims.ts
-src/lib/i18n/locales/pt/game-source-alerts.ts
-src/lib/i18n/locales/pt/game-source-discovery.ts
-src/lib/i18n/locales/pt/game-stardew.ts
-src/lib/i18n/locales/pt/game-steam-shortcuts.ts
-src/lib/i18n/locales/pt/game-store-search.ts
-src/lib/i18n/locales/pt/game-unified-library.ts
-src/lib/i18n/locales/pt/game-valorant.ts
-src/lib/i18n/locales/pt/game-wow.ts
-src/lib/i18n/locales/pt/library.ts
-src/lib/i18n/locales/pt/lists.ts
-src/lib/i18n/locales/pt/live.ts
-src/lib/i18n/locales/pt/manga.ts
-src/lib/i18n/locales/pt/misc.ts
-src/lib/i18n/locales/pt/music-cast.ts
-src/lib/i18n/locales/pt/music-legal.ts
-src/lib/i18n/locales/pt/music-listening-lab.ts
-src/lib/i18n/locales/pt/music-queue.ts
-src/lib/i18n/locales/pt/music-spotify-library.ts
-src/lib/i18n/locales/pt/music.ts
-src/lib/i18n/locales/pt/picker-modern.ts
-src/lib/i18n/locales/pt/player.ts
-src/lib/i18n/locales/pt/plugins.ts
-src/lib/i18n/locales/pt/profile-fill.ts
-src/lib/i18n/locales/pt/reader-tools.ts
-src/lib/i18n/locales/pt/settings-fill.ts
-src/lib/i18n/locales/pt/settings-refinements.ts
-src/lib/i18n/locales/pt/settings.ts
-src/lib/i18n/locales/pt/smart-picture.ts
-src/lib/i18n/locales/pt/source-coverage.ts
-src/lib/i18n/locales/pt/sports-api.ts
-src/lib/i18n/locales/pt/sports-consent.ts
-src/lib/i18n/locales/pt/sports-hub.ts
-src/lib/i18n/locales/pt/subtitles.ts
-src/lib/i18n/locales/pt/sweep.ts
-src/lib/i18n/locales/pt/sync.ts
-src/lib/i18n/locales/pt/used.ts
-src/lib/i18n/locales/pt/warhammer-universe.ts
-src/lib/i18n/locales/pt/wired.ts
-src/lib/i18n/locales/pt/wiring-sweep-2.ts
-src/lib/i18n/locales/pt/wiring-sweep-3.ts
-src/lib/i18n/locales/pt/wiring-sweep-4.ts
-src/lib/i18n/locales/pt/wiring-sweep.ts
-src/lib/i18n/locales/ru.ts
-src/lib/i18n/locales/ru/addons.ts
-src/lib/i18n/locales/ru/app-fill.ts
-src/lib/i18n/locales/ru/bp-sources.ts
-src/lib/i18n/locales/ru/bp-sports.ts
-src/lib/i18n/locales/ru/cast-studio.ts
-src/lib/i18n/locales/ru/chrome.ts
-src/lib/i18n/locales/ru/controllers.ts
-src/lib/i18n/locales/ru/coverage.ts
-src/lib/i18n/locales/ru/custom-artwork.ts
-src/lib/i18n/locales/ru/downloads.ts
-src/lib/i18n/locales/ru/ebook-sources.ts
-src/lib/i18n/locales/ru/experimental-updates.ts
-src/lib/i18n/locales/ru/extra.ts
-src/lib/i18n/locales/ru/floating-player.ts
-src/lib/i18n/locales/ru/game-achievements.ts
-src/lib/i18n/locales/ru/game-archives.ts
-src/lib/i18n/locales/ru/game-backups.ts
-src/lib/i18n/locales/ru/game-detail-flow.ts
-src/lib/i18n/locales/ru/game-discovery-picker.ts
-src/lib/i18n/locales/ru/game-dock.ts
-src/lib/i18n/locales/ru/game-download-center.ts
-src/lib/i18n/locales/ru/game-hack-discovery.ts
-src/lib/i18n/locales/ru/game-hub.ts
-src/lib/i18n/locales/ru/game-league.ts
-src/lib/i18n/locales/ru/game-library-management.ts
-src/lib/i18n/locales/ru/game-metadata-matching.ts
+12      1       android-extension-compat/tools/kc.sh
+16      17      index-tv.html
+39      33      index.html
+-       -       public/favicon.png
+2       2       retro-player.html
+-       -       src-tauri/icons/128x128.png
+-       -       src-tauri/icons/128x128@2x.png
+-       -       src-tauri/icons/32x32.png
+-       -       src-tauri/icons/64x64.png
+-       -       src-tauri/icons/Square107x107Logo.png
+-       -       src-tauri/icons/Square142x142Logo.png
+-       -       src-tauri/icons/Square150x150Logo.png
+-       -       src-tauri/icons/Square284x284Logo.png
+-       -       src-tauri/icons/Square30x30Logo.png
+-       -       src-tauri/icons/Square310x310Logo.png
+-       -       src-tauri/icons/Square44x44Logo.png
+-       -       src-tauri/icons/Square71x71Logo.png
+-       -       src-tauri/icons/Square89x89Logo.png
+-       -       src-tauri/icons/StoreLogo.png
+-       -       src-tauri/icons/icon.icns
+-       -       src-tauri/icons/icon.ico
+-       -       src-tauri/icons/icon.png
+2       2       src-tauri/tauri.conf.json
+-       -       src/assets/harbor-logo-test.png
+5       74      src/assets/harbor-logo-test.svg
+7       22      src/assets/harbor-wordmark.svg
+-       -       src/assets/theme-previews/harbor.png
+2       2       src/chrome/cinematic-overlay.tsx
+3       10      src/chrome/dracula-sidebar.tsx
+3       3       src/chrome/forest-sidebar.tsx
+2       2       src/chrome/hybrid-menu-bar.tsx
+3       3       src/chrome/nord-sidebar.tsx
+2       2       src/chrome/royal-topbar.tsx
+20      43      src/chrome/sidebar.tsx
+2       9       src/chrome/siderail.tsx
+2       2       src/chrome/topbar.tsx
+2       2       src/chrome/topdock.tsx
+6       6       src/components/auth-modal.tsx
+8       5       src/components/boot-recovery.tsx
+1       1       src/components/context-menu/menu-brand-footer.tsx
+3       3       src/components/continue-card.tsx
+9       9       src/components/dropdown.tsx
+5       17      src/components/error-view.tsx
+1       1       src/components/featured-banner/side-panel.tsx
+4       2       src/components/featured-banner/stepper.tsx
+53      6       src/components/harbor-loader.tsx
+4       4       src/components/hero.tsx
+47      12      src/components/icons/harbor-mark.tsx
+1       1       src/components/modal-shell.tsx
+3       3       src/components/onboarding.tsx
+7       16      src/components/onboarding/splash-step.tsx
+6       18      src/components/onboarding/welcome-step.tsx
+4       4       src/components/player/buffering-indicator.tsx
+1       1       src/components/player/transport/seek-bar-visual.tsx
+4       6       src/components/screensaver/screensaver-clock.tsx
+78      54      src/index.css
+1       1       src/lib/settings/defaults.ts
+38      28      src/lib/theme.ts
+2       2       src/tray/tray-menu.tsx
+1       1       src/views/detail.tsx
+2       2       src/views/settings/theme-panel/font-grid.tsx
+1       1       src/views/settings/theme-panel/theme-studio/chrome-config.ts
+2       2       src/views/settings/theme-panel/theme-studio/studio-draft.ts
+1       1       tools/pokemon-engine/fixtures/obj/Debug/net10.0/Fixtures.AssemblyInfo.cs
+1       1       tools/pokemon-engine/fixtures/obj/Debug/net10.0/Fixtures.AssemblyInfoInputs.cache
+1       1       tray.html

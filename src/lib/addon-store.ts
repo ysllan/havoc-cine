@@ -10,13 +10,13 @@ import {
   saveDisplayOrder,
 } from "./addons-store/reorder";
 
-const PROFILES_KEY = "harbor.profiles.v1";
+const PROFILES_KEY = "havoc.profiles.v1";
 
-const STORAGE_KEY_PREFIX = "harbor.installed-addons.";
-const LEGACY_STORAGE_KEY = "harbor.installed-addons";
-const SEEDED_KEY = "harbor.addons.seeded.v1";
-const DISABLED_KEY_PREFIX = "harbor.addons.disabled.";
-const LEGACY_DISABLED_KEY = "harbor.addons.disabled";
+const STORAGE_KEY_PREFIX = "havoc.installed-addons.";
+const LEGACY_STORAGE_KEY = "havoc.installed-addons";
+const SEEDED_KEY = "havoc.addons.seeded.v1";
+const DISABLED_KEY_PREFIX = "havoc.addons.disabled.";
+const LEGACY_DISABLED_KEY = "havoc.addons.disabled";
 
 const DEFAULT_ADDONS: Array<{ id: string; transportUrl: string }> = [];
 
@@ -24,8 +24,8 @@ function isNuvioProviderActive(): boolean {
   try {
     return (
       typeof localStorage !== "undefined" &&
-      (localStorage.getItem("harbor.account-provider") === "nuvio" ||
-        localStorage.getItem("harbor.settings.shared")?.includes('"accountProvider":"nuvio"') ===
+      (localStorage.getItem("havoc.account-provider") === "nuvio" ||
+        localStorage.getItem("havoc.settings.shared")?.includes('"accountProvider":"nuvio"') ===
           true)
     );
   } catch {
@@ -36,7 +36,7 @@ function isNuvioProviderActive(): boolean {
 function getNuvioSlot(): number {
   try {
     const raw =
-      localStorage.getItem("harbor.nuvio.state.v1") || localStorage.getItem("harbor.nuvio.state");
+      localStorage.getItem("havoc.nuvio.state.v1") || localStorage.getItem("havoc.nuvio.state");
     if (raw) {
       const idx = JSON.parse(raw)?.activeProfileIndex;
       if (typeof idx === "number" && idx >= 1 && idx <= 6) return idx;
@@ -494,7 +494,7 @@ export async function installAddon(id: string, transportUrl: string): Promise<Ad
       await import("@/lib/nuvio/nuvio-sync");
     const slot = resolveEffectiveNuvioAddonSlot();
     await addAddonToNuvio(slot, { url: transportUrl, name: manifest.name || canonicalId });
-    window.dispatchEvent(new CustomEvent("harbor:nuvio-addons-changed"));
+    window.dispatchEvent(new CustomEvent("havoc:nuvio-addons-changed"));
   } else {
     await pushToStremio(addon, "install", replacedUrls);
   }
@@ -540,7 +540,7 @@ export async function installFromUrl(
       await import("@/lib/nuvio/nuvio-sync");
     const slot = resolveEffectiveNuvioAddonSlot();
     synced = await addAddonToNuvio(slot, { url: parsed.url, name: manifest.name || id });
-    window.dispatchEvent(new CustomEvent("harbor:nuvio-addons-changed"));
+    window.dispatchEvent(new CustomEvent("havoc:nuvio-addons-changed"));
   } else {
     synced = await pushToStremio(addon, "install", replacedUrls);
   }
@@ -568,7 +568,7 @@ export async function uninstallAddon(id: string, transportUrl?: string): Promise
         await import("@/lib/nuvio/nuvio-sync");
       const slot = resolveEffectiveNuvioAddonSlot();
       await deleteAddonFromNuvio(slot, targetUrl);
-      window.dispatchEvent(new CustomEvent("harbor:nuvio-addons-changed"));
+      window.dispatchEvent(new CustomEvent("havoc:nuvio-addons-changed"));
     }
   } else {
     const authKey = readAuthKey();

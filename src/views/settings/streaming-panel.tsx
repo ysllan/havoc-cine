@@ -19,11 +19,11 @@ import { ORIGINAL_AUDIO_LANG } from "@/lib/player/audio-language";
 import { ServiceLogo } from "@/components/service-logo";
 import { SERVICES } from "@/lib/providers/streaming";
 import {
-  cometKeyFromUrl,
   installAddon,
   isInstalled,
   transportUrlFor,
   uninstallAddon,
+  cometKeyFromUrl,
 } from "@/lib/addon-store";
 import { openUrl } from "@/lib/window";
 import { useT } from "@/lib/i18n";
@@ -177,7 +177,7 @@ export function ManualAddonCard({
 }) {
   const t = useT();
   const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-  const localId = `harbor-manual-${slug}`;
+  const localId = `havoc-manual-${slug}`;
   const [installedId, setInstalledId] = useState<string | null>(() => {
     const fromAlias = transportUrlFor(localId) ? localId : null;
     return fromAlias;

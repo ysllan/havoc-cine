@@ -89,9 +89,9 @@ export async function searchNetEase(
 /** Manual recording approval for the experiment; not a global artist alias. */
 export type ReviewedRecording = {
   id: number;
-  harborTitle: string;
-  harborArtist: string;
-  harborAlbum: string;
+  havocTitle: string;
+  havocArtist: string;
+  havocAlbum: string;
   providerTitle: string;
   providerArtist: string;
   providerAlbum: string;
@@ -113,9 +113,9 @@ export function matchesReviewedRecording(
     !!norm(candidate.title) &&
     !!norm(candidate.artist) &&
     !!norm(candidate.album) &&
-    norm(track.title) === norm(reviewed.harborTitle) &&
-    norm(track.artist) === norm(reviewed.harborArtist) &&
-    norm(track.album ?? "") === norm(reviewed.harborAlbum) &&
+    norm(track.title) === norm(reviewed.havocTitle) &&
+    norm(track.artist) === norm(reviewed.havocArtist) &&
+    norm(track.album ?? "") === norm(reviewed.havocAlbum) &&
     norm(candidate.title) === norm(reviewed.providerTitle) &&
     norm(candidate.artist) === norm(reviewed.providerArtist) &&
     norm(candidate.album) === norm(reviewed.providerAlbum) &&
@@ -222,9 +222,9 @@ export async function loadReviewedNetEaseLyrics(
  * Both provider IDs and full release metadata were verified in the prototype. */
 const MY_STAR: ReviewedRecording = {
   id: 2077790381,
-  harborTitle: "My Star",
-  harborArtist: "Masayoshi Soken",
-  harborAlbum: "FINAL FANTASY XVI Original Soundtrack",
+  havocTitle: "My Star",
+  havocArtist: "Masayoshi Soken",
+  havocAlbum: "FINAL FANTASY XVI Original Soundtrack",
   providerTitle: "My Star",
   providerArtist: "Amanda Achen-Keenan",
   providerAlbum: "FINAL FANTASY XVI Original Soundtrack Ultimate Edition [Limited Edition]",
@@ -235,12 +235,12 @@ function reviewedTrack(track: MusicTrack): MusicTrack | null {
   if (
     !["spotify:track:76Nqs1GHACm5O7Yue6Bb2y", "F7-bBVIKCnE"].includes(id) ||
     norm(track.title) !== "my star" ||
-    norm(track.album ?? "") !== norm(MY_STAR.harborAlbum) ||
+    norm(track.album ?? "") !== norm(MY_STAR.havocAlbum) ||
     !["masayoshi soken", "\u7956\u5805 \u6b63\u6176"].includes(norm(artist)) ||
     Math.abs(track.durationSeconds - 289) > 2
   )
     return null;
-  return { ...track, artist: MY_STAR.harborArtist };
+  return { ...track, artist: MY_STAR.havocArtist };
 }
 const versions =
   /\b(?:live|remix|acoustic|instrumental|karaoke|cover|edit|remaster(?:ed)?|version|slowed|sped\s*up|nightcore|demo|reprise)\b/i;

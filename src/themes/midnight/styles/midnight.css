@@ -93,7 +93,7 @@
 }
 
 /* The account trigger closes the glass and wears a profile ring drawn two pixels outside its
-   own box, so the avatar plus ring is a 40px disc. The slot keeps the size Harbor gave it and
+   own box, so the avatar plus ring is a 40px disc. The slot keeps the size Havoc Cine gave it and
    the disc rides the scale its state asks for, so the ring never touches the glass. */
 [data-theme-layout="midnight"] .midnight-account-slot {
   display: flex;
@@ -164,7 +164,7 @@
      the same pixels. */
   flex-shrink: 0;
   border-radius: 9999px;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
   user-select: none;
   color: var(--color-ink-muted);
   transition:
@@ -542,7 +542,7 @@
     border-color 150ms ease,
     transform 100ms ease;
   user-select: none;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
 }
 
 [data-theme-layout="midnight"] .midnight-account-tile:hover,
@@ -674,7 +674,7 @@
 /* 2. Games library sidebar offset below the 80px Midnight top-dock band */
 [data-games-layout="midnight"] .games-library-sidebar {
   margin-block-start: 80px;
-  height: calc(100% - 80px - var(--harbor-dock-gap, 0px));
+  height: calc(100% - 80px - var(--havoc-dock-gap, 0px));
 }
 
 /* ==========================================================================
@@ -1152,7 +1152,7 @@
   font-weight: 600;
   color: #07090c;
   background-color: var(--color-ink);
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
   transition:
     transform 150ms cubic-bezier(0.25, 1, 0.5, 1),
     filter 150ms ease;
@@ -1196,13 +1196,13 @@
     [data-midnight-hero="billboard"]
   )
   [data-scroll-anchor="hero"]
-  .harbor-hero-stage {
+  .havoc-hero-stage {
   --midnight-hero-inset: 2px;
   border-radius: var(--midnight-hero-r);
 }
 
 /* --- Refined: the stock card, held by a hairline instead of a hard edge ---------------------- */
-[data-midnight-hero="refined"] [data-scroll-anchor="hero"] .harbor-hero-stage {
+[data-midnight-hero="refined"] [data-scroll-anchor="hero"] .havoc-hero-stage {
   --midnight-hero-r: 1.15rem;
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.06),
@@ -1210,10 +1210,10 @@
 }
 
 /* The artwork keeps a hair inside the frame, so the hairline reads as an edge and not a border. */
-[data-midnight-hero="refined"] [data-scroll-anchor="hero"] .harbor-hero-stage > img.object-cover,
+[data-midnight-hero="refined"] [data-scroll-anchor="hero"] .havoc-hero-stage > img.object-cover,
 [data-midnight-hero="refined"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-stage
+  .havoc-hero-stage
   > .pointer-events-none.overflow-hidden {
   border-radius: calc(var(--midnight-hero-r) - var(--midnight-hero-inset));
 }
@@ -1221,24 +1221,24 @@
 /* A floor that climbs higher than Harbour's own, so the buttons never stand on raw artwork. */
 [data-midnight-hero="refined"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-stage
+  .havoc-hero-stage
   > [class*="bg-gradient-to-t"] {
   height: 54%;
   opacity: 0.94;
 }
 
 /* --- Split: the artwork becomes a panel, the writing gets a surface -------------------------- */
-[data-midnight-hero="split"] [data-scroll-anchor="hero"] .harbor-hero-stage {
+[data-midnight-hero="split"] [data-scroll-anchor="hero"] .havoc-hero-stage {
   --midnight-hero-r: 1.4rem;
   --midnight-hero-inset: 14px;
   --midnight-hero-split: 54%;
   background-color: var(--color-surface);
 }
 
-[data-midnight-hero="split"] [data-scroll-anchor="hero"] .harbor-hero-stage > img.object-cover,
+[data-midnight-hero="split"] [data-scroll-anchor="hero"] .havoc-hero-stage > img.object-cover,
 [data-midnight-hero="split"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-stage
+  .havoc-hero-stage
   > .pointer-events-none.overflow-hidden {
   inset-block: var(--midnight-hero-inset);
   inset-inline-start: var(--midnight-hero-inset);
@@ -1251,44 +1251,44 @@
 /* No scrim runs over a panel of its own, and the writing no longer stands on the artwork. */
 [data-midnight-hero="split"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-stage
+  .havoc-hero-stage
   > [class*="bg-gradient-to-r"],
 [data-midnight-hero="split"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-stage
+  .havoc-hero-stage
   > [class*="bg-gradient-to-t"] {
   display: none;
 }
 
-[data-midnight-hero="split"] [data-scroll-anchor="hero"] .harbor-hero-content {
+[data-midnight-hero="split"] [data-scroll-anchor="hero"] .havoc-hero-content {
   justify-content: center;
   padding-block: 2.2rem;
   padding-inline-start: calc(var(--midnight-hero-split) + 1.5rem);
   padding-inline-end: 2.4rem;
 }
 
-[data-midnight-hero="split"] [data-scroll-anchor="hero"] .harbor-hero-content > div {
+[data-midnight-hero="split"] [data-scroll-anchor="hero"] .havoc-hero-content > div {
   max-width: 30rem;
 }
 
-[data-midnight-hero="split"] [data-scroll-anchor="hero"] .harbor-hero-content h2 {
+[data-midnight-hero="split"] [data-scroll-anchor="hero"] .havoc-hero-content h2 {
   font-size: clamp(2rem, 3vw, 2.9rem);
 }
 
 /* A wordmark that fits the column instead of the old card's whole width. */
 [data-midnight-hero="split"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-content
+  .havoc-hero-content
   img[class*="object-contain"] {
   max-height: 92px;
 }
 
 /* Narrow boards cannot hold two columns, so the split folds back into the card it came from. */
 @media (max-width: 900px) {
-  [data-midnight-hero="split"] [data-scroll-anchor="hero"] .harbor-hero-stage > img.object-cover,
+  [data-midnight-hero="split"] [data-scroll-anchor="hero"] .havoc-hero-stage > img.object-cover,
   [data-midnight-hero="split"]
     [data-scroll-anchor="hero"]
-    .harbor-hero-stage
+    .havoc-hero-stage
     > .pointer-events-none.overflow-hidden {
     inset: var(--midnight-hero-inset);
     width: calc(100% - (var(--midnight-hero-inset) * 2));
@@ -1296,35 +1296,35 @@
   }
   [data-midnight-hero="split"]
     [data-scroll-anchor="hero"]
-    .harbor-hero-stage
+    .havoc-hero-stage
     > [class*="bg-gradient-to-r"],
   [data-midnight-hero="split"]
     [data-scroll-anchor="hero"]
-    .harbor-hero-stage
+    .havoc-hero-stage
     > [class*="bg-gradient-to-t"] {
     display: block;
   }
-  [data-midnight-hero="split"] [data-scroll-anchor="hero"] .harbor-hero-content {
+  [data-midnight-hero="split"] [data-scroll-anchor="hero"] .havoc-hero-content {
     padding-inline: 2rem;
   }
 }
 
 /* --- Cinema: the frame centres itself and the writing sits at its feet ---------------------- */
-[data-midnight-hero="cinema"] [data-scroll-anchor="hero"] .harbor-hero-stage {
+[data-midnight-hero="cinema"] [data-scroll-anchor="hero"] .havoc-hero-stage {
   --midnight-hero-r: 1.1rem;
 }
 
 /* A centred frame has no side to darken, so the side scrim leaves and the floor takes over. */
 [data-midnight-hero="cinema"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-stage
+  .havoc-hero-stage
   > [class*="bg-gradient-to-r"] {
   display: none;
 }
 
 [data-midnight-hero="cinema"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-stage
+  .havoc-hero-stage
   > [class*="bg-gradient-to-t"] {
   height: 68%;
   background-image: linear-gradient(
@@ -1335,14 +1335,14 @@
   );
 }
 
-[data-midnight-hero="cinema"] [data-scroll-anchor="hero"] .harbor-hero-content {
+[data-midnight-hero="cinema"] [data-scroll-anchor="hero"] .havoc-hero-content {
   align-items: center;
   justify-content: flex-end;
   text-align: center;
   padding-bottom: 4.4rem;
 }
 
-[data-midnight-hero="cinema"] [data-scroll-anchor="hero"] .harbor-hero-content > div {
+[data-midnight-hero="cinema"] [data-scroll-anchor="hero"] .havoc-hero-content > div {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1350,14 +1350,14 @@
   margin-inline: auto;
 }
 
-[data-midnight-hero="cinema"] [data-scroll-anchor="hero"] .harbor-hero-content > div > div {
+[data-midnight-hero="cinema"] [data-scroll-anchor="hero"] .havoc-hero-content > div > div {
   justify-content: center;
 }
 
 /* The trending pill carries its own self-start; in a centred frame it belongs in the middle. */
 [data-midnight-hero="cinema"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-content
+  .havoc-hero-content
   > div
   > div[class*="group/rank"] {
   align-self: center;
@@ -1365,23 +1365,23 @@
 
 [data-midnight-hero="cinema"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-content
+  .havoc-hero-content
   img[class*="object-contain"] {
   object-position: center;
 }
 
-[data-midnight-hero="cinema"] [data-scroll-anchor="hero"] .harbor-hero-content > div > p {
+[data-midnight-hero="cinema"] [data-scroll-anchor="hero"] .havoc-hero-content > div > p {
   margin-inline: auto;
 }
 
 /* --- Island: the card floats, and the writing rides a plate of the nav's own glass ---------- */
 /* Harbour asks for full-bleed with negative margins; an island is the opposite gesture, so the
    board's own margins are put back and the card is drawn inside them. */
-[data-midnight-hero="island"] [data-scroll-anchor="hero"].harbor-hero-full {
+[data-midnight-hero="island"] [data-scroll-anchor="hero"].havoc-hero-full {
   margin: 0;
 }
 
-[data-midnight-hero="island"] [data-scroll-anchor="hero"] .harbor-hero-stage {
+[data-midnight-hero="island"] [data-scroll-anchor="hero"] .havoc-hero-stage {
   --midnight-hero-r: 1.75rem;
   --midnight-hero-inset: 10px;
   box-shadow:
@@ -1389,10 +1389,10 @@
     0 40px 100px -50px rgba(0, 0, 0, 0.95);
 }
 
-[data-midnight-hero="island"] [data-scroll-anchor="hero"] .harbor-hero-stage > img.object-cover,
+[data-midnight-hero="island"] [data-scroll-anchor="hero"] .havoc-hero-stage > img.object-cover,
 [data-midnight-hero="island"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-stage
+  .havoc-hero-stage
   > .pointer-events-none.overflow-hidden {
   inset: var(--midnight-hero-inset);
   width: calc(100% - (var(--midnight-hero-inset) * 2));
@@ -1400,7 +1400,7 @@
   border-radius: calc(var(--midnight-hero-r) - var(--midnight-hero-inset));
 }
 
-[data-midnight-hero="island"] [data-scroll-anchor="hero"] .harbor-hero-content > div {
+[data-midnight-hero="island"] [data-scroll-anchor="hero"] .havoc-hero-content > div {
   max-width: 34rem;
   padding: 1.45rem 1.6rem 1.7rem;
   border-radius: 1.15rem;
@@ -1415,43 +1415,43 @@
    wrapper Harbour draws: the hero reaches the screen edge instead of sitting in the gutter. Every
    rule here asks for the stage inside the anchor, because the music and anime heroes carry the same
    anchor around a hero of their own and must keep the page's margins. */
-[data-midnight-hero="billboard"] [data-scroll-anchor="hero"]:has(.harbor-hero-stage) {
+[data-midnight-hero="billboard"] [data-scroll-anchor="hero"]:has(.havoc-hero-stage) {
   margin-inline: -1.25rem;
   margin-block-end: 0.5rem;
 }
 
 @media (min-width: 640px) {
-  [data-midnight-hero="billboard"] [data-scroll-anchor="hero"]:has(.harbor-hero-stage) {
+  [data-midnight-hero="billboard"] [data-scroll-anchor="hero"]:has(.havoc-hero-stage) {
     margin-inline: -2rem;
   }
 }
 
 @media (min-width: 1024px) {
-  [data-midnight-hero="billboard"] [data-scroll-anchor="hero"]:has(.harbor-hero-stage) {
+  [data-midnight-hero="billboard"] [data-scroll-anchor="hero"]:has(.havoc-hero-stage) {
     margin-inline: -3rem;
   }
   /* Only a board that already asked for a bleeding hero is pulled up under the nav: with the
      continue-watching block above it, the hero starts where its row starts. */
-  [data-midnight-hero="billboard"] [data-scroll-anchor="hero"].harbor-hero-full {
+  [data-midnight-hero="billboard"] [data-scroll-anchor="hero"].havoc-hero-full {
     margin-top: -7rem;
   }
 }
 
 @media (max-width: 1023px) {
-  [data-midnight-hero="billboard"] [data-scroll-anchor="hero"].harbor-hero-full {
+  [data-midnight-hero="billboard"] [data-scroll-anchor="hero"].havoc-hero-full {
     margin-top: -6rem;
   }
 }
 
-[data-midnight-hero="billboard"] [data-scroll-anchor="hero"] .harbor-hero-stage {
+[data-midnight-hero="billboard"] [data-scroll-anchor="hero"] .havoc-hero-stage {
   --midnight-hero-r: 0px;
   --midnight-hero-inset: 0px;
 }
 
-[data-midnight-hero="billboard"] [data-scroll-anchor="hero"] .harbor-hero-stage > img.object-cover,
+[data-midnight-hero="billboard"] [data-scroll-anchor="hero"] .havoc-hero-stage > img.object-cover,
 [data-midnight-hero="billboard"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-stage
+  .havoc-hero-stage
   > .pointer-events-none.overflow-hidden {
   inset: 0;
   width: 100%;
@@ -1459,14 +1459,14 @@
   border-radius: 0;
 }
 
-[data-midnight-hero="billboard"] [data-scroll-anchor="hero"] .harbor-hero-content {
+[data-midnight-hero="billboard"] [data-scroll-anchor="hero"] .havoc-hero-content {
   padding-inline: clamp(1.5rem, 4vw, 4rem);
   padding-bottom: 3.2rem;
 }
 
 [data-midnight-hero="billboard"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-stage
+  .havoc-hero-stage
   > [class*="bg-gradient-to-t"] {
   height: 62%;
 }
@@ -1474,21 +1474,21 @@
 /* --- Knob: where the writing sits ------------------------------------------------------------ */
 [data-theme-layout="midnight"][data-midnight-hero-text="center"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-content {
+  .havoc-hero-content {
   align-items: center;
   text-align: center;
 }
 
 [data-theme-layout="midnight"][data-midnight-hero-text="center"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-content
+  .havoc-hero-content
   > div {
   margin-inline: auto;
 }
 
 [data-theme-layout="midnight"][data-midnight-hero-text="center"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-content
+  .havoc-hero-content
   > div
   > div {
   justify-content: center;
@@ -1496,7 +1496,7 @@
 
 [data-theme-layout="midnight"][data-midnight-hero-text="center"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-content
+  .havoc-hero-content
   > div
   > div[class*="group/rank"] {
   align-self: center;
@@ -1504,14 +1504,14 @@
 
 [data-theme-layout="midnight"][data-midnight-hero-text="center"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-content
+  .havoc-hero-content
   img[class*="object-contain"] {
   object-position: center;
 }
 
 [data-theme-layout="midnight"][data-midnight-hero-text="center"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-content
+  .havoc-hero-content
   > div
   > p {
   margin-inline: auto;
@@ -1519,21 +1519,21 @@
 
 [data-theme-layout="midnight"][data-midnight-hero-text="end"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-content {
+  .havoc-hero-content {
   align-items: flex-end;
   text-align: end;
 }
 
 [data-theme-layout="midnight"][data-midnight-hero-text="end"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-content
+  .havoc-hero-content
   > div {
   margin-inline-start: auto;
 }
 
 [data-theme-layout="midnight"][data-midnight-hero-text="end"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-content
+  .havoc-hero-content
   > div
   > div {
   justify-content: flex-end;
@@ -1541,7 +1541,7 @@
 
 [data-theme-layout="midnight"][data-midnight-hero-text="end"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-content
+  .havoc-hero-content
   > div
   > div[class*="group/rank"] {
   align-self: flex-end;
@@ -1551,21 +1551,21 @@
    directions are named one by one. */
 [data-theme-layout="midnight"][data-midnight-hero-text="end"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-content
+  .havoc-hero-content
   img[class*="object-contain"] {
   object-position: right center;
 }
 
 [data-theme-layout="midnight"][dir="rtl"][data-midnight-hero-text="end"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-content
+  .havoc-hero-content
   img[class*="object-contain"] {
   object-position: left center;
 }
 
 [data-theme-layout="midnight"][data-midnight-hero-text="end"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-content
+  .havoc-hero-content
   > div
   > p {
   margin-inline-start: auto;
@@ -1574,7 +1574,7 @@
 /* The visible scrim has to sit under the writing, so it turns to face the other edge with it. */
 [data-theme-layout="midnight"][data-midnight-hero-text="end"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-stage
+  .havoc-hero-stage
   > [class*="bg-gradient-to-r"] {
   transform: scaleX(-1);
 }
@@ -1582,14 +1582,14 @@
 /* --- Knob: height ---------------------------------------------------------------------------- */
 [data-theme-layout="midnight"][data-midnight-hero-height="short"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-stage {
+  .havoc-hero-stage {
   height: 460px;
   min-height: 460px;
 }
 
 [data-theme-layout="midnight"][data-midnight-hero-height="tall"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-stage {
+  .havoc-hero-stage {
   height: 84vh;
   min-height: 640px;
 }
@@ -1599,28 +1599,28 @@
    paints for them, and the picture simply steps forward. */
 [data-theme-layout="midnight"][data-midnight-hero-scrim="soft"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-stage
+  .havoc-hero-stage
   > img.object-cover {
   filter: brightness(1.12) saturate(1.04);
 }
 
 [data-theme-layout="midnight"][data-midnight-hero-scrim="soft"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-stage
+  .havoc-hero-stage
   > [class*="bg-gradient-to-t"] {
   opacity: 0.7;
 }
 
 [data-theme-layout="midnight"][data-midnight-hero-scrim="deep"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-stage
+  .havoc-hero-stage
   > img.object-cover {
   filter: brightness(0.66) saturate(0.96);
 }
 
 [data-theme-layout="midnight"][data-midnight-hero-scrim="deep"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-stage
+  .havoc-hero-stage
   > [class*="bg-gradient-to-t"] {
   height: 66%;
 }
@@ -1629,36 +1629,36 @@
 /* Last, so a chosen corner is the one that lands whatever composition is drawing the card. */
 [data-theme-layout="midnight"][data-midnight-hero-radius="sharp"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-stage {
+  .havoc-hero-stage {
   --midnight-hero-r: 0px;
   border-radius: 0;
 }
 
 [data-theme-layout="midnight"][data-midnight-hero-radius="round"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-stage {
+  .havoc-hero-stage {
   --midnight-hero-r: 30px;
   border-radius: 30px;
 }
 
 [data-theme-layout="midnight"][data-midnight-hero-radius="sharp"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-stage
+  .havoc-hero-stage
   > img.object-cover,
 [data-theme-layout="midnight"][data-midnight-hero-radius="sharp"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-stage
+  .havoc-hero-stage
   > .pointer-events-none.overflow-hidden {
   border-radius: 0;
 }
 
 [data-theme-layout="midnight"][data-midnight-hero-radius="round"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-stage
+  .havoc-hero-stage
   > img.object-cover,
 [data-theme-layout="midnight"][data-midnight-hero-radius="round"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-stage
+  .havoc-hero-stage
   > .pointer-events-none.overflow-hidden {
   border-radius: calc(var(--midnight-hero-r) - var(--midnight-hero-inset, 2px));
 }
@@ -1753,7 +1753,7 @@
    written inside a tile, so the glow is free to carry the brand mark.
    ========================================================================== */
 
-[data-theme-layout="midnight"] .harbor-service-tile {
+[data-theme-layout="midnight"] .havoc-service-tile {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -1777,12 +1777,12 @@
     background-color 260ms ease;
 }
 
-[data-theme-layout="midnight"] .harbor-service-tile img {
+[data-theme-layout="midnight"] .havoc-service-tile img {
   transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* A specular pass across the plate, the same gesture the nav pill makes when it is picked. */
-[data-theme-layout="midnight"] .harbor-service-tile::after {
+[data-theme-layout="midnight"] .havoc-service-tile::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1802,7 +1802,7 @@
 
 /* No lift: the row clips its own vertical overflow, so a tile that rose would lose its top edge.
    The plate lights up instead - edge, glow, and the mark growing a hair in its seat. */
-[data-theme-layout="midnight"] .harbor-service-tile:is(:hover, :focus-visible) {
+[data-theme-layout="midnight"] .havoc-service-tile:is(:hover, :focus-visible) {
   border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-edge));
   background-color: rgba(255, 255, 255, 0.035);
   box-shadow:
@@ -1810,16 +1810,16 @@
     0 18px 30px -22px color-mix(in srgb, var(--color-accent) 75%, transparent);
 }
 
-[data-theme-layout="midnight"] .harbor-service-tile:is(:hover, :focus-visible) img {
+[data-theme-layout="midnight"] .havoc-service-tile:is(:hover, :focus-visible) img {
   transform: scale(1.05);
 }
 
-[data-theme-layout="midnight"] .harbor-service-tile:is(:hover, :focus-visible)::after {
+[data-theme-layout="midnight"] .havoc-service-tile:is(:hover, :focus-visible)::after {
   opacity: 1;
   translate: 40% 0;
 }
 
-[data-theme-layout="midnight"] .harbor-service-tile:focus-visible {
+[data-theme-layout="midnight"] .havoc-service-tile:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
@@ -1832,7 +1832,7 @@
   padding-inline: 0;
   border: none;
   background: transparent;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
   transition: opacity 150ms ease;
 }
 
@@ -1883,7 +1883,7 @@
 
 [data-theme-layout="midnight"] .midnight-swatch {
   border: none;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
   transition:
     scale 160ms cubic-bezier(0.25, 1, 0.5, 1),
@@ -1911,7 +1911,7 @@
    outlined card, its artwork, and the block the writing would occupy. */
 [data-theme-layout="midnight"] .midnight-hero-tile {
   border: none;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
   color: var(--color-ink-muted);
   background-color: rgba(255, 255, 255, 0.04);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
@@ -2141,23 +2141,23 @@
    the attribute gone the page, its episodes and its motion are Harbour's again, and this whole
    block matches nothing. Nothing here adds, moves, or hides a Harbour element: the bar is the
    writing's existing container, given a surface. Everything is also scoped to the page root
-   Harbour writes (`main.harbor-detail-enter`), and the sections below the fold are addressed by the
+   Harbour writes (`main.havoc-detail-enter`), and the sections below the fold are addressed by the
    keys the layout editor already orders them by, so a rearranged page keeps the same styling.
    ========================================================================== */
 
 /* --- The frame ------------------------------------------------------------- */
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
+  main.havoc-detail-enter
   > section
-  > div.harbor-bleed-stremio {
+  > div.havoc-bleed-stremio {
   height: clamp(600px, 78vh, 880px);
 }
 
 /* The side scrim existed to keep words legible on raw artwork. The words have a surface of their
    own now, so it steps back to the frame's inner corner and the artwork keeps its colour. */
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
-  .harbor-bleed-stremio
+  main.havoc-detail-enter
+  .havoc-bleed-stremio
   > div[class*="bg-gradient-to-r"] {
   opacity: 0.5;
 }
@@ -2167,8 +2167,8 @@
    it. It is the writing's own container, so it inherits every behaviour Harbour gave it: it still
    holds the tagline, the plate, the pills and the actions, in that order. */
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
-  .harbor-bleed-stremio
+  main.havoc-detail-enter
+  .havoc-bleed-stremio
   > div.absolute.bottom-0 {
   inset-inline: clamp(0.75rem, 2.4vw, 2.25rem);
   inset-block-end: clamp(0.75rem, 1.6vh, 1.35rem);
@@ -2195,8 +2195,8 @@
    letting the image read through it. */
 @supports not (backdrop-filter: blur(2px)) {
   [data-theme-layout="midnight"][data-midnight-detail]
-    main.harbor-detail-enter
-    .harbor-bleed-stremio
+    main.havoc-detail-enter
+    .havoc-bleed-stremio
     > div.absolute.bottom-0 {
     background-image: linear-gradient(
       to bottom,
@@ -2209,8 +2209,8 @@
 /* --- The writing inside it ------------------------------------------------- */
 /* The tagline is a line of type on a surface now, not a shadowed caption on a photograph. */
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
-  .harbor-bleed-stremio
+  main.havoc-detail-enter
+  .havoc-bleed-stremio
   > div.absolute.bottom-0
   p {
   margin-bottom: 0.4rem;
@@ -2222,8 +2222,8 @@
 /* The plate was sized to stand alone against a tall backdrop; inside the bar it only needs to hold
    its own wordmark. */
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
-  .harbor-bleed-stremio
+  main.havoc-detail-enter
+  .havoc-bleed-stremio
   > div.absolute.bottom-0
   > div
   > div:first-of-type {
@@ -2231,8 +2231,8 @@
 }
 
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
-  .harbor-bleed-stremio
+  main.havoc-detail-enter
+  .havoc-bleed-stremio
   > div.absolute.bottom-0
   h1 {
   font-size: clamp(2.05rem, 3.4vw, 3.05rem);
@@ -2241,8 +2241,8 @@
 /* The wordmark is the loudest thing on the page, so it takes the plate rather than floating in
    its corner. A title without a logo falls back to Harbour's own heading, sized to match. */
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
-  .harbor-bleed-stremio
+  main.havoc-detail-enter
+  .havoc-bleed-stremio
   > div.absolute.bottom-0
   img[class*="object-contain"] {
   max-width: min(380px, 54vw);
@@ -2252,8 +2252,8 @@
 /* Harbour spaces the rows for a page that has no surface between them: six and nine steps read as
    a wide gulf once they sit on one card. */
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
-  .harbor-bleed-stremio
+  main.havoc-detail-enter
+  .havoc-bleed-stremio
   > div.absolute.bottom-0
   > div
   > div[class*="mt-6"] {
@@ -2261,8 +2261,8 @@
 }
 
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
-  .harbor-bleed-stremio
+  main.havoc-detail-enter
+  .havoc-bleed-stremio
   > div.absolute.bottom-0
   > div
   > div[class*="mt-9"] {
@@ -2274,13 +2274,13 @@
    which is what keeps them legible on raw artwork. On the bar they would read as holes punched in
    the surface, so both take a hairline and the bar's own tint instead. */
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
-  .harbor-bleed-stremio
+  main.havoc-detail-enter
+  .havoc-bleed-stremio
   > div.absolute.bottom-0
   span[class*="bg-canvas/85"],
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
-  .harbor-bleed-stremio
+  main.havoc-detail-enter
+  .havoc-bleed-stremio
   > div.absolute.bottom-0
   button[class*="bg-canvas/85"] {
   background-color: rgba(255, 255, 255, 0.06);
@@ -2288,8 +2288,8 @@
 }
 
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
-  .harbor-bleed-stremio
+  main.havoc-detail-enter
+  .havoc-bleed-stremio
   > div.absolute.bottom-0
   button[class*="rounded-full"][class*="bg-canvas/80"] {
   background-color: rgba(255, 255, 255, 0.07);
@@ -2297,8 +2297,8 @@
 }
 
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
-  .harbor-bleed-stremio
+  main.havoc-detail-enter
+  .havoc-bleed-stremio
   > div.absolute.bottom-0
   button[class*="rounded-full"][class*="bg-canvas/80"]:hover {
   background-color: rgba(255, 255, 255, 0.13);
@@ -2308,8 +2308,8 @@
 /* The same glass, docked to the frame's own edge and running its full width: the page reads as a
    poster standing on a shelf rather than a card floating over artwork. */
 [data-theme-layout="midnight"][data-midnight-detail="shelf"]
-  main.harbor-detail-enter
-  .harbor-bleed-stremio
+  main.havoc-detail-enter
+  .havoc-bleed-stremio
   > div.absolute.bottom-0 {
   inset-inline: 0;
   inset-block-end: 0;
@@ -2333,15 +2333,15 @@
 /* No surface at all: the writing is centred over a scrim of its own, so the artwork stays whole and
    the title reads the way a poster does. */
 [data-theme-layout="midnight"][data-midnight-detail="cinema"]
-  main.harbor-detail-enter
+  main.havoc-detail-enter
   > section
-  > div.harbor-bleed-stremio {
+  > div.havoc-bleed-stremio {
   height: clamp(620px, 84vh, 920px);
 }
 
 [data-theme-layout="midnight"][data-midnight-detail="cinema"]
-  main.harbor-detail-enter
-  .harbor-bleed-stremio
+  main.havoc-detail-enter
+  .havoc-bleed-stremio
   > div.absolute.bottom-0 {
   inset-inline: 0;
   inset-block-end: 0;
@@ -2365,8 +2365,8 @@
 /* The scrim has to reach the frame's own edges: a centred block carrying the background would paint
    two vertical seams where its box ends. The writing keeps a reading width inside it instead. */
 [data-theme-layout="midnight"][data-midnight-detail="cinema"]
-  main.harbor-detail-enter
-  .harbor-bleed-stremio
+  main.havoc-detail-enter
+  .havoc-bleed-stremio
   > div.absolute.bottom-0
   > div {
   max-width: min(100%, 1180px);
@@ -2376,8 +2376,8 @@
 /* Centring the composition means centring each of its rows: the plate, the metadata and the
    actions are the three flex contexts the writing sits in. */
 [data-theme-layout="midnight"][data-midnight-detail="cinema"]
-  main.harbor-detail-enter
-  .harbor-bleed-stremio
+  main.havoc-detail-enter
+  .havoc-bleed-stremio
   > div.absolute.bottom-0
   > div
   > div:first-of-type {
@@ -2392,8 +2392,8 @@
    for reading, and left to itself it stands at the inline-start edge, beside the wordmark instead
    of above it. Only the writing wrapper's own tagline is addressed, never the hints nested below. */
 [data-theme-layout="midnight"][data-midnight-detail="cinema"]
-  main.harbor-detail-enter
-  .harbor-bleed-stremio
+  main.havoc-detail-enter
+  .havoc-bleed-stremio
   > div.absolute.bottom-0
   > div
   > p {
@@ -2401,15 +2401,15 @@
 }
 
 [data-theme-layout="midnight"][data-midnight-detail="cinema"]
-  main.harbor-detail-enter
-  .harbor-bleed-stremio
+  main.havoc-detail-enter
+  .havoc-bleed-stremio
   > div.absolute.bottom-0
   > div
   > div[class*="mt-6"]
   > div,
 [data-theme-layout="midnight"][data-midnight-detail="cinema"]
-  main.harbor-detail-enter
-  .harbor-bleed-stremio
+  main.havoc-detail-enter
+  .havoc-bleed-stremio
   > div.absolute.bottom-0
   > div
   > div[class*="mt-6"] {
@@ -2418,8 +2418,8 @@
 }
 
 [data-theme-layout="midnight"][data-midnight-detail="cinema"]
-  main.harbor-detail-enter
-  .harbor-bleed-stremio
+  main.havoc-detail-enter
+  .havoc-bleed-stremio
   > div.absolute.bottom-0
   > div
   > div[class*="mt-9"] {
@@ -2430,8 +2430,8 @@
 /* A centred composition carries a centred wordmark: the logo is Harbour's absolutely positioned
    corner mark, so it is re-anchored to the middle of the plate instead. */
 [data-theme-layout="midnight"][data-midnight-detail="cinema"]
-  main.harbor-detail-enter
-  .harbor-bleed-stremio
+  main.havoc-detail-enter
+  .havoc-bleed-stremio
   > div.absolute.bottom-0
   img[class*="object-contain"] {
   inset-inline: 0;
@@ -2441,8 +2441,8 @@
 }
 
 [data-theme-layout="midnight"][data-midnight-detail="cinema"]
-  main.harbor-detail-enter
-  .harbor-bleed-stremio
+  main.havoc-detail-enter
+  .havoc-bleed-stremio
   > div.absolute.bottom-0
   h1 {
   font-size: clamp(2.35rem, 4.4vw, 3.9rem);
@@ -2451,14 +2451,14 @@
 /* --- Composition: frame ---------------------------------------------------- */
 /* The artwork becomes an object on the page: it steps inside the gutters, rounds its corners and
    keeps the same glass bar, so the title page reads like a framed still rather than a wall. */
-[data-theme-layout="midnight"][data-midnight-detail="frame"] main.harbor-detail-enter > section {
+[data-theme-layout="midnight"][data-midnight-detail="frame"] main.havoc-detail-enter > section {
   padding: clamp(5rem, 9vh, 6.25rem) clamp(0.75rem, 2vw, 1.75rem) 0;
 }
 
 [data-theme-layout="midnight"][data-midnight-detail="frame"]
-  main.harbor-detail-enter
+  main.havoc-detail-enter
   > section
-  > div.harbor-bleed-stremio {
+  > div.havoc-bleed-stremio {
   height: clamp(520px, 70vh, 800px);
   border-radius: clamp(1rem, 1.6vw, 1.75rem);
   box-shadow: 0 40px 90px -60px rgba(0, 0, 0, 0.9);
@@ -2467,8 +2467,8 @@
 }
 
 [data-theme-layout="midnight"][data-midnight-detail="frame"]
-  main.harbor-detail-enter
-  .harbor-bleed-stremio
+  main.havoc-detail-enter
+  .havoc-bleed-stremio
   > div.absolute.bottom-0 {
   inset-inline: clamp(0.6rem, 1.3vw, 1.05rem);
   inset-block-end: clamp(0.6rem, 1.4vh, 1rem);
@@ -2482,7 +2482,7 @@
 
 /* The paragraph was measured for a full page; it shares one with a rule now. */
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
+  main.havoc-detail-enter
   > section
   + div
   > div.grid
@@ -2492,7 +2492,7 @@
 }
 
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
+  main.havoc-detail-enter
   > section
   + div
   > div.grid
@@ -2505,7 +2505,7 @@
 /* Every rail Harbour titles carries the same mark, so a rearranged page still reads in chapters.
    The titles are `tracking-tight` headings throughout, which is what the mark hangs off. */
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
+  main.havoc-detail-enter
   h3[class*="tracking-tight"]::before {
   content: "";
   display: inline-block;
@@ -2521,13 +2521,13 @@
    actually has a title draws the hairline over it. It sits inside half of the stack's gap, so the
    sections keep Harbour's rhythm and gain a seam. */
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
+  main.havoc-detail-enter
   [data-detail-section]:has(h3) {
   position: relative;
 }
 
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
+  main.havoc-detail-enter
   [data-detail-section]:has(h3)::before {
   content: "";
   position: absolute;
@@ -2545,7 +2545,7 @@
 
 /* --- Seasons --------------------------------------------------------------- */
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
+  main.havoc-detail-enter
   .season-explorer-card {
   border-radius: 1rem;
   transition:
@@ -2555,14 +2555,14 @@
 
 /* A season nobody picked is a frame around its poster, not a hole in the page. */
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
+  main.havoc-detail-enter
   .season-explorer-card[aria-pressed="false"] {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
 /* The chosen one keeps Harbour's accent ring and gains the light that the ring implies. */
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
+  main.havoc-detail-enter
   .season-explorer-card[aria-pressed="true"] {
   box-shadow:
     0 18px 44px -26px color-mix(in srgb, var(--color-accent) 75%, transparent),
@@ -2572,7 +2572,7 @@
 /* The selected season's panel is the second piece of glass on the page, so it is built like the
    first: the same tint, the same hairline, the same inner highlight. */
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
+  main.havoc-detail-enter
   div:has(> .season-explorer-transition) {
   border-color: rgba(255, 255, 255, 0.1);
   background-image: linear-gradient(
@@ -2593,12 +2593,12 @@
    card in a strip (the button itself carries `data-ep`), and a list row (the row carries either
    `data-ep` or only Harbour's ring opt-out). Two attributes therefore name one row. */
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
+  main.havoc-detail-enter
   [data-episodes]
   :is([data-ep], [data-no-card-ring])
   > div:first-child::after,
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
+  main.havoc-detail-enter
   [data-episodes]
   :is([data-ep], [data-no-card-ring])
   > button:first-child
@@ -2613,23 +2613,23 @@
 }
 
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
+  main.havoc-detail-enter
   [data-episodes]
   :is([data-ep], [data-no-card-ring]):hover
   > div:first-child::after,
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
+  main.havoc-detail-enter
   [data-episodes]
   :is([data-ep], [data-no-card-ring]):hover
   > button:first-child
   > div:first-child::after,
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
+  main.havoc-detail-enter
   [data-episodes]
   :is([data-ep], [data-no-card-ring]):focus-within
   > div:first-child::after,
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
+  main.havoc-detail-enter
   [data-episodes]
   :is([data-ep], [data-no-card-ring]):focus-within
   > button:first-child
@@ -2640,7 +2640,7 @@
 /* The list layouts let a two-line summary run the full width of a wide page, which reads as one
    long line rather than a sentence pair. */
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
+  main.havoc-detail-enter
   [data-episodes]
   p.line-clamp-2 {
   max-width: 76ch;
@@ -2648,7 +2648,7 @@
 
 /* Rows of a list are a list: the seam belongs between them, not around each one. */
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
+  main.havoc-detail-enter
   [data-episodes]
   :is([data-ep], [data-no-card-ring])
   + :is([data-ep], [data-no-card-ring]) {
@@ -2681,8 +2681,8 @@
 /* The artwork keeps moving after it has loaded, slowly enough that it reads as film rather than
    as animation. */
 [data-theme-layout="midnight"][data-midnight-detail]
-  main.harbor-detail-enter
-  .harbor-bleed-stremio
+  main.havoc-detail-enter
+  .havoc-bleed-stremio
   > img {
   animation: midnight-detail-drift 32s ease-out both;
 }
@@ -2691,10 +2691,10 @@
    opaque; the normal detail-entry fade is sufficient and does not depend on list length. */
 @supports (animation-timeline: view()) {
   [data-theme-layout="midnight"][data-midnight-detail]
-    main.harbor-detail-enter
+    main.havoc-detail-enter
     [data-detail-section],
   [data-theme-layout="midnight"][data-midnight-detail]
-    main.harbor-detail-enter
+    main.havoc-detail-enter
     > section
     + div
     > div.grid {
@@ -2705,9 +2705,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-theme-layout="midnight"] .harbor-service-tile,
-  [data-theme-layout="midnight"] .harbor-service-tile::after,
-  [data-theme-layout="midnight"] .harbor-service-tile img,
+  [data-theme-layout="midnight"] .havoc-service-tile,
+  [data-theme-layout="midnight"] .havoc-service-tile::after,
+  [data-theme-layout="midnight"] .havoc-service-tile img,
   [data-theme-layout="midnight"] .midnight-switch,
   [data-theme-layout="midnight"] .midnight-switch-knob,
   [data-theme-layout="midnight"] .midnight-swatch,
@@ -2718,15 +2718,15 @@
   }
 
   [data-theme-layout="midnight"][data-midnight-detail]
-    main.harbor-detail-enter
-    .harbor-bleed-stremio
+    main.havoc-detail-enter
+    .havoc-bleed-stremio
     > img,
   [data-theme-layout="midnight"][data-midnight-detail]
-    main.harbor-detail-enter
+    main.havoc-detail-enter
     [data-detail-section],
-  [data-theme-layout="midnight"][data-midnight-detail] main.harbor-detail-enter [data-episodes],
+  [data-theme-layout="midnight"][data-midnight-detail] main.havoc-detail-enter [data-episodes],
   [data-theme-layout="midnight"][data-midnight-detail]
-    main.harbor-detail-enter
+    main.havoc-detail-enter
     > section
     + div
     > div.grid {
@@ -2780,7 +2780,7 @@
 [data-theme-layout="midnight"][data-midnight-lite="on"]
   [data-midnight-hero="island"]
   [data-scroll-anchor="hero"]
-  .harbor-hero-content
+  .havoc-hero-content
   > div {
   background-color: rgba(7, 9, 12, 0.72);
   backdrop-filter: none !important;
@@ -2792,8 +2792,8 @@
 [data-theme-layout="midnight"][data-midnight-lite="on"][data-midnight-detail]:not(
     [data-midnight-detail="cinema"]
   )
-  main.harbor-detail-enter
-  .harbor-bleed-stremio
+  main.havoc-detail-enter
+  .havoc-bleed-stremio
   > div.absolute.bottom-0 {
   background-image: linear-gradient(
     to bottom,
@@ -2805,15 +2805,15 @@
 }
 
 [data-theme-layout="midnight"][data-midnight-lite="on"]
-  main.harbor-detail-enter
-  .harbor-bleed-stremio
+  main.havoc-detail-enter
+  .havoc-bleed-stremio
   > img,
 [data-theme-layout="midnight"][data-midnight-lite="on"]
-  main.harbor-detail-enter
+  main.havoc-detail-enter
   [data-detail-section],
-[data-theme-layout="midnight"][data-midnight-lite="on"] main.harbor-detail-enter [data-episodes],
+[data-theme-layout="midnight"][data-midnight-lite="on"] main.havoc-detail-enter [data-episodes],
 [data-theme-layout="midnight"][data-midnight-lite="on"]
-  main.harbor-detail-enter
+  main.havoc-detail-enter
   > section
   + div
   > div.grid {

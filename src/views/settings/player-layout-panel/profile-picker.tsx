@@ -256,7 +256,7 @@ export function ProfilePicker({
               maxBlockSize: pos?.maxH,
               visibility: pos ? "visible" : "hidden",
             }}
-            className="z-[350] flex w-[320px] flex-col overflow-hidden rounded-md border border-white/12 bg-black/95 harbor-float backdrop-blur-2xl"
+            className="z-[350] flex w-[320px] flex-col overflow-hidden rounded-md border border-white/12 bg-black/95 havoc-float backdrop-blur-2xl"
           >
             <div className={`px-4 pt-3.5 pb-1.5 ${OVERLAY_LABEL} text-white/60`}>
               {t("Profiles")}
@@ -395,7 +395,7 @@ function LayoutDialog({ dialog, onClose }: { dialog: Dialog; onClose: () => void
 
   return createPortal(
     <div
-      className="harbor-layout-dialog animate-scrim-in fixed inset-0 z-[400] grid place-items-center p-8"
+      className="havoc-layout-dialog animate-scrim-in fixed inset-0 z-[400] grid place-items-center p-8"
       onPointerDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}

@@ -1,4 +1,4 @@
-package com.harbor.capstan
+package com.havoc.capstan
 
 import com.lagradost.cloudstream3.AnimeLoadResponse
 import com.lagradost.cloudstream3.Episode

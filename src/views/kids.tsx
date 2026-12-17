@@ -47,9 +47,9 @@ export function Kids({ active = true }: { active?: boolean }) {
 
   useEffect(() => {
     const openPlay = () => setPlayOpen(true);
-    window.addEventListener("harbor:kids-play", openPlay);
+    window.addEventListener("havoc:kids-play", openPlay);
     return () => {
-      window.removeEventListener("harbor:kids-play", openPlay);
+      window.removeEventListener("havoc:kids-play", openPlay);
     };
   }, []);
 

@@ -28,7 +28,7 @@ export function ApiCheatCard({ compact = false }: { compact?: boolean }) {
             <span className="max-w-[66ch] text-[15.5px] leading-[22px] text-ink-muted">
               {t(
                 "Every color token, stable selector, {api} call, live hook (bell, account menu, avatar, status dot, unread badge), and copy-paste recipe.",
-                { api: "window.harbor" },
+                { api: "window.havoc" },
               )}
             </span>
           </div>
@@ -127,7 +127,7 @@ export function MyThemesDashboard() {
               {Array.from({ length: 4 }).map((_, i) => (
                 <div
                   key={i}
-                  className="harbor-skel h-[176px] rounded-md bg-surface ring-1 ring-edge-soft"
+                  className="havoc-skel h-[176px] rounded-md bg-surface ring-1 ring-edge-soft"
                 />
               ))}
             </div>

@@ -10,7 +10,7 @@ export type DownloadCompletionRecord = {
   game?: DownloadGame;
 };
 type CompletionStorage = Pick<Storage, "getItem" | "setItem">;
-export const DOWNLOAD_COMPLETION_PREFIX = "harbor.games.download-notified.v1.";
+export const DOWNLOAD_COMPLETION_PREFIX = "havoc.games.download-notified.v1.";
 const MAX_IDS = 2_000,
   MAX_BYTES = 600_000;
 const identity = (value: unknown): value is string =>

@@ -3,9 +3,9 @@ import test from "node:test";
 import { setItemWithRecovery, setItemWithRecoveryDetailed } from "../src/lib/storage-recovery.ts";
 
 const REBUILDABLE_MANGA_CACHES = [
-  "harbor.manga.catalog.v1",
-  "harbor.manga.collections.v1",
-  "harbor.manga.mangaupdates.v1",
+  "havoc.manga.catalog.v1",
+  "havoc.manga.collections.v1",
+  "havoc.manga.mangaupdates.v1",
 ];
 
 function withQuotaStorage(seed: Map<string, string>, limit: number, run: () => void): void {
@@ -60,7 +60,7 @@ test("a normal write is not reported as recovery", () => {
     },
   });
   try {
-    assert.deepEqual(setItemWithRecoveryDetailed("harbor.mangafav.v1.reader", "saved"), {
+    assert.deepEqual(setItemWithRecoveryDetailed("havoc.mangafav.v1.reader", "saved"), {
       ok: true,
       quota: false,
       recovered: false,
@@ -72,12 +72,12 @@ test("a normal write is not reported as recovery", () => {
 });
 
 test("detailed recovery reports the cache eviction that made the favorite write succeed", () => {
-  const favKey = "harbor.mangafav.v1.reader";
-  const progressKey = "harbor.mangaread.v1.reader";
+  const favKey = "havoc.mangafav.v1.reader";
+  const progressKey = "havoc.mangaread.v1.reader";
   const originalFavorites = JSON.stringify([{ id: "a" }, { id: "b" }, { id: "c" }]);
   const updatedFavorites = JSON.stringify([{ id: "a" }, { id: "b" }, { id: "c" }, { id: "d" }]);
   const progress = JSON.stringify([{ id: "a", chapter: 3 }]);
-  const cacheKey = "harbor.manga.catalog.v1";
+  const cacheKey = "havoc.manga.catalog.v1";
   const seed = new Map([
     [favKey, originalFavorites],
     [progressKey, progress],
@@ -97,9 +97,9 @@ test("detailed recovery reports the cache eviction that made the favorite write 
 });
 
 test("a failed favorite write reports quota and preserves the previous value until retry", () => {
-  const favKey = "harbor.mangafav.v1.reader";
-  const progressKey = "harbor.mangaread.v1.reader";
-  const fillerKey = "harbor.unprunable-fixture";
+  const favKey = "havoc.mangafav.v1.reader";
+  const progressKey = "havoc.mangaread.v1.reader";
+  const fillerKey = "havoc.unprunable-fixture";
   const originalFavorites = JSON.stringify([{ id: "a" }, { id: "b" }, { id: "c" }]);
   const updatedFavorites = JSON.stringify([{ id: "a" }, { id: "b" }, { id: "c" }, { id: "d" }]);
   const progress = JSON.stringify([{ id: "a", chapter: 3 }]);
@@ -126,9 +126,9 @@ test("a failed favorite write reports quota and preserves the previous value unt
 
 test("a fourth manga favorite can evict each rebuildable manga cache without deleting user data", () => {
   for (const cacheKey of REBUILDABLE_MANGA_CACHES) {
-    const favKey = "harbor.mangafav.v1.reader";
-    const progressKey = "harbor.mangaread.v1.reader";
-    const settingsKey = "harbor.settings";
+    const favKey = "havoc.mangafav.v1.reader";
+    const progressKey = "havoc.mangaread.v1.reader";
+    const settingsKey = "havoc.settings";
     const settings = JSON.stringify({ theme: "fixture" });
     const originalFavorites = JSON.stringify([
       { id: "a", title: "A" },

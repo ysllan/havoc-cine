@@ -9,7 +9,7 @@ import { createRoot } from "react-dom/client";
 import ts from "typescript";
 import { pageLevelHasSelectors } from "./helpers/page-level-has.ts";
 
-const FLAG = "data-harbor-bigpicture-slot";
+const FLAG = "data-havoc-bigpicture-slot";
 
 function load(file: string, dependencies: Record<string, unknown>) {
   const output = ts.transpileModule(
@@ -32,7 +32,7 @@ function load(file: string, dependencies: Record<string, unknown>) {
 
 async function fixture(markup: string) {
   const dom = new JSDOM(
-    `<div id="look">${markup}</div><div id="harbor-custom-overlay"></div><div id="root"></div>`,
+    `<div id="look">${markup}</div><div id="havoc-custom-overlay"></div><div id="root"></div>`,
     { url: "https://fixture.invalid" },
   );
   Object.assign(globalThis, {
@@ -50,7 +50,7 @@ async function fixture(markup: string) {
   dom.window.clearInterval = (() => {}) as typeof dom.window.clearInterval;
 
   const state = {
-    settings: { theme: { preset: "user:one" }, customHtml: "", harborAvatar: null },
+    settings: { theme: { preset: "user:one" }, customHtml: "", havocAvatar: null },
     preview: null as { layout: string } | null,
   };
   const nothing = () => null;
@@ -74,7 +74,7 @@ async function fixture(markup: string) {
     },
     "@/lib/social/unread-bridge": { getUnreadCount: () => 0, subscribeUnread: () => () => {} },
     "@/lib/theme": { activeLayout: () => "custom" },
-    "@/lib/theme-markup-calls": { runBlockedHarborCall: () => false },
+    "@/lib/theme-markup-calls": { runBlockedHavocCall: () => false },
     "@/chrome/use-big-picture-entry": { useBigPictureEntry: () => ({ offer: true }) },
     "@/lib/theme-preview": { useThemePreview: () => state.preview },
   }) as { ThemeChromeBridge: React.ComponentType };
@@ -86,7 +86,7 @@ async function fixture(markup: string) {
     state,
     render,
     look: document.getElementById("look")!,
-    overlay: document.getElementById("harbor-custom-overlay")!,
+    overlay: document.getElementById("havoc-custom-overlay")!,
     // Runs a change of the page and lets the page's observers see it. No scan, no render.
     change: (edit: () => void) =>
       React.act(async () => {
@@ -101,7 +101,7 @@ async function fixture(markup: string) {
   };
 }
 
-const SLOT = '<button data-harbor-bigpicture aria-label="Big Picture"></button>';
+const SLOT = '<button data-havoc-bigpicture aria-label="Big Picture"></button>';
 
 test("the page is flagged while a theme supplies its own Big Picture control", async () => {
   const withSlot = await fixture(`<nav>${SLOT}</nav>`);
@@ -166,9 +166,9 @@ test("the flag follows the active theme's markup at once while the preset stays"
 
     // A theme script: it hooks a button it has, gives that up again, and adds one of its own.
     const home = document.getElementById("home")!;
-    await f.change(() => home.setAttribute("data-harbor-bigpicture", ""));
+    await f.change(() => home.setAttribute("data-havoc-bigpicture", ""));
     assert.equal(f.flagged(), true);
-    await f.change(() => home.removeAttribute("data-harbor-bigpicture"));
+    await f.change(() => home.removeAttribute("data-havoc-bigpicture"));
     assert.equal(f.flagged(), false);
     await f.change(() => home.insertAdjacentHTML("afterend", SLOT));
     assert.equal(f.flagged(), true);
@@ -185,7 +185,7 @@ test("the flag follows the draft in the Theme Studio at once", async () => {
   const f = await fixture("");
   try {
     const draft = document.createElement("div");
-    draft.id = "harbor-studio-preview-html";
+    draft.id = "havoc-studio-preview-html";
     draft.innerHTML = SLOT;
     document.body.append(draft);
     f.state.preview = { layout: "custom" };
@@ -258,7 +258,7 @@ test("the scan reports a :has() question asked of the whole page, in every shape
     "  html:has(.indented) .z { color: red; }",
     "html:has(> body .deep) { color: red; }",
     // No tag, class or id: these match html and body as well.
-    '[data-theme-layout="custom"]:has([data-harbor-bigpicture]) .harbor-bp-proxy { display: none; }',
+    '[data-theme-layout="custom"]:has([data-havoc-bigpicture]) .havoc-bp-proxy { display: none; }',
     ":has(.x) .y { color: red; }",
     "*:has(.x) { color: red; }",
     // Nested rules and rules inside at-rules.
@@ -301,7 +301,7 @@ test("the scan leaves alone what does not ask the whole page", () => {
   }
 });
 
-test("Harbor's own style sheets ask no :has() question of the whole page", () => {
+test("Havoc Cine's own style sheets ask no :has() question of the whole page", () => {
   const sheets: URL[] = [];
   const visit = (dir: URL) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -322,6 +322,6 @@ test("Harbor's own style sheets ask no :has() question of the whole page", () =>
   const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
   assert.match(
     css,
-    /html\[data-theme-layout="custom"\]\[data-harbor-bigpicture-slot\] \.harbor-bp-proxy \{\s*display: none;/,
+    /html\[data-theme-layout="custom"\]\[data-havoc-bigpicture-slot\] \.havoc-bp-proxy \{\s*display: none;/,
   );
 });

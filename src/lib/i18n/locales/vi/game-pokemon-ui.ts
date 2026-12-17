@@ -38,7 +38,7 @@ export default {
   "games.pokemon.emulatorSave": "Giả lập tạo tệp lưu khi bạn lưu từ menu của chính trò chơi.",
   "games.pokemon.saveStep1": "Mở trò chơi và chọn Lưu trong menu trò chơi.",
   "games.pokemon.saveStep2": "Đóng trò chơi, rồi tìm hoặc xuất bản lưu pin (.sav, .srm hoặc .dsv).",
-  "games.pokemon.saveStep3": "Chọn Mở tệp lưu trò chơi ở trên để sửa trong Harbor.",
+  "games.pokemon.saveStep3": "Chọn Mở tệp lưu trò chơi ở trên để sửa trong Havoc Cine.",
   "games.pokemon.findSave": "Tệp lưu ở đâu?",
   "games.pokemon.saveLocations":
     "Tìm cạnh ROM hoặc trong thư mục lưu của giả lập. Nếu chỉ có trạng thái lưu, hãy nạp trong giả lập rồi lưu từ menu trò chơi.",

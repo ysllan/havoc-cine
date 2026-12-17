@@ -40,7 +40,7 @@ const SOURCE_BASE: Record<PickSource, number> = {
   top: 2,
 };
 
-const RING_KEY = "harbor.anime.toppicks.shown.v1";
+const RING_KEY = "havoc.anime.toppicks.shown.v1";
 const RING_TTL_MS = 72 * 60 * 60 * 1000;
 const RING_MAX = 12;
 

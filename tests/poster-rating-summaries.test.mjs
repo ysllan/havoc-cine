@@ -167,8 +167,8 @@ test("poster badge loads only while visible and displays only friends, with full
     "@/views/profile/profile-bits": {
       Avatar: ({ src }) => React.createElement("img", { src, alt: "" }),
     },
-    "@/components/icons/harbor-mark": {
-      HarborMark: ({ className }) => React.createElement("svg", { className }),
+    "@/components/icons/havoc-mark": {
+      HavocMark: ({ className }) => React.createElement("svg", { className }),
     },
     "./friend-review-badges": {
       friendBadgePlan: (marks) => ({

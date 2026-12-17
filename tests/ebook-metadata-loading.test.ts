@@ -7,7 +7,7 @@ const providers = readFileSync(new URL("../src/lib/ebook/providers.ts", import.m
 const view = readFileSync(new URL("../src/views/ebook.tsx", import.meta.url), "utf8");
 
 test("eBook metadata persists merged provider results and coalesces duplicate requests", () => {
-  assert.match(api, /harbor\.ebook\.metadata\.v1/);
+  assert.match(api, /havoc\.ebook\.metadata\.v1/);
   assert.match(api, /const metadataInflight = new Map<string, Promise<EBook\[\]>>/);
   assert.match(api, /const jsonInflight = new Map<string, Promise<unknown>>/);
   assert.match(api, /metadataInflight\.get\(metadataRequestKey\(ebook\)\)/);

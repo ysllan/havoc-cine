@@ -495,8 +495,8 @@ export function EBookView() {
 
   useEffect(() => {
     const refresh = () => setMetadataVersion((version) => version + 1);
-    window.addEventListener("harbor:ebook-metadata", refresh);
-    return () => window.removeEventListener("harbor:ebook-metadata", refresh);
+    window.addEventListener("havoc:ebook-metadata", refresh);
+    return () => window.removeEventListener("havoc:ebook-metadata", refresh);
   }, []);
 
   useEffect(() => {
@@ -651,8 +651,8 @@ export function EBookView() {
       setSaved(ebookLibrary());
       setFavorites(favoriteEBooks());
     };
-    window.addEventListener("harbor:ebook-library", update);
-    return () => window.removeEventListener("harbor:ebook-library", update);
+    window.addEventListener("havoc:ebook-library", update);
+    return () => window.removeEventListener("havoc:ebook-library", update);
   }, []);
 
   useEffect(() => {
@@ -663,14 +663,14 @@ export function EBookView() {
       // after edits are reset, rather than keeping a stale title or cover.
       setMetadataVersion((value) => value + 1);
     };
-    window.addEventListener("harbor:ebook-local-details", update);
-    return () => window.removeEventListener("harbor:ebook-local-details", update);
+    window.addEventListener("havoc:ebook-local-details", update);
+    return () => window.removeEventListener("havoc:ebook-local-details", update);
   }, [ebookId]);
 
   useEffect(() => {
     const update = () => setResumeVersion((version) => version + 1);
-    window.addEventListener("harbor:ebook-resume", update);
-    return () => window.removeEventListener("harbor:ebook-resume", update);
+    window.addEventListener("havoc:ebook-resume", update);
+    return () => window.removeEventListener("havoc:ebook-resume", update);
   }, []);
 
   useEffect(() => {
@@ -707,8 +707,8 @@ export function EBookView() {
         setScreen("browse");
       }
     };
-    window.addEventListener("harbor:local-back", onBack);
-    return () => window.removeEventListener("harbor:local-back", onBack);
+    window.addEventListener("havoc:local-back", onBack);
+    return () => window.removeEventListener("havoc:local-back", onBack);
   }, [ebookId, openEBook, screen, topKind]);
 
   useLocalBackCapability(topKind === "ebook" && (!!ebookId || screen !== "browse"));
@@ -1657,29 +1657,29 @@ function EBookLibraryHero({
           </span>
           {loading && (
             <div className="ebook-hero-skeleton">
-              <span className="harbor-shimmer ebook-hero-sk-title" />
+              <span className="havoc-shimmer ebook-hero-sk-title" />
               <span
-                className="harbor-shimmer ebook-hero-sk-title is-short"
+                className="havoc-shimmer ebook-hero-sk-title is-short"
                 style={{ "--ai-delay": "90ms" } as CSSProperties}
               />
               <span
-                className="harbor-shimmer ebook-hero-sk-byline"
+                className="havoc-shimmer ebook-hero-sk-byline"
                 style={{ "--ai-delay": "180ms" } as CSSProperties}
               />
               <span
-                className="harbor-shimmer ebook-hero-sk-line"
+                className="havoc-shimmer ebook-hero-sk-line"
                 style={{ "--ai-delay": "260ms" } as CSSProperties}
               />
               <span
-                className="harbor-shimmer ebook-hero-sk-line is-short"
+                className="havoc-shimmer ebook-hero-sk-line is-short"
                 style={{ "--ai-delay": "330ms" } as CSSProperties}
               />
               <span
-                className="harbor-shimmer ebook-hero-sk-meta"
+                className="havoc-shimmer ebook-hero-sk-meta"
                 style={{ "--ai-delay": "400ms" } as CSSProperties}
               />
               <span
-                className="harbor-shimmer ebook-hero-sk-button"
+                className="havoc-shimmer ebook-hero-sk-button"
                 style={{ "--ai-delay": "470ms" } as CSSProperties}
               />
             </div>
@@ -1706,7 +1706,7 @@ function EBookLibraryHero({
 
         <div className="ebook-hero-showcase" style={fade}>
           <div className="ebook-hero-book-shadow" aria-hidden="true" />
-          {loading && <span className="harbor-shimmer ebook-hero-sk-book" />}
+          {loading && <span className="havoc-shimmer ebook-hero-sk-book" />}
           <div className="ebook-hero-book-object">
             {current && (
               <EBookBook3D
@@ -1861,7 +1861,7 @@ function EBookRail({
           ? Array.from({ length: 8 }, (_, index) => (
               <div
                 key={index}
-                className="harbor-shimmer relative aspect-[2/3]"
+                className="havoc-shimmer relative aspect-[2/3]"
                 style={{ "--ai-delay": `${index * 80}ms`, borderRadius: 12 } as CSSProperties}
               />
             ))
@@ -1918,17 +1918,17 @@ function EBookGrid({
           ? Array.from({ length: 12 }, (_, index) => (
               <div key={index}>
                 <div
-                  className="harbor-shimmer relative aspect-[2/3]"
+                  className="havoc-shimmer relative aspect-[2/3]"
                   style={{ "--ai-delay": `${index * 70}ms`, borderRadius: 12 } as CSSProperties}
                 />
                 <div
-                  className="harbor-shimmer relative mt-3 h-3.5 w-4/5"
+                  className="havoc-shimmer relative mt-3 h-3.5 w-4/5"
                   style={
                     { "--ai-delay": `${index * 70 + 60}ms`, borderRadius: 999 } as CSSProperties
                   }
                 />
                 <div
-                  className="harbor-shimmer relative mt-2 h-3 w-2/5"
+                  className="havoc-shimmer relative mt-2 h-3 w-2/5"
                   style={
                     { "--ai-delay": `${index * 70 + 120}ms`, borderRadius: 999 } as CSSProperties
                   }
@@ -1966,7 +1966,7 @@ function useEBookReadStatus(ebook: EBook | null, profile: string) {
   const resume = ebookId ? loadEBookResume(profile, ebookId) : null;
   const tracking = ebookId ? getEBookTracking(ebookId) : { status: "PLANNING", progress: 0 };
   const savedLine =
-    ebookId && resume ? loadEBookProgress(profile, ebookId, `${resume.chapterId}:harbor`) : 0;
+    ebookId && resume ? loadEBookProgress(profile, ebookId, `${resume.chapterId}:havoc`) : 0;
   const status =
     tracking.status === "COMPLETED" ||
     (resume?.chapterIndex !== undefined &&
@@ -1987,11 +1987,11 @@ function useEBookReadStatus(ebook: EBook | null, profile: string) {
       const detail = (event as CustomEvent<string>).detail;
       if (!detail || detail === ebookId) setVersion((version) => version + 1);
     };
-    window.addEventListener("harbor:ebook-resume", refresh);
-    window.addEventListener("harbor:ebook-tracking", refresh);
+    window.addEventListener("havoc:ebook-resume", refresh);
+    window.addEventListener("havoc:ebook-tracking", refresh);
     return () => {
-      window.removeEventListener("harbor:ebook-resume", refresh);
-      window.removeEventListener("harbor:ebook-tracking", refresh);
+      window.removeEventListener("havoc:ebook-resume", refresh);
+      window.removeEventListener("havoc:ebook-tracking", refresh);
     };
   }, [ebookId]);
 
@@ -2188,11 +2188,11 @@ function EBookChapterSection({
   const [pagination, setPagination] = useState({ key: "", count: 30 });
   const [view, setView] = useState<"grid" | "list">(() =>
     typeof localStorage !== "undefined" &&
-    localStorage.getItem("harbor.ebook.chapterview") === "list"
+    localStorage.getItem("havoc.ebook.chapterview") === "list"
       ? "list"
       : "grid",
   );
-  useEffect(() => localStorage.setItem("harbor.ebook.chapterview", view), [view]);
+  useEffect(() => localStorage.setItem("havoc.ebook.chapterview", view), [view]);
   const hasVolumes = volumeGroups.some((group) => group.volume);
   const selected = hasVolumes
     ? (volumeGroups.find((group) => group.volume === selectedVolume)?.chapters ?? [])
@@ -3612,7 +3612,7 @@ function EBookDetails({
         <div
           style={{
             bottom:
-              "calc(1.75rem + var(--harbor-music-dock, 0px) + var(--harbor-viewport-bottom, 0px))",
+              "calc(1.75rem + var(--havoc-music-dock, 0px) + var(--havoc-viewport-bottom, 0px))",
           }}
           className="animate-in fade-in slide-in-from-bottom-3 fixed bottom-7 end-7 z-[60]"
         >

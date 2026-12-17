@@ -14,7 +14,7 @@ const MAX_UPLOAD_BYTES = 260_000;
 const FIELD =
   "h-11 min-w-0 rounded-[10px] border border-edge-soft bg-canvas px-4 text-[16.5px] text-ink outline-none placeholder:text-ink-subtle/55 focus-visible:border-edge focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-const FIELD_LABEL = "harbor-settings-label";
+const FIELD_LABEL = "havoc-settings-label";
 
 export function KindEditorModal({ kind, onClose }: { kind: BadgeKind; onClose: () => void }) {
   const t = useT();
@@ -96,7 +96,7 @@ export function KindEditorModal({ kind, onClose }: { kind: BadgeKind; onClose: (
         </div>
         <p className={`max-w-[70ch] ${ROW_DESC}`}>
           {t(
-            "Paste a link to a png, webp, or svg. Harbor will use it for this badge everywhere streams show format chips.",
+            "Paste a link to a png, webp, or svg. Havoc Cine will use it for this badge everywhere streams show format chips.",
           )}
         </p>
       </div>

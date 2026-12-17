@@ -5,8 +5,8 @@ import { normalizeServerOrigin } from "./transport";
 import { connectionQuality } from "./quality";
 import { durableSetItem } from "@/lib/durable-store";
 
-const KEY = "harbor.media-server.connections.v1";
-const TOKEN = "harbor.media-server.token.v1";
+const KEY = "havoc.media-server.connections.v1";
+const TOKEN = "havoc.media-server.token.v1";
 const listeners = new Set<() => void>();
 
 function all(): MediaServerConnection[] {

@@ -253,7 +253,7 @@ export function PostItem({
                 if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) void saveEdit();
                 if (e.key === "Escape") setEditing(false);
               }}
-              className="harbor-scroll min-h-[64px] w-full resize-none rounded-md bg-elevated px-3 py-2.5 text-[14px] leading-relaxed text-ink outline-none ring-1 ring-edge-soft transition-shadow focus:ring-edge"
+              className="havoc-scroll min-h-[64px] w-full resize-none rounded-md bg-elevated px-3 py-2.5 text-[14px] leading-relaxed text-ink outline-none ring-1 ring-edge-soft transition-shadow focus:ring-edge"
             />
             {editError && <p className="text-[12.5px] text-danger">{editError}</p>}
             <div className="flex items-center gap-2">

@@ -44,7 +44,7 @@ async function intentKey(profile: string, provider: string, key: string, url: st
   const identity = JSON.stringify(["magnet", profile, provider, key.trim(), url]);
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(identity));
   return (
-    "harbor.games.magnet-job.v1." +
+    "havoc.games.magnet-job.v1." +
     Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("")
   );
 }

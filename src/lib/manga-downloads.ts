@@ -83,10 +83,10 @@ export type MangaDownloadGroup = {
   chapters: MangaDownloadChapterItem[];
 };
 
-const MANIFEST_KEY = "harbor.manga.downloads.v1";
-const META_KEY = "harbor.manga.downloads.meta.v1";
-const DIR_KEY = "harbor.manga.downloads.dir.v1";
-const PROG_KEY = "harbor.manga.downloads.prog.v1";
+const MANIFEST_KEY = "havoc.manga.downloads.v1";
+const META_KEY = "havoc.manga.downloads.meta.v1";
+const DIR_KEY = "havoc.manga.downloads.dir.v1";
+const PROG_KEY = "havoc.manga.downloads.prog.v1";
 const runtime = new Map<string, MangaDownloadRec>();
 const batchRuntime = new Map<string, MangaDownloadBatchRec>();
 const listeners = new Set<(changed?: string) => void>();
@@ -982,7 +982,7 @@ export function downloadChapter(
  * Downloads a single manga page into the manga download directory. When the
  * chapter is already downloaded locally, the page is copied from its saved
  * file (the reader shows `asset.localhost` URLs for those, which cannot be
- * fetched). Otherwise the page is fetched through the same `harbor_fetch`
+ * fetched). Otherwise the page is fetched through the same `havoc_fetch`
  * backend the reader uses to display pages (so source-required headers work),
  * falling back to the `/manga-img` proxy. Returns the saved file path, or null
  * on failure.
@@ -1015,7 +1015,7 @@ export async function downloadMangaPage(
         const fetchHeaders = { ...IMG_HEADERS, ...headers };
         try {
           const { invoke } = await import("@tauri-apps/api/core");
-          const resp = (await invoke("harbor_fetch", {
+          const resp = (await invoke("havoc_fetch", {
             args: {
               url: pageUrl,
               method: "GET",
@@ -1037,7 +1037,7 @@ export async function downloadMangaPage(
             for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
           }
         } catch {
-          /* harbor_fetch unavailable - fall through to proxy */
+          /* havoc_fetch unavailable - fall through to proxy */
         }
       }
 

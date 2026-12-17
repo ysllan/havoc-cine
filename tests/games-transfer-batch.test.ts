@@ -21,7 +21,7 @@ test("duplicate or unsafe names require individual destination choice, never sil
     "name.",
     "trailing ",
     " leading",
-    ".harbor-hidden",
+    ".havoc-hidden",
     "a\0b",
     "é".repeat(128),
   ]) {

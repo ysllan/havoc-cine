@@ -193,7 +193,7 @@ export default {
 
   "games.sources.discovery.change": "Bağlantıyı değiştir",
 
-  "games.sources.discovery.harbor": "HAVOC CINE kataloğu",
+  "games.sources.discovery.havoc": "HAVOC CINE kataloğu",
 
   "games.sources.discovery.community": "Hydra uyumlu katalog",
 

@@ -415,7 +415,7 @@ const ar: Record<string, string> = {
   ...gameLaunchHealth,
   "games.torrent.share.title": "مشاركة التورنت",
   "games.torrent.share.note":
-    "شارك الملفات المتحقق منها مع الأقران. تتوقف المشاركة عند بلوغ أي حد أو إغلاق Harbor. أوقفها قبل تغيير الملفات.",
+    "شارك الملفات المتحقق منها مع الأقران. تتوقف المشاركة عند بلوغ أي حد أو إغلاق Havoc Cine. أوقفها قبل تغيير الملفات.",
   "games.torrent.share.upload": "حد الرفع (كيلوبايت/ث)",
   "games.torrent.share.ratio": "نسبة المشاركة (1–10)",
   "games.torrent.share.minutes": "الحد الزمني (دقائق)",
@@ -448,14 +448,14 @@ const ar: Record<string, string> = {
   ...liveWeb,
   ...seekSteps,
   "Refract sync": "مزامنة Refract",
-  "Sync watched history and Harbor watchlist changes with Refract.":
+  "Sync watched history and Havoc Cine watchlist changes with Refract.":
     "زامن سجل المشاهدة والتغييرات في قائمة المشاهدة في HAVOC CINE مع Refract.",
   "Refract personal API key": "مفتاح API شخصي لـ Refract",
   "Verifying...": "جارٍ التحقق…",
   "Connect Refract": "ربط Refract",
-  "Refract key saved in Harbor's secret store": "تم حفظ مفتاح Refract في مخزن الأسرار في HAVOC CINE",
+  "Refract key saved in Havoc Cine's secret store": "تم حفظ مفتاح Refract في مخزن الأسرار في HAVOC CINE",
   "Sync watched history and watchlist": "مزامنة سجل المشاهدة وقائمة المشاهدة",
-  "Send watched history and watchlist changes from Harbor to Refract. Only the primary Harbor profile is synced.":
+  "Send watched history and watchlist changes from Havoc Cine to Refract. Only the primary Havoc Cine profile is synced.":
     "أرسل سجل المشاهدة والتغييرات في قائمة المشاهدة من HAVOC CINE إلى Refract. تتم مزامنة الملف الشخصي الأساسي في HAVOC CINE فقط.",
   "Retry pending watches": "إعادة إرسال سجلات المشاهدة المعلقة",
   "Disconnect Refract": "قطع اتصال Refract",
@@ -469,9 +469,9 @@ const ar: Record<string, string> = {
   "Automatic watch threshold": "عتبة تسجيل المشاهدة تلقائيًا",
   "After {count} minutes": "بعد {count} دقائق",
   "{count}% (default)": "{count}% (افتراضي)",
-  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Harbor's own completion threshold is unchanged.":
+  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Havoc Cine's own completion threshold is unchanged.":
     "سجّل الفيلم أو الحلقة في Refract عندما يصل التشغيل إلى المدة أو النسبة المحددة. يُحتسب أيضًا تجاوز العتبة بالتقديم. يُسجّل المحتوى مبكرًا كمُشاهَد، وليس كمُشاهَد جزئيًا. تبقى عتبة إكمال المشاهدة في HAVOC CINE دون تغيير.",
-  "Harbor → Refract Plan to Watch": "HAVOC CINE → Refract: مخطط للمشاهدة",
+  "Havoc Cine → Refract Plan to Watch": "HAVOC CINE → Refract: مخطط للمشاهدة",
   "New watchlist additions and removals are sent automatically while sync is enabled. Requires library:write; reconnect with an updated key if needed. Existing Refract history and other library statuses are preserved.":
     "تُرسل الإضافات والإزالات من قائمة المشاهدة تلقائيًا أثناء تفعيل المزامنة. يتطلب ذلك إذن library:write؛ أعد الاتصال بمفتاح محدّث عند الحاجة. يبقى سجل Refract الحالي وحالات المكتبة الأخرى محفوظة.",
   "{sent} sent · {pending} pending · {failed} unmatched":

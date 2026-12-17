@@ -1,11 +1,11 @@
 import type { EBook } from "./api";
 import { applyLocalEBookDetails } from "./local-details";
 
-const KEY = "harbor.ebook.library.v1";
-const FAVORITES_KEY = "harbor.ebook.favorites.v1";
-const READ_LATER_KEY = "harbor.ebook.read-later.v1";
-const LEGACY_KEY = "harbor.novel.library.v1";
-const LEGACY_FAVORITES_KEY = "harbor.novel.favorites.v1";
+const KEY = "havoc.ebook.library.v1";
+const FAVORITES_KEY = "havoc.ebook.favorites.v1";
+const READ_LATER_KEY = "havoc.ebook.read-later.v1";
+const LEGACY_KEY = "havoc.novel.library.v1";
+const LEGACY_FAVORITES_KEY = "havoc.novel.favorites.v1";
 
 function read(key: string, legacyKey: string): EBook[] {
   try {
@@ -42,7 +42,7 @@ export function toggleEBookLibrary(ebook: EBook): boolean {
     KEY,
     JSON.stringify(exists ? current.filter((item) => item.id !== ebook.id) : [ebook, ...current]),
   );
-  window.dispatchEvent(new Event("harbor:ebook-library"));
+  window.dispatchEvent(new Event("havoc:ebook-library"));
   return !exists;
 }
 export function favoriteEBooks(): EBook[] {
@@ -60,12 +60,12 @@ export function toggleEBookFavorite(ebook: EBook): boolean {
     FAVORITES_KEY,
     JSON.stringify(exists ? current.filter((item) => item.id !== ebook.id) : [ebook, ...current]),
   );
-  window.dispatchEvent(new Event("harbor:ebook-library"));
+  window.dispatchEvent(new Event("havoc:ebook-library"));
   return !exists;
 }
 
 export function eBookReadLater(): EBook[] {
-  return read(READ_LATER_KEY, "harbor.novel.read-later.v1");
+  return read(READ_LATER_KEY, "havoc.novel.read-later.v1");
 }
 
 export function eBookIsReadLater(id: string): boolean {
@@ -79,6 +79,6 @@ export function toggleEBookReadLater(ebook: EBook): boolean {
     READ_LATER_KEY,
     JSON.stringify(exists ? current.filter((item) => item.id !== ebook.id) : [ebook, ...current]),
   );
-  window.dispatchEvent(new Event("harbor:ebook-library"));
+  window.dispatchEvent(new Event("havoc:ebook-library"));
   return !exists;
 }

@@ -8,7 +8,7 @@ const MAX_EDGE = 900;
 const MAX_INPUT_BYTES = 24 * 1024 * 1024;
 const QUALITY = 0.9;
 const ACCEPTED = /^image\/(png|jpeg|webp|gif|avif)$/;
-const EVENT = "harbor:music-playlist-cover";
+const EVENT = "havoc:music-playlist-cover";
 const IS_TAURI = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
 type CoverIndex = Record<string, { file: string; at: number }>;

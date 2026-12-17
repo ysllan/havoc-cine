@@ -1,6 +1,6 @@
 import type { CustomTheme } from "./custom-themes";
 
-export const THEME_JS_CONSENT_KEY = "harbor.theme-js-consent.v1";
+export const THEME_JS_CONSENT_KEY = "havoc.theme-js-consent.v1";
 
 type ConsentMap = Record<string, string>;
 type ScriptedTheme = Pick<CustomTheme, "id" | "js" | "origin">;

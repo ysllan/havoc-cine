@@ -40,7 +40,7 @@ test("Midnight takes the built-in card over instead of running beside it", () =>
   for (const cardHoverStyle of ["default", "marquee"] as const) {
     assert.equal(
       hoverPeekOwner({ hoverPreviewEnabled: true, cardHoverStyle, layout: "sidebar" }),
-      "harbor",
+      "havoc",
     );
     assert.equal(
       hoverPeekOwner({ hoverPreviewEnabled: true, cardHoverStyle, layout: "midnight" }),
@@ -90,9 +90,9 @@ test("the two card owners are never both claiming one hover", () => {
       // exactly one of the two may draw the card.
       for (const layout of ["midnight", "sidebar"] as const) {
         const claim = { hoverPreviewEnabled, cardHoverStyle, layout };
-        const harbor = hoverPeekOwner(claim) === "harbor";
+        const havoc = hoverPeekOwner(claim) === "havoc";
         const theme = midnightPreviewEnabled({ ...CLEAR_GATE, ...claim });
-        assert.ok(!(harbor && theme), `both owners claimed ${cardHoverStyle} on ${layout}`);
+        assert.ok(!(havoc && theme), `both owners claimed ${cardHoverStyle} on ${layout}`);
       }
     }
   }

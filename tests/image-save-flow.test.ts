@@ -37,7 +37,7 @@ function harness(options: { cancel?: boolean; denyDialog?: boolean; denyWrite?: 
     },
     module,
     module.exports,
-    { __TAURI_INTERNALS__: {}, __HARBOR_CONTEXT_REVIEW__: true },
+    { __TAURI_INTERNALS__: {}, __HAVOC_CONTEXT_REVIEW__: true },
   );
   return {
     api: module.exports as typeof import("../src/lib/download/save-binary.ts"),

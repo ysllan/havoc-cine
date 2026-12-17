@@ -1,31 +1,31 @@
 # WinGet packaging
 
-Harbor on the [Windows Package Manager](https://github.com/microsoft/winget-pkgs), so Windows users
+Havoc Cine on the [Windows Package Manager](https://github.com/microsoft/winget-pkgs), so Windows users
 can install and update with:
 
 ```powershell
-winget install HarborStremio.Harbor
-winget upgrade HarborStremio.Harbor
+winget install Havoc.HavocCine
+winget upgrade Havoc.HavocCine
 ```
 
 ## What is here
 
 | File                                     | Purpose                                 |
 | ---------------------------------------- | --------------------------------------- |
-| `HarborStremio.Harbor.yaml`              | Version manifest                        |
-| `HarborStremio.Harbor.installer.yaml`    | Installer manifest (x64 NSIS, per-user) |
-| `HarborStremio.Harbor.locale.en-US.yaml` | Store listing metadata                  |
+| `Havoc.HavocCine.yaml`              | Version manifest                        |
+| `Havoc.HavocCine.installer.yaml`    | Installer manifest (x64 NSIS, per-user) |
+| `Havoc.HavocCine.locale.en-US.yaml` | Store listing metadata                  |
 
 These are the **bootstrap** manifests, used once to create the package. After that,
 [`.github/workflows/winget.yml`](../../.github/workflows/winget.yml) submits every new stable release
 automatically and these files are only a reference.
 
-## Why `HarborStremio.Harbor` and not `site.harbor.Harbor`
+## Why `Havoc.HavocCine` and not `site.harbor.Havoc Cine`
 
-WinGet package identifiers are `Publisher.Package`, not reverse-DNS. `site.harbor.Harbor` is
-technically schema-valid, but it files the package under `manifests/s/site/harbor/Harbor/` with a
-publisher segment reading as "site". `HarborStremio.Harbor` matches the GitHub organisation and lands
-at `manifests/h/HarborStremio/Harbor/`. The Flatpak app ID stays `site.harbor.Harbor`; the two
+WinGet package identifiers are `Publisher.Package`, not reverse-DNS. `site.harbor.Havoc Cine` is
+technically schema-valid, but it files the package under `manifests/s/site/harbor/Havoc Cine/` with a
+publisher segment reading as "site". `Havoc.HavocCine` matches the GitHub organisation and lands
+at `manifests/h/Havoc CineStremio/Havoc Cine/`. The Flatpak app ID stays `site.harbor.Havoc Cine`; the two
 ecosystems have different conventions and are not expected to match.
 
 ## Setup — one-time, maintainers only
@@ -45,7 +45,7 @@ The workflow cannot run until these exist. Steps 1 and 2 require organisation ac
    ```powershell
    winget validate --manifest packaging\winget
    # then open a PR against microsoft/winget-pkgs adding them under
-   # manifests/h/HarborStremio/Harbor/0.9.21/
+   # manifests/h/Havoc CineStremio/Havoc Cine/0.9.21/
    ```
 
    [`komac`](https://github.com/russellbanks/Komac) or `wingetcreate` will do the fork-and-PR for you.
@@ -75,7 +75,7 @@ workflow does the rest.
 - **Installers are unsigned.** No code-signing secret exists in any workflow. WinGet accepts unsigned
   installers, but SmartScreen warnings and occasional antivirus false positives during validation are
   expected.
-- **Harbor's in-app updater is unaware of WinGet.** A user who installs through WinGet will still be
+- **Havoc Cine's in-app updater is unaware of WinGet.** A user who installs through WinGet will still be
   offered in-app updates, the same as a direct `.exe` install. On Linux this is already handled by
   `isLinuxDesktop()` deferring to the package manager; an equivalent WinGet check does not exist and
   is out of scope here.
@@ -86,5 +86,5 @@ They only need refreshing if the bootstrap PR has not been merged yet. To point 
 release, update `PackageVersion`, `InstallerUrl`, `ReleaseDate`, `ReleaseNotesUrl` and the hash:
 
 ```powershell
-winget hash Harbor_<version>_x64-setup.exe
+winget hash Havoc Cine_<version>_x64-setup.exe
 ```

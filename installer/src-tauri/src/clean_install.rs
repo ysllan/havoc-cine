@@ -3,7 +3,7 @@ use std::path::{Path, PathBuf};
 
 pub(crate) fn validate_install_dir(path: &Path) -> Result<(), String> {
     if !path.is_absolute() || path.parent().is_none() {
-        return Err("Choose an absolute Harbor installation folder.".into());
+        return Err("Choose an absolute Havoc Cine installation folder.".into());
     }
     for ancestor in path.ancestors() {
         if let Ok(metadata) = fs::symlink_metadata(ancestor) {
@@ -15,7 +15,7 @@ pub(crate) fn validate_install_dir(path: &Path) -> Result<(), String> {
             #[cfg(not(windows))]
             let linked = metadata.file_type().is_symlink();
             if linked {
-                return Err("Choose a Harbor installation folder outside linked directories.".into());
+                return Err("Choose a Havoc Cine installation folder outside linked directories.".into());
             }
         }
     }
@@ -23,17 +23,17 @@ pub(crate) fn validate_install_dir(path: &Path) -> Result<(), String> {
         let canonical = path.canonicalize().map_err(|e| e.to_string())?;
         let me = std::env::current_exe().map_err(|e| e.to_string())?;
         if me.starts_with(&canonical) {
-            return Err("Run Shipyard from outside the Harbor installation folder to clean install.".into());
+            return Err("Run Installer from outside the Havoc Cine installation folder to clean install.".into());
         }
         let mut entries = fs::read_dir(path).map_err(|e| e.to_string())?;
-        if entries.next().is_some() && !path.join("harbor.exe").is_file() {
-            return Err(format!("{} is not a Harbor installation. Choose an empty folder or the existing Harbor folder.", path.display()));
+        if entries.next().is_some() && !path.join("havoc.exe").is_file() {
+            return Err(format!("{} is not a Havoc Cine installation. Choose an empty folder or the existing Havoc Cine folder.", path.display()));
         }
     }
     Ok(())
 }
 
-// Never follow directory links: a cache or installed component can point outside Harbor.
+// Never follow directory links: a cache or installed component can point outside Havoc Cine.
 pub(crate) fn remove_owned_tree(path: &Path) -> Result<(), String> {
     let metadata = match fs::symlink_metadata(path) {
         Ok(metadata) => metadata,
@@ -58,20 +58,20 @@ pub(crate) fn remove_owned_tree(path: &Path) -> Result<(), String> {
     } else {
         fs::remove_file(path)
     };
-    result.map_err(|e| format!("Cannot remove {}: {e}. Close Harbor and try again.", path.display()))
+    result.map_err(|e| format!("Cannot remove {}: {e}. Close Havoc Cine and try again.", path.display()))
 }
 
 pub(crate) fn data_paths() -> Result<Vec<PathBuf>, String> {
     let mut paths = Vec::new();
     for var in ["APPDATA", "LOCALAPPDATA"] {
-        let base = std::env::var_os(var).ok_or_else(|| format!("{var} is unavailable; cannot clear Harbor data."))?;
+        let base = std::env::var_os(var).ok_or_else(|| format!("{var} is unavailable; cannot clear Havoc Cine data."))?;
         let base = PathBuf::from(base);
         if !base.is_absolute() {
             return Err(format!("{var} must be an absolute path."));
         }
-        paths.push(base.join("app.harbor"));
+        paths.push(base.join("gg.havoc.cine"));
     }
-    for name in ["harbor-trailers", "harbor-ytdlp", "harbor-subs", "harbor-castsubs", "harbor-thumbs", "harbor-notify-posters"] {
+    for name in ["havoc-trailers", "havoc-ytdlp", "havoc-subs", "havoc-castsubs", "havoc-thumbs", "havoc-notify-posters"] {
         paths.push(std::env::temp_dir().join(name));
     }
     Ok(paths)
@@ -83,8 +83,8 @@ mod tests {
 
     #[test]
     fn cleanup_removes_nested_data_but_preserves_neighbors() {
-        let root = std::env::temp_dir().join(format!("shipyard-clean-test-{}", std::process::id()));
-        let owned = root.join("app.harbor");
+        let root = std::env::temp_dir().join(format!("installer-clean-test-{}", std::process::id()));
+        let owned = root.join("gg.havoc.cine");
         fs::create_dir_all(owned.join("settings")).unwrap();
         fs::write(owned.join("settings/config.json"), b"old").unwrap();
         fs::write(root.join("keep.txt"), b"keep").unwrap();
@@ -99,8 +99,8 @@ mod tests {
     #[cfg(windows)]
     #[test]
     fn cleanup_does_not_follow_directory_junctions() {
-        let root = std::env::temp_dir().join(format!("shipyard-link-test-{}", std::process::id()));
-        let owned = root.join("app.harbor");
+        let root = std::env::temp_dir().join(format!("installer-link-test-{}", std::process::id()));
+        let owned = root.join("gg.havoc.cine");
         let outside = root.join("media");
         fs::create_dir_all(&owned).unwrap();
         fs::create_dir_all(&outside).unwrap();

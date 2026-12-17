@@ -5,7 +5,7 @@ import { useContextMenu } from "@/lib/context-menu";
 import { NavHiddenTray, NavEditableItem, NavEditClose, useNavDrag } from "@/chrome/nav-edit";
 import { useNavEditMode } from "@/chrome/nav-edit-mode";
 import { Search } from "@/components/icons/search-icon";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HavocMark } from "@/components/icons/havoc-mark";
 import { NotificationCenter } from "@/components/notification-center/notification-center";
 import { RecordingPill } from "@/chrome/recording-pill";
 import { TogetherButton } from "@/chrome/topbar";
@@ -97,12 +97,12 @@ export function TopDock() {
             data-tv-skip="true"
             onClick={() => setView("home")}
             className="flex shrink-0 items-center gap-2 text-ink"
-            aria-label={t("chrome.harborHome")}
+            aria-label={t("chrome.havocHome")}
           >
             {customMark ? (
               <img src={customMark} alt="" draggable={false} className="h-7 w-7 object-contain" />
             ) : (
-              <HarborMark className="h-7 w-7" />
+              <HavocMark className="h-7 w-7" />
             )}
             {themePreset?.id === "crunch" && (
               <span className="font-display text-[20px] font-bold tracking-[0.06em] leading-none text-ink">
@@ -256,7 +256,7 @@ function TopDockNavButton({
         onKeyDown={drag.onKeyDown}
         data-nav-drop-id={item.id}
         aria-label={label}
-        data-harbor-nav={item.id}
+        data-havoc-nav={item.id}
         data-active={active ? "" : undefined}
         className={`relative flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[12.5px] font-medium transition-colors ${
           drag.over ? "ring-2 ring-accent" : ""

@@ -11,10 +11,10 @@ export const MANGA_UPSCALE_MODEL = {
   source: "https://huggingface.co/lookx2/waifu2x_upconv7",
 } as const;
 
-export const MODEL_CACHE = "harbor.manga.upscale.model.v1";
-export const PAGE_CACHE = "harbor.manga.upscale.pages.v1";
-export const BEST_MODEL_CACHE = "harbor.manga.upscale.best.model.v1";
-export const BEST_PAGE_CACHE = "harbor.manga.upscale.best.pages.v3";
+export const MODEL_CACHE = "havoc.manga.upscale.model.v1";
+export const PAGE_CACHE = "havoc.manga.upscale.pages.v1";
+export const BEST_MODEL_CACHE = "havoc.manga.upscale.best.model.v1";
+export const BEST_PAGE_CACHE = "havoc.manga.upscale.best.pages.v3";
 
 // MangaJaNai V1 is one model per source height, so halftone dots come out at
 // the right frequency. Every file is the same size.

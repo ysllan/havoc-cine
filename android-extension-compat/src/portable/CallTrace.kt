@@ -1,4 +1,4 @@
-package com.harbor.capstan
+package com.havoc.capstan
 
 import com.lagradost.api.Log
 import com.lagradost.cloudstream3.utils.ExtractorProbe

@@ -6,7 +6,7 @@ import {
 import type { HandoffPlan, HandoffProbe } from "./handoff";
 import { UPDATE_CHANNEL_KEY } from "./channel";
 
-export const BETA_RETURN_KEY = "harbor.update.beta-return.v1";
+export const BETA_RETURN_KEY = "havoc.update.beta-return.v1";
 export type BetaReturnTarget = HandoffPlan & { recoveryProtocol: 1 };
 export type BetaReturnContext = {
   version: string;
@@ -74,7 +74,7 @@ export function parseBetaReturnTargets(
 
 export function betaReturnSupported(probe: HandoffProbe | null): boolean {
   // A signed recoverable experimental handoff can bootstrap the marker for a
-  // Windows installation that arrived through NSIS. Harbor Shipyard writes the
+  // Windows installation that arrived through NSIS. Havoc Cine Installer writes the
   // normal managed marker before the experimental app is allowed to remain.
   return !!probe?.supported && probe.platformKey === "windows-x86_64";
 }
@@ -165,7 +165,7 @@ export function returnedToExactVersion(installed: string | null, target: string)
 export function completeBetaReturnPreferences(installed: string): boolean {
   const originals = new Map<string, string | null>();
   try {
-    const pending = JSON.parse(localStorage.getItem("harbor.update.pending") ?? "null");
+    const pending = JSON.parse(localStorage.getItem("havoc.update.pending") ?? "null");
     if (pending?.intent !== "return-beta") return true;
     if (pending.version !== installed) {
       // The native installer restored the previous application after a failed
@@ -173,7 +173,7 @@ export function completeBetaReturnPreferences(installed: string): boolean {
       if (pending.returnPreferenceUndo) {
         for (const [key, betaUpdates] of Object.entries(pending.returnPreferenceUndo.flags)) {
           if (
-            (key !== "harbor.settings" && !key.startsWith("harbor.settings.")) ||
+            (key !== "havoc.settings" && !key.startsWith("havoc.settings.")) ||
             typeof betaUpdates !== "boolean"
           ) {
             throw new Error("Invalid channel recovery flags");
@@ -186,14 +186,14 @@ export function completeBetaReturnPreferences(installed: string): boolean {
         if (channel === null) localStorage.removeItem(UPDATE_CHANNEL_KEY);
         else localStorage.setItem(UPDATE_CHANNEL_KEY, channel);
         const { returnPreferenceUndo: _restored, ...rest } = pending;
-        localStorage.setItem("harbor.update.pending", JSON.stringify(rest));
+        localStorage.setItem("havoc.update.pending", JSON.stringify(rest));
       }
       return true;
     }
     const writes = new Map<string, string>();
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i);
-      if (!key || (key !== "harbor.settings" && !key.startsWith("harbor.settings."))) continue;
+      if (!key || (key !== "havoc.settings" && !key.startsWith("havoc.settings."))) continue;
       const raw = localStorage.getItem(key);
       const value = JSON.parse(raw ?? "null");
       if (
@@ -210,7 +210,7 @@ export function completeBetaReturnPreferences(installed: string): boolean {
       for (const key of writes.keys())
         flags[key] = JSON.parse(localStorage.getItem(key) ?? "{}").betaUpdates;
       localStorage.setItem(
-        "harbor.update.pending",
+        "havoc.update.pending",
         JSON.stringify({
           ...pending,
           returnPreferenceUndo: { channel: localStorage.getItem(UPDATE_CHANNEL_KEY), flags },

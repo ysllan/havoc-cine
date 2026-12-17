@@ -956,7 +956,7 @@ export const ContinueCard = memo(function ContinueCard({
             const trigger = cardRef.current;
             const siblings = Array.from(
               trigger
-                ?.closest(".harbor-row-track")
+                ?.closest(".havoc-row-track")
                 ?.querySelectorAll<HTMLButtonElement>("[data-continue-card-trigger]") ?? [],
             );
             const index = trigger ? siblings.indexOf(trigger) : -1;
@@ -1023,7 +1023,7 @@ export const ContinueCard = memo(function ContinueCard({
         title={t("Choose another source")}
         className="block w-full min-w-0 rounded-xl text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
-        <div className="harbor-poster relative aspect-[16/9] overflow-hidden rounded-xl bg-elevated shadow-[0_2px_8px_-2px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.06)] will-change-transform [transform:translate3d(0,0,0)] transition-transform duration-[220ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-[1.02]">
+        <div className="havoc-poster relative aspect-[16/9] overflow-hidden rounded-xl bg-elevated shadow-[0_2px_8px_-2px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.06)] will-change-transform [transform:translate3d(0,0,0)] transition-transform duration-[220ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-[1.02]">
           <div className="absolute inset-0 bg-gradient-to-br from-raised via-elevated to-surface" />
           {src && (
             <img

@@ -126,7 +126,7 @@
   /* Sticky starts inside the Games scrollport's chrome padding; reserve that and the live dock. */
   max-height: calc(
     100dvh - var(--games-chrome-inset, 0px) - var(--chart-sticky-top) -
-      var(--harbor-music-dock, 0px) - var(--harbor-viewport-bottom, 0px) - 16px
+      var(--havoc-music-dock, 0px) - var(--havoc-viewport-bottom, 0px) - 16px
   );
   overflow-y: auto;
   overscroll-behavior-y: contain;

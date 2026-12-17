@@ -1,8 +1,8 @@
 import { invoke } from "@tauri-apps/api/core";
-import type { HarborFetchResponse, HarborUploadArgs } from "@/lib/generated/fetch-ipc";
+import type { HavocFetchResponse, HavocUploadArgs } from "@/lib/generated/fetch-ipc";
 import { safeFetch } from "@/lib/safe-fetch";
 import { authToken, currentAuthor } from "@/lib/theme-auth";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 import {
   MAX_COLLECTIONS,
   MAX_COLLECTION_ITEMS,
@@ -14,10 +14,10 @@ import {
 import { captureMembershipProfile, isMembershipProfileCurrent } from "@/lib/membership-operations";
 import { queueCollectionPublication } from "@/lib/collection-publication-queue";
 
-const BASE = `${HARBOR_API_BASE}/themes/api/social`;
+const BASE = `${HAVOC_API_BASE}/themes/api/social`;
 const isTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
-export const COMMUNITY_COLLECTIONS_EVENT = "harbor:community-collections-changed";
+export const COMMUNITY_COLLECTIONS_EVENT = "havoc:community-collections-changed";
 
 export function notifyCommunityChanged(): void {
   try {
@@ -128,17 +128,17 @@ export async function fetchUserCollections(
 export async function readOwnedCollectionMirror(token: string): Promise<Collection[]> {
   const handle = currentAuthor()?.handle?.trim();
   if (!handle || !token || authToken() !== token)
-    throw new Error("The Harbor account could not be verified.");
+    throw new Error("The Havoc Cine account could not be verified.");
   const response = await safeFetch(`${BASE}/u/${encodeURIComponent(handle)}`, {
     headers: { authorization: `Bearer ${token}` },
   });
-  if (!response.ok) throw new Error("The Harbor account collections could not be read.");
+  if (!response.ok) throw new Error("The Havoc Cine account collections could not be read.");
   const data: unknown = await response.json();
   if (
     authToken() !== token ||
     currentAuthor()?.handle?.trim().toLowerCase() !== handle.toLowerCase()
   )
-    throw new Error("The Harbor account changed while reading its collections.");
+    throw new Error("The Havoc Cine account changed while reading its collections.");
   if (
     !data ||
     typeof data !== "object" ||
@@ -259,7 +259,7 @@ export async function publishCollectionSnapshot(
   clear = false,
 ): Promise<Collection[]> {
   if (!token || authToken() !== token)
-    throw new Error("The Harbor account changed. Reopen the collection action.");
+    throw new Error("The Havoc Cine account changed. Reopen the collection action.");
   const submitted = trimForPublish(collections);
   const body: Record<string, unknown> = { collections: submitted };
   if (clear) body.clearCollections = true;
@@ -328,11 +328,11 @@ export function publishCollections(): Promise<Collection[]> {
 }
 
 export function collectionShareUrl(handle: string, collectionId: string): string {
-  return `${HARBOR_API_BASE}/collection/${encodeURIComponent(handle)}/${encodeURIComponent(collectionId)}`;
+  return `${HAVOC_API_BASE}/collection/${encodeURIComponent(handle)}/${encodeURIComponent(collectionId)}`;
 }
 
 export function collectionDeepLink(handle: string, collectionId: string): string {
-  return `harbor://collection/${encodeURIComponent(handle)}/${encodeURIComponent(collectionId)}`;
+  return `havoc://collection/${encodeURIComponent(handle)}/${encodeURIComponent(collectionId)}`;
 }
 
 export function collectionCode(handle: string, collectionId: string): string {
@@ -408,7 +408,7 @@ function blobToBase64(blob: Blob): Promise<string> {
   });
 }
 
-// The image endpoints are multipart uploads, which harbor_fetch (string body) can't
+// The image endpoints are multipart uploads, which havoc_fetch (string body) can't
 // carry. In Tauri a plain fetch to harborcommunity.site is CORS-blocked, so route the bytes
 // through a Rust multipart command; on web the browser fetch reaches the origin fine.
 async function postImage(
@@ -421,7 +421,7 @@ async function postImage(
   if (!token) throw new Error("Sign in first.");
   if (isTauri) {
     const dataBase64 = await blobToBase64(blob);
-    const args: HarborUploadArgs = {
+    const args: HavocUploadArgs = {
       url: `${BASE}${path}`,
       field,
       filename,
@@ -430,7 +430,7 @@ async function postImage(
       headers: { authorization: `Bearer ${token}` },
       timeoutMs: 30000,
     };
-    const resp = await invoke<HarborFetchResponse>("harbor_upload", { args });
+    const resp = await invoke<HavocFetchResponse>("havoc_upload", { args });
     return readImageResult(new Response(resp.body, { status: resp.status || 502 }));
   }
   const fd = new FormData();

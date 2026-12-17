@@ -53,7 +53,7 @@ export function subscribePmdbLists(fn: () => void): () => void {
 }
 
 function preferenceKey(): string {
-  return `harbor.publicmetadb.default-list.v1.${activeProfileId()}`;
+  return `havoc.publicmetadb.default-list.v1.${activeProfileId()}`;
 }
 
 export function getPmdbDefaultListId(): string | null {

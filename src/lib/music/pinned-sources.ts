@@ -1,7 +1,7 @@
 import { idbCacheGet, idbCacheSet } from "@/lib/idb-cache";
 import type { MusicTrack } from "./types";
 
-const STORE_KEY = "harbor.music.pinned-sources.v1";
+const STORE_KEY = "havoc.music.pinned-sources.v1";
 const LIMIT = 4000;
 
 export type PinnedSource = { connectorId: string; id: string };

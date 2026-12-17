@@ -16,9 +16,9 @@ const profileImportSource = readFileSync(
   "utf8",
 ).replace(
   /^import[^\n]+profile-store";\r?\n/,
-  `const MIRROR_KEY = "harbor.settings";
-const SHARED_KEY = "harbor.settings.shared";
-const profileKey = (id: string) => \`harbor.settings.\${id}\`;
+  `const MIRROR_KEY = "havoc.settings";
+const SHARED_KEY = "havoc.settings.shared";
+const profileKey = (id: string) => \`havoc.settings.\${id}\`;
 const sourceKeyFor = (id: string, linked: boolean) => linked ? SHARED_KEY : profileKey(id);
 `,
 );
@@ -41,8 +41,8 @@ const importDomains = profileImportModule.importDomains as (
   },
 ) => void;
 
-const installedKey = (profileId: string) => `harbor.installed-addons.${profileId}`;
-const disabledKey = (profileId: string) => `harbor.addons.disabled.${profileId}`;
+const installedKey = (profileId: string) => `havoc.installed-addons.${profileId}`;
+const disabledKey = (profileId: string) => `havoc.addons.disabled.${profileId}`;
 
 type Addon = { id: string; transportUrl: string };
 

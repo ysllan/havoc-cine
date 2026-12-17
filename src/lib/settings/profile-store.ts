@@ -24,13 +24,13 @@ import {
 } from "./secret-fields";
 import type { Settings } from "./types";
 
-export const MIRROR_KEY = "harbor.settings";
-export const SHARED_KEY = "harbor.settings.shared";
-export const PROFILES_KEY = "harbor.profiles.v1";
+export const MIRROR_KEY = "havoc.settings";
+export const SHARED_KEY = "havoc.settings.shared";
+export const PROFILES_KEY = "havoc.profiles.v1";
 let lastSavedAt = 0;
 
 export function profileKey(id: string): string {
-  return `harbor.settings.${id}`;
+  return `havoc.settings.${id}`;
 }
 
 export function sourceKeyFor(profileId: string, linked: boolean): string {

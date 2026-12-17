@@ -15,7 +15,7 @@ import {
 const inputCls =
   "w-full min-h-11 rounded-md bg-elevated px-3 text-[14px] text-ink outline-none ring-1 ring-edge-soft placeholder:text-ink-subtle focus:ring-edge";
 const codeCls =
-  "harbor-scroll w-full resize-y rounded-md bg-elevated p-3 font-mono text-[12.5px] leading-relaxed text-ink outline-none ring-1 ring-edge-soft placeholder:text-ink-subtle focus:ring-edge";
+  "havoc-scroll w-full resize-y rounded-md bg-elevated p-3 font-mono text-[12.5px] leading-relaxed text-ink outline-none ring-1 ring-edge-soft placeholder:text-ink-subtle focus:ring-edge";
 
 type Form = {
   groupFont: string;

@@ -7,7 +7,7 @@ const MAL_KEY = /^mal:(\d+)/i;
 const ANILIST_KEY = /^anilist:(\d+)/i;
 const ANIDB_KEY = /^anidb:(\d+)/i;
 
-const STORE_KEY = "harbor.ratingposters.v1";
+const STORE_KEY = "havoc.ratingposters.v1";
 const MAX_CACHED = 4000;
 
 let disk: Record<string, string> | null = null;

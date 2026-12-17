@@ -56,12 +56,12 @@ export function PageJumpSheet({ open, onClose }: { open: boolean; onClose: () =>
 
   return (
     <div
-      className={`fixed inset-0 z-[82] flex flex-col justify-end bg-black/60 backdrop-blur-sm ${leaving ? "harbor-sheet-scrim-out" : reduce ? "" : "animate-fade-in"}`}
+      className={`fixed inset-0 z-[82] flex flex-col justify-end bg-black/60 backdrop-blur-sm ${leaving ? "havoc-sheet-scrim-out" : reduce ? "" : "animate-fade-in"}`}
       onClick={onClose}
     >
       <style>{SHEET_EXIT_CSS}</style>
       <div
-        className={`flex flex-col gap-6 rounded-t-2xl border-t border-edge-soft/60 bg-elevated px-5 pt-4 ${leaving ? "harbor-sheet-panel-out" : reduce ? "" : "animate-in slide-in-from-bottom-4 duration-300"}`}
+        className={`flex flex-col gap-6 rounded-t-2xl border-t border-edge-soft/60 bg-elevated px-5 pt-4 ${leaving ? "havoc-sheet-panel-out" : reduce ? "" : "animate-in slide-in-from-bottom-4 duration-300"}`}
         style={{ paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 24px)" }}
         onClick={(e) => e.stopPropagation()}
       >

@@ -140,7 +140,7 @@ impl Setups {
         let value = self.clone();
         let owned_id = id.to_owned();
         if std::thread::Builder::new()
-            .name("harbor-setup-reconnect".into())
+            .name("havoc-setup-reconnect".into())
             .spawn(move || {
                 let mut last_activity = Instant::now() - FILE_ACTIVITY_INTERVAL;
                 loop {
@@ -204,7 +204,7 @@ impl Setups {
                     if !running {
                         let failed = code.is_some_and(|code| code != 0)
                             || verification == Some("setup_verification");
-                        // A checker could have run while Harbor was absent. Offer the
+                        // A checker could have run while Havoc Cine was absent. Offer the
                         // recovered files for review; never invent uninterrupted success.
                         let error =
                             scan_error.or(verification.filter(|error| *error != "setup_read"));

@@ -14,7 +14,7 @@ use std::{
 };
 use tokio_util::sync::CancellationToken;
 
-const STORE: &str = ".harbor-wow-addons";
+const STORE: &str = ".havoc-wow-addons";
 const RECORD_LIMIT: usize = 32 * 1024 * 1024;
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]

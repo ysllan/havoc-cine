@@ -9,7 +9,7 @@ export default {
   "games.searchUi.settings": "Ajustes de IA",
   "games.searchUi.setup": "Conecta tu proveedor de IA",
   "games.searchUi.setupNote":
-    "Usa la misma cuenta y modelo de OpenRouter o Groq que utilizas en Harbor.",
+    "Usa la misma cuenta y modelo de OpenRouter o Groq que utilizas en Havoc Cine.",
   "games.searchUi.aiHint":
     "Pulsa Intro cuando quieras. Tus filtros también se aplican a los resultados de IA.",
   "games.searchUi.thinking": "Buscando juegos y comprobando Steam…",

@@ -202,7 +202,7 @@ function compareWinsForBadge(a: AwardWin, b: AwardWin): number {
   return SOURCE_META[b.source].prestige - SOURCE_META[a.source].prestige;
 }
 
-const AWARD_METAS_CACHE_KEY = "harbor.anime_awards.metas.v6";
+const AWARD_METAS_CACHE_KEY = "havoc.anime_awards.metas.v6";
 
 let synonymMap: Map<string, string> | null = null;
 

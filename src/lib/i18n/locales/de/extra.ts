@@ -44,11 +44,11 @@ const extra: Record<string, string> = {
   Next: "Weiter",
   "No corrupted anime found. You're clean.": "Kein beschädigter Anime gefunden. Alles sauber.",
   "Pick a list to view it.": "Wähle eine Liste aus, um sie anzusehen.",
-  "Pick a source once and Harbor keeps playing the rest of that season from the same release, no re-picking. Works best with a debrid season pack. Skipped for anime.":
+  "Pick a source once and Havoc Cine keeps playing the rest of that season from the same release, no re-picking. Works best with a debrid season pack. Skipped for anime.":
     "Wähle einmal eine Quelle aus, und HAVOC CINE spielt den Rest der Staffel aus demselben Release ab, ohne dass du erneut wählen musst. Funktioniert am besten mit einem Debrid-Staffelpaket. Wird bei Anime übersprungen.",
   "Play, then tap the line you hear at two spots (one early, one late) to fix drift.":
     "Starte die Wiedergabe und tippe dann an zwei Stellen auf die gehörte Zeile (einmal früh, einmal spät), um die Abweichung zu korrigieren.",
-  "Plays + ratings sync from Harbor to Trakt.tv.":
+  "Plays + ratings sync from Havoc Cine to Trakt.tv.":
     "Wiedergaben und Bewertungen werden von HAVOC CINE zu Trakt.tv synchronisiert.",
   Previous: "Zurück",
   "Refresh list": "Liste aktualisieren",
@@ -62,8 +62,8 @@ const extra: Record<string, string> = {
   "Save cancelled.": "Speichern abgebrochen.",
   "Save credentials": "Zugangsdaten speichern",
   "Save sync": "Synchronisierung speichern",
-  "Saved harbor-anime-diagnostics.txt ({n} entries). Send us that file.":
-    "harbor-anime-diagnostics.txt gespeichert ({n} Einträge). Sende uns diese Datei.",
+  "Saved havoc-anime-diagnostics.txt ({n} entries). Send us that file.":
+    "havoc-anime-diagnostics.txt gespeichert ({n} Einträge). Sende uns diese Datei.",
   "Saved {n} entries to {path}. Send us that file.":
     "{n} Einträge unter {path} gespeichert. Sende uns diese Datei.",
   "Saves a .txt of your watched anime + series entries so we can see the exact shape and finish the fix. Just titles, ids, and episode numbers.":

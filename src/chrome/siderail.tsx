@@ -2,7 +2,7 @@ import { usePreviewNavCustomization } from "@/lib/theme-preview";
 import { useContextMenu } from "@/lib/context-menu";
 import { useState } from "react";
 import { Search } from "lucide-react";
-import { HarborMark, HavocWordmark } from "@/components/icons/harbor-mark";
+import { HavocMark, HavocWordmark } from "@/components/icons/havoc-mark";
 import { NotificationCenter } from "@/components/notification-center/notification-center";
 import { AccountMenu } from "@/chrome/account-menu/account-menu";
 import { CollapseToggle } from "@/chrome/sidebar/collapse-toggle";
@@ -105,9 +105,9 @@ export function SideRail() {
             type="button"
             onClick={() => setView("home")}
             className="relative flex items-center gap-2 text-accent"
-            aria-label={t("chrome.harborHome")}
+            aria-label={t("chrome.havocHome")}
           >
-            <HarborMark className="h-[22px] w-[22px] shrink-0 drop-shadow-[0_0_10px_var(--color-accent-soft)]" />
+            <HavocMark className="h-[22px] w-[22px] shrink-0 drop-shadow-[0_0_10px_var(--color-accent-soft)]" />
             {!collapsed && <HavocWordmark size="sm" />}
           </button>
         </div>
@@ -284,7 +284,7 @@ function RailItem({
         onContextMenu={(e) =>
           openContextMenu(e, { kind: "nav", itemId, view, label: translated, onOpen: onClick })
         }
-        data-harbor-nav={itemId}
+        data-havoc-nav={itemId}
         data-tauri-drag-region={editing ? "false" : undefined}
         onPointerDown={drag.onPointerDown}
         onKeyDown={drag.onKeyDown}

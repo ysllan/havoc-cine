@@ -1,4 +1,4 @@
-const REVISION_KEY = "harbor.manga.suwayomi-sources-revision.v1";
+const REVISION_KEY = "havoc.manga.suwayomi-sources-revision.v1";
 
 const listeners = new Set<(base: string) => void>();
 

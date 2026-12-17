@@ -296,7 +296,7 @@ async fn resolve(profile: &str, path: &str, version: &str) -> Result<Plan> {
     for p in &additions {
         for name in [
             p.filename.clone(),
-            format!("{}.harbor-disabled", p.filename),
+            format!("{}.havoc-disabled", p.filename),
         ] {
             if root.join(&name).symlink_metadata().is_ok()
                 && !replaced.iter().any(|old| {
@@ -472,7 +472,7 @@ async fn install_held(
     .await
     .unwrap_or(Err("mods_write"));
     // Once a journal exists, recovery owns its files; never delete them outside that transaction.
-    if !root.join(".harbor-mods-transaction.json").exists() {
+    if !root.join(".havoc-mods-transaction.json").exists() {
         for path in created {
             let _ = tokio::fs::remove_file(path).await;
         }

@@ -1,5 +1,5 @@
 //! Spotify control adapter for external native Music playback.
- //! Spotify account browsing, OAuth, user secrets and Remote Connect remain in Harbor.
+ //! Spotify account browsing, OAuth, user secrets and Remote Connect remain in Havoc Cine.
 use super::super::{m3u,MusicTrack};
 use librespot_core::{session::Session,SpotifyUri};
 use parking_lot::RwLock;

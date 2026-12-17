@@ -3,7 +3,7 @@ import { Search } from "@/components/icons/search-icon";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BackToTop } from "@/components/back-to-top";
 import { CollectionCard } from "@/components/collection-card";
-import { HarborLoader } from "@/components/harbor-loader";
+import { HavocLoader } from "@/components/havoc-loader";
 import { COLLECTION_CATEGORIES, COLLECTIONS_CATALOG } from "@/lib/collections-catalog";
 import { layoutHasGlobalBack } from "@/lib/theme";
 import { tmdbSearchCollections, type CollectionHit } from "@/lib/providers/tmdb";
@@ -264,7 +264,7 @@ export function CollectionsView() {
               {!catFeed.done && <div ref={catFeed.sentinelRef} className="h-2" />}
               {catFeed.loading && (
                 <div className="flex justify-center py-6">
-                  <HarborLoader size="sm" />
+                  <HavocLoader size="sm" />
                 </div>
               )}
               {catFeed.done && (
@@ -305,7 +305,7 @@ export function CollectionsView() {
               {!done && <div ref={sentinelRef} className="h-2" />}
               {loading && (
                 <div className="flex justify-center py-6">
-                  <HarborLoader size="sm" />
+                  <HavocLoader size="sm" />
                 </div>
               )}
               {done && hits.length > 0 && (

@@ -1,5 +1,5 @@
 export const DEFAULT_PERSON_BG = "#e4e7ec";
-const PERSON_BG_KEY = "harbor.avatarPersonBg";
+const PERSON_BG_KEY = "havoc.avatarPersonBg";
 
 export function loadPersonBg(): string {
   try {

@@ -13,7 +13,7 @@ const source = (id: string): GameSource => ({
   id,
   name: id,
   url: `https://example.org/${id}.json`,
-  format: "harbor",
+  format: "havoc",
   checkedAt: now,
   enabled: true,
   skipped: 0,

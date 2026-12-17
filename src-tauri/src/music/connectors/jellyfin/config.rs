@@ -2,9 +2,9 @@ use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
 use tauri::Manager;
 
-const MIRROR_SECRET: &str = "harbor.media-server.mirror.v1";
-const TOKEN_SECRET: &str = "harbor.media-server.token.v1";
-const SHARED_DEVICE_ID: &str = "harbor";
+const MIRROR_SECRET: &str = "havoc.media-server.mirror.v1";
+const TOKEN_SECRET: &str = "havoc.media-server.token.v1";
+const SHARED_DEVICE_ID: &str = "havoc";
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -133,7 +133,7 @@ pub fn normalize_origin(value: &str) -> Result<String, String> {
 
 pub fn device_id(root: &Path, origin: &str, user_name: &str) -> String {
     let seed = format!("{}|{origin}|{user_name}", root.display());
-    format!("harbor-music-{:016x}", stable_hash(&seed))
+    format!("havoc-music-{:016x}", stable_hash(&seed))
 }
 
 fn stable_hash(value: &str) -> u64 {
@@ -174,7 +174,7 @@ mod tests {
 
     #[test]
     fn device_ids_separate_two_accounts_on_one_machine() {
-        let root = Path::new("C:/harbor");
+        let root = Path::new("C:/havoc");
         let first = device_id(root, "https://media.example.test", "josiah");
         let second = device_id(root, "https://media.example.test", "isabel");
         assert_ne!(first, second);
@@ -182,7 +182,7 @@ mod tests {
             first,
             device_id(root, "https://media.example.test", "josiah")
         );
-        assert!(first.starts_with("harbor-music-"));
+        assert!(first.starts_with("havoc-music-"));
         assert!(!first.contains('"'));
     }
 
@@ -199,7 +199,7 @@ mod tests {
                 user_id: "abc".to_string(),
                 user_name: "josiah".to_string(),
                 token: "tok".to_string(),
-                device_id: "harbor-music-1".to_string(),
+                device_id: "havoc-music-1".to_string(),
                 server_name: "Basement".to_string(),
                 library_id: Some("lib".to_string()),
             }),
@@ -229,7 +229,7 @@ mod tests {
         assert_eq!(jellyfin.user_id, "u1");
         assert_eq!(
             format!("{TOKEN_SECRET}.{}.{}", jellyfin.profile_id, jellyfin.id),
-            "harbor.media-server.token.v1.default.c1"
+            "havoc.media-server.token.v1.default.c1"
         );
     }
 }

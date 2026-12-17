@@ -276,7 +276,7 @@ function ThreadRow({
 
 const THREADS_PAGE_SIZE = 20;
 
-export function AnilistComments({ harborId }: { harborId: string | null }) {
+export function AnilistComments({ havocId }: { havocId: string | null }) {
   const t = useT();
   const { openSettings } = useView();
   const { settings } = useSettings();
@@ -315,11 +315,11 @@ export function AnilistComments({ harborId }: { harborId: string | null }) {
     let cancelled = false;
     setResolving(true);
     setMediaId(null);
-    if (!harborId) {
+    if (!havocId) {
       setResolving(false);
       return;
     }
-    resolveAnilistMediaId(harborId)
+    resolveAnilistMediaId(havocId)
       .then((id) => {
         if (cancelled) return;
         setMediaId(id);
@@ -332,7 +332,7 @@ export function AnilistComments({ harborId }: { harborId: string | null }) {
     return () => {
       cancelled = true;
     };
-  }, [harborId]);
+  }, [havocId]);
 
   const loadThreads = useCallback(
     async (p: number) => {
@@ -448,7 +448,7 @@ export function AnilistComments({ harborId }: { harborId: string | null }) {
     setCreatingThread(false);
   }, [mediaId, threadTitle, threadBody, creatingThread, t]);
 
-  if (!harborId || resolving) {
+  if (!havocId || resolving) {
     return null;
   }
 

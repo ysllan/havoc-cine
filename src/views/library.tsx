@@ -62,12 +62,12 @@ import { HeroCarousel } from "@/components/hero-carousel";
 import { LibraryFeaturedProvider, useLibraryFeatured } from "./library/featured-context";
 import { pickFeatured } from "./library/featured-picks";
 
-const LIBRARY_TAB_KEY = "harbor.library.tab";
+const LIBRARY_TAB_KEY = "havoc.library.tab";
 
 function readSavedTab(): Tab {
   try {
     let v = localStorage.getItem(LIBRARY_TAB_KEY);
-    const migrated = "harbor.library.tab.split.v1";
+    const migrated = "havoc.library.tab.split.v1";
     if (!localStorage.getItem(migrated)) {
       localStorage.setItem(migrated, "1");
       if (v === "watchlist") {
@@ -111,8 +111,8 @@ export function LibraryView({ active }: { active: boolean }) {
   const contentDrag = useContentDrag();
   useEffect(() => {
     const openGroup = () => setTab("groups");
-    window.addEventListener("harbor:open-library-group", openGroup);
-    return () => window.removeEventListener("harbor:open-library-group", openGroup);
+    window.addEventListener("havoc:open-library-group", openGroup);
+    return () => window.removeEventListener("havoc:open-library-group", openGroup);
   }, []);
 
   useEffect(() => {
@@ -169,7 +169,7 @@ export function LibraryView({ active }: { active: boolean }) {
   return (
     <main
       ref={scrollRef}
-      data-harbor-library
+      data-havoc-library
       className="flex-1 overflow-y-auto px-5 pt-24 pb-14 sm:px-8 lg:px-12 lg:pt-28"
     >
       <LibraryFeaturedProvider>

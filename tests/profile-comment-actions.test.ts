@@ -20,7 +20,7 @@ const replacements = new Map([
   ],
   [
     new URL("../src/lib/config/endpoints.ts", import.meta.url).href,
-    "export const HARBOR_API_BASE = 'https://fixture.invalid';",
+    "export const HAVOC_API_BASE = 'https://fixture.invalid';",
   ],
 ]);
 const hook = registerHooks({

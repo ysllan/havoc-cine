@@ -26,7 +26,7 @@ export default {
   "games.manage.sentNote":
     "{source} wurde geöffnet. Schließe den Vorgang dort ab; HAVOC CINE aktualisiert den Installationsstatus bei deiner Rückkehr.",
   "games.manage.removeNote":
-    "Entfernt {name} und den Harbor-Spielverlauf aus diesem Profil. Das Spiel und seine Dateien werden nicht gelöscht.",
+    "Entfernt {name} und den Havoc Cine-Spielverlauf aus diesem Profil. Das Spiel und seine Dateien werden nicht gelöscht.",
   "games.manage.steamNote":
     "Steam übernimmt die Deinstallation von {name}. Möglicherweise musst du in Steam erneut bestätigen. Sichere vorher lokale Spielstände und Mods, die du behalten möchtest.",
   "games.manage.launcherNote":

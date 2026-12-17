@@ -57,11 +57,11 @@ test("a large episode scan reads storage once and a fresh snapshot follows profi
         { id: "bob", shareStremioWith: "primary" },
       ],
     });
-  h.data.set("harbor.profiles.v1", roster("alice"));
-  h.data.set("harbor.settings.shared", '{"cwPerProfile":true,"accountProvider":"stremio"}');
-  h.data.set("harbor.resume.private.v1.alice", '{"kitsu:12|s1e1":{"ms":600000,"t":100}}');
-  h.data.set("harbor.resume.private.v1.bob", '{"kitsu:12|s1e1":{"ms":120000,"t":200}}');
-  h.data.set("harbor.manualwatched.v1.primary", '["kitsu:12|1|2"]');
+  h.data.set("havoc.profiles.v1", roster("alice"));
+  h.data.set("havoc.settings.shared", '{"cwPerProfile":true,"accountProvider":"stremio"}');
+  h.data.set("havoc.resume.private.v1.alice", '{"kitsu:12|s1e1":{"ms":600000,"t":100}}');
+  h.data.set("havoc.resume.private.v1.bob", '{"kitsu:12|s1e1":{"ms":120000,"t":200}}');
+  h.data.set("havoc.manualwatched.v1.primary", '["kitsu:12|1|2"]');
   const cw = h.load("cw-profile");
   const resume = h.load("resume", { "./cw-profile": cw, "./active-profile-id": h.profiles });
   const manual = h.load("manual-watched", {
@@ -107,7 +107,7 @@ test("a large episode scan reads storage once and a fresh snapshot follows profi
   );
   assert.equal(read(1, old).ratio, 0.5);
   assert.equal(read(2, old).watched, true);
-  h.data.set("harbor.profiles.v1", roster("bob"));
+  h.data.set("havoc.profiles.v1", roster("bob"));
   const current = progress.createEpisodeProgressSnapshot();
   assert.equal(read(1, current).ratio, 0.1);
   assert.equal(read(1, old).ratio, 0.5, "captured render data stays coherent");
@@ -118,7 +118,7 @@ test("a large episode scan reads storage once and a fresh snapshot follows profi
 test("selected profiles stay independent while watched state follows Stremio sharing", () => {
   const h = harness();
   h.data.set(
-    "harbor.profiles.v1",
+    "havoc.profiles.v1",
     JSON.stringify({
       activeId: "alice",
       profiles: [
@@ -152,12 +152,12 @@ test("selected profiles stay independent while watched state follows Stremio sha
   }
   assert.equal(h.parses(), count);
   h.data.set(
-    "harbor.profiles.v1",
+    "havoc.profiles.v1",
     JSON.stringify({ activeId: "bob", profiles: [{ id: "bob", isPrimary: true }] }),
   );
   assert.equal(h.profiles.activeProfileId(), "bob");
   assert.equal(h.profiles.stremioProfileId(), "bob");
-  h.data.delete("harbor.profiles.v1");
+  h.data.delete("havoc.profiles.v1");
   assert.equal(h.profiles.activeProfileId(), "default");
   assert.equal(h.profiles.stremioProfileId(), "");
   assert.equal(h.profiles.primaryProfileId(), "");
@@ -165,21 +165,21 @@ test("selected profiles stay independent while watched state follows Stremio sha
 
 test("reading legacy movie watches before roster initialization defers migration", () => {
   const h = harness();
-  h.data.set("harbor.moviewatched.v1", '["tt1"]');
+  h.data.set("havoc.moviewatched.v1", '["tt1"]');
   const movies = h.load("movie-watched", {
     "./active-profile-id": h.profiles,
     react: {},
     "./storage-recovery": {},
   });
   assert.equal(movies.isMovieWatchedLocal("tt1"), true);
-  assert.equal(h.data.has("harbor.moviewatched.v1"), true);
+  assert.equal(h.data.has("havoc.moviewatched.v1"), true);
   h.data.set(
-    "harbor.profiles.v1",
+    "havoc.profiles.v1",
     JSON.stringify({ activeId: "primary", profiles: [{ id: "primary", isPrimary: true }] }),
   );
   assert.equal(movies.isMovieWatchedLocal("tt1"), true);
-  assert.equal(h.data.get("harbor.moviewatched.v1.primary"), '["tt1"]');
-  assert.equal(h.data.has("harbor.moviewatched.v1.default"), false);
+  assert.equal(h.data.get("havoc.moviewatched.v1.primary"), '["tt1"]');
+  assert.equal(h.data.has("havoc.moviewatched.v1.default"), false);
 });
 
 test("provider fallback remains cached and reacts to legacy settings and explicit overrides", () => {
@@ -188,48 +188,48 @@ test("provider fallback remains cached and reacts to legacy settings and explici
     "./cw-profile": { privateCwProfileId: () => null },
     "./active-profile-id": h.profiles,
   });
-  h.data.set("harbor.settings.shared", '{"theme":"dark"}');
-  h.data.set("harbor.settings", '{"accountProvider":"nuvio"}');
+  h.data.set("havoc.settings.shared", '{"theme":"dark"}');
+  h.data.set("havoc.settings", '{"accountProvider":"nuvio"}');
   assert.equal(h.profiles.isNuvioProviderActive(), true);
   resume.saveResumeMs("tt1", 1000);
-  assert.ok(h.data.has("harbor.resume.private.v1.anon.nuvio-1"));
+  assert.ok(h.data.has("havoc.resume.private.v1.anon.nuvio-1"));
   const count = h.parses();
   for (let i = 0; i < 100; i += 1) {
     assert.equal(h.profiles.isNuvioProviderActive(), true);
     resume.saveResumeMs("tt1", 1000);
   }
   assert.equal(h.parses(), count);
-  h.data.set("harbor.settings", '{"accountProvider":"stremio"}');
+  h.data.set("havoc.settings", '{"accountProvider":"stremio"}');
   assert.equal(h.profiles.isNuvioProviderActive(), false);
   resume.saveResumeMs("tt2", 2000);
-  assert.ok(h.data.has("harbor.resume"));
-  h.data.set("harbor.account-provider", "nuvio");
+  assert.ok(h.data.has("havoc.resume"));
+  h.data.set("havoc.account-provider", "nuvio");
   assert.equal(h.profiles.isNuvioProviderActive(), true);
-  h.data.set("harbor.account-provider", "stremio");
+  h.data.set("havoc.account-provider", "stremio");
   assert.equal(h.profiles.isNuvioProviderActive(), false);
 });
 
 test("resume and watched flags use the same provider when legacy settings disagree", () => {
   const h = harness();
-  h.data.set("harbor.settings.shared", '{"accountProvider":"stremio"}');
-  h.data.set("harbor.settings", '{"accountProvider":"nuvio"}');
+  h.data.set("havoc.settings.shared", '{"accountProvider":"stremio"}');
+  h.data.set("havoc.settings", '{"accountProvider":"nuvio"}');
   const resume = h.load("resume", {
     "./cw-profile": { privateCwProfileId: () => null },
     "./active-profile-id": h.profiles,
   });
   assert.equal(h.profiles.isNuvioProviderActive(), false);
   resume.saveResumeMs("tt-order", 1234);
-  assert.ok(h.data.has("harbor.resume"));
-  assert.equal(h.data.has("harbor.resume.private.v1.anon.nuvio-1"), false);
+  assert.ok(h.data.has("havoc.resume"));
+  assert.equal(h.data.has("havoc.resume.private.v1.anon.nuvio-1"), false);
 });
 
 test("bulk Nuvio watched flags are isolated and updated with one storage write", () => {
   const h = harness();
   h.data.set(
-    "harbor.nuvio.state.v1",
+    "havoc.nuvio.state.v1",
     JSON.stringify({ session: { user: { id: "bulk-account" } }, activeProfileIndex: 1 }),
   );
-  h.data.set("harbor.account-provider", "nuvio");
+  h.data.set("havoc.account-provider", "nuvio");
   let writes = 0;
   const flags = h.load("watched-flag", {
     "./active-profile-id": h.profiles,
@@ -248,17 +248,17 @@ test("bulk Nuvio watched flags are isolated and updated with one storage write",
   assert.equal(flags.isWatchedFlagged("tt-watch-1399"), true);
   flags.reconcileNuvioWatchedFlags(1, ids, "bulk-account");
   assert.equal(writes, 1, "same snapshot should not write twice");
-  h.data.set("harbor.account-provider", "stremio");
+  h.data.set("havoc.account-provider", "stremio");
   assert.equal(flags.isWatchedFlagged("tt-watch-1399"), false);
-  h.data.set("harbor.account-provider", "nuvio");
+  h.data.set("havoc.account-provider", "nuvio");
   assert.equal(flags.isWatchedFlagged("tt-watch-1399"), true);
 });
 
 test("Nuvio watched stores isolate accounts offline, retain both owners, and never adopt unowned legacy data", () => {
   const h = harness();
-  h.data.set("harbor.account-provider", "nuvio");
-  h.data.set("harbor.watchedFlag.nuvio.v1.1", '["legacy"]');
-  h.data.set("harbor.watchedFlag.v1", '["legacy-stremio"]');
+  h.data.set("havoc.account-provider", "nuvio");
+  h.data.set("havoc.watchedFlag.nuvio.v1.1", '["legacy"]');
+  h.data.set("havoc.watchedFlag.v1", '["legacy-stremio"]');
   const persistCritical = (key, value) => h.data.set(key, value);
   const deps = {
     "./active-profile-id": h.profiles,
@@ -275,10 +275,10 @@ test("Nuvio watched stores isolate accounts offline, retain both owners, and nev
   });
   const activate = (id, slot = 1) => {
     h.data.set(
-      "harbor.nuvio.state.v1",
+      "havoc.nuvio.state.v1",
       JSON.stringify({ session: id ? { user: { id } } : null, activeProfileIndex: slot }),
     );
-    h.events.dispatchEvent(new Event("harbor:nuvio-state-changed"));
+    h.events.dispatchEvent(new Event("havoc:nuvio-state-changed"));
   };
   let notifications = 0;
   movies.subscribeMovieWatched(() => notifications++);
@@ -318,5 +318,5 @@ test("Nuvio watched stores isolate accounts offline, retain both owners, and nev
   manual.setManualWatched("unowned", 1, 1, true);
   assert.equal(flags.isWatchedFlagged("movie-A"), false);
   assert.equal(h.data.size, before);
-  assert.equal(h.data.has("harbor.watchedFlag.nuvio.v1.1"), true);
+  assert.equal(h.data.has("havoc.watchedFlag.nuvio.v1.1"), true);
 });

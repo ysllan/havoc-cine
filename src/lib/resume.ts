@@ -2,8 +2,8 @@ import type { ExternalCwSource } from "@/lib/stremio";
 import { privateCwProfileId } from "./cw-profile";
 import { isNuvioProviderActive as isNuvioMode, getNuvioActiveSlot } from "./active-profile-id";
 
-const KEY = "harbor.resume";
-const PRIVATE_PREFIX = "harbor.resume.private.v1.";
+const KEY = "havoc.resume";
+const PRIVATE_PREFIX = "havoc.resume.private.v1.";
 
 let cachedNuvioAccountRaw: string | null = null;
 let cachedNuvioAccountId = "anon";
@@ -11,7 +11,7 @@ let cachedNuvioAccountId = "anon";
 function nuvioAccountId(): string {
   try {
     const raw =
-      localStorage.getItem("harbor.nuvio.state.v1") ?? localStorage.getItem("harbor.nuvio.state");
+      localStorage.getItem("havoc.nuvio.state.v1") ?? localStorage.getItem("havoc.nuvio.state");
     if (raw === cachedNuvioAccountRaw) return cachedNuvioAccountId;
     cachedNuvioAccountRaw = raw;
     if (raw) {
@@ -126,7 +126,7 @@ let cachedProfileRosterId = "";
 function activeResumeProfileId(ownerId?: string): string {
   if (ownerId) return ownerId;
   try {
-    const raw = localStorage.getItem("harbor.profiles.v1");
+    const raw = localStorage.getItem("havoc.profiles.v1");
     if (raw === cachedProfileRosterRaw) return cachedProfileRosterId;
     const roster = JSON.parse(raw ?? "null") as {
       activeId?: string;
@@ -304,7 +304,7 @@ export function clearAllNuvioResume(): void {
     const toRemove: string[] = [];
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i);
-      if (key && (key.startsWith("harbor.resume.private.v1.nuvio-") || key.includes(".nuvio-"))) {
+      if (key && (key.startsWith("havoc.resume.private.v1.nuvio-") || key.includes(".nuvio-"))) {
         toRemove.push(key);
       }
     }

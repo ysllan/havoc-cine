@@ -97,7 +97,7 @@ test("Issue 1: Player scrobble hook is mounted in use-player-media pipeline and 
     "useNuvioScrobble must be mounted alongside Trakt, Simkl, and PMDB",
   );
 
-  // Harbor profile 0 maps to Nuvio slot 1 (primary)
+  // Havoc Cine profile 0 maps to Nuvio slot 1 (primary)
   assert.equal(resolveNuvioProfileIndex(0), 1);
   assert.equal(resolveNuvioProfileIndex("0"), 1);
   assert.equal(resolveNuvioProfileIndex(2), 2);
@@ -161,7 +161,7 @@ test("Issue 2: Library cache, queues, cursors, and tombstones are strictly scope
   // clearNuvioLibraryCache purges all keys
   clearNuvioLibraryCache();
   for (const k of mockStorage.keys()) {
-    assert.ok(!k.startsWith("harbor.nuvio.library."), `Stale library key remaining: ${k}`);
+    assert.ok(!k.startsWith("havoc.nuvio.library."), `Stale library key remaining: ${k}`);
   }
 });
 
@@ -224,7 +224,7 @@ test("Issue 3: PIN cache is account-scoped and purged on signout", async () => {
   // Sign out clears all PIN caches and session unlocks
   clearAllNuvioPinCaches();
   for (const k of mockStorage.keys()) {
-    assert.ok(!k.startsWith("harbor.nuvio.pin_cache."), `Stale pin key remaining: ${k}`);
+    assert.ok(!k.startsWith("havoc.nuvio.pin_cache."), `Stale pin key remaining: ${k}`);
   }
 });
 
@@ -324,20 +324,20 @@ test("Review 2 Issue 1: Private resume strictly isolates owner writes, reads, an
 
   // 1. A write without explicit owner only enters shared KEY, never entering private scope
   saveResumeMs("tt100", 45000, 1, 1);
-  const sharedRaw = mockStorage.get("harbor.resume");
+  const sharedRaw = mockStorage.get("havoc.resume");
   assert.ok(
     sharedRaw && sharedRaw.includes("tt100|s1e1"),
     "Unowned write must enter shared resume",
   );
   assert.equal(
-    mockStorage.has("harbor.resume.private.v1.alice"),
+    mockStorage.has("havoc.resume.private.v1.alice"),
     false,
     "Unowned write must never enter active private profile",
   );
 
   // 2. An explicit owner write lands in both shared and private scopes
   saveResumeMs("tt101", 90000, 1, 1, undefined, undefined, undefined, "alice");
-  const privateAlice = mockStorage.get("harbor.resume.private.v1.alice");
+  const privateAlice = mockStorage.get("havoc.resume.private.v1.alice");
   assert.ok(
     privateAlice && privateAlice.includes("tt101|s1e1"),
     "Owner write must enter private profile",
@@ -345,7 +345,7 @@ test("Review 2 Issue 1: Private resume strictly isolates owner writes, reads, an
 
   // 3. Clear with acknowledged option clears only active private scope without deleting shared progress
   mockStorage.set(
-    "harbor.profiles.v1",
+    "havoc.profiles.v1",
     JSON.stringify({
       activeId: "alice",
       profiles: [
@@ -354,15 +354,15 @@ test("Review 2 Issue 1: Private resume strictly isolates owner writes, reads, an
       ],
     }),
   );
-  mockStorage.set("harbor.settings.shared", JSON.stringify({ cwPerProfile: true }));
+  mockStorage.set("havoc.settings.shared", JSON.stringify({ cwPerProfile: true }));
   clearResume("tt101", 1, 1, { acknowledged: true });
   assert.equal(
-    mockStorage.get("harbor.resume.private.v1.alice")?.includes("tt101|s1e1"),
+    mockStorage.get("havoc.resume.private.v1.alice")?.includes("tt101|s1e1"),
     false,
     "Private clear must remove from private scope",
   );
   assert.ok(
-    mockStorage.get("harbor.resume")?.includes("tt101|s1e1"),
+    mockStorage.get("havoc.resume")?.includes("tt101|s1e1"),
     "Private clear must not delete from shared progress",
   );
 });
@@ -389,11 +389,11 @@ test("Review 2 Issue 2: Nuvio watch progress and playback items are strictly sco
   clearCachedPlaybackItems();
   for (const k of mockStorage.keys()) {
     assert.ok(
-      !k.startsWith("harbor.nuvio.watch_progress."),
+      !k.startsWith("havoc.nuvio.watch_progress."),
       "Watch progress cache must be cleared",
     );
     assert.ok(
-      !k.startsWith("harbor.nuvio.playback_items."),
+      !k.startsWith("havoc.nuvio.playback_items."),
       "Playback items cache must be cleared",
     );
   }
@@ -408,8 +408,8 @@ test("Review 2 Issue 3: Switching to Nuvio provider dynamically updates Continue
   );
   assert.match(
     cwSource,
-    /window\.addEventListener\(["']harbor:account-provider-changed["'],\s*onProfileChange\)/,
-    "harbor:account-provider-changed must be wired to onProfileChange to update provider CW state",
+    /window\.addEventListener\(["']havoc:account-provider-changed["'],\s*onProfileChange\)/,
+    "havoc:account-provider-changed must be wired to onProfileChange to update provider CW state",
   );
   assert.match(
     cwSource,
@@ -775,7 +775,7 @@ test("Review 3 Issue 3: Playback deletion updates account-scoped cache key", asy
   );
 
   // Also seed legacy slot key to verify it is wiped
-  mockStorage.set("harbor.nuvio.playback_items.slot.1", JSON.stringify([{ _id: "tt-del-target" }]));
+  mockStorage.set("havoc.nuvio.playback_items.slot.1", JSON.stringify([{ _id: "tt-del-target" }]));
 
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async () =>
@@ -800,7 +800,7 @@ test("Review 3 Issue 3: Playback deletion updates account-scoped cache key", asy
       "Surviving items must remain in account-scoped playback cache",
     );
     assert.equal(
-      mockStorage.has("harbor.nuvio.playback_items.slot.1"),
+      mockStorage.has("havoc.nuvio.playback_items.slot.1"),
       false,
       "Legacy un-scoped slot key must be purged",
     );
@@ -817,7 +817,7 @@ test("Review 4 Issue 1: Player resume autosave uses effective Nuvio profile, iso
   mockStorage.clear();
 
   // Set account provider to Nuvio
-  mockStorage.set("harbor.account-provider", "nuvio");
+  mockStorage.set("havoc.account-provider", "nuvio");
 
   // Account A signs in
   saveNuvioState({
@@ -833,19 +833,19 @@ test("Review 4 Issue 1: Player resume autosave uses effective Nuvio profile, iso
     lastSyncedAt: Date.now(),
   });
 
-  // The player saves resume position passing a Harbor profile ID (e.g. "default") or undefined
+  // The player saves resume position passing a Havoc Cine profile ID (e.g. "default") or undefined
   // simulating useResumeAutosave / usePlayerExit:
   saveResumeMs("tt-movie-a", 150000, undefined, undefined, undefined, 0.5, "nuvio", "default");
 
-  // Verify that shared harbor.resume key was NOT polluted
+  // Verify that shared havoc.resume key was NOT polluted
   assert.equal(
-    mockStorage.has("harbor.resume"),
+    mockStorage.has("havoc.resume"),
     false,
-    "Nuvio playback must never write to shared harbor.resume key",
+    "Nuvio playback must never write to shared havoc.resume key",
   );
 
   // Verify that the entry was stored in the account-scoped and profile-scoped key
-  const accAKey = "harbor.resume.private.v1.user-A.nuvio-1";
+  const accAKey = "havoc.resume.private.v1.user-A.nuvio-1";
   assert.ok(mockStorage.has(accAKey), "Must write to account-scoped Nuvio key");
   assert.ok(mockStorage.get(accAKey)?.includes("tt-movie-a"));
 
@@ -861,7 +861,7 @@ test("Review 4 Issue 1: Player resume autosave uses effective Nuvio profile, iso
   assert.equal(mockStorage.has(accAKey), false, "Sign-out must purge Nuvio resume data");
 
   // Account B signs in
-  mockStorage.set("harbor.account-provider", "nuvio");
+  mockStorage.set("havoc.account-provider", "nuvio");
   saveNuvioState({
     session: {
       access_token: "tok-B",
@@ -881,10 +881,10 @@ test("Review 4 Issue 1: Player resume autosave uses effective Nuvio profile, iso
 
   // Account B saves their own playback
   saveResumeMs("tt-movie-a", 45000, undefined, undefined, undefined, 0.15, "nuvio", "default");
-  const accBKey = "harbor.resume.private.v1.user-B.nuvio-1";
+  const accBKey = "havoc.resume.private.v1.user-B.nuvio-1";
   assert.ok(mockStorage.has(accBKey), "Account B writes to their own key");
   assert.equal(readResumeEntry("tt-movie-a")?.ms, 45000);
-  assert.equal(mockStorage.has("harbor.resume"), false, "Shared key remains unpolluted");
+  assert.equal(mockStorage.has("havoc.resume"), false, "Shared key remains unpolluted");
 });
 
 test("Review 4 Issue 2: In-flight library update to the same title preserves the newer version", async () => {
@@ -948,7 +948,7 @@ test("Review 4 Issue 2: In-flight library update to the same title preserves the
 
 test("Review 5 Issue 1: In-flight watch progress and library pulls discard responses if user switches accounts or signs out", async () => {
   mockStorage.clear();
-  mockStorage.set("harbor.account-provider", "nuvio");
+  mockStorage.set("havoc.account-provider", "nuvio");
 
   // Part 1: Watch progress pull under Account A; Account switches to Account B while in-flight
   saveNuvioState({
@@ -1127,7 +1127,7 @@ test("Review 5 Issue 1: In-flight watch progress and library pulls discard respo
 
 test("Discarded watch progress pull does not clear the next account's playback cache", async () => {
   mockStorage.clear();
-  mockStorage.set("harbor.account-provider", "nuvio");
+  mockStorage.set("havoc.account-provider", "nuvio");
   const account = (id: string) => ({
     session: {
       access_token: `tok-${id}`,
@@ -1204,7 +1204,7 @@ test("Discarded watch progress pull does not clear the next account's playback c
 
 test("Nuvio watched snapshots page past 1000 and failed reads never prune local state", async () => {
   mockStorage.clear();
-  mockStorage.set("harbor.account-provider", "nuvio");
+  mockStorage.set("havoc.account-provider", "nuvio");
   saveNuvioState({
     session: {
       access_token: "paging-test",
@@ -1248,7 +1248,7 @@ test("Nuvio watched snapshots page past 1000 and failed reads never prune local 
     assert.equal(items?.length, 1001, "all pages should be collected");
     assert.equal(pages, 2, "full first page requires a second request");
 
-    const key = "harbor.manualwatched.v1.nuvio.v2.paging-account.slot.1";
+    const key = "havoc.manualwatched.v1.nuvio.v2.paging-account.slot.1";
     mockStorage.set(key, '["kitsu:12|1|200"]');
     globalThis.fetch = async () =>
       ({
@@ -1266,7 +1266,7 @@ test("Nuvio watched snapshots page past 1000 and failed reads never prune local 
 
 test("Nuvio limited watch-progress response preserves cached episodes beyond the first 50", async () => {
   mockStorage.clear();
-  mockStorage.set("harbor.account-provider", "nuvio");
+  mockStorage.set("havoc.account-provider", "nuvio");
   saveNuvioState({
     session: {
       access_token: "limit-test",
@@ -1312,7 +1312,7 @@ test("Nuvio limited watch-progress response preserves cached episodes beyond the
 
 test("simultaneous detail and home watched reconciliation shares one cloud snapshot", async () => {
   mockStorage.clear();
-  mockStorage.set("harbor.account-provider", "nuvio");
+  mockStorage.set("havoc.account-provider", "nuvio");
   saveNuvioState({
     session: {
       access_token: "once-token",

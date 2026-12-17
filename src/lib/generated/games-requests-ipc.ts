@@ -1,4 +1,4 @@
-// Generated from src-tauri/src/games/mod.rs; do not edit. Regenerate: HARBOR_WRITE_BINDINGS=1 cargo test export_bindings
+// Generated from src-tauri/src/games/mod.rs; do not edit. Regenerate: HAVOC_WRITE_BINDINGS=1 cargo test export_bindings
 
 export type HydraImportRequest = { profile: string, session: string, directory: string, };
 

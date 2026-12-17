@@ -191,7 +191,7 @@ function VaultPlanner({
 }) {
   const t = useT(),
     language = useUiLanguage(),
-    storageKey = `harbor.games.gw2.vault:${profile}`;
+    storageKey = `havoc.games.gw2.vault:${profile}`;
   const [plan, setPlan] = useState<Gw2Plan>(() => {
     try {
       return readGw2Plan(localStorage.getItem(storageKey), vault.season);

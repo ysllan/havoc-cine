@@ -44,7 +44,7 @@ pub fn cancel(profile: &str, operation: &str) { if let Ok(active) = jobs().lock(
 pub fn cancel_profile(profile: &str) { if let Ok(active) = jobs().lock() { if let Some(job) = active.as_ref().filter(|j| j.profile == profile) { job.cancel.store(true, Ordering::Relaxed); } } }
 pub fn discard(profile: &str, token: &str) { if let Ok(mut held) = plans().lock() { if held.get(token).is_some_and(|p| p.profile == profile) { held.remove(token); } } }
 pub(super) fn client() -> Result<reqwest::Client> {
-    reqwest::Client::builder().user_agent("Harbor-Games/0.9 (https://harborcommunity.site)").connect_timeout(Duration::from_secs(10)).read_timeout(Duration::from_secs(30)).timeout(Duration::from_secs(300))
+    reqwest::Client::builder().user_agent("Havoc Cine-Games/0.9 (https://harborcommunity.site)").connect_timeout(Duration::from_secs(10)).read_timeout(Duration::from_secs(30)).timeout(Duration::from_secs(300))
         .redirect(reqwest::redirect::Policy::custom(|a| { if a.previous().len() >= 3 || data::host(a.url().as_str()).is_err() { a.error("runtime redirect") } else { a.follow() } })).build().map_err(|_| "instance_network")
 }
 pub async fn cancellable<T>(cancel: &AtomicBool, future: impl std::future::Future<Output = T>) -> Result<T> {
@@ -217,7 +217,7 @@ pub async fn install(profile: String, token: String, operation: String, progress
     if let Some(forge) = prepared.forge {
         // Windows limits a child process's working directory even when file
         // APIs accept longer paths. Keep the stage above the profile/instance
-        // IDs, inside the user's same Harbor Minecraft storage directory.
+        // IDs, inside the user's same Havoc Cine Minecraft storage directory.
         let stage_root = prepared.folder.parent().and_then(Path::parent).ok_or("instance_folder")?;
         let receipt = super::minecraft_forge_process::install(&root, stage_root, java.as_ref().ok_or("java_invalid")?, &forge.setup, &forge.inputs, &runtime.game, &runtime.loader, &runtime.loader_version, work.0.cancel.clone(), |done, total| {
             progress(Progress { profile: profile.clone(), operation_id: operation.clone(), phase: "processors", name: String::new(), files: done, total_files: total, bytes: prepared.plan.bytes, total_bytes: prepared.plan.bytes });
@@ -238,7 +238,7 @@ mod tests {
     use super::*;
     struct Fixture { base: PathBuf, root: PathBuf }
     impl Fixture {
-        fn new() -> Self { let base = PathBuf::from(std::env::var_os("HARBOR_GAME_TEST_ROOT").unwrap_or_else(|| std::env::temp_dir().into_os_string())); fs::create_dir_all(&base).unwrap(); let root = base.join(format!("runtime-qa-{}", uuid::Uuid::new_v4())); fs::create_dir(&root).unwrap(); Self { base, root } }
+        fn new() -> Self { let base = PathBuf::from(std::env::var_os("HAVOC_GAME_TEST_ROOT").unwrap_or_else(|| std::env::temp_dir().into_os_string())); fs::create_dir_all(&base).unwrap(); let root = base.join(format!("runtime-qa-{}", uuid::Uuid::new_v4())); fs::create_dir(&root).unwrap(); Self { base, root } }
     }
     impl Drop for Fixture { fn drop(&mut self) { let root = self.root.canonicalize().unwrap(); assert!(root.starts_with(self.base.canonicalize().unwrap())); assert!(root.file_name().unwrap().to_string_lossy().starts_with("runtime-qa-")); fs::remove_dir_all(root).unwrap(); } }
     #[test]
@@ -254,7 +254,7 @@ mod tests {
     #[tokio::test]
     #[ignore = "Explicit opt-in: downloads one small official logging configuration; no executable content"]
     async fn minecraft_runtime_download_repair_hash_and_partial_cleanup() {
-        let Some(path) = std::env::var_os("HARBOR_MINECRAFT_RUNTIME_FIXTURE") else { panic!("Set the official runtime fixture directory"); };
+        let Some(path) = std::env::var_os("HAVOC_MINECRAFT_RUNTIME_FIXTURE") else { panic!("Set the official runtime fixture directory"); };
         let value: Value = serde_json::from_slice(&fs::read(PathBuf::from(path).join("minecraft-version.json")).unwrap()).unwrap();
         let file = data::file(&value["logging"]["client"]["file"], "logging/client.xml".into()).unwrap(); assert!(file.size < 64 * 1024);
         let fixture = Fixture::new(); let client = client().unwrap(); let cancel = AtomicBool::new(false); let received = AtomicU64::new(0);
@@ -271,7 +271,7 @@ mod tests {
     #[ignore = "Explicit opt-in: tests install/repair transactions with two small official configuration downloads"]
     async fn minecraft_runtime_install_is_profile_bound_repairable_and_cancelable() {
         let fixture = Fixture::new(); let profile = "runtime-transaction-qa"; let path = fixture.root.to_str().unwrap();
-        let value: Value = serde_json::from_slice(&fs::read(PathBuf::from(std::env::var_os("HARBOR_MINECRAFT_RUNTIME_FIXTURE").expect("runtime fixture")).join("minecraft-version.json")).unwrap()).unwrap();
+        let value: Value = serde_json::from_slice(&fs::read(PathBuf::from(std::env::var_os("HAVOC_MINECRAFT_RUNTIME_FIXTURE").expect("runtime fixture")).join("minecraft-version.json")).unwrap()).unwrap();
         let instance = instances::create(profile, path, "Transaction QA", value["id"].as_str().unwrap()).unwrap();
         let root = instances::library(profile, path).unwrap(); let (folder, _) = instances::load(&root, profile, &instance.id).unwrap();
         fs::write(folder.join("game/world-marker.txt"), b"preserve world").unwrap();
@@ -300,7 +300,7 @@ mod tests {
     #[tokio::test]
     #[ignore = "Explicit opt-in: fetches current official runtime metadata, never game binaries"]
     async fn minecraft_runtime_live_metadata() {
-        let instance = instances::Instance { schema: 1, id: uuid::Uuid::new_v4().to_string(), owner: instances::owner("runtime-qa").unwrap(), name: "Runtime metadata QA".into(), game_version: std::env::var("HARBOR_MINECRAFT_VERSION").unwrap_or_else(|_| "1.21.1".into()), loader: "fabric".into(), loader_version: std::env::var("HARBOR_FABRIC_VERSION").unwrap_or_else(|_| "0.16.10".into()), created_at: 0, pack: None, files: 0, bytes: 0 };
+        let instance = instances::Instance { schema: 1, id: uuid::Uuid::new_v4().to_string(), owner: instances::owner("runtime-qa").unwrap(), name: "Runtime metadata QA".into(), game_version: std::env::var("HAVOC_MINECRAFT_VERSION").unwrap_or_else(|_| "1.21.1".into()), loader: "fabric".into(), loader_version: std::env::var("HAVOC_FABRIC_VERSION").unwrap_or_else(|_| "0.16.10".into()), created_at: 0, pack: None, files: 0, bytes: 0 };
         let result = resolve(&instance, &AtomicBool::new(false)).await.unwrap(); assert!(result.files.len() > 100); assert!(result.classpath.len() > 10); assert_eq!(result.main, "net.fabricmc.loader.impl.launch.knot.KnotClient"); assert!(result.files.iter().any(|f| f.path.contains("fabric-loader")));
         println!("Official runtime metadata: {} files, {} bytes, Java {}", result.files.len(), result.files.iter().map(|f| f.size).sum::<u64>(), result.java);
     }

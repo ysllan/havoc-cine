@@ -25,13 +25,13 @@ test("only an alternate destination selection persists the preference", () => {
   const events: string[] = [];
   const actions = {
     setMenuOpen: (open: boolean) => events.push(`menu:${open}`),
-    rememberPreference: (action: "browser" | "harbor") => events.push(`remember:${action}`),
-    openInHarbor: () => events.push("open:harbor"),
+    rememberPreference: (action: "browser" | "havoc") => events.push(`remember:${action}`),
+    openInHavocCine: () => events.push("open:havoc"),
     openInBrowser: () => events.push("open:browser"),
   };
 
-  chooseExternalLinkDestination("harbor", "main", actions);
-  assert.deepEqual(events, ["menu:false", "open:harbor"]);
+  chooseExternalLinkDestination("havoc", "main", actions);
+  assert.deepEqual(events, ["menu:false", "open:havoc"]);
 
   events.length = 0;
   chooseExternalLinkDestination("browser", "alternate", actions);
@@ -39,8 +39,8 @@ test("only an alternate destination selection persists the preference", () => {
 });
 
 test("an HTTP-only layout exposes no alternate arrow", () => {
-  const httpLayout = resolveExternalLinkActionLayout("harbor", false);
-  const httpsLayout = resolveExternalLinkActionLayout("harbor", true);
+  const httpLayout = resolveExternalLinkActionLayout("havoc", false);
+  const httpsLayout = resolveExternalLinkActionLayout("havoc", true);
 
   assert.equal(hasExternalLinkAlternateDestination(httpLayout.alternate), false);
   assert.equal(hasExternalLinkAlternateDestination(httpsLayout.alternate), true);

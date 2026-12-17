@@ -2,7 +2,7 @@ import { normalizeMusicAudio, type MusicAudioSettingsValue } from "./audio-setti
 import { durableSetItem } from "@/lib/durable-store";
 
 export type ListeningProfile = { id: string; name: string; settings: MusicAudioSettingsValue };
-const KEY = "harbor.music.listening-profiles.v1";
+const KEY = "havoc.music.listening-profiles.v1";
 export const MAX_LISTENING_PROFILES = 20;
 
 export function readListeningProfiles(): ListeningProfile[] {

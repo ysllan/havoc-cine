@@ -95,7 +95,7 @@ function steps(t: (s: string) => string): Step[] {
       ),
       shot: shotApi3,
       note: t(
-        "For Application URL anything works, for example https://harborcommunity.site. TMDB never visits it.",
+        "For Application URL anything works, for example https://havoc.gg. TMDB never visits it.",
       ),
     },
     {
@@ -108,7 +108,7 @@ function steps(t: (s: string) => string): Step[] {
     {
       title: t("Copy your API Key"),
       body: t(
-        "Back on the API page, scroll to the bottom. Copy the value under API Key and paste it into Harbor. Harbor saves it on its own.",
+        "Back on the API page, scroll to the bottom. Copy the value under API Key and paste it into Havoc Cine. Havoc Cine saves it on its own.",
       ),
       shot: shotDone,
       note: t(
@@ -154,12 +154,12 @@ export function TmdbGuideModal({ open, onClose }: { open: boolean; onClose: () =
       <div
         role="dialog"
         aria-modal="true"
-        className={`${closing ? "animate-dialog-out" : "animate-dialog-in"} flex max-h-[88vh] w-[min(780px,100%)] flex-col overflow-hidden rounded-md bg-surface harbor-float`}
+        className={`${closing ? "animate-dialog-out" : "animate-dialog-in"} flex max-h-[88vh] w-[min(780px,100%)] flex-col overflow-hidden rounded-md bg-surface havoc-float`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 px-6 pb-4 pt-5">
           <div className="flex min-w-0 flex-col gap-1">
-            <span className="harbor-settings-label">{t("TMDB")}</span>
+            <span className="havoc-settings-label">{t("TMDB")}</span>
             <h2 className="text-[19px] font-semibold leading-[26px] tracking-tight text-ink">
               {t("Get your free TMDB key")}
             </h2>

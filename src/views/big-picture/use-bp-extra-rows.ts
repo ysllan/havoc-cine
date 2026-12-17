@@ -127,9 +127,9 @@ export function useBpExtraRows(): BpExtraRows {
         .sort((a, b) => b.addedAt - a.addedAt)
         .map((e) => ({ id: e.id, type: e.type, name: e.name, poster: e.poster }));
     const out: HomeRow[] = [];
-    if (favItems.size > 0) out.push(listRow("harbor-favorites", "Favorites", toMetas(favItems)));
+    if (favItems.size > 0) out.push(listRow("havoc-favorites", "Favorites", toMetas(favItems)));
     if (localItems.size > 0)
-      out.push(listRow("harbor-watchlist", "My Watchlist", toMetas(localItems)));
+      out.push(listRow("havoc-watchlist", "My Watchlist", toMetas(localItems)));
     return out;
   }, [favItems, localItems]);
 

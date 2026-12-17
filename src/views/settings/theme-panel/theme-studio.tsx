@@ -16,7 +16,7 @@ import type { Draft } from "./theme-studio/studio-types";
 import type { CodeLang } from "@/components/code-editor";
 import { saveCustomTheme, type CustomTheme } from "@/lib/custom-themes";
 import { downloadText } from "@/lib/download-text";
-import { serializeHarborStyle } from "@/lib/harborstyle";
+import { serializeHavocStyle } from "@/lib/havocstyle";
 import { studioThemeOrigin } from "@/lib/theme-js-consent";
 import {
   applyTheme,
@@ -33,9 +33,9 @@ import { pushOverlayPin } from "@/lib/overlay-pin";
 import { pushActivityHint } from "@/lib/discord/activity-hint";
 import { useT } from "@/lib/i18n";
 
-const STUDIO_STYLE_ID = "harbor-studio-preview-css";
-const STUDIO_HTML_ID = "harbor-studio-preview-html";
-const STUDIO_AUTHORITY_ID = "harbor-studio-authority-css";
+const STUDIO_STYLE_ID = "havoc-studio-preview-css";
+const STUDIO_HTML_ID = "havoc-studio-preview-html";
+const STUDIO_AUTHORITY_ID = "havoc-studio-authority-css";
 
 export function ThemeStudio({ seed, onClose }: { seed?: ThemePreset; onClose: () => void }) {
   const t = useT();
@@ -204,7 +204,7 @@ export function ThemeStudio({ seed, onClose }: { seed?: ThemePreset; onClose: ()
     try {
       new Function(code)();
     } catch (err) {
-      console.warn("[harbor-studio-js] error:", err);
+      console.warn("[havoc-studio-js] error:", err);
     }
   };
 
@@ -306,9 +306,9 @@ export function ThemeStudio({ seed, onClose }: { seed?: ThemePreset; onClose: ()
 
   const onExport = async () => {
     if (!canSave) return;
-    const text = serializeHarborStyle(buildTheme());
+    const text = serializeHavocStyle(buildTheme());
     const slug = trimmedName.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "theme";
-    await downloadText(`${slug}.harborstyle`, text, ["harborstyle"]);
+    await downloadText(`${slug}.havocstyle`, text, ["havocstyle"]);
   };
 
   return createPortal(
@@ -345,7 +345,7 @@ export function ThemeStudio({ seed, onClose }: { seed?: ThemePreset; onClose: ()
               type="button"
               onClick={onExport}
               disabled={!canSave}
-              className="harbor-press-pop flex h-12 flex-1 items-center justify-center rounded-md bg-surface text-[15px] font-semibold text-ink-muted transition-colors hover:bg-raised hover:text-ink disabled:opacity-40"
+              className="havoc-press-pop flex h-12 flex-1 items-center justify-center rounded-md bg-surface text-[15px] font-semibold text-ink-muted transition-colors hover:bg-raised hover:text-ink disabled:opacity-40"
             >
               {t("Export")}
             </button>
@@ -353,7 +353,7 @@ export function ThemeStudio({ seed, onClose }: { seed?: ThemePreset; onClose: ()
               type="button"
               onClick={onSave}
               disabled={!canSave}
-              className="harbor-press-pop flex h-12 flex-[1.6] items-center justify-center rounded-md bg-ink text-[15px] font-semibold text-canvas transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              className="havoc-press-pop flex h-12 flex-[1.6] items-center justify-center rounded-md bg-ink text-[15px] font-semibold text-canvas transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {t("Save theme")}
             </button>
@@ -367,7 +367,7 @@ export function ThemeStudio({ seed, onClose }: { seed?: ThemePreset; onClose: ()
           ref={editThemeRef}
           onClick={() => setInspectorHidden(false)}
           style={STABLE_CHROME}
-          className="pointer-events-auto fixed bottom-6 end-6 z-[242] flex h-12 items-center gap-2 rounded-md bg-elevated px-5 text-[15px] font-semibold text-ink harbor-float transition-colors hover:bg-raised"
+          className="pointer-events-auto fixed bottom-6 end-6 z-[242] flex h-12 items-center gap-2 rounded-md bg-elevated px-5 text-[15px] font-semibold text-ink havoc-float transition-colors hover:bg-raised"
         >
           <SlidersHorizontal size={16} strokeWidth={2.2} />
           {t("Edit theme")}
@@ -402,7 +402,7 @@ export function ThemeStudio({ seed, onClose }: { seed?: ThemePreset; onClose: ()
             aria-label={t("Leave without saving?")}
             style={STABLE_CHROME}
             onClick={(e) => e.stopPropagation()}
-            className="animate-in zoom-in-95 fade-in w-[340px] max-w-full overflow-hidden rounded-md ring-1 ring-edge bg-elevated harbor-float duration-150"
+            className="animate-in zoom-in-95 fade-in w-[340px] max-w-full overflow-hidden rounded-md ring-1 ring-edge bg-elevated havoc-float duration-150"
           >
             <div className="flex flex-col px-6 pb-6 pt-5">
               <h2 className="text-[17px] font-semibold tracking-tight text-ink">

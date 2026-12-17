@@ -35,7 +35,7 @@ test("continuous drag sends every available frame without waiting for the pointe
   const h = await setup();
   for (const left of [50, 200, 450, 650]) {
     h.setBounds(rect(left));
-    h.emitWindow("harbor:mpv-refresh-geom");
+    h.emitWindow("havoc:mpv-refresh-geom");
     await flushBridge();
   }
   assert.deepEqual(
@@ -57,7 +57,7 @@ test("fast drag commits chrome after native geometry, coalesces pending position
     h.bridge.moveEmbeddedSurface!(rect(left), () => {
       h.setBounds(rect(left));
       committed.push(left);
-      h.emitWindow("harbor:mpv-refresh-geom");
+      h.emitWindow("havoc:mpv-refresh-geom");
     });
   move(100);
   move(300);
@@ -81,10 +81,10 @@ test("fast drag commits chrome after native geometry, coalesces pending position
 });
 test("forced resize repairs unchanged bounds and destroy drops in-flight and queued drag commits", async () => {
   const h = await setup();
-  h.emitWindow("harbor:mpv-refresh-geom");
+  h.emitWindow("havoc:mpv-refresh-geom");
   await flushBridge();
   assert.equal(h.commands.length, 0);
-  h.emitWindow("harbor:mpv-force-geom");
+  h.emitWindow("havoc:mpv-force-geom");
   h.runFrame();
   await flushBridge();
   assert.equal(h.commands.filter((c) => c.command === "mpv_set_geometry").length, 1);

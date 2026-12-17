@@ -3,7 +3,7 @@ export default {
     "تغيّر حساب Battle.net. سجّل الدخول مجددًا لاستبدال الألعاب المستوردة لهذا الملف الشخصي.",
   "games.battlenet.connect": "تسجيل الدخول",
   "games.battlenet.intro":
-    "سجّل الدخول إلى Battle.net لاستيراد ألعابك. يرتبط هذا الاتصال بملفك الشخصي الحالي في Harbor.",
+    "سجّل الدخول إلى Battle.net لاستيراد ألعابك. يرتبط هذا الاتصال بملفك الشخصي الحالي في Havoc Cine.",
   "games.battlenet.installed": "عرض الألعاب المثبتة",
   "games.battlenet.uninstalled": "عرض ألعاب الحساب غير المثبتة",
   "games.battlenet.partial": "تعذّر تحديث بعض بيانات الحساب. لا تزال الألعاب المستوردة سابقًا معروضة.",
@@ -87,7 +87,7 @@ export default {
   "games.unified.playtime.most": "أكثر وقت مسجّل",
   "games.unified.playtime.steam": "{time} على Steam",
   "games.unified.playtime.zeroSteam": "لا يوجد وقت لعب مسجّل على Steam",
-  "games.unified.playtime.zeroHarbor": "لا يوجد وقت لعب مسجّل في HAVOC CINE",
+  "games.unified.playtime.zeroHavoc Cine": "لا يوجد وقت لعب مسجّل في HAVOC CINE",
   "games.unified.playtime.unknownHint":
     "وقت اللعب لحساب Steam غير متاح، أو أن هذا المصدر لا يوفّر وقت اللعب.",
   "games.unified.playtime.note":

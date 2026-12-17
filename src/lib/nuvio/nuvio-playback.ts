@@ -33,7 +33,7 @@ import type { PlayEpisode } from "@/lib/view";
 
 const DURATION_MS = { movie: 6_300_000, series: 2_640_000 };
 // v2 drops cached cards whose next-up target was never checked against episode metadata (S01E11 of a ten-episode season).
-const PLAYBACK_ITEMS_CACHE_PREFIX = "harbor.nuvio.playback_items.v2.";
+const PLAYBACK_ITEMS_CACHE_PREFIX = "havoc.nuvio.playback_items.v2.";
 
 type AliasResolver = {
   getCanonicalId: (id: string) => string;
@@ -237,7 +237,7 @@ function readEpisodeResume(
 }
 
 /**
- * Nuvio's watch_progress can lag behind Harbor's resume entry. When the
+ * Nuvio's watch_progress can lag behind Havoc Cine's resume entry. When the
  * generated Next Up card has no progress for its own episode, use that exact
  * episode's resume instead. Episode identity and timestamps decide; progress
  * percentage never selects a different episode.
@@ -405,8 +405,8 @@ export function clearCachedPlaybackItems(): void {
       const key = localStorage.key(i);
       if (
         key &&
-        (key.startsWith("harbor.nuvio.playback_items.") ||
-          key.startsWith("harbor.nuvio.playback_items.slot."))
+        (key.startsWith("havoc.nuvio.playback_items.") ||
+          key.startsWith("havoc.nuvio.playback_items.slot."))
       ) {
         toRemove.push(key);
       }
@@ -417,7 +417,7 @@ export function clearCachedPlaybackItems(): void {
 
 /**
  * Pure builder function that transforms NuvioWatchProgress[] records and
- * NuvioWatchedItem[] history into Harbor LibraryItem[] shape, enriched with library metadata.
+ * NuvioWatchedItem[] history into Havoc Cine LibraryItem[] shape, enriched with library metadata.
  */
 export function buildNuvioPlaybackItems(
   records: NuvioWatchProgress[],

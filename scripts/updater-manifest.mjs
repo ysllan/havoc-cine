@@ -4,32 +4,32 @@ import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
-// Windows points at the Shipyard installer; managed installs stage it from the installer block.
+// Windows points at the Installer installer; managed installs stage it from the installer block.
 const PLATFORMS = [
   {
     key: "windows-x86_64",
-    pattern: (v) => new RegExp(`^harbor-shipyard-v${v}-[a-z]+-windows\\.exe$`),
+    pattern: (v) => new RegExp(`^havoc-cine-installer-v${v}-[a-z]+-windows\\.exe$`),
     required: true,
   },
   {
     key: "darwin-aarch64",
     pattern: (v) =>
-      new RegExp(`^Harbor_${v}_(?:[a-z]+_)?macos-apple-silicon-aarch64\\.app\\.tar\\.gz$`),
+      new RegExp(`^Havoc Cine_${v}_(?:[a-z]+_)?macos-apple-silicon-aarch64\\.app\\.tar\\.gz$`),
     required: true,
   },
   {
     key: "darwin-x86_64",
-    pattern: (v) => new RegExp(`^Harbor_${v}_(?:[a-z]+_)?macos-intel-x64\\.app\\.tar\\.gz$`),
+    pattern: (v) => new RegExp(`^Havoc Cine_${v}_(?:[a-z]+_)?macos-intel-x64\\.app\\.tar\\.gz$`),
     required: false,
   },
   {
     key: "linux-x86_64",
-    pattern: (v) => new RegExp(`^Harbor_${v}_amd64\\.AppImage$`),
+    pattern: (v) => new RegExp(`^Havoc Cine_${v}_amd64\\.AppImage$`),
     required: false,
   },
   {
     key: "linux-aarch64",
-    pattern: (v) => new RegExp(`^Harbor_${v}_aarch64\\.AppImage$`),
+    pattern: (v) => new RegExp(`^Havoc Cine_${v}_aarch64\\.AppImage$`),
     required: false,
   },
 ];
@@ -46,7 +46,7 @@ export function buildManifest({ repo, tag, version, assetDir, sigDir, notes, now
   const base = `https://github.com/${repo}/releases/download/${encodeURIComponent(tag)}`;
   const platforms = {};
   const missing = [];
-  let shipyard = null;
+  let installer = null;
   for (const { key, pattern, required } of PLATFORMS) {
     const file = names.find((name) => pattern(escaped).test(name));
     const sigPath = file && join(sigDir, `${file}.sig`);
@@ -57,7 +57,7 @@ export function buildManifest({ repo, tag, version, assetDir, sigDir, notes, now
       continue;
     }
     platforms[key] = { url: `${base}/${encodeURIComponent(file)}`, signature };
-    if (key === "windows-x86_64") shipyard = file;
+    if (key === "windows-x86_64") installer = file;
   }
   if (missing.length) throw new Error(`missing updater artifacts: ${missing.join(", ")}`);
   const windows = platforms["windows-x86_64"];
@@ -70,7 +70,7 @@ export function buildManifest({ repo, tag, version, assetDir, sigDir, notes, now
       "windows-x86_64": {
         url: windows.url,
         signature: windows.signature,
-        size: statSync(join(assetDir, shipyard)).size,
+        size: statSync(join(assetDir, installer)).size,
         payloadVersion: payloadVersion(version),
       },
     },

@@ -17,7 +17,7 @@ fn worker_entry() {
 struct Fixture(PathBuf);
 impl Fixture {
     fn new() -> Self {
-        let root = std::env::var_os("HARBOR_GAME_TEST_ROOT")
+        let root = std::env::var_os("HAVOC_GAME_TEST_ROOT")
             .map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir)
             .join(format!("sevenzip-{}", uuid::Uuid::new_v4()));
@@ -186,7 +186,7 @@ fn wrong_password_corruption_and_cancel_never_publish_output_and_allow_retry() {
         .unwrap()
         .file_name()
         .to_string_lossy()
-        .starts_with(".harbor-extract-")));
+        .starts_with(".havoc-extract-")));
 }
 
 #[test]
@@ -333,8 +333,8 @@ fn cancellation_during_worker_wait_reaps_it_without_waiting_for_decode() {
 #[ignore]
 fn official_sevenzip_encoder_interoperability() {
     let _serial = SERIAL.lock().unwrap();
-    let tool = std::env::var_os("HARBOR_TEST_7ZIP")
-        .expect("Set HARBOR_TEST_7ZIP to the official console executable");
+    let tool = std::env::var_os("HAVOC_TEST_7ZIP")
+        .expect("Set HAVOC_TEST_7ZIP to the official console executable");
     let cases: Vec<(&str, Vec<&str>, Option<&str>)> = vec![
         ("copy", vec!["-m0=Copy"], None),
         ("lzma", vec!["-m0=LZMA:d=8m"], None),

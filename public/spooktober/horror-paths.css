@@ -27,11 +27,11 @@
 .encounter-craft { position:absolute;z-index:0;right:16%;top:22px;width:156px;transform:translate(var(--craft-x,0px),var(--craft-y,0px));pointer-events:none; }
 .encounter-craft svg { position:relative;display:block;width:100%;opacity:.8; }
 .encounter-beam { position:absolute;top:48px;left:-55%;width:210%;height:330px;clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);background:linear-gradient(#bbd6b94d,transparent 90%);opacity:var(--beam-opacity,.3); }
-.encounter-world>.harbor-rail { position:relative;opacity:.8;transform:translateY(9px);transition:opacity 420ms ease,transform 540ms cubic-bezier(.2,.7,.3,1); }
-.encounter-ready>.harbor-rail { opacity:1;transform:none; }
+.encounter-world>.havoc-rail { position:relative;opacity:.8;transform:translateY(9px);transition:opacity 420ms ease,transform 540ms cubic-bezier(.2,.7,.3,1); }
+.encounter-ready>.havoc-rail { opacity:1;transform:none; }
 @media(max-width:700px) { .encounter-world .section-top { min-height:76px;padding-right:92px; }.encounter-world h2 { max-width:230px;font-size:25px; }.encounter-craft { width:95px;right:10%;top:10px; }.encounter-beam { top:30px;height:230px; }.encounter-tree { width:50%;left:-20%; } }
-@media(prefers-reduced-motion:reduce) { .encounter-craft { transform:none; }.encounter-world>.harbor-rail { transition:none;transform:none;opacity:1; } }
-.motion-off .encounter-craft { transform:none; }.motion-off .encounter-world>.harbor-rail { transition:none;transform:none;opacity:1; }
+@media(prefers-reduced-motion:reduce) { .encounter-craft { transform:none; }.encounter-world>.havoc-rail { transition:none;transform:none;opacity:1; } }
+.motion-off .encounter-craft { transform:none; }.motion-off .encounter-world>.havoc-rail { transition:none;transform:none;opacity:1; }
 
 .shudder-knife-scene { position:absolute;z-index:0;pointer-events:none;left:-12px;top:-50px;width:350px;height:430px;opacity:.39;mask-image:linear-gradient(90deg,#000 64%,#000c 82%,transparent),linear-gradient(#000 55%,transparent 97%);mask-composite:intersect; }
 .shudder-figure { position:relative;width:216px;height:402px;transform:translateY(var(--slasher-y,0px)) scaleX(-1); }
@@ -43,7 +43,7 @@
 .slasher-upper-arm { transform:rotate(var(--upper-angle,32deg)); }
 .slasher-forearm { transform:rotate(var(--forearm-angle,-22deg)); }
 .slasher-grip { transform:rotate(var(--grip-angle,-10deg)); }
-.shudder-shelf>.shudder-intro,.shudder-shelf>.harbor-rail,.shudder-shelf>.availability-note { position:relative;z-index:1; }
+.shudder-shelf>.shudder-intro,.shudder-shelf>.havoc-rail,.shudder-shelf>.availability-note { position:relative;z-index:1; }
 .shudder-splatter-scene { position:absolute;z-index:0;pointer-events:none;left:calc(var(--blood-left,80px) - 26px);right:calc(var(--blood-left,80px) - 26px);top:calc(var(--blood-top,138px) - 24px);height:calc(var(--blood-height,260px) + 29px);overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 15px,#000 calc(100% - 15px),transparent),linear-gradient(transparent,#000 9px,#000 calc(100% - 9px),transparent);mask-composite:intersect; }
 .shudder-blood-hit { position:absolute;width:260px;height:260px;color:#79212c;transform-origin:50% 50%; }
 .shudder-blood-hit svg { display:block;width:100%;height:100%; }

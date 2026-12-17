@@ -1,12 +1,12 @@
 const musicCast: Record<string, string> = {
   "music.cast.title": "Network speakers",
-  "music.cast.body": "Keep your speaker awake and on the same network as Harbor.",
+  "music.cast.body": "Keep your speaker awake and on the same network as Havoc Cine.",
   "music.cast.discover": "Discover speakers",
   "music.cast.discovering": "Looking for speakers…",
   "music.cast.empty": "No compatible speakers found. Check the network and discover again.",
   "music.cast.compatibility":
     "Sonos and Marantz support depends on the model. HAVOC CINE uses DLNA or Chromecast; AirPlay 2 is not supported.",
-  "music.cast.airplay": "AirPlay 2 audio is not supported in Harbor.",
+  "music.cast.airplay": "AirPlay 2 audio is not supported in Havoc Cine.",
   "music.cast.unsupportedDevice": "This device’s protocol is not supported for Music.",
   "music.cast.invalidDevice": "Device details are incomplete. Discover again.",
   "music.cast.noTrack": "Choose a song before sending it to a speaker.",

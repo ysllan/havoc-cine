@@ -24,7 +24,7 @@ Object.defineProperty(globalThis, "localStorage", {
     removeItem: (key: string) => values.delete(key),
   },
 });
-const storageKey = "harbor.playback-history.v1.one";
+const storageKey = "havoc.playback-history.v1.one";
 const actor = { profileId: "one", storageProfileId: "one", accountId: null };
 const snap = {
   ...initialPlayerSnapshot(),
@@ -40,7 +40,7 @@ const urls = [
 function configure() {
   values.clear();
   values.set(
-    "harbor.profiles.v1",
+    "havoc.profiles.v1",
     JSON.stringify({
       activeId: "one",
       profiles: [
@@ -229,7 +229,7 @@ test("legacy key migration keeps both private profile sessions when a canonical 
       },
     }),
   );
-  values.set("harbor.settings.shared", JSON.stringify({ cwPerProfile: true }));
+  values.set("havoc.settings.shared", JSON.stringify({ cwPerProfile: true }));
   assert.equal(history.readLastActualPlayback()?.id, "one");
   const migrated = JSON.parse(values.get(storageKey)!);
   assert.deepEqual(Object.keys(migrated), [canonical]);
@@ -407,11 +407,11 @@ test("raw-key statistics scrub old transport without imposing an earlier history
 test("expired season locks cannot leave their old transport in storage", () => {
   configure();
   values.set(
-    "harbor.season-lock.v1",
+    "havoc.season-lock.v1",
     JSON.stringify({ "tt-old|s2": { savedAt: Date.now() - 121 * 86400000, url: urls[1] } }),
   );
   assert.equal(readSeasonLock("tt-old", 2), null);
-  assert.doesNotMatch(values.get("harbor.season-lock.v1")!, /QUERYSECRET123/);
+  assert.doesNotMatch(values.get("havoc.season-lock.v1")!, /QUERYSECRET123/);
 });
 
 test("late subtitle caching still matches a provider whose opaque ID contains a URL", () => {
@@ -530,7 +530,7 @@ test("validated filesystem and installed-plugin identities remain usable", () =>
   src.meta.addonOrigin = {
     id: "synthetic",
     name: "Installed plugin",
-    base: "harbor-plugin://synthetic/id",
+    base: "havoc-plugin://synthetic/id",
   };
   history.recordActualPlayback(recorded(src));
   const saved = history.readLastActualPlayback()!;

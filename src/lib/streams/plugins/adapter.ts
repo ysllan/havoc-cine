@@ -70,7 +70,7 @@ function pickHeaders(
   const host = url ? hostOf(url) : "";
   for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
     const key = k.trim().toLowerCase();
-    if (!/^[a-z0-9-]+$/.test(key) || HEADER_DENY.has(key) || key.startsWith("x-harbor")) continue;
+    if (!/^[a-z0-9-]+$/.test(key) || HEADER_DENY.has(key) || key.startsWith("x-havoc")) continue;
     // eslint-disable-next-line no-control-regex -- Header values must not retain CR, LF, NUL or DEL.
     const value = typeof v === "string" ? v.replace(/[\x00-\x1f\x7f]/g, "").trim() : "";
     if (!value || value.includes(",")) continue;

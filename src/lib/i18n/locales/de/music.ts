@@ -125,14 +125,14 @@ const music: Record<string, string> = {
   "music.cable.mac.installNeeded":
     "HAVOC CINE kann sein eigenes virtuelles Mikrofon installieren. macOS fragt nach deinem Administratorkennwort, danach startet Core Audio neu.",
   "music.cable.mac.installMissing":
-    "Diese Harbor-Version enthält den Treiber für das virtuelle Mikrofon nicht.",
+    "Diese Havoc Cine-Version enthält den Treiber für das virtuelle Mikrofon nicht.",
   "music.cable.mac.installCancelled": "Installation abgebrochen.",
   "music.cable.mac.installFailed": "Das virtuelle Mikrofon konnte nicht installiert werden.",
   "music.cable.mac.restartNeeded":
     "Das virtuelle Mikrofon ist installiert, aber Core Audio hat es noch nicht erkannt. Starte den Mac neu, um abzuschließen.",
   "music.cable.mac.updateAvailable":
-    "Mit dieser Harbor-Version kommt ein neueres virtuelles Mikrofon. Installiere es, damit das Kabel weiter funktioniert.",
-  "music.cable.title": "Virtuelles Harbor-Mikrofon",
+    "Mit dieser Havoc Cine-Version kommt ein neueres virtuelles Mikrofon. Installiere es, damit das Kabel weiter funktioniert.",
+  "music.cable.title": "Virtuelles Havoc Cine-Mikrofon",
   "music.cable.blurb":
     "HAVOC CINE richtet das virtuelle Mikrofon selbst ein. Nichts herunterladen, nichts installieren.",
   "music.cable.create": "Virtuelles Mikrofon erstellen",
@@ -162,7 +162,7 @@ const music: Record<string, string> = {
   "music.cable.createFailed": "Das virtuelle Mikrofon konnte nicht erstellt werden",
   "music.cable.installNeeded":
     "HAVOC CINE braucht deine Erlaubnis, um das virtuelle Mikrofon zu installieren",
-  "music.cable.installMissing": "Dieser Harbor-Build bringt kein virtuelles Mikrofon mit",
+  "music.cable.installMissing": "Dieser Havoc Cine-Build bringt kein virtuelles Mikrofon mit",
   "music.cable.restartNeeded":
     "Das Audiosystem muss neu starten, damit das virtuelle Mikrofon erscheint",
   "music.cable.updateAvailable":
@@ -462,7 +462,7 @@ const music: Record<string, string> = {
   "music.spotifySetup.createBody":
     "Erstelle mit einem Spotify-Premium-Konto eine App im Entwickler-Dashboard.",
   "music.spotifySetup.dashboard": "Spotify-Dashboard öffnen",
-  "music.spotifySetup.redirectTitle": "Harbors Weiterleitungs-URI hinzufügen",
+  "music.spotifySetup.redirectTitle": "Havoc Cines Weiterleitungs-URI hinzufügen",
   "music.spotifySetup.redirectBody":
     "Füge diese Weiterleitungs-URI exakt so in den App-Einstellungen hinzu und speichere.",
   "music.spotifySetup.redirectLabel": "Weiterleitungs-URI",
@@ -536,7 +536,7 @@ const music: Record<string, string> = {
   "music.transport.repeatAll": "Alle wiederholen",
   "music.transport.repeat": "Wiederholen",
   "music.footer.connections": "Verbindungen",
-  "music.footer.harbor": "HAVOC CINE",
+  "music.footer.havoc": "HAVOC CINE",
   "music.footer.setup": "Einrichtung",
   "music.hero.resumeAt": "{artist} auf {source}, pausiert bei {time}",
   "music.hero.pausedAt": "Pausiert bei {time}",

@@ -58,7 +58,7 @@ mod tests {
     fn exact_account_ids_shapes_and_image_types_only() {
         static NEXT: AtomicUsize = AtomicUsize::new(0);
         let root = std::env::temp_dir().join(format!(
-            "harbor-shortcut-art-{}-{}",
+            "havoc-shortcut-art-{}-{}",
             std::process::id(),
             NEXT.fetch_add(1, Ordering::Relaxed)
         ));

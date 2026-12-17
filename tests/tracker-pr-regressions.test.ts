@@ -18,7 +18,7 @@ function load(path: string, mocks: Record<string, unknown>, globals: Record<stri
     (id: string) => {
       if (id === "@/lib/tracker-progress-events") {
         return {
-          TRACKER_PROGRESS_EVENT: "harbor:tracker-progress-updated",
+          TRACKER_PROGRESS_EVENT: "havoc:tracker-progress-updated",
           notifyTrackerProgress: () => {},
         };
       }
@@ -399,7 +399,7 @@ test("Simkl fallback returns actual outcomes and stops after its account changes
 for (const service of ["anilist", "mal"]) {
   test(`${service}: legacy sent cache expires, unconfirmed writes retry, confirmed ticks deduplicate`, async () => {
     const data = new Map();
-    const base = `harbor.${service}.synced.v1.a`,
+    const base = `havoc.${service}.synced.v1.a`,
       key = `${service}:1|1|2`;
     data.set(base, JSON.stringify({ [key]: 2 }));
     let writes = 0,
@@ -464,7 +464,7 @@ for (const service of ["anilist", "mal"]) {
     switchDuring = true;
     await sync(`${service}:1`, 2, "Fixture", 1);
     assert.equal(writes, 3);
-    assert.equal(data.has(`harbor.${service}.synced.v1.b`), false);
+    assert.equal(data.has(`havoc.${service}.synced.v1.b`), false);
   });
 }
 

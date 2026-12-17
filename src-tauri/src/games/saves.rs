@@ -225,7 +225,7 @@ fn root(vault: &str, profile: &str, game: &str, create: bool) -> SaveResult<Opti
     valid_game(game)?;
     let base = files::plain_dir(Path::new(vault))?;
     let names = [
-        "Harbor game saves".to_string(),
+        "Havoc Cine game saves".to_string(),
         scope(profile)?,
         scope(game)?,
     ];
@@ -424,7 +424,7 @@ fn snapshot_at(
     let bytes = tree.files.iter().map(|f| f.bytes).sum();
     files::space(root, bytes)?;
     let id = uuid::Uuid::new_v4().to_string();
-    let staging = root.join(format!(".harbor-save-stage-{id}"));
+    let staging = root.join(format!(".havoc-save-stage-{id}"));
     fs::create_dir(&staging).map_err(|_| "save_write")?;
     let result = (|| {
         let entries = &tree.files;
@@ -738,7 +738,7 @@ pub fn restore(
     }
     let parent = files::plain_dir(target.parent().ok_or("save_folder")?)?;
     files::space(&parent, prepared.snapshot.bytes)?;
-    let stage = parent.join(format!(".harbor-save-stage-{}", uuid::Uuid::new_v4()));
+    let stage = parent.join(format!(".havoc-save-stage-{}", uuid::Uuid::new_v4()));
     fs::create_dir(&stage).map_err(|_| "save_write")?;
     let result = (|| {
         files::copy_directories(&stage, &prepared.snapshot.directories, &work.cancel)?;
@@ -793,7 +793,7 @@ pub fn restore(
         files::canceled(&work.cancel)?;
         (prepared.guard)()?;
         let recovery =
-            existed.then(|| parent.join(format!(".harbor-save-recovery-{}", uuid::Uuid::new_v4())));
+            existed.then(|| parent.join(format!(".havoc-save-recovery-{}", uuid::Uuid::new_v4())));
         transaction.publish(&super::save_restore::Record {
             version: 1,
             target: target.to_string_lossy().into_owned(),

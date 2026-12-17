@@ -145,14 +145,14 @@ export function WatchlistTab({
         setLocalEntries(readLocalEntries());
         loadNuvio();
       };
-      window.addEventListener("harbor:nuvio-profile-changed", onChange);
-      window.addEventListener("harbor:nuvio-state-changed", onChange);
+      window.addEventListener("havoc:nuvio-profile-changed", onChange);
+      window.addEventListener("havoc:nuvio-state-changed", onChange);
       const unsub = subscribeNuvioLibrary(onChange);
       const unsubWatchlist = subscribeWatchlist(onChange);
       return () => {
         cancelled = true;
-        window.removeEventListener("harbor:nuvio-profile-changed", onChange);
-        window.removeEventListener("harbor:nuvio-state-changed", onChange);
+        window.removeEventListener("havoc:nuvio-profile-changed", onChange);
+        window.removeEventListener("havoc:nuvio-state-changed", onChange);
         unsub();
         unsubWatchlist();
       };
@@ -183,7 +183,7 @@ export function WatchlistTab({
       loadStremio();
     };
     const onStorage = (event: StorageEvent) => {
-      if (event.key?.startsWith("harbor.watchlistSeriesFinished.v1.")) return;
+      if (event.key?.startsWith("havoc.watchlistSeriesFinished.v1.")) return;
       onChange();
     };
     window.addEventListener("storage", onStorage);
@@ -438,10 +438,10 @@ export function WatchlistTab({
 
   const [type, setType] = useSessionState<TypeKey>(`library.${mode}.type`, "all");
   const [query, setQuery] = useSessionState<string>(`library.${mode}.query`, "");
-  const [flat, setFlat] = useState(() => localStorage.getItem("harbor.watchlist.flat") === "1");
+  const [flat, setFlat] = useState(() => localStorage.getItem("havoc.watchlist.flat") === "1");
   useEffect(() => {
     try {
-      localStorage.setItem("harbor.watchlist.flat", flat ? "1" : "0");
+      localStorage.setItem("havoc.watchlist.flat", flat ? "1" : "0");
     } catch {}
   }, [flat]);
   const toggleFlat = useCallback(() => {

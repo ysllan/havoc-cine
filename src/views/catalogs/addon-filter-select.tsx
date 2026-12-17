@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
-import { AllAddonsIcon } from "@/components/icons/harbor-glyphs";
+import { AllAddonsIcon } from "@/components/icons/havoc-glyphs";
 import { useT } from "@/lib/i18n";
 import type { AddonRef } from "./use-catalog-list";
 

@@ -1,5 +1,5 @@
-#ifndef HARBOR_HDR_PROBE_POLICY_H
-#define HARBOR_HDR_PROBE_POLICY_H
+#ifndef HAVOC_HDR_PROBE_POLICY_H
+#define HAVOC_HDR_PROBE_POLICY_H
 #include <stdbool.h>
 #include <limits.h>
 

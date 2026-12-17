@@ -643,7 +643,7 @@ impl Torrents {
             record.info_hash
         );
         let result = (|| {
-            files::atomic(&dest, ".harbor-torrent", marker.as_bytes())?;
+            files::atomic(&dest, ".havoc-torrent", marker.as_bytes())?;
             let mut records = self.records.lock().map_err(|_| "torrent_store")?;
             let mut next = records.clone();
             next.push(record.clone());
@@ -654,7 +654,7 @@ impl Torrents {
         })();
         if result.is_err() {
             let _ = self.queue.forget(QueueKind::Torrent, &record.id);
-            let _ = fs::remove_file(dest.join(".harbor-torrent"));
+            let _ = fs::remove_file(dest.join(".havoc-torrent"));
             let _ = fs::remove_dir(&dest);
             let _ = fs::remove_file(self.root.join(format!("{}.torrent", record.id)));
             return result.map(|_| record);
@@ -824,7 +824,7 @@ impl Torrents {
             self.persist(&next)?;
             *records = next;
             let _ = self.queue.forget(QueueKind::Torrent, &id);
-            // User files always remain. Only Harbor's private metadata is removed.
+            // User files always remain. Only Havoc Cine's private metadata is removed.
             let _ = fs::remove_file(self.root.join(format!("{id}.torrent")));
             if let Ok(mut peers) = self.known_peers.lock() {
                 peers.remove(&id);

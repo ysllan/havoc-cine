@@ -106,8 +106,8 @@
   transform: none;
   transition: none;
 }
-.voyage-inline-themes .voyage-theme-tile .harbor-tile-art,
-.voyage-inline-themes .voyage-theme-tile:hover .harbor-tile-art {
+.voyage-inline-themes .voyage-theme-tile .havoc-tile-art,
+.voyage-inline-themes .voyage-theme-tile:hover .havoc-tile-art {
   animation: none;
   transform: none;
   transition: opacity 180ms ease-in-out;
@@ -123,15 +123,15 @@
 .voyage-inline-themes button > span:last-child {
   inset-inline: 12px;
 }
-.voyage-inline-themes .voyage-theme-tile .harbor-tile-keel,
-.voyage-inline-themes .voyage-theme-tile:hover .harbor-tile-keel {
+.voyage-inline-themes .voyage-theme-tile .havoc-tile-keel,
+.voyage-inline-themes .voyage-theme-tile:hover .havoc-tile-keel {
   animation: none;
   transform: none;
   opacity: 0;
   transition: opacity 160ms ease-in-out;
 }
-.voyage-inline-themes .voyage-theme-tile:hover .harbor-tile-keel,
-.voyage-inline-themes .voyage-theme-tile:focus-visible .harbor-tile-keel {
+.voyage-inline-themes .voyage-theme-tile:hover .havoc-tile-keel,
+.voyage-inline-themes .voyage-theme-tile:focus-visible .havoc-tile-keel {
   opacity: 1;
 }
 .voyage-inline-main {

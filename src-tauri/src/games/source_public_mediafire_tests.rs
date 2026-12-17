@@ -291,7 +291,7 @@ async fn download_probe_uses_head_without_body_or_redirect_and_rejects_size_chan
 #[tokio::test]
 #[ignore = "explicit metadata-only acceptance; no page preparation or payload download"]
 async fn live_public_metadata_contract() {
-    let url = std::env::var("HARBOR_MEDIAFIRE_TEST_URL").expect("explicit public file URL");
+    let url = std::env::var("HAVOC_MEDIAFIRE_TEST_URL").expect("explicit public file URL");
     let result = review(Request {
         url,
         file: String::new(),

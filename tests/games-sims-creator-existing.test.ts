@@ -32,7 +32,7 @@ test("existing loose MCCC suggestions keep siblings together without taking othe
     "MCCC/other.package",
     "MCCC/other.cfg",
     "Other/mc_tuner.cfg",
-    "Harbor-known/mc_cmd_center.package",
+    "Havoc Cine-known/mc_cmd_center.package",
   ]);
   const found = simsCreatorExisting(data);
   assert.equal(found.found, true);

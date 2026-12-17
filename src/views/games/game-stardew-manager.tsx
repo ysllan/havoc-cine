@@ -84,7 +84,7 @@ export function GameStardewManager({
   };
   const reveal = async () => {
     try {
-      await revealItemInDir(`${path}/.harbor-stardew/state.json`);
+      await revealItemInDir(`${path}/.havoc-stardew/state.json`);
     } catch (e) {
       if (alive.current) setError(stardewError(e));
     }

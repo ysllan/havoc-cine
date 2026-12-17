@@ -220,8 +220,8 @@ test("transferPrimaryNuvioProfile execution rejects if credentials unavailable",
     ],
     activeProfileIndex: 1,
   };
-  localStorage.setItem("harbor.account-provider", "nuvio");
-  localStorage.setItem("harbor.nuvio.state.v1", JSON.stringify(mockState));
+  localStorage.setItem("havoc.account-provider", "nuvio");
+  localStorage.setItem("havoc.nuvio.state.v1", JSON.stringify(mockState));
   markNuvioProfileUnlocked(1);
   markNuvioProfileUnlocked(2);
 
@@ -245,15 +245,15 @@ test("transferPrimaryNuvioProfile execution rolls back caches on server-side PIN
     ],
     activeProfileIndex: 1,
   };
-  localStorage.setItem("harbor.account-provider", "nuvio");
-  localStorage.setItem("harbor.nuvio.state.v1", JSON.stringify(mockState));
+  localStorage.setItem("havoc.account-provider", "nuvio");
+  localStorage.setItem("havoc.nuvio.state.v1", JSON.stringify(mockState));
   markNuvioProfileUnlocked(1);
   markNuvioProfileUnlocked(2);
 
   const initialItems1 = JSON.stringify([{ _id: "item-1" }]);
   const initialItems2 = JSON.stringify([{ _id: "item-2" }]);
-  localStorage.setItem("harbor.nuvio.playback_items.v2.acc-test.slot.1", initialItems1);
-  localStorage.setItem("harbor.nuvio.playback_items.v2.acc-test.slot.2", initialItems2);
+  localStorage.setItem("havoc.nuvio.playback_items.v2.acc-test.slot.1", initialItems1);
+  localStorage.setItem("havoc.nuvio.playback_items.v2.acc-test.slot.2", initialItems2);
 
   const originalFetch = globalThis.fetch;
   globalThis.fetch = nuvioSnapshotFetch((u) => {
@@ -272,12 +272,12 @@ test("transferPrimaryNuvioProfile execution rolls back caches on server-side PIN
 
     // Verify rollback restored initial items
     assert.equal(
-      localStorage.getItem("harbor.nuvio.playback_items.v2.acc-test.slot.1"),
+      localStorage.getItem("havoc.nuvio.playback_items.v2.acc-test.slot.1"),
       initialItems1,
       "slot 1 playback items must be restored after rollback",
     );
     assert.equal(
-      localStorage.getItem("harbor.nuvio.playback_items.v2.acc-test.slot.2"),
+      localStorage.getItem("havoc.nuvio.playback_items.v2.acc-test.slot.2"),
       initialItems2,
       "slot 2 playback items must be restored after rollback",
     );
@@ -298,18 +298,18 @@ test("transferPrimaryNuvioProfile execution swaps account-scoped and legacy cach
     ],
     activeProfileIndex: 1,
   };
-  localStorage.setItem("harbor.account-provider", "nuvio");
-  localStorage.setItem("harbor.nuvio.state.v1", JSON.stringify(mockState));
+  localStorage.setItem("havoc.account-provider", "nuvio");
+  localStorage.setItem("havoc.nuvio.state.v1", JSON.stringify(mockState));
 
   const items1 = JSON.stringify([{ _id: "slot1-cw" }]);
   const items2 = JSON.stringify([{ _id: "slot2-cw" }]);
-  localStorage.setItem("harbor.nuvio.playback_items.v2.acc-test.slot.1", items1);
-  localStorage.setItem("harbor.nuvio.playback_items.v2.acc-test.slot.2", items2);
+  localStorage.setItem("havoc.nuvio.playback_items.v2.acc-test.slot.1", items1);
+  localStorage.setItem("havoc.nuvio.playback_items.v2.acc-test.slot.2", items2);
 
   const legacy1 = JSON.stringify([{ _id: "legacy1" }]);
   const legacy2 = JSON.stringify([{ _id: "legacy2" }]);
-  localStorage.setItem("harbor.nuvio.playback_items.slot.1", legacy1);
-  localStorage.setItem("harbor.nuvio.playback_items.slot.2", legacy2);
+  localStorage.setItem("havoc.nuvio.playback_items.slot.1", legacy1);
+  localStorage.setItem("havoc.nuvio.playback_items.slot.2", legacy2);
 
   const originalFetch = globalThis.fetch;
   globalThis.fetch = nuvioSnapshotFetch();
@@ -320,24 +320,24 @@ test("transferPrimaryNuvioProfile execution swaps account-scoped and legacy cach
 
     // Verify account-scoped playback items were swapped
     assert.equal(
-      localStorage.getItem("harbor.nuvio.playback_items.v2.acc-test.slot.1"),
+      localStorage.getItem("havoc.nuvio.playback_items.v2.acc-test.slot.1"),
       items2,
       "slot 1 must now hold slot 2 items",
     );
     assert.equal(
-      localStorage.getItem("harbor.nuvio.playback_items.v2.acc-test.slot.2"),
+      localStorage.getItem("havoc.nuvio.playback_items.v2.acc-test.slot.2"),
       items1,
       "slot 2 must now hold slot 1 items",
     );
 
     // Verify legacy playback items were swapped
     assert.equal(
-      localStorage.getItem("harbor.nuvio.playback_items.slot.1"),
+      localStorage.getItem("havoc.nuvio.playback_items.slot.1"),
       legacy2,
       "legacy slot 1 must now hold legacy slot 2 items",
     );
     assert.equal(
-      localStorage.getItem("harbor.nuvio.playback_items.slot.2"),
+      localStorage.getItem("havoc.nuvio.playback_items.slot.2"),
       legacy1,
       "legacy slot 2 must now hold legacy slot 1 items",
     );
@@ -358,7 +358,7 @@ test("swapNuvioProfileCloudData transfers watch history to inactive profile slot
     ],
     activeProfileIndex: 1, // Slot 1 is active, slot 2 is inactive
   };
-  localStorage.setItem("harbor.nuvio.state.v1", JSON.stringify(mockState));
+  localStorage.setItem("havoc.nuvio.state.v1", JSON.stringify(mockState));
 
   // Seed cached watched items for slot 1
   writeCachedWatchedItems(
@@ -413,7 +413,7 @@ test("swapNuvioProfileCloudData exact record deletion preserves overlapping seri
     ],
     activeProfileIndex: 1,
   };
-  localStorage.setItem("harbor.nuvio.state.v1", JSON.stringify(mockState));
+  localStorage.setItem("havoc.nuvio.state.v1", JSON.stringify(mockState));
 
   // Profile 1 is on S1E1, Profile 2 is on S1E2 of the exact same show "tt-overlap-series"
   writeCachedWatchProgress(
@@ -505,24 +505,24 @@ test("multi-account isolation: transferring Account A leaves Account B caches co
     ],
     activeProfileIndex: 1,
   };
-  localStorage.setItem("harbor.account-provider", "nuvio");
-  localStorage.setItem("harbor.nuvio.state.v1", JSON.stringify(mockState));
+  localStorage.setItem("havoc.account-provider", "nuvio");
+  localStorage.setItem("havoc.nuvio.state.v1", JSON.stringify(mockState));
 
   // Account A data
   localStorage.setItem(
-    "harbor.nuvio.playback_items.v2.account-A.slot.1",
+    "havoc.nuvio.playback_items.v2.account-A.slot.1",
     JSON.stringify([{ _id: "item-A1" }]),
   );
   localStorage.setItem(
-    "harbor.nuvio.playback_items.v2.account-A.slot.2",
+    "havoc.nuvio.playback_items.v2.account-A.slot.2",
     JSON.stringify([{ _id: "item-A2" }]),
   );
 
   // Account B data (must never be touched or swapped!)
   const accountB1 = JSON.stringify([{ _id: "item-B1-untouched" }]);
   const accountB2 = JSON.stringify([{ _id: "item-B2-untouched" }]);
-  localStorage.setItem("harbor.nuvio.playback_items.v2.account-B.slot.1", accountB1);
-  localStorage.setItem("harbor.nuvio.playback_items.v2.account-B.slot.2", accountB2);
+  localStorage.setItem("havoc.nuvio.playback_items.v2.account-B.slot.1", accountB1);
+  localStorage.setItem("havoc.nuvio.playback_items.v2.account-B.slot.2", accountB2);
 
   const originalFetch = globalThis.fetch;
   globalThis.fetch = nuvioSnapshotFetch();
@@ -533,18 +533,18 @@ test("multi-account isolation: transferring Account A leaves Account B caches co
 
     // Account A was swapped
     assert.equal(
-      localStorage.getItem("harbor.nuvio.playback_items.v2.account-A.slot.1"),
+      localStorage.getItem("havoc.nuvio.playback_items.v2.account-A.slot.1"),
       JSON.stringify([{ _id: "item-A2" }]),
     );
 
     // Account B remains strictly UNCHANGED
     assert.equal(
-      localStorage.getItem("harbor.nuvio.playback_items.v2.account-B.slot.1"),
+      localStorage.getItem("havoc.nuvio.playback_items.v2.account-B.slot.1"),
       accountB1,
       "Account B slot 1 data must not be touched by Account A transfer",
     );
     assert.equal(
-      localStorage.getItem("harbor.nuvio.playback_items.v2.account-B.slot.2"),
+      localStorage.getItem("havoc.nuvio.playback_items.v2.account-B.slot.2"),
       accountB2,
       "Account B slot 2 data must not be touched by Account A transfer",
     );
@@ -598,13 +598,13 @@ test("transfer aborts before mutating state when a cloud snapshot is incomplete"
     ],
     activeProfileIndex: 1,
   };
-  localStorage.setItem("harbor.account-provider", "nuvio");
-  localStorage.setItem("harbor.nuvio.state.v1", JSON.stringify(mockState));
+  localStorage.setItem("havoc.account-provider", "nuvio");
+  localStorage.setItem("havoc.nuvio.state.v1", JSON.stringify(mockState));
 
   const items1 = JSON.stringify([{ _id: "slot1-cw" }]);
   const items2 = JSON.stringify([{ _id: "slot2-cw" }]);
-  localStorage.setItem("harbor.nuvio.playback_items.v2.acc-test.slot.1", items1);
-  localStorage.setItem("harbor.nuvio.playback_items.v2.acc-test.slot.2", items2);
+  localStorage.setItem("havoc.nuvio.playback_items.v2.acc-test.slot.1", items1);
+  localStorage.setItem("havoc.nuvio.playback_items.v2.acc-test.slot.2", items2);
 
   let profilePushes = 0;
   const originalFetch = globalThis.fetch;
@@ -629,12 +629,12 @@ test("transfer aborts before mutating state when a cloud snapshot is incomplete"
     assert.equal(ok, false, "transfer must abort when a snapshot cannot be read completely");
     assert.equal(profilePushes, 0, "must not mutate cloud profiles before a complete snapshot");
     assert.equal(
-      localStorage.getItem("harbor.nuvio.playback_items.v2.acc-test.slot.1"),
+      localStorage.getItem("havoc.nuvio.playback_items.v2.acc-test.slot.1"),
       items1,
       "slot 1 cache must remain untouched after an aborted transfer",
     );
     assert.equal(
-      localStorage.getItem("harbor.nuvio.playback_items.v2.acc-test.slot.2"),
+      localStorage.getItem("havoc.nuvio.playback_items.v2.acc-test.slot.2"),
       items2,
       "slot 2 cache must remain untouched after an aborted transfer",
     );
@@ -655,13 +655,13 @@ test("transfer verifies a supplied target PIN without a prior session unlock", a
     ],
     activeProfileIndex: 1,
   };
-  localStorage.setItem("harbor.account-provider", "nuvio");
-  localStorage.setItem("harbor.nuvio.state.v1", JSON.stringify(mockState));
+  localStorage.setItem("havoc.account-provider", "nuvio");
+  localStorage.setItem("havoc.nuvio.state.v1", JSON.stringify(mockState));
 
   const items1 = JSON.stringify([{ _id: "slot1-cw" }]);
   const items2 = JSON.stringify([{ _id: "slot2-cw" }]);
-  localStorage.setItem("harbor.nuvio.playback_items.v2.acc-test.slot.1", items1);
-  localStorage.setItem("harbor.nuvio.playback_items.v2.acc-test.slot.2", items2);
+  localStorage.setItem("havoc.nuvio.playback_items.v2.acc-test.slot.1", items1);
+  localStorage.setItem("havoc.nuvio.playback_items.v2.acc-test.slot.2", items2);
 
   let verifyCalls = 0;
   const originalFetch = globalThis.fetch;
@@ -681,12 +681,12 @@ test("transfer verifies a supplied target PIN without a prior session unlock", a
     assert.equal(ok, true, "a supplied target PIN must unlock the transfer path");
     assert.equal(verifyCalls, 1, "the supplied target PIN must be verified with the server");
     assert.equal(
-      localStorage.getItem("harbor.nuvio.playback_items.v2.acc-test.slot.1"),
+      localStorage.getItem("havoc.nuvio.playback_items.v2.acc-test.slot.1"),
       items2,
       "slot 1 must receive slot 2 items after a PIN-verified transfer",
     );
     assert.equal(
-      localStorage.getItem("harbor.nuvio.playback_items.v2.acc-test.slot.2"),
+      localStorage.getItem("havoc.nuvio.playback_items.v2.acc-test.slot.2"),
       items1,
       "slot 2 must receive slot 1 items after a PIN-verified transfer",
     );

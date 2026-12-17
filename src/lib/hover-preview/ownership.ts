@@ -19,7 +19,7 @@ const BUILT_IN_PEEK_STYLES: ReadonlySet<CardHoverStyle> = new Set<CardHoverStyle
 /** Layouts that replace the built-in panel with a card of their own. */
 const THEME_PEEK_LAYOUTS: ReadonlySet<ThemeLayout> = new Set<ThemeLayout>(["midnight"]);
 
-export type HoverPeekOwner = "none" | "harbor" | "theme";
+export type HoverPeekOwner = "none" | "havoc" | "theme";
 
 export type HoverPeekClaim = {
   hoverPreviewEnabled: boolean;
@@ -30,5 +30,5 @@ export type HoverPeekClaim = {
 export function hoverPeekOwner(claim: HoverPeekClaim): HoverPeekOwner {
   if (!claim.hoverPreviewEnabled) return "none";
   if (!BUILT_IN_PEEK_STYLES.has(claim.cardHoverStyle)) return "none";
-  return THEME_PEEK_LAYOUTS.has(claim.layout) ? "theme" : "harbor";
+  return THEME_PEEK_LAYOUTS.has(claim.layout) ? "theme" : "havoc";
 }

@@ -1,9 +1,9 @@
 use serde_json::{Map, Value};
 
-const BASE_URL_KEY: &str = "harbor.subsonic.v1.baseUrl";
-const USERNAME_KEY: &str = "harbor.subsonic.v1.username";
-const SALT_KEY: &str = "harbor.subsonic.v1.salt";
-const TOKEN_KEY: &str = "harbor.subsonic.v1.token";
+const BASE_URL_KEY: &str = "havoc.subsonic.v1.baseUrl";
+const USERNAME_KEY: &str = "havoc.subsonic.v1.username";
+const SALT_KEY: &str = "havoc.subsonic.v1.salt";
+const TOKEN_KEY: &str = "havoc.subsonic.v1.token";
 
 #[derive(Clone)]
 pub struct Pairing {
@@ -64,7 +64,7 @@ fn read(app: &tauri::AppHandle) -> Result<Map<String, Value>, String> {
 
 fn write(app: &tauri::AppHandle, items: Map<String, Value>) -> Result<(), String> {
     let content = serde_json::to_string(&Value::Object(items))
-        .map_err(|error| format!("Harbor could not store this music server sign in: {error}"))?;
+        .map_err(|error| format!("Havoc Cine could not store this music server sign in: {error}"))?;
     crate::settings_store::secrets_write(app.clone(), content)
 }
 
@@ -92,7 +92,7 @@ mod tests {
     #[test]
     fn entries_ignore_blank_and_non_string_values() {
         let stored = items(
-            r#"{"harbor.subsonic.v1.username":" alice ","harbor.subsonic.v1.salt":"","harbor.subsonic.v1.token":42}"#,
+            r#"{"havoc.subsonic.v1.username":" alice ","havoc.subsonic.v1.salt":"","havoc.subsonic.v1.token":42}"#,
         );
         assert_eq!(entry(&stored, USERNAME_KEY).as_deref(), Some("alice"));
         assert!(entry(&stored, SALT_KEY).is_none());

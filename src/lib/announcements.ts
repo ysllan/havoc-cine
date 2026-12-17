@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { safeFetch } from "@/lib/safe-fetch";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 
 export type AnnouncementSection = { heading?: string; items: string[] };
 
@@ -19,8 +19,8 @@ export type Announcement = {
 
 export type AnnouncementScope = "anime" | "global";
 
-const URL = `${HARBOR_API_BASE}/announcements.json`;
-const SEEN_KEY = "harbor.announce.seen";
+const URL = `${HAVOC_API_BASE}/announcements.json`;
+const SEEN_KEY = "havoc.announce.seen";
 
 function isSeen(id: string): boolean {
   try {

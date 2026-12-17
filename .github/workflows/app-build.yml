@@ -17,7 +17,7 @@ env:
   # The extension compat layer is not in this repository, so a runner cannot stage its runtime.
   # This build compiles without it and says so. Drop this line once the layer ships with the
   # checkout, and the build starts refusing to omit it.
-  HARBOR_CAPSTAN_OPTIONAL: "1"
+  HAVOC_CAPSTAN_OPTIONAL: "1"
 
 concurrency:
   group: app-build-${{ github.workflow }}-${{ github.ref }}
@@ -67,7 +67,7 @@ jobs:
         if: matrix.platform.name == 'macOS'
         shell: bash
         run: |
-          PREFIX="$RUNNER_TEMP/harbor-mpv-upstream"
+          PREFIX="$RUNNER_TEMP/havoc-mpv-upstream"
           bash scripts/macos-build-libmpv.sh "$PREFIX"
           echo "PKG_CONFIG_PATH=$PREFIX/lib/pkgconfig:${PKG_CONFIG_PATH:-}" >> "$GITHUB_ENV"
 
@@ -76,7 +76,7 @@ jobs:
         id: macos-libraries
         shell: bash
         run: |
-          FRAMEWORKS_DIR="$RUNNER_TEMP/harbor-macos-frameworks-${{ matrix.platform.target }}"
+          FRAMEWORKS_DIR="$RUNNER_TEMP/havoc-macos-frameworks-${{ matrix.platform.target }}"
           CONFIG_PATH="$RUNNER_TEMP/tauri-macos-libmpv-${{ matrix.platform.target }}.json"
           python3 tests/test_macos_mpv_bundle.py
           python3 tests/test_macos_signature.py
@@ -86,8 +86,8 @@ jobs:
             --frameworks "$FRAMEWORKS_DIR" \
             --config "$CONFIG_PATH" \
             --target "${{ matrix.platform.target }}"
-          echo "HARBOR_MACOS_FRAMEWORKS_DIR=$FRAMEWORKS_DIR" >> "$GITHUB_ENV"
-          echo "HARBOR_MACOS_LIB_DIR=$FRAMEWORKS_DIR/link" >> "$GITHUB_ENV"
+          echo "HAVOC_MACOS_FRAMEWORKS_DIR=$FRAMEWORKS_DIR" >> "$GITHUB_ENV"
+          echo "HAVOC_MACOS_LIB_DIR=$FRAMEWORKS_DIR/link" >> "$GITHUB_ENV"
           echo "config=--config $CONFIG_PATH" >> "$GITHUB_OUTPUT"
 
       - name: Setup Rust
@@ -97,7 +97,7 @@ jobs:
         uses: Swatinem/rust-cache@v2
         with:
           workspaces: |
-            harbor-core
+            havoc-cine-core
             src-tauri
 
       - name: Setup pnpm
@@ -121,7 +121,7 @@ jobs:
           dotnet-version: "10.0.401"
 
       - name: Build Pokémon engine and corresponding source bundle
-        run: node tools/pokemon-engine/build.mjs --fetch-source "${{ runner.temp }}/harbor-pokemon-source" --output src-tauri/resources/pokemon-engine --artifacts "${{ runner.temp }}/harbor-pokemon-build"
+        run: node tools/pokemon-engine/build.mjs --fetch-source "${{ runner.temp }}/havoc-pokemon-source" --output src-tauri/resources/pokemon-engine --artifacts "${{ runner.temp }}/havoc-pokemon-build"
 
       - name: Install JavaScript dependencies
         run: pnpm install --frozen-lockfile

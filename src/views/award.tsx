@@ -22,7 +22,7 @@ import { PeopleRail } from "./award/people-rail";
 
 const PREVIEW = 18;
 const PAGE = 24;
-const MODE_KEY = "harbor.award.viewmode";
+const MODE_KEY = "havoc.award.viewmode";
 type AwardMode = "gallery" | "list";
 
 function readMode(): AwardMode {

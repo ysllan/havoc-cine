@@ -6,7 +6,7 @@ use std::{
     path::Path,
     time::{SystemTime, UNIX_EPOCH},
 };
-const MARKER: &str = ".harbor-hydra-review";
+const MARKER: &str = ".havoc-hydra-review";
 const MAX_AGE: u64 = 120;
 
 fn now() -> u64 {
@@ -25,7 +25,7 @@ pub(super) fn mark(path: &Path) -> Result<()> {
         .create_new(true)
         .open(path.join(MARKER))
         .map_err(|_| "hydra_space")?;
-    write!(file, "HARBOR-HYDRA-SNAPSHOT-1\n{id}\n{}", now()).map_err(|_| "hydra_space")?;
+    write!(file, "HAVOC CINE-HYDRA-SNAPSHOT-1\n{id}\n{}", now()).map_err(|_| "hydra_space")?;
     file.sync_all().map_err(|_| "hydra_space")
 }
 pub(super) fn expired(cache: &Path) {
@@ -59,7 +59,7 @@ fn expire_at(cache: &Path, now: u64) {
             continue;
         }
         let mut lines = text.lines();
-        if lines.next() != Some("HARBOR-HYDRA-SNAPSHOT-1") || lines.next() != Some(id) {
+        if lines.next() != Some("HAVOC CINE-HYDRA-SNAPSHOT-1") || lines.next() != Some(id) {
             continue;
         }
         let Some(created) = lines.next().and_then(|v| v.parse::<u64>().ok()) else {
@@ -77,7 +77,7 @@ mod tests {
     use super::*;
     #[test]
     fn abandoned_snapshots_are_removed_but_recent_and_unowned_folders_survive() {
-        let root = std::env::var_os("HARBOR_GAME_TEST_ROOT")
+        let root = std::env::var_os("HAVOC_GAME_TEST_ROOT")
             .map(std::path::PathBuf::from)
             .unwrap_or_else(std::env::temp_dir)
             .join(format!("hydra-expiry-{}", uuid::Uuid::new_v4()));
@@ -94,7 +94,7 @@ mod tests {
         fs::write(
             old.join(MARKER),
             format!(
-                "HARBOR-HYDRA-SNAPSHOT-1\n{}\n1",
+                "HAVOC CINE-HYDRA-SNAPSHOT-1\n{}\n1",
                 old.file_name().unwrap().to_str().unwrap()
             ),
         )

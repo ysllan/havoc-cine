@@ -10,14 +10,14 @@ Folder notes: `lib/i18n/`, `views/settings/`, `views/big-picture/`, `views/playe
 
 ## Network
 
-- Outbound HTTP goes through `safeFetch` (`lib/safe-fetch.ts`): in Tauri it uses the native `harbor_fetch`; in a browser it rewrites listed hosts to `/api-proxy/<host>/...`. A new third-party host goes into `PROXY_HOSTS` there and into the dev proxy list in `vite.config.ts` (a separate, hard-coded list).
-- Harbor's own services default to `harborcommunity.site` (`lib/config/endpoints.ts`), each overridable with a `VITE_HARBOR_*_BASE` variable.
+- Outbound HTTP goes through `safeFetch` (`lib/safe-fetch.ts`): in Tauri it uses the native `havoc_fetch`; in a browser it rewrites listed hosts to `/api-proxy/<host>/...`. A new third-party host goes into `PROXY_HOSTS` there and into the dev proxy list in `vite.config.ts` (a separate, hard-coded list).
+- Havoc Cine's own services default to `harborcommunity.site` (`lib/config/endpoints.ts`), each overridable with a `VITE_HAVOC_*_BASE` variable.
 
 ## Storage
 
 - Settings: `lib/settings/` (types, defaults, `load.ts` sanitizers and migrations, per-profile blobs in `profile-store.ts`).
 - Secrets go through `lib/secret-store.ts` (Rust `secrets.json`), never localStorage alone.
-- The Stremio session lives in localStorage as `harbor.auth.<profile>` because many modules read it synchronously. Write or remove it only through `writeStremioSession` (`lib/stremio-session.ts`), which mirrors it into `secrets.json`; `restoreStremioSessions` copies it back at boot after the WebView data is wiped.
+- The Stremio session lives in localStorage as `havoc.auth.<profile>` because many modules read it synchronously. Write or remove it only through `writeStremioSession` (`lib/stremio-session.ts`), which mirrors it into `secrets.json`; `restoreStremioSessions` copies it back at boot after the WebView data is wiped.
 - User data that must survive a cleared WebView is mirrored to `user-data.json` by `lib/durable-store.ts`: add the key's prefix to `DURABLE_PREFIXES` and write through `durableSetItem` (or call `syncDurableStore` after a bulk change). Caches and view toggles stay in localStorage only.
 
 ## Input and focus

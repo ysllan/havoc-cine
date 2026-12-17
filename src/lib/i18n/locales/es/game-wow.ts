@@ -25,7 +25,7 @@ export default {
   "games.wow.manager.catalogNote":
     "Explora WoWInterface. La compatibilidad con tu WoW instalado se comprueba antes de aplicar cambios.",
   "games.wow.manager.managedNote":
-    "Aquí solo puedes cambiar addons instalados mediante Harbor. Los demás siguen en la lista de instalados.",
+    "Aquí solo puedes cambiar addons instalados mediante Havoc Cine. Los demás siguen en la lista de instalados.",
   "games.wow.manager.category": "Categoría",
   "games.wow.manager.allCategories": "Todas las categorías",
   "games.wow.manager.popular": "Descargas mensuales",
@@ -39,7 +39,7 @@ export default {
     "Las categorías no están disponibles. Puedes buscar en todos los addons.",
   "games.wow.manager.partial":
     "Faltan algunos datos del proveedor. Los resultados pueden estar incompletos.",
-  "games.wow.manager.emptyManaged": "Aún no hay addons gestionados por Harbor.",
+  "games.wow.manager.emptyManaged": "Aún no hay addons gestionados por Havoc Cine.",
   "games.wow.manager.emptyBackups": "Aún no se han guardado versiones anteriores.",
   "games.wow.manager.reviewNote":
     "Revisa primero el paquete y los cambios de carpetas. Cierra WoW antes de revisar o aplicar cambios.",

@@ -2,7 +2,7 @@ export type LocalMode = "strip" | "strip-h" | "single" | "double" | "book";
 
 export type DesktopMode = "long" | "long-h" | "paged" | "double" | "book";
 
-export const LOCAL_MODE_KEY = "harbor.localreader.mode.v1";
+export const LOCAL_MODE_KEY = "havoc.localreader.mode.v1";
 
 export const READER_BG_HEX = "#0b0b0d";
 
@@ -47,7 +47,7 @@ export function saveLocalMode(mode: LocalMode): void {
   }
 }
 
-export const STRIP_PREVIEW_KEY = "harbor.remote-reader.strip-preview.v1";
+export const STRIP_PREVIEW_KEY = "havoc.remote-reader.strip-preview.v1";
 
 export function loadStripPreview(): boolean {
   try {
@@ -65,7 +65,7 @@ export function saveStripPreview(show: boolean): void {
   }
 }
 
-export const LOCAL_ZOOM_KEY = "harbor.localreader.zoom.v1";
+export const LOCAL_ZOOM_KEY = "havoc.localreader.zoom.v1";
 export function loadLocalZoom(): number {
   try {
     const stored = localStorage.getItem(LOCAL_ZOOM_KEY);
@@ -86,7 +86,7 @@ export function saveLocalZoom(zoom: number): void {
   }
 }
 
-export const LOCAL_RTL_KEY = "harbor.localreader.rtl.v1";
+export const LOCAL_RTL_KEY = "havoc.localreader.rtl.v1";
 
 export function loadLocalRtl(): boolean | null {
   try {

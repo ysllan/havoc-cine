@@ -45,7 +45,7 @@ const DEFAULT_FEATURE = 17;
 
 const exe = (name) => (process.platform === "win32" ? `${name}.exe` : name);
 const cacheRoot = () =>
-  process.env.HARBOR_CAPSTAN_CACHE ?? join(homedir(), ".harbor", "capstan-jdk");
+  process.env.HAVOC_CAPSTAN_CACHE ?? join(homedir(), ".havoc", "capstan-jdk");
 
 export function hostTriple() {
   const arch = process.arch === "arm64" ? "aarch64" : "x86_64";
@@ -95,7 +95,7 @@ export function featureOf(jdk) {
  */
 async function releaseFor(triple, feature) {
   const { os, arch } = TARGETS[triple];
-  const pinned = process.env.HARBOR_CAPSTAN_JDK_VERSION;
+  const pinned = process.env.HAVOC_CAPSTAN_JDK_VERSION;
   if (pinned) {
     return {
       name: pinned,
@@ -209,9 +209,9 @@ export function markLaunchers(runtimeDir, target, log) {
 }
 
 export const FIX = [
-  "Set HARBOR_CAPSTAN_JDK to a JDK 17 or newer with jmods/, or",
-  "HARBOR_CAPSTAN_JDK_TARGET to an unpacked JDK for the target platform, or",
-  "HARBOR_CAPSTAN_JDK_VERSION to a Temurin release name such as jdk-17.0.20+8, or",
+  "Set HAVOC_CAPSTAN_JDK to a JDK 17 or newer with jmods/, or",
+  "HAVOC_CAPSTAN_JDK_TARGET to an unpacked JDK for the target platform, or",
+  "HAVOC_CAPSTAN_JDK_VERSION to a Temurin release name such as jdk-17.0.20+8, or",
   "have a JDK 17 or newer as the java on PATH.",
 ];
 
@@ -241,7 +241,7 @@ export async function resolveJdks(target, log) {
     throw new Error(`unknown target ${target}, known: ${Object.keys(TARGETS).join(", ")}`);
   const host = hostTriple();
   const fits = (dir) => hasJmods(dir) && existsSync(join(dir, "bin", exe("jlink")));
-  const named = jdkHome(process.env.HARBOR_CAPSTAN_JDK ?? process.env.JAVA_HOME ?? "");
+  const named = jdkHome(process.env.HAVOC_CAPSTAN_JDK ?? process.env.JAVA_HOME ?? "");
   let hostJdk;
   if (fits(named)) {
     hostJdk = named;
@@ -256,7 +256,7 @@ export async function resolveJdks(target, log) {
   }
   if (target === host) return { hostJdk, targetJdk: hostJdk };
 
-  const forTarget = jdkHome(process.env.HARBOR_CAPSTAN_JDK_TARGET ?? "");
+  const forTarget = jdkHome(process.env.HAVOC_CAPSTAN_JDK_TARGET ?? "");
   const targetJdk = hasJmods(forTarget)
     ? forTarget
     : await fetchJdk(target, featureOf(hostJdk), log);

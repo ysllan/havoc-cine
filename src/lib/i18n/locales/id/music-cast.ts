@@ -1,12 +1,12 @@
 const musicCast: Record<string, string> = {
   "music.cast.title": "Speaker jaringan",
-  "music.cast.body": "Pastikan speaker aktif dan berada di jaringan yang sama dengan Harbor.",
+  "music.cast.body": "Pastikan speaker aktif dan berada di jaringan yang sama dengan Havoc Cine.",
   "music.cast.discover": "Cari speaker",
   "music.cast.discovering": "Mencari speaker…",
   "music.cast.empty": "Tidak ditemukan speaker yang kompatibel. Periksa jaringan dan cari lagi.",
   "music.cast.compatibility":
     "Dukungan Sonos dan Marantz bergantung pada model. HAVOC CINE menggunakan DLNA atau Chromecast; AirPlay 2 tidak didukung.",
-  "music.cast.airplay": "Audio AirPlay 2 tidak didukung di Harbor.",
+  "music.cast.airplay": "Audio AirPlay 2 tidak didukung di Havoc Cine.",
   "music.cast.unsupportedDevice": "Protokol perangkat ini tidak didukung untuk Musik.",
   "music.cast.invalidDevice": "Detail perangkat tidak lengkap. Cari lagi.",
   "music.cast.noTrack": "Pilih lagu sebelum mengirimnya ke speaker.",

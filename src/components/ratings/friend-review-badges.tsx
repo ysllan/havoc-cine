@@ -5,7 +5,7 @@ import { ensureMarksForTitle, useTitleHoverSummary } from "@/lib/social/friend-r
 import { UnratedReviewIcon } from "@/components/icons/unrated-review-icon";
 import { HoverTooltip } from "@/components/hover-tooltip";
 import { Avatar } from "@/views/profile/profile-bits";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HavocMark } from "@/components/icons/havoc-mark";
 import type { FriendReviewMark } from "@/lib/social/friend-review-index";
 
 /** The same media-type inference used when a title is rated. */
@@ -78,7 +78,7 @@ export function FriendReviewBadges({
       ? totalCount === 1
         ? t("1 friend rated this")
         : t("{count} friends rated this", { count: totalCount })
-      : t("Recently rated by Harbor users");
+      : t("Recently rated by Havoc Cine users");
 
   if (marks.length === 0 && averageScore === null) {
     return (
@@ -86,7 +86,7 @@ export function FriendReviewBadges({
         label=""
         details={
           <div className="text-center">
-            <HarborMark className="mx-auto mb-2 h-5 w-5 text-[#eba018]" />
+            <HavocMark className="mx-auto mb-2 h-5 w-5 text-[#eba018]" />
             <span className="block font-normal text-ink-muted">
               {t("No available ratings yet.")}
             </span>
@@ -118,9 +118,9 @@ export function FriendReviewBadges({
       label=""
       details={
         <div className="text-center">
-          <HarborMark className="mx-auto mb-2 h-5 w-5 text-[#eba018]" />
+          <HavocMark className="mx-auto mb-2 h-5 w-5 text-[#eba018]" />
           <span className="block font-normal text-ink-muted">
-            {t("Harbor users average score")}
+            {t("Havoc Cine users average score")}
             {averageScore !== null ? ` · ${averageScore.toFixed(1)}/10` : ""}
             <br />
             {label}
@@ -136,7 +136,7 @@ export function FriendReviewBadges({
         aria-label={[
           totalCount > 0 ? label : "",
           averageScore !== null
-            ? `${t("Harbor users average score")} ${averageScore.toFixed(1)}/10`
+            ? `${t("Havoc Cine users average score")} ${averageScore.toFixed(1)}/10`
             : "",
         ]
           .filter(Boolean)
@@ -154,7 +154,7 @@ export function FriendReviewBadges({
               (shown.length ? " border-e border-edge-soft pe-2" : "")
             }
           >
-            <HarborMark className="size-3.5 shrink-0 text-[#eba018]" />
+            <HavocMark className="size-3.5 shrink-0 text-[#eba018]" />
             {averageScore !== null && (
               <span className="text-[11px] font-semibold leading-none tabular-nums text-ink">
                 {averageScore.toFixed(1)}

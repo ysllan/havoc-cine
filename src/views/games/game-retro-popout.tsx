@@ -8,7 +8,7 @@ import { GameRetroPlayer } from "./game-retro-player";
 export function GameRetroPopout() {
   const t = useT();
   const [game] = useState(() =>
-    readRetroHandoff(new URLSearchParams(location.search).get("harbor-retro") ?? ""),
+    readRetroHandoff(new URLSearchParams(location.search).get("havoc-retro") ?? ""),
   );
   useEffect(() => {
     void getCurrentWindow().show();

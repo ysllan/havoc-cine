@@ -233,7 +233,7 @@ export function NativeTrailerPlayer({
       onMouseMove={wake}
       onMouseEnter={wake}
       style={{
-        cursor: chromeVisible || !playing ? "var(--harbor-cursor-default, default)" : "none",
+        cursor: chromeVisible || !playing ? "var(--havoc-cursor-default, default)" : "none",
       }}
     >
       <video

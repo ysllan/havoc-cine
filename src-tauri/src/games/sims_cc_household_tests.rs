@@ -251,7 +251,7 @@ fn cancellation_interrupts_large_packed_lists() {
 }
 fn public_zip(name: &str) -> zip::ZipArchive<Cursor<Vec<u8>>> {
     let base = PathBuf::from(
-        std::env::var("HARBOR_SIMS_CC_FIXTURES")
+        std::env::var("HAVOC_SIMS_CC_FIXTURES")
             .expect("Explicit public creator fixture directory is required"),
     );
     zip::ZipArchive::new(Cursor::new(std::fs::read(base.join(name)).unwrap())).unwrap()
@@ -267,7 +267,7 @@ fn zip_file(zip: &mut zip::ZipArchive<Cursor<Vec<u8>>>, ext: &str) -> Vec<u8> {
     bytes
 }
 #[test]
-#[ignore = "requires original public creator archives via HARBOR_SIMS_CC_FIXTURES"]
+#[ignore = "requires original public creator archives via HAVOC_SIMS_CC_FIXTURES"]
 fn real_echron_export_matches_original_shoulder_slider_by_resource_identity() {
     let mut zip = public_zip("../tray-images/echron.zip");
     let data = zip_file(&mut zip, ".householdbinary");
@@ -330,7 +330,7 @@ fn real_echron_export_matches_original_shoulder_slider_by_resource_identity() {
         })
         .collect();
     assert!(demid.iter().all(|r| r.uses.contains(&Use::Genetic)));
-    let base = PathBuf::from(std::env::var("HARBOR_SIMS_CC_FIXTURES").unwrap());
+    let base = PathBuf::from(std::env::var("HAVOC_SIMS_CC_FIXTURES").unwrap());
     std::fs::write(
         base.join("cc-household-native-report.json"),
         serde_json::to_vec_pretty(&report).unwrap(),

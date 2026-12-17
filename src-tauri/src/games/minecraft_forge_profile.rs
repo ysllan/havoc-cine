@@ -88,7 +88,7 @@ pub fn apply(
 
     let mut jvm = data::arguments(&profile["arguments"]["jvm"], os, arch, os_version)?;
     for argument in &mut jvm {
-        // Official launchers name the vanilla JAR after the version. Harbor's
+        // Official launchers name the vanilla JAR after the version. Havoc Cine's
         // verified input is client.jar; BootstrapLauncher must ignore it too.
         if argument.starts_with("-DignoreList=") {
             *argument = argument.replace("${version_name}.jar", "client.jar");
@@ -161,7 +161,7 @@ mod tests {
     #[test]
     #[ignore = "Explicit opt-in: validates official installer and vanilla manifests without launching a game"]
     fn minecraft_forge_profiles_build_complete_launch_arguments_from_actual_manifests() {
-        let root = PathBuf::from(std::env::var_os("HARBOR_MINECRAFT_FORGE_FIXTURES").unwrap());
+        let root = PathBuf::from(std::env::var_os("HAVOC_MINECRAFT_FORGE_FIXTURES").unwrap());
         for (kind, game, version) in [
             ("forge", "1.20.1", "47.4.23"),
             ("neoforge", "1.21.1", "21.1.252"),

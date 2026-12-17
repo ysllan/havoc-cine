@@ -64,10 +64,10 @@ beforeEach(() => {
   });
   values = new Map([
     [
-      "harbor.profiles.v1",
+      "havoc.profiles.v1",
       JSON.stringify({ activeId: "a", profiles: [{ id: "a", settingsLinked: false }] }),
     ],
-    ["harbor.auth.a", JSON.stringify({ authKey: "fixture-key", user: { _id: "fixture" } })],
+    ["havoc.auth.a", JSON.stringify({ authKey: "fixture-key", user: { _id: "fixture" } })],
   ]);
   Object.defineProperty(globalThis, "localStorage", {
     configurable: true,
@@ -135,13 +135,13 @@ test("history clear rejects unsupported IDs and missing current title", async ()
   assert.equal(writes.length, 0);
 });
 test("history clear revalidates profile and auth after fresh read", async () => {
-  onRead = () => values.set("harbor.auth.a", JSON.stringify({ authKey: "changed", user: {} }));
+  onRead = () => values.set("havoc.auth.a", JSON.stringify({ authKey: "changed", user: {} }));
   await assert.rejects(clear(), /profile|account/i);
   assert.equal(writes.length, 0);
-  values.set("harbor.auth.a", JSON.stringify({ authKey: "fixture-key", user: {} }));
+  values.set("havoc.auth.a", JSON.stringify({ authKey: "fixture-key", user: {} }));
   onRead = () =>
     values.set(
-      "harbor.profiles.v1",
+      "havoc.profiles.v1",
       JSON.stringify({ activeId: "b", profiles: [{ id: "b", settingsLinked: false }] }),
     );
   await assert.rejects(clear(), /profile|account/i);
@@ -152,7 +152,7 @@ test("an acknowledged history clear does not update a newly switched profile vie
   let visible = [original];
   onWrite = () =>
     values.set(
-      "harbor.profiles.v1",
+      "havoc.profiles.v1",
       JSON.stringify({ activeId: "b", profiles: [{ id: "b", settingsLinked: false }] }),
     );
   await assert.rejects(
@@ -166,7 +166,7 @@ test("an acknowledged history clear does not update a newly switched profile vie
 });
 
 test("an acknowledged history clear reports an account switch during its write", async () => {
-  onWrite = () => values.set("harbor.auth.a", JSON.stringify({ authKey: "changed", user: {} }));
+  onWrite = () => values.set("havoc.auth.a", JSON.stringify({ authKey: "changed", user: {} }));
   await assert.rejects(clear(), /previous account.*current view/i);
   assert.equal(writes.length, 1);
 });

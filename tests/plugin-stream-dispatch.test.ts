@@ -15,7 +15,7 @@ const pluginAddon = (idPrefixes: string[]): Addon => ({
     types: ["movie", "series"],
     idPrefixes,
   },
-  transportUrl: "harbor-plugin://plugin:ext",
+  transportUrl: "havoc-plugin://plugin:ext",
 });
 
 const req = (ids: string[], type = "series") => ({ type, ids });
@@ -44,7 +44,7 @@ test("a plugin also answers to its own ids when the repository never declared th
 });
 
 test("a row from a plugin's catalogue is asked of that plugin alone", () => {
-  const uhdr = "harbor-plugin://plugin:repo.uhdmovies";
+  const uhdr = "havoc-plugin://plugin:repo.uhdmovies";
   // The catalogue handed the request the listing plugin's base, so the others stand down.
   assert.equal(pinnedPluginBase([{ base: uhdr }]), uhdr);
   assert.equal(pinnedPluginBase([{ base: "https://v3-cinemeta.strem.io" }, { base: uhdr }]), uhdr);

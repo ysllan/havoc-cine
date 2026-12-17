@@ -24,7 +24,7 @@ export type PreferredVideo = NonNullable<Meta["videos"]>[number];
 
 const preferredCache = new Map<string, Promise<Meta | null>>();
 if (typeof window !== "undefined") {
-  window.addEventListener("harbor:addons-changed", () => preferredCache.clear());
+  window.addEventListener("havoc:addons-changed", () => preferredCache.clear());
 }
 
 export function preferCustomMeta(): boolean {

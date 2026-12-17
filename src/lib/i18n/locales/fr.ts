@@ -431,15 +431,15 @@ const fr: Record<string, string> = {
   ...liveWeb,
   ...seekSteps,
   "Refract sync": "Synchronisation Refract",
-  "Sync watched history and Harbor watchlist changes with Refract.":
+  "Sync watched history and Havoc Cine watchlist changes with Refract.":
     "Synchronisez l’historique de visionnage et les modifications de la liste à regarder HAVOC CINE avec Refract.",
   "Refract personal API key": "Clé API personnelle Refract",
   "Verifying...": "Vérification…",
   "Connect Refract": "Connecter Refract",
-  "Refract key saved in Harbor's secret store":
+  "Refract key saved in Havoc Cine's secret store":
     "Clé Refract enregistrée dans le coffre sécurisé de HAVOC CINE",
   "Sync watched history and watchlist": "Synchroniser l’historique et la liste à regarder",
-  "Send watched history and watchlist changes from Harbor to Refract. Only the primary Harbor profile is synced.":
+  "Send watched history and watchlist changes from Havoc Cine to Refract. Only the primary Havoc Cine profile is synced.":
     "Envoyer l’historique et les modifications de la liste à regarder de HAVOC CINE vers Refract. Seul le profil principal de HAVOC CINE est synchronisé.",
   "Retry pending watches": "Réessayer les visionnages en attente",
   "Disconnect Refract": "Déconnecter Refract",
@@ -453,9 +453,9 @@ const fr: Record<string, string> = {
   "Automatic watch threshold": "Seuil de visionnage automatique",
   "After {count} minutes": "Après {count} minutes",
   "{count}% (default)": "{count} % (par défaut)",
-  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Harbor's own completion threshold is unchanged.":
+  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Havoc Cine's own completion threshold is unchanged.":
     "Enregistrer un film ou un épisode dans Refract lorsque la lecture atteint la durée ou le pourcentage choisi. Avancer au-delà du seuil compte aussi. Un enregistrement anticipé marque le contenu comme vu, et non partiellement vu. Le seuil de fin de HAVOC CINE reste inchangé.",
-  "Harbor → Refract Plan to Watch": "HAVOC CINE → Refract : à regarder",
+  "Havoc Cine → Refract Plan to Watch": "HAVOC CINE → Refract : à regarder",
   "New watchlist additions and removals are sent automatically while sync is enabled. Requires library:write; reconnect with an updated key if needed. Existing Refract history and other library statuses are preserved.":
     "Les ajouts et retraits de la liste à regarder sont transmis automatiquement lorsque la synchronisation est activée. Nécessite library:write ; reconnectez-vous avec une clé mise à jour si nécessaire. L’historique Refract et les autres statuts sont conservés.",
   "{sent} sent · {pending} pending · {failed} unmatched":

@@ -72,7 +72,7 @@ export function NavLottie({
       <span
         ref={host}
         aria-hidden
-        className="harbor-nav-lottie absolute inset-[2px]"
+        className="havoc-nav-lottie absolute inset-[2px]"
         style={{ visibility: showAnim ? "visible" : "hidden" }}
       />
     </span>

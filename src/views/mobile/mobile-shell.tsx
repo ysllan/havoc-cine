@@ -3,7 +3,7 @@ import { Pause, Play } from "lucide-react";
 import { isMangaReaderRoute } from "@/lib/platform";
 import { isSetupRoute } from "@/lib/platform";
 import { hasSetupToken } from "./onboard/setup-wire";
-import { HarborLoader } from "@/components/harbor-loader";
+import { HavocLoader } from "@/components/havoc-loader";
 import { MobileBrowse } from "./mobile-browse";
 import { MobileProfile } from "./mobile-profile";
 import { MobileSearch } from "./mobile-search";
@@ -37,7 +37,7 @@ export function MobileShell() {
     <MobileRemoteProvider>
       <SheetLockProvider>
         {setup ? (
-          <Suspense fallback={<HarborLoader />}>
+          <Suspense fallback={<HavocLoader />}>
             <MobileOnboard onExit={() => setSetup(false)} />
           </Suspense>
         ) : isMangaReaderRoute() ? (
@@ -127,7 +127,7 @@ function ShellBody() {
 }
 
 const TAB_TRANSITION_CSS = `
-.harbor-tab-layer {
+.havoc-tab-layer {
   position: absolute;
   inset: 0;
   opacity: 0;
@@ -135,18 +135,18 @@ const TAB_TRANSITION_CSS = `
   pointer-events: none;
   transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out);
 }
-.harbor-tab-layer.is-active:has([data-manga-fullscreen]) {
+.havoc-tab-layer.is-active:has([data-manga-fullscreen]) {
   transform: none;
   transition: none;
   z-index: 100;
 }
-.harbor-tab-layer.is-active {
+.havoc-tab-layer.is-active {
   opacity: 1;
   transform: translate3d(0, 0, 0);
   pointer-events: auto;
 }
 @media (prefers-reduced-motion: reduce) {
-  .harbor-tab-layer {
+  .havoc-tab-layer {
     transition: none;
     transform: none;
   }
@@ -156,7 +156,7 @@ const TAB_TRANSITION_CSS = `
 function TabLayer({ active, children }: { active: boolean; children: React.ReactNode }) {
   return (
     <div
-      className={`harbor-tab-layer flex flex-col${active ? " is-active" : ""}`}
+      className={`havoc-tab-layer flex flex-col${active ? " is-active" : ""}`}
       aria-hidden={active ? undefined : true}
     >
       {children}
@@ -203,32 +203,32 @@ function BrowseScroll({ children }: { children: React.ReactNode }) {
 }
 
 const NOW_PLAYING_CSS = `
-.harbor-nowplaying-in {
-  animation: harbor-nowplaying-in 420ms var(--ease-out) both;
+.havoc-nowplaying-in {
+  animation: havoc-nowplaying-in 420ms var(--ease-out) both;
 }
-.harbor-nowplaying-out {
-  animation: harbor-nowplaying-out 200ms var(--ease-out) both;
+.havoc-nowplaying-out {
+  animation: havoc-nowplaying-out 200ms var(--ease-out) both;
 }
-@keyframes harbor-nowplaying-in {
+@keyframes havoc-nowplaying-in {
   0% { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.985); }
   55% { opacity: 1; }
   78% { transform: translate3d(0, -2px, 0) scale(1); }
   100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
-@keyframes harbor-nowplaying-out {
+@keyframes havoc-nowplaying-out {
   0% { opacity: 1; transform: translate3d(0, 0, 0); }
   100% { opacity: 0; transform: translate3d(0, 8px, 0); }
 }
-.harbor-nowplaying-slide {
+.havoc-nowplaying-slide {
   transition: transform 320ms var(--ease-out);
 }
-.harbor-nowplaying-slide[data-hidden="true"] {
+.havoc-nowplaying-slide[data-hidden="true"] {
   transform: translateY(calc(100% + env(safe-area-inset-bottom, 0px) + 74px + 24px));
 }
 @media (prefers-reduced-motion: reduce) {
-  .harbor-nowplaying-in, .harbor-nowplaying-out { animation: none; }
-  .harbor-nowplaying-slide { transition: none; }
-  .harbor-nowplaying-slide[data-hidden="true"] { transform: none; visibility: hidden; }
+  .havoc-nowplaying-in, .havoc-nowplaying-out { animation: none; }
+  .havoc-nowplaying-slide { transition: none; }
+  .havoc-nowplaying-slide[data-hidden="true"] { transform: none; visibility: hidden; }
 }
 `;
 
@@ -259,13 +259,13 @@ function NowPlayingBar({ onExpand }: { onExpand: () => void }) {
   const ep = snap.episode ? `S${snap.episode.season} · E${snap.episode.episode}` : null;
   return (
     <div
-      className="harbor-nowplaying-slide pointer-events-none fixed inset-x-0 z-30 flex justify-center px-3"
+      className="havoc-nowplaying-slide pointer-events-none fixed inset-x-0 z-30 flex justify-center px-3"
       data-hidden={sheetOpen ? "true" : undefined}
       style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 74px)" }}
     >
       <style>{NOW_PLAYING_CSS}</style>
       <div
-        className={`w-[min(440px,100%)] ${active ? "harbor-nowplaying-in" : "harbor-nowplaying-out"}`}
+        className={`w-[min(440px,100%)] ${active ? "havoc-nowplaying-in" : "havoc-nowplaying-out"}`}
       >
         <button
           type="button"
@@ -318,7 +318,7 @@ function RemoteSurface({ active }: { active: boolean }) {
 function FullLoader() {
   return (
     <div className="absolute inset-0 z-30 flex items-center justify-center bg-canvas">
-      <HarborLoader size="lg" />
+      <HavocLoader size="lg" />
     </div>
   );
 }

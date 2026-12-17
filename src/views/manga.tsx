@@ -150,8 +150,8 @@ export function MangaView() {
         setMode({ screen: "detail", mangaId: m.from });
       else setMode({ screen: "browse" });
     };
-    window.addEventListener("harbor:local-back", onLocalBack);
-    return () => window.removeEventListener("harbor:local-back", onLocalBack);
+    window.addEventListener("havoc:local-back", onLocalBack);
+    return () => window.removeEventListener("havoc:local-back", onLocalBack);
   }, []);
 
   useEffect(() => {
@@ -351,7 +351,7 @@ export function MangaView() {
               key={activeMangaSourceId()}
               title={t("Popular Manga")}
               subtitle={t("Most read right now")}
-              collapsibleKey="harbor.manga.popularRowOpen"
+              collapsibleKey="havoc.manga.popularRowOpen"
               hideKey="popular"
               scrollKey="manga:Popular Manga"
               load={() => popularManga(0)}

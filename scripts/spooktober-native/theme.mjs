@@ -1,5 +1,5 @@
 // Map neutral interface colors while preserving artwork, masks, brands and blood.
-export function applyHarborTheme(css) {
+export function applyHavocTheme(css) {
   const neutral = (hex, property) => {
     let digits = hex.slice(1);
     if (digits.length === 3 || digits.length === 4)

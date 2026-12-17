@@ -65,7 +65,7 @@ export function PackContents({
   const overflow = icons.length - shown.length;
   return (
     <div className={`flex flex-col gap-2.5 ${className ?? ""}`}>
-      <span className="harbor-settings-label">
+      <span className="havoc-settings-label">
         {t("{count} in this pack", { count: icons.length })}
       </span>
       <div

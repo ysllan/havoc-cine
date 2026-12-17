@@ -14,7 +14,7 @@ export default {
   "games.cleanup.uncertainNote":
     "HAVOC CINE tidak dapat memastikan hasilnya. Periksa folder asal dan tempat sampah sebelum melanjutkan.",
   "games.cleanup.recoveryNote":
-    "Sebagian arsip mungkin berada di folder sementara Harbor. Lanjutkan pembersihan atau pulihkan tanpa menimpa file yang ada.",
+    "Sebagian arsip mungkin berada di folder sementara Havoc Cine. Lanjutkan pembersihan atau pulihkan tanpa menimpa file yang ada.",
   "games.cleanup.working": "Memeriksa file arsip",
   "games.cleanup.restore": "Pulihkan file tersimpan",
   "games.cleanup.resume": "Lanjutkan pembersihan",
@@ -136,7 +136,7 @@ export default {
     "Ini bukan arsip ZIP / 7z / RAR / TAR / TAR.GZ / ISO yang didukung, atau direktorinya rusak.",
   "games.archive.archive_encrypted": "Masukkan kata sandi arsip ini untuk melanjutkan.",
   "games.archive.archive_compression":
-    "ZIP / 7z / RAR / TAR / TAR.GZ / ISO ini memakai metode kompresi yang belum didukung Harbor.",
+    "ZIP / 7z / RAR / TAR / TAR.GZ / ISO ini memakai metode kompresi yang belum didukung Havoc Cine.",
   "games.archive.archive_collision":
     "Beberapa entri arsip akan saling menimpa. Tidak ada yang diekstrak.",
   "games.archive.archive_destination":
@@ -193,7 +193,7 @@ export default {
   "games.archive.continueSetup": "Siapkan game",
   "games.archive.dismissRecord": "Hapus catatan · simpan berkas",
   "games.archive.archive_multipart":
-    "Format arsip terbagi ini belum didukung. Ekstrak dengan aplikasi arsip, lalu buka folder hasilnya di Harbor.",
+    "Format arsip terbagi ini belum didukung. Ekstrak dengan aplikasi arsip, lalu buka folder hasilnya di Havoc Cine.",
   "games.archive.partsCount": "{count} bagian arsip",
   "games.archive.partsNote":
     "Simpan semua bagian di folder yang sama. HAVOC CINE mengekstraknya bersama.",

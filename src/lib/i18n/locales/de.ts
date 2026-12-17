@@ -189,7 +189,7 @@ const de: Record<string, string> = {
   "games.download.storage.estimate":
     "Einige vorhandene Dateien wurden noch nicht geprüft. Der benötigte Speicherplatz kann geringer sein.",
   "games.download.storage.unknown": "Größe unbekannt: {count} Dateien",
-  "games.download.storage.other": "{size} durch andere Harbor-Vorgänge reserviert",
+  "games.download.storage.other": "{size} durch andere Havoc Cine-Vorgänge reserviert",
   "games.download.storage.shortfall": "{size} zusätzlicher Speicher benötigt",
   "games.download.state.retrying": "Verbindung wird wiederhergestellt",
   "games.download.queueOrder": "Warteschlangenplatz {position}",
@@ -405,7 +405,7 @@ const de: Record<string, string> = {
   ...gameLaunchHealth,
   "games.torrent.share.title": "Torrent teilen",
   "games.torrent.share.note":
-    "Teile geprüfte Dateien mit anderen Peers. Endet bei einem der Limits oder beim Schließen von Harbor. Vor Dateiänderungen das Teilen stoppen.",
+    "Teile geprüfte Dateien mit anderen Peers. Endet bei einem der Limits oder beim Schließen von Havoc Cine. Vor Dateiänderungen das Teilen stoppen.",
   "games.torrent.share.upload": "Upload-Limit (KB/s)",
   "games.torrent.share.ratio": "Verhältnis (1–10)",
   "games.torrent.share.minutes": "Zeitlimit (Minuten)",
@@ -437,15 +437,15 @@ const de: Record<string, string> = {
   ...liveWeb,
   ...seekSteps,
   "Refract sync": "Refract-Synchronisierung",
-  "Sync watched history and Harbor watchlist changes with Refract.":
-    "Synchronisiere den Wiedergabeverlauf und Änderungen an deiner Harbor-Merkliste mit Refract.",
+  "Sync watched history and Havoc Cine watchlist changes with Refract.":
+    "Synchronisiere den Wiedergabeverlauf und Änderungen an deiner Havoc Cine-Merkliste mit Refract.",
   "Refract personal API key": "Persönlicher Refract-API-Schlüssel",
   "Verifying...": "Wird überprüft…",
   "Connect Refract": "Refract verbinden",
-  "Refract key saved in Harbor's secret store":
+  "Refract key saved in Havoc Cine's secret store":
     "Refract-Schlüssel im sicheren Speicher von HAVOC CINE gespeichert",
   "Sync watched history and watchlist": "Wiedergabeverlauf und Merkliste synchronisieren",
-  "Send watched history and watchlist changes from Harbor to Refract. Only the primary Harbor profile is synced.":
+  "Send watched history and watchlist changes from Havoc Cine to Refract. Only the primary Havoc Cine profile is synced.":
     "Sende den Wiedergabeverlauf und Änderungen an der Merkliste von HAVOC CINE an Refract. Nur das Hauptprofil von HAVOC CINE wird synchronisiert.",
   "Retry pending watches": "Ausstehende Wiedergaben erneut senden",
   "Disconnect Refract": "Refract trennen",
@@ -459,9 +459,9 @@ const de: Record<string, string> = {
   "Automatic watch threshold": "Automatische Wiedergabeschwelle",
   "After {count} minutes": "Nach {count} Minuten",
   "{count}% (default)": "{count} % (Standard)",
-  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Harbor's own completion threshold is unchanged.":
-    "Erfasse Filme oder Folgen in Refract, sobald die gewählte Zeit oder der Prozentsatz erreicht ist. Auch Vorspulen über die Schwelle zählt. Frühes Erfassen markiert den Inhalt als gesehen, nicht als teilweise gesehen. Harbors eigene Abschlussschwelle bleibt unverändert.",
-  "Harbor → Refract Plan to Watch": "HAVOC CINE → Refract: Merkliste",
+  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Havoc Cine's own completion threshold is unchanged.":
+    "Erfasse Filme oder Folgen in Refract, sobald die gewählte Zeit oder der Prozentsatz erreicht ist. Auch Vorspulen über die Schwelle zählt. Frühes Erfassen markiert den Inhalt als gesehen, nicht als teilweise gesehen. Havoc Cines eigene Abschlussschwelle bleibt unverändert.",
+  "Havoc Cine → Refract Plan to Watch": "HAVOC CINE → Refract: Merkliste",
   "New watchlist additions and removals are sent automatically while sync is enabled. Requires library:write; reconnect with an updated key if needed. Existing Refract history and other library statuses are preserved.":
     "Neue Einträge und Entfernungen in der Merkliste werden bei aktiver Synchronisierung automatisch übertragen. Erfordert library:write; verbinde bei Bedarf einen aktualisierten Schlüssel. Bestehender Refract-Verlauf und andere Bibliotheksstatus bleiben erhalten.",
   "{sent} sent · {pending} pending · {failed} unmatched":

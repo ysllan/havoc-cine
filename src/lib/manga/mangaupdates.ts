@@ -3,7 +3,7 @@ import { setItemWithRecovery } from "@/lib/storage-recovery";
 import { mangaThrottle } from "./types";
 
 const BASE = "https://api.mangaupdates.com/v1";
-const CACHE_KEY = "harbor.manga.mangaupdates.v1";
+const CACHE_KEY = "havoc.manga.mangaupdates.v1";
 const TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const CACHE_CAP = 120;
 

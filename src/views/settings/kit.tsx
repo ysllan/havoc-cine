@@ -51,7 +51,7 @@ export function SettingsWorkbench({
 
 const CTL_FOCUS =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-const CTL_BASE = `harbor-press-pop flex h-11 shrink-0 items-center gap-2 rounded-[8px] border px-4 text-[15px] font-semibold ${CTL_FOCUS}`;
+const CTL_BASE = `havoc-press-pop flex h-11 shrink-0 items-center gap-2 rounded-[8px] border px-4 text-[15px] font-semibold ${CTL_FOCUS}`;
 
 export function InfoTip({ text, sub }: { text: string; sub?: string }) {
   return (
@@ -122,7 +122,7 @@ export function OptionScale<T extends string | number>({
   const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
   return (
     <span className="flex min-w-0 flex-wrap items-center gap-2.5">
-      {caption && <span className="harbor-settings-label shrink-0">{caption}</span>}
+      {caption && <span className="havoc-settings-label shrink-0">{caption}</span>}
       <span
         onKeyDown={stripArrowKeys(btnRefs, (i) => onChange(options[i]))}
         className="flex min-w-0 items-center gap-0.5 rounded-[10px] bg-canvas p-1"
@@ -150,14 +150,14 @@ export function OptionScale<T extends string | number>({
 
 export function SettingGroup({ label, children }: { label?: string; children: ReactNode }) {
   const showHeading = useGroupHeadingVisible(label);
-  if (!label) return <div className="harbor-settings-group">{children}</div>;
+  if (!label) return <div className="havoc-settings-group">{children}</div>;
   return (
     <section
       id={settingsAnchor(label)}
-      className="harbor-settings-section scroll-mt-[72px] flex flex-col gap-[11px]"
+      className="havoc-settings-section scroll-mt-[72px] flex flex-col gap-[11px]"
     >
-      {showHeading && <h2 className="harbor-settings-label">{label}</h2>}
-      <div className="harbor-settings-group">{children}</div>
+      {showHeading && <h2 className="havoc-settings-label">{label}</h2>}
+      <div className="havoc-settings-group">{children}</div>
     </section>
   );
 }
@@ -314,5 +314,5 @@ export const ROW_ACTION_PRIMARY = `${CTL_BASE} border-transparent bg-ink text-ca
 export const ROW_ACTION_DANGER = `${CTL_BASE} border-edge-soft bg-elevated text-ink-subtle transition-colors hover:border-danger/40 hover:text-danger disabled:cursor-default disabled:opacity-45`;
 
 export function Nested({ children }: { children: ReactNode }) {
-  return <div className="harbor-settings-group ps-4">{children}</div>;
+  return <div className="havoc-settings-group ps-4">{children}</div>;
 }

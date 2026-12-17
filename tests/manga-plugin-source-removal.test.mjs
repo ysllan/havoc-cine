@@ -133,7 +133,7 @@ test("removing a Plugin source uninstalls it persistently and updates the active
     await source.removeMangaSource("atsumaru");
     assert.deepEqual(disposed, ["atsumaru"]);
     assert.equal(records.has("atsumaru"), false, "plugin must be removed from IndexedDB");
-    assert.equal(localStorage.getItem("harbor.manga.activesource.v2"), "batcave");
+    assert.equal(localStorage.getItem("havoc.manga.activesource.v2"), "batcave");
     await store.loadPlugins();
     assert.deepEqual(source.listMangaSources().filter((s) => s.kind === "plugin").map((s) => s.id),
       ["batcave"], "reopening/reloading the list must not resurrect the plugin");

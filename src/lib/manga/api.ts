@@ -50,7 +50,7 @@ const CALL_TIMEOUT = 12_000;
 const PAGES_TIMEOUT = 25_000;
 const TRIES = 2;
 
-const DISK_PREFIX = "harbor.manga.cache.v2.";
+const DISK_PREFIX = "havoc.manga.cache.v2.";
 const DISK_MAX_AGE = 7 * DAY;
 const POPULAR_DISK = { fresh: 30 * MIN, stale: 6 * HOUR };
 

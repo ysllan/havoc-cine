@@ -6,9 +6,9 @@ use std::process::Command;
 use serde::Serialize;
 use tauri::{AppHandle, Emitter};
 
-const APP_NAME: &str = "Harbor";
-pub(crate) const MAIN_EXE: &str = "harbor.exe";
-const UNINST_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Harbor";
+const APP_NAME: &str = "Havoc Cine";
+pub(crate) const MAIN_EXE: &str = "havoc.exe";
+const UNINST_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Havoc Cine";
 
 #[derive(Clone, Serialize)]
 struct Progress {
@@ -36,7 +36,7 @@ fn emit(app: &AppHandle, pct: f64, step: &str) {
 }
 
 #[cfg(feature = "payload")]
-const PAYLOAD: &[u8] = include_bytes!("../payload/harbor-payload.zip");
+const PAYLOAD: &[u8] = include_bytes!("../payload/havoc-payload.zip");
 #[cfg(feature = "payload")]
 const PAYLOAD_VERSION: &str = include_str!("../payload/version.txt");
 
@@ -44,7 +44,7 @@ const PAYLOAD_VERSION: &str = include_str!("../payload/version.txt");
 const UNINST_EXE: &str = "uninstall.exe";
 
 #[cfg(feature = "payload")]
-const MARKER: &str = "harbor-install.json";
+const MARKER: &str = "havoc-install.json";
 
 #[cfg(feature = "payload")]
 pub(crate) fn shipped_version() -> String {
@@ -178,7 +178,7 @@ fn bucket_for(name: &str) -> &'static str {
     } else if n.contains("fonts") || n.contains("notices") {
         "support"
     } else {
-        "harbor"
+        "havoc"
     }
 }
 
@@ -322,7 +322,7 @@ fn data_dirs() -> Vec<PathBuf> {
     let mut out = Vec::new();
     for var in ["APPDATA", "LOCALAPPDATA"] {
         if let Ok(base) = std::env::var(var) {
-            let dir = PathBuf::from(base).join("app.harbor");
+            let dir = PathBuf::from(base).join("gg.havoc.cine");
             if dir.is_dir() {
                 out.push(dir);
             }
@@ -385,7 +385,7 @@ fn installed_version() -> Option<String> {
 
 #[cfg(feature = "payload")]
 #[tauri::command]
-pub fn harbor_version() -> String {
+pub fn havoc_version() -> String {
     shipped_version()
 }
 
@@ -515,7 +515,7 @@ fn write_uninstall_entry(dest: &Path, version: &str, size_kb: u32) -> Result<(),
     let exe = dest.join(MAIN_EXE);
     key.set_value("DisplayName", &APP_NAME.to_string()).map_err(|e| e.to_string())?;
     key.set_value("DisplayVersion", &version.to_string()).map_err(|e| e.to_string())?;
-    key.set_value("Publisher", &"Harbor".to_string()).map_err(|e| e.to_string())?;
+    key.set_value("Publisher", &"Havoc Cine".to_string()).map_err(|e| e.to_string())?;
     key.set_value("InstallLocation", &dest.to_string_lossy().to_string()).map_err(|e| e.to_string())?;
     key.set_value("DisplayIcon", &exe.to_string_lossy().to_string()).map_err(|e| e.to_string())?;
     key.set_value("UninstallString", &uninstall_string_for(dest)).map_err(|e| e.to_string())?;
@@ -536,8 +536,8 @@ const SIDECARS: [&str; 7] = [
     "ffmpeg.exe",
     "ffprobe.exe",
     "stremio-server.exe",
-    "harbor-music-module.exe",
-    "harbor-extensions-module.exe",
+    "havoc-music-module.exe",
+    "havoc-extensions-module.exe",
 ];
 
 #[derive(Clone, Serialize)]
@@ -592,7 +592,7 @@ pub fn existing_install() -> Option<Existing> {
     scan_uninstall_roots()
 }
 
-pub(crate) fn stop_harbor() {
+pub(crate) fn stop_havoc() {
     let mut kill = quiet("taskkill");
     kill.args(["/F", "/T", "/IM", MAIN_EXE]);
     for name in SIDECARS {
@@ -745,9 +745,9 @@ fn install_blocking(app: AppHandle, dest: String, desktop_shortcut: bool, disabl
         let data = data_paths()?;
         // Validate the payload before removing the existing installation or its data.
         open_payload()?;
-        emit(&app, 1.0, "Closing Harbor for a clean install");
-        stop_harbor();
-        emit(&app, 2.0, "Removing old Harbor settings and data");
+        emit(&app, 1.0, "Closing Havoc Cine for a clean install");
+        stop_havoc();
+        emit(&app, 2.0, "Removing old Havoc Cine settings and data");
         for path in data {
             remove_owned_tree(&path)?;
         }
@@ -812,7 +812,7 @@ fn write_install_marker(dest: &Path, version: &str, disabled: &[String]) -> Resu
         "payloadVersion": payload_version_number(version),
         "version": version,
         "installedAt": installed_at,
-        "installer": "harbor-shipyard",
+        "installer": "havoc-cine-installer",
         "disabledFeatures": disabled,
     });
     let text = serde_json::to_string_pretty(&body).map_err(|e| e.to_string())?;
@@ -829,7 +829,7 @@ pub(crate) fn resolve_disabled(dest: &Path, requested: Option<Vec<String>>) -> V
     }
 }
 
-/// A sidecar killed by `stop_harbor` can keep its file handle for a moment, and a scanner can
+/// A sidecar killed by `stop_havoc` can keep its file handle for a moment, and a scanner can
 /// hold a freshly written executable. Retry only those transient sharing failures.
 #[cfg(feature = "payload")]
 fn transient_lock(error: &std::io::Error) -> bool {
@@ -867,7 +867,7 @@ fn replace_locked_file(dest: &Path, path: &Path) -> std::io::Result<()> {
         .map(|value| value.as_millis())
         .unwrap_or(0);
     let backup = dest
-        .join(".harbor-replaced")
+        .join(".havoc-replaced")
         .join(format!("{name}-{}-{stamp}", std::process::id()));
     if let Some(parent) = backup.parent() {
         fs::create_dir_all(parent)?;
@@ -880,7 +880,7 @@ fn write_payload_file(dest: &Path, path: &Path, bytes: &[u8]) -> Result<(), Stri
     let write = || retry_locked(|| fs::write(path, bytes));
     let describe = |error: &std::io::Error| {
         format!(
-            "write {}: {error}. Close Harbor and any playback still running, then try again.",
+            "write {}: {error}. Close Havoc Cine and any playback still running, then try again.",
             path.display()
         )
     };
@@ -898,7 +898,7 @@ fn write_payload_file(dest: &Path, path: &Path, bytes: &[u8]) -> Result<(), Stri
 fn remove_payload_file(dest: &Path, path: &Path) -> Result<(), String> {
     let describe = |error: &std::io::Error| {
         format!(
-            "remove {}: {error}. Close Harbor and any playback still running, then try again.",
+            "remove {}: {error}. Close Havoc Cine and any playback still running, then try again.",
             path.display()
         )
     };
@@ -926,7 +926,7 @@ pub(crate) fn install_core(
 
     let replacing = dest.join(MAIN_EXE).exists();
     progress(3.0, if replacing { "Closing the running version" } else { "Preparing" });
-    stop_harbor();
+    stop_havoc();
 
     fs::create_dir_all(&dest).map_err(|e| format!("cannot create {}: {e}", dest.display()))?;
 
@@ -1019,15 +1019,15 @@ fn finish_install(dest: &Path, desktop_shortcut: bool, total: u64, disabled: &[S
 }
 
 #[cfg(feature = "payload")]
-pub(crate) fn prepare_recoverable(tx: &harbor_install_recovery::Transaction, disabled: &[String]) -> Result<u64, String> {
+pub(crate) fn prepare_recoverable(tx: &havoc_cine_install_recovery::Transaction, disabled: &[String]) -> Result<u64, String> {
     let dest = tx.stage();
     let (total, _) = extract_payload(&dest, disabled, &mut |_, _| {})?;
-    if !dest.join(MAIN_EXE).is_file() { return Err("payload is missing harbor.exe".into()); }
+    if !dest.join(MAIN_EXE).is_file() { return Err("payload is missing havoc.exe".into()); }
     write_install_marker(&dest, &shipped_version(), disabled)?;
     // Keep a standalone recovery tool outside the application tree. It can
     // restore an interrupted swap even when the normal shortcut cannot launch.
     let setup = std::env::current_exe().map_err(|e| e.to_string())?;
-    fs::copy(setup, tx.root().join("Recover-Harbor.exe")).map_err(|e| e.to_string())?;
+    fs::copy(setup, tx.root().join("Recover-Havoc Cine.exe")).map_err(|e| e.to_string())?;
     Ok(total)
 }
 
@@ -1053,7 +1053,7 @@ pub struct RepairReport {
     pub restored_bytes: u64,
     pub shortcut_restored: bool,
     pub registry_restored: bool,
-    pub stopped_harbor: bool,
+    pub stopped_havoc: bool,
 }
 
 #[cfg(feature = "payload")]
@@ -1133,7 +1133,7 @@ fn prune_disabled(dest: &Path, disabled: &[String]) -> Result<(), String> {
 fn repair_blocking(app: AppHandle, dest: String, disabled_features: Option<Vec<String>>) -> Result<RepairReport, String> {
     let dest = PathBuf::from(dest);
     if !dest.join(MAIN_EXE).exists() {
-        return Err(format!("No Harbor install found in {}.", dest.display()));
+        return Err(format!("No Havoc Cine install found in {}.", dest.display()));
     }
     let disabled = resolve_disabled(&dest, disabled_features);
 
@@ -1144,7 +1144,7 @@ fn repair_blocking(app: AppHandle, dest: String, disabled_features: Option<Vec<S
         restored_bytes: 0,
         shortcut_restored: false,
         registry_restored: false,
-        stopped_harbor: false,
+        stopped_havoc: false,
     };
 
     emit(&app, 1.0, "Checking the installed files");
@@ -1184,10 +1184,10 @@ fn repair_blocking(app: AppHandle, dest: String, disabled_features: Option<Vec<S
             FileState::Damaged => report.damaged += 1,
         }
 
-        if !report.stopped_harbor {
-            report.stopped_harbor = true;
+        if !report.stopped_havoc {
+            report.stopped_havoc = true;
             emit(&app, 2.0 + (done as f64 / total as f64) * 84.0, "Closing the running version");
-            stop_harbor();
+            stop_havoc();
         }
 
         if let Some(parent) = out.parent() {
@@ -1202,10 +1202,10 @@ fn repair_blocking(app: AppHandle, dest: String, disabled_features: Option<Vec<S
     }
 
     if !disabled.is_empty() {
-        if !report.stopped_harbor {
-            report.stopped_harbor = true;
+        if !report.stopped_havoc {
+            report.stopped_havoc = true;
             emit(&app, 86.0, "Closing the running version");
-            stop_harbor();
+            stop_havoc();
         }
         emit(&app, 86.0, "Removing deselected components");
         prune_disabled(&dest, &disabled)?;
@@ -1224,7 +1224,7 @@ fn repair_blocking(app: AppHandle, dest: String, disabled_features: Option<Vec<S
     write_uninstall_entry(&dest, &version, (total / 1024) as u32)?;
     write_install_marker(&dest, &version, &disabled)?;
     // Locked images moved aside earlier can be cleaned once their process is gone.
-    let _ = fs::remove_dir_all(dest.join(".harbor-replaced"));
+    let _ = fs::remove_dir_all(dest.join(".havoc-replaced"));
 
     emit(&app, 100.0, "Finished");
     Ok(report)
@@ -1232,7 +1232,7 @@ fn repair_blocking(app: AppHandle, dest: String, disabled_features: Option<Vec<S
 
 #[cfg(feature = "payload")]
 #[tauri::command]
-pub fn launch_harbor(dest: String) -> Result<(), String> {
+pub fn launch_havoc(dest: String) -> Result<(), String> {
     let exe = PathBuf::from(dest).join(MAIN_EXE);
     quiet(&exe).spawn().map_err(|e| e.to_string())?;
     Ok(())
@@ -1248,7 +1248,7 @@ pub fn save_license() -> Result<String, String> {
         .map(|p| PathBuf::from(p).join("Downloads"))
         .unwrap_or_else(|_| std::env::temp_dir());
     let dir = if base.is_dir() { base } else { std::env::temp_dir() };
-    let path = dir.join("Harbor-LICENSE.txt");
+    let path = dir.join("Havoc Cine-LICENSE.txt");
     fs::write(&path, LICENSE_TEXT.replace('\n', "\r\n")).map_err(|e| e.to_string())?;
 
     #[cfg(windows)]
@@ -1322,7 +1322,7 @@ p{{margin:0 0 1em}}\
     );
 
     let mut path = std::env::temp_dir();
-    path.push("harbor-terms.html");
+    path.push("havoc-terms.html");
     fs::write(&path, html.as_bytes()).map_err(|e| e.to_string())?;
 
     #[cfg(windows)]
@@ -1376,8 +1376,8 @@ pub async fn run_uninstall(app: AppHandle, dest: String, remove_data: bool) -> R
 fn uninstall_blocking(app: AppHandle, dest: String, remove_data: bool) -> Result<(), String> {
     let dest = PathBuf::from(dest);
 
-    step(&app, 4.0, "Closing Harbor");
-    stop_harbor();
+    step(&app, 4.0, "Closing Havoc Cine");
+    stop_havoc();
 
     step(&app, 22.0, "Removing shortcuts");
     remove_shortcuts();
@@ -1403,7 +1403,7 @@ fn uninstall_blocking(app: AppHandle, dest: String, remove_data: bool) -> Result
 pub fn uninstall_at(dest: &Path) {
     use winreg::enums::*;
     use winreg::RegKey;
-    stop_harbor();
+    stop_havoc();
     if let Some(lnk) = start_menu_lnk() {
         let _ = fs::remove_file(lnk);
     }
@@ -1476,15 +1476,15 @@ mod feature_selection_tests {
     #[test]
     fn core_entries_are_never_filtered() {
         let disabled = keys(&["plugins", "games"]);
-        assert!(entry_allowed(Path::new("harbor.exe"), &disabled));
+        assert!(entry_allowed(Path::new("havoc.exe"), &disabled));
         assert!(entry_allowed(Path::new("libmpv-2.dll"), &disabled));
         assert!(entry_allowed(Path::new("uninstall.exe"), &disabled));
         assert!(entry_allowed(Path::new("resources/pokemon-notes.txt"), &disabled));
     }
 
     #[test]
-    fn closing_harbor_also_stops_optional_native_modules() {
-        for name in ["harbor-music-module.exe", "harbor-extensions-module.exe"] {
+    fn closing_havoc_also_stops_optional_native_modules() {
+        for name in ["havoc-music-module.exe", "havoc-extensions-module.exe"] {
             assert!(
                 SIDECARS.iter().any(|entry| entry.eq_ignore_ascii_case(name)),
                 "{name} must be stopped before its files are replaced or removed"
@@ -1493,35 +1493,35 @@ mod feature_selection_tests {
     }
 
     #[test]
-    fn music_payload_is_selected_without_swapping_harbor_executables() {
+    fn music_payload_is_selected_without_swapping_havoc_executables() {
         let disabled = keys(&["music"]);
-        assert_eq!(component_of(Path::new("components/music/HarborMusic.dll")), Some("music"));
+        assert_eq!(component_of(Path::new("components/music/HavocMusic.dll")), Some("music"));
         assert_eq!(component_of(Path::new("components/music/ui/index.js")), Some("music"));
-        assert!(!entry_allowed(Path::new("components/music/HarborMusic.dll"), &disabled));
-        assert!(entry_allowed(Path::new("components/music/HarborMusic.dll"), &[]));
-        assert!(entry_allowed(Path::new("harbor.exe"), &disabled));
+        assert!(!entry_allowed(Path::new("components/music/HavocMusic.dll"), &disabled));
+        assert!(entry_allowed(Path::new("components/music/HavocMusic.dll"), &[]));
+        assert!(entry_allowed(Path::new("havoc.exe"), &disabled));
         assert!(entry_allowed(Path::new("libmpv-2.dll"), &disabled));
-        assert_eq!(bucket_for("components/music/HarborMusic.dll"), "music");
+        assert_eq!(bucket_for("components/music/HavocMusic.dll"), "music");
     }
 
     #[test]
     fn removing_and_readding_music_preserves_existing_app_data() {
         // A Modify/Repair operation owns the installation directory, never the
-        // pre-modularity Harbor application-data directory or WebView storage.
+        // pre-modularity Havoc Cine application-data directory or WebView storage.
         let root = std::env::temp_dir().join(format!(
-            "harbor-music-preservation-{}-{}",
+            "havoc-music-preservation-{}-{}",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()
         ));
-        let install = root.join("installed").join("Harbor");
-        let data = root.join("AppData").join("Roaming").join("app.harbor");
+        let install = root.join("installed").join("Havoc Cine");
+        let data = root.join("AppData").join("Roaming").join("gg.havoc.cine");
         fs::create_dir_all(install.join("components/music")).unwrap();
         fs::create_dir_all(data.join("spotify")).unwrap();
         fs::create_dir_all(data.join("WebView2/IndexedDB")).unwrap();
 
-        fs::write(install.join("harbor.exe"), b"original core").unwrap();
-        fs::write(install.join("components/music/harbor-music-module.exe"), b"module v1").unwrap();
+        fs::write(install.join("havoc.exe"), b"original core").unwrap();
+        fs::write(install.join("components/music/havoc-music-module.exe"), b"module v1").unwrap();
         for (relative, contents) in [
             ("music.db", b"existing playlists".as_slice()),
             ("music-other-profile.db", b"existing other profile".as_slice()),
@@ -1540,8 +1540,8 @@ mod feature_selection_tests {
         ].map(|relative| (relative, fs::read(data.join(relative)).unwrap()));
 
         prune_disabled(&install, &keys(&["music"])).unwrap();
-        assert!(!install.join("components/music/harbor-music-module.exe").exists());
-        assert_eq!(fs::read(install.join("harbor.exe")).unwrap(), b"original core");
+        assert!(!install.join("components/music/havoc-music-module.exe").exists());
+        assert_eq!(fs::read(install.join("havoc.exe")).unwrap(), b"original core");
         for (relative, contents) in &saved {
             assert_eq!(fs::read(data.join(relative)).unwrap(), *contents, "{relative}");
         }
@@ -1549,7 +1549,7 @@ mod feature_selection_tests {
         // Adding the component back restores program files; data is not copied
         // to a new location, migrated, or reset.
         fs::create_dir_all(install.join("components/music")).unwrap();
-        fs::write(install.join("components/music/harbor-music-module.exe"), b"module v2").unwrap();
+        fs::write(install.join("components/music/havoc-music-module.exe"), b"module v2").unwrap();
         for (relative, contents) in &saved {
             assert_eq!(fs::read(data.join(relative)).unwrap(), *contents, "{relative}");
         }
@@ -1558,25 +1558,25 @@ mod feature_selection_tests {
 
     #[test]
     fn removing_extensions_preserves_the_existing_user_data() {
-        let root = std::env::temp_dir().join(format!("harbor-extensions-preservation-{}-{}",
+        let root = std::env::temp_dir().join(format!("havoc-extensions-preservation-{}-{}",
             std::process::id(), std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()));
         let install = root.join("installed");
-        let data = root.join("AppData/app.harbor/capstan");
+        let data = root.join("AppData/gg.havoc.cine/capstan");
         fs::create_dir_all(install.join("capstan/runtime/bin")).unwrap();
         fs::create_dir_all(&data).unwrap();
-        fs::write(install.join("harbor.exe"), b"core").unwrap();
-        for file in ["harbor-extensions-module.exe", "extensions-module.json", "capstan.jar", "runtime/bin/java.exe"] {
+        fs::write(install.join("havoc.exe"), b"core").unwrap();
+        for file in ["havoc-extensions-module.exe", "extensions-module.json", "capstan.jar", "runtime/bin/java.exe"] {
             fs::write(install.join("capstan").join(file), b"component").unwrap();
             assert!(!entry_allowed(&Path::new("capstan").join(file), &keys(&["plugins"])));
             assert!(entry_allowed(&Path::new("capstan").join(file), &[]));
         }
         fs::write(data.join("existing-extension-data"), b"preserved").unwrap();
         prune_disabled(&install, &keys(&["plugins"])).unwrap();
-        assert!(!install.join("capstan/harbor-extensions-module.exe").exists());
+        assert!(!install.join("capstan/havoc-extensions-module.exe").exists());
         assert!(!install.join("capstan/capstan.jar").exists());
         assert!(!install.join("capstan/runtime/bin/java.exe").exists());
-        assert_eq!(fs::read(install.join("harbor.exe")).unwrap(), b"core");
+        assert_eq!(fs::read(install.join("havoc.exe")).unwrap(), b"core");
         assert_eq!(fs::read(data.join("existing-extension-data")).unwrap(), b"preserved");
         fs::remove_dir_all(root).unwrap();
     }
@@ -1587,11 +1587,11 @@ mod feature_selection_tests {
         assert!(entry_allowed(Path::new("capstan/capstan.jar"), &keys(&["games"])));
         assert!(entry_allowed(Path::new("capstan/capstan.jar"), &[]));
         assert!(!entry_allowed(
-            Path::new("resources/pokemon-engine/Harbor.PokemonEngine.exe"),
+            Path::new("resources/pokemon-engine/Havoc Cine.PokemonEngine.exe"),
             &keys(&["games"])
         ));
         assert!(entry_allowed(
-            Path::new("resources/pokemon-engine/Harbor.PokemonEngine.exe"),
+            Path::new("resources/pokemon-engine/Havoc Cine.PokemonEngine.exe"),
             &keys(&["plugins"])
         ));
     }

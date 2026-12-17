@@ -93,7 +93,7 @@ export function torrentFolder(name: string) {
     .slice(0, 180);
   return !clean ||
     /^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i.test(clean) ||
-    clean.startsWith(".harbor-")
+    clean.startsWith(".havoc-")
     ? "Game files"
     : clean;
 }

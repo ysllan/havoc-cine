@@ -1,7 +1,7 @@
 import { addMangaSource, listMangaSources, type MangaSource } from "@/lib/manga/sources";
 import { credentialFreeBase, normalizeSuwayomiBase } from "./base-url";
 
-export const SUWAYOMI_SERVERS_KEY = "harbor.manga.suwayomi.servers.v1";
+export const SUWAYOMI_SERVERS_KEY = "havoc.manga.suwayomi.servers.v1";
 
 export type LinkableServer = {
   name: string;

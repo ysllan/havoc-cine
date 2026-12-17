@@ -24,7 +24,7 @@ import {
 import { useParentsGuide } from "./use-parents-guide";
 import { useImdbId } from "../play-picker/use-imdb-id";
 
-const KEEP_EXPANDED_KEY = "harbor.content-advisory.keep-expanded";
+const KEEP_EXPANDED_KEY = "havoc.content-advisory.keep-expanded";
 
 const SEV_RANK: Record<string, number> = {
   unrated: -1,

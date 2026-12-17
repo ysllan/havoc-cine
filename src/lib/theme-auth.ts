@@ -1,20 +1,20 @@
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 import { safeFetch } from "@/lib/safe-fetch";
 import { persistCritical } from "@/lib/storage-recovery";
 
-const API = `${HARBOR_API_BASE}/themes/api`;
-const ORIGIN = HARBOR_API_BASE;
-const LEGACY_SESSION_KEY = "harbor.theme-session";
-const SESSION_PREFIX = "harbor.theme-session.";
-const PROFILES_KEY = "harbor.profiles.v1";
-const REPAIR_FLAG = "harbor.theme-session.repaired.v2";
+const API = `${HAVOC_API_BASE}/themes/api`;
+const ORIGIN = HAVOC_API_BASE;
+const LEGACY_SESSION_KEY = "havoc.theme-session";
+const SESSION_PREFIX = "havoc.theme-session.";
+const PROFILES_KEY = "havoc.profiles.v1";
+const REPAIR_FLAG = "havoc.theme-session.repaired.v2";
 
 function isNuvioMode(): boolean {
   try {
-    const explicit = localStorage.getItem("harbor.account-provider");
+    const explicit = localStorage.getItem("havoc.account-provider");
     if (explicit === "nuvio") return true;
     if (explicit === "stremio") return false;
-    for (const key of ["harbor.settings.shared", "harbor.settings", "harbor.settings.v1"]) {
+    for (const key of ["havoc.settings.shared", "havoc.settings", "havoc.settings.v1"]) {
       const raw = localStorage.getItem(key);
       if (raw) {
         const parsed = JSON.parse(raw);
@@ -195,7 +195,7 @@ function persistSession(key: string, next: Session): void {
   } catch {
     /* A blocked or unavailable store is also a failed sign-in. */
   }
-  throw new Error("Could not save your Harbor sign-in on this device. Free some storage and try again.");
+  throw new Error("Could not save your Havoc Cine sign-in on this device. Free some storage and try again.");
 }
 
 function setSession(next: Session | null): void {
@@ -225,19 +225,19 @@ export function reloadSession(force = false): void {
 }
 
 if (typeof window !== "undefined") {
-  window.addEventListener("harbor:active-profile-changed", () => reloadSession(true));
-  window.addEventListener("harbor:profiles-updated", () => reloadSession(false));
-  window.addEventListener("harbor:account-provider-changed", (e: Event) => {
+  window.addEventListener("havoc:active-profile-changed", () => reloadSession(true));
+  window.addEventListener("havoc:profiles-updated", () => reloadSession(false));
+  window.addEventListener("havoc:account-provider-changed", (e: Event) => {
     const detail = (e as CustomEvent<{ provider?: string }>).detail;
     if (detail?.provider) {
       try {
-        localStorage.setItem("harbor.account-provider", detail.provider);
+        localStorage.setItem("havoc.account-provider", detail.provider);
       } catch {}
     }
     reloadSession(true);
   });
-  window.addEventListener("harbor:nuvio-profile-changed", () => reloadSession(true));
-  window.addEventListener("harbor:nuvio-state-changed", () => reloadSession(true));
+  window.addEventListener("havoc:nuvio-profile-changed", () => reloadSession(true));
+  window.addEventListener("havoc:nuvio-state-changed", () => reloadSession(true));
 }
 
 export function currentAuthor(): Author | null {

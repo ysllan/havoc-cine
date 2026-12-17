@@ -1,0 +1,37 @@
+@media (any-pointer: fine) {
+  :root[data-havoc-cursor]:where(:not([data-big-picture="true"], [data-middle-click-scroll])) {
+    --havoc-cursor-default: var(--havoc-cursor-image), default;
+    --havoc-cursor-pointer: var(--havoc-cursor-image), pointer;
+
+    /* Disclosures in lazy-loaded stylesheets set an unlayered pointer.
+       Leave explicitly assigned cursor utilities to the usual cascade. */
+    & summary:where(:not([class*="cursor-"])) {
+      cursor: var(--havoc-cursor-pointer, pointer);
+    }
+  }
+
+  @layer base {
+    :where(:root[data-havoc-cursor]:not([data-big-picture="true"], [data-middle-click-scroll])) {
+      :where(body) {
+        cursor: var(--havoc-cursor-default, default);
+      }
+
+      :where(
+        a[href],
+        button:enabled,
+        input:is([type="button"], [type="submit"], [type="reset"]):enabled,
+        summary,
+        [role="button"],
+        [role="link"],
+        [role="menuitem"],
+        [role="tab"]
+      ) {
+        cursor: var(--havoc-cursor-pointer, pointer);
+      }
+
+      :where(:read-write, .select-text) {
+        cursor: text;
+      }
+    }
+  }
+}

@@ -2,14 +2,14 @@ import type { SportsSlice } from "./hub-cache";
 import { filterCachedTournament } from "./slice-calendar";
 import { getSportsMetadata, putSportsMetadata } from "./artwork-storage";
 
-const PREFIX = "harbor.sports.board.v3:";
+const PREFIX = "havoc.sports.board.v3:";
 const MAX_AGE = 7 * 86400_000;
 const MAX_ENTRIES = 100;
 const memory = new Map<string, SportsSlice>();
 const writes = new Map<string, SportsSlice>();
 let queued = false;
 let pruned = false;
-const SNAPSHOT_KEY = "harbor.sports.board-snapshot.v1";
+const SNAPSHOT_KEY = "havoc.sports.board-snapshot.v1";
 let hydration: Promise<void> | undefined;
 let snapshotTimer: ReturnType<typeof setTimeout> | undefined;
 

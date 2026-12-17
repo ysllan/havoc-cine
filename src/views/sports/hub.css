@@ -8,8 +8,8 @@
   container-type: inline-size;
   scroll-padding-top: 100px;
   /* The music dock floats over this scroller, so the last card needs room to clear it. */
-  padding-bottom: var(--harbor-dock-gap, 0px);
-  scroll-padding-bottom: var(--harbor-dock-gap, 0px);
+  padding-bottom: var(--havoc-dock-gap, 0px);
+  scroll-padding-bottom: var(--havoc-dock-gap, 0px);
 }
 .sh-masthead {
   padding: 104px 40px 24px;
@@ -41,7 +41,7 @@
   background: var(--color-elevated);
   color: var(--color-ink);
   border-radius: 10px;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
   transition:
     background 0.18s ease,
     transform 0.18s ease;
@@ -1200,7 +1200,7 @@
     scroll-behavior: auto;
   }
 }
-/* The hero is a photographic stage; page controls retain the active Harbor theme. */
+/* The hero is a photographic stage; page controls retain the active Havoc Cine theme. */
 /* A soft ceiling so the picture never meets the tab divider as a straight edge. */
 .sh-carousel {
   position: relative;
@@ -1531,12 +1531,12 @@
   position: absolute;
   inset: 0;
   width: 100%;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
 }
 .sh-date-dock .sh-calendar-input input::-webkit-calendar-picker-indicator {
   width: 38px;
   height: 38px;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
 }
 .sh-match-center {
   margin: 10px 0 40px;
@@ -2001,8 +2001,8 @@
   overflow: auto;
   background: var(--color-canvas);
   color: var(--color-ink);
-  padding: 94px 32px calc(42px + var(--harbor-dock-gap, 0px));
-  scroll-padding-bottom: var(--harbor-dock-gap, 0px);
+  padding: 94px 32px calc(42px + var(--havoc-dock-gap, 0px));
+  scroll-padding-bottom: var(--havoc-dock-gap, 0px);
   container-type: inline-size;
 }
 .sh-pill-rail {
@@ -2846,7 +2846,7 @@
 }
 .sh-back-top {
   position: fixed;
-  bottom: calc(24px + var(--harbor-music-dock, 0px) + var(--harbor-viewport-bottom, 0px));
+  bottom: calc(24px + var(--havoc-music-dock, 0px) + var(--havoc-viewport-bottom, 0px));
   inset-inline-end: 24px;
   z-index: 35;
   display: flex;
@@ -3084,10 +3084,10 @@
   align-items: center;
   justify-content: center;
 }
-.sh-sport-motion .harbor-nav-lottie {
+.sh-sport-motion .havoc-nav-lottie {
   inset: 10px !important;
 }
-.sh-sport-motion .harbor-nav-lottie svg {
+.sh-sport-motion .havoc-nav-lottie svg {
   overflow: visible;
 }
 

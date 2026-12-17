@@ -297,7 +297,7 @@ pub fn check_changes_controlled(
     let outgoing: Vec<_> = changes
         .iter()
         .filter(|c| !c.enabled)
-        .map(|c| format!("harbor-{}/", c.id.to_lowercase()))
+        .map(|c| format!("havoc-{}/", c.id.to_lowercase()))
         .collect();
     for change in changes {
         let group = plan

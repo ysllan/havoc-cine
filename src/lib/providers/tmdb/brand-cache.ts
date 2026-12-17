@@ -1,4 +1,4 @@
-const DB_NAME = "harbor-brands";
+const DB_NAME = "havoc-brands";
 const STORE = "kv";
 const VERSION = 1;
 

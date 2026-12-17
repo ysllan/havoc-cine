@@ -202,7 +202,7 @@ fn script(contents: &str, extra: &str) -> Vec<u8> {
     zip.finish().unwrap().into_inner()
 }
 fn real_core() -> Option<Vec<u8>> {
-    let directory = std::env::var("HARBOR_SIMS_LOT51_FIXTURES").ok()?;
+    let directory = std::env::var("HAVOC_SIMS_LOT51_FIXTURES").ok()?;
     let mut archive = zip::ZipArchive::new(Cursor::new(
         fs::read(Path::new(&directory).join("lot51-core-live.zip")).unwrap(),
     ))
@@ -218,7 +218,7 @@ const OLD_CORE: &str = "6ff53baf3e380c2e4a290cd8baf30b5bbbca7297b5b962a65737c108
 #[test]
 fn dependencies_real_core_content_and_declared_previous_versions_match_without_filename_identity() {
     let Some(core) = real_core() else {
-        eprintln!("HARBOR_SIMS_LOT51_FIXTURES is not set; skipping");
+        eprintln!("HAVOC_SIMS_LOT51_FIXTURES is not set; skipping");
         return;
     };
     let (manifests, partial) =
@@ -245,7 +245,7 @@ fn dependencies_real_core_content_and_declared_previous_versions_match_without_f
     assert!(!found.partial);
     assert_eq!(found.requirements[0].status, Status::Found);
     assert_eq!(found.requirements[0].matched_files, ["renamed.ts4script"]);
-    assert!(!f.0.join("HarborSimsMods").exists());
+    assert!(!f.0.join("HavocSimsMods").exists());
     assert_eq!(
         fs::read(f.0.join("Mods/dependent.ts4script")).unwrap(),
         dependent
@@ -421,10 +421,10 @@ fn dependencies_package_fingerprint_uses_sorted_tgi_uncompressed_bytes_and_rejec
 struct Fixture(PathBuf);
 impl Fixture {
     fn new() -> Self {
-        let parent = std::env::var_os("HARBOR_SIMS_PROOF_ROOT")
+        let parent = std::env::var_os("HAVOC_SIMS_PROOF_ROOT")
             .map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir);
-        let root = parent.join(format!("harbor-sims-dependencies-{}", uuid::Uuid::new_v4()));
+        let root = parent.join(format!("havoc-sims-dependencies-{}", uuid::Uuid::new_v4()));
         fs::create_dir_all(root.join("Mods")).unwrap();
         fs::create_dir(root.join("saves")).unwrap();
         fs::write(
@@ -460,7 +460,7 @@ impl Drop for Fixture {
             .file_name()
             .unwrap()
             .to_string_lossy()
-            .starts_with("harbor-sims-dependencies-")
+            .starts_with("havoc-sims-dependencies-")
             && files::directory(&self.0).is_ok()
         {
             let _ = fs::remove_dir_all(&self.0);
@@ -471,7 +471,7 @@ impl Drop for Fixture {
 #[test]
 fn dependencies_changed_or_unverifiable_manifests_cannot_confirm_absence() {
     let Some(core) = real_core() else {
-        eprintln!("HARBOR_SIMS_LOT51_FIXTURES is not set; skipping");
+        eprintln!("HAVOC_SIMS_LOT51_FIXTURES is not set; skipping");
         return;
     };
     let f = Fixture::new();

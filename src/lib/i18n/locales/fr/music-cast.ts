@@ -1,13 +1,13 @@
 const musicCast: Record<string, string> = {
   "music.cast.title": "Enceintes réseau",
-  "music.cast.body": "Gardez votre enceinte active et sur le même réseau que Harbor.",
+  "music.cast.body": "Gardez votre enceinte active et sur le même réseau que Havoc Cine.",
   "music.cast.discover": "Rechercher des enceintes",
   "music.cast.discovering": "Recherche d’enceintes…",
   "music.cast.empty":
     "Aucune enceinte compatible trouvée. Vérifiez le réseau et relancez la recherche.",
   "music.cast.compatibility":
     "La compatibilité Sonos et Marantz dépend du modèle. HAVOC CINE utilise DLNA ou Chromecast ; AirPlay 2 n’est pas pris en charge.",
-  "music.cast.airplay": "L’audio AirPlay 2 n’est pas pris en charge dans Harbor.",
+  "music.cast.airplay": "L’audio AirPlay 2 n’est pas pris en charge dans Havoc Cine.",
   "music.cast.unsupportedDevice":
     "Le protocole de cet appareil n’est pas pris en charge pour la musique.",
   "music.cast.invalidDevice":

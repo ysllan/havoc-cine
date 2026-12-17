@@ -404,7 +404,7 @@ pub(crate) async fn public_http_client(url: &reqwest::Url) -> Result<reqwest::Cl
 
 #[derive(Debug, Deserialize, Clone)]
 #[serde(rename_all = "camelCase")]
-pub struct HarborFetchArgs {
+pub struct HavocFetchArgs {
     pub url: String,
     pub method: Option<String>,
     pub headers: Option<HashMap<String, String>>,
@@ -426,7 +426,7 @@ pub struct HarborFetchArgs {
 #[derive(Debug, Serialize)]
 #[cfg_attr(test, derive(ts_rs::TS))]
 #[serde(rename_all = "camelCase")]
-pub struct HarborFetchResponse {
+pub struct HavocFetchResponse {
     pub status: u16,
     pub ok: bool,
     pub body: String,
@@ -444,11 +444,11 @@ fn cached_image_response(
     image: &crate::thumb_cache::CachedImage,
     marker: &str,
     max_age: u64,
-) -> Result<HarborFetchResponse, String> {
+) -> Result<HavocFetchResponse, String> {
     if max_response_bytes.is_some_and(|limit| image.bytes.len() as u64 > limit) {
         return Err("response size limit exceeded".to_string());
     }
-    Ok(HarborFetchResponse {
+    Ok(HavocFetchResponse {
         status: 200,
         ok: true,
         body: base64::engine::general_purpose::STANDARD.encode(&image.bytes),
@@ -456,8 +456,8 @@ fn cached_image_response(
         content_type: Some(image.content_type.clone()),
         headers: HashMap::from([
             ("content-type".to_string(), image.content_type.clone()),
-            ("x-harbor-image-cache".to_string(), marker.to_string()),
-            ("x-harbor-image-max-age".to_string(), max_age.to_string()),
+            ("x-havoc-image-cache".to_string(), marker.to_string()),
+            ("x-havoc-image-max-age".to_string(), max_age.to_string()),
         ]),
         url: Some(url.to_string()),
     })
@@ -467,15 +467,15 @@ fn stale_image_response(
     url: &str,
     max_response_bytes: Option<u64>,
     image: &crate::thumb_cache::CachedImage,
-) -> Result<HarborFetchResponse, String> {
+) -> Result<HavocFetchResponse, String> {
     cached_image_response(url, max_response_bytes, image, "stale", 300)
 }
 
 #[tauri::command]
-pub async fn harbor_fetch(
+pub async fn havoc_fetch(
     app: tauri::AppHandle,
-    args: HarborFetchArgs,
-) -> Result<HarborFetchResponse, String> {
+    args: HavocFetchArgs,
+) -> Result<HavocFetchResponse, String> {
     let request_id = uuid::Uuid::new_v4();
 
     let timeout = Duration::from_millis(args.timeout_ms.unwrap_or(DEFAULT_TIMEOUT_MS));
@@ -488,20 +488,20 @@ pub async fn harbor_fetch(
     let _permit = acquire_fetch_permit().await?;
     let result = run_with_deadline(
         timeout + solver_wait,
-        harbor_fetch_inner(app, args, image_generation, false, request_id),
+        havoc_fetch_inner(app, args, image_generation, false, request_id),
     )
     .await;
 
     result
 }
 
-async fn harbor_fetch_inner(
+async fn havoc_fetch_inner(
     app: tauri::AppHandle,
-    args: HarborFetchArgs,
+    args: HavocFetchArgs,
     image_generation: u64,
     retried: bool,
     request_id: uuid::Uuid,
-) -> Result<HarborFetchResponse, String> {
+) -> Result<HavocFetchResponse, String> {
     let return_asset = args.return_image_asset == Some(true);
     let timeout = Duration::from_millis(args.timeout_ms.unwrap_or(DEFAULT_TIMEOUT_MS));
     let solver_ok = can_open_solver(&args);
@@ -589,7 +589,7 @@ async fn harbor_fetch_inner(
     if let Some(caller_headers) = args.headers {
         for (k, v) in caller_headers {
             let low = k.to_ascii_lowercase();
-            if low == "x-harbor-subtitle-credential" {
+            if low == "x-havoc-subtitle-credential" {
                 continue;
             }
             if subtitle_credential.is_some() && low == "x-api-key" {
@@ -670,7 +670,7 @@ async fn harbor_fetch_inner(
                     .max_response_bytes
                     .is_none_or(|limit| hit.bytes.len() as u64 <= limit)
             {
-                return Ok(HarborFetchResponse {
+                return Ok(HavocFetchResponse {
                     status: 200,
                     ok: true,
                     body: base64::engine::general_purpose::STANDARD.encode(&hit.bytes),
@@ -678,9 +678,9 @@ async fn harbor_fetch_inner(
                     content_type: Some(hit.content_type.clone()),
                     headers: HashMap::from([
                         ("content-type".to_string(), hit.content_type.clone()),
-                        ("x-harbor-image-cache".to_string(), "hit".to_string()),
+                        ("x-havoc-image-cache".to_string(), "hit".to_string()),
                         (
-                            "x-harbor-image-max-age".to_string(),
+                            "x-havoc-image-max-age".to_string(),
                             hit.max_age.to_string(),
                         ),
                     ]),
@@ -874,7 +874,7 @@ async fn harbor_fetch_inner(
                 })
                 .await;
             }
-            return Ok(HarborFetchResponse {
+            return Ok(HavocFetchResponse {
                 status: 200,
                 ok: true,
                 body,
@@ -883,11 +883,11 @@ async fn harbor_fetch_inner(
                 headers: HashMap::from([
                     ("content-type".to_string(), content_type),
                     (
-                        "x-harbor-image-cache".to_string(),
+                        "x-havoc-image-cache".to_string(),
                         "revalidated".to_string(),
                     ),
                     (
-                        "x-harbor-image-max-age".to_string(),
+                        "x-havoc-image-max-age".to_string(),
                         freshness.unwrap_or(0).to_string(),
                     ),
                 ]),
@@ -916,9 +916,9 @@ async fn harbor_fetch_inner(
         None
     };
     if cache_image {
-        response_headers.insert("x-harbor-image-cache".to_string(), "miss".to_string());
+        response_headers.insert("x-havoc-image-cache".to_string(), "miss".to_string());
         if let Some((lifetime, ..)) = persistence.as_ref() {
-            response_headers.insert("x-harbor-image-max-age".to_string(), lifetime.to_string());
+            response_headers.insert("x-havoc-image-max-age".to_string(), lifetime.to_string());
         }
     }
     let final_url = res.url().to_string();
@@ -1109,7 +1109,7 @@ async fn harbor_fetch_inner(
                 };
                 match verification {
                     Ok(()) => {
-                        return Box::pin(harbor_fetch_inner(
+                        return Box::pin(havoc_fetch_inner(
                             app,
                             retry_args,
                             image_generation,
@@ -1122,8 +1122,8 @@ async fn harbor_fetch_inner(
                     }
                 }
             }
-            response_headers.insert("x-harbor-challenge".to_string(), "1".to_string());
-            response_headers.insert("x-harbor-challenge-url".to_string(), args.url.clone());
+            response_headers.insert("x-havoc-challenge".to_string(), "1".to_string());
+            response_headers.insert("x-havoc-challenge-url".to_string(), args.url.clone());
         }
     }
 
@@ -1131,7 +1131,7 @@ async fn harbor_fetch_inner(
     // successful source data after verification/replay has failed.
     let status = if challenged && ok { 403 } else { status };
     let ok = ok && !challenged;
-    Ok(HarborFetchResponse {
+    Ok(HavocFetchResponse {
         status,
         ok,
         body,
@@ -1169,12 +1169,12 @@ fn should_use_verified_browser(
 fn browser_text_response(
     browser: crate::cf_solver::BrowserTextResponse,
     url: String,
-) -> HarborFetchResponse {
+) -> HavocFetchResponse {
     let mut headers = HashMap::new();
     if let Some(content_type) = browser.content_type.as_deref() {
         headers.insert("content-type".to_string(), content_type.to_string());
     }
-    HarborFetchResponse {
+    HavocFetchResponse {
         status: browser.status,
         ok: (200..300).contains(&browser.status),
         body: browser.body,
@@ -1186,7 +1186,7 @@ fn browser_text_response(
 }
 
 
-fn needs_source_login(args: &HarborFetchArgs, status: u16, content_type: Option<&str>) -> bool {
+fn needs_source_login(args: &HavocFetchArgs, status: u16, content_type: Option<&str>) -> bool {
     status == 401
         && can_open_solver(args)
         && content_type.is_some_and(|kind| kind.to_ascii_lowercase().contains("text/html"))
@@ -1195,12 +1195,12 @@ fn needs_source_login(args: &HarborFetchArgs, status: u16, content_type: Option<
 
 async fn login_and_retry(
     app: tauri::AppHandle,
-    args: HarborFetchArgs,
+    args: HavocFetchArgs,
     image_generation: u64,
     request_id: uuid::Uuid,
-) -> Result<HarborFetchResponse, String> {
+) -> Result<HavocFetchResponse, String> {
     crate::cf_solver::cf_login_session(app.clone(), args.url.clone()).await?;
-    Box::pin(harbor_fetch_inner(
+    Box::pin(havoc_fetch_inner(
         app,
         args,
         image_generation,
@@ -1210,7 +1210,7 @@ async fn login_and_retry(
     .await
 }
 
-fn can_browser_fallback(args: &HarborFetchArgs) -> bool {
+fn can_browser_fallback(args: &HavocFetchArgs) -> bool {
     browser_request(args).is_some()
 }
 
@@ -1244,7 +1244,7 @@ impl BrowserRequest {
     }
 }
 
-pub(crate) fn browser_request(args: &HarborFetchArgs) -> Option<BrowserRequest> {
+pub(crate) fn browser_request(args: &HavocFetchArgs) -> Option<BrowserRequest> {
     let target = reqwest::Url::parse(&args.url).ok()?;
     let method = args.method.as_deref().unwrap_or("GET").to_ascii_uppercase();
     if target.scheme() != "https"
@@ -1313,7 +1313,7 @@ pub(crate) const MAX_CHAPTER_IMAGE_BYTES: u64 = 32 * 1024 * 1024;
 
 // This is an explicit reader-only opt-in, never a blanket binary-fetch fallback.
 // Do not use a remote page as a challenge solver for authenticated requests.
-fn can_recover_image(args: &HarborFetchArgs) -> bool {
+fn can_recover_image(args: &HavocFetchArgs) -> bool {
     if args.allow_image_challenge != Some(true)
         || args.response_type.as_deref() != Some("base64")
         || !matches!(args.max_response_bytes, Some(1..=MAX_CHAPTER_IMAGE_BYTES))
@@ -1355,7 +1355,7 @@ fn can_recover_image(args: &HarborFetchArgs) -> bool {
     })
 }
 
-fn can_open_solver(args: &HarborFetchArgs) -> bool {
+fn can_open_solver(args: &HavocFetchArgs) -> bool {
     can_recover_image(args)
         || (args.response_type.as_deref() != Some("base64")
             && args.max_response_bytes.is_none()
@@ -1441,7 +1441,7 @@ fn is_cloudflare_challenge(status: u16, cf_mitigated: Option<&str>, body: &str) 
 #[derive(Debug, Deserialize)]
 #[cfg_attr(test, derive(ts_rs::TS), ts(optional_fields))]
 #[serde(rename_all = "camelCase")]
-pub struct HarborUploadArgs {
+pub struct HavocUploadArgs {
     pub url: String,
     pub field: String,
     pub filename: String,
@@ -1453,12 +1453,12 @@ pub struct HarborUploadArgs {
 }
 
 #[tauri::command]
-pub async fn harbor_upload(args: HarborUploadArgs) -> Result<HarborFetchResponse, String> {
+pub async fn havoc_upload(args: HavocUploadArgs) -> Result<HavocFetchResponse, String> {
     let timeout = Duration::from_millis(args.timeout_ms.unwrap_or(DEFAULT_TIMEOUT_MS));
-    run_with_deadline(timeout, harbor_upload_inner(args)).await
+    run_with_deadline(timeout, havoc_upload_inner(args)).await
 }
 
-async fn harbor_upload_inner(args: HarborUploadArgs) -> Result<HarborFetchResponse, String> {
+async fn havoc_upload_inner(args: HavocUploadArgs) -> Result<HavocFetchResponse, String> {
     let _permit = acquire_fetch_permit().await?;
     let client = http_client()?;
     let url = reqwest::Url::parse(&args.url).map_err(|e| format!("url: {}", e))?;
@@ -1504,7 +1504,7 @@ async fn harbor_upload_inner(args: HarborUploadArgs) -> Result<HarborFetchRespon
     let headers = collect_headers(resp.headers());
     let url = Some(resp.url().to_string());
     let body = resp.text().await.unwrap_or_default();
-    Ok(HarborFetchResponse {
+    Ok(HavocFetchResponse {
         status,
         ok,
         body,
@@ -1521,7 +1521,7 @@ fn cross_origin_redirect_forwards_body(cross_origin: bool, body: &Option<Vec<u8>
 
 #[cfg(test)]
 mod tests {
-    use super::HarborFetchArgs;
+    use super::HavocFetchArgs;
     use super::{
         apply_redirect_method, cached_image_response, cross_origin_redirect_forwards_body,
         host_is_blocked_literal, is_cloudflare_challenge, is_https_downgrade, is_public_network_ip,
@@ -1532,7 +1532,7 @@ mod tests {
 
     #[test]
     fn chapter_image_verification_requires_explicit_bounded_public_image_request() {
-        let mut request = HarborFetchArgs {
+        let mut request = HavocFetchArgs {
             url: "https://pages.cdn.example/chapter/1.jpg".into(),
             method: Some("GET".into()),
             headers: Some(HashMap::from([
@@ -1641,7 +1641,7 @@ mod tests {
         assert_eq!(
             response
                 .headers
-                .get("x-harbor-image-cache")
+                .get("x-havoc-image-cache")
                 .map(String::as_str),
             Some("stale")
         );
@@ -1714,7 +1714,7 @@ mod tests {
 
     #[test]
     fn browser_fallback_preserves_safe_text_requests_and_rejects_credentials() {
-        let mut request = HarborFetchArgs {
+        let mut request = HavocFetchArgs {
             url: "https://example.org/catalog".into(),
             method: Some("GET".into()),
             headers: None,
@@ -1981,13 +1981,13 @@ mod tests {
 
 #[cfg(test)]
 mod ipc_tests {
-    use super::{HarborFetchResponse, HarborUploadArgs};
+    use super::{HavocFetchResponse, HavocUploadArgs};
     use ts_rs::TS;
 
     #[test]
     fn export_bindings() {
         let cfg = ts_rs::Config::default();
-        let decls = [HarborUploadArgs::decl(&cfg), HarborFetchResponse::decl(&cfg)];
+        let decls = [HavocUploadArgs::decl(&cfg), HavocFetchResponse::decl(&cfg)];
         crate::ipc_bindings::check("fetch-ipc.ts", "src/http_fetch.rs", &decls);
     }
 }

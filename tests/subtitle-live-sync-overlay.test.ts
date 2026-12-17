@@ -73,7 +73,7 @@ test("Live sync reopens its existing dialog and Escape respects the context menu
     await render();
     assert.equal(document.activeElement, document.querySelector("[data-player-live-sync]"));
     const menu = document.createElement("div");
-    menu.setAttribute("data-harbor-context-layer", "");
+    menu.setAttribute("data-havoc-context-layer", "");
     menu.setAttribute("data-menu-phase", "open");
     document.body.append(menu);
     const escape = () =>

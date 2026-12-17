@@ -1,4 +1,4 @@
-package harbor.compat.host
+package havoc.compat.host
 
 import android.content.ClipboardManager
 import android.content.Context
@@ -28,7 +28,7 @@ object PlatformHost {
     var dataDir: File = defaultDataDir()
 
     @Volatile
-    var packageName: String = "com.harbor.extensions"
+    var packageName: String = "com.havoc.extensions"
 
     @Volatile
     var density: Float = 2f
@@ -118,9 +118,9 @@ object PlatformHost {
     }
 
     private fun defaultDataDir(): File {
-        val configured = System.getProperty("harbor.compat.dataDir")
+        val configured = System.getProperty("havoc.compat.dataDir")
         if (!configured.isNullOrBlank()) return File(configured)
         val home = System.getProperty("user.home") ?: System.getProperty("java.io.tmpdir") ?: "."
-        return File(File(home, ".harbor"), "extension-data")
+        return File(File(home, ".havoc"), "extension-data")
     }
 }

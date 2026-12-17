@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Poster } from "@/components/poster";
 import { useT } from "@/lib/i18n";
-import { isHarborExplanation } from "@/lib/people-rankings";
-import type { HarborRankExplanation, PersonRankEntry, RankSource } from "@/lib/harbor-rank";
+import { isHavocExplanation } from "@/lib/people-rankings";
+import type { HavocRankExplanation, PersonRankEntry, RankSource } from "@/lib/havoc-rank";
 import type { Meta } from "@/lib/cinemeta";
 import { RankLedger } from "./rank-ledger";
 import { RankNumeral } from "./rank-numeral";
@@ -14,7 +14,7 @@ import { MovementDelta } from "./movement-delta";
 import { DEPT_LABEL, profilePhoto } from "./people-utils";
 
 const SOURCE_TICK: Record<RankSource, string> = {
-  harbor: "Harbor",
+  havoc: "Havoc Cine",
   trending: "Trending",
   rising: "Rising",
   contenders: "Contender",
@@ -23,7 +23,7 @@ const SOURCE_TICK: Record<RankSource, string> = {
   consensus: "Consensus",
 };
 
-type Person = HarborRankExplanation | PersonRankEntry;
+type Person = HavocRankExplanation | PersonRankEntry;
 
 export function PersonRankRow({
   person,
@@ -43,8 +43,8 @@ export function PersonRankRow({
   onOpenMeta: (meta: Meta) => void;
 }) {
   const t = useT();
-  const harbor = isHarborExplanation(person);
-  const ranked = harbor && person.score !== null;
+  const havoc = isHavocExplanation(person);
+  const ranked = havoc && person.score !== null;
   const tier: "featured" | "dense" = person.rank <= 10 ? "featured" : "dense";
   const [everOpened, setEverOpened] = useState(false);
   useEffect(() => {
@@ -119,15 +119,15 @@ export function PersonRankRow({
                   {t("{v} avg", { v: person.avgRating.toFixed(1) })}
                 </span>
               )}
-              {!harbor && "delta" in person && <MovementDelta delta={person.delta} />}
+              {!havoc && "delta" in person && <MovementDelta delta={person.delta} />}
             </div>
 
             {ranked && <RationaleLine person={person} />}
-            {harbor && !ranked && (
+            {havoc && !ranked && (
               <p className="mt-1 text-[12.5px] text-ink-subtle">{t("Not enough rated work yet")}</p>
             )}
 
-            {!harbor && (
+            {!havoc && (
               <div className="mt-1 flex flex-col gap-2">
                 {person.knownFor && person.knownFor.length > 0 && (
                   <PersonKnownStrip
@@ -212,7 +212,7 @@ export function PersonRankRow({
   );
 }
 
-function RationaleLine({ person }: { person: HarborRankExplanation }) {
+function RationaleLine({ person }: { person: HavocRankExplanation }) {
   const t = useT();
   const dot = <span className="text-ink-subtle">&middot;</span>;
   return (

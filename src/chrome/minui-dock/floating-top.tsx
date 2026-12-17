@@ -1,7 +1,7 @@
 import { ArrowLeft, Monitor } from "lucide-react";
 import { useContextMenu } from "@/lib/context-menu";
 import { Search } from "@/components/icons/search-icon";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HavocMark } from "@/components/icons/havoc-mark";
 import { NotificationCenter } from "@/components/notification-center/notification-center";
 import { AccountMenu } from "@/chrome/account-menu/account-menu";
 import { RecordingPill } from "@/chrome/recording-pill";
@@ -44,13 +44,13 @@ export function FloatingTop() {
       <button
         type="button"
         onClick={() => setView("home")}
-        className="harbor-minui-mark flex shrink-0 items-center gap-2 rounded-full px-1.5 py-1 text-ink transition-colors"
-        aria-label={t("chrome.harborHome")}
+        className="havoc-minui-mark flex shrink-0 items-center gap-2 rounded-full px-1.5 py-1 text-ink transition-colors"
+        aria-label={t("chrome.havocHome")}
       >
         {customMark ? (
           <img src={customMark} alt="" draggable={false} className="h-8 w-8 object-contain" />
         ) : (
-          <HarborMark className="h-8 w-8" />
+          <HavocMark className="h-8 w-8" />
         )}
       </button>
       {showBack && (

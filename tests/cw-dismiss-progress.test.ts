@@ -74,7 +74,7 @@ const cwNextDisplayCoords = (() => {
 function harness(seed?: string, onChange = () => {}, options: { nuvio?: boolean } = {}) {
   let privateProfile: string | null = null;
   const data = new Map<string, string>();
-  if (seed) data.set("harbor.cw.dismissed.v1", seed);
+  if (seed) data.set("havoc.cw.dismissed.v1", seed);
   const resume = new Map<string, { ms: number; t: number }>();
   const cloudWrites: unknown[][] = [];
   const localClears: unknown[][] = [];
@@ -223,7 +223,7 @@ test("dismissing a mapped entry also covers its alias", () => {
     altIds: undefined,
     state: { ...mapped.state!, video_id: "tmdb:tv:1396:1:2" },
   };
-  const restored = harness(h.data.get("harbor.cw.dismissed.v1"));
+  const restored = harness(h.data.get("havoc.cw.dismissed.v1"));
   assert.equal(restored.api.isCwDismissed(alias), true);
   assert.equal(
     restored.api.isCwDismissed({
@@ -364,7 +364,7 @@ test("a movie paused beyond the skew tolerance stays dismissed, also after a rel
   const movie = aheadMovie(10);
   h.api.dismissCw(movie, null);
   assert.equal(h.api.isCwDismissed(movie), true);
-  const reloaded = harness(h.data.get("harbor.cw.dismissed.v1"));
+  const reloaded = harness(h.data.get("havoc.cw.dismissed.v1"));
   assert.equal(reloaded.api.isCwDismissed(movie), true);
 });
 
@@ -409,7 +409,7 @@ test("external dismissal clears resume and persists its progress checkpoint", ()
   h.setResume(value, 400, Date.now() - 1000);
   h.api.dismissCw(value, null);
   assert.equal(h.resume.size, 0);
-  const saved = h.data.get("harbor.cw.dismissed.v1")!;
+  const saved = h.data.get("havoc.cw.dismissed.v1")!;
   assert.equal(JSON.parse(saved)[value._id].p, 0.4);
   const reloaded = harness(saved);
   assert.equal(reloaded.api.isCwDismissed(value), true);
@@ -551,7 +551,7 @@ test("dismissing a deduped anime card hides every source and clears its progress
     0,
     "tracker-only groups do not write the Stremio cloud record",
   );
-  const records = JSON.parse(h.data.get("harbor.cw.dismissed.v1")!);
+  const records = JSON.parse(h.data.get("havoc.cw.dismissed.v1")!);
   assert.equal(records["group|simkl|mal%3A101|mal%3A101%3A1%3A2|1|2"].e, 2);
   assert.equal(records["group|trakt|mal%3A101|mal%3A101%3A1%3A4|1|4"].e, 4);
   assert.equal(records["group|simkl|mal%3A101|mal%3A101%3A1%3A5|1|5"].e, 5);
@@ -696,7 +696,7 @@ test("grouped source checkpoints survive reload without crossing local, library,
     cwMembers: LibraryItem[];
   };
   h.api.dismissCw(group, null);
-  const reloaded = harness(h.data.get("harbor.cw.dismissed.v1"));
+  const reloaded = harness(h.data.get("havoc.cw.dismissed.v1"));
   assert.equal(reloaded.api.isCwDismissed(local), true);
   assert.equal(reloaded.api.isCwDismissed(library), true);
   assert.equal(
@@ -848,7 +848,7 @@ test("private-store migration preserves old dismissals only for profiles that ex
   const h = harness(
     JSON.stringify({ "tt-test": { t: Date.now(), v: "tt-test:1:2", s: 1, e: 2, p: 0.2 } }),
   );
-  h.data.set("harbor.profiles.v1", JSON.stringify({ profiles: [{ id: "alice" }, { id: "bob" }] }));
+  h.data.set("havoc.profiles.v1", JSON.stringify({ profiles: [{ id: "alice" }, { id: "bob" }] }));
   h.setPrivateProfile("alice");
   assert.equal(h.api.isCwDismissed(item()), true);
   h.setPrivateProfile("bob");
@@ -866,17 +866,17 @@ test("private-store migration preserves old dismissals only for profiles that ex
 
 test("migration leaves existing private choices intact, including an empty store", () => {
   const h = harness(JSON.stringify({ "tt-test": Date.now() }));
-  h.data.set("harbor.profiles.v1", JSON.stringify({ profiles: [{ id: "alice" }] }));
-  h.data.set("harbor.cw.dismissed.private.v1.alice", "{}");
+  h.data.set("havoc.profiles.v1", JSON.stringify({ profiles: [{ id: "alice" }] }));
+  h.data.set("havoc.cw.dismissed.private.v1.alice", "{}");
   h.setPrivateProfile("alice");
   assert.equal(h.api.isCwDismissed(item()), false);
-  assert.equal(h.data.get("harbor.cw.dismissed.private.v1.alice"), "{}");
+  assert.equal(h.data.get("havoc.cw.dismissed.private.v1.alice"), "{}");
 });
 
 test("legacy Simkl-only dismissals migrate before the shared store consumes them", () => {
   const h = harness();
-  h.data.set("harbor.profiles.v1", JSON.stringify({ profiles: [{ id: "alice" }] }));
-  h.data.set("harbor.cw.dismissed.simkl", JSON.stringify(["tt-test"]));
+  h.data.set("havoc.profiles.v1", JSON.stringify({ profiles: [{ id: "alice" }] }));
+  h.data.set("havoc.cw.dismissed.simkl", JSON.stringify(["tt-test"]));
   assert.equal(h.api.isCwDismissed(item("simkl")), true);
   h.setPrivateProfile("alice");
   assert.equal(h.api.isCwDismissed(item("simkl")), true);

@@ -11,7 +11,7 @@ import {
 } from "../src/lib/subtitles/autosync/active-scope.ts";
 
 const scope = { mediaKey: "show:S1E1:source-A", trackId: "5", audioKey: "a1" };
-const ownedPath = "C:\\temp\\harbor-subs\\autosync-123.srt";
+const ownedPath = "C:\\temp\\havoc-subs\\autosync-123.srt";
 
 const original = { id: "5", title: "English SRT", external: true };
 const embedded = { id: "1", title: "English embedded", external: false };
@@ -20,13 +20,13 @@ const ownGenerated = {
   id: "6",
   title: "Synced (SRT)",
   external: true,
-  externalFilename: "C:/temp/harbor-subs/autosync-123.srt",
+  externalFilename: "C:/temp/havoc-subs/autosync-123.srt",
 };
 const otherGenerated = {
   id: "9",
   title: "Synced (SRT)",
   external: true,
-  externalFilename: "C:/temp/harbor-subs/autosync-OTHER.srt",
+  externalFilename: "C:/temp/havoc-subs/autosync-OTHER.srt",
 };
 
 function activeFor(

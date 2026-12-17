@@ -81,7 +81,7 @@ await run(
   sdk,
   [
     "publish",
-    resolve(here, "Harbor.PokemonEngine.csproj"),
+    resolve(here, "Havoc Cine.PokemonEngine.csproj"),
     `-p:PKForgeRoot=${resolve(source)}`,
     "--artifacts-path",
     resolve(argument("--artifacts") || resolve(output, "../engine-build")),
@@ -112,7 +112,7 @@ for (const [key, folder] of [
   );
 for (const file of [
   "Program.cs",
-  "Harbor.PokemonEngine.csproj",
+  "Havoc Cine.PokemonEngine.csproj",
   "upstream.json",
   "LICENSE",
   "build.mjs",
@@ -120,7 +120,7 @@ for (const file of [
   "README.md",
 ])
   await cp(resolve(here, file), resolve(sources, file));
-const exe = resolve(output, `Harbor.PokemonEngine${rid.startsWith("win-") ? ".exe" : ""}`);
+const exe = resolve(output, `Havoc Cine.PokemonEngine${rid.startsWith("win-") ? ".exe" : ""}`);
 await writeFile(
   resolve(output, "engine.json"),
   JSON.stringify(

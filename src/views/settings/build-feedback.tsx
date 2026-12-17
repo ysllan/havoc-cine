@@ -9,8 +9,8 @@ import { ROW_DESC, SettingRow } from "./kit";
 import { stripArrowKeys } from "./shared";
 import { SButton } from "./ui";
 
-const KEY = "harbor.build.rating.v1";
-const REPO_ISSUE = "https://github.com/HarborCommunity/Harbor/issues/new";
+const KEY = "havoc.build.rating.v1";
+const REPO_ISSUE = "https://github.com/Havoc/HavocCine/issues/new";
 
 const QUAL =
   "inline-flex h-[22px] shrink-0 items-center rounded-[6px] px-2 text-[13px] font-bold uppercase leading-[17px] tracking-[0.72px]";
@@ -137,7 +137,7 @@ export function BuildFeedback() {
           )}
         </span>
       }
-      desc={t("Does Harbor {version} feel better or worse than the version you had before?", {
+      desc={t("Does Havoc Cine {version} feel better or worse than the version you had before?", {
         version: APP_VERSION,
       })}
     >
@@ -162,7 +162,7 @@ export function BuildFeedback() {
                 aria-label={t(s.label)}
                 tabIndex={on ? 0 : -1}
                 onClick={() => setValue(i)}
-                className={`harbor-press-pop flex h-14 items-center justify-center rounded-[10px] border outline-none transition-colors duration-150 ease-in-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                className={`havoc-press-pop flex h-14 items-center justify-center rounded-[10px] border outline-none transition-colors duration-150 ease-in-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                   on
                     ? `border-edge bg-elevated ${s.tone}`
                     : "border-edge-soft text-ink-subtle hover:text-ink"

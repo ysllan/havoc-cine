@@ -39,7 +39,7 @@ export function WindowControlButtons({ t }: { t: (key: string) => string }) {
       </button>
       <button
         onClick={close}
-        data-harbor-window-close
+        data-havoc-window-close
         aria-label={t("common.close")}
         className="flex h-9 w-9 items-center justify-center rounded-full text-white/85 transition-colors hover:bg-danger hover:text-white"
       >

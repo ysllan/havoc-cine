@@ -3,9 +3,9 @@ const ebookSources: Record<string, string> = {
     "Nutze Erweiterungen nur für rechtmäßig zugängliche Inhalte, etwa gemeinfreie Bücher, lizenzierte Inhalte oder gesetzlich erlaubte Nutzungen.",
   "You are responsible for checking copyright status, local law, and each source’s terms.":
     "Du bist dafür verantwortlich, den Urheberrechtsstatus, die geltenden Gesetze und die Bedingungen jeder Quelle zu prüfen.",
-  "Extensions come from repositories you add. Harbor does not verify their content rights.":
+  "Extensions come from repositories you add. Havoc Cine does not verify their content rights.":
     "Erweiterungen stammen aus Repositories, die du hinzufügst. HAVOC CINE prüft die Nutzungsrechte an deren Inhalten nicht.",
-  "Harbor does not support copyright infringement.":
+  "Havoc Cine does not support copyright infringement.":
     "HAVOC CINE unterstützt keine Urheberrechtsverletzungen.",
   "Copyright & third-party sources": "Urheberrecht und Quellen Dritter",
   "Build a source for a library you are authorized to access.":

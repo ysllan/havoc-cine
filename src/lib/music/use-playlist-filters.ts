@@ -11,7 +11,7 @@ import { indexPlaylistGenres, type PlaylistGenreIndex } from "./playlist-genre-i
 import type { MusicTrack } from "./types";
 
 const EMPTY: MusicTrack[] = [];
-const VIEW_KEY = "harbor.music.playlistView";
+const VIEW_KEY = "havoc.music.playlistView";
 const NO_GENRES: PlaylistGenreIndex = new Map();
 function initialFilters(): PlaylistFilters {
   let view: PlaylistFilters["view"] = "list";

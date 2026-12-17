@@ -1,7 +1,7 @@
 import { BEST_PAGE_CACHE, PAGE_CACHE } from "./model";
 
-const LIMIT_KEY = "harbor.manga.upscale.cache.limit.v1";
-const ACCESS_KEY = "harbor.manga.upscale.cache.access.v1";
+const LIMIT_KEY = "havoc.manga.upscale.cache.limit.v1";
+const ACCESS_KEY = "havoc.manga.upscale.cache.access.v1";
 export const UPSCALE_CACHE_LIMITS = [512, 1024, 2048, 4096, 8192] as const;
 const DEFAULT_LIMIT = 2048;
 type Tier = typeof PAGE_CACHE | typeof BEST_PAGE_CACHE;
@@ -59,14 +59,14 @@ async function scan() {
     for (const req of await cache.keys()) {
       const response = await cache.match(req);
       if (!response) continue;
-      const declared = Number(response.headers.get("x-harbor-page-bytes"));
+      const declared = Number(response.headers.get("x-havoc-page-bytes"));
       const bytes = declared > 0 ? declared : (await response.blob()).size;
       const key = id(tier, req.url);
       entries.set(key, {
         tier,
         url: req.url,
         bytes,
-        at: access[key] || Number(response.headers.get("x-harbor-page-at")) || 0,
+        at: access[key] || Number(response.headers.get("x-havoc-page-at")) || 0,
       });
     }
   }
@@ -153,8 +153,8 @@ export async function storeUpscaledPage(tier: Tier, url: string, blob: Blob): Pr
       new Response(blob, {
         headers: {
           "content-type": "image/png",
-          "x-harbor-page-bytes": String(blob.size),
-          "x-harbor-page-at": String(now),
+          "x-havoc-page-bytes": String(blob.size),
+          "x-havoc-page-at": String(now),
         },
       }),
     );
@@ -163,7 +163,7 @@ export async function storeUpscaledPage(tier: Tier, url: string, blob: Blob): Pr
     // successor; unrelated cached pages and offline downloads are left alone.
     if (
       tier === BEST_PAGE_CACHE &&
-      url.startsWith("https://harbor.local/manga-upscale/best-mono-v4-tone?")
+      url.startsWith("https://havoc.local/manga-upscale/best-mono-v4-tone?")
     ) {
       const previous = url.replace("/best-mono-v4-tone?", "/best-mono-v3?");
       await (await caches.open(tier)).delete(previous);
@@ -190,7 +190,7 @@ export async function removeRetiredColorPages(): Promise<void> {
     const cache = await caches.open(BEST_PAGE_CACHE);
     for (const req of await cache.keys()) {
       if (
-        !/^https:\/\/harbor\.local\/manga-upscale\/illustration-v3-detail-fp32\/(span|fdat)\?/.test(
+        !/^https:\/\/havoc\.local\/manga-upscale\/illustration-v3-detail-fp32\/(span|fdat)\?/.test(
           req.url,
         )
       )

@@ -68,10 +68,10 @@ test("HDR display flip is keyed to the session's target monitor, not always main
 });
 
 test("subtitle surface follows the real embed state, including True HDR separate window", () => {
-  assert.match(usePlayerMedia, /const videoInHarborWebview/);
+  assert.match(usePlayerMedia, /const videoInHavocWebview/);
   assert.match(usePlayerMedia, /settings\.playerHdrOpaqueWindow/);
   assert.match(usePlayerMedia, /const mpvNativeWindow/);
-  // mpvNativeWindow must suppress Harbor's HTML overlay and mark mpv as rendering.
+  // mpvNativeWindow must suppress Havoc Cine's HTML overlay and mark mpv as rendering.
   assert.match(
     usePlayerMedia,
     /const subNativeRender =\s*hdrNativeSurface \|\|[\s\S]*subAssNative \|\|[\s\S]*mpvNativeWindow/,

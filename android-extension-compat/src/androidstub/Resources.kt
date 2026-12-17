@@ -2,7 +2,7 @@ package android.content.res
 
 import android.graphics.drawable.Drawable
 import android.util.DisplayMetrics
-import harbor.compat.host.PlatformHost
+import havoc.compat.host.PlatformHost
 
 open class Resources {
 

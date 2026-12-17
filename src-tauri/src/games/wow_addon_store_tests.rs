@@ -14,7 +14,7 @@ struct Fixture {
 impl Fixture {
     fn new() -> Self {
         let base = PathBuf::from(
-            std::env::var("HARBOR_GAME_TEST_ROOT").expect("Use an isolated native test directory"),
+            std::env::var("HAVOC_GAME_TEST_ROOT").expect("Use an isolated native test directory"),
         );
         fs::create_dir_all(&base).unwrap();
         let base = directory(&base).unwrap();
@@ -169,7 +169,7 @@ fn cleanup_preserves_modified_unknown_or_linked_staging_content() {
             "changed" => fs::write(stage.join("Main/main.lua"), b"user edit").unwrap(),
             "extra" => fs::write(stage.join("Main/personal.txt"), b"personal").unwrap(),
             "directory" => fs::create_dir(stage.join("Unrelated")).unwrap(),
-            "receipt" => fs::write(stage.join(".harbor-stage.json"), b"{}").unwrap(),
+            "receipt" => fs::write(stage.join(".havoc-stage.json"), b"{}").unwrap(),
             "link" => {
                 let status = std::process::Command::new("cmd")
                     .args(["/D", "/C", "mklink", "/J"])

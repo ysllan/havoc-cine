@@ -6,8 +6,8 @@ import type { MusicTrack } from "./types";
 export type MusicRepeatMode = "off" | "all" | "one";
 export type MusicTransport = { shuffle: boolean; repeat: MusicRepeatMode };
 
-const SHUFFLE_KEY = "harbor.music.shuffle.v1";
-const REPEAT_KEY = "harbor.music.repeat.v1";
+const SHUFFLE_KEY = "havoc.music.shuffle.v1";
+const REPEAT_KEY = "havoc.music.repeat.v1";
 const REPEAT_ORDER: MusicRepeatMode[] = ["off", "all", "one"];
 
 function readTransport(): MusicTransport {

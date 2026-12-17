@@ -3,9 +3,9 @@ import {
   fetchRankList,
   fetchRankManifest,
   peekRankSnapshot,
-  type HarborRankExplanation,
+  type HavocRankExplanation,
   type PeopleDept,
-} from "./harbor-rank";
+} from "./havoc-rank";
 import type { BrandPerson } from "./providers/tmdb/tmdb-brands";
 
 export type CountryFace = BrandPerson & { local: number };
@@ -19,7 +19,7 @@ const HEAD = 20;
 const SHOWN = 16;
 const MIN_FACES = 8;
 
-function adapt(list: HarborRankExplanation[]): CountryFace[] {
+function adapt(list: HavocRankExplanation[]): CountryFace[] {
   const faces = list
     .slice(0, HEAD)
     .filter((p) => !!p.profilePath)
@@ -38,13 +38,13 @@ function adapt(list: HarborRankExplanation[]): CountryFace[] {
 
 async function department(iso: string, dept: PeopleDept, declared: number): Promise<CountryFace[]> {
   if (declared < DEPT_FLOOR) return [];
-  const result = await fetchRankList("harbor", dept, iso.toLowerCase());
-  return result && result.source === "harbor" ? adapt(result.list) : [];
+  const result = await fetchRankList("havoc", dept, iso.toLowerCase());
+  return result && result.source === "havoc" ? adapt(result.list) : [];
 }
 
 function peek(iso: string, dept: PeopleDept): CountryFace[] {
-  const snap = peekRankSnapshot("harbor", dept, iso.toLowerCase());
-  return snap && snap.source === "harbor" ? adapt(snap.list) : [];
+  const snap = peekRankSnapshot("havoc", dept, iso.toLowerCase());
+  return snap && snap.source === "havoc" ? adapt(snap.list) : [];
 }
 
 export function useCountryPeople(iso: string): CountryPeople {

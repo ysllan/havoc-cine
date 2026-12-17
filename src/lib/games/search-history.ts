@@ -1,5 +1,5 @@
 export type RecentGameSearch = { query: string; ai: boolean };
-const key = (profile: string) => `harbor.games.search-history.v1:${encodeURIComponent(profile)}`;
+const key = (profile: string) => `havoc.games.search-history.v1:${encodeURIComponent(profile)}`;
 export function readGameSearchHistory(profile: string): RecentGameSearch[] {
   try {
     const input: unknown = JSON.parse(localStorage.getItem(key(profile)) || "[]");

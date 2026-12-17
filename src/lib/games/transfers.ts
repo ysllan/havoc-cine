@@ -127,7 +127,7 @@ export function validateDownloadBatch(files: BatchDownloadRequest[]) {
       !name ||
       name.trim() !== name ||
       name.endsWith(".") ||
-      name.startsWith(".harbor-") ||
+      name.startsWith(".havoc-") ||
       new TextEncoder().encode(name).length > 255 ||
       /[<>:"/\\|?*\x00-\x1f\x7f]/.test(name) ||
       /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(name) ||

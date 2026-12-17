@@ -190,9 +190,9 @@ export function QueueView() {
   }, [onNext, onPrev]);
 
   return (
-    <main ref={rootRef} className="harbor-queue-page min-w-0 flex-1 overflow-hidden pb-12 pt-20">
+    <main ref={rootRef} className="havoc-queue-page min-w-0 flex-1 overflow-hidden pb-12 pt-20">
       <div className="mx-auto flex h-full min-w-0 max-w-[1180px] flex-col gap-5 px-6 sm:px-12">
-        <header className="harbor-queue-head flex shrink-0 items-baseline gap-3">
+        <header className="havoc-queue-head flex shrink-0 items-baseline gap-3">
           <h1 className="font-display text-[20px] font-medium tracking-tight text-ink">
             {t("Discovery Queue")}
           </h1>
@@ -259,7 +259,7 @@ function NavArrow({
       onClick={onClick}
       disabled={disabled}
       aria-label={side === "left" ? t("Previous") : t("Next")}
-      className={`harbor-queue-arrow absolute top-1/2 ${
+      className={`havoc-queue-arrow absolute top-1/2 ${
         side === "left" ? "-start-5" : "-end-5"
       } z-20 grid h-20 w-20 -translate-y-1/2 place-items-center text-white/85 drop-shadow-[0_2px_9px_rgba(0,0,0,0.8)] transition-[transform,color,opacity] duration-200 ease-out hover:scale-110 hover:text-white active:scale-95 disabled:pointer-events-none disabled:opacity-20 motion-reduce:transition-none motion-reduce:hover:scale-100`}
     >
@@ -296,7 +296,7 @@ function Strip({
 
   return (
     <div className="flex shrink-0 flex-col gap-3">
-      <span className="harbor-queue-striplabel text-[11px] font-semibold uppercase tracking-[0.24em] text-ink-subtle">
+      <span className="havoc-queue-striplabel text-[11px] font-semibold uppercase tracking-[0.24em] text-ink-subtle">
         {t("Queue")}
       </span>
       <div
@@ -312,7 +312,7 @@ function Strip({
               type="button"
               data-active={isActive}
               onClick={() => onJump(i)}
-              className={`harbor-queue-tile group relative aspect-video w-[200px] shrink-0 overflow-hidden rounded-md transition-all duration-200 hover:z-10 hover:scale-[1.02] ${
+              className={`havoc-queue-tile group relative aspect-video w-[200px] shrink-0 overflow-hidden rounded-md transition-all duration-200 hover:z-10 hover:scale-[1.02] ${
                 isPast ? "opacity-50" : ""
               }`}
             >
@@ -406,7 +406,7 @@ function QueueSkeleton({ loading, hasKey }: { loading: boolean; hasKey: boolean 
   const t = useT();
   if (loading) {
     return (
-      <div className="harbor-skel relative h-full min-h-[300px] overflow-hidden rounded-2xl border border-edge-soft bg-elevated/25">
+      <div className="havoc-skel relative h-full min-h-[300px] overflow-hidden rounded-2xl border border-edge-soft bg-elevated/25">
         <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3.5 p-8 sm:p-10">
           <div className="h-6 w-20 rounded-full bg-elevated/60" />
           <div className="h-10 w-2/3 max-w-[420px] rounded-lg bg-elevated/60" />

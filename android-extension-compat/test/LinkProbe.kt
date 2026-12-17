@@ -1,6 +1,6 @@
-package harbor.capstan.test
+package havoc.capstan.test
 
-import com.harbor.capstan.StreamLink
+import com.havoc.capstan.StreamLink
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response

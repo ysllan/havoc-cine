@@ -5,7 +5,7 @@ import { useProfiles } from "@/lib/profiles";
 import { useSettings } from "@/lib/settings";
 import { removeAvatar, uploadAvatar } from "@/lib/social/avatar";
 import { fileToAvatarWebp } from "@/lib/social/avatar-image";
-import { getNuvioProfileIndexForHarborProfile } from "@/lib/nuvio/nuvio-client";
+import { getNuvioProfileIndexForHavocProfile } from "@/lib/nuvio/nuvio-client";
 import { updateNuvioProfile } from "@/lib/nuvio/nuvio-profiles";
 import { markAvatarSynced } from "@/lib/account/avatar-sync";
 import { captureSessionScope, currentAuthor } from "@/lib/theme-auth";
@@ -84,10 +84,10 @@ export function ProfileMedia({
       const next = result.avatarUrl ?? null;
       if (!remove && !next) throw new Error("Could not update photo.");
       setAvatarUrl(next ?? undefined);
-      update({ harborAvatar: next });
+      update({ havocAvatar: next });
       if (activeProfile) updateProfile(activeProfile.id, { avatar: next });
       if (settings.accountProvider === "nuvio") {
-        const slot = activeProfile ? getNuvioProfileIndexForHarborProfile(activeProfile.id) : 1;
+        const slot = activeProfile ? getNuvioProfileIndexForHavocProfile(activeProfile.id) : 1;
         void updateNuvioProfile(slot, { avatarUrl: next });
       }
       markAvatarSynced(next);

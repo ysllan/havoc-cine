@@ -216,7 +216,7 @@ export function ContextMenu() {
       if (
         !(origin instanceof HTMLElement) ||
         editingTarget(origin) ||
-        origin.closest("[data-harbor-context-layer],[data-bp-root]")
+        origin.closest("[data-havoc-context-layer],[data-bp-root]")
       )
         return;
       event.preventDefault();
@@ -247,7 +247,7 @@ export function ContextMenu() {
           imageSrc?: string;
           linkUrl?: string;
           selection?: string;
-        }>("harbor:frame-context-menu", async ({ payload }) => {
+        }>("havoc:frame-context-menu", async ({ payload }) => {
           const epoch = ++requestEpoch;
           if (
             cancelled ||
@@ -269,7 +269,7 @@ export function ContextMenu() {
             typeof payload.selection === "string" ? payload.selection.slice(0, 100_000) : undefined;
           if (!imageSrc && !link && !selection) return;
           const { invoke } = await import("@tauri-apps/api/core");
-          const accepted = await invoke<boolean>("harbor_ack_frame_context", {
+          const accepted = await invoke<boolean>("havoc_ack_frame_context", {
             requestId: payload.requestId,
             handled: true,
           }).catch(() => false);
@@ -389,7 +389,7 @@ export function ContextMenu() {
         return;
       }
       const el = e.target instanceof Element ? e.target : null;
-      if (el?.closest("[data-harbor-context-layer]")) return;
+      if (el?.closest("[data-havoc-context-layer]")) return;
       const registered = registeredContextTarget(el);
       if (registered) {
         open(e, registered);
@@ -414,7 +414,7 @@ export function ContextMenu() {
         closeCurrent(false);
         return;
       }
-      if (el?.closest("[data-harbor-player]") && player?.meta) {
+      if (el?.closest("[data-havoc-player]") && player?.meta) {
         const source = currentPlayerActions()?.src;
         const actor = capturePlaybackActor();
         open(e, {
@@ -678,7 +678,7 @@ export function ContextMenu() {
         label: t("Manage auto-added shows"),
         icon: <ListPlus size={14} />,
         run: () => {
-          window.dispatchEvent(new Event("harbor:queue-subscriptions-open"));
+          window.dispatchEvent(new Event("havoc:queue-subscriptions-open"));
         },
       });
     }

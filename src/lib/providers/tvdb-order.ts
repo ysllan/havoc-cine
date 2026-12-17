@@ -105,7 +105,7 @@ export async function fetchTvdbOrderBySeriesId(
     const result = cached.value;
     if (!result) return null;
     if (typeof window !== "undefined")
-      window.__harborProfiler?.mark("tvdb-order:metadata-ready", {
+      window.__havocProfiler?.mark("tvdb-order:metadata-ready", {
         elapsedMs: Math.round(performance.now() - started),
         seasons: result.seasons.length,
         order: seasonType,

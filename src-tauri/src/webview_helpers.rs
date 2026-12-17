@@ -2,7 +2,7 @@
 pub fn apply_transparency(app: &tauri::AppHandle, label: &str) {
     use tauri::Manager;
     let Some(window) = app.get_webview_window(label) else {
-        eprintln!("[harbor::transparent] window {} missing", label);
+        eprintln!("[havoc::transparent] window {} missing", label);
         return;
     };
     let res = window.with_webview(|webview| unsafe {
@@ -20,15 +20,15 @@ pub fn apply_transparency(app: &tauri::AppHandle, label: &str) {
                     B: 0,
                 };
                 match controller2.SetDefaultBackgroundColor(color) {
-                    Ok(()) => eprintln!("[harbor::transparent] re-applied (alpha=0)"),
-                    Err(e) => eprintln!("[harbor::transparent] re-apply FAILED: {:?}", e),
+                    Ok(()) => eprintln!("[havoc::transparent] re-applied (alpha=0)"),
+                    Err(e) => eprintln!("[havoc::transparent] re-apply FAILED: {:?}", e),
                 }
             }
-            Err(e) => eprintln!("[harbor::transparent] cast to Controller2 FAILED: {:?}", e),
+            Err(e) => eprintln!("[havoc::transparent] cast to Controller2 FAILED: {:?}", e),
         }
     });
     if let Err(e) = res {
-        eprintln!("[harbor::transparent] with_webview FAILED: {:?}", e);
+        eprintln!("[havoc::transparent] with_webview FAILED: {:?}", e);
     }
 }
 

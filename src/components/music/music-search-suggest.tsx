@@ -165,7 +165,7 @@ export function MusicSearchSuggest({
       data-music-search-panel
       role="listbox"
       aria-label="search suggestions"
-      className="harbor-float animate-menu-in max-h-[min(560px,60vh)] overflow-y-auto overscroll-contain rounded-md bg-elevated p-1 ring-1 ring-edge-soft"
+      className="havoc-float animate-menu-in max-h-[min(560px,60vh)] overflow-y-auto overscroll-contain rounded-md bg-elevated p-1 ring-1 ring-edge-soft"
     >
       {groups.map((group) => (
         <div key={group.key}>

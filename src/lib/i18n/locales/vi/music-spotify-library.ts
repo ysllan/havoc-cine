@@ -4,11 +4,11 @@ const musicSpotifyLibrary: Record<string, string> = {
   "music.spotifyLibrary.connect": "Kết nối Spotify",
   "music.spotifyLibrary.liked": "Bài hát yêu thích",
   "music.spotifyLibrary.playlists": "Danh sách phát Spotify",
-  "music.spotifyLibrary.harbor": "Danh sách phát HAVOC CINE",
+  "music.spotifyLibrary.havoc": "Danh sách phát HAVOC CINE",
   "music.spotifyLibrary.back": "Quay lại thư viện Spotify",
   "music.spotifyLibrary.import": "Nhập vào HAVOC CINE",
   "music.spotifyLibrary.importBody":
-    "Lưu bản sao danh sách này trong Harbor. Bài hát vẫn được phát qua nguồn nhạc của chúng.",
+    "Lưu bản sao danh sách này trong Havoc Cine. Bài hát vẫn được phát qua nguồn nhạc của chúng.",
   "music.spotifyLibrary.importing": "Đang đọc {count} bài hát…",
   "music.spotifyLibrary.imported": "Đã nhập {count} bài hát vào {name}.",
   "music.spotifyLibrary.skipped": "Đã bỏ qua {count} mục mà HAVOC CINE không thể nhập.",

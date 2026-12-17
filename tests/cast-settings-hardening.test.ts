@@ -14,7 +14,7 @@ import { knownStreamHeight, playerPicture } from "../src/lib/cast/device-caps.ts
 // Preferences written by an older build, or edited by hand: wrong types, unknown choices and
 // fractional numbers the Rust side would refuse.
 localStorage.setItem(
-  "harbor.cast.preferences.v1",
+  "havoc.cast.preferences.v1",
   JSON.stringify({
     options: {
       quality: "8k",

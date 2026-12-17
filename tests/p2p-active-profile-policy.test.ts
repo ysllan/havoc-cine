@@ -49,8 +49,8 @@ test("active unlinked profile determines the P2P policy, not another profile", (
         { id: "other-profile", settingsLinked: false },
       ],
     });
-    set("harbor.settings.mac-profile", { directTorrentStream: true, torrentsDisabled: false });
-    set("harbor.settings.other-profile", { directTorrentStream: false, torrentsDisabled: true });
+    set("havoc.settings.mac-profile", { directTorrentStream: true, torrentsDisabled: false });
+    set("havoc.settings.other-profile", { directTorrentStream: false, torrentsDisabled: true });
     set(SHARED_KEY, { directTorrentStream: false, torrentsDisabled: false });
     set(MIRROR_KEY, { directTorrentStream: false, torrentsDisabled: true });
     assert.equal(localTorrentAllowed(), true);

@@ -13,7 +13,7 @@ export default {
   "games.cleanup.uncertainNote":
     "HAVOC CINE không thể xác nhận kết quả. Kiểm tra thư mục ban đầu và thùng rác trước khi tiếp tục.",
   "games.cleanup.recoveryNote":
-    "Một số phần có thể nằm trong thư mục tạm của Harbor. Tiếp tục dọn dẹp hoặc khôi phục mà không thay thế tệp hiện có.",
+    "Một số phần có thể nằm trong thư mục tạm của Havoc Cine. Tiếp tục dọn dẹp hoặc khôi phục mà không thay thế tệp hiện có.",
   "games.cleanup.working": "Đang kiểm tra tệp nén",
   "games.cleanup.restore": "Khôi phục tệp được giữ",
   "games.cleanup.resume": "Tiếp tục dọn dẹp",
@@ -121,7 +121,7 @@ export default {
   "games.archive.archive_read": "Không thể đọc tệp nén. Kiểm tra xem tệp còn khả dụng rồi thử lại.",
   "games.archive.archive_links":
     "Tệp nén này chứa liên kết hoặc tệp đặc biệt. Hãy làm theo hướng dẫn cài đặt của dự án.",
-  "games.archive.archive_limit": "Tệp nén này vượt giới hạn giải nén hiện tại của Harbor.",
+  "games.archive.archive_limit": "Tệp nén này vượt giới hạn giải nén hiện tại của Havoc Cine.",
   "games.archive.archive_changed":
     "Tệp nén đã thay đổi sau khi xem xét. Xem xét lại trước khi giải nén.",
   "games.archive.archive_path":
@@ -187,7 +187,7 @@ export default {
   "games.archive.continueSetup": "Thiết lập trò chơi",
   "games.archive.dismissRecord": "Xóa mục · giữ tệp",
   "games.archive.archive_multipart":
-    "Định dạng tệp nén chia nhỏ này chưa được hỗ trợ. Hãy giải nén bằng ứng dụng khác rồi mở thư mục đã giải nén trong Harbor.",
+    "Định dạng tệp nén chia nhỏ này chưa được hỗ trợ. Hãy giải nén bằng ứng dụng khác rồi mở thư mục đã giải nén trong Havoc Cine.",
   "games.archive.partsCount": "{count} phần tệp nén",
   "games.archive.partsNote":
     "Giữ tất cả các phần trong cùng một thư mục. HAVOC CINE sẽ giải nén chúng cùng nhau.",

@@ -1,6 +1,6 @@
 import type { ResolutionResult } from "./types";
 
-const STORAGE_KEY = "harbor.trackerresolve.v1";
+const STORAGE_KEY = "havoc.trackerresolve.v1";
 const POSITIVE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 // Short on purpose: a wrong negative suppresses every later retry for that episode.
 const NEGATIVE_TTL_MS = 10 * 60 * 1000;

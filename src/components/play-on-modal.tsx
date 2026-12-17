@@ -7,7 +7,7 @@ import { queueAdd } from "@/lib/queue";
 import { useSettings } from "@/lib/settings";
 import { useView } from "@/lib/view";
 import {
-  HarborDeviceCard,
+  HavocDeviceCard,
   ListeningPulse,
   TrustAction,
   lanTrustOf,
@@ -16,19 +16,19 @@ import {
   type CardStatus,
 } from "./play-on-device-card";
 import {
-  advertiseHarbor,
+  advertiseHavocCine,
   describeInstance,
   deviceStateOf,
-  harborIdentity,
+  havocIdentity,
   isTauri,
   platformLabel,
   probeInstance,
-  stopAdvertisingHarbor,
-  sweepHarborInstances,
+  stopAdvertisingHavocCine,
+  sweepHavocInstances,
   themeLabel,
-  type HarborIdentity,
-  type HarborInstance,
-  type HarborReach,
+  type HavocIdentity,
+  type HavocInstance,
+  type HavocReach,
   type SweepHandle,
 } from "./play-on-lan";
 import { PlayOnPairHost, openPairFlow, usePairFlowTarget } from "./play-on-pair";
@@ -45,13 +45,13 @@ export function PlayOnModal() {
 
   useEffect(() => {
     if (!isTauri) return;
-    void advertiseHarbor({ commandable, theme: themeId });
+    void advertiseHavocCine({ commandable, theme: themeId });
   }, [commandable, themeId]);
 
   useEffect(() => {
     if (!isTauri) return;
     return () => {
-      void stopAdvertisingHarbor();
+      void stopAdvertisingHavocCine();
     };
   }, []);
 
@@ -91,11 +91,11 @@ function QueueButton({
 function PlayOnPanel({ request, themeId }: { request: PlayOnRequest; themeId: string }) {
   const t = useT();
   const { openPicker } = useView();
-  const [identity, setIdentity] = useState<HarborIdentity | null>(null);
-  const [peers, setPeers] = useState<HarborInstance[]>([]);
+  const [identity, setIdentity] = useState<HavocIdentity | null>(null);
+  const [peers, setPeers] = useState<HavocInstance[]>([]);
   const [settled, setSettled] = useState(false);
   const [scanning, setScanning] = useState(true);
-  const [reach, setReach] = useState<Record<string, HarborReach>>({});
+  const [reach, setReach] = useState<Record<string, HavocReach>>({});
   const [rows, setRows] = useState<Record<string, CardStatus>>({});
   const alive = useRef(true);
   const probed = useRef(new Set<string>());
@@ -110,7 +110,7 @@ function PlayOnPanel({ request, themeId }: { request: PlayOnRequest; themeId: st
     setReach({});
     setSettled(false);
     setScanning(true);
-    sweep.current = sweepHarborInstances((found, done) => {
+    sweep.current = sweepHavocInstances((found, done) => {
       if (!alive.current) return;
       setPeers(found);
       setSettled(done);
@@ -120,7 +120,7 @@ function PlayOnPanel({ request, themeId }: { request: PlayOnRequest; themeId: st
 
   useEffect(() => {
     alive.current = true;
-    void harborIdentity().then((id) => {
+    void havocIdentity().then((id) => {
       if (alive.current) setIdentity(id);
     });
     scan();
@@ -185,10 +185,10 @@ function PlayOnPanel({ request, themeId }: { request: PlayOnRequest; themeId: st
   }, []);
 
   const runRemote = useCallback(
-    async (instance: HarborInstance, action: PlayOnAction) => {
+    async (instance: HavocInstance, action: PlayOnAction) => {
       setRows((prev) => ({
         ...prev,
-        [instance.id]: { kind: "busy", text: t("Sending to that Harbor") },
+        [instance.id]: { kind: "busy", text: t("Sending to that Havoc Cine") },
       }));
       const result = await sendToInstance(instance, action, payload);
       if (!alive.current) return;
@@ -226,7 +226,7 @@ function PlayOnPanel({ request, themeId }: { request: PlayOnRequest; themeId: st
   const localName = identity?.name?.trim() || t("This computer");
   const localDetail = [
     platformLabel(identity?.platform ?? ""),
-    `Harbor ${identity?.version || APP_VERSION}`,
+    `Havoc Cine ${identity?.version || APP_VERSION}`,
     themeLabel(themeId),
   ]
     .filter(Boolean)
@@ -263,7 +263,7 @@ function PlayOnPanel({ request, themeId }: { request: PlayOnRequest; themeId: st
         </header>
 
         <div className="flex flex-1 flex-col gap-2 overflow-y-auto px-3 py-3">
-          <HarborDeviceCard
+          <HavocDeviceCard
             name={localName}
             platform={identity?.platform ?? ""}
             detail={localDetail}
@@ -282,7 +282,7 @@ function PlayOnPanel({ request, themeId }: { request: PlayOnRequest; themeId: st
 
           {roster.map((entry) => {
             const peer = entry.instance;
-            const label = peer.name?.trim() || t("Harbor");
+            const label = peer.name?.trim() || t("Havoc Cine");
             const paired = pairedIds.has(peer.id);
             const state = deviceStateOf(
               peer,
@@ -293,7 +293,7 @@ function PlayOnPanel({ request, themeId }: { request: PlayOnRequest; themeId: st
             const blocked = state === "remote-off" || state === "unreachable";
             const locked = blocked || status?.kind === "busy" || status?.kind === "done";
             return (
-              <HarborDeviceCard
+              <HavocDeviceCard
                 key={peer.id}
                 name={label}
                 platform={peer.platform}
@@ -329,7 +329,7 @@ function PlayOnPanel({ request, themeId }: { request: PlayOnRequest; themeId: st
             <p className="px-4 py-6 text-center text-[12.5px] leading-relaxed text-ink-muted">
               {isTauri
                 ? t(
-                    "No other Harbor answered on this network. One shows up here a moment after it starts.",
+                    "No other Havoc Cine answered on this network. One shows up here a moment after it starts.",
                   )
                 : t("Network discovery needs the desktop app.")}
             </p>
@@ -340,10 +340,10 @@ function PlayOnPanel({ request, themeId }: { request: PlayOnRequest; themeId: st
           <span className="flex items-center gap-2 text-[11.5px] text-ink-subtle">
             <ListeningPulse active={scanning} />
             {scanning
-              ? t("Listening for Harbors")
+              ? t("Listening for Havoc Cines")
               : peers.length === 1
-                ? t("1 other Harbor")
-                : t("{n} other Harbors", { n: peers.length })}
+                ? t("1 other Havoc Cine")
+                : t("{n} other Havoc Cines", { n: peers.length })}
           </span>
           <button
             type="button"

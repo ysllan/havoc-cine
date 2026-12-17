@@ -489,12 +489,12 @@ function subscribeAccounts(listener: () => void) {
     subscribeMal(changed),
     subscribePmdb(changed),
   ];
-  window.addEventListener("harbor:active-profile-changed", changed);
-  window.addEventListener("harbor:profiles-updated", changed);
+  window.addEventListener("havoc:active-profile-changed", changed);
+  window.addEventListener("havoc:profiles-updated", changed);
   return () => {
     subscriptions.forEach((unsubscribe) => unsubscribe());
-    window.removeEventListener("harbor:active-profile-changed", changed);
-    window.removeEventListener("harbor:profiles-updated", changed);
+    window.removeEventListener("havoc:active-profile-changed", changed);
+    window.removeEventListener("havoc:profiles-updated", changed);
   };
 }
 

@@ -44,11 +44,11 @@ export type MangaSource = {
 
 const BUILTIN_PROVIDERS: Record<string, MangaProvider> = {};
 
-const CONFIGURED_KEY = "harbor.manga.configured.v1";
-const CUSTOM_KEY = "harbor.manga.sources.v1";
-const ACTIVE_KEY = "harbor.manga.activesource.v2";
-const RESOLVED_KEY = "harbor.manga.resolved.v1";
-const MIGRATED_KEY = "harbor.manga.communityMigrated.v1";
+const CONFIGURED_KEY = "havoc.manga.configured.v1";
+const CUSTOM_KEY = "havoc.manga.sources.v1";
+const ACTIVE_KEY = "havoc.manga.activesource.v2";
+const RESOLVED_KEY = "havoc.manga.resolved.v1";
+const MIGRATED_KEY = "havoc.manga.communityMigrated.v1";
 
 const listeners = new Set<() => void>();
 subscribeCommunity(() => notify());

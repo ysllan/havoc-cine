@@ -2,7 +2,7 @@ import { transferStateKey, transferProgressBytes } from "@/lib/games/transfer-re
 import { torrentSharing } from "@/lib/games/torrents";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowUp, Info } from "lucide-react";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HavocMark } from "@/components/icons/havoc-mark";
 import { LoaderCircle } from "@/components/icons/music-icons";
 import { HoverTooltip } from "@/components/hover-tooltip";
 import { useT } from "@/lib/i18n";
@@ -67,7 +67,7 @@ export function DownloadArtwork({ item, hero = false }: { item: DownloadItem; he
           onError={() => setFailed(true)}
         />
       ) : (
-        !hero && <HarborMark />
+        !hero && <HavocMark />
       )}
     </span>
   );

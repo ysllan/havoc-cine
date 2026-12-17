@@ -133,7 +133,7 @@ async function ask(query, label) {
       headers: {
         accept: "application/sparql-results+json",
         "content-type": "application/x-www-form-urlencoded",
-        "user-agent": "Harbor/snapshot-film-registry",
+        "user-agent": "Havoc Cine/snapshot-film-registry",
       },
       body: new URLSearchParams({ query }),
     });

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Summarizes a copied Harbor startup trace (`__harborStartup.export()`).
+// Summarizes a copied Havoc Cine startup trace (`__havocStartup.export()`).
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 

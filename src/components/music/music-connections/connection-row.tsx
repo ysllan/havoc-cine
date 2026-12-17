@@ -128,13 +128,13 @@ export function MusicConnectionRow({
         const folder = folderKey ? payload[folderKey] : undefined;
         if (next.status !== "connected") return;
         if (!folder) {
-          window.dispatchEvent(new Event("harbor:music-library-changed"));
+          window.dispatchEvent(new Event("havoc:music-library-changed"));
           return;
         }
         setBusy("scan");
         setScanned(await scanLocalFolder(folder));
         onRefresh();
-        window.dispatchEvent(new Event("harbor:music-library-changed"));
+        window.dispatchEvent(new Event("havoc:music-library-changed"));
       })
       .catch((reason) => setFailure(errorText(reason)))
       .finally(() => setBusy(null));
@@ -149,7 +149,7 @@ export function MusicConnectionRow({
         setScanned(null);
         setValues({});
         onRefresh();
-        window.dispatchEvent(new Event("harbor:music-library-changed"));
+        window.dispatchEvent(new Event("havoc:music-library-changed"));
       })
       .catch((reason) => setFailure(errorText(reason)))
       .finally(() => setBusy(null));
@@ -301,7 +301,7 @@ export function MusicConnectionRow({
                 <SpotifyBrowsingApp
                   onDone={() => {
                     onRefresh();
-                    window.dispatchEvent(new Event("harbor:spotify-library-changed"));
+                    window.dispatchEvent(new Event("havoc:spotify-library-changed"));
                   }}
                 />
                 <SpotifyPlaybackTarget />
@@ -323,7 +323,7 @@ export function MusicConnectionRow({
                 onPaired={() => {
                   setOpen(false);
                   onRefresh();
-                  window.dispatchEvent(new Event("harbor:music-library-changed"));
+                  window.dispatchEvent(new Event("havoc:music-library-changed"));
                 }}
               />
             )}
@@ -333,7 +333,7 @@ export function MusicConnectionRow({
               onDone={() => {
                 setOpen(false);
                 onRefresh();
-                window.dispatchEvent(new Event("harbor:spotify-library-changed"));
+                window.dispatchEvent(new Event("havoc:spotify-library-changed"));
               }}
             />
           </div>

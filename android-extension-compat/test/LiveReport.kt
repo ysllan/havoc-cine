@@ -1,4 +1,4 @@
-package harbor.capstan.test
+package havoc.capstan.test
 
 import java.time.LocalDate
 
@@ -17,7 +17,7 @@ object LiveReport {
         else "Up to $maxCandidates search results are"
         out.append("$depth chased per provider, stopping at the first that plays.  \n")
         out.append("Run: ${LocalDate.now()}\n\n")
-        out.append("Exactly what was run:\n\n```\ncd D:/harbor-beta/android-extension-compat\nsh tools/build.sh\n")
+        out.append("Exactly what was run:\n\n```\ncd D:/havoc-beta/android-extension-compat\nsh tools/build.sh\n")
         out.append(command).append("\n```\n\n")
 
         out.append(table(runs)).append('\n')

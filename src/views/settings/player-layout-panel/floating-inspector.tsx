@@ -90,7 +90,7 @@ export function FloatingInspector({
 
   return (
     <div className="pointer-events-none absolute inset-x-0 top-6 z-30 flex flex-col items-center gap-2 px-6">
-      <div className="pointer-events-auto flex max-w-full flex-wrap items-stretch gap-1 rounded-md border border-white/12 bg-black/85 p-2 harbor-float backdrop-blur-2xl">
+      <div className="pointer-events-auto flex max-w-full flex-wrap items-stretch gap-1 rounded-md border border-white/12 bg-black/85 p-2 havoc-float backdrop-blur-2xl">
         <div className="flex shrink-0 flex-col items-start justify-center px-3 py-1">
           <span className={`${OVERLAY_LABEL} text-white/60`}>{t(meta.group)}</span>
           <span className={`whitespace-nowrap ${OVERLAY_TITLE}`}>{t(meta.label)}</span>
@@ -364,7 +364,7 @@ function PanelInspector({
   };
   return (
     <div className="pointer-events-none absolute inset-x-0 top-6 z-40 flex flex-col items-center gap-2 px-6">
-      <div className="pointer-events-auto flex max-w-full flex-wrap items-stretch gap-1 rounded-md border border-white/12 bg-black/85 p-2 harbor-float backdrop-blur-2xl">
+      <div className="pointer-events-auto flex max-w-full flex-wrap items-stretch gap-1 rounded-md border border-white/12 bg-black/85 p-2 havoc-float backdrop-blur-2xl">
         <div className="flex shrink-0 flex-col items-start justify-center px-3 py-1">
           <span className={`${OVERLAY_LABEL} text-white/60`}>{eyebrow}</span>
           <span className={`whitespace-nowrap ${OVERLAY_TITLE}`}>{t(meta.label)}</span>

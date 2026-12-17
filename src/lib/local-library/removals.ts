@@ -1,6 +1,6 @@
 import { durableSetItem, syncDurableStore } from "@/lib/durable-store";
 
-const KEY = "harbor.library.local.removed.v1";
+const KEY = "havoc.library.local.removed.v1";
 
 /** Windows scan paths are case-insensitive; keep Unix paths case-sensitive. */
 export function localPathKey(path: string): string {

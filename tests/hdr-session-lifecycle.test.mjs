@@ -49,7 +49,7 @@ test("display-mode restoration does not sleep or run DisplayConfig on the async 
 });
 
 test("HDR the user turned on in Windows is not switched off when a session ends", () => {
-  // Harbor never turns Windows HDR on itself: only a session a display script
+  // Havoc Cine never turns Windows HDR on itself: only a session a display script
   // reported to can have flipped the display, so only that one restores SDR.
   assert.match(
     native,

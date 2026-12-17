@@ -292,7 +292,7 @@ pub(super) fn hold_plan(
             plan.adoption.as_ref().map(|_| {
                 Path::new(&plan.before.root)
                     .join("Mods")
-                    .join(format!("Harbor-{}", plan.target_id))
+                    .join(format!("Havoc Cine-{}", plan.target_id))
                     .to_string_lossy()
                     .into_owned()
             })

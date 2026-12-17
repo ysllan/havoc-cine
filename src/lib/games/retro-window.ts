@@ -5,9 +5,9 @@ import { Window } from "@tauri-apps/api/window";
 import { embeddedCore, type EmbeddedGame } from "./embedded-emulation";
 import desktopConfig from "../../../src-tauri/tauri.conf.json";
 
-export const RETRO_WINDOW = "harbor-retro";
+export const RETRO_WINDOW = "havoc-retro";
 export const RETRO_DOCK = "games-retro:dock";
-const handoffKey = (id: string) => `harbor.retro.handoff.${id}`;
+const handoffKey = (id: string) => `havoc.retro.handoff.${id}`;
 export function validRetroGame(value: unknown): value is EmbeddedGame {
   if (!value || typeof value !== "object") return false;
   const game = value as EmbeddedGame;
@@ -41,7 +41,7 @@ export async function openRetroPopout(game: EmbeddedGame): Promise<void> {
     // options to share the main window's storage and handoff data.
     const main = desktopConfig.app.windows.find((window) => window.label === "main");
     const options = {
-      url: `/retro-player.html?harbor-retro=${next.sessionId}`,
+      url: `/retro-player.html?havoc-retro=${next.sessionId}`,
       title: game.linked?.name ?? game.name,
       width: 1000,
       height: 820,

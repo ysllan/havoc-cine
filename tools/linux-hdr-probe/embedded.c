@@ -1,4 +1,4 @@
-/* Optional in-process backend. Harbor owns the mpv core and its event queue.
+/* Optional in-process backend. Havoc Cine owns the mpv core and its event queue.
  * All functions and GTK/EGL operations are confined to the GTK main thread. */
 #include "surface.inc"
 
@@ -34,13 +34,13 @@ static gboolean embedded_tick(gpointer data) {
         render_frame(p) == G_SOURCE_CONTINUE)
         return G_SOURCE_CONTINUE;
     p->timer = 0;
-    fprintf(stderr, "[harbor::linux_hdr] rendering stopped; stopping media\n");
+    fprintf(stderr, "[havoc::linux_hdr] rendering stopped; stopping media\n");
     const char *stop[] = {"stop", NULL};
     mpv_command_async(p->mpv, 0, stop);
     return G_SOURCE_REMOVE;
 }
 
-/* Do not free the borrowed mpv core, destroy Harbor's window, disconnect GDK,
+/* Do not free the borrowed mpv core, destroy Havoc Cine's window, disconnect GDK,
  * or terminate the app on a lost context. Retain ownership on detach failure. */
 static bool release_native(Probe *p) {
     if (p->timer) {
@@ -84,11 +84,11 @@ static bool release_native(Probe *p) {
 
 /* ABI 1: attach returns an owned token, or NULL without a live renderer.
  * A failed detach leaves the token valid for a retry. */
-__attribute__((visibility("default"))) unsigned harbor_hdr_abi(void) { return 1; }
+__attribute__((visibility("default"))) unsigned havoc_hdr_abi(void) { return 1; }
 
 /* Non-mutating capability check: no subsurface, EGL context, or MPV session.
  * Actual framebuffer validation still happens during attach. */
-__attribute__((visibility("default"))) int harbor_hdr_supported(GtkWidget *window) {
+__attribute__((visibility("default"))) int havoc_hdr_supported(GtkWidget *window) {
     if (!GTK_IS_WINDOW(window) ||
         !GDK_IS_WAYLAND_DISPLAY(gtk_widget_get_display(window)) ||
         !gtk_widget_get_visual(window) ||
@@ -102,7 +102,7 @@ __attribute__((visibility("default"))) int harbor_hdr_supported(GtkWidget *windo
     return ok;
 }
 
-__attribute__((visibility("default"))) int harbor_hdr_detach(void *token) {
+__attribute__((visibility("default"))) int havoc_hdr_detach(void *token) {
     if (!token) return 1;
     Embedded *e = token;
     if (!release_native(&e->p)) return 0;
@@ -118,14 +118,14 @@ __attribute__((visibility("default"))) int harbor_hdr_detach(void *token) {
     return 1;
 }
 
-__attribute__((visibility("default"))) void *harbor_hdr_attach(
+__attribute__((visibility("default"))) void *havoc_hdr_attach(
     GtkWidget *window, GtkWidget *web, mpv_handle *mpv) {
     if (!GTK_IS_WINDOW(window) || !WEBKIT_IS_WEB_VIEW(web) || !mpv ||
         !gtk_widget_get_realized(window) ||
         !GDK_IS_WAYLAND_DISPLAY(gtk_widget_get_display(window)) ||
         gdk_visual_get_depth(gtk_widget_get_visual(window)) != 32 ||
         mpv_client_api_version() < MPV_MAKE_VERSION(2, 7)) {
-        fprintf(stderr, "[harbor::linux_hdr] needs realized RGBA Wayland window and libmpv 2.7+\n");
+        fprintf(stderr, "[havoc::linux_hdr] needs realized RGBA Wayland window and libmpv 2.7+\n");
         return NULL;
     }
     Embedded *e = g_new0(Embedded, 1);
@@ -150,8 +150,8 @@ __attribute__((visibility("default"))) void *harbor_hdr_attach(
     };
     for (size_t i = 0; i < G_N_ELEMENTS(options); ++i) {
         if (mpv_set_property_string(mpv, options[i][0], options[i][1]) < 0) {
-            fprintf(stderr, "[harbor::linux_hdr] required option rejected: %s\n", options[i][0]);
-            harbor_hdr_detach(e);
+            fprintf(stderr, "[havoc::linux_hdr] required option rejected: %s\n", options[i][0]);
+            havoc_hdr_detach(e);
             return NULL;
         }
     }
@@ -162,7 +162,7 @@ __attribute__((visibility("default"))) void *harbor_hdr_attach(
     bool ok = setup_wayland(p) && setup_egl(p) && setup_render(p);
     restore_context(api, display, context, draw, read, p->egl);
     if (!ok) {
-        harbor_hdr_detach(e);
+        havoc_hdr_detach(e);
         return NULL;
     }
     GdkRGBA transparent = {0, 0, 0, 0};
@@ -173,6 +173,6 @@ __attribute__((visibility("default"))) void *harbor_hdr_attach(
     e->map_id = g_signal_connect(window, "map-event", G_CALLBACK(remap), e);
     gtk_widget_queue_draw(window);
     p->timer = g_timeout_add(8, embedded_tick, e);
-    fprintf(stderr, "[harbor::linux_hdr] embedded PQ/BT.2020 gpu-next attached\n");
+    fprintf(stderr, "[havoc::linux_hdr] embedded PQ/BT.2020 gpu-next attached\n");
     return e;
 }

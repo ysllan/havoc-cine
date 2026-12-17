@@ -2,7 +2,7 @@ use super::*;
 use processes::{Process, Sample};
 
 fn folder() -> PathBuf {
-    let root = std::env::var_os("HARBOR_SESSION_TEST_ROOT")
+    let root = std::env::var_os("HAVOC_SESSION_TEST_ROOT")
         .map(PathBuf::from)
         .unwrap_or_else(std::env::temp_dir)
         .join(uuid::Uuid::new_v4().to_string());

@@ -79,7 +79,7 @@ const SVG_RAW = import.meta.glob(["../../assets/nav-icons/*.svg", "../../assets/
 const LOTTIE_NAV = import.meta.glob("../../assets/lottie/nav/*.json") as LazyGlob;
 const LOTTIE_MAIN = import.meta.glob("../../assets/lottie/*.json") as LazyGlob;
 const LOTTIE_APP: LazyGlob = {
-  "../../assets/harbor-lottie.json": () => import("../../assets/harbor-lottie.json"),
+  "../../assets/havoc-lottie.json": () => import("../../assets/havoc-lottie.json"),
   "../../../installer/ui/assets/boot-box.json": () =>
     import("../../../installer/ui/assets/boot-box.json"),
 };
@@ -100,7 +100,7 @@ const NAMES: Record<string, string> = {
   "addons-boat-dark": "Addons boat (dark)",
   "addons-boat-white": "Addons boat (light)",
   "install-boat-white": "Install boat",
-  "harbor-loader": "Harbor loader",
+  "havoc-loader": "Havoc Cine loader",
   "flame-streak": "Flame streak",
   "voyage-boat": "Voyage boat",
   "mark-unwatched": "Mark unwatched",
@@ -476,9 +476,9 @@ export function IconsPanel() {
       </Section>
 
       <Section
-        title={t("Harbor and the installer")}
+        title={t("Havoc Cine and the installer")}
         subtitle={t(
-          "The Big Picture opener and the boat that builds itself while Harbor installs.",
+          "The Big Picture opener and the boat that builds itself while Havoc Cine installs.",
         )}
       >
         <AnimationSet glob={LOTTIE_APP} download={download} />

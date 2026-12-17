@@ -164,7 +164,7 @@ test("catalog artwork checks the caller's film or series kind on cache load and 
   const catalog = load(
     "src/lib/providers/anime-hero-art-static.ts",
     {
-      "@/lib/config/endpoints": { HARBOR_API_BASE: "https://fixture.invalid" },
+      "@/lib/config/endpoints": { HAVOC_API_BASE: "https://fixture.invalid" },
       "@/lib/safe-fetch": { safeFetch: async () => ({ ok: true, json: async () => updated }) },
       "./anime-hero-art-cache": {
         readHeroArtCache: async () => ({
@@ -335,7 +335,7 @@ test("TVDB proxy caches share requests, isolate order types, expire, and retry f
     "src/lib/providers/tvdb-proxy.ts",
     {
       "@/lib/cache": cache,
-      "@/lib/config/endpoints": { HARBOR_TVDB_BASE: "https://fixture.invalid" },
+      "@/lib/config/endpoints": { HAVOC_TVDB_BASE: "https://fixture.invalid" },
       "./anime-mapping": { kitsuToTvdb: async () => 100 },
       "@/lib/safe-fetch": {
         safeFetch: async () => {
@@ -398,8 +398,8 @@ function detailFixture(options = {}) {
     },
   ];
   const f = load("src/lib/providers/anime-detail.ts", {
-    "@/lib/providers/harbor-imdb": {
-      harborImdbEpisodes: async () => {
+    "@/lib/providers/havoc-imdb": {
+      havocImdbEpisodes: async () => {
         ratingLoads++;
         return new Map([["2:1", 8.2]]);
       },
@@ -655,7 +655,7 @@ test("public poster requests opt into the native persistent cache and clearing r
   const first = imageFixture(disk, invoke, () => 1000);
   first.render("https://artworks.thetvdb.com/season.jpg");
   await tick();
-  const fetchCall = calls.find((call) => call.name === "harbor_fetch");
+  const fetchCall = calls.find((call) => call.name === "havoc_fetch");
   assert.equal(fetchCall.args.args.cacheImage, true);
   assert.equal(fetchCall.args.args.maxResponseBytes, 32 * 1024 * 1024);
   assert.equal(disk.size, 1, "new images are stored by the native cache");
@@ -701,7 +701,7 @@ test("a newly cached poster uses the asset path and skips unrelated legacy blob 
   await tick();
   assert.equal(f.render(url), "asset:C:\\cache\\new.jpg");
   assert.deepEqual(f.reads, []);
-  assert.equal(calls.find((call) => call.name === "harbor_fetch").args.args.returnImageAsset, true);
+  assert.equal(calls.find((call) => call.name === "havoc_fetch").args.args.returnImageAsset, true);
 });
 
 test("unavailable poster storage falls back to fetching the image", async () => {

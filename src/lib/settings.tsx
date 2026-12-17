@@ -78,11 +78,11 @@ const Ctx = createContext<SettingsValue | null>(null);
 export function SettingsProvider({
   children,
   syncTorrentEnginePolicy = false,
-  preserveStoredHarborCursor = false,
+  preserveStoredHavocCursor = false,
 }: {
   children: ReactNode;
   syncTorrentEnginePolicy?: boolean;
-  preserveStoredHarborCursor?: boolean;
+  preserveStoredHavocCursor?: boolean;
 }) {
   const sourceRef = useRef({ profileId: "default", linked: true });
   const [settings, setSettings] = useState<Settings>(() => {
@@ -192,7 +192,7 @@ export function SettingsProvider({
   }, [settingsReady, settings.playbackCacheDir, legacyCleanupBlocked]);
 
   useEffect(() => {
-    setSettings((s) => (isRemovedBuiltinAvatar(s.harborAvatar) ? { ...s, harborAvatar: null } : s));
+    setSettings((s) => (isRemovedBuiltinAvatar(s.havocAvatar) ? { ...s, havocAvatar: null } : s));
   }, []);
 
   useEffect(() => {
@@ -261,21 +261,21 @@ export function SettingsProvider({
       const { profileId, linked } = sourceRef.current;
       // Playback companions can save their own settings after the main window changes its cursor.
       let snapshot = settings;
-      if (preserveStoredHarborCursor) {
-        const { harborCursor, harborCursorScale } = loadEffective(profileId, linked);
-        snapshot = { ...settings, harborCursor, harborCursorScale };
+      if (preserveStoredHavocCursor) {
+        const { havocCursor, havocCursorScale } = loadEffective(profileId, linked);
+        snapshot = { ...settings, havocCursor, havocCursorScale };
       }
       const json = persistEffective(snapshot, profileId, linked);
       void writeSettingsFile(json);
     } catch (e) {
       if (e instanceof DOMException && (e.name === "QuotaExceededError" || e.code === 22)) {
         console.warn("[settings] localStorage quota exceeded, dropping avatar");
-        if (settings.harborAvatar != null) {
-          setSettings((s) => ({ ...s, harborAvatar: null }));
+        if (settings.havocAvatar != null) {
+          setSettings((s) => ({ ...s, havocAvatar: null }));
         }
       }
     }
-  }, [preserveStoredHarborCursor, settings, settingsReady, secretsEpoch]);
+  }, [preserveStoredHavocCursor, settings, settingsReady, secretsEpoch]);
 
   // Apply the saved frame rate once per launch on Linux, so a vpy written by an
   // older choice matches the setting. Never launches SVP; failures stay silent.
@@ -376,11 +376,11 @@ export function SettingsProvider({
   useEffect(() => {
     if (typeof document === "undefined" || !("fonts" in document)) return;
     const fonts = settings.customFonts ?? [];
-    const desiredFamilies = new Set(fonts.map((f) => `harbor-font-${f.id}`));
+    const desiredFamilies = new Set(fonts.map((f) => `havoc-font-${f.id}`));
     let cancelled = false;
     void (async () => {
       for (const f of fonts) {
-        const family = `harbor-font-${f.id}`;
+        const family = `havoc-font-${f.id}`;
         let exists = false;
         document.fonts.forEach((ff) => {
           if (ff.family === family) exists = true;
@@ -401,7 +401,7 @@ export function SettingsProvider({
       cancelled = true;
       const toRemove: FontFace[] = [];
       document.fonts.forEach((ff) => {
-        if (ff.family.startsWith("harbor-font-") && !desiredFamilies.has(ff.family)) {
+        if (ff.family.startsWith("havoc-font-") && !desiredFamilies.has(ff.family)) {
           toRemove.push(ff);
         }
       });
@@ -486,11 +486,11 @@ export function SettingsProvider({
   ]);
 
   useEffect(() => {
-    window.__harborStremioDeeplink = settings.stremioDeeplinkInstall;
+    window.__havocStremioDeeplink = settings.stremioDeeplinkInstall;
     if (!("__TAURI_INTERNALS__" in window)) return;
     void import("@tauri-apps/api/core").then(({ invoke }) => {
       void invoke("deeplink_set_stremio", { enabled: settings.stremioDeeplinkInstall }).catch((e) =>
-        console.warn("[harbor] deeplink_set_stremio failed", e),
+        console.warn("[havoc] deeplink_set_stremio failed", e),
       );
     });
   }, [settings.stremioDeeplinkInstall]);
@@ -500,7 +500,7 @@ export function SettingsProvider({
     void import("@tauri-apps/api/window").then(({ getCurrentWindow }) => {
       getCurrentWindow()
         .setDecorations(settings.useNativeTitleBar)
-        .catch((e) => console.warn("[harbor] setDecorations failed", e));
+        .catch((e) => console.warn("[havoc] setDecorations failed", e));
     });
   }, [settings.useNativeTitleBar]);
 
@@ -524,7 +524,7 @@ export function SettingsProvider({
         .then(() => {
           if (!cancelled) setTrayPrefsReady(true);
         })
-        .catch((e) => console.warn("[harbor] tray_set_prefs failed", e));
+        .catch((e) => console.warn("[havoc] tray_set_prefs failed", e));
     });
     return () => {
       cancelled = true;
@@ -552,7 +552,7 @@ export function SettingsProvider({
         alwaysOnTop?: boolean;
         pauseMinimized?: boolean;
         pauseUnfocused?: boolean;
-      }>("harbor://tray-prefs", (e) => {
+      }>("havoc://tray-prefs", (e) => {
         // The tray only sends the item that was toggled; absent fields keep
         // whatever the user has in Settings.
         const p = e.payload ?? {};
@@ -564,13 +564,13 @@ export function SettingsProvider({
           pauseUnfocused: p.pauseUnfocused ?? s.pauseUnfocused,
         }));
       }).then(track);
-      const cycle = listen("harbor://cycle-theme", () => {
+      const cycle = listen("havoc://cycle-theme", () => {
         setSettings((s) => ({
           ...s,
           theme: { ...s.theme, preset: nextColorTheme(s.theme.preset) },
         }));
       }).then(track);
-      const theme = listen<string>("harbor://set-theme", (e) => {
+      const theme = listen<string>("havoc://set-theme", (e) => {
         const id = e.payload;
         if (
           !id ||
@@ -583,7 +583,7 @@ export function SettingsProvider({
         .then(() => {
           if (!cancelled) setTrayListenersReady(true);
         })
-        .catch((error) => console.warn("[harbor] tray listeners failed", error));
+        .catch((error) => console.warn("[havoc] tray listeners failed", error));
     });
     return () => {
       cancelled = true;
@@ -650,8 +650,8 @@ export function SettingsProvider({
 
   useEffect(() => {
     try {
-      if (localStorage.getItem("harbor.migrate.tvdbpanel.v1")) return;
-      localStorage.setItem("harbor.migrate.tvdbpanel.v1", "1");
+      if (localStorage.getItem("havoc.migrate.tvdbpanel.v1")) return;
+      localStorage.setItem("havoc.migrate.tvdbpanel.v1", "1");
       if (!settingsRef.current.tvdbOrderPanel) {
         update({ tvdbOrderPanel: true, episodeOrderProvider: "tvdb" });
       }
@@ -716,8 +716,8 @@ export function SettingsProvider({
         );
       }
     };
-    window.addEventListener("harbor:account-provider-changed", onProviderChange);
-    return () => window.removeEventListener("harbor:account-provider-changed", onProviderChange);
+    window.addEventListener("havoc:account-provider-changed", onProviderChange);
+    return () => window.removeEventListener("havoc:account-provider-changed", onProviderChange);
   }, []);
 
   const setSettingsLinked = useCallback(

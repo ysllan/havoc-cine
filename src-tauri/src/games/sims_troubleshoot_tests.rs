@@ -202,7 +202,7 @@ fn starting_review_cancels_without_changes_and_creates_a_real_save_checkpoint_on
     assert_eq!(review.changes.len(), 3);
     assert_eq!(snapshot(f.path()).unwrap().0, before);
     sims_reviews::discard("test-proof", &review.token);
-    assert!(!f.0.join("HarborSimsSaves").exists());
+    assert!(!f.0.join("HavocSimsSaves").exists());
     let review =
         sims_reviews::review("test-proof".into(), f.path().into(), action, vec![]).unwrap();
     let result = sims_reviews::apply("test-proof".into(), review.token).unwrap();
@@ -222,13 +222,13 @@ fn starting_review_cancels_without_changes_and_creates_a_real_save_checkpoint_on
 #[test]
 #[ignore = "Owned worker for guided-test journal boundaries"]
 fn interruption_worker() {
-    let root = std::env::var("HARBOR_TEST_ROOT").unwrap();
+    let root = std::env::var("HAVOC_TEST_ROOT").unwrap();
     let store = Store::connect(&root).unwrap();
-    if std::env::var("HARBOR_TEST_RECOVER").ok().as_deref() == Some("1") {
+    if std::env::var("HAVOC_TEST_RECOVER").ok().as_deref() == Some("1") {
         store.recover().unwrap();
     } else {
         let action: Action =
-            serde_json::from_str(&std::env::var("HARBOR_TEST_ACTION").unwrap()).unwrap();
+            serde_json::from_str(&std::env::var("HAVOC_TEST_ACTION").unwrap()).unwrap();
         store.apply(trouble::plan(&root, action).unwrap()).unwrap();
     }
     panic!("Checkpoint not reached");
@@ -252,11 +252,11 @@ fn interrupt(f: &Fixture, action: &Action, phase: &str, recover: bool) {
     );
     let mut cmd = Command::new(std::env::current_exe().unwrap());
     cmd.args(["--exact", &worker, "--ignored", "--nocapture"])
-        .env("HARBOR_TEST_ROOT", f.path())
-        .env("HARBOR_TEST_ACTION", serde_json::to_string(action).unwrap())
-        .env("HARBOR_TEST_RECOVER", if recover { "1" } else { "0" })
-        .env("HARBOR_SAVE_INTERRUPT_PHASE", phase)
-        .env("HARBOR_SAVE_INTERRUPT_MARKER", &marker)
+        .env("HAVOC_TEST_ROOT", f.path())
+        .env("HAVOC_TEST_ACTION", serde_json::to_string(action).unwrap())
+        .env("HAVOC_TEST_RECOVER", if recover { "1" } else { "0" })
+        .env("HAVOC_SAVE_INTERRUPT_PHASE", phase)
+        .env("HAVOC_SAVE_INTERRUPT_MARKER", &marker)
         .stdout(Stdio::null())
         .stderr(Stdio::inherit());
     #[cfg(windows)]

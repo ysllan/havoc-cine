@@ -1,7 +1,7 @@
 import { activeProfileId } from "@/lib/active-profile-id";
 import type { PmdbTarget } from "./types";
 
-const KEY = "harbor.publicmetadb.pendingresume.v1";
+const KEY = "havoc.publicmetadb.pendingresume.v1";
 const MAX = 20;
 const TTL_MS = 7 * 24 * 60 * 60 * 1000;
 

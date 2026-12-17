@@ -49,7 +49,7 @@ export function TvPanel() {
   return (
     <>
       <TvStatusHeader />
-      <div key={tab} className="harbor-cascade flex flex-col gap-10">
+      <div key={tab} className="havoc-cascade flex flex-col gap-10">
         {tab === "devices" && (
           <>
             <TvDevicesSection />

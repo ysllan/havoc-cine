@@ -2,7 +2,7 @@ import type { EBook } from "./api";
 import { setItemWithRecovery } from "@/lib/storage-recovery";
 
 /** User edits are separate from the original EPUB/PDF and external metadata caches. */
-const KEY = "harbor.ebook.local-details.v1";
+const KEY = "havoc.ebook.local-details.v1";
 
 export type LocalEBookDetails = {
   title: string;
@@ -59,8 +59,8 @@ export function applyLocalEBookDetails<T extends EBook>(ebook: T): T {
 
 function notify(): void {
   if (typeof window === "undefined") return;
-  window.dispatchEvent(new Event("harbor:ebook-local-details"));
-  window.dispatchEvent(new Event("harbor:ebook-library"));
+  window.dispatchEvent(new Event("havoc:ebook-local-details"));
+  window.dispatchEvent(new Event("havoc:ebook-library"));
 }
 
 export function saveLocalEBookDetails(ebook: EBook, details: LocalEBookDetails): void {

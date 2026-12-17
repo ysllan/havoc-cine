@@ -22,7 +22,7 @@ const source = (entries: SourceRelease[], extra: Partial<GameSource> = {}): Game
   id: "a",
   name: "Source",
   url: "https://example.org/catalog",
-  format: "harbor",
+  format: "havoc",
   entries,
   enabled: true,
   checkedAt: now,

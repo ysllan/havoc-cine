@@ -5,7 +5,7 @@ export default {
   "artwork.loadingHint": "Wird auf Verbindungs- und Ladebildschirmen verwendet.",
   "artwork.launch": "Startlogo",
   "artwork.launchHint": "Wird beim Öffnen von HAVOC CINE angezeigt, auch in Big Picture.",
-  "artwork.original": "Harbor-Original",
+  "artwork.original": "Havoc Cine-Original",
   "artwork.choose": "Datei auswählen",
   "artwork.saving": "Wird gespeichert…",
   "artwork.reset": "Zurücksetzen",

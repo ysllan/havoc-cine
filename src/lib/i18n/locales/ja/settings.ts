@@ -2,15 +2,15 @@ const settings: Record<string, string> = {
   "Smooth scrolling": "スムーズスクロール",
   "Eases mouse-wheel scrolling instead of jumping line by line. Turn off if you prefer an instant response or notice any lag.":
     "マウスホイールで1行ずつ飛ぶのではなく、滑らかにスクロールします。即時に反応させたい場合や遅延が気になる場合はオフにしてください。",
-  "Sign in to Harbor": "HAVOC CINEにサインイン",
-  "Create Harbor account": "HAVOC CINEアカウントを作成",
+  "Sign in to Havoc Cine": "HAVOC CINEにサインイン",
+  "Create Havoc Cine account": "HAVOC CINEアカウントを作成",
   "Claim your handle": "ハンドルネームを取得",
   "Reset password (recovery key)": "パスワードをリセット（リカバリーキー）",
-  "Sign out of Harbor account": "HAVOC CINEアカウントからサインアウト",
+  "Sign out of Havoc Cine account": "HAVOC CINEアカウントからサインアウト",
   "Verified status": "認証ステータス",
   "Settings for this profile (shared or independent)": "このプロフィールの設定（共有または個別）",
   "PIN-locked profiles": "PINロック付きプロフィール",
-  "Home style (Harbor curated / Classic Stremio)":
+  "Home style (Havoc Cine curated / Classic Stremio)":
     "ホームのスタイル（HAVOC CINEセレクション / クラシックStremio）",
   "When the latest episode ends (Hide / Timer)": "最新エピソードの終了時（非表示 / タイマー）",
   "Remove shows once you're caught up": "最新話まで視聴した作品を削除",
@@ -100,7 +100,7 @@ const settings: Record<string, string> = {
     "スライドをしばらく表示すると、注目作品の予告編がバックグラウンドでミュート再生されます。通信量が増加します。",
   "After the current show's episodes, Next flows into your queue. Off keeps Next/Previous within the current show only.":
     "現在の番組のエピソードが終わると、「次へ」でキューに進みます。オフにすると、「次へ」/「前へ」は現在の番組内でのみ移動します。",
-  "After you pick a source, show a subtitle picker so you can set the exact track and language before the video starts. Off by default, Harbor keeps picking one for you automatically.":
+  "After you pick a source, show a subtitle picker so you can set the exact track and language before the video starts. Off by default, Havoc Cine keeps picking one for you automatically.":
     "ソースを選んだ後、動画の再生前に字幕選択を表示し、トラックと言語を指定できます。デフォルトではオフで、HAVOC CINEが自動的に選択します。",
   Aired: "放送順",
   "All badges back to default": "すべてのバッジをデフォルトに戻しました",
@@ -160,7 +160,7 @@ const settings: Record<string, string> = {
   "Episode 2": "エピソード2",
   "Episode 3": "エピソード3",
   "Episode 4": "エピソード4",
-  "Every format badge Harbor can show on streams. Click one to swap its art, hide it, or reset it. Changes apply everywhere badges appear.":
+  "Every format badge Havoc Cine can show on streams. Click one to swap its art, hide it, or reset it. Changes apply everywhere badges appear.":
     "HAVOC CINEがストリームに表示できるすべての形式バッジです。クリックすると、画像の変更、非表示、リセットができます。変更はバッジが表示されるすべての場所に適用されます。",
   "Export artwork": "アートワークをエクスポート",
   "Export my setup": "設定をエクスポート",
@@ -185,7 +185,7 @@ const settings: Record<string, string> = {
   "Groq API key (gsk-...)": "Groq APIキー（gsk-...）",
   "Group Refresh on the left beside Back instead of the far right of the header.":
     "「更新」をヘッダー右端ではなく、左側の「戻る」の横に配置します。",
-  "Harbor will not start the P2P engine, contact trackers, or run DHT. Use this if you only want debrid and direct links. Turn off to re-enable P2P streaming.":
+  "Havoc Cine will not start the P2P engine, contact trackers, or run DHT. Use this if you only want debrid and direct links. Turn off to re-enable P2P streaming.":
     "HAVOC CINEはP2Pエンジンを起動せず、トラッカーへの接続やDHTの実行も行いません。デブリッドと直接リンクだけを使う場合に有効にしてください。オフにするとP2Pストリーミングが再び有効になります。",
   "Hide badge": "バッジを非表示",
   "Hide manga": "マンガを非表示",
@@ -212,7 +212,7 @@ const settings: Record<string, string> = {
   Logo: "ロゴ",
   "Logo & app icon": "ロゴとアプリアイコン",
   MB: "MB",
-  "Make Harbor yours: swap the sidebar logo and the window/taskbar icon.":
+  "Make Havoc Cine yours: swap the sidebar logo and the window/taskbar icon.":
     "HAVOC CINEを自分好みに。サイドバーのロゴとウィンドウ／タスクバーのアイコンを変更できます。",
   "Make your own": "自作する",
   "Max scores per card": "カードごとの評価数上限",
@@ -223,7 +223,7 @@ const settings: Record<string, string> = {
     "テレビのリモコンのように、キーボードでフォーカスを移動します。",
   NEW: "新着",
   "Name (e.g. REMUX)": "名前（例: REMUX）",
-  "Native to Harbor. No RPDB or ratings addon needed.":
+  "Native to Havoc Cine. No RPDB or ratings addon needed.":
     "HAVOC CINEの標準機能です。RPDBや評価アドオンは不要です。",
   "No badges match this title.": "このタイトルに一致するバッジはありません。",
   "No custom rules yet. Add one below, or install a pack to bring some in.":
@@ -232,14 +232,14 @@ const settings: Record<string, string> = {
     "問題は見つかりませんでした。アニメライブラリは正常です。",
   "No rules match your search.": "検索に一致するルールはありません。",
   "Nothing usable in that file": "このファイルには使用できるデータがありません",
-  "One-click community packs. Rulesets bring full badge sets with their own matching; art remaps only swap the pictures on Harbor's built-in badges. Anything shared as a badges.json link on the Nuvio Discord or Reddit imports here too.":
+  "One-click community packs. Rulesets bring full badge sets with their own matching; art remaps only swap the pictures on Havoc Cine's built-in badges. Anything shared as a badges.json link on the Nuvio Discord or Reddit imports here too.":
     "ワンクリックで使えるコミュニティパックです。ルールセットでは、独自の一致条件を持つ完全なバッジセットを追加できます。アートのリマップでは、HAVOC CINE内蔵バッジの画像だけを差し替えます。Nuvio DiscordやRedditでbadges.jsonのリンクとして共有されたものも、ここからインポートできます。",
   "Optional overlays that appear over the video.": "映像の上に表示できる追加オーバーレイです。",
   "Or just zip up images": "または画像をzipにまとめるだけ",
   "Or try one of ours": "または公式パックを試す",
   "Packs & import": "パックとインポート",
   "Paste an image URL (png, webp, svg)": "画像URLを貼り付け（png、webp、svg）",
-  "Pick a source once and Harbor keeps playing the rest of that season from the same release, no re-picking. Works best with a debrid season pack. For anime it locks the whole series to that release.":
+  "Pick a source once and Havoc Cine keeps playing the rest of that season from the same release, no re-picking. Works best with a debrid season pack. For anime it locks the whole series to that release.":
     "ソースを一度選ぶと、同じシーズンの残りも同じリリースから再生され、選び直す必要はありません。debridのシーズンパックで最適に動作します。アニメではシリーズ全体がそのリリースに固定されます。",
   "Play a short sound when changing the player volume. Off by default.":
     "プレイヤーの音量変更時に短い音を鳴らします。初期設定ではオフです。",
@@ -274,7 +274,7 @@ const settings: Record<string, string> = {
   "Score badges on cards": "カードに評価バッジを表示",
   "Score position": "評価の位置",
   "Search rules by name or pattern…": "名前またはパターンでルールを検索…",
-  "Serves this exact install of Harbor as a web app on your network. Open it on a phone, laptop, or TV browser, sign in there, and it streams through this computer. You can also use the phone remote to control playback and cast to another device on this machine.":
+  "Serves this exact install of Havoc Cine as a web app on your network. Open it on a phone, laptop, or TV browser, sign in there, and it streams through this computer. You can also use the phone remote to control playback and cast to another device on this machine.":
     "このHAVOC CINEを、ネットワーク上でWebアプリとしてそのまま公開します。スマートフォン、ノートPC、テレビのブラウザで開いてログインすると、このコンピューター経由でストリーミングできます。スマートフォンのリモコンで再生を操作したり、このマシン上の別のデバイスにキャストしたりすることもできます。",
   "Set active": "有効にする",
   "Settings for this profile": "このプロフィールの設定",
@@ -325,7 +325,7 @@ const settings: Record<string, string> = {
     "各行やグリッドのポスターカードに表示される小さなスコアバッジです。",
   "The ratings row on a title's detail page, next to runtime and genre.":
     "作品の詳細ページで、再生時間やジャンルの横に表示される評価欄です。",
-  "The resolution Harbor downloads for each image when you export a title's metadata next to the file on disk.":
+  "The resolution Havoc Cine downloads for each image when you export a title's metadata next to the file on disk.":
     "作品のメタデータをディスク上のファイルの横に書き出す際、HAVOC CINEが各画像をダウンロードする解像度です。",
   "The window and taskbar icon updates right away. The installed shortcut refreshes on the next update.":
     "ウィンドウとタスクバーのアイコンはすぐに更新されます。インストール済みのショートカットは次回のアップデート時に更新されます。",
@@ -341,7 +341,7 @@ const settings: Record<string, string> = {
     "オフにすると、再生中の同期バッジが非表示になります。",
   "Type what you want in plain language and let a model find it. Bring your own API key.":
     "探したいものを普段の言葉で入力すると、モデルが検索します。ご自身のAPIキーが必要です。",
-  "Updating separated settings per profile, which may have reset your theme and keys. Harbor still has your old setup saved. Bring it back on this profile, then reload.":
+  "Updating separated settings per profile, which may have reset your theme and keys. Havoc Cine still has your old setup saved. Bring it back on this profile, then reload.":
     "アップデートにより設定がプロフィールごとに分けられたため、テーマやキーがリセットされた可能性があります。以前の設定はHAVOC CINEに保存されています。このプロフィールに復元してから、再読み込みしてください。",
   Upload: "アップロード",
   "Upload image": "画像をアップロード",
@@ -350,7 +350,7 @@ const settings: Record<string, string> = {
     "矢印キーとSelect/Spaceでプレイヤーの操作項目間を移動します。オフにすると、矢印キーはシーク、Spaceは再生と一時停止に使用されます。",
   "Use in Nuvio": "Nuvioで使用",
   "Use live web context": "最新のWeb情報を使用",
-  "Use the arrow keys and Enter to move focus through Harbor. Turn this off to keep arrow keys free and disable focus navigation everywhere.":
+  "Use the arrow keys and Enter to move focus through Havoc Cine. Turn this off to keep arrow keys free and disable focus navigation everywhere.":
     "矢印キーとEnterでHAVOC CINE内のフォーカスを移動します。オフにすると矢印キーが解放され、すべてのフォーカスナビゲーションが無効になります。",
   "Use your own image as the app icon": "自分の画像をアプリアイコンに使用",
   "Watchlist bookmark": "ウォッチリストのブックマーク",
@@ -373,7 +373,7 @@ const settings: Record<string, string> = {
   "jina_...": "jina_...",
   skipped: "スキップ",
   "{a} badges remapped, {b} rules added": "{a}個のバッジを再割り当て、{b}件のルールを追加",
-  "{n} Harbor icons": "HAVOC CINEアイコン {n}個",
+  "{n} Havoc Cine icons": "HAVOC CINEアイコン {n}個",
   "{n} badges customized": "{n}個のバッジをカスタマイズ済み",
   "{n} enabled": "{n}個が有効",
   "{n} rules · {m} on": "ルール {n}件 · 有効 {m}件",
@@ -394,7 +394,7 @@ const settings: Record<string, string> = {
   "Region & language": "地域と言語",
   "English (default)": "英語（デフォルト）",
   "Apply {language}": "{language}を適用",
-  "Switch Harbor to {language}?": "HAVOC CINEを{language}に切り替えますか？",
+  "Switch Havoc Cine to {language}?": "HAVOC CINEを{language}に切り替えますか？",
   "Just change region": "地域だけ変更",
   "Translate titles": "タイトルを翻訳",
   "If disabled, titles remain in their original language.":
@@ -409,7 +409,7 @@ const settings: Record<string, string> = {
     "カスタムポスターサービスが有効なため、ポスターの翻訳は無効です。",
   "Metadata providers": "メタデータプロバイダー",
   "Content filters": "コンテンツフィルター",
-  "Sets the language of Harbor's own interface: menus, buttons, and labels. Arabic switches the layout to right to left. This is separate from subtitle and metadata languages below.":
+  "Sets the language of Havoc Cine's own interface: menus, buttons, and labels. Arabic switches the layout to right to left. This is separate from subtitle and metadata languages below.":
     "HAVOC CINE自体のインターフェース（メニュー、ボタン、ラベル）の言語を設定します。アラビア語ではレイアウトが右から左に切り替わります。以下の字幕やメタデータの言語とは別の設定です。",
   "Switch the menus and buttons to your language. Arabic flips the layout to right to left.":
     "メニューとボタンを選択した言語に切り替えます。アラビア語ではレイアウトが右から左に切り替わります。",
@@ -417,12 +417,12 @@ const settings: Record<string, string> = {
     "インターフェース、メタデータ、字幕、音声の言語を同じ言語に設定します。",
   "Titles, overviews, and taglines from TMDB display in this language when a translation exists. Needs a TMDB key.":
     "翻訳がある場合、TMDBのタイトル、あらすじ、キャッチコピーをこの言語で表示します。TMDBキーが必要です。",
-  "Used for streaming availability and the Now Playing release window. Pick a country and Harbor can match the interface, metadata, and subtitle languages to it.":
+  "Used for streaming availability and the Now Playing release window. Pick a country and Havoc Cine can match the interface, metadata, and subtitle languages to it.":
     "配信状況と「上映中」の公開期間に使用します。国を選ぶと、HAVOC CINEのインターフェース、メタデータ、字幕の言語をその国に合わせられます。",
-  "A free TMDB key is highly recommended. It unlocks the full Harbor experience. The rest are optional, and Cinemeta works out of the box without any.":
+  "A free TMDB key is highly recommended. It unlocks the full Havoc Cine experience. The rest are optional, and Cinemeta works out of the box without any.":
     "無料のTMDBキーを強くおすすめします。HAVOC CINEの全機能を利用できるようになります。その他は任意で、Cinemetaはキーなしですぐに使えます。",
-  "TMDB asks for an app URL when you create the key. Put any URL at all, like https://harbor.app. The only thing you need back is the API key.":
-    "キーの作成時にTMDBからアプリのURLを求められます。https://harbor.app など、任意のURLを入力してください。必要なのは発行されるAPIキーだけです。",
+  "TMDB asks for an app URL when you create the key. Put any URL at all, like https://havoc.app. The only thing you need back is the API key.":
+    "キーの作成時にTMDBからアプリのURLを求められます。https://havoc.app など、任意のURLを入力してください。必要なのは発行されるAPIキーだけです。",
   "RPDB already paints scores onto the poster. Toggle to override.":
     "RPDBではすでにポスターに評価が表示されます。上書きするにはオンにしてください。",
   "MyAnimeList scores for anime titles. RPDB doesn't cover anime, so this stays optional.":
@@ -471,7 +471,7 @@ const settings: Record<string, string> = {
     "ホームの「視聴を続ける」行からアニメを非表示にします。「アニメ」タブ内の「視聴を続ける」には引き続き表示されます。",
   "Keep anime in the Anime room only": "アニメは「アニメ」内にのみ表示",
   "Start with subtitles off": "字幕をオフで再生開始",
-  "Harbor still finds and loads subtitles so they're one click away in the player, it just won't turn them on automatically.":
+  "Havoc Cine still finds and loads subtitles so they're one click away in the player, it just won't turn them on automatically.":
     "HAVOC CINEは引き続き字幕を検索して読み込むため、プレイヤーでワンクリックで選べます。ただし、自動ではオンにしません。",
   "Prefer embedded subtitles": "埋め込み字幕を優先",
   "When the file ships its own subtitle track, keep it selected instead of switching to a downloaded one. Embedded tracks are usually the best synced.":
@@ -487,23 +487,23 @@ const settings: Record<string, string> = {
     "優先言語が検出されないストリームを非表示にします。複数音声のリリースは一致と見なされます。",
   "Streams in these languages rank first. Toggle below to drop everything else.":
     "これらの言語のストリームを優先表示します。以下をオンにすると、それ以外はすべて除外されます。",
-  "When playback starts, Harbor automatically finds and loads a subtitle in one of these languages, so you never have to search by hand. The first available match wins, so put your main language first.":
+  "When playback starts, Havoc Cine automatically finds and loads a subtitle in one of these languages, so you never have to search by hand. The first available match wins, so put your main language first.":
     "再生開始時に、HAVOC CINEがこれらの言語のいずれかの字幕を自動で検索して読み込むため、手動で探す必要はありません。最初に見つかった字幕が選ばれるので、メインの言語を先頭にしてください。",
   "Never auto-select tracks containing": "次を含むトラックを自動選択しない",
   "commentary, descriptive": "コメンタリー、音声解説",
   "Comma-separated words. Audio or subtitle tracks whose name matches any of these are skipped during automatic selection. You can still pick them by hand in the player.":
     "カンマ区切りの単語です。名前がいずれかに一致する音声または字幕トラックは、自動選択時にスキップされます。プレイヤーでは手動で選べます。",
-  "When a release ships multiple audio tracks, Harbor selects the first match from this list.":
+  "When a release ships multiple audio tracks, Havoc Cine selects the first match from this list.":
     "リリースに複数の音声トラックがある場合、HAVOC CINEはこのリストで最初に一致するものを選びます。",
   "By default, addon rails that duplicate the built-in ones (Trending, Popular, Top Rated, etc.) are merged so you don't see the same row twice. Turn this on to show every one, duplicates and all.":
     "デフォルトでは、内蔵の行（「トレンド」「人気」「高評価」など）と重複するアドオンの行は統合され、同じ行が二重に表示されないようになります。重複を含めてすべて表示するにはオンにしてください。",
-  "When you back out of a title, Harbor saves a frame so the Continue Watching card looks like the spot you left. Tune how long they stick around, or wipe them all.":
+  "When you back out of a title, Havoc Cine saves a frame so the Continue Watching card looks like the spot you left. Tune how long they stick around, or wipe them all.":
     "作品の視聴を終了すると、HAVOC CINEはその場面のフレームを保存し、「視聴を続ける」カードに中断した場面を表示します。保存期間を調整したり、すべて削除したりできます。",
   "When you finish an episode, the Home Continue Watching card moves on to the next episode instead of sitting at 0 minutes left.":
     "エピソードを最後まで見ると、ホームの「視聴を続ける」カードは「残り0分」のままにならず、次のエピソードに進みます。",
   "Keep the Library Watchlist tab limited to titles you added in Stremio. Turn this off to also include anything Stremio auto-added when you pressed play.":
     "ライブラリの「ウォッチリスト」タブを、Stremioで自分が追加した作品のみに限定します。オフにすると、再生時にStremioが自動追加した作品も含まれます。",
-  "Heads up: Harbor was built in English. Multi-language support is partial, so your addons usually catch what Harbor's own filters miss. If you speak another language and want to help fill the gaps, the source is open.":
+  "Heads up: Havoc Cine was built in English. Multi-language support is partial, so your addons usually catch what Havoc Cine's own filters miss. If you speak another language and want to help fill the gaps, the source is open.":
     "お知らせ: HAVOC CINEは英語を基準に開発されています。多言語対応は一部に限られるため、通常はHAVOC CINEのフィルターで検出できないものをアドオンが補います。他の言語を話し、不足を補う支援をしたい方のために、ソースコードを公開しています。",
   "Contribute on GitHub": "GitHubで貢献",
   Settings: "設定",
@@ -524,26 +524,26 @@ const settings: Record<string, string> = {
   Simkl: "Simkl",
   "Connect your Simkl account to mark what you finish as watched and sync your plan-to-watch list across apps.":
     "Simklアカウントを接続すると、見終わった作品を視聴済みにし、「視聴予定」リストをアプリ間で同期できます。",
-  "Harbor Relay": "HAVOC CINE Relay",
+  "Havoc Cine Relay": "HAVOC CINE Relay",
   "A Cloudflare Worker on your own account that hosts your Watch Together rooms.":
     "自分のアカウントで運用し、「一緒に観る」ルームをホストするCloudflare Workerです。",
   "Streaming sources": "ストリーミングソース",
-  "How Harbor finds and resolves playable streams. Debrid keys and addon installs live here.":
+  "How Havoc Cine finds and resolves playable streams. Debrid keys and addon installs live here.":
     "HAVOC CINEが再生可能なストリームを検索・解決する方法を設定します。Debridキーとアドオンのインストールもここで管理します。",
   Languages: "言語",
   "Which audio and subtitle languages rank first in stream lists.":
     "ストリーム一覧で優先する音声と字幕の言語を設定します。",
   Hotkeys: "ホットキー",
-  "Every shortcut Harbor responds to. Click a binding to rebind it.":
+  "Every shortcut Havoc Cine responds to. Click a binding to rebind it.":
     "HAVOC CINEで使えるすべてのショートカットです。キー設定をクリックすると変更できます。",
   "Theme & appearance": "テーマと外観",
-  "Color presets, custom backgrounds, and the font pair Harbor renders in.":
+  "Color presets, custom backgrounds, and the font pair Havoc Cine renders in.":
     "カラープリセット、カスタム背景、HAVOC CINEで使用するフォントの組み合わせを設定します。",
   Webhooks: "Webhook",
   "Push upcoming releases to Discord or Telegram. Pick which calendars feed the notifications.":
     "今後のリリース情報をDiscordまたはTelegramに送信します。通知に使用するカレンダーを選択してください。",
   "Report a bug": "不具合を報告",
-  "Send a bug report straight to the Harbor team. Screenshots and screen recordings welcome.":
+  "Send a bug report straight to the Havoc Cine team. Screenshots and screen recordings welcome.":
     "HAVOC CINEチームに不具合を直接報告します。スクリーンショットや画面録画も歓迎します。",
   "Show Rotten Tomatoes score on cards": "カードにRotten Tomatoesの評価を表示",
   "Fresh tomatoes for 60% and up, splat for anything under.":
@@ -570,14 +570,14 @@ const settings: Record<string, string> = {
     "{count}フレーム保存されています。消去すると、次回の視聴時に再生成されます。",
   "Diagnostics, manual overrides, things most users never need.":
     "診断、手動オーバーライドなど、ほとんどのユーザーには不要な設定です。",
-  "Watch Together rooms are routed through Harbor's hosted relay.":
+  "Watch Together rooms are routed through Havoc Cine's hosted relay.":
     "一緒に観るルームは、HAVOC CINEがホストするリレーを経由します。",
   Streaming: "ストリーミング",
   Playback: "再生",
   Appearance: "外観",
   Notifications: "通知",
   Help: "ヘルプ",
-  "When you back out of a title, Harbor saves a frame so the Continue Watching card looks like the spot you left.":
+  "When you back out of a title, Havoc Cine saves a frame so the Continue Watching card looks like the spot you left.":
     "作品ページに戻ると、HAVOC CINEがその時点のフレームを保存し、「視聴を続ける」カードに中断した場面を表示します。",
   "Used for streaming availability and the Now Playing release window.":
     "ストリーミング配信状況と「上映中」の公開期間に使用します。",
@@ -585,15 +585,15 @@ const settings: Record<string, string> = {
   "Hero carousel, Top 10, Trending, In Theaters, per-service rails.":
     "ヒーローカルーセル、トップ10、トレンド、劇場公開中、サービス別レール。",
   Updates: "アップデート",
-  "Harbor checks harborcommunity.site for new versions and installs them in place.":
+  "Havoc Cine checks havoc.gg for new versions and installs them in place.":
     "HAVOC CINEはharborcommunity.siteで新しいバージョンを確認し、そのまま上書きインストールします。",
   "Backup & restore": "バックアップと復元",
-  "Export your entire Harbor setup to a single file, then restore it on a new computer or keep it as a backup.":
+  "Export your entire Havoc Cine setup to a single file, then restore it on a new computer or keep it as a backup.":
     "HAVOC CINEの設定一式を1つのファイルにエクスポートし、新しいパソコンで復元したり、バックアップとして保管したりできます。",
   Privacy: "プライバシー",
   "System tray": "システムトレイ",
   "Stremio install links": "Stremioインストールリンク",
-  "Harbor catches stremio:// install links so the configure-and-install flow stays inside the app.":
+  "Havoc Cine catches stremio:// install links so the configure-and-install flow stays inside the app.":
     "HAVOC CINEがstremio://インストールリンクを処理し、設定からインストールまでアプリ内で完了できるようにします。",
   "Discord Rich Presence": "Discord Rich Presence",
   "Let your Discord friends see what you are watching, with the show poster and a live progress bar.":
@@ -612,7 +612,7 @@ const settings: Record<string, string> = {
   "Reveal the show or movie artwork.": "番組または映画のアートワークを表示します。",
   Legal: "法的情報",
   "Made with": "制作:",
-  "by Harbor contributors": "HAVOC CINEコントリビューター",
+  "by Havoc Cine contributors": "HAVOC CINEコントリビューター",
   "Know more": "詳しく見る",
   "A special thank you to the team at Stremio-Addons. Please consider supporting them.":
     "Stremio-Addonsチームに心より感謝します。ぜひご支援をご検討ください。",
@@ -632,7 +632,7 @@ const settings: Record<string, string> = {
   "The little 4K · HDR · codec · audio chips that ride along each stream in the play picker.":
     "再生選択画面で各ストリームに付く小さな4K · HDR · コーデック · 音声タグです。",
   "Synced addons": "同期済みアドオン",
-  "How aggressively Harbor rejects shady or mismatched streams before showing them in the picker.":
+  "How aggressively Havoc Cine rejects shady or mismatched streams before showing them in the picker.":
     "再生選択画面に表示する前に、HAVOC CINEが怪しいストリームや内容の一致しないストリームをどの程度厳しく除外するかを設定します。",
   Strict: "厳格",
   "Default. Rejects size outliers, suspicious extensions, year/episode mismatches, season packs (for episode requests), trailers, and likely cams.":
@@ -643,12 +643,12 @@ const settings: Record<string, string> = {
   "No filtering. Every stream every addon returns shows up, including obvious junk. You'll be on your own.":
     "フィルターなし。すべてのアドオンが返した全ストリームを、明らかな不要データも含めて表示します。利用は自己責任です。",
   Condensed: "コンパクト",
-  "Default. Top pick at the top, quality tiles, and an All-Sources drawer. Harbor scores and ranks results.":
+  "Default. Top pick at the top, quality tiles, and an All-Sources drawer. Havoc Cine scores and ranks results.":
     "デフォルト。最上部におすすめ、その下に画質タイルと「すべてのソース」ドロワーを表示します。HAVOC CINEが結果を評価して順位付けします。",
   "Flat list of sources grouped by addon, with a filter dropdown. No re-ranking. Closest match to the Stremio app's stream picker.":
     "アドオン別にまとめたソースのフラットなリストと、絞り込みメニューを表示します。並べ替えはしません。Stremioアプリのストリーム選択画面に最も近い形式です。",
-  "Harbor ranking": "HAVOC CINEの順位付け",
-  "Default. Harbor parses and scores every source and surfaces the best quality first.":
+  "Havoc Cine ranking": "HAVOC CINEの順位付け",
+  "Default. Havoc Cine parses and scores every source and surfaces the best quality first.":
     "デフォルト。HAVOC CINEが各ソースを解析・評価し、最高画質を最初に表示します。",
   "Addon order": "アドオン順",
   "Show each addon's results in the order it returned them, grouped by your addon list. Matches the Stremio and Vidi apps.":
@@ -663,7 +663,7 @@ const settings: Record<string, string> = {
   "Searches and streams directly off Easynews. No debrid needed. Just your Easynews login.":
     "Easynewsから直接検索してストリーミングします。Debridは不要です。Easynewsのログイン情報だけで利用できます。",
   Expired: "期限切れ",
-  "Harbor pulls your addon collection from Stremio. Manage individual addons in Streaming sources.":
+  "Havoc Cine pulls your addon collection from Stremio. Manage individual addons in Streaming sources.":
     "HAVOC CINEがStremioからアドオンコレクションを取得します。個別のアドオンは「ストリーミングソース」で管理できます。",
   "A specific summary lands faster than a long paragraph. Steps to reproduce help most of all.":
     "長い文章より、具体的で簡潔な説明のほうが早く伝わります。特に再現手順が役立ちます。",
@@ -680,7 +680,7 @@ const settings: Record<string, string> = {
   Theme: "テーマ",
   "Theme Library": "テーマライブラリ",
   "Your themes": "あなたのテーマ",
-  "Ships with Harbor. Always available.": "HAVOC CINEに付属し、いつでも利用できます。",
+  "Ships with Havoc Cine. Always available.": "HAVOC CINEに付属し、いつでも利用できます。",
   "Themes you imported or built.": "インポートまたは作成したテーマです。",
   "Build a new theme": "新しいテーマを作成",
   "Copy theme": "テーマをコピー",
@@ -691,7 +691,7 @@ const settings: Record<string, string> = {
   "The quick brown fox jumps over the lazy dog": "素早い茶色のキツネが、のろまな犬を飛び越える",
   "Default. Humanist serif, warm sans.":
     "デフォルト。ヒューマニスト系セリフ体と温かみのあるサンセリフ体。",
-  "Classic. Was Harbor's original pair.": "クラシック。HAVOC CINEで最初に採用された組み合わせです。",
+  "Classic. Was Havoc Cine's original pair.": "クラシック。HAVOC CINEで最初に採用された組み合わせです。",
   "Clean modern. Sans across the board.": "クリーンでモダン。すべてサンセリフ体。",
   "Editorial. Headline-strong display.": "エディトリアル。見出しが際立つディスプレイ書体。",
   "Technical. IBM's open family.": "テクニカル。IBMのオープンフォントファミリー。",
@@ -737,7 +737,7 @@ const settings: Record<string, string> = {
   "Pick a layout, set colors and fonts, save it to your library. No code needed.":
     "レイアウトを選び、色とフォントを設定してライブラリに保存できます。コードは不要です。",
   "Open studio": "スタジオを開く",
-  "Every variable, selector, hook, and recipe for building custom Harbor themes.":
+  "Every variable, selector, hook, and recipe for building custom Havoc Cine themes.":
     "HAVOC CINEのカスタムテーマ作成に必要な変数、セレクター、フック、レシピをすべて掲載しています。",
   "Make your own in the Theme Studio, or import one a friend shared.":
     "テーマスタジオで自作するか、友達から共有されたテーマをインポートできます。",
@@ -750,13 +750,13 @@ const settings: Record<string, string> = {
     "友達から共有されたテーマをここにドロップしてください。",
   "Choose file": "ファイルを選択",
   "Window title bar": "ウィンドウタイトルバー",
-  "Use your operating system's native title bar and window buttons instead of Harbor's built-in ones. Handy if the in-app buttons ever feel out of reach, like during playback.":
+  "Use your operating system's native title bar and window buttons instead of Havoc Cine's built-in ones. Handy if the in-app buttons ever feel out of reach, like during playback.":
     "HAVOC CINE内蔵のタイトルバーとウィンドウボタンの代わりに、OS標準のものを使用します。再生中など、アプリ内のボタンに手が届きにくい場合に便利です。",
   "{name} imported to your library": "{name}をライブラリにインポートしました",
   "Click any binding to rebind it. Press Esc while capturing to cancel. Letters ignore Shift (so K and Shift+K trigger the same action).":
     "キー設定をクリックすると変更できます。入力待機中にEscを押すとキャンセルします。英字ではShiftが無視されるため、KとShift+Kは同じ操作になります。",
   Global: "グローバル",
-  "Anywhere in Harbor.": "HAVOC CINE内のどこでも有効です。",
+  "Anywhere in Havoc Cine.": "HAVOC CINE内のどこでも有効です。",
   NAVIGATION: "ナビゲーション",
   PLAYBACK: "再生",
   VOLUME: "音量",
@@ -767,12 +767,12 @@ const settings: Record<string, string> = {
   "Press a key…": "キーを押してください…",
   "Focus search": "検索にフォーカス",
   "Jump to the top-bar search from anywhere.": "どこからでもトップバーの検索欄に移動します。",
-  "Open Harbor's settings outside playback.": "再生画面以外でHAVOC CINEの設定を開きます。",
+  "Open Havoc Cine's settings outside playback.": "再生画面以外でHAVOC CINEの設定を開きます。",
   "Your face in Watch Together rooms, sessions, and chat. Sits on top of your Stremio account.":
     "Watch Togetherのルーム、セッション、チャットに表示されるあなたの顔です。Stremioアカウントのプロフィールに追加されます。",
-  "Use my AniList avatar as my Harbor avatar": "AniListのアバターをHAVOC CINEのアバターとして使用",
-  "Use my Trakt avatar as my Harbor avatar": "TraktのアバターをHAVOC CINEのアバターとして使用",
-  "Use my Simkl avatar as my Harbor avatar": "SimklのアバターをHAVOC CINEのアバターとして使用",
+  "Use my AniList avatar as my Havoc Cine avatar": "AniListのアバターをHAVOC CINEのアバターとして使用",
+  "Use my Trakt avatar as my Havoc Cine avatar": "TraktのアバターをHAVOC CINEのアバターとして使用",
+  "Use my Simkl avatar as my Havoc Cine avatar": "SimklのアバターをHAVOC CINEのアバターとして使用",
   "Not signed in": "未ログイン",
   "addon synced": "アドオンを同期済み",
   "addons synced": "アドオンを同期済み",
@@ -799,7 +799,7 @@ const settings: Record<string, string> = {
   "URL is saved and ready to share.": "URLを保存しました。共有できます。",
   "Your relay URL": "リレーURL",
   "Copied. Paste it to your friend.": "コピーしました。友達に貼り付けて送ってください。",
-  "Send this to anyone you want to watch with. They paste it in their Settings → Harbor Relay. After that, share a 6-character room code from the people icon up top.":
+  "Send this to anyone you want to watch with. They paste it in their Settings → Havoc Cine Relay. After that, share a 6-character room code from the people icon up top.":
     "一緒に視聴したい相手にこれを送ってください。相手は「設定 → HAVOC CINE Relay」に貼り付けます。その後、上部のユーザーアイコンから6文字のルームコードを共有してください。",
   "One last thing on Cloudflare's side": "Cloudflare側で最後の設定が必要です",
   "Click the button below to open Cloudflare's Workers page.":
@@ -814,11 +814,11 @@ const settings: Record<string, string> = {
   "Connect your Trakt account": "Traktアカウントを接続",
   "Connect Trakt": "Traktに接続",
   "About Trakt": "Traktについて",
-  "Harbor will scrobble your playback to Trakt and sync your watchlist.":
+  "Havoc Cine will scrobble your playback to Trakt and sync your watchlist.":
     "HAVOC CINEは再生状況をTraktに記録し、ウォッチリストを同期します。",
   Authorized: "認証済み",
   "Open profile": "プロフィールを開く",
-  "Wear your Trakt profile picture across Harbor instead of the default.":
+  "Wear your Trakt profile picture across Havoc Cine instead of the default.":
     "デフォルトの代わりに、Traktのプロフィール画像をHAVOC CINE全体で使用します。",
   "Disconnect from Trakt": "Traktとの接続を解除",
   "Disconnect Trakt? Scrobbles and syncs will stop until you reconnect.":
@@ -836,10 +836,10 @@ const settings: Record<string, string> = {
   "Connect your Simkl account": "Simklアカウントを接続",
   "Connect Simkl": "Simklに接続",
   "About Simkl": "Simklについて",
-  "Harbor will mark what you finish as watched on Simkl and sync your plan-to-watch list.":
+  "Havoc Cine will mark what you finish as watched on Simkl and sync your plan-to-watch list.":
     "HAVOC CINEで見終えた作品をSimklで視聴済みにし、視聴予定リストを同期します。",
   "Authorized on this device": "このデバイスで認証済み",
-  "Wear your Simkl profile picture across Harbor instead of the default.":
+  "Wear your Simkl profile picture across Havoc Cine instead of the default.":
     "デフォルトの代わりに、HAVOC CINE全体でSimklのプロフィール画像を使用します。",
   "Disconnect from Simkl": "Simklとの接続を解除",
   "Disconnect Simkl? Syncing will stop until you reconnect.":
@@ -847,12 +847,12 @@ const settings: Record<string, string> = {
   "Connect your AniList account": "AniListアカウントを接続",
   "Connect AniList": "AniListを連携",
   "About AniList": "AniListについて",
-  "Harbor shows your AniList lists on the Anime page and keeps your progress in sync.":
+  "Havoc Cine shows your AniList lists on the Anime page and keeps your progress in sync.":
     "HAVOC CINEでは、「アニメ」ページにAniListのリストを表示し、進捗を同期します。",
   "Sync watch progress": "視聴進捗を同期",
   "Finishing an anime episode updates your AniList progress. Forward only: it never lowers a count you already have.":
     "アニメのエピソードを見終えると、AniListの進捗が更新されます。進捗は増える方向にのみ同期され、すでに登録されている話数が減ることはありません。",
-  "Show your AniList profile picture as your Harbor avatar.":
+  "Show your AniList profile picture as your Havoc Cine avatar.":
     "AniListのプロフィール画像をHAVOC CINEのアバターとして表示します。",
   "Disconnect from AniList": "AniListとの接続を解除",
   "Discord webhook URL": "DiscordウェブフックURL",
@@ -884,7 +884,7 @@ const settings: Record<string, string> = {
     "ルールを作成する前に、上でDiscordまたはTelegramのURLを追加してください。",
   "No automations yet. Hit New rule to wire one up.":
     "自動化はまだありません。「新しいルール」を押して設定してください。",
-  "Discord posts a message to a channel whenever Harbor pings it. Takes about a minute to set up.":
+  "Discord posts a message to a channel whenever Havoc Cine pings it. Takes about a minute to set up.":
     "Discordでは、HAVOC CINEから通知が送られるたびにチャンネルへメッセージを投稿します。設定は約1分で完了します。",
   "Open the Discord server where you want notifications to land.":
     "通知を送信するDiscordサーバーを開きます。",
@@ -910,7 +910,7 @@ const settings: Record<string, string> = {
   "Open Settings": "設定を開く",
   "Open Library settings": "ライブラリ設定を開く",
   "add one in settings": "設定で追加",
-  "Using AIOStreams or another aggregator addon? Its own sorting and filtering happen inside the addon before Harbor ever sees the results, then Harbor applies the stream filter and result order above on top. If results look thinner than expected, keep one side permissive: either relax the addon's internal filters or set Harbor's stream filter to Balanced or Off.":
+  "Using AIOStreams or another aggregator addon? Its own sorting and filtering happen inside the addon before Havoc Cine ever sees the results, then Havoc Cine applies the stream filter and result order above on top. If results look thinner than expected, keep one side permissive: either relax the addon's internal filters or set Havoc Cine's stream filter to Balanced or Off.":
     "AIOStreamsなどのアグリゲーターアドオンを使っていますか？アドオン側の並べ替えと絞り込みは、HAVOC CINEに結果が届く前にアドオン内で行われ、その後、上記のHAVOC CINEのストリームフィルターと結果の並び順が適用されます。結果が予想より少ない場合は、どちらか一方の条件を緩めてください。アドオン内のフィルターを緩めるか、HAVOC CINEのストリームフィルターを「バランス」または「オフ」に設定します。",
   "Easynews+": "Easynews+",
   "{n} services need attention": "{n}件のサービスに対応が必要です",
@@ -929,7 +929,7 @@ const settings: Record<string, string> = {
   "Add profile": "プロフィールを追加",
   "Profile not found.": "プロフィールが見つかりません。",
   Back: "戻る",
-  "Harbor identity": "HAVOC CINEプロフィール",
+  "Havoc Cine identity": "HAVOC CINEプロフィール",
   "Edit {name}": "{name}を編集",
   "New profile": "新しいプロフィール",
   "Display name": "表示名",
@@ -1020,7 +1020,7 @@ const settings: Record<string, string> = {
   "Night mode gently compresses loud moments for late-night watching. Profiles take effect when the next track loads and stack with the normalizer.":
     "ナイトモードでは、深夜でも視聴しやすいよう大きな音を穏やかに圧縮します。プロファイルは次のトラックの読み込み時に適用され、ノーマライザーと併用されます。",
   "Skip intros": "イントロをスキップ",
-  "Harbor finds intro and credits timing from AniSkip, TheIntroDB, and the file's own chapters, then shows a Skip button at the right moment.":
+  "Havoc Cine finds intro and credits timing from AniSkip, TheIntroDB, and the file's own chapters, then shows a Skip button at the right moment.":
     "HAVOC CINEはAniSkip、TheIntroDB、ファイル内のチャプターからイントロとクレジットの時間を検出し、適切なタイミングでスキップボタンを表示します。",
   "Auto-skip intros": "イントロを自動スキップ",
   "Jump past openings automatically the moment one starts. The Skip button still shows either way, and seeking back into an intro replays it without skipping again.":
@@ -1035,14 +1035,14 @@ const settings: Record<string, string> = {
   "1.5 min": "1分30秒",
   "2 min": "2分",
   Downloads: "ダウンロード",
-  "Where Harbor saves videos when you hit Download in the player. Pick any folder, including one on a different drive.":
+  "Where Havoc Cine saves videos when you hit Download in the player. Pick any folder, including one on a different drive.":
     "プレーヤーでダウンロードを押したときにHAVOC CINEが動画を保存する場所です。別のドライブを含む任意のフォルダーを選べます。",
   HTML5: "HTML5",
   mpv: "mpv",
   "Anime4K upscaling": "Anime4Kアップスケーリング",
   Flat_Style: "Flat_Style",
   Background: "背景",
-  "{name} will be removed from Harbor. Anything you've set to use it will fall back to Inter.":
+  "{name} will be removed from Havoc Cine. Anything you've set to use it will fall back to Inter.":
     "{name}をHAVOC CINEから削除します。これを使用するよう設定した項目はInterに戻ります。",
   "Player & quality": "プレーヤーと画質",
   "Pick the playback engine and which quality chips show up on cards.":
@@ -1054,12 +1054,12 @@ const settings: Record<string, string> = {
   Restart: "最初から再生",
   "Start server": "サーバーを起動",
   "Your streaming server address": "ストリーミングサーバーのアドレス",
-  "Harbor runs a small streaming server right on this computer. This is where it lives. To stream from this machine on another device, copy the Wi-Fi address and paste it into Remote streaming server in Harbor over there.":
+  "Havoc Cine runs a small streaming server right on this computer. This is where it lives. To stream from this machine on another device, copy the Wi-Fi address and paste it into Remote streaming server in Havoc Cine over there.":
     "HAVOC CINEはこのパソコン上で小規模なストリーミングサーバーを実行します。その接続先がこちらです。このパソコンから別のデバイスへストリーミングするには、Wi-Fi用アドレスをコピーし、そのデバイスのHAVOC CINEにある「リモートストリーミングサーバー」に貼り付けます。",
   "On this computer": "このパソコンから",
   "From other devices on your Wi-Fi": "同じWi-Fi上の他のデバイスから",
-  "Harbor in your browser": "ブラウザー版HAVOC CINE",
-  "Serves this exact install of Harbor as a web app on your network. Open it on a phone, laptop, or TV browser, sign in there, and it streams through this computer.":
+  "Havoc Cine in your browser": "ブラウザー版HAVOC CINE",
+  "Serves this exact install of Havoc Cine as a web app on your network. Open it on a phone, laptop, or TV browser, sign in there, and it streams through this computer.":
     "現在インストールされているHAVOC CINEを、ネットワーク上でWebアプリとして利用できるようにします。スマートフォン、ノートパソコン、テレビのブラウザーで開いてログインすると、このパソコン経由でストリーミングできます。",
   "From any browser on your Wi-Fi": "同じWi-Fi上の任意のブラウザーから",
   "Couldn't start on port {WEB_PORT}. Another app may be using it; toggle off and on to retry.":
@@ -1075,9 +1075,9 @@ const settings: Record<string, string> = {
   "Injected into a fixed-position layer above the app (pointer-events disabled by default). Wrap in a div with pointer-events:auto to make it interactive.":
     "アプリ上部の固定レイヤーに挿入されます（デフォルトではpointer-eventsは無効）。操作可能にするには、pointer-events:autoを指定したdivで囲んでください。",
   "Custom code": "カスタムコード",
-  "Power-user knob. Inject your own CSS, JS, and HTML into Harbor. Lives in your local settings; nothing leaves your machine.":
+  "Power-user knob. Inject your own CSS, JS, and HTML into Havoc Cine. Lives in your local settings; nothing leaves your machine.":
     "上級者向けの機能です。独自のCSS、JS、HTMLをHAVOC CINEに挿入できます。ローカル設定に保存され、端末外には送信されません。",
-  "You're modding your own client. Custom JS has full access to your Harbor session. Only paste code you wrote or fully trust.":
+  "You're modding your own client. Custom JS has full access to your Havoc Cine session. Only paste code you wrote or fully trust.":
     "自分のクライアントを改造する機能です。カスタムJSはHAVOC CINEセッションに完全アクセスできます。自分で書いたコードか、完全に信頼できるコードだけを貼り付けてください。",
   "{n} chars": "{n}文字",
   "Player layout": "プレーヤーレイアウト",
@@ -1090,7 +1090,7 @@ const settings: Record<string, string> = {
   hidden: "非表示",
   "on the {themeName} theme.": "{themeName}テーマ。",
   "Edit player layout": "プレーヤーレイアウトを編集",
-  "Harbor's native player chrome.": "HAVOC CINE標準のプレーヤー操作バー。",
+  "Havoc Cine's native player chrome.": "HAVOC CINE標準のプレーヤー操作バー。",
   Stremio: "Stremio",
   "Familiar Stremio button order.": "Stremioでおなじみのボタン配置。",
   "Confirm full reset": "完全リセットの確認",
@@ -1133,11 +1133,11 @@ const settings: Record<string, string> = {
   "Back to relay": "リレーに戻る",
   Documentation: "ドキュメント",
   "Self-host": "セルフホスト",
-  "Run your own Harbor Relay": "独自の HAVOC CINE Relay を運用する",
-  "Two paths: Harbor handles the deploy for you, or you do it yourself with wrangler.":
+  "Run your own Havoc Cine Relay": "独自の HAVOC CINE Relay を運用する",
+  "Two paths: Havoc Cine handles the deploy for you, or you do it yourself with wrangler.":
     "方法は2つあります。HAVOC CINE にデプロイを任せるか、wrangler を使って自分でデプロイします。",
   Overview: "あらすじ",
-  "The Harbor relay is a Cloudflare Worker that hosts WebSocket rooms for Watch Together. Each user runs their own. There is no central Harbor server.":
+  "The Havoc Cine relay is a Cloudflare Worker that hosts WebSocket rooms for Watch Together. Each user runs their own. There is no central Havoc Cine server.":
     "HAVOC CINEリレーは、ウォッチパーティー用のWebSocketルームをホストするCloudflare Workerです。各ユーザーが自分で運用します。HAVOC CINEの中央サーバーはありません。",
   "Source: {code}. About 200 lines of JavaScript, no dependencies. Read it before deploying if you want to know what runs.":
     "ソース: {code}。約200行のJavaScriptで、依存関係はありません。何が実行されるか確認したい場合は、デプロイ前にお読みください。",
@@ -1146,31 +1146,31 @@ const settings: Record<string, string> = {
   "About two minutes for the auto-deploy path.": "自動デプロイなら約2分。",
   "For the manual path: {code} 20+ and {code} CLI.":
     "手動で行う場合は、{code} 20+と{code} CLIが必要です。",
-  "Auto-deploy from Harbor": "HAVOC CINE から自動デプロイ",
-  "Easiest path. Harbor uploads the worker, creates the Durable Object namespace, and stores the resulting URL.":
+  "Auto-deploy from Havoc Cine": "HAVOC CINE から自動デプロイ",
+  "Easiest path. Havoc Cine uploads the worker, creates the Durable Object namespace, and stores the resulting URL.":
     "最も簡単な方法です。HAVOC CINEがWorkerをアップロードし、Durable Object名前空間を作成して、生成されたURLを保存します。",
-  "Open Settings, then Harbor Relay.": "「設定」を開き、「HAVOC CINE Relay」を選択します。",
+  "Open Settings, then Havoc Cine Relay.": "「設定」を開き、「HAVOC CINE Relay」を選択します。",
   "Click {kbd}.": "{kbd}をクリックします。",
-  "Generate a Cloudflare API token with {code1} and {code2} permissions at {code3}. Paste it into Harbor.":
+  "Generate a Cloudflare API token with {code1} and {code2} permissions at {code3}. Paste it into Havoc Cine.":
     "{code3}で、{code1}と{code2}の権限を持つCloudflare APIトークンを生成します。HAVOC CINEに貼り付けてください。",
   "Pick the Cloudflare account to deploy under.":
     "デプロイ先の Cloudflare アカウントを選択します。",
-  "Wait for the upload to finish. The relay URL gets written to {code} in Harbor settings.":
+  "Wait for the upload to finish. The relay URL gets written to {code} in Havoc Cine settings.":
     "アップロードが完了するまでお待ちください。リレーURLはHAVOC CINEの設定にある{code}へ保存されます。",
   "Manual deploy with wrangler": "wrangler で手動デプロイ",
   "For users who want to deploy themselves or already have a wrangler workflow.":
     "自分でデプロイしたい方、または既に wrangler のワークフローを使用している方向けです。",
   "Install wrangler and authenticate:": "wrangler をインストールして認証します:",
-  "Save the worker source. Copy {code1} from the Harbor repo into a new directory as {code2}.":
+  "Save the worker source. Copy {code1} from the Havoc Cine repo into a new directory as {code2}.":
     "Workerのソースを保存します。HAVOC CINEリポジトリの{code1}を新しいディレクトリに{code2}という名前でコピーしてください。",
   "Save this {code} next to it:": "この{code}を同じ場所に保存します:",
   "Deploy:": "デプロイします:",
   "Note the URL Cloudflare returns. It looks like {code}.":
     "Cloudflareから返されたURLを控えてください。形式は{code}です。",
-  "In Harbor: Settings, Harbor Relay, then {kbd}. Paste the URL with {code1} as the scheme instead of {code2}.":
+  "In Havoc Cine: Settings, Havoc Cine Relay, then {kbd}. Paste the URL with {code1} as the scheme instead of {code2}.":
     "HAVOC CINEで「設定」、「HAVOC CINEリレー」の順に開き、{kbd}を選択します。{code2}ではなく{code1}をスキームにしたURLを貼り付けてください。",
   "Verify it works": "動作を確認する",
-  "Settings, Harbor Relay, then {kbd}.":
+  "Settings, Havoc Cine Relay, then {kbd}.":
     "「設定」、「HAVOC CINEリレー」の順に開き、{kbd}を選択します。",
   "The test calls {code} and confirms the worker is reachable and running a current version. A passing test means Watch Together rooms will connect.":
     "テストでは{code}を呼び出し、Workerにアクセスでき、最新バージョンが実行されていることを確認します。テストに合格すれば、ウォッチパーティーのルームに接続できます。",
@@ -1179,7 +1179,7 @@ const settings: Record<string, string> = {
   "Sharing your relay": "リレーを共有する",
   "A relay URL is shareable. Anyone with the URL can join Watch Together rooms hosted on your relay. The unique {code} subdomain acts as the access token. There is no login.":
     "リレーURLは共有できます。そのURLを知っている人は誰でも、あなたのリレー上のウォッチパーティールームに参加できます。一意の{code}サブドメインがアクセストークンとして機能します。ログインはありません。",
-  "To run a public relay, post the {code} URL on r/Stremio or wherever your community lives. Other Harbor users paste it into Settings, Harbor Relay, {kbd}.":
+  "To run a public relay, post the {code} URL on r/Stremio or wherever your community lives. Other Havoc Cine users paste it into Settings, Havoc Cine Relay, {kbd}.":
     "公開リレーを運用するには、{code}のURLをr/Stremioやコミュニティーの活動場所に投稿してください。他のHAVOC CINEユーザーは「設定」、「HAVOC CINEリレー」、{kbd}の順に開いて貼り付けます。",
   Costs: "料金",
   "Cloudflare Workers free tier:": "Cloudflare Workers の無料枠:",
@@ -1221,7 +1221,7 @@ const settings: Record<string, string> = {
   "Create Token": "トークンを作成",
   "Create Custom Token": "カスタムトークンを作成",
   "Get started": "始める",
-  "Cloudflare token form filled with name 'Harbor Relay' and one permission row set to Account / Workers Scripts / Edit":
+  "Cloudflare token form filled with name 'Havoc Cine Relay' and one permission row set to Account / Workers Scripts / Edit":
     "名前が「HAVOC CINE Relay」で、権限の行が「アカウント / Workers Scripts / 編集」に設定されたCloudflareのトークンフォーム",
   "Token name can be anything. The permission row must be exactly {b1} + {b2} + {b3}.":
     "トークン名は自由です。権限の行は必ず{b1} + {b2} + {b3}にしてください。",
@@ -1274,11 +1274,11 @@ const settings: Record<string, string> = {
   "Step zoom in to crop baked-in black bars (Zoom mode).":
     "段階的にズームインして、映像に焼き込まれた黒帯をクロップします（ズームモード）。",
   Screenshot: "スクリーンショット",
-  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Harbor.":
-    "現在のフレームを動画のみ（字幕なし）のPNGとしてPictures/Harborに保存します。",
+  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Havoc Cine.":
+    "現在のフレームを動画のみ（字幕なし）のPNGとしてPictures/Havoc Cineに保存します。",
   "Record GIF": "GIFを録画",
-  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Harbor.":
-    "動画のGIF録画（字幕なし）を開始または停止します。Pictures/Harborに保存されます。",
+  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Havoc Cine.":
+    "動画のGIF録画（字幕なし）を開始または停止します。Pictures/Havoc Cineに保存されます。",
   "Seek back": "早戻し",
   "Jump back by the Back seek step set under Behavior.":
     "「動作」で設定した巻き戻し幅だけ戻ります。",
@@ -1352,7 +1352,7 @@ const settings: Record<string, string> = {
   "Credit me in the release notes if this report leads to a fix.":
     "この報告によって修正された場合、リリースノートに私の名前を掲載する。",
   "Want to fix it yourself?": "自分で修正してみませんか？",
-  "Harbor is open source. PRs that reference a bug get reviewed within 48h and ship with credit in the release notes.":
+  "Havoc Cine is open source. PRs that reference a bug get reviewed within 48h and ship with credit in the release notes.":
     "HAVOC CINEはオープンソースです。バグを参照するPRは48時間以内にレビューされ、リリースノートに貢献者名を掲載してリリースされます。",
   "Open repo on GitHub": "GitHubでリポジトリを開く",
   "Browse pull requests": "プルリクエストを見る",
@@ -1369,9 +1369,9 @@ const settings: Record<string, string> = {
   "Loading environment details…": "環境情報を読み込んでいます…",
   "Auto-included. No keys, no library, no URLs. Just structural flags so reproductions go faster.":
     "自動的に含まれます。キー、ライブラリ、URLは含まれません。問題をすばやく再現するための構造フラグのみです。",
-  "Harbor test message (Discord). If you can read this, your webhook is wired up.":
+  "Havoc Cine test message (Discord). If you can read this, your webhook is wired up.":
     "HAVOC CINEのテストメッセージ（Discord）。これを読める場合、webhookは正しく接続されています。",
-  "Harbor test message (Telegram). If you can read this, your webhook is wired up.":
+  "Havoc Cine test message (Telegram). If you can read this, your webhook is wired up.":
     "HAVOC CINEのテストメッセージ（Telegram）。これを読める場合、webhookは正しく接続されています。",
   Failed: "失敗",
   Types: "種類",
@@ -1381,11 +1381,11 @@ const settings: Record<string, string> = {
   "Right-click a text channel, pick": "テキストチャンネルを右クリックし、次を選択します",
   Click: "クリック",
   "on the left, then": "を左側でクリックし、次に",
-  "name it Harbor, hit": "名前をHAVOC CINEにして、次を押します",
+  "name it Havoc Cine, hit": "名前をHAVOC CINEにして、次を押します",
   "Telegram sends through a bot you create. You need two things: a":
     "Telegramでは、作成したボット経由で送信します。必要なのは次の2つです:",
   "and your": "とあなたの",
-  "Both go in the boxes above. Harbor builds the URL for you.":
+  "Both go in the boxes above. Havoc Cine builds the URL for you.":
     "両方を上の欄に入力してください。URLはHAVOC CINEが自動で生成します。",
   Tap: "タップ",
   "below. In Telegram, send him": "を下でタップします。Telegramで相手に",
@@ -1436,7 +1436,7 @@ const settings: Record<string, string> = {
   Countries: "国",
   "Only my favorited channels": "お気に入りのチャンネルのみ",
   "Heads up": "お知らせ",
-  "Harbor scans your IPTV playlists' EPG every 30 min for programs about to start.":
+  "Havoc Cine scans your IPTV playlists' EPG every 30 min for programs about to start.":
     "HAVOC CINEは30分ごとにIPTVプレイリストのEPGをスキャンし、まもなく始まる番組を確認します。",
   "Add people in the Custom calendar manager first, then come back here.":
     "先にカスタムカレンダー管理で人物を追加してから、ここに戻ってください。",
@@ -1448,20 +1448,20 @@ const settings: Record<string, string> = {
   "Custom calendar": "カスタムカレンダー",
   "Library, watch progress, and addon collection sync from this account.":
     "ライブラリ、視聴進捗、アドオンコレクションがこのアカウントから同期されます。",
-  "Export your entire Harbor setup to a single file, then restore it on a new computer or keep it as a backup. Everything is included except your Stremio sign-in.":
+  "Export your entire Havoc Cine setup to a single file, then restore it on a new computer or keep it as a backup. Everything is included except your Stremio sign-in.":
     "HAVOC CINEの設定全体を1つのファイルにエクスポートし、新しいPCで復元したり、バックアップとして保管したりできます。Stremioのログイン情報を除くすべてが含まれます。",
-  "Harbor sends no telemetry. This also drops outbound ad, analytics, and tracker requests that addons or metadata providers try to make, before they leave your machine.":
+  "Havoc Cine sends no telemetry. This also drops outbound ad, analytics, and tracker requests that addons or metadata providers try to make, before they leave your machine.":
     "HAVOC CINEはテレメトリを送信しません。また、アドオンやメタデータプロバイダーによる広告、分析、トラッカーへの外部リクエストも、端末の外へ送信される前にブロックします。",
-  "Keep Harbor a click away. Close it to the system tray instead of quitting, and control it from the tray menu. These also mirror into the tray menu live.":
+  "Keep Havoc Cine a click away. Close it to the system tray instead of quitting, and control it from the tray menu. These also mirror into the tray menu live.":
     "HAVOC CINEへすぐアクセスできるようにします。終了せずにシステムトレイへ格納し、トレイメニューから操作できます。これらの設定はトレイメニューにもリアルタイムで反映されます。",
   "Your color": "あなたのカラー",
   "Used for your cursor in Watch Together, your draw color, and your name pill in chat.":
     "「一緒に観る」でのカーソル、描画色、チャットの名前ラベルに使われます。",
-  "Harbor catches stremio:// install links so the configure-and-install flow stays inside the app. Every install also syncs to your Stremio account, so the official app remains the canonical home for your library.":
+  "Havoc Cine catches stremio:// install links so the configure-and-install flow stays inside the app. Every install also syncs to your Stremio account, so the official app remains the canonical home for your library.":
     "HAVOC CINEがstremio://インストールリンクを処理するため、設定からインストールまでアプリ内で完結します。インストール内容は毎回Stremioアカウントにも同期されるため、公式アプリが引き続きライブラリの基準となります。",
-  "Let your Discord friends see what you are watching, with the show poster and a live progress bar. Desktop only, and only your own Discord client is involved (nothing touches a Harbor server).":
+  "Let your Discord friends see what you are watching, with the show poster and a live progress bar. Desktop only, and only your own Discord client is involved (nothing touches a Havoc Cine server).":
     "番組ポスターとリアルタイムの進捗バー付きで、視聴中の作品をDiscordのフレンドに表示します。デスクトップ版のみ対応し、ご自身のDiscordクライアントだけを使用します（HAVOC CINEサーバーには一切接続しません）。",
-  "Saved {d} from Harbor {a}.": "HAVOC CINE {a}から{d}を保存しました。",
+  "Saved {d} from Havoc Cine {a}.": "HAVOC CINE {a}から{d}を保存しました。",
   "MPV (native, recommended)": "MPV（ネイティブ、推奨）",
   "HTML5 (browser-based)": "HTML5（ブラウザベース）",
   "Player shell": "プレイヤーUI",
@@ -1545,7 +1545,7 @@ const settings: Record<string, string> = {
   "Sign out": "サインアウト",
   "Reset to default": "デフォルトに戻す",
   "Manual picker": "手動選択",
-  "Hitting Play jumps straight into playback with the best stream Harbor finds.":
+  "Hitting Play jumps straight into playback with the best stream Havoc Cine finds.":
     "「再生」を押すと、HAVOC CINEが見つけた最適なストリームですぐに再生を開始します。",
   "Hitting Play opens the source list so you can choose quality, debrid, and audio yourself.":
     "「再生」を押すとソース一覧が開き、画質、デブリッド、音声を自分で選べます。",
@@ -1559,10 +1559,10 @@ const settings: Record<string, string> = {
     "デスクトップアプリではmpv、ブラウザーではHTML5。意識せずに最適なエンジンを使えます。",
   "Native webview playback. Smooth and integrated, but limited codec coverage.":
     "ネイティブwebview再生。スムーズで一体感がありますが、対応コーデックは限られます。",
-  "Bundled with Harbor. Plays anything you throw at it.":
+  "Bundled with Havoc Cine. Plays anything you throw at it.":
     "HAVOC CINEに同梱。どんな形式でも再生できます。",
-  "Embed mpv inside Harbor window": "HAVOC CINEウィンドウ内にmpvを埋め込む",
-  "Renders mpv inline so playback lives in Harbor itself. Disable to open it in a separate window instead.":
+  "Embed mpv inside Havoc Cine window": "HAVOC CINEウィンドウ内にmpvを埋め込む",
+  "Renders mpv inline so playback lives in Havoc Cine itself. Disable to open it in a separate window instead.":
     "mpvをHAVOC CINE内に表示し、アプリ内でそのまま再生します。別ウィンドウで開くには無効にしてください。",
   "HDR-to-SDR tonemapping": "HDRからSDRへのトーンマッピング",
   "Maps HDR sources to SDR using bt.2446a. Recommended on SDR displays.":
@@ -1571,7 +1571,7 @@ const settings: Record<string, string> = {
   "Plays HDR content in its own window so Windows treats it as true HDR (the SDR brightness slider stops dimming it). Turn off HDR-to-SDR tonemapping above to use this on an HDR display.":
     "HDRコンテンツを専用ウィンドウで再生し、Windowsに真のHDRとして認識させます（SDR輝度スライダーによる暗転を防ぎます）。HDRディスプレイで使用するには、上の「HDRからSDRへのトーンマッピング」をオフにしてください。",
   "HDR display mode": "HDR表示モード",
-  "Keeps Harbor embedded but lifts the HDR video onto its own opaque plane with the controls floating above, so Windows shows true HDR without the brightness slider dimming it. Needs HDR-to-SDR tonemapping off.":
+  "Keeps Havoc Cine embedded but lifts the HDR video onto its own opaque plane with the controls floating above, so Windows shows true HDR without the brightness slider dimming it. Needs HDR-to-SDR tonemapping off.":
     "HAVOC CINE内への埋め込みを維持しながら、HDR映像を独立した不透明レイヤーに表示し、その上にコントロールを重ねます。これにより、SDR輝度スライダーで暗くなることなく、Windowsで真のHDRを表示できます。「HDRからSDRへのトーンマッピング」をオフにする必要があります。",
   "Legacy compatibility option": "旧互換性オプション",
   "Line-free video mode": "輝線除去モード",
@@ -1583,8 +1583,8 @@ const settings: Record<string, string> = {
   "Direct P2P streaming": "P2Pを直接ストリーミング",
   "When you have no debrid set up, or a torrent isn't cached, stream it straight from the bundled engine on localhost:11470. This connects to peers over your own connection, the same way Stremio's built-in streaming does.":
     "デブリッドが未設定の場合やTorrentがキャッシュされていない場合、localhost:11470の同梱エンジンから直接ストリーミングします。Stremioの内蔵ストリーミングと同様に、ご自身の回線を介してピアに接続します。",
-  "Use Harbor's built-in engine (beta)": "HAVOC CINEの内蔵エンジンを使用（ベータ）",
-  "Stream torrents through Harbor's own Rust peer-to-peer engine instead of the bundled Stremio Server. Falls back automatically if it can't connect. Status and a self-test live in the Local engine card below.":
+  "Use Havoc Cine's built-in engine (beta)": "HAVOC CINEの内蔵エンジンを使用（ベータ）",
+  "Stream torrents through Havoc Cine's own Rust peer-to-peer engine instead of the bundled Stremio Server. Falls back automatically if it can't connect. Status and a self-test live in the Local engine card below.":
     "同梱のStremio Serverではなく、HAVOC CINE独自のRust製ピアツーピアエンジンでTorrentをストリーミングします。接続できない場合は自動的に代替手段へ切り替わります。状態とセルフテストは、下の「ローカルエンジン」カードで確認できます。",
   "Always re-encode when casting (recommended)": "キャスト時は常に再エンコード（推奨）",
   "On by default. Pipes every cast through ffmpeg as H.264 + AAC + MPEG-TS so Samsung, LG, Sony, and other DLNA TVs accept the stream regardless of source codec. Turn off only if you have a beefy receiver that handles raw HEVC/DTS and want max quality. Requires ffmpeg in PATH.":
@@ -1634,7 +1634,7 @@ const settings: Record<string, string> = {
   "Remove {name}": "{name}を削除",
   "Upload font": "フォントをアップロード",
   "Delete this font?": "このフォントを削除しますか？",
-  "will be removed from Harbor. Anything you've set to use it will fall back to Inter.":
+  "will be removed from Havoc Cine. Anything you've set to use it will fall back to Inter.":
     "は HAVOC CINE から削除されます。これを使用するよう設定した項目は Inter に戻ります。",
   "Show thumbnail preview on hover": "ホバー時にサムネイルプレビューを表示",
   "Generates a frame on the fly as you scrub the seek bar. Works on debrid streams and local files.":
@@ -1681,7 +1681,7 @@ const settings: Record<string, string> = {
     "厳格なリモートストリーミングがオンの間、セルフテストは無効です。このデバイスで小さなテスト用ファイルをP2Pでダウンロードします。",
   "Self-test": "セルフテスト",
   "Remote streaming server": "リモートストリーミングサーバー",
-  "Point Harbor at a streaming server on another machine, like the Stremio service on a home server. P2P streams download and play from that machine instead of this one.":
+  "Point Havoc Cine at a streaming server on another machine, like the Stremio service on a home server. P2P streams download and play from that machine instead of this one.":
     "HAVOC CINE を、ホームサーバー上の Stremio サービスなど、別のマシンにあるストリーミングサーバーへ接続します。P2Pストリームはこのマシンではなく、そのマシンでダウンロード、再生されます。",
   "Use exclusively (never fall back to local)": "排他的に使用（ローカルに切り替えない）",
   "If the server is unreachable, playback fails instead of streaming locally. Use this when your VPN runs on the server machine and torrent traffic must never leave this one.":
@@ -1693,7 +1693,7 @@ const settings: Record<string, string> = {
   "Test failed": "テスト失敗",
   "The server answered with status {status}. Is that a streaming server?":
     "サーバーからステータス {status} が返されました。ストリーミングサーバーのアドレスで間違いありませんか？",
-  "Server reachable in {ms}ms. Harbor will use it for torrent streaming.":
+  "Server reachable in {ms}ms. Havoc Cine will use it for torrent streaming.":
     "サーバーに {ms}ms で接続できました。HAVOC CINE はトレントストリーミングにこのサーバーを使用します。",
   "Could not reach the server within 1.5 seconds. Check the address and that the server machine is online.":
     "1.5秒以内にサーバーへ接続できませんでした。アドレスと、サーバーマシンがオンラインかどうかを確認してください。",
@@ -1707,7 +1707,7 @@ const settings: Record<string, string> = {
     "{cap} Mbps を超えるストリームは、キャッシュ済みでも順位が下がります。",
   "Home layout": "ホームのレイアウト",
   "How the Home page assembles its rails.": "ホーム画面にコンテンツ列を配置する方法を設定します。",
-  "Harbor curated": "HAVOC CINEセレクト",
+  "Havoc Cine curated": "HAVOC CINEセレクト",
   "Hero carousel, Top 10, Trending, In Theaters, per-service rails. Addon catalogs append underneath, deduped.":
     "ヒーローカルーセル、トップ10、トレンド、公開中、サービス別の列を表示します。アドオンのカタログは重複を除いて下に追加されます。",
   "Classic Stremio": "クラシックStremio",
@@ -1755,28 +1755,28 @@ const settings: Record<string, string> = {
   "Lead with the show name instead of the episode title at the top of the player.":
     "プレイヤー上部で、エピソード名ではなくシリーズ名を先頭に表示します。",
   "Block ads & trackers": "広告とトラッカーをブロック",
-  "{n} tracker request blocked this session. Harbor itself sends zero telemetry.":
+  "{n} tracker request blocked this session. Havoc Cine itself sends zero telemetry.":
     "このセッションでトラッカーのリクエストを{n}件ブロックしました。HAVOC CINE自体はテレメトリを一切送信しません。",
-  "{n} tracker requests blocked this session. Harbor itself sends zero telemetry.":
+  "{n} tracker requests blocked this session. Havoc Cine itself sends zero telemetry.":
     "このセッションで {n} 件のトラッカーリクエストをブロックしました。HAVOC CINE 自体はテレメトリを一切送信しません。",
-  "Watching for ad, analytics, and tracking requests. Harbor itself sends zero telemetry.":
+  "Watching for ad, analytics, and tracking requests. Havoc Cine itself sends zero telemetry.":
     "広告、解析、トラッキングのリクエストを監視しています。HAVOC CINE自体はテレメトリを一切送信しません。",
   "Ad, analytics, and tracking requests pass through untouched.":
     "広告、分析、トラッキングのリクエストをそのまま通過させます。",
   "Close to the system tray": "閉じたらシステムトレイに格納",
-  "Closing the window tucks Harbor into the tray instead of quitting, so it reopens instantly. Right-click the tray icon for quick controls, or pick Quit to exit fully.":
+  "Closing the window tucks Havoc Cine into the tray instead of quitting, so it reopens instantly. Right-click the tray icon for quick controls, or pick Quit to exit fully.":
     "ウィンドウを閉じてもHAVOC CINEを終了せずトレイに格納するため、すぐに再表示できます。トレイアイコンを右クリックするとクイック操作ができ、終了を選ぶと完全に終了します。",
   "Always on top": "常に手前に表示",
-  "Keep the Harbor window above other windows.":
+  "Keep the Havoc Cine window above other windows.":
     "HAVOC CINEウィンドウをほかのウィンドウより手前に表示します。",
   "Pause when minimized": "最小化時に一時停止",
-  "Stop playback when you minimize Harbor or send it to the tray.":
+  "Stop playback when you minimize Havoc Cine or send it to the tray.":
     "HAVOC CINEを最小化するかトレイに格納したとき、再生を停止します。",
   "Pause when unfocused": "フォーカス解除時に一時停止",
   "Stop playback whenever another window takes focus.":
     "別のウィンドウにフォーカスが移ると、再生を停止します。",
   "Export everything": "すべてエクスポート",
-  "Saves your whole Harbor setup to one file: theme, home layout, settings, addons, profiles, watchlist, player layouts, watch progress, and more. Your Stremio sign-in is left out on purpose.":
+  "Saves your whole Havoc Cine setup to one file: theme, home layout, settings, addons, profiles, watchlist, player layouts, watch progress, and more. Your Stremio sign-in is left out on purpose.":
     "テーマ、ホーム画面のレイアウト、設定、アドオン、プロフィール、ウォッチリスト、プレイヤーレイアウト、視聴進捗など、HAVOC CINEの設定一式を1つのファイルに保存します。Stremioのログイン情報は意図的に含まれません。",
   "Restore from a backup": "バックアップから復元",
   "Loads a backup file and replaces your current setup with it. Perfect for a new computer. Your Stremio sign-in on this device stays as is.":
@@ -1785,9 +1785,9 @@ const settings: Record<string, string> = {
   "Could not read that file.": "そのファイルを読み込めませんでした。",
   "an unknown date": "不明な日付",
   "Restore this backup?": "このバックアップを復元しますか？",
-  "This replaces your current Harbor setup (theme, home layout, settings, addons, profiles, and more) with the {n} saved entries in this file. Your Stremio sign-in stays as is. Harbor reloads when it finishes.":
+  "This replaces your current Havoc Cine setup (theme, home layout, settings, addons, profiles, and more) with the {n} saved entries in this file. Your Stremio sign-in stays as is. Havoc Cine reloads when it finishes.":
     "現在のHAVOC CINE設定（テーマ、ホーム画面のレイアウト、設定、アドオン、プロフィールなど）を、このファイルに保存された{n}件のデータで置き換えます。Stremioのログイン状態はそのまま維持されます。完了するとHAVOC CINEが再読み込みされます。",
-  "Saved {when} from Harbor {app}.": "{when}にHAVOC CINE {app}から保存。",
+  "Saved {when} from Havoc Cine {app}.": "{when}にHAVOC CINE {app}から保存。",
   "Restoring...": "復元中...",
   "Restore and reload": "復元して再読み込み",
   "Xtream credentials were left out of this backup.":
@@ -1795,28 +1795,28 @@ const settings: Record<string, string> = {
   "Get beta updates": "ベータ版の更新を受け取る",
   "Receive early builds with the newest fixes before they reach the stable release. Betas can be rough around the edges; switch this off to return to stable at the next update.":
     "安定版のリリース前に、最新の修正を含む先行ビルドを受け取ります。ベータ版は動作が不安定な場合があります。オフにすると、次回の更新時に安定版へ戻ります。",
-  "Catch stremio:// install links inside Harbor": "stremio://インストールリンクをHAVOC CINE内で開く",
-  "Harbor's in-app installer animates the manifest install and keeps you in context. Anything Harbor installs is also synced to your Stremio account, so the official app stays the canonical library. Turn this off and Stremio becomes the only handler for stremio:// links; Harbor still installs anything you trigger from inside the app (Configure & install, paste, drag-and-drop).":
+  "Catch stremio:// install links inside Havoc Cine": "stremio://インストールリンクをHAVOC CINE内で開く",
+  "Havoc Cine's in-app installer animates the manifest install and keeps you in context. Anything Havoc Cine installs is also synced to your Stremio account, so the official app stays the canonical library. Turn this off and Stremio becomes the only handler for stremio:// links; Havoc Cine still installs anything you trigger from inside the app (Configure & install, paste, drag-and-drop).":
     "HAVOC CINEのアプリ内インストーラーでは、マニフェストのインストールがアニメーションで表示され、そのまま操作を続けられます。HAVOC CINEでインストールしたものはStremioアカウントにも同期されるため、公式アプリのライブラリが常に正となります。オフにすると、stremio://リンクはStremioのみで開かれます。HAVOC CINE内から実行したインストールは引き続きHAVOC CINEで行われます（「設定してインストール」、貼り付け、ドラッグ＆ドロップ）。",
-  "Heads up: if Stremio is also installed, Windows may ask which app to use the first time a stremio:// link fires. Pick Harbor to make it stick.":
+  "Heads up: if Stremio is also installed, Windows may ask which app to use the first time a stremio:// link fires. Pick Havoc Cine to make it stick.":
     "注意: Stremioもインストールされている場合、stremio://リンクを初めて開く際に、使用するアプリをWindowsが確認することがあります。HAVOC CINEを選ぶと、以後もHAVOC CINEで開きます。",
-  "stremio:// links now open in the Stremio app. Harbor will only install when you trigger it from inside Harbor.":
+  "stremio:// links now open in the Stremio app. Havoc Cine will only install when you trigger it from inside Havoc Cine.":
     "stremio://リンクはStremioアプリで開くようになりました。HAVOC CINEでインストールされるのは、HAVOC CINE内から実行した場合のみです。",
   "Downloading {pct}%": "ダウンロード中 {pct}%",
   "Downloaded. Ready to install and restart.":
     "ダウンロードが完了しました。インストールして再起動できます。",
-  "Installing. Harbor will restart.": "インストール中です。HAVOC CINEが再起動します。",
+  "Installing. Havoc Cine will restart.": "インストール中です。HAVOC CINEが再起動します。",
   "A new version is ready to download.": "新しいバージョンをダウンロードできます。",
   "You're on the latest version.": "最新バージョンです。",
   "Couldn't reach the update server. Try again in a moment.":
     "更新サーバーに接続できませんでした。しばらくしてからもう一度お試しください。",
-  "Harbor checks automatically every few hours.": "HAVOC CINEは数時間ごとに自動で更新を確認します。",
-  "Harbor {version} available": "HAVOC CINE {version}を利用できます",
+  "Havoc Cine checks automatically every few hours.": "HAVOC CINEは数時間ごとに自動で更新を確認します。",
+  "Havoc Cine {version} available": "HAVOC CINE {version}を利用できます",
   "Update now": "今すぐ更新",
   "Check for updates": "更新を確認",
   "Show on Discord": "Discordに表示",
   "Show what you are listening to": "再生中の曲を表示",
-  "Share the track, artist and album art while music plays, with a Listen in Harbor button.":
+  "Share the track, artist and album art while music plays, with a Listen in Havoc Cine button.":
     "音楽の再生中に曲名、アーティスト、アルバムアートを表示し、「Listen in HAVOC CINE」ボタンを添えます。",
   "Display what you are watching on your Discord profile, with the show poster and a live progress bar. Requires the Discord desktop app to be running.":
     "視聴中の作品を、ポスターとリアルタイムの進行状況バー付きでDiscordプロフィールに表示します。Discordデスクトップアプリが起動している必要があります。",
@@ -1827,7 +1827,7 @@ const settings: Record<string, string> = {
   "Keep the presence visible when playback is paused.":
     "再生を一時停止している間もステータスを表示します。",
   "Show while browsing": "閲覧中も表示",
-  "Display 'Browsing Harbor' when nothing is playing.":
+  "Display 'Browsing Havoc Cine' when nothing is playing.":
     "何も再生していないときに「HAVOC CINEを閲覧中」と表示します。",
   "Show poster": "ポスターを表示",
   "Reveal the show or movie artwork. Off keeps the title but hides the poster.":
@@ -1863,7 +1863,7 @@ const settings: Record<string, string> = {
   "Library is empty. Nothing to repair.": "ライブラリは空です。修復する項目はありません。",
   "{repaired} fixed, {clean} already clean": "{repaired}件を修復、{clean}件は修復不要",
   ", {n} unrepairable": "、{n}件は修復不可",
-  "Rewrites every library item to match Stremio's exact schema. Run once if your Stremio app started crashing after Harbor synced playback.":
+  "Rewrites every library item to match Stremio's exact schema. Run once if your Stremio app started crashing after Havoc Cine synced playback.":
     "すべてのライブラリ項目をStremioの正確なスキーマに合わせて書き換えます。HAVOC CINEが再生状況を同期した後にStremioアプリがクラッシュするようになった場合は、一度実行してください。",
   "Fetching {n} items…": "{n}件を取得中…",
   "Fetching library index…": "ライブラリのインデックスを取得中…",
@@ -1876,11 +1876,11 @@ const settings: Record<string, string> = {
   "Repair now": "今すぐ修復",
   "Web build": "Web版",
   "Where your data lives": "データの保存場所",
-  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Harbor servers never see any of it. Clearing your browser data wipes it.":
+  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Havoc Cine servers never see any of it. Clearing your browser data wipes it.":
     "ここで保存したデータはすべて、このブラウザ内にのみ保持されます。Stremioのログイン情報、APIキー、視聴状況、ストリーム選択キャッシュ、非表示にしたヒントなどです。HAVOC CINEのサーバーに送信されることはありません。ブラウザのデータを消去すると、すべて削除されます。",
   "The web build can't run mpv, the trickplay generator, the local bandwidth probe, or your own Cloudflare relay. If you want HDR passthrough, TrueHD or DTS-HD audio, and smoother seeking, grab the desktop app.":
     "Web版では、mpv、トリックプレイ生成、ローカル帯域幅テスト、独自のCloudflareリレーは利用できません。HDRパススルー、TrueHDまたはDTS-HD音声、よりスムーズなシークが必要な場合は、デスクトップ版をご利用ください。",
-  "Get Harbor for desktop": "HAVOC CINEデスクトップ版を入手",
+  "Get Havoc Cine for desktop": "HAVOC CINEデスクトップ版を入手",
   "Source code": "ソースコード",
   "Your relay is live": "リレーは稼働中です",
   "Connected to relay": "リレーに接続しました",
@@ -1893,14 +1893,14 @@ const settings: Record<string, string> = {
   "Testing…": "テスト中…",
   "Relay version {version}. Update available.": "リレーのバージョンは{version}です。更新できます。",
   "Relay is current (v{version}).": "リレーは最新です（v{version}）。",
-  "Harbor's public relay updates automatically; nothing to do.":
+  "Havoc Cine's public relay updates automatically; nothing to do.":
     "HAVOC CINEの公開リレーは自動で更新されます。操作は不要です。",
   "Redeploy to pick up the latest Watch Together fixes. The in-app banner clears once the new version is live.":
     "再デプロイして、同時視聴の最新修正を適用してください。新しいバージョンが稼働すると、アプリ内のバナーは消えます。",
   "Running the latest Watch Together protocol.": "最新の同時視聴プロトコルで動作しています。",
   "Redeploy instructions": "再デプロイ手順",
   "Backup credentials": "認証情報をバックアップ",
-  "Cloudflare shows API tokens only once. Save a copy now or you'll lose the ability to stop or redeploy this relay from Harbor.":
+  "Cloudflare shows API tokens only once. Save a copy now or you'll lose the ability to stop or redeploy this relay from Havoc Cine.":
     "CloudflareでAPIトークンが表示されるのは一度だけです。今すぐコピーを保存してください。保存しないと、HAVOC CINEからこのリレーを停止または再デプロイできなくなります。",
   "Relay verified end-to-end": "リレーの全経路を確認済み",
   "Relay test failed": "リレーのテストに失敗しました",
@@ -1917,9 +1917,9 @@ const settings: Record<string, string> = {
   "Enter an existing relay URL:": "既存のリレーURLを入力:",
   "Only enter URLs for relays you operate or trust. A relay only carries Watch Together sync messages (play, pause, seek). Nothing else passes through it.":
     "自分で運用しているか、信頼できるリレーのURLのみ入力してください。リレーを通るのは、一緒に観る機能の同期メッセージ（再生、一時停止、シーク）だけです。それ以外のデータは一切送信されません。",
-  "Hit your daily quota? Use Harbor's public relay, or host your own.":
+  "Hit your daily quota? Use Havoc Cine's public relay, or host your own.":
     "1日の上限に達しましたか？HAVOC CINEの公開リレーを使うか、自分でリレーをホストできます。",
-  "Use Harbor's public relay": "HAVOC CINEの公開リレーを使用",
+  "Use Havoc Cine's public relay": "HAVOC CINEの公開リレーを使用",
   "Documentation: run your own relay": "ドキュメント: 自分のリレーを運用",
   "Install failed": "インストールに失敗しました",
   "Installed via {label}": "{label}経由でインストール済み",
@@ -1931,7 +1931,7 @@ const settings: Record<string, string> = {
     "設定ページで発行されたマニフェストURLを貼り付け",
   "View all": "すべて表示",
   "Where alerts go": "通知先",
-  "Connect Discord or Telegram and Harbor posts a message when something you follow is about to drop. Hit Test to send yourself a sample first.":
+  "Connect Discord or Telegram and Havoc Cine posts a message when something you follow is about to drop. Hit Test to send yourself a sample first.":
     "DiscordまたはTelegramを接続すると、フォロー中の作品がまもなく配信される際にHAVOC CINEがメッセージを送信します。まず「テスト」を押して、サンプルを自分宛てに送信できます。",
   "What to send": "送信内容",
   "Pick which calendars feed your alerts. Items are deduped across sources before sending.":
@@ -1943,7 +1943,7 @@ const settings: Record<string, string> = {
   "Anime tweaks": "アニメ向け調整",
   "Anime4K real-time upscaling, smooth motion, and where SVP fits in. All the anime-specific picture enhancements in one place.":
     "Anime4Kのリアルタイムアップスケーリング、モーションスムージング、SVPの使い分けなど、アニメ専用の画質向上機能をまとめています。",
-  "Real-time GPU upscaling that sharpens lines and cleans up gradients on anime, built right into Harbor's player. The one-tap setup below grabs the shaders; nothing else to install.":
+  "Real-time GPU upscaling that sharpens lines and cleans up gradients on anime, built right into Havoc Cine's player. The one-tap setup below grabs the shaders; nothing else to install.":
     "HAVOC CINEのプレイヤーに組み込まれたリアルタイムGPUアップスケーリングで、アニメの線をくっきりさせ、グラデーションを滑らかにします。下のワンタップ設定でシェーダーを取得でき、ほかにインストールするものはありません。",
   "Enable Anime4K": "Anime4Kを有効化",
   "Sharper lines and cleaner gradients on anime, in real time. Heaviest on the graphics card of everything here.":
@@ -1954,28 +1954,28 @@ const settings: Record<string, string> = {
   "Smooth motion": "モーションスムージング",
   "Anime is drawn on twos and threes, so fast pans can judder. Smoothing fills in the gaps so motion glides.":
     "アニメは2コマ打ちや3コマ打ちで描かれるため、高速パンがカクつくことがあります。スムージングで間のフレームを補い、動きを滑らかにします。",
-  "Harbor's built-in frame interpolation. Smooths panning, best on anime. Needs a display refresh rate above the video's frame rate, and can stutter on weak GPUs. Lighter than SVP.":
+  "Havoc Cine's built-in frame interpolation. Smooths panning, best on anime. Needs a display refresh rate above the video's frame rate, and can stutter on weak GPUs. Lighter than SVP.":
     "HAVOC CINE内蔵のフレーム補間です。パンを滑らかにし、特にアニメに適しています。ディスプレイのリフレッシュレートが動画のフレームレートを上回っている必要があり、性能の低いGPUではカクつくことがあります。SVPより軽量です。",
   "SVP frame interpolation": "SVPフレーム補間",
-  "Genuine 48/60fps motion on anime, rendered right inside Harbor's player. SVP supplies the engine (VapourSynth + svpflow) and runs in your tray for licensing; Harbor's own player applies the interpolation, so it stays embedded and fully under your control. One-time install, then flip it on.":
+  "Genuine 48/60fps motion on anime, rendered right inside Havoc Cine's player. SVP supplies the engine (VapourSynth + svpflow) and runs in your tray for licensing; Havoc Cine's own player applies the interpolation, so it stays embedded and fully under your control. One-time install, then flip it on.":
     "HAVOC CINEのプレイヤー内で直接処理し、アニメを本格的な48/60fpsの動きで再生します。SVPはエンジン（VapourSynth + svpflow）を提供し、ライセンス管理のためシステムトレイで動作します。補間はHAVOC CINE独自のプレイヤーが適用するため、プレイヤーに統合されたまま、すべて自分で制御できます。一度インストールしたら、あとはオンにするだけです。",
   "SVP (free)": "SVP（無料）",
-  "Install SVP once (the free tier is enough). It bundles VapourSynth + svpflow; Harbor reuses them, no extra setup.":
+  "Install SVP once (the free tier is enough). It bundles VapourSynth + svpflow; Havoc Cine reuses them, no extra setup.":
     "SVPは一度だけインストールしてください。無料版で十分です。VapourSynth + svpflowが同梱されており、HAVOC CINEがそれらを利用するため、追加設定は不要です。",
-  "Installed and detected. Harbor found its interpolation engine and will drive it directly.":
+  "Installed and detected. Havoc Cine found its interpolation engine and will drive it directly.":
     "インストール済みで、検出されました。HAVOC CINEが補間エンジンを検出し、直接制御します。",
-  "SVP is installed but Harbor couldn't find its engine files (svpflow + VapourSynth). Try repairing the SVP install, or reopen SVP once.":
+  "SVP is installed but Havoc Cine couldn't find its engine files (svpflow + VapourSynth). Try repairing the SVP install, or reopen SVP once.":
     "SVPはインストールされていますが、HAVOC CINEがエンジンファイル（svpflow + VapourSynth）を検出できませんでした。SVPのインストールを修復するか、SVPを一度起動し直してください。",
   "Get SVP (free)": "SVPを入手（無料）",
   "Open SVP": "SVPを開く",
   "Enable SVP": "SVPを有効化",
-  "Harbor's player applies the interpolation itself, embedded like normal playback, and starts SVP Manager in the tray for licensing. Restart playback to apply. If video goes black or won't start, turn this off.":
+  "Havoc Cine's player applies the interpolation itself, embedded like normal playback, and starts SVP Manager in the tray for licensing. Restart playback to apply. If video goes black or won't start, turn this off.":
     "HAVOC CINEのプレイヤー自体が補間を適用するため、通常の再生と同じようにプレイヤーへ統合されます。また、ライセンス管理のためSVP Managerをシステムトレイで起動します。適用するには再生をやり直してください。映像が真っ黒になるか再生できない場合は、オフにしてください。",
-  "Finish the install above first. Flipping this on now won't do anything until Harbor can find SVP's engine.":
+  "Finish the install above first. Flipping this on now won't do anything until Havoc Cine can find SVP's engine.":
     "先に上のインストールを完了してください。HAVOC CINEがSVPのエンジンを検出するまで、今オンにしても何も起こりません。",
   "Couldn't start SVP Manager: {err}": "SVP Managerを起動できませんでした: {err}",
   "Couldn't set up SVP: {err}": "SVPを設定できませんでした: {err}",
-  "Anime4K and smooth-motion run on the bundled mpv engine in the Harbor desktop app. They have no effect in the browser.":
+  "Anime4K and smooth-motion run on the bundled mpv engine in the Havoc Cine desktop app. They have no effect in the browser.":
     "Anime4Kとモーションスムージングは、HAVOC CINEデスクトップアプリに同梱されたmpvエンジンで動作します。ブラウザでは効果がありません。",
   "Download the desktop app to use anime enhancements.":
     "アニメ向け画質向上機能を使うには、デスクトップアプリをダウンロードしてください。",
@@ -2006,7 +2006,7 @@ const settings: Record<string, string> = {
     "すべてCPUでデコードします。互換性は最も高い一方、発熱が増え、4Kではカクつくことがあります。ハードウェアデコードをオンにすると映像が乱れる場合にのみ使用してください。",
   "Forces the graphics card on. Smoothest and coolest, but a few old or unusual files may refuse to play. Switch back to Auto if something won't start.":
     "グラフィックカードを強制的に使用します。最も滑らかに再生でき、発熱も抑えられますが、一部の古いファイルや特殊なファイルは再生できないことがあります。再生できない場合は「自動」に戻してください。",
-  "Harbor uses the graphics card when it's safe and falls back to the CPU when it isn't. The right call for almost everyone.":
+  "Havoc Cine uses the graphics card when it's safe and falls back to the CPU when it isn't. The right call for almost everyone.":
     "安全に使える場合はHAVOC CINEがグラフィックカードを使用し、使えない場合はCPUに切り替えます。ほとんどの方に最適な設定です。",
   "Picture adjustments": "画質調整",
   "Nudge the image to taste. Start with a one-tap look below, then fine-tune with the dials. Everything resets cleanly, so you can't break anything.":
@@ -2029,7 +2029,7 @@ const settings: Record<string, string> = {
   Sharpen: "シャープネス",
   "Reset picture": "画質をリセット",
   "Color & HDR": "カラーとHDR",
-  "How Harbor squeezes HDR movies onto a normal screen. Auto is right for almost everyone; the curves below just change the look (punchy vs soft). Only matters on HDR sources.":
+  "How Havoc Cine squeezes HDR movies onto a normal screen. Auto is right for almost everyone; the curves below just change the look (punchy vs soft). Only matters on HDR sources.":
     "HAVOC CINEがHDR映画を通常の画面に合わせて表示する方法を設定します。ほとんどの場合は「自動」が最適です。下のカーブでは、鮮やかさや柔らかさなどの見え方だけが変わります。HDRソースにのみ影響します。",
   "Tone-mapping curve": "トーンマッピングカーブ",
   "Auto (recommended)": "自動（推奨）",
@@ -2042,7 +2042,7 @@ const settings: Record<string, string> = {
   "On an HDR display, stretches normal (non-HDR) movies to use the extra brightness range. Leave off on a regular screen; it can look washed out.":
     "HDRディスプレイで、通常の非HDR映画を拡張された明るさの範囲に合わせます。通常の画面ではオフにしてください。色が薄く見えることがあります。",
   "Slow or unstable connection": "低速または不安定な接続",
-  "If video keeps pausing to buffer, or you're on spotty Wi-Fi or a far-away server, this gives Harbor a bigger head start so playback rides through the rough patches.":
+  "If video keeps pausing to buffer, or you're on spotty Wi-Fi or a far-away server, this gives Havoc Cine a bigger head start so playback rides through the rough patches.":
     "動画のバッファリングが頻繁に発生する場合や、Wi-Fiが不安定な場合、遠方のサーバーを利用している場合に、HAVOC CINEがより多くのデータを先読みし、通信が不安定でも再生を続けやすくします。",
   "Build a bigger buffer": "バッファを増やす",
   "Loads more of the video ahead of time before playing. Smoother on weak connections, uses a little more memory and takes a moment longer to start.":
@@ -2053,7 +2053,7 @@ const settings: Record<string, string> = {
   "Turn on if you watch on a laptop or headphones and dialogue feels too quiet next to the effects. Leave off if you have a real surround setup or a soundbar.":
     "ノートPCやヘッドホンで視聴していて、効果音に比べてセリフが小さく感じる場合はオンにしてください。本格的なサラウンド環境やサウンドバーを使用している場合はオフにしてください。",
   "Advanced (mpv.conf)": "詳細設定（mpv.conf）",
-  "The escape hatch for power users. One mpv option per line as key=value, exactly like mpv.conf. These apply last, so they override every dial above. Anything Harbor can't read is skipped, so a typo won't break playback. Restart playback to apply.":
+  "The escape hatch for power users. One mpv option per line as key=value, exactly like mpv.conf. These apply last, so they override every dial above. Anything Havoc Cine can't read is skipped, so a typo won't break playback. Restart playback to apply.":
     "上級者向けの設定です。mpv.confと同じ形式で、1行に1つずつmpvオプションをkey=valueとして入力します。これらは最後に適用されるため、上のすべての設定より優先されます。HAVOC CINEが読み取れない行は無視されるので、入力ミスがあっても再生に支障はありません。適用するには再生をやり直してください。",
   "1 option active": "1個のオプションが有効",
   "{n} options active": "{n}個のオプションが有効",
@@ -2064,7 +2064,7 @@ const settings: Record<string, string> = {
   "Heads up: {keys} can load outside scripts or open your player to the network. Only keep these if you know exactly what they do.":
     "注意: {keys}は外部スクリプトを読み込んだり、プレイヤーをネットワークに公開したりする可能性があります。動作を正確に理解している場合のみ残してください。",
   "See the mpv.conf your dials above generate": "上の設定から生成されるmpv.confを表示",
-  "These tune the bundled mpv engine, which runs in the Harbor desktop app. They have no effect in the browser.":
+  "These tune the bundled mpv engine, which runs in the Havoc Cine desktop app. They have no effect in the browser.":
     "これらはHAVOC CINEデスクトップアプリで動作する内蔵mpvエンジンを調整します。ブラウザには影響しません。",
   "Download the desktop app to use video tuning.":
     "映像を調整するにはデスクトップアプリをダウンロードしてください。",
@@ -2099,20 +2099,20 @@ const settings: Record<string, string> = {
   "Generate a Cloudflare API token with": "次の権限を持つCloudflare APIトークンを生成します:",
   and: "および",
   "permissions at": "権限。作成先:",
-  "Paste it into Harbor.": "HAVOC CINEに貼り付けます。",
+  "Paste it into Havoc Cine.": "HAVOC CINEに貼り付けます。",
   "Wait for the upload to finish. The relay URL gets written to":
     "アップロードが完了するまで待ちます。リレーURLはHAVOC CINE設定の",
-  "in Harbor settings.": "に保存されます。",
+  "in Havoc Cine settings.": "に保存されます。",
   "Save the worker source. Copy": "ワーカーのソースを保存します。HAVOC CINEリポジトリから",
-  "from the Harbor repo into a new directory as": "を新しいディレクトリに次の名前でコピーします:",
+  "from the Havoc Cine repo into a new directory as": "を新しいディレクトリに次の名前でコピーします:",
   "Save this": "次の",
   "next to it:": "をその隣に保存します:",
   "Note the URL Cloudflare returns. It looks like":
     "Cloudflareから返されたURLを控えてください。形式は次のとおりです:",
-  "In Harbor: Settings, Harbor Relay, then": "HAVOC CINEで「設定」>「HAVOC CINE Relay」を開き、次に",
+  "In Havoc Cine: Settings, Havoc Cine Relay, then": "HAVOC CINEで「設定」>「HAVOC CINE Relay」を開き、次に",
   "Paste the URL with": "URLを貼り付けます。スキームには",
   "as the scheme instead of": "を使用し、次のスキームは使用しません:",
-  "Settings, Harbor Relay, then": "「設定」>「HAVOC CINE Relay」を開き、次に",
+  "Settings, Havoc Cine Relay, then": "「設定」>「HAVOC CINE Relay」を開き、次に",
   "The test calls": "テストでは",
   "and confirms the worker is reachable and running a current version. A passing test means Watch Together rooms will connect.":
     "を呼び出し、ワーカーに到達でき、最新バージョンで動作していることを確認します。テストに合格すれば、Watch Togetherルームに接続できます。",
@@ -2121,7 +2121,7 @@ const settings: Record<string, string> = {
   "subdomain acts as the access token. There is no login.":
     "サブドメインがアクセストークンとして機能します。ログインはありません。",
   "To run a public relay, post the": "公開リレーとして運用するには、",
-  "URL on r/Stremio or wherever your community lives. Other Harbor users paste it into Settings, Harbor Relay,":
+  "URL on r/Stremio or wherever your community lives. Other Havoc Cine users paste it into Settings, Havoc Cine Relay,":
     "URLをr/Stremioやコミュニティの活動場所に投稿します。他のHAVOC CINEユーザーは、そのURLを「設定」>「HAVOC CINE Relay」に貼り付けます。",
   "returns JSON with the worker version. Used by the test button.":
     "はワーカーのバージョンを含むJSONを返します。テストボタンで使用されます。",
@@ -2142,7 +2142,7 @@ const settings: Record<string, string> = {
   "Focus GIF URL": "フォーカス時のGIF URL",
   "Addon not installed": "アドオンがインストールされていません",
   "This section depends on the addon": "このセクションにはアドオンが必要です",
-  "You must install this addon in your Stremio account first so Harbor can fetch its works.":
+  "You must install this addon in your Stremio account first so Havoc Cine can fetch its works.":
     "HAVOC CINEで作品を取得するには、まずStremioアカウントにこのアドオンをインストールしてください。",
   "Missing TMDB Key": "TMDBキーがありません",
   "This section relies on TMDB discovery features.":
@@ -2151,7 +2151,7 @@ const settings: Record<string, string> = {
     "このフォルダーを表示するには、「ライブラリとメタデータ」設定でTMDB APIキーを追加してください。",
   OK: "OK",
   "Loading...": "読み込み中...",
-  "Bring your Letterboxd watchlist, diary, liked films and lists into Harbor via the Stremboxd bridge.":
+  "Bring your Letterboxd watchlist, diary, liked films and lists into Havoc Cine via the Stremboxd bridge.":
     "Stremboxd連携を使って、Letterboxdのウォッチリスト、日記、いいねした映画、リストをHAVOC CINEに取り込めます。",
   "Enable Letterboxd integration": "Letterboxd連携を有効にする",
   "Shows your Letterboxd catalogs on the home page and a Letterboxd panel on film pages.":
@@ -2161,7 +2161,7 @@ const settings: Record<string, string> = {
   Full: "全体",
   "Public mode uses just your username: watchlist, liked films, popular and Top 250. No password needed.":
     "公開モードではユーザー名のみを使用し、ウォッチリスト、いいねした映画、人気作品、Top 250を利用できます。パスワードは不要です。",
-  "Full mode signs in with your Letterboxd password to also unlock your diary, friends activity and your personal ratings. Your password is sent only to Stremboxd to obtain a token — Harbor never stores it.":
+  "Full mode signs in with your Letterboxd password to also unlock your diary, friends activity and your personal ratings. Your password is sent only to Stremboxd to obtain a token — Havoc Cine never stores it.":
     "フルモードではLetterboxdのパスワードでログインし、日記、フレンドのアクティビティ、自分の評価も利用できます。パスワードはトークン取得のためにStremboxdにのみ送信され、HAVOC CINEには保存されません。",
   "Letterboxd username": "Letterboxdユーザー名",
   "Letterboxd password": "Letterboxdパスワード",
@@ -2195,7 +2195,7 @@ const settings: Record<string, string> = {
   "Choose an avatar": "アバターを選択",
   "{n} avatars across film, TV, and anime.": "映画、テレビ、アニメのアバター{n}個。",
   "Rights and usage": "権利と利用について",
-  "Fan-made avatars for personal use. Harbor claims no rights to these characters; they belong to their creators and studios, shown here under fair use. Every one is optimized down to a tiny WebP.":
+  "Fan-made avatars for personal use. Havoc Cine claims no rights to these characters; they belong to their creators and studios, shown here under fair use. Every one is optimized down to a tiny WebP.":
     "個人利用向けのファンメイドアバターです。HAVOC CINEはこれらのキャラクターに関する権利を主張しません。権利は各制作者およびスタジオに帰属し、ここではフェアユースの範囲で掲載しています。すべて小容量のWebPに最適化されています。",
   "or use one of our avatars": "または用意されたアバターを使用",
   "Random avatar": "ランダムなアバター",
@@ -2280,7 +2280,7 @@ const settings: Record<string, string> = {
   "Re-open the stream you are watching and pick it back up where you left off.":
     "視聴中のストリームを開き直し、中断したところから再生を再開します。",
   "Restart streaming server": "ストリーミングサーバーを再起動",
-  "Restart Harbor's own streaming server, then reload the stream once it is back. Desktop only.":
+  "Restart Havoc Cine's own streaming server, then reload the stream once it is back. Desktop only.":
     "HAVOC CINE内蔵のストリーミングサーバーを再起動し、復帰後にストリームを再読み込みします。デスクトップアプリでのみ利用できます。",
   "Buffer size": "バッファサイズ",
   Small: "小",
@@ -2291,7 +2291,7 @@ const settings: Record<string, string> = {
   "Wait before playing": "再生開始までの待機",
   "Holds up to {size} in memory while a video plays.":
     "動画の再生中、最大{size}をメモリに保持します。",
-  "Harbor sizes the head start for each title and grows it once playback settles. Right for almost everyone.":
+  "Havoc Cine sizes the head start for each title and grows it once playback settles. Right for almost everyone.":
     "HAVOC CINEが作品ごとに先読み量を調整し、再生が安定してから増やします。ほとんどの場合はこの設定が最適です。",
   "The quickest start and the least memory used. Good on a fast, steady connection, or on a machine that is short on memory.":
     "最も早く再生が始まり、メモリ使用量も最小です。高速で安定した接続や、メモリに余裕のないパソコンに向いています。",

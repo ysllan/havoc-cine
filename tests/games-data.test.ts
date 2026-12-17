@@ -222,7 +222,7 @@ test("saved games retain platforms and price across reload without leaking betwe
       readSavedGames("local")[0].capsule.startsWith("https://shared.akamai.steamstatic.com/"),
     );
     memory.set(
-      "harbor.games.saved.v1:one",
+      "havoc.games.saved.v1:one",
       JSON.stringify([
         { steamId: 5, name: "Bad", capsule: "javascript:x" },
         { ...game, platforms: 2 },

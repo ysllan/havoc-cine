@@ -19,11 +19,11 @@ export const BELL_CATEGORIES = [
   { id: "theme_comments", label: "Commented on your theme", group: "Themes" },
   { id: "theme_downloads", label: "Theme download milestones", group: "Themes" },
   { id: "theme_ratings", label: "Theme rating milestones", group: "Themes" },
-  { id: "badges", label: "Earned a badge", group: "Harbor" },
-  { id: "game_sources", label: "Game source availability", group: "Harbor" },
-  { id: "diagnostics", label: "Diagnostics requests", group: "Harbor" },
-  { id: "system", label: "Messages from Harbor", group: "Harbor" },
-  { id: "other", label: "Other notifications", group: "Harbor" },
+  { id: "badges", label: "Earned a badge", group: "Havoc Cine" },
+  { id: "game_sources", label: "Game source availability", group: "Havoc Cine" },
+  { id: "diagnostics", label: "Diagnostics requests", group: "Havoc Cine" },
+  { id: "system", label: "Messages from Havoc Cine", group: "Havoc Cine" },
+  { id: "other", label: "Other notifications", group: "Havoc Cine" },
 ] as const;
 export type BellCategory = (typeof BELL_CATEGORIES)[number]["id"];
 export type BellPreferences = Record<BellCategory, boolean>;
@@ -33,7 +33,7 @@ const entries = new Map<string, Entry>();
 const pending = new Map<string, Promise<void>>();
 const listeners = new Set<() => void>();
 const scope = () => currentAuthor()?.id ?? `guest:${activeProfileId()}`;
-const storageKey = (key: string) => `harbor.bell-preferences.v1:${key}`;
+const storageKey = (key: string) => `havoc.bell-preferences.v1:${key}`;
 const emit = () => {
   for (const listener of listeners) listener();
 };

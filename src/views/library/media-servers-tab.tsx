@@ -75,7 +75,7 @@ const fallbackMeta = (title: MediaServerTitle): Meta => ({
   name: title.fallbackTitle,
   releaseInfo: title.year ? String(title.year) : undefined,
 });
-const REVIEW_DISMISSED_KEY = "harbor.media-server.review-dismissed.v2";
+const REVIEW_DISMISSED_KEY = "havoc.media-server.review-dismissed.v2";
 const reviewDismissedStorageKey = () => `${REVIEW_DISMISSED_KEY}.${activeProfileId()}`;
 
 export function MediaServersTab({ scrollRef }: { scrollRef?: RefObject<HTMLElement | null> }) {
@@ -107,7 +107,7 @@ export function MediaServersTab({ scrollRef }: { scrollRef?: RefObject<HTMLEleme
     try {
       const stored = localStorage.getItem(reviewDismissedStorageKey());
       if (stored != null) return Number(stored) || 0;
-      return localStorage.getItem("harbor.media-server.review-dismissed.v1") === "1"
+      return localStorage.getItem("havoc.media-server.review-dismissed.v1") === "1"
         ? Number.MAX_SAFE_INTEGER
         : 0;
     } catch {
@@ -716,7 +716,7 @@ export function MediaServersTab({ scrollRef }: { scrollRef?: RefObject<HTMLEleme
         <button
           className="rounded-md bg-ink px-4 py-2 text-[12.5px] font-semibold text-canvas"
           onClick={() => {
-            sessionStorage.setItem("harbor.settings.streaming.home-servers", "1");
+            sessionStorage.setItem("havoc.settings.streaming.home-servers", "1");
             openSettings("streaming");
           }}
         >
@@ -1262,7 +1262,7 @@ const ServerCard = memo(function ServerCard({
         icon: <Server size={14} />,
         restoreFocus: false,
         run: () => {
-          sessionStorage.setItem("harbor.settings.streaming.home-servers", "1");
+          sessionStorage.setItem("havoc.settings.streaming.home-servers", "1");
           openSettings("streaming");
         },
       },

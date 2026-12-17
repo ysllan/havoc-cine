@@ -400,7 +400,7 @@ function SimsCompanionBody({
         <strong dir="auto">{file.path.split("/").at(-1)}</strong>
         <small dir="auto">
           {file.path.includes("/")
-            ? data?.state.groups.find((g) => file.path.startsWith(`Harbor-${g.id}/`))?.title ||
+            ? data?.state.groups.find((g) => file.path.startsWith(`Havoc Cine-${g.id}/`))?.title ||
               file.path.slice(0, file.path.lastIndexOf("/"))
             : "Mods"}
         </small>
@@ -824,7 +824,7 @@ function SimsCompanionBody({
                             group.enabled
                               ? group.files.find((f) => f.name.toLowerCase().endsWith(".package"))
                                   ?.name &&
-                                `Harbor-${group.id}/${group.files.find((f) => f.name.toLowerCase().endsWith(".package"))!.name}`
+                                `Havoc Cine-${group.id}/${group.files.find((f) => f.name.toLowerCase().endsWith(".package"))!.name}`
                               : undefined
                           }
                           active={active}

@@ -33,11 +33,11 @@ Object.defineProperty(globalThis, "localStorage", {
 const roster = (
   activeId: string,
   profiles: Array<{ id: string; isPrimary?: boolean; shareStremioWith?: string | null }>,
-) => storage.setItem("harbor.profiles.v1", JSON.stringify({ activeId, profiles }));
+) => storage.setItem("havoc.profiles.v1", JSON.stringify({ activeId, profiles }));
 
 const session = (profileId: string, userId: string) =>
   storage.setItem(
-    `harbor.auth.${profileId}`,
+    `havoc.auth.${profileId}`,
     JSON.stringify({ authKey: `token-${userId}`, user: { _id: userId, email: "" } }),
   );
 
@@ -65,28 +65,28 @@ test("a profile switch pairs each profile with its own Stremio account", () => {
 
   // A missing session for the selected profile must not fall back to another
   // profile's account.
-  storage.removeItem("harbor.auth.b");
+  storage.removeItem("havoc.auth.b");
   roster("b", [{ id: "a", isPrimary: true }, { id: "b" }]);
   assert.equal(cwCacheOwnerKey(), "stremio|b|b|signed-out");
 });
 
 test("a Nuvio account or slot change changes the owner", () => {
   storage.clear();
-  storage.setItem("harbor.account-provider", "nuvio");
+  storage.setItem("havoc.account-provider", "nuvio");
   storage.setItem(
-    "harbor.nuvio.state.v1",
+    "havoc.nuvio.state.v1",
     JSON.stringify({ activeProfileIndex: 2, session: { user: { id: "acct-n" } } }),
   );
   assert.equal(cwCacheOwnerKey(), "nuvio|nuvio-2|nuvio.v2.acct-n.slot.2");
 
   storage.setItem(
-    "harbor.nuvio.state.v1",
+    "havoc.nuvio.state.v1",
     JSON.stringify({ activeProfileIndex: 3, session: { user: { id: "acct-n" } } }),
   );
   assert.equal(cwCacheOwnerKey(), "nuvio|nuvio-3|nuvio.v2.acct-n.slot.3");
 
   storage.setItem(
-    "harbor.nuvio.state.v1",
+    "havoc.nuvio.state.v1",
     JSON.stringify({ activeProfileIndex: 3, session: { user: { id: "acct-m" } } }),
   );
   assert.equal(cwCacheOwnerKey(), "nuvio|nuvio-3|nuvio.v2.acct-m.slot.3");
@@ -172,9 +172,9 @@ test("a provider switch clears both caches", async () => {
     notifications += 1;
   });
   try {
-    storage.setItem("harbor.account-provider", "nuvio");
+    storage.setItem("havoc.account-provider", "nuvio");
     storage.setItem(
-      "harbor.nuvio.state.v1",
+      "havoc.nuvio.state.v1",
       JSON.stringify({ activeProfileIndex: 2, session: { user: { id: "acct-n" } } }),
     );
     syncCwCacheOwner();
@@ -190,9 +190,9 @@ test("a provider switch clears both caches", async () => {
 
 test("a Nuvio slot change clears both caches", async () => {
   storage.clear();
-  storage.setItem("harbor.account-provider", "nuvio");
+  storage.setItem("havoc.account-provider", "nuvio");
   storage.setItem(
-    "harbor.nuvio.state.v1",
+    "havoc.nuvio.state.v1",
     JSON.stringify({ activeProfileIndex: 2, session: { user: { id: "acct-n" } } }),
   );
   syncCwCacheOwner();
@@ -207,7 +207,7 @@ test("a Nuvio slot change clears both caches", async () => {
   });
   try {
     storage.setItem(
-      "harbor.nuvio.state.v1",
+      "havoc.nuvio.state.v1",
       JSON.stringify({ activeProfileIndex: 3, session: { user: { id: "acct-n" } } }),
     );
     syncCwCacheOwner();
@@ -224,16 +224,16 @@ test("a Nuvio slot change clears both caches", async () => {
 test("the owner handler listens to profile, provider and Stremio session events", () => {
   const owner = readFileSync("src/lib/cw-derived-caches.ts", "utf8");
   for (const event of [
-    "harbor:active-profile-changed",
-    "harbor:profiles-updated",
-    "harbor:nuvio-profile-changed",
-    "harbor:nuvio-state-changed",
-    "harbor:account-provider-changed",
-    "harbor:stremio-account-changed",
+    "havoc:active-profile-changed",
+    "havoc:profiles-updated",
+    "havoc:nuvio-profile-changed",
+    "havoc:nuvio-state-changed",
+    "havoc:account-provider-changed",
+    "havoc:stremio-account-changed",
   ]) {
     assert.match(owner, new RegExp(event));
   }
   assert.match(owner, /clearCardCoords\(\)/);
   assert.match(owner, /clearAnimeTitleKeys\(\)/);
-  assert.match(readFileSync("src/lib/auth.tsx", "utf8"), /harbor:stremio-account-changed/);
+  assert.match(readFileSync("src/lib/auth.tsx", "utf8"), /havoc:stremio-account-changed/);
 });

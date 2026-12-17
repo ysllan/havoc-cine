@@ -93,7 +93,7 @@ fn map_axis(a: Axis) -> Option<&'static str> {
 }
 
 fn frontend_axis_value(axis: &str, value: f32) -> f32 {
-    // gilrs treats up as positive, while the browser Gamepad API and Harbor's
+    // gilrs treats up as positive, while the browser Gamepad API and Havoc Cine's
     // frontend mapping treat up as negative.
     match axis {
         "ly" | "ry" => -value,
@@ -409,7 +409,7 @@ fn run(app: AppHandle) {
     let mut gilrs = match Gilrs::new() {
         Ok(g) => g,
         Err(e) => {
-            eprintln!("[harbor::gamepad] init failed: {e}");
+            eprintln!("[havoc::gamepad] init failed: {e}");
             return;
         }
     };

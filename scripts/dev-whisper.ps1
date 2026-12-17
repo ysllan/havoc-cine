@@ -5,4 +5,4 @@ $repo = Split-Path -Parent $PSScriptRoot
 Set-Location $repo
 # The regular pnpm tauri entry point handles Whisper's native build requirements.
 & pnpm tauri dev
-if ($LASTEXITCODE -ne 0) { throw "Harbor Windows dev build failed: $LASTEXITCODE" }
+if ($LASTEXITCODE -ne 0) { throw "Havoc Cine Windows dev build failed: $LASTEXITCODE" }

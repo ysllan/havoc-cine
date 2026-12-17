@@ -40,7 +40,7 @@ function b64(text: string): string {
 function boot(code: string, settings: Record<string, string | boolean> = {}) {
   const calls: Array<{ url: string; opts: Record<string, unknown> }> = [];
   let registered: Registered | null = null;
-  const harbor = {
+  const havoc = {
     http: async (url: string, opts: Record<string, unknown>) => {
       calls.push({ url, opts });
       if (url.includes("/json")) {
@@ -74,8 +74,8 @@ function boot(code: string, settings: Record<string, string | boolean> = {}) {
   const source = composeProviderSource(code, { id: "example", name: "Example", settings });
   const body =
     '"use strict";\n' + source + "\n;return (typeof plugin !== 'undefined') ? plugin : undefined;";
-  const factory = new Function(...["harbor", ...SHADOW], body);
-  factory(harbor, ...SHADOW.map(() => undefined));
+  const factory = new Function(...["havoc", ...SHADOW], body);
+  factory(havoc, ...SHADOW.map(() => undefined));
   if (!registered) throw new Error("nothing registered");
   return { plugin: registered as Registered, calls };
 }

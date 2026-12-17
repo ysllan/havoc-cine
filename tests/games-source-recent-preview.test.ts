@@ -20,7 +20,7 @@ const source = (id: string, entries: SourceRelease[]): GameSource => ({
   name: id,
   url: `https://example.org/${id}`,
   enabled: true,
-  format: "harbor",
+  format: "havoc",
   skipped: 0,
   checkedAt: 1,
   entries,

@@ -24,8 +24,8 @@ export function AccountProviderPanel() {
 
   useEffect(() => {
     const onNuvioChange = () => setNuvioState(loadNuvioState());
-    window.addEventListener("harbor:nuvio-state-changed", onNuvioChange);
-    return () => window.removeEventListener("harbor:nuvio-state-changed", onNuvioChange);
+    window.addEventListener("havoc:nuvio-state-changed", onNuvioChange);
+    return () => window.removeEventListener("havoc:nuvio-state-changed", onNuvioChange);
   }, []);
 
   const nuvioConnected = isNuvioSignedIn();
@@ -49,20 +49,20 @@ export function AccountProviderPanel() {
     }
     if (settings.accountProvider === provider) return;
     try {
-      localStorage.setItem("harbor.account-provider", provider);
-      const raw = localStorage.getItem("harbor.settings");
+      localStorage.setItem("havoc.account-provider", provider);
+      const raw = localStorage.getItem("havoc.settings");
       if (raw) {
         const p = JSON.parse(raw);
         localStorage.setItem(
-          "harbor.settings",
+          "havoc.settings",
           JSON.stringify({ ...p, accountProvider: provider }),
         );
       }
-      const sharedRaw = localStorage.getItem("harbor.settings.shared");
+      const sharedRaw = localStorage.getItem("havoc.settings.shared");
       if (sharedRaw) {
         const p = JSON.parse(sharedRaw);
         localStorage.setItem(
-          "harbor.settings.shared",
+          "havoc.settings.shared",
           JSON.stringify({ ...p, accountProvider: provider }),
         );
       }
@@ -81,7 +81,7 @@ export function AccountProviderPanel() {
       }
     }
     window.dispatchEvent(
-      new CustomEvent("harbor:account-provider-changed", { detail: { provider } }),
+      new CustomEvent("havoc:account-provider-changed", { detail: { provider } }),
     );
   };
 
@@ -170,7 +170,7 @@ export function AccountProviderPanel() {
                     : "bg-canvas/60 text-ink-subtle ring-1 ring-edge-soft"
                 }`}
               >
-                {t("Harbor local profiles")}
+                {t("Havoc Cine local profiles")}
               </span>
             </div>
           </div>

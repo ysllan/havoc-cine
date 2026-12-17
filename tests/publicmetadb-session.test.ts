@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import ts from "typescript";
 
-const BASE = "harbor.publicmetadb.session.v1";
+const BASE = "havoc.publicmetadb.session.v1";
 const SESSION = { apiKey: "pm-testkey", username: "fixture", validatedAt: 123 };
 
 function fixture(initial: Record<string, string> = {}) {
@@ -57,7 +57,7 @@ function fixture(initial: Record<string, string> = {}) {
   };
   const secrets = load("src/lib/secret-store.ts", {
     "./active-profile-id": profiles,
-    "./settings/secret-fields": { SETTINGS_SECRETS_PREFIX: "harbor.settings-secrets.v1" },
+    "./settings/secret-fields": { SETTINGS_SECRETS_PREFIX: "havoc.settings-secrets.v1" },
     "@tauri-apps/api/core": {
       invoke: async (command: string, args?: { content: string }) => {
         if (command === "secrets_read") return JSON.stringify(disk);

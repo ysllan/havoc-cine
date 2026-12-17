@@ -196,7 +196,7 @@ fn worker() -> Option<&'static mpsc::SyncSender<Request>> {
         .get_or_init(|| {
             let (send, receive) = mpsc::sync_channel::<Request>(1);
             std::thread::Builder::new()
-                .name("harbor-installer-ocr".into())
+                .name("havoc-installer-ocr".into())
                 .spawn(move || {
                     #[link(name = "kernel32")]
                     unsafe extern "system" {
@@ -820,7 +820,7 @@ mod tests {
     #[test]
     fn path_repair_never_guesses_numbered_files_or_truncated_directories() {
         let root = std::env::temp_dir().join(format!(
-            "harbor-ocr-{}-{}",
+            "havoc-ocr-{}-{}",
             std::process::id(),
             super::super::now()
         ));
@@ -842,18 +842,18 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "requires a local read-only BGRA capture supplied by HARBOREVIDENCE"]
+    #[ignore = "requires a local read-only BGRA capture supplied by HAVOCEVIDENCE"]
     fn recognizes_actual_checker_capture() {
-        let source = fs::read(std::env::var_os("HARBOREVIDENCE").expect("capture path")).unwrap();
+        let source = fs::read(std::env::var_os("HAVOCEVIDENCE").expect("capture path")).unwrap();
         let width = u32::from_le_bytes(source[0..4].try_into().unwrap());
         let height = u32::from_le_bytes(source[4..8].try_into().unwrap());
         let started = Instant::now();
         let image = crop_text(&source[8..], width, height, Kind::QuickSfv, Some((51, 34))).unwrap();
-        if let Some(output) = std::env::var_os("HARBOR_OCR_PPM") {
+        if let Some(output) = std::env::var_os("HAVOC_OCR_PPM") {
             fs::write(output, &image).unwrap();
         }
         let text = recognize(&image).expect("installed engine");
-        if let Some(output) = std::env::var_os("HARBOR_OCR_TSV") {
+        if let Some(output) = std::env::var_os("HAVOC_OCR_TSV") {
             fs::write(output, &text).unwrap();
         }
         let result = parse_tsv(&text, Path::new("W:/AI-Workspace-Codex"), Kind::QuickSfv);

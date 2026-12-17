@@ -38,8 +38,8 @@
  *   .tar.xz -> `tar -xJf`  (linux; GNU tar + xz-utils)
  *   .zip    -> windows: System32 `tar.exe` (bsdtar, built in)
  *
- * Env overrides (mirrors / air-gapped): HARBOR_YTDLP_URL, HARBOR_FFMPEG_URL,
- * HARBOR_FFPROBE_URL replace the resolved URL for the current platform (macOS uses Homebrew). Or just
+ * Env overrides (mirrors / air-gapped): HAVOC_YTDLP_URL, HAVOC_FFMPEG_URL,
+ * HAVOC_FFPROBE_URL replace the resolved URL for the current platform (macOS uses Homebrew). Or just
  * drop the finished binary into src-tauri/binaries/<name>-<triple>[.exe] by hand.
  */
 
@@ -120,15 +120,15 @@ const SOURCES = {
 };
 
 const OVERRIDE = {
-  "yt-dlp": process.env.HARBOR_YTDLP_URL,
-  ffmpeg: process.env.HARBOR_FFMPEG_URL,
-  ffprobe: process.env.HARBOR_FFPROBE_URL,
+  "yt-dlp": process.env.HAVOC_YTDLP_URL,
+  ffmpeg: process.env.HAVOC_FFMPEG_URL,
+  ffprobe: process.env.HAVOC_FFPROBE_URL,
 };
 
 const ENVVAR = {
-  "yt-dlp": "HARBOR_YTDLP_URL",
-  ffmpeg: "HARBOR_FFMPEG_URL",
-  ffprobe: "HARBOR_FFPROBE_URL",
+  "yt-dlp": "HAVOC_YTDLP_URL",
+  ffmpeg: "HAVOC_FFMPEG_URL",
+  ffprobe: "HAVOC_FFPROBE_URL",
 };
 
 const dlCache = new Map();
@@ -174,7 +174,7 @@ function windowsTar() {
 }
 
 function extractMember(buf, kind, member, dest) {
-  const tmp = mkdtempSync(join(tmpdir(), "harbor-bin-"));
+  const tmp = mkdtempSync(join(tmpdir(), "havoc-bin-"));
   try {
     const archive = join(tmp, kind === "tar.xz" ? "archive.tar.xz" : "archive.zip");
     writeFileSync(archive, buf);

@@ -255,19 +255,19 @@ mod tests {
     use std::{fs, path::PathBuf};
     // These are opt-in fixtures on a Windows host; CI compiles this module out.
     fn available() -> bool {
-        ["HARBOR_TEST_ROOT", "HARBOR_TEST_SMAPI_DLL", "HARBOR_TEST_STARDEW_ZIP"]
+        ["HAVOC_TEST_ROOT", "HAVOC_TEST_SMAPI_DLL", "HAVOC_TEST_STARDEW_ZIP"]
             .iter()
             .all(|key| std::env::var_os(key).is_some())
     }
     struct Fixture(PathBuf);
     impl Fixture {
         fn new() -> Self {
-            let root = PathBuf::from(std::env::var("HARBOR_TEST_ROOT").unwrap())
+            let root = PathBuf::from(std::env::var("HAVOC_TEST_ROOT").unwrap())
                 .join(format!("stardew-review-{}", uuid::Uuid::new_v4()));
             fs::create_dir_all(root.join("Mods")).unwrap();
             fs::write(root.join("Stardew Valley.exe"), b"fixture; never executed").unwrap();
             fs::copy(
-                std::env::var("HARBOR_TEST_SMAPI_DLL").unwrap(),
+                std::env::var("HAVOC_TEST_SMAPI_DLL").unwrap(),
                 root.join("StardewModdingAPI.dll"),
             )
             .unwrap();
@@ -287,13 +287,13 @@ mod tests {
     }
     fn import() -> Action {
         Action::Import {
-            archive: std::env::var("HARBOR_TEST_STARDEW_ZIP").unwrap(),
+            archive: std::env::var("HAVOC_TEST_STARDEW_ZIP").unwrap(),
         }
     }
     #[test]
     fn reviews_are_profile_bound_single_use_and_keep_held_bytes() {
         if !available() {
-            eprintln!("HARBOR_TEST_ROOT/HARBOR_TEST_SMAPI_DLL/HARBOR_TEST_STARDEW_ZIP not set; skipping");
+            eprintln!("HAVOC_TEST_ROOT/HAVOC_TEST_SMAPI_DLL/HAVOC_TEST_STARDEW_ZIP not set; skipping");
             return;
         }
         let f = Fixture::new();
@@ -347,13 +347,13 @@ mod tests {
     #[test]
     fn expired_or_canceled_reviews_never_publish_and_reading_creates_no_store() {
         if !available() {
-            eprintln!("HARBOR_TEST_ROOT/HARBOR_TEST_SMAPI_DLL/HARBOR_TEST_STARDEW_ZIP not set; skipping");
+            eprintln!("HAVOC_TEST_ROOT/HAVOC_TEST_SMAPI_DLL/HAVOC_TEST_STARDEW_ZIP not set; skipping");
             return;
         }
         let f = Fixture::new();
         let profile = op();
         assert!(workspace(f.path()).unwrap().groups.is_empty());
-        assert!(!f.0.join(".harbor-stardew").exists());
+        assert!(!f.0.join(".havoc-stardew").exists());
         let operation = op();
         assert_eq!(
             prepare(&profile, f.path(), &operation, import(), &|p| {

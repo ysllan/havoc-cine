@@ -284,7 +284,7 @@ export default {
   "games.minecraft.instances.phase.overrides": "جارٍ تطبيق إعدادات الحزمة…",
   "games.minecraft.instances.phase.done": "ثُبّتت الملفات",
   "games.minecraft.instances.folderError":
-    "اختر مجلدًا محليًا يمكن الوصول إليه لهذا الملف الشخصي في Harbor.",
+    "اختر مجلدًا محليًا يمكن الوصول إليه لهذا الملف الشخصي في Havoc Cine.",
   "games.minecraft.instances.writeError":
     "تعذّرت كتابة النسخة. تحقّق من أذونات المجلد والمساحة المتاحة.",
   "games.minecraft.instances.readError":
@@ -296,7 +296,7 @@ export default {
   "games.minecraft.instances.changedError": "تغيّرت الحزمة أو انتهت صلاحية مراجعتها. راجعها مجددًا.",
   "games.minecraft.instances.formatError": "هذا ليس أرشيف .mrpack صالحًا ومدعومًا.",
   "games.minecraft.instances.loaderError": "تستخدم هذه الحزمة محمّل لعبة غير معروف أو متعارضًا.",
-  "games.minecraft.instances.sourceError": "تحتاج هذه الحزمة إلى مصدر تنزيل لا يدعمه Harbor.",
+  "games.minecraft.instances.sourceError": "تحتاج هذه الحزمة إلى مصدر تنزيل لا يدعمه Havoc Cine.",
   "games.minecraft.instances.limitError": "تتجاوز هذه الحزمة أو المكتبة حد الحجم المدعوم.",
   "games.minecraft.instances.busyError": "لا تزال عملية حزمة أخرى جارية. انتظر انتهاءها أو ألغها.",
   "games.minecraft.instances.error": "تعذّر إكمال هذه العملية. أعد المحاولة.",

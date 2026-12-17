@@ -315,7 +315,7 @@ mod tests {
     }
     #[test]
     fn public_browse_uses_exact_sims4_cards_and_original_art() {
-        let Ok(path) = std::env::var("HARBOR_TEST_MTS_BROWSE") else {
+        let Ok(path) = std::env::var("HAVOC_TEST_MTS_BROWSE") else {
             return;
         };
         let html = std::fs::read_to_string(path).unwrap();
@@ -362,7 +362,7 @@ mod tests {
     }
     #[test]
     fn actual_empty_search_is_distinct_from_a_broken_page() {
-        let Ok(path) = std::env::var("HARBOR_TEST_MTS_EMPTY") else {
+        let Ok(path) = std::env::var("HAVOC_TEST_MTS_EMPTY") else {
             return;
         };
         let html = std::fs::read_to_string(path).unwrap();
@@ -408,9 +408,9 @@ mod tests {
         assert!(Query { game: 1, ..query() }.checked().is_err());
     }
     #[test]
-    #[ignore = "Requires original provider HTML via HARBOR_SIMS_GAME_FIXTURES"]
+    #[ignore = "Requires original provider HTML via HAVOC_SIMS_GAME_FIXTURES"]
     fn original_sims_catalogs_do_not_mix_games() {
-        let root = std::path::PathBuf::from(std::env::var("HARBOR_SIMS_GAME_FIXTURES").unwrap());
+        let root = std::path::PathBuf::from(std::env::var("HAVOC_SIMS_GAME_FIXTURES").unwrap());
         for game in [2, 3] {
             let html =
                 std::fs::read_to_string(root.join(format!("mts-sims{game}-browse.html"))).unwrap();

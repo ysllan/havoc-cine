@@ -29,7 +29,7 @@ impl NativeMusicHost {
         use std::process::{Command, Stdio};
         let mut command = Command::new(path);
         // The module lives in components/music, while libmpv-2.dll sits beside
-        // harbor.exe. Put the app directory first on the child's DLL search path.
+        // havoc.exe. Put the app directory first on the child's DLL search path.
         let existing = std::env::var_os("PATH");
         if let Some(value) = prepend_search_path(app_dir, existing.as_deref()) {
             command.env("PATH", value);
@@ -46,7 +46,7 @@ impl NativeMusicHost {
         }
         crate::proc_guard::configure_std_command(&mut command);
         let mut child = command.spawn().map_err(|error| error.to_string())?;
-        // The sidecar must never outlive Harbor, including when Harbor is force-closed by an
+        // The sidecar must never outlive Havoc Cine, including when Havoc Cine is force-closed by an
         // update or repair. Otherwise it keeps its executable locked against the next install.
         crate::proc_guard::adopt_std(&child);
         let stderr = child.stderr.take().ok_or("Music host event pipe unavailable")?;
@@ -320,7 +320,7 @@ static MUSIC_HOST: std::sync::OnceLock<std::sync::Mutex<Option<NativeMusicHost>>
 
 pub(super) fn module_request(command: serde_json::Value) -> Option<Result<serde_json::Value, String>> {
     let directory = std::env::current_exe().ok()?.parent()?.to_path_buf();
-    let binary = directory.join("components").join("music").join("harbor-music-module.exe");
+    let binary = directory.join("components").join("music").join("havoc-music-module.exe");
     if !binary.is_file() {
         return None;
     }
@@ -365,9 +365,9 @@ pub(super) fn module_request(command: serde_json::Value) -> Option<Result<serde_
 pub(super) fn experimental_local_playback(track: &super::MusicTrack) -> bool {
     let enabled = cfg!(feature = "music-sidecar")
         || (track.connector_id.as_deref() == Some("local")
-            && std::env::var("HARBOR_EXPERIMENTAL_MUSIC_SIDECAR").as_deref() == Ok("1"));
+            && std::env::var("HAVOC_EXPERIMENTAL_MUSIC_SIDECAR").as_deref() == Ok("1"));
     enabled && std::env::current_exe().ok().and_then(|path| path.parent().map(|p| p
-        .join("components").join("music").join("harbor-music-module.exe")))
+        .join("components").join("music").join("havoc-music-module.exe")))
         .is_some_and(|path| path.is_file())
 }
 
@@ -618,8 +618,8 @@ mod tests {
 
     #[test]
     fn music_host_search_path_starts_with_the_app_directory() {
-        let app = std::env::temp_dir().join("harbor-music-app");
-        let other = std::env::temp_dir().join("harbor-music-other");
+        let app = std::env::temp_dir().join("havoc-music-app");
+        let other = std::env::temp_dir().join("havoc-music-other");
         let value = prepend_search_path(&app, Some(other.as_os_str())).unwrap();
         let entries: Vec<_> = std::env::split_paths(&value).collect();
         assert_eq!(entries.first().map(|entry| entry.as_path()), Some(app.as_path()));

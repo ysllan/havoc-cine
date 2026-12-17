@@ -5,7 +5,7 @@ const DATA: &str = "lot51_fashion_authority_data/slots/Slot_00000001.json";
 fn installed() -> (Fixture, Group, PathBuf) {
     let fixture = Fixture::new();
     let group = fixture.install().groups[0].clone();
-    let folder = fixture.0.join("Mods").join(format!("Harbor-{}", group.id));
+    let folder = fixture.0.join("Mods").join(format!("Havoc Cine-{}", group.id));
     fs::create_dir_all(folder.join("lot51_fashion_authority_data/slots")).unwrap();
     fs::write(folder.join(DATA), br#"{"outfit":1}"#).unwrap();
     fs::write(
@@ -188,7 +188,7 @@ fn nested_paths_and_trees_remain_bounded_and_do_not_follow_links() {
 #[test]
 #[ignore = "Owned worker for nested creator data recovery"]
 fn interruption_worker() {
-    let root = std::env::var("HARBOR_NESTED_ROOT").unwrap();
+    let root = std::env::var("HAVOC_NESTED_ROOT").unwrap();
     let group = snapshot(&root).unwrap().0.groups[0].id.clone();
     let planned = plan(&root, Action::Update { id: group }, payload(2), vec![]).unwrap();
     Store::connect(&root).unwrap().apply(planned).unwrap();
@@ -218,9 +218,9 @@ fn interrupted_nested_preparation_and_publication_recover_the_original_data() {
             "--ignored".into(),
             "--nocapture".into(),
         ])
-        .env("HARBOR_NESTED_ROOT", f.path())
-        .env("HARBOR_SAVE_INTERRUPT_PHASE", phase)
-        .env("HARBOR_SAVE_INTERRUPT_MARKER", &marker)
+        .env("HAVOC_NESTED_ROOT", f.path())
+        .env("HAVOC_SAVE_INTERRUPT_PHASE", phase)
+        .env("HAVOC_SAVE_INTERRUPT_MARKER", &marker)
         .stdout(std::process::Stdio::null())
         .stderr(std::process::Stdio::inherit());
         #[cfg(windows)]

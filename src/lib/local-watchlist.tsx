@@ -1,6 +1,6 @@
 import { createMediaListStore } from "./media-list-store";
 
-const store = createMediaListStore("harbor.localwatchlist.v1.");
+const store = createMediaListStore("havoc.localwatchlist.v1.");
 
 export const LocalWatchlistProvider = store.Provider;
 export const useLocalWatchlist = store.useStore;

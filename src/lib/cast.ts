@@ -22,7 +22,7 @@ export type TranscodeProfile = {
   max_video_kbps?: number;
 };
 
-/** Live conversion statistics while Harbor converts the stream for the receiver. */
+/** Live conversion statistics while Havoc Cine converts the stream for the receiver. */
 export type CastTranscodeStats = {
   speed: number;
   outTimeSec: number;
@@ -152,7 +152,7 @@ export async function castLoad(opts: {
   audioTrackOrdinal?: number;
   audioStartPaused?: boolean;
   options?: CastOptions;
-  /** The discovered device id; lets Harbor find a DLNA renderer again after it restarts. */
+  /** The discovered device id; lets Havoc Cine find a DLNA renderer again after it restarts. */
   deviceId?: string;
   /**
    * The source's picture size when the player knows it. A load of a stream the receiver could play

@@ -8,7 +8,7 @@ import {
 import type { EBookChapter } from "./providers";
 
 export type EBookReaderPrefs = {
-  mode: "harbor" | "book";
+  mode: "havoc" | "book";
   pdfContinuous: boolean;
   doubleGap: number;
   direction: "auto" | "ltr" | "rtl";
@@ -67,9 +67,9 @@ export type EBookAnnotation = {
   createdAt: number;
 };
 
-const PREFS = "harbor.ebook.reader.v1";
+const PREFS = "havoc.ebook.reader.v1";
 const DEFAULTS: EBookReaderPrefs = {
-  mode: "harbor",
+  mode: "havoc",
   pdfContinuous: false,
   doubleGap: 16,
   direction: "auto",
@@ -88,13 +88,13 @@ const DEFAULTS: EBookReaderPrefs = {
 
 const safe = (value: string) => encodeURIComponent(value);
 const bookmarksKey = (profile: string, bookId: string) =>
-  `harbor.ebook.bookmarks.v1.${safe(profile)}.${safe(bookId)}`;
+  `havoc.ebook.bookmarks.v1.${safe(profile)}.${safe(bookId)}`;
 const annotationsKey = (profile: string, bookId: string) =>
-  `harbor.ebook.annotations.v1.${safe(profile)}.${safe(bookId)}`;
+  `havoc.ebook.annotations.v1.${safe(profile)}.${safe(bookId)}`;
 const progressKey = (profile: string, bookId: string, chapterId: string) =>
-  `harbor.ebook.progress.v1.${safe(profile)}.${safe(bookId)}.${safe(chapterId)}`;
+  `havoc.ebook.progress.v1.${safe(profile)}.${safe(bookId)}.${safe(chapterId)}`;
 const resumeKey = (profile: string, bookId: string) =>
-  `harbor.ebook.resume.v1.${safe(profile)}.${safe(bookId)}`;
+  `havoc.ebook.resume.v1.${safe(profile)}.${safe(bookId)}`;
 
 export function loadEBookReaderPrefs(): EBookReaderPrefs {
   try {
@@ -218,20 +218,20 @@ export function saveEBookResume(
     updatedAt: Date.now(),
   };
   persistCritical(resumeKey(profile, bookId), JSON.stringify(value));
-  window.dispatchEvent(new CustomEvent("harbor:ebook-resume", { detail: bookId }));
+  window.dispatchEvent(new CustomEvent("havoc:ebook-resume", { detail: bookId }));
   return value;
 }
 
 export function savedEBookChapters(profile: string, bookId: string): EBookChapter[] {
   const resume = loadEBookResume(profile, bookId);
   const chapters = new Map<string, EBookChapter>();
-  const prefix = `harbor.ebook.progress.v1.${safe(profile)}.${safe(bookId)}.`;
+  const prefix = `havoc.ebook.progress.v1.${safe(profile)}.${safe(bookId)}.`;
   for (let index = 0; index < localStorage.length; index++) {
     const key = localStorage.key(index);
     if (!key?.startsWith(prefix)) continue;
     try {
       const id = decodeURIComponent(key.slice(prefix.length));
-      if (id.endsWith(":harbor")) chapters.set(id.slice(0, -7), { id: id.slice(0, -7), title: "" });
+      if (id.endsWith(":havoc")) chapters.set(id.slice(0, -7), { id: id.slice(0, -7), title: "" });
     } catch {}
   }
   for (const annotation of loadEBookAnnotations(profile, bookId))
@@ -255,10 +255,10 @@ export function migrateEBookChapterLocations(
   const byId = new Map(legacy.map((source) => [source.chapter.id, source]));
   const resolve = ebookLocationResolver(sources);
   const progress = legacy.flatMap((source) => {
-    const value = localStorage.getItem(progressKey(profile, bookId, `${source.chapter.id}:harbor`));
+    const value = localStorage.getItem(progressKey(profile, bookId, `${source.chapter.id}:havoc`));
     return value === null ? [] : [{ chapterId: source.chapter.id, line: Number(value) }];
   });
-  const backupKey = `harbor.ebook.chapter-migration.v1.${safe(profile)}.${safe(bookId)}`;
+  const backupKey = `havoc.ebook.chapter-migration.v1.${safe(profile)}.${safe(bookId)}`;
   if (
     !localStorage.getItem(backupKey) &&
     !persistCritical(
@@ -320,14 +320,14 @@ export function migrateEBookChapterLocations(
     const target = resolve(source, item.line);
     if (
       target &&
-      localStorage.getItem(progressKey(profile, bookId, `${target.chapter.id}:harbor`)) === null
+      localStorage.getItem(progressKey(profile, bookId, `${target.chapter.id}:havoc`)) === null
     )
-      saveEBookProgress(profile, bookId, `${target.chapter.id}:harbor`, target.line);
+      saveEBookProgress(profile, bookId, `${target.chapter.id}:havoc`, target.line);
   }
   let resume = originalResume;
   if (resume) {
     const source = byId.get(resume.chapterId);
-    const line = loadEBookProgress(profile, bookId, `${resume.chapterId}:harbor`);
+    const line = loadEBookProgress(profile, bookId, `${resume.chapterId}:havoc`);
     const matchesText =
       source &&
       (resume.textIdentity
@@ -351,7 +351,7 @@ export function migrateEBookChapterLocations(
           sources.find((source) => source.chapter.id === target.chapter.id)!.text,
         ),
       };
-      saveEBookProgress(profile, bookId, `${target.chapter.id}:harbor`, target.line);
+      saveEBookProgress(profile, bookId, `${target.chapter.id}:havoc`, target.line);
     }
   }
   if (bookmarks.some((item, index) => item !== originalBookmarks[index]))
@@ -360,7 +360,7 @@ export function migrateEBookChapterLocations(
     persistCritical(annotationsKey(profile, bookId), JSON.stringify(annotations));
   if (resume !== originalResume) {
     persistCritical(resumeKey(profile, bookId), JSON.stringify(resume));
-    window.dispatchEvent(new CustomEvent("harbor:ebook-resume", { detail: bookId }));
+    window.dispatchEvent(new CustomEvent("havoc:ebook-resume", { detail: bookId }));
   }
   const remaining = new Set([
     loadEBookResume(profile, bookId)?.chapterId,

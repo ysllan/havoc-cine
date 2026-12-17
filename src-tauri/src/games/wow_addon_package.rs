@@ -181,7 +181,7 @@ pub async fn latest(id: u32, cancel: &CancellationToken) -> Result<(Release, Vec
         return Err("wow_addons_provider");
     }
     let client = reqwest::Client::builder()
-        .user_agent("Harbor/WoW-addons")
+        .user_agent("Havoc Cine/WoW-addons")
         .timeout(Duration::from_secs(45))
         .connect_timeout(Duration::from_secs(12))
         .redirect(reqwest::redirect::Policy::none())

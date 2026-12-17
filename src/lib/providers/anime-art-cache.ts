@@ -6,7 +6,7 @@ import type { AnimeArtworkKind } from "./anime-format";
 export type AnimeArt = { bg?: string; logo?: string; backdrops?: string[] };
 type Entry = AnimeArt & { t: number; kind?: AnimeArtworkKind; backdropVersion?: number };
 
-const KEY = "harbor.anime.art.v2";
+const KEY = "havoc.anime.art.v2";
 const MOVIE_BACKDROP_VERSION = 1;
 const CAP = 1000;
 const TTL = 60 * 24 * 60 * 60 * 1000;

@@ -8,7 +8,7 @@ import type { HandoffPayload } from "@/lib/tv-handoff/handoff-protocol";
 /**
  * Turns a delivery from the phone into live state on this TV. The transport
  * hands these up already bound to a claimed client, so the only job here is to
- * put each value where the rest of Harbor reads it. Throwing refuses the step,
+ * put each value where the rest of Havoc Cine reads it. Throwing refuses the step,
  * which the phone sees as `applyFailed` and can retry.
  */
 export function useHandoffApply(): (payload: HandoffPayload) => Promise<void> {
@@ -39,7 +39,7 @@ export function useHandoffApply(): (payload: HandoffPayload) => Promise<void> {
       // repairCopiedSessions skips exactly that shape.
       if (!currentAuthor()?.id) {
         await logoutAuthor().catch(() => {});
-        throw new Error("harbor session did not hydrate");
+        throw new Error("havoc session did not hydrate");
       }
     },
     [update, signInWithKey],

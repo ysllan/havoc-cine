@@ -9,7 +9,7 @@ import {
   pairFailureText,
   type LanSelf,
 } from "@/lib/lan-trust";
-import { harborIdentity, platformLabel, type HarborInstance } from "./play-on-lan";
+import { havocIdentity, platformLabel, type HavocInstance } from "./play-on-lan";
 
 type PairPhase =
   | { kind: "opening" }
@@ -20,14 +20,14 @@ type PairPhase =
 
 const RETRYABLE = new Set(["badCode", "expired", "gone", "no-response", "unreachable", "busy"]);
 
-let target: HarborInstance | null = null;
+let target: HavocInstance | null = null;
 const listeners = new Set<() => void>();
 
 function emit(): void {
   listeners.forEach((fn) => fn());
 }
 
-export function openPairFlow(instance: HarborInstance): void {
+export function openPairFlow(instance: HavocInstance): void {
   target = instance;
   emit();
 }
@@ -45,11 +45,11 @@ function subscribe(fn: () => void): () => void {
   };
 }
 
-function snapshot(): HarborInstance | null {
+function snapshot(): HavocInstance | null {
   return target;
 }
 
-export function usePairFlowTarget(): HarborInstance | null {
+export function usePairFlowTarget(): HavocInstance | null {
   return useSyncExternalStore(subscribe, snapshot, () => null);
 }
 
@@ -66,7 +66,7 @@ function countdown(expiresAt: number, now: number): string {
   return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
 }
 
-function PairPanel({ instance }: { instance: HarborInstance }) {
+function PairPanel({ instance }: { instance: HavocInstance }) {
   const t = useT();
   const [attempt, setAttempt] = useState(0);
   const [phase, setPhase] = useState<PairPhase>({ kind: "opening" });
@@ -81,7 +81,7 @@ function PairPanel({ instance }: { instance: HarborInstance }) {
     alive.current = true;
     let started: LanPairSession | null = null;
     void (async () => {
-      const me = await harborIdentity();
+      const me = await havocIdentity();
       if (!alive.current) return;
       const self: LanSelf | null = me
         ? { id: me.id, name: me.name, platform: me.platform, version: me.version }
@@ -167,7 +167,7 @@ function PairPanel({ instance }: { instance: HarborInstance }) {
     setAttempt((n) => n + 1);
   }, []);
 
-  const label = instance.name?.trim() || t("Harbor");
+  const label = instance.name?.trim() || t("Havoc Cine");
   const where = `${platformLabel(instance.platform)} / ${instance.host}`;
 
   return createPortal(
@@ -175,7 +175,7 @@ function PairPanel({ instance }: { instance: HarborInstance }) {
       className="fixed inset-0 z-[250] flex items-center justify-center bg-canvas/75 p-6 backdrop-blur-[3px] animate-fade-in motion-reduce:animate-none"
       role="dialog"
       aria-modal="true"
-      aria-label={t("Pair with this Harbor")}
+      aria-label={t("Pair with this Havoc Cine")}
       onMouseDown={closePairFlow}
     >
       <div
@@ -248,7 +248,7 @@ function PairBody({
     return (
       <p className="flex min-h-[44px] items-center gap-2.5 text-[13px] text-ink-muted">
         <Loader2 size={15} strokeWidth={2.2} className="animate-spin motion-reduce:animate-none" />
-        {t("Asking that Harbor to show a code")}
+        {t("Asking that Havoc Cine to show a code")}
       </p>
     );
   }
@@ -303,11 +303,11 @@ function PairBody({
         if (ready) onSubmit();
       }}
     >
-      <label htmlFor="harbor-pair-code" className="text-[13px] leading-relaxed text-ink-muted">
-        {t("Type the code showing on that Harbor.")}
+      <label htmlFor="havoc-pair-code" className="text-[13px] leading-relaxed text-ink-muted">
+        {t("Type the code showing on that Havoc Cine.")}
       </label>
       <input
-        id="harbor-pair-code"
+        id="havoc-pair-code"
         ref={fieldRef}
         value={typed}
         onChange={(e) => onTyped(e.target.value)}
@@ -316,7 +316,7 @@ function PairBody({
         inputMode="text"
         autoComplete="one-time-code"
         spellCheck={false}
-        aria-describedby="harbor-pair-hint"
+        aria-describedby="havoc-pair-hint"
         className="h-14 w-full rounded-xl border border-edge bg-canvas/60 px-4 text-center text-[22px] font-semibold tracking-[0.3em] text-ink outline-none transition-colors focus:border-accent focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-60 motion-reduce:transition-none"
       />
       <div className="flex min-h-[44px] items-center justify-between gap-3">
@@ -338,8 +338,8 @@ function PairBody({
           {checking ? t("Checking") : t("Pair")}
         </button>
       </div>
-      <p id="harbor-pair-hint" className="text-[11.5px] leading-relaxed text-ink-subtle">
-        {t("Until you pair, that Harbor ignores anything this computer sends it.")}
+      <p id="havoc-pair-hint" className="text-[11.5px] leading-relaxed text-ink-subtle">
+        {t("Until you pair, that Havoc Cine ignores anything this computer sends it.")}
       </p>
     </form>
   );

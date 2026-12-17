@@ -80,7 +80,7 @@ mod tests {
         assert!(parse_probe(Path::new("java"),"java.version = 17",false).is_err()); assert!(memory(100).is_err()); assert!(memory(4096).is_ok()); assert!(memory(65536).is_err());
     }
     #[test] fn minecraft_java_provider_identity_is_exact() {
-        if let Some(root) = std::env::var_os("HARBOR_MINECRAFT_JAVA_FIXTURE") { let value:Value=serde_json::from_slice(&std::fs::read(PathBuf::from(root).join("25.json")).unwrap()).unwrap(); let pack=package(&value,25,"windows","x64").unwrap(); assert_eq!(pack.major,25); assert!(pack.name.ends_with(".zip")); assert!(package(&value,21,"windows","x64").is_err()); }
+        if let Some(root) = std::env::var_os("HAVOC_MINECRAFT_JAVA_FIXTURE") { let value:Value=serde_json::from_slice(&std::fs::read(PathBuf::from(root).join("25.json")).unwrap()).unwrap(); let pack=package(&value,25,"windows","x64").unwrap(); assert_eq!(pack.major,25); assert!(pack.name.ends_with(".zip")); assert!(package(&value,21,"windows","x64").is_err()); }
         for bad in ["https://evil.test/runtime.zip","https://github.com/else/temurin25-binaries/releases/download/v/a.zip","http://github.com/adoptium/temurin25-binaries/releases/download/v/a.zip","https://github.com@evil.test/adoptium/temurin25-binaries/releases/download/v/a.zip"] { assert!(download_url(bad,false).is_err()); }
     }
 }

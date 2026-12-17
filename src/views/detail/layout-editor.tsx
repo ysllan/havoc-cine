@@ -129,7 +129,7 @@ export function DetailLayoutEditor({ sections }: { sections: DetailSection[] }) 
           </span>
         </button>
       </div>
-      <div ref={railsRef} id={id} className="harbor-fade-in-up">
+      <div ref={railsRef} id={id} className="havoc-fade-in-up">
         <ContentRails
           sections={sections}
           custom={layout}

@@ -64,7 +64,7 @@ export async function resolveExternalKitsuId(
 }
 
 /**
- * Resolve an anime meta id to the Kitsu entry Harbor should use.
+ * Resolve an anime meta id to the Kitsu entry Havoc Cine should use.
  *
  * The addon is asked with the original id first. It is the same source the
  * Continue Watching card and the anime detail page use for display, and it

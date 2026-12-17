@@ -288,7 +288,7 @@ export function ContextMenuProvider({ children }: { children: ReactNode }) {
         image,
         navigation:
           resolved.navigation ??
-          !el?.closest('[role="dialog"],[data-harbor-player],[data-bp-root]'),
+          !el?.closest('[role="dialog"],[data-havoc-player],[data-bp-root]'),
       },
       pos: point,
       origin,
@@ -325,8 +325,8 @@ export function ContextMenuProvider({ children }: { children: ReactNode }) {
     }, 300);
     const onScroll = (e: Event) => {
       const t = e.target;
-      if (t instanceof Element && t.closest("[data-harbor-context-layer]")) return;
-      if (t instanceof Element && t.closest("[data-harbor-player]")) return;
+      if (t instanceof Element && t.closest("[data-havoc-context-layer]")) return;
+      if (t instanceof Element && t.closest("[data-havoc-player]")) return;
       const scroller = t === document ? (document.scrollingElement ?? document.documentElement) : t;
       if (!(scroller instanceof Element)) return;
       const position = state.scrollPositions.get(scroller);

@@ -187,7 +187,7 @@ function providerItem(id: string, overrides: Item = {}): Item {
   return item({ external: "trakt", providerPlaybackIds: { trakt: id }, ...overrides });
 }
 
-const queueKey = (profile = "test-profile") => `harbor.cw.provider-clear.v1.${profile}`;
+const queueKey = (profile = "test-profile") => `havoc.cw.provider-clear.v1.${profile}`;
 
 function storedQueue(h: ReturnType<typeof loadProviderDismiss>, profile = "test-profile"): Item[] {
   return JSON.parse(h.storage.get(queueKey(profile)) ?? "[]");

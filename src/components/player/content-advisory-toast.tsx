@@ -174,25 +174,25 @@ export function ContentAdvisoryToast({
     <>
       {!preview && (
         <style>{`
-          @keyframes harborAdvisoryIn {
+          @keyframes havocAdvisoryIn {
             0% { opacity: 0; transform: translateY(-10px) scale(0.965); }
             60% { opacity: 1; }
             100% { opacity: 1; transform: translateY(0) scale(1); }
           }
-          @keyframes harborAdvisoryOut {
+          @keyframes havocAdvisoryOut {
             from { opacity: 1; transform: translateY(0); }
             to { opacity: 0; transform: translateY(-8px) scale(0.98); }
           }
-          @keyframes harborAdvisoryRow {
+          @keyframes havocAdvisoryRow {
             from { opacity: 0; transform: translateY(5px); }
             to { opacity: 1; transform: translateY(0); }
           }
-          .harbor-content-advisory-row {
-            animation: harborAdvisoryRow 260ms var(--ease-out) both;
+          .havoc-content-advisory-row {
+            animation: havocAdvisoryRow 260ms var(--ease-out) both;
           }
           @media (prefers-reduced-motion: reduce) {
-            .harbor-content-advisory,
-            .harbor-content-advisory-row { animation-duration: 1ms !important; }
+            .havoc-content-advisory,
+            .havoc-content-advisory-row { animation-duration: 1ms !important; }
           }
         `}</style>
       )}
@@ -211,14 +211,14 @@ export function ContentAdvisoryToast({
           preview
             ? "relative"
             : `${isCardExiting ? "pointer-events-none" : "pointer-events-auto"} absolute ${positionClass} z-30`
-        } harbor-content-advisory ${CARD_CLASS}`}
+        } havoc-content-advisory ${CARD_CLASS}`}
         style={
           preview
             ? undefined
             : {
                 animation: isCardExiting
-                  ? `harborAdvisoryOut ${EXIT_MS}ms var(--ease-out) forwards`
-                  : "harborAdvisoryIn 420ms var(--ease-out) both",
+                  ? `havocAdvisoryOut ${EXIT_MS}ms var(--ease-out) forwards`
+                  : "havocAdvisoryIn 420ms var(--ease-out) both",
               }
         }
       >
@@ -265,7 +265,7 @@ export function ContentAdvisoryToast({
                 <li
                   key={category.category}
                   className={`grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2 ${
-                    preview ? "" : "harbor-content-advisory-row"
+                    preview ? "" : "havoc-content-advisory-row"
                   }`}
                   style={preview ? undefined : { animationDelay: `${110 + index * 50}ms` }}
                 >

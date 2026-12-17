@@ -25,7 +25,7 @@ const IDLE_MS_STEP = 500;
 function presetLabel(id: ControllerCursorId, t: (s: string) => string): string {
   if (id === "ring") return t("Ring");
   if (id === "arrow") return t("Pointer");
-  if (id === "harbor") return t("Harbor");
+  if (id === "havoc") return t("Havoc Cine");
   if (id === "custom") return t("Custom");
   return t("Dot");
 }
@@ -82,7 +82,7 @@ export function CursorSection() {
     <Section
       title={t("Controller cursor")}
       subtitle={t(
-        "The pointer your right stick moves around Harbor. Pick a shape or use your own image.",
+        "The pointer your right stick moves around Havoc Cine. Pick a shape or use your own image.",
       )}
     >
       <ToggleRow
@@ -142,7 +142,7 @@ export function CursorSection() {
 
           <SettingRow
             label={t("Your own image")}
-            desc={t("PNG, WEBP, SVG or GIF. Harbor shrinks it to 128px so it stays small on disk.")}
+            desc={t("PNG, WEBP, SVG or GIF. Havoc Cine shrinks it to 128px so it stays small on disk.")}
             warn={
               failed ? t("That image could not be used. Try a smaller PNG or WEBP.") : undefined
             }
@@ -182,7 +182,7 @@ export function CursorSection() {
                   step={2}
                   value={size}
                   onChange={(e) => update({ controllerCursorSize: parseInt(e.target.value, 10) })}
-                  className="harbor-slider min-w-0 flex-1"
+                  className="havoc-slider min-w-0 flex-1"
                   style={fillStyle(size, CONTROLLER_CURSOR_SIZE_MIN, CONTROLLER_CURSOR_SIZE_MAX, 2)}
                 />
                 <span className="w-[64px] shrink-0 text-end text-[15.5px] font-medium tabular-nums text-ink">
@@ -220,7 +220,7 @@ export function CursorSection() {
                   step={IDLE_MS_STEP}
                   value={hideMs}
                   onChange={(e) => update({ controllerCursorHideMs: parseInt(e.target.value, 10) })}
-                  className="harbor-slider min-w-0 flex-1"
+                  className="havoc-slider min-w-0 flex-1"
                   style={fillStyle(hideMs, IDLE_MS_MIN, IDLE_MS_MAX, 2)}
                 />
                 <span className="w-[64px] shrink-0 text-end text-[15.5px] font-medium tabular-nums text-ink">

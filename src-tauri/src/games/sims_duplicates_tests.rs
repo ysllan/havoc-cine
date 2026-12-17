@@ -4,10 +4,10 @@ use std::{cell::Cell, fs, path::PathBuf};
 struct Fixture(PathBuf);
 impl Fixture {
     fn new() -> Self {
-        let parent = std::env::var_os("HARBOR_SIMS_PROOF_ROOT")
+        let parent = std::env::var_os("HAVOC_SIMS_PROOF_ROOT")
             .map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir);
-        let root = parent.join(format!("harbor-sims-duplicates-{}", uuid::Uuid::new_v4()));
+        let root = parent.join(format!("havoc-sims-duplicates-{}", uuid::Uuid::new_v4()));
         fs::create_dir_all(root.join("Mods")).unwrap();
         fs::create_dir(root.join("saves")).unwrap();
         fs::write(
@@ -43,7 +43,7 @@ impl Drop for Fixture {
             .file_name()
             .unwrap()
             .to_string_lossy()
-            .starts_with("harbor-sims-duplicates-")
+            .starts_with("havoc-sims-duplicates-")
             && files::directory(&self.0).is_ok()
         {
             let _ = fs::remove_dir_all(&self.0);

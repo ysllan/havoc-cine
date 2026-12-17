@@ -15,10 +15,10 @@ const version = JSON.parse(
 ).version;
 
 test("Extensions packaging requires matching module bytes, ABI, version and target", () => {
-  const dir = mkdtempSync(join(tmpdir(), "harbor-extension-manifest-"));
+  const dir = mkdtempSync(join(tmpdir(), "havoc-extension-manifest-"));
   const bytes = Buffer.from("test native component");
   const manifest = {
-    kind: "harbor-extensions",
+    kind: "havoc-extensions",
     abi: 2,
     version,
     target,
@@ -32,7 +32,7 @@ test("Extensions packaging requires matching module bytes, ABI, version and targ
     assert.deepEqual(extensionsModuleProblems(dir, target), []);
     for (const changed of [
       { abi: 3 },
-      { kind: "harbor-music" },
+      { kind: "havoc-music" },
       { version: "0.0.0" },
       { target: "aarch64-apple-darwin" },
     ]) {

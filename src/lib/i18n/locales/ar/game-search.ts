@@ -9,7 +9,7 @@ export default {
   "games.searchUi.settings": "إعدادات الذكاء الاصطناعي",
   "games.searchUi.setup": "اربط مزوّد الذكاء الاصطناعي",
   "games.searchUi.setupNote":
-    "استخدم حساب OpenRouter أو Groq والنموذج نفسيهما اللذين تستخدمهما في Harbor.",
+    "استخدم حساب OpenRouter أو Groq والنموذج نفسيهما اللذين تستخدمهما في Havoc Cine.",
   "games.searchUi.aiHint":
     "اضغط Enter عندما تكون مستعدًا. تنطبق مرشحاتك أيضًا على نتائج الذكاء الاصطناعي.",
   "games.searchUi.thinking": "جارٍ العثور على ألعاب والتحقق من Steam…",

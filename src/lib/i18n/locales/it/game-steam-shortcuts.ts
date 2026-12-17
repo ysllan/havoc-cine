@@ -7,7 +7,7 @@ export default {
   "games.shortcuts.activity.open": "Attività",
   "games.shortcuts.activity.title": "Attività dei collegamenti",
   "games.shortcuts.activity.note":
-    "Scansioni e avvii recenti per questo profilo Harbor. Fino a 300 voci.",
+    "Scansioni e avvii recenti per questo profilo Havoc Cine. Fino a 300 voci.",
   "games.shortcuts.activity.remember": "Conserva tra le sessioni",
   "games.shortcuts.activity.detailed": "Includi dettagli della scansione",
   "games.shortcuts.activity.storageError":

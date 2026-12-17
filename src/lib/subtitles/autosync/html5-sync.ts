@@ -192,7 +192,7 @@ async function installSyncedTrack(
   const text = format === "vtt" ? toVtt(cues) : toSrt(cues);
   if (isTauriRuntime()) {
     const pathMod = await import("@tauri-apps/api/path");
-    const dir = await pathMod.join(await pathMod.tempDir(), "harbor-subs");
+    const dir = await pathMod.join(await pathMod.tempDir(), "havoc-subs");
     const file = await pathMod.join(dir, `autosync-${Date.now()}.${format}`);
     await invoke("save_text_file", { path: file, contents: text });
     await bridge.addSubtitle(file, undefined, `${title} (${format.toUpperCase()})`, true);

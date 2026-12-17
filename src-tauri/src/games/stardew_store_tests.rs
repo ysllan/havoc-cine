@@ -11,14 +11,14 @@ use std::{
 struct Fixture(PathBuf);
 impl Fixture {
     fn new() -> Self {
-        let base = std::env::var_os("HARBOR_TEST_ROOT")
+        let base = std::env::var_os("HAVOC_TEST_ROOT")
             .map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir);
-        let path = base.join(format!("harbor-stardew-store-{}", uuid::Uuid::new_v4()));
+        let path = base.join(format!("havoc-stardew-store-{}", uuid::Uuid::new_v4()));
         fs::create_dir_all(path.join("Mods")).unwrap();
         fs::write(path.join("Stardew Valley.dll"), b"fixture only").unwrap();
         fs::write(path.join("Stardew Valley.exe"), b"fixture only").unwrap();
-        if let Some(dll) = std::env::var_os("HARBOR_TEST_SMAPI_DLL") {
+        if let Some(dll) = std::env::var_os("HAVOC_TEST_SMAPI_DLL") {
             fs::copy(dll, path.join("StardewModdingAPI.dll")).unwrap();
         }
         Self(path)
@@ -253,7 +253,7 @@ fn cancellation_before_publication_changes_no_live_files() {
 
 #[test]
 fn creator_zip_uses_the_same_native_transaction() {
-    let Some(path) = std::env::var_os("HARBOR_TEST_STARDEW_ZIP") else {
+    let Some(path) = std::env::var_os("HAVOC_TEST_STARDEW_ZIP") else {
         return;
     };
     let f = Fixture::new();
@@ -276,8 +276,8 @@ fn creator_zip_uses_the_same_native_transaction() {
 #[test]
 #[ignore]
 fn crash_worker() {
-    let root = PathBuf::from(std::env::var_os("HARBOR_STARDEW_CRASH_ROOT").unwrap());
-    let at = std::env::var("HARBOR_STARDEW_CRASH_AT").unwrap();
+    let root = PathBuf::from(std::env::var_os("HAVOC_STARDEW_CRASH_ROOT").unwrap());
+    let at = std::env::var("HAVOC_STARDEW_CRASH_AT").unwrap();
     let store = Store::connect(root.to_str().unwrap()).unwrap();
     let plan = store.prepare(package("2.0.0"), &|| Ok(())).unwrap();
     let moves = Cell::new(0);
@@ -319,8 +319,8 @@ fn actual_process_termination_recovers_both_folder_boundaries_and_committed_stat
                 "--exact".into(),
                 "--nocapture".into(),
             ])
-            .env("HARBOR_STARDEW_CRASH_ROOT", &f.0)
-            .env("HARBOR_STARDEW_CRASH_AT", at)
+            .env("HAVOC_STARDEW_CRASH_ROOT", &f.0)
+            .env("HAVOC_STARDEW_CRASH_AT", at)
             .stdout(Stdio::null())
             .stderr(Stdio::null())
             .spawn()
@@ -389,8 +389,8 @@ fn interrupted_recovery_does_not_overwrite_later_edits() {
             "--ignored".into(),
             "--exact".into(),
         ])
-        .env("HARBOR_STARDEW_CRASH_ROOT", &f.0)
-        .env("HARBOR_STARDEW_CRASH_AT", "moved1")
+        .env("HAVOC_STARDEW_CRASH_ROOT", &f.0)
+        .env("HAVOC_STARDEW_CRASH_AT", "moved1")
         .stdout(Stdio::null())
         .stderr(Stdio::null())
         .spawn()

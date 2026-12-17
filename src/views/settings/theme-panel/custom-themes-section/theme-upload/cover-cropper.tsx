@@ -206,7 +206,7 @@ export function CoverCropper({ onChange }: { onChange: (blob: Blob | null) => vo
               setOffset(o);
               commit(o, z, nat);
             }}
-            className="harbor-slider h-11 min-w-0 flex-1"
+            className="havoc-slider h-11 min-w-0 flex-1"
             style={fillStyle(zoom, 1, 3, 0.01)}
           />
           <button type="button" onClick={pick} className={ROW_ACTION}>

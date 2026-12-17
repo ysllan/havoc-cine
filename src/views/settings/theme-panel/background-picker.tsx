@@ -106,7 +106,7 @@ export function BackgroundPicker({
           </div>
         )}
         <div className="relative z-10 flex h-full flex-col items-start justify-end gap-1 p-5">
-          <p className="harbor-settings-label">
+          <p className="havoc-settings-label">
             {variant === "picker" ? t("Who's watching preview") : t("Live preview")}
           </p>
           <p className="font-display text-[26px] font-medium tracking-tight text-ink">
@@ -175,7 +175,7 @@ export function BackgroundPicker({
             step={5}
             value={Math.round(dim * 100)}
             onChange={(e) => onDimChange(parseInt(e.currentTarget.value, 10) / 100)}
-            className="harbor-slider h-11 min-w-0 flex-1"
+            className="havoc-slider h-11 min-w-0 flex-1"
             style={fillStyle(Math.round(dim * 100), 0, 100, 5)}
           />
           <span className="w-[64px] shrink-0 text-end text-[15.5px] font-semibold tabular-nums text-ink">

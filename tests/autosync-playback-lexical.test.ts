@@ -6,7 +6,7 @@ import { crossLanguagePlaybackOffset } from "../src/lib/subtitles/autosync/drift
 
 const dialogue = [
   [3, "The silver compass points toward morning"],
-  [13, "Remember the quiet harbor lights are waiting"],
+  [13, "Remember the quiet havoc lights are waiting"],
   [24, "Carry these old maps beyond the mountains"],
   [35, "Every distant shoreline carries another story"],
 ] as const;

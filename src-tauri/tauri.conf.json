@@ -2,7 +2,7 @@
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "HAVOC CINE",
   "version": "1.0.4",
-  "identifier": "app.harbor",
+  "identifier": "gg.havoc.cine",
   "build": {
     "beforeDevCommand": "pnpm dev",
     "devUrl": "http://localhost:1420",
@@ -78,7 +78,7 @@
     "fileAssociations": [
       {
         "ext": ["mkv", "mp4", "avi", "mov", "webm", "m4v"],
-        "name": "HarborVideo",
+        "name": "HavocCineVideo",
         "description": "Video file",
         "role": "Viewer"
       }
@@ -89,7 +89,7 @@
     "resources": {
       "fonts/*": "fonts/",
       "THIRD-PARTY-NOTICES.txt": "notices/",
-      "resources/harbor-stream-blocker/": "resources/harbor-stream-blocker/",
+      "resources/havoc-cine-stream-blocker/": "resources/havoc-cine-stream-blocker/",
       "resources/capstan/": "resources/capstan/",
       "resources/pokemon-engine/": "resources/pokemon-engine/",
       "resources/moonshine/": "resources/moonshine/"
@@ -144,11 +144,11 @@
     "deep-link": {
       "mobile": [],
       "desktop": {
-        "schemes": ["harbor", "stremio"]
+        "schemes": ["havoc", "stremio"]
       }
     },
     "updater": {
-      "endpoints": ["https://github.com/HarborCommunity/Harbor/releases/latest/download/latest.json"],
+      "endpoints": ["https://havoc.gg/updates/latest.json"],
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDU2N0VDNzA1NUM2OERFRTYKUldUbTNtaGNCY2QrVnNmU1VwU1dXcEN5L0xZY0ZpeFBlSzM4MDBoL1B5QWJydFdQNEE4QzNQWFYK",
       "windows": {
         "installMode": "passive"

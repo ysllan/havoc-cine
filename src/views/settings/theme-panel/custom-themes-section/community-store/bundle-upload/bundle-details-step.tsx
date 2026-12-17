@@ -56,7 +56,7 @@ function Field({
 }) {
   return (
     <label className="flex flex-col gap-2">
-      <span className="harbor-settings-label">{label}</span>
+      <span className="havoc-settings-label">{label}</span>
       {children}
       {hint && (
         <span className="max-w-[66ch] text-[15.5px] leading-[22px] text-ink-subtle">{hint}</span>

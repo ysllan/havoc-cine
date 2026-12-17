@@ -3,7 +3,7 @@ import { animeKitsuMeta } from "@/lib/providers/anime-kitsu-addon";
 import { tmdbLiteMeta } from "@/lib/providers/tmdb/tmdb-lite";
 import { libraryGetOneStrict, libraryPut, type LibraryItem } from "@/lib/stremio";
 
-const FLAG_PREFIX = "harbor.libraryNameRepair.v1.";
+const FLAG_PREFIX = "havoc.libraryNameRepair.v1.";
 const MAX_ITEMS = 150;
 const CONCURRENCY = 4;
 

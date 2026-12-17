@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import type { MusicTrack } from "./types";
 
-const ENABLED_KEY = "harbor.music.video-mini.v1";
+const ENABLED_KEY = "havoc.music.video-mini.v1";
 
 export type MusicVideoMiniState = {
   enabled: boolean;
@@ -77,7 +77,7 @@ export function requestMusicWatch(track: MusicTrack, queue: MusicTrack[]): void 
   pending = { track, queue };
   publish({ hidden: false, collapsed: false });
   if (typeof window !== "undefined") {
-    window.dispatchEvent(new CustomEvent("harbor:music-watch", { detail: pending }));
+    window.dispatchEvent(new CustomEvent("havoc:music-watch", { detail: pending }));
   }
 }
 

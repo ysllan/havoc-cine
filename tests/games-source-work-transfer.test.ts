@@ -90,8 +90,8 @@ test("prepared parse summaries equal independent stored-catalog validation, incl
     uris: ["https://files.example/future.zip"],
   });
   const community = JSON.stringify({ name: "Prepared", downloads: records });
-  const harbor = JSON.stringify({
-    schema: "harbor.games.sources.v1",
+  const havoc = JSON.stringify({
+    schema: "havoc.games.sources.v1",
     name: "Prepared",
     items: records.map((r, i) => ({
       id: `entry-${i}`,
@@ -102,7 +102,7 @@ test("prepared parse summaries equal independent stored-catalog validation, incl
       files: r.uris.map((url) => ({ url, kind: "direct" })),
     })),
   });
-  for (const body of [community, harbor, JSON.stringify({ name: "Empty", downloads: [] })]) {
+  for (const body of [community, havoc, JSON.stringify({ name: "Empty", downloads: [] })]) {
     const result = await transfer("parse", [], body),
       summary = result.reply.summary!;
     const source = {

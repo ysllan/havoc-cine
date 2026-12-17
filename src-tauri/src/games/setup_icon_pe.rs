@@ -225,7 +225,7 @@ mod tests {
     }
     #[test]
     fn resource_reader_uses_rvas_and_rejects_out_of_file_payloads() {
-        let base = std::env::var_os("HARBOR_GAME_TEST_ROOT")
+        let base = std::env::var_os("HAVOC_GAME_TEST_ROOT")
             .map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir);
         fs::create_dir_all(&base).unwrap();
@@ -248,11 +248,11 @@ mod tests {
     #[test]
     #[ignore = "explicit local executable, only bounded resource reads"]
     fn actual_pe_icon_uses_portable_reader() {
-        let path = PathBuf::from(std::env::var_os("HARBOR_SETUP_ICON_EXE").unwrap());
+        let path = PathBuf::from(std::env::var_os("HAVOC_SETUP_ICON_EXE").unwrap());
         let image = extract(&mut File::open(&path).unwrap()).expect("portable embedded icon");
         let png = decode::encode(image).unwrap();
         assert!(png.len() <= super::super::MAX_PNG_BYTES);
-        if let Some(path) = std::env::var_os("HARBOR_SETUP_ICON_PNG") {
+        if let Some(path) = std::env::var_os("HAVOC_SETUP_ICON_PNG") {
             fs::write(path, png).unwrap();
         }
     }

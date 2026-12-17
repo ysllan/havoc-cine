@@ -1,15 +1,15 @@
 # Badge-gated experimental updates: server handoff
 
-> Note: the managed installer was renamed from Harbor Setup to Harbor Shipyard on
+> Note: the managed installer was renamed from Havoc Cine Setup to Havoc Cine Installer on
 > 2026-10-16. Status entries below keep the name that was in use when they were written.
 
 ## Status
 
-### September 4: Harbor account badge gate
+### September 4: Havoc Cine account badge gate
 
 Experimental enrollment, update checks, downloads and installation now require
-a signed-in Harbor account with at least one canonical badge named `tester`,
-`moderator`, `admin` or `dev`. Badge names come from the Harbor identity response;
+a signed-in Havoc Cine account with at least one canonical badge named `tester`,
+`moderator`, `admin` or `dev`. Badge names come from the Havoc Cine identity response;
 displayed profile badges and browser input are not accepted as authorization.
 The app revalidates the current account through `/identity/api/me` before reading
 the experimental feed, before downloading and again before installation. Missing
@@ -33,7 +33,7 @@ Normal stable/beta update discovery remains upgrade-only.
 Automatic experimental installation and return are currently gated to Windows
 x86_64 installations with a tested recovery path. A signed recoverable handoff
 can bootstrap the recovery marker for a legacy NSIS installation immediately
-before Harbor Setup starts; subsequent handoffs are managed normally. The
+before Havoc Cine Setup starts; subsequent handoffs are managed normally. The
 publisher/edge can still describe macOS, but this app will not install an
 experimental build there. The earlier cross-platform experimental-install
 descriptions below predate this safety gate and are not release-readiness claims.
@@ -47,14 +47,14 @@ No build, signing, push, deployment, artifact upload or publication has occurred
 Signed builds were explicitly deferred until the user resumes tomorrow.
 
 The read-only live check on September 3 still finds a 404 at the dedicated URL
-and a stable `0.9.20` response for `x-harbor-channel: experimental`. The app rejects
+and a stable `0.9.20` response for `x-havoc-channel: experimental`. The app rejects
 that fallback. Stable/default `0.9.20`, beta `0.9.122` and legacy `0.9.19` hashes
 were unchanged before and after that check. The new feed is not deployed yet.
 
 Implementation and the tomorrow checklist live in the sibling checkout
-`../harbor-hosted-experimental/docs/20-experimental-updates.md`. Its manual CLI
+`../havoc-hosted-experimental/docs/20-experimental-updates.md`. Its manual CLI
 stages uploads separately from publication and never builds or signs. A second
-checkout, `../harbor-containers-experimental`, contains the delivery edge changes.
+checkout, `../havoc-containers-experimental`, contains the delivery edge changes.
 Both use branch `codex/experimental-feed`; neither has been pushed.
 
 ## Keep the feeds separate
@@ -67,7 +67,7 @@ Both use branch `codex/experimental-feed`; neither has been pushed.
 | Experimental              | `updates/latest-experimental.json` | Add a new manifest and explicit route |
 
 The app keeps the configured native Tauri URL,
-`https://harborcommunity.site/updates/latest.json`, with `x-harbor-channel: experimental`.
+`https://harborcommunity.site/updates/latest.json`, with `x-havoc-channel: experimental`.
 Its preliminary browser fetch instead uses `/updates/latest-experimental.json`
 with no custom request header. This simple CORS GET avoids changing the normal
 channels' preflight behavior. The compiled native endpoint and signing key stay
@@ -75,7 +75,7 @@ unchanged for existing stable/beta clients.
 
 ### 1. Review and deploy the explicit delivery branch
 
-The `elfhosted/containers` harbor-site changes add an exact experimental branch
+The `elfhosted/containers` havoc-site changes add an exact experimental branch
 without modifying the existing stable/beta/legacy map. The dedicated URL and
 native header path use one new njs validator. Backend deployment alone does not
 install this route; review the active edge image and any private overlay too.
@@ -83,7 +83,7 @@ install this route; review the active edge image and any private overlay too.
 Pseudocode, not a deployment script:
 
 ```js
-if (request.headers.get("x-harbor-channel") === "experimental") {
+if (request.headers.get("x-havoc-channel") === "experimental") {
   const manifest = await readObject("updates/latest-experimental.json");
   if (!manifest) return noContentResponse(); // 204, never stable/beta fallback
   return experimentalManifestResponse(manifest);
@@ -100,13 +100,13 @@ stable response.
 
 Because multiple channels share one public URL, isolate caches too. Include the
 normalized channel in every proxy/CDN cache key and send
-`Vary: x-harbor-channel`. `Vary` alone is insufficient if a CDN ignores it.
+`Vary: x-havoc-channel`. `Vary` alone is insufficient if a CDN ignores it.
 Prefer bypassing shared manifest caches (`Cache-Control: no-store`) until the
 channel-aware cache behavior is proven. Keep artifact caching immutable.
 
 ### 2. Review the isolated publisher and manual workflow
 
-New source: `services/harbor-themes/src/lib/experimental-updates.js` in the hosted
+New source: `services/havoc-themes/src/lib/experimental-updates.js` in the hosted
 repository. The old `updates-publisher.js`, release routes and release admin UI
 remain unchanged. Authenticated `/themes/api/ops/releases/experimental/*` routes
 and `deploy/scripts/experimental-release.mjs` handle only this channel. There is
@@ -150,18 +150,18 @@ Illustrative values only. These URLs and signatures are placeholders, not builds
   "notes": "Included PRs and credits; changes; known issues; what to test.",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://downloads.example/updates/experimental/0.9.123/abc1234/Harbor_0.9.123_x64-setup.exe",
+      "url": "https://downloads.example/updates/experimental/0.9.123/abc1234/Havoc Cine_0.9.123_x64-setup.exe",
       "signature": "REPLACE_WITH_REAL_NSIS_SIGNATURE"
     },
     "darwin-aarch64": {
-      "url": "https://downloads.example/updates/experimental/0.9.123/abc1234/Harbor_0.9.123_aarch64.app.tar.gz",
+      "url": "https://downloads.example/updates/experimental/0.9.123/abc1234/Havoc Cine_0.9.123_aarch64.app.tar.gz",
       "signature": "REPLACE_WITH_REAL_MACOS_SIGNATURE"
     }
   },
   "installer": {
     "windows-x86_64": {
-      "url": "https://downloads.example/updates/experimental/0.9.123/abc1234/Harbor_0.9.123_x64-installer.exe",
-      "signature": "REPLACE_WITH_REAL_HARBOR_SETUP_SIGNATURE",
+      "url": "https://downloads.example/updates/experimental/0.9.123/abc1234/Havoc Cine_0.9.123_x64-installer.exe",
+      "signature": "REPLACE_WITH_REAL_HAVOC_SETUP_SIGNATURE",
       "size": 123456789,
       "payloadVersion": 9123
     }
@@ -183,7 +183,7 @@ Requirements enforced by the app:
   positive integer byte size and the unchanged payload formula:
   `major * 1_000_000 + minor * 1_000 + patch`.
 - `platforms.windows-x86_64` stays the legacy Tauri/NSIS artifact. Never replace
-  it with the new Harbor Setup executable. Normal beta updates use this artifact;
+  it with the new Havoc Cine Setup executable. Normal beta updates use this artifact;
   experimental installation and return use `installer`, including the first
   automatic handoff from an existing NSIS installation. macOS uses the native
   Tauri updater only after its own return path is implemented and certified.
@@ -249,7 +249,7 @@ packaged installation/recovery checks have been reviewed by the release owner.
 
 - Settings > Updates & backup > Experimental builds, between Updates and Backup & restore;
   settings search also opens it here.
-- Off by default, explicit confirmation, approved Harbor badge required, separate
+- Off by default, explicit confirmation, approved Havoc Cine badge required, separate
   manual download and install actions, local-only consent, no backup enrollment.
 - Frontend unit command: `node --experimental-loader ./scripts/node-test-loader.mjs --test tests/updater-experimental.test.ts`.
 - TypeScript check and changed-file lint pass. Existing formatting differences

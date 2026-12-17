@@ -1,6 +1,6 @@
 export type ArtworkRole = "loading" | "launch";
 export type ArtworkChoice = { id: string; name: string; kind: "lottie" | "image"; poster: string };
-export const ARTWORK_KEY = "harbor.custom-artwork.v1";
+export const ARTWORK_KEY = "havoc.custom-artwork.v1";
 export const ARTWORK_MAX_BYTES = 8 * 1024 * 1024;
 export const ARTWORK_ACCEPT = ".json,.lottie,.gif,.png,.jpg,.jpeg,.webp";
 

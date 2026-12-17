@@ -11,7 +11,7 @@ import { ScrollToTop } from "./scroll-to-top";
 export type View = "home" | "movies" | "shows" | "anime" | "discover";
 
 const VIEW_TRANSITION_CSS = `
-.harbor-view-layer {
+.havoc-view-layer {
   position: absolute;
   inset: 0;
   opacity: 0;
@@ -19,13 +19,13 @@ const VIEW_TRANSITION_CSS = `
   pointer-events: none;
   transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out);
 }
-.harbor-view-layer.is-active {
+.havoc-view-layer.is-active {
   opacity: 1;
   transform: translate3d(0, 0, 0);
   pointer-events: auto;
 }
 @media (prefers-reduced-motion: reduce) {
-  .harbor-view-layer {
+  .havoc-view-layer {
     transition: none;
     transform: none;
   }
@@ -98,7 +98,7 @@ export function MobileBrowse() {
 function ViewLayer({ active, children }: { active: boolean; children: ReactNode }) {
   return (
     <div
-      className={`harbor-view-layer flex flex-col${active ? " is-active" : ""}`}
+      className={`havoc-view-layer flex flex-col${active ? " is-active" : ""}`}
       aria-hidden={active ? undefined : true}
     >
       {children}

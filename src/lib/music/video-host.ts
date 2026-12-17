@@ -14,7 +14,7 @@ const PARK_CSS =
 const SYNC_MS = 250;
 const DECODER_READY_TIMEOUT = 15_000;
 const STARTUP_RETRY_DELAYS = [400, 1200] as const;
-export const MUSIC_VIDEO_TERMINAL_ERROR = "harbor-video-terminal-error";
+export const MUSIC_VIDEO_TERMINAL_ERROR = "havoc-video-terminal-error";
 
 let host: MusicVideoHost | null = null;
 let park: HTMLElement | null = null;

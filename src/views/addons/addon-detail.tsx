@@ -121,8 +121,8 @@ export function AddonDetail({
       if (detail.id !== m?.id) return;
       if (typeof detail.installed === "boolean") setOptimisticInstalled(detail.installed);
     };
-    window.addEventListener("harbor:addons-changed", onChange);
-    return () => window.removeEventListener("harbor:addons-changed", onChange);
+    window.addEventListener("havoc:addons-changed", onChange);
+    return () => window.removeEventListener("havoc:addons-changed", onChange);
   }, [m?.id]);
 
   const installed = optimisticInstalled !== null ? optimisticInstalled : resolved.installed;
@@ -211,7 +211,7 @@ export function AddonDetail({
               size={22}
               strokeWidth={2.4}
               fill="currentColor"
-              className="text-accent harbor-rating-star"
+              className="text-accent havoc-rating-star"
             />
             <span className="text-[32px] font-semibold tabular-nums leading-none text-ink">
               {community.stars.toLocaleString()}
@@ -366,7 +366,7 @@ export function AddonDetail({
                     size={14}
                     strokeWidth={2.4}
                     fill="currentColor"
-                    className="harbor-rating-star"
+                    className="havoc-rating-star"
                   />
                   {t("Rate")}
                 </button>
@@ -484,7 +484,7 @@ export function AddonDetail({
           </div>
           <div className="mt-10 flex flex-col items-center gap-2 border-t border-edge-soft pt-6 text-center">
             <p className="text-[12px] text-ink-subtle">
-              {t("Stremio addon, packaged into Harbor's catalog.")}
+              {t("Stremio addon, packaged into Havoc Cine's catalog.")}
             </p>
             <p className="text-[11.5px] leading-relaxed text-ink-subtle">
               {t(

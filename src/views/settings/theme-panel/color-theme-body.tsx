@@ -53,7 +53,7 @@ export function ColorThemeBody({
   useEffect(() => {
     const open = () => {
       showEditor(true);
-      const el = document.getElementById("harbor-theme-editor-anchor");
+      const el = document.getElementById("havoc-theme-editor-anchor");
       el?.scrollIntoView({ behavior: "smooth", block: "start" });
     };
     if (consumeThemeEditorRequest()) open();
@@ -65,7 +65,7 @@ export function ColorThemeBody({
 
   if (editing) {
     return (
-      <div id="harbor-theme-editor-anchor" ref={editorRef}>
+      <div id="havoc-theme-editor-anchor" ref={editorRef}>
         <CustomEditor
           seed={customColors ?? DEFAULT_CUSTOM_COLORS}
           fontPair={fontPair}
@@ -87,7 +87,7 @@ export function ColorThemeBody({
 
   return (
     <div
-      id="harbor-theme-editor-anchor"
+      id="havoc-theme-editor-anchor"
       className="animate-fade-in grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4"
     >
       {Object.values(THEME_PRESETS)

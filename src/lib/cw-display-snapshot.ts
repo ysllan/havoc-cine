@@ -3,7 +3,7 @@ import { CW_FINISHED_RATIO, type LibraryItem } from "@/lib/stremio";
 // Only verified display decisions are persisted. Never cache a grouped card's
 // ownership, provider playback IDs, dismissals, or arbitrary metadata here.
 const VERSION = 1;
-const STORAGE_PREFIX = "harbor:cw:validated-display:v1:";
+const STORAGE_PREFIX = "havoc:cw:validated-display:v1:";
 const ADVANCE_TTL_MS = 30 * 60_000;
 const REMOVE_TTL_MS = 2 * 60_000;
 const EXTRA_TTL_MS = 2 * 60_000;

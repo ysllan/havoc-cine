@@ -105,7 +105,7 @@ const listeners = new Set<() => void>();
 
 let snapshot: DownloadItem[] = [];
 
-const PERSIST_KEY = "harbor.downloads.v1";
+const PERSIST_KEY = "havoc.downloads.v1";
 
 function writeItems(next: DownloadItem[]) {
   const durable = next.map((d) => ({ ...d, bytesPerSec: 0 }));
@@ -158,7 +158,7 @@ function sep(): string {
 
 async function resolveDir(): Promise<string> {
   try {
-    const raw = localStorage.getItem("harbor.settings");
+    const raw = localStorage.getItem("havoc.settings");
     const fromSettings = raw
       ? (JSON.parse(raw) as { downloadDir?: string }).downloadDir?.trim()
       : "";
@@ -166,7 +166,7 @@ async function resolveDir(): Promise<string> {
   } catch {
     /* fall through to system default */
   }
-  return invoke<string>("harbor_download_dir");
+  return invoke<string>("havoc_download_dir");
 }
 
 async function pathTaken(path: string): Promise<boolean> {
@@ -310,7 +310,7 @@ export async function enqueueDownload(args: EnqueueArgs): Promise<string> {
   if (!destinationPath) {
     dir = await resolveDir();
     try {
-      const raw = localStorage.getItem("harbor.settings");
+      const raw = localStorage.getItem("havoc.settings");
       const settings = raw ? (JSON.parse(raw) as { downloadCreateFolders?: boolean }) : null;
       const folderName = sanitizeName(meta.name || "download");
       if (settings?.downloadCreateFolders && dir && folderName) {
@@ -381,7 +381,7 @@ export function enqueueManagedDownload(args: ManagedDownloadArgs): string {
     season: null,
     episode: null,
     streamLabel: args.format.toUpperCase(),
-    url: `harbor-ebook://${encodeURIComponent(args.metaId)}/${args.format}`,
+    url: `havoc-ebook://${encodeURIComponent(args.metaId)}/${args.format}`,
     path: args.path,
     status: "downloading",
     receivedBytes: 0,
@@ -607,7 +607,7 @@ export async function completedDownloadById(id: string): Promise<DownloadItem> {
   if (!item || item.status !== "done" || removing.has(id))
     throw new Error("This download is no longer available.");
   if (isPrintReceipt(item))
-    throw new Error("This item opened a PDF print dialog; Harbor has no saved file to open.");
+    throw new Error("This item opened a PDF print dialog; Havoc Cine has no saved file to open.");
   const file = await inspectFile(item.path);
   if (!file.exists) throw new Error("The downloaded file is missing or no longer exists.");
   if (!file.isFile) throw new Error("The download path is not a regular file.");

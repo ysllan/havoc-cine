@@ -41,7 +41,7 @@ export default {
   "games.pokemon.saveStep1": "Abra o jogo e use Salvar no menu dele.",
   "games.pokemon.saveStep2":
     "Feche o jogo e encontre ou exporte o save de bateria (.sav, .srm ou .dsv).",
-  "games.pokemon.saveStep3": "Escolha Abrir save acima para editá-lo no Harbor.",
+  "games.pokemon.saveStep3": "Escolha Abrir save acima para editá-lo no Havoc Cine.",
   "games.pokemon.findSave": "Onde está meu save?",
   "games.pokemon.saveLocations":
     "Procure ao lado da ROM ou na pasta de saves do emulador. Se tiver apenas um save state, carregue-o no emulador e depois salve pelo menu do jogo.",

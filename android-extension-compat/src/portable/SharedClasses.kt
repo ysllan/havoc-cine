@@ -1,4 +1,4 @@
-package com.harbor.capstan
+package com.havoc.capstan
 
 private val SHARED_PREFIXES = arrayOf(
     "android.",

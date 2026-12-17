@@ -131,7 +131,7 @@ export function FriendsPanel({
           <div
             ref={listRef}
             style={lockH != null ? { height: lockH } : undefined}
-            className="harbor-scroll flex max-h-[440px] flex-col gap-0.5 overflow-y-auto pe-0.5"
+            className="havoc-scroll flex max-h-[440px] flex-col gap-0.5 overflow-y-auto pe-0.5"
           >
             {vOnline.length > 0 && (
               <div className="px-2 pb-1 pt-0.5 text-[11px] uppercase tracking-[0.1em] text-success">

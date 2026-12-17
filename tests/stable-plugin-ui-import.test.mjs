@@ -65,7 +65,7 @@ test("native Base64 fetch preserves bytes and forwards native policy limits", as
   );
   assert.equal(result.body, "AP+A");
   assert.equal(result.url, "https://example.com/final");
-  assert.equal(calls[0].command, "harbor_fetch");
+  assert.equal(calls[0].command, "havoc_fetch");
   assert.equal(calls[0].payload.args.publicNetworkOnly, true);
   assert.equal(calls[0].payload.args.allowLocalNetwork, false);
   assert.equal(calls[0].payload.args.maxResponseBytes, 4096);

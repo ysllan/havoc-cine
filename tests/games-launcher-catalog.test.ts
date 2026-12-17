@@ -220,7 +220,7 @@ test("saved native cards without metadata upgrade on read and retain their saved
     capsule: "",
     platforms: ["Windows"],
   };
-  memory.set("harbor.games.saved.v1:catalog-test", JSON.stringify([old]));
+  memory.set("havoc.games.saved.v1:catalog-test", JSON.stringify([old]));
   const restored = readSavedGames("catalog-test");
   assert.equal(restored[0].igdbId, 125174);
   assert.equal(restored[0].id, old.id);

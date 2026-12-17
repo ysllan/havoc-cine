@@ -6,7 +6,7 @@ import {
   type WatchedByMap,
 } from "@/lib/profile-sync/watched-by-merge";
 
-const KEY = "harbor.watchedby.v1";
+const KEY = "havoc.watchedby.v1";
 
 // The on-disk value is {mediaId: {p, t}}. It used to be {mediaId: profileId} and
 // profile-sync writes the new shape, so both have to be readable forever: a

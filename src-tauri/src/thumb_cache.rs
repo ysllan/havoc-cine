@@ -46,7 +46,7 @@ pub fn allow_asset_access(app: &tauri::AppHandle) {
     // match a pattern built from the uncanonicalized path.
     let dir = std::fs::canonicalize(&dir).unwrap_or(dir);
     if let Err(error) = app.asset_protocol_scope().allow_directory(&dir, false) {
-        eprintln!("[harbor::thumb-cache] asset scope grant failed: {error}");
+        eprintln!("[havoc::thumb-cache] asset scope grant failed: {error}");
     }
 }
 
@@ -58,7 +58,7 @@ fn cleanup_legacy(app: &tauri::AppHandle) {
         return;
     }
     if let Ok(cache) = app.path().cache_dir() {
-        let _ = std::fs::remove_dir_all(cache.join("harbor-thumb-cache"));
+        let _ = std::fs::remove_dir_all(cache.join("havoc-thumb-cache"));
     }
     *cleaned = true;
 }
@@ -518,7 +518,7 @@ pub fn clear_thumb_dir(app: &tauri::AppHandle) -> Result<(), String> {
         return Err("Image cache directory unavailable".to_string());
     }
     if let Ok(dir) = app.path().cache_dir() {
-        let _ = std::fs::remove_dir_all(dir.join("harbor-thumb-cache"));
+        let _ = std::fs::remove_dir_all(dir.join("havoc-thumb-cache"));
     }
     if let Ok(mut schema) = SCHEMA.lock() {
         *schema = None;
@@ -556,7 +556,7 @@ mod tests {
     #[test]
     fn png_webp_and_original_sizes_round_trip_with_validators() {
         let dir = std::env::temp_dir().join(format!(
-            "harbor-image-cache-test-{}-{}",
+            "havoc-image-cache-test-{}-{}",
             std::process::id(),
             SystemTime::now()
                 .duration_since(UNIX_EPOCH)
@@ -626,7 +626,7 @@ mod tests {
     #[test]
     fn serving_a_cached_path_records_the_access() {
         let dir = std::env::temp_dir().join(format!(
-            "harbor-image-cache-access-{}-{}",
+            "havoc-image-cache-access-{}-{}",
             std::process::id(),
             SystemTime::now()
                 .duration_since(UNIX_EPOCH)

@@ -31,7 +31,7 @@ function emit(e: SyncEvent): void {
   for (const fn of listeners) fn(e);
 }
 
-const SENT_KEY_BASE = "harbor.anilist.synced.v1";
+const SENT_KEY_BASE = "havoc.anilist.synced.v1";
 function sentKey(): string {
   return `${SENT_KEY_BASE}.${activeProfileId()}`;
 }
@@ -76,7 +76,7 @@ function saveSent(map: SentMap): void {
 // to be finished, the per-episode fast-path steps aside so a second pass over an
 // already-pinned episode is not skipped forever. Bounded by the number of finished
 // titles, and re-read per call, so it survives profile switches and reloads.
-const REWATCH_KEY_BASE = "harbor.anilist.rewatch.v1";
+const REWATCH_KEY_BASE = "havoc.anilist.rewatch.v1";
 function rewatchKey(): string {
   return `${REWATCH_KEY_BASE}.${activeProfileId()}`;
 }
@@ -102,7 +102,7 @@ function saveRewatch(map: RewatchMap): void {
 // replaying the finale cannot flip a completed entry into a phantom rewatch.
 // Only multi-episode titles persist: for a movie, replaying its single episode
 // is indistinguishable from the trailing ticks of the pass that just ended.
-const REWATCH_DONE_KEY_BASE = "harbor.anilist.rewatch-done.v1";
+const REWATCH_DONE_KEY_BASE = "havoc.anilist.rewatch-done.v1";
 function rewatchDoneKey(): string {
   return `${REWATCH_DONE_KEY_BASE}.${activeProfileId()}`;
 }
@@ -145,14 +145,14 @@ function malToAnilist(idMal: number): Promise<number | null> {
   return malToAnilistStrict(idMal).catch(() => null);
 }
 
-export async function resolveAnilistMediaId(harborId: string): Promise<number | null> {
-  if (harborId.startsWith("anilist:")) return leadingInt(harborId.slice(8));
-  if (harborId.startsWith("kitsu:")) {
-    const k = leadingInt(harborId.slice(6));
+export async function resolveAnilistMediaId(havocId: string): Promise<number | null> {
+  if (havocId.startsWith("anilist:")) return leadingInt(havocId.slice(8));
+  if (havocId.startsWith("kitsu:")) {
+    const k = leadingInt(havocId.slice(6));
     return k != null ? kitsuToAnilist(k) : null;
   }
-  if (harborId.startsWith("mal:")) {
-    const m = leadingInt(harborId.slice(4));
+  if (havocId.startsWith("mal:")) {
+    const m = leadingInt(havocId.slice(4));
     return m != null ? malToAnilist(m) : null;
   }
   return null;
@@ -164,16 +164,16 @@ export async function resolveAnilistMediaId(harborId: string): Promise<number | 
  * all), and a lookup that could not be completed rejects instead, so "ask
  * again later" and "nothing to show" stay apart.
  */
-export async function resolveAnilistMediaIdStrict(harborId: string): Promise<number | null> {
-  if (harborId.startsWith("kitsu:")) {
-    const k = leadingInt(harborId.slice(6));
+export async function resolveAnilistMediaIdStrict(havocId: string): Promise<number | null> {
+  if (havocId.startsWith("kitsu:")) {
+    const k = leadingInt(havocId.slice(6));
     return k != null ? kitsuToAnilistConfirmed(k) : null;
   }
-  if (harborId.startsWith("mal:")) {
-    const m = leadingInt(harborId.slice(4));
+  if (havocId.startsWith("mal:")) {
+    const m = leadingInt(havocId.slice(4));
     return m != null ? malToAnilistStrict(m) : null;
   }
-  return resolveAnilistMediaId(harborId);
+  return resolveAnilistMediaId(havocId);
 }
 
 const ENTRY_QUERY = `query ($id: Int) {
@@ -317,27 +317,27 @@ export function resetForProfile(): void {
   rewatchCompleted.clear();
 }
 
-export function markAnimeWatching(harborId: string, title: string): Promise<void> {
+export function markAnimeWatching(havocId: string, title: string): Promise<void> {
   const profile = activeProfileId();
   const session = getSession();
   if (!session || !isAuthenticated()) return Promise.resolve();
-  return queueWrite(session, `${profile}|watching|${harborId}`, async () => {
+  return queueWrite(session, `${profile}|watching|${havocId}`, async () => {
     if (activeProfileId() === profile && getSession() === session)
-      await markAnimeWatchingNow(harborId, title);
+      await markAnimeWatchingNow(havocId, title);
   });
 }
 
-async function markAnimeWatchingNow(harborId: string, title: string): Promise<void> {
+async function markAnimeWatchingNow(havocId: string, title: string): Promise<void> {
   if (!isAuthenticated()) return;
   const profile = activeProfileId();
   const session = getSession();
   const owned = () => activeProfileId() === profile && getSession() === session;
-  if (watchingMarked.has(harborId)) return;
-  watchingMarked.add(harborId);
+  if (watchingMarked.has(havocId)) return;
+  watchingMarked.add(havocId);
   try {
-    const mediaId = await resolveAnilistMediaId(harborId);
+    const mediaId = await resolveAnilistMediaId(havocId);
     if (!owned() || mediaId == null) {
-      watchingMarked.delete(harborId);
+      watchingMarked.delete(havocId);
       return;
     }
     const cur = await anilistRequest<EntryResponse>(ENTRY_QUERY, { id: mediaId });
@@ -352,29 +352,29 @@ async function markAnimeWatchingNow(harborId: string, title: string): Promise<vo
     });
     if (owned()) emit({ kind: "watching", title });
   } catch (e) {
-    watchingMarked.delete(harborId);
+    watchingMarked.delete(havocId);
     if (e instanceof AnilistApiError && e.status === 401) return;
   }
 }
 
 /** Lowers progress to `target` after an unmark; completed and re-watching entries stay as the user set them. */
-export function rewindAnimeProgress(harborId: string, target: number): Promise<void> {
+export function rewindAnimeProgress(havocId: string, target: number): Promise<void> {
   const profile = activeProfileId();
   const session = getSession();
   if (!session || !isAuthenticated()) return Promise.resolve();
   return queueWrite(session, null, async () => {
     if (activeProfileId() === profile && getSession() === session)
-      await rewindAnimeProgressNow(harborId, target);
+      await rewindAnimeProgressNow(havocId, target);
   });
 }
 
-async function rewindAnimeProgressNow(harborId: string, target: number): Promise<void> {
+async function rewindAnimeProgressNow(havocId: string, target: number): Promise<void> {
   if (!isAuthenticated() || !Number.isInteger(target) || target < 0) return;
   const profile = activeProfileId();
   const session = getSession();
   const owned = () => activeProfileId() === profile && getSession() === session;
   try {
-    const mediaId = await resolveAnilistMediaId(harborId);
+    const mediaId = await resolveAnilistMediaId(havocId);
     if (!owned() || mediaId == null) return;
     const cur = await anilistRequest<EntryResponse>(ENTRY_QUERY, { id: mediaId });
     const entry = cur?.Media?.mediaListEntry;
@@ -390,7 +390,7 @@ async function rewindAnimeProgressNow(harborId: string, target: number): Promise
     // Sent ticks above the new count would otherwise skip re-watching those episodes.
     const sent = loadSent();
     for (const key of Object.keys(sent)) {
-      if (key.startsWith(`${harborId}|`) && (sentProgress(sent, key)?.p ?? 0) > target)
+      if (key.startsWith(`${havocId}|`) && (sentProgress(sent, key)?.p ?? 0) > target)
         delete sent[key];
     }
     saveSent(sent);
@@ -400,7 +400,7 @@ async function rewindAnimeProgressNow(harborId: string, target: number): Promise
 }
 
 export function syncAnimeProgress(
-  harborId: string,
+  havocId: string,
   episode: number | undefined,
   title: string,
   season?: number,
@@ -411,16 +411,16 @@ export function syncAnimeProgress(
   if (!session || !isAuthenticated()) return Promise.resolve();
   return queueWrite(
     session,
-    `${profile}|progress|${harborId}|${season ?? ""}|${episode ?? 1}|${countRewatches}`,
+    `${profile}|progress|${havocId}|${season ?? ""}|${episode ?? 1}|${countRewatches}`,
     async () => {
       if (activeProfileId() === profile && getSession() === session)
-        await syncAnimeProgressNow(harborId, episode, title, season, countRewatches);
+        await syncAnimeProgressNow(havocId, episode, title, season, countRewatches);
     },
   );
 }
 
 async function syncAnimeProgressNow(
-  harborId: string,
+  havocId: string,
   episode: number | undefined,
   title: string,
   season: number | undefined,
@@ -434,27 +434,27 @@ async function syncAnimeProgressNow(
   if (!Number.isInteger(ep) || ep < 1) return;
 
   const sent = loadSent();
-  const sentKey = `${harborId}|${season ?? ""}|${ep}`;
+  const sentKey = `${havocId}|${season ?? ""}|${ep}`;
   const rewatch = loadRewatch();
   const rewatchDone = loadRewatchDone();
   const rememberRewatchDone = (episode: number) => {
-    rewatchCompleted.set(harborId, episode);
+    rewatchCompleted.set(havocId, episode);
     if (episode > 1) {
-      rewatchDone[harborId] = episode;
+      rewatchDone[havocId] = episode;
       saveRewatchDone(rewatchDone);
     }
   };
   const forgetRewatchDone = () => {
-    rewatchCompleted.delete(harborId);
-    if (rewatchDone[harborId] != null) {
-      delete rewatchDone[harborId];
+    rewatchCompleted.delete(havocId);
+    if (rewatchDone[havocId] != null) {
+      delete rewatchDone[havocId];
       saveRewatchDone(rewatchDone);
     }
   };
   const prevSent = sentProgress(sent, sentKey);
   // Finished/repeating titles skip the per-episode fast-path (see RewatchMap).
   if (
-    rewatch[harborId] !== true &&
+    rewatch[havocId] !== true &&
     prevSent &&
     Date.now() - prevSent.t < SENT_TTL_MS &&
     prevSent.p >= ep
@@ -463,7 +463,7 @@ async function syncAnimeProgressNow(
   }
 
   try {
-    const mediaId = await resolveAnilistMediaId(harborId);
+    const mediaId = await resolveAnilistMediaId(havocId);
     if (!owned() || mediaId == null) return;
 
     const cur = await anilistRequest<RelationsResponse>(ENTRY_QUERY, { id: mediaId });
@@ -491,8 +491,8 @@ async function syncAnimeProgressNow(
       if (!countRewatches) return;
       // Remember the title as finished: the sent fast-path above is keyed by
       // episode and cannot tell a first watch from a rewatch, so it steps aside.
-      if (rewatch[harborId] !== true) {
-        rewatch[harborId] = true;
+      if (rewatch[havocId] !== true) {
+        rewatch[havocId] = true;
         saveRewatch(rewatch);
       }
       // The caller resolves entry-relative numbering before reaching this layer.
@@ -500,7 +500,7 @@ async function syncAnimeProgressNow(
       if (total > 0 && target > total) return;
       // The finale of a rewatch we just finished keeps emitting progress; without
       // this the next tick would read COMPLETED and start the rewatch over.
-      const completedEp = rewatchCompleted.get(harborId) ?? rewatchDone[harborId];
+      const completedEp = rewatchCompleted.get(havocId) ?? rewatchDone[havocId];
       if (completedEp != null && entryStatus === "COMPLETED" && ep >= completedEp) return;
 
       // Watching the finale while already Rewatching finishes the pass: AniList
@@ -572,10 +572,10 @@ async function syncAnimeProgressNow(
     const status = entryTotal > 0 && target >= entryTotal ? "COMPLETED" : "CURRENT";
     // Mark the title finished so a later rewatch is not swallowed by this
     // episode's first-watch entry in the fast-path above. A split write
-    // completes the later cour, not this harborId's entry, so that entry stays
+    // completes the later cour, not this havocId's entry, so that entry stays
     // untouched.
     if (status === "COMPLETED" && !splitWrite) {
-      rewatch[harborId] = true;
+      rewatch[havocId] = true;
       saveRewatch(rewatch);
     }
     emit({ kind: "syncing", title, episode: target });
@@ -595,7 +595,7 @@ async function syncAnimeProgressNow(
       // A first-watch completion is not a finished rewatch: remember where it
       // happened so the finale's trailing progress ticks read COMPLETED and stop
       // instead of flipping the entry into a phantom rewatch. A split write
-      // completes the later cour, not this harborId's entry.
+      // completes the later cour, not this havocId's entry.
       if (status === "COMPLETED" && !splitWrite) rememberRewatchDone(target);
       emit({ kind: "ok", title, episode: target });
     } else {

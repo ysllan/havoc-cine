@@ -12,7 +12,7 @@ export type DiscoveryPreferences = {
   favorites: GameSummary[];
   observation: LibraryObservation | null;
 };
-const key = (profile: string) => `harbor.games.discovery-picker.v1:${encodeURIComponent(profile)}`;
+const key = (profile: string) => `havoc.games.discovery-picker.v1:${encodeURIComponent(profile)}`;
 export const discoveryPreferences = (): DiscoveryPreferences => ({
   options: discoveryDefaults(),
   favorites: [],

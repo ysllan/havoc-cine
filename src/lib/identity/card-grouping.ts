@@ -11,7 +11,7 @@ type CardRow = {
 };
 
 const CARD_TTL_MS = 6 * 60 * 60_000;
-const CARD_STORE_KEY = "harbor.identity.cardkeys.v1";
+const CARD_STORE_KEY = "havoc.identity.cardkeys.v1";
 const cardCache = new Map<string, { at: number; key: string | null }>();
 const listeners = new Set<() => void>();
 let version = 0;

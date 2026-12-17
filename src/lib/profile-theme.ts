@@ -267,8 +267,8 @@ export const AUTO_PROFILE_PALETTE = {
   blurb: "Follows each visitor's own theme.",
 };
 
-const MARKER_NAME = "harbor-profile-theme";
-const MARKER_RE = /\/\*\s*harbor-profile-theme:([^*]*)\*\//g;
+const MARKER_NAME = "havoc-profile-theme";
+const MARKER_RE = /\/\*\s*havoc-profile-theme:([^*]*)\*\//g;
 
 const PALETTE_IDS = new Set<string>([...Object.keys(PROFILE_PALETTES), "custom"]);
 

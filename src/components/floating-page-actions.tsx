@@ -30,7 +30,7 @@ export function FloatingPageActions({ children }: { children: ReactNode }) {
       ref={ref}
       data-floating-page-actions
       style={{
-        bottom: "calc(24px + var(--harbor-music-dock, 0px) + var(--harbor-viewport-bottom, 0px))",
+        bottom: "calc(24px + var(--havoc-music-dock, 0px) + var(--havoc-viewport-bottom, 0px))",
         visibility: "hidden",
       }}
       className="pointer-events-none fixed inset-x-0 z-[130] flex justify-center px-4"

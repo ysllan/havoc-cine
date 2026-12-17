@@ -3,8 +3,8 @@ use std::io::{Read, Write};
 use zeroize::Zeroize;
 use zeroize::Zeroizing;
 
-pub const ARG: &str = "--harbor-archive-decoder-v1";
-pub const MAGIC: &[u8] = b"HARBOR-ARCHIVE-1\n";
+pub const ARG: &str = "--havoc-archive-decoder-v1";
+pub const MAGIC: &[u8] = b"HAVOC CINE-ARCHIVE-1\n";
 pub const CHUNK: usize = 256 * 1024;
 pub const META: usize = 16 * 1024;
 const REQUEST_MAX: usize = 1024 * 1024;

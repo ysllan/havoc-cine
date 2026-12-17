@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Ysllan\\Harbor\\tools\\pokemon-engine\\Harbor.PokemonEngine.csproj",
-      "projectName": "Harbor.PokemonEngine",
-      "projectPath": "C:\\Users\\Ysllan\\Harbor\\tools\\pokemon-engine\\Harbor.PokemonEngine.csproj",
+      "projectUniqueName": "C:\\Users\\Ysllan\\Havoc Cine\\tools\\pokemon-engine\\Havoc Cine.PokemonEngine.csproj",
+      "projectName": "Havoc Cine.PokemonEngine",
+      "projectPath": "C:\\Users\\Ysllan\\Havoc Cine\\tools\\pokemon-engine\\Havoc Cine.PokemonEngine.csproj",
       "packagesPath": "C:\\Users\\Ysllan\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Ysllan\\Harbor\\tools\\pokemon-engine\\obj\\",
+      "outputPath": "C:\\Users\\Ysllan\\Havoc Cine\\tools\\pokemon-engine\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\Ysllan\\AppData\\Roaming\\NuGet\\NuGet.Config"

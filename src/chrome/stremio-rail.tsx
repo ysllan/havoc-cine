@@ -2,7 +2,7 @@ import { usePreviewNavCustomization } from "@/lib/theme-preview";
 import { useContextMenu } from "@/lib/context-menu";
 import { Lock, Monitor } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HavocMark } from "@/components/icons/havoc-mark";
 import { AccountMenu } from "@/chrome/account-menu/account-menu";
 import { useAvailableNavItems, applyNavCustomization } from "@/chrome/nav-items";
 import type { NavItemId } from "@/chrome/nav-items";
@@ -64,7 +64,7 @@ export function StremioRail() {
           {customMark ? (
             <img src={customMark} alt="" draggable={false} className="h-10 w-10 object-contain" />
           ) : (
-            <HarborMark className="h-10 w-10" />
+            <HavocMark className="h-10 w-10" />
           )}
         </div>
         <nav
@@ -163,7 +163,7 @@ function RailTab({
         onContextMenu={(e) =>
           openContextMenu(e, { kind: "nav", itemId: id, view, label: translated, onOpen: onClick })
         }
-        data-harbor-nav={id}
+        data-havoc-nav={id}
         data-tauri-drag-region={editing ? "false" : undefined}
         onPointerDown={drag.onPointerDown}
         onKeyDown={drag.onKeyDown}

@@ -14,7 +14,7 @@ import { getNativeMem, getRamTier } from "@/lib/native-memory";
 import { effectiveBinding, eventToBinding } from "@/lib/hotkeys";
 import { useSettings } from "@/lib/settings";
 
-const STORAGE_KEY = "harbor.memoryHud.open";
+const STORAGE_KEY = "havoc.memoryHud.open";
 
 export function MemoryHud() {
   const { settings } = useSettings();
@@ -59,7 +59,7 @@ export function MemoryHud() {
 
   if (!open) return null;
 
-  const api = window.__harborProfiler;
+  const api = window.__havocProfiler;
   if (!api) return null;
   const heap = api.getHeapMB();
   const baseline = api.getBaselineMB();
@@ -165,7 +165,7 @@ function NativeLine() {
         <span style={{ color }}>{m.total.toFixed(0)}MB</span>
         <span className="text-ink-subtle">
           {" "}
-          · hb {m.harborRss.toFixed(0)} · wv {m.webviewRss.toFixed(0)} · {tier}
+          · hb {m.havocRss.toFixed(0)} · wv {m.webviewRss.toFixed(0)} · {tier}
         </span>
       </span>
     </div>

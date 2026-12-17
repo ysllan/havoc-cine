@@ -34,7 +34,7 @@ pub fn navigation(url: &url::Url, fresh: bool) -> bool {
         )
 }
 pub fn result(url: &url::Url, request: &str) -> Result<account::Report> {
-    if url.scheme() != "harbor-battlenet"
+    if url.scheme() != "havoc-battlenet"
         || url.as_str().len() > 1024 * 1024
         || url.host_str() != Some("result")
         || url.path() != format!("/{request}")
@@ -87,7 +87,7 @@ mod tests {
     #[test]
     fn result_is_request_bound_and_has_only_projected_data() {
         let id = uuid::Uuid::new_v4().to_string();
-        let mut url = url::Url::parse(&format!("harbor-battlenet://result/{id}")).unwrap();
+        let mut url = url::Url::parse(&format!("havoc-battlenet://result/{id}")).unwrap();
         url.query_pairs_mut().append_pair(
             "data",
             &format!(

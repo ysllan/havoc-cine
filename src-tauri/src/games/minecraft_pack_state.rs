@@ -24,8 +24,8 @@ fn digest(value: &str) -> bool { value.len() == 128 && value.bytes().all(|v| v.i
 fn identity(value: &str) -> String { value.to_lowercase() }
 pub fn relative(value: &str) -> Result<std::path::PathBuf> {
     let path = instances::relative(value)?;
-    // A pack must never acquire ownership of Harbor's own mod journal/backups.
-    if value.split('/').any(|part| part.to_ascii_lowercase().starts_with(".harbor-")) { return Err("instance_pack_path"); }
+    // A pack must never acquire ownership of Havoc Cine's own mod journal/backups.
+    if value.split('/').any(|part| part.to_ascii_lowercase().starts_with(".havoc-")) { return Err("instance_pack_path"); }
     Ok(path)
 }
 pub fn validate(manifest: &Manifest) -> Result<()> {

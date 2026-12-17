@@ -4,7 +4,7 @@ const musicSpotifyLibrary: Record<string, string> = {
   "music.spotifyLibrary.connect": "连接 Spotify",
   "music.spotifyLibrary.liked": "已喜欢的歌曲",
   "music.spotifyLibrary.playlists": "Spotify 歌单",
-  "music.spotifyLibrary.harbor": "HAVOC CINE 歌单",
+  "music.spotifyLibrary.havoc": "HAVOC CINE 歌单",
   "music.spotifyLibrary.back": "返回 Spotify 曲库",
   "music.spotifyLibrary.import": "导入到 HAVOC CINE",
   "music.spotifyLibrary.importBody":

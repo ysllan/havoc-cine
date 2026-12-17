@@ -2,7 +2,7 @@ import { publishProfileCardSummary } from "@/lib/social/profile-card-summary";
 import { reportOwnProfile } from "@/lib/social/own-profile-sink";
 import { safeFetch } from "@/lib/safe-fetch";
 import { authToken, currentAuthor, refreshToken } from "@/lib/theme-auth";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 import { assertSocialActor, captureSocialActor } from "@/lib/social/action-actor";
 import type {
   ActivityItem,
@@ -15,7 +15,7 @@ import type {
   SocialEntry,
 } from "./profile-types";
 
-const BASE = `${HARBOR_API_BASE}/themes/api/social`;
+const BASE = `${HAVOC_API_BASE}/themes/api/social`;
 
 function authHeaders(): Record<string, string> {
   const t = authToken();

@@ -7,14 +7,14 @@ export const title = "Welcome";
 export const label = "Welcome";
 
 const LEAD =
-  "Harbor is a media client that runs on your own computer. This installer sets it up for your " +
+  "Havoc Cine is a media client that runs on your own computer. This installer sets it up for your " +
   "account only, and needs no administrator rights.";
 
 const STEPS = [
-  "Pick the language Harbor opens in",
+  "Pick the language Havoc Cine opens in",
   "Read the terms and accept them",
   "Review every component before it lands",
-  "Install, then launch Harbor",
+  "Install, then launch Havoc Cine",
 ];
 
 const ICONS = {
@@ -32,20 +32,20 @@ const LINKS = [
   {
     icon: "globe",
     lead: "Website",
-    value: "harborcommunity.site",
-    url: "https://harborcommunity.site",
+    value: "havoc.gg",
+    url: "https://havoc.gg",
   },
   {
     icon: "branch",
     lead: "Source",
-    value: "github.com/HarborCommunity/Harbor",
-    url: "https://github.com/HarborCommunity/Harbor",
+    value: "github.com/Havoc/HavocCine",
+    url: "https://github.com/Havoc/HavocCine",
   },
   {
     icon: "branch",
     lead: "Bugs",
     value: "GitHub Issues",
-    url: "https://github.com/HarborCommunity/Harbor/issues",
+    url: "https://github.com/Havoc/HavocCine/issues",
   },
   {
     icon: "chat",
@@ -84,7 +84,7 @@ function openLicense() {
           pre.textContent = text.trim();
         })
         .catch(() => {
-          pre.textContent = t("The licence file ships alongside Harbor in the install folder.");
+          pre.textContent = t("The licence file ships alongside Havoc Cine in the install folder.");
         });
     },
   });
@@ -453,7 +453,7 @@ export function render(mount, ctx) {
   sep2.textContent = "·";
 
   const who = document.createElement("span");
-  who.textContent = t("Harbor contributors");
+  who.textContent = t("Havoc Cine contributors");
 
   legal.append(legalLead, sep, link, sep2, who);
   if (zone) zone.appendChild(legal);

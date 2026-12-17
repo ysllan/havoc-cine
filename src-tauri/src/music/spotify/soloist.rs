@@ -16,10 +16,10 @@ use std::sync::{
 use std::time::Duration;
 use tauri::{AppHandle, Manager};
 
-const KEY: &str = "harbor.spotify.soloist.v1.apiKey";
-const PATH: &str = "harbor.spotify.soloist.v1.executable";
-const ENGINE: &str = "harbor.spotify.soloist.v1.engine";
-const DEVICE_NAME: &str = "Harbor Soloist";
+const KEY: &str = "havoc.spotify.soloist.v1.apiKey";
+const PATH: &str = "havoc.spotify.soloist.v1.executable";
+const ENGINE: &str = "havoc.spotify.soloist.v1.engine";
+const DEVICE_NAME: &str = "Havoc Cine Soloist";
 
 static CHILD: OnceLock<Mutex<Option<Child>>> = OnceLock::new();
 static SINGLE_TRACK: AtomicBool = AtomicBool::new(false);
@@ -61,7 +61,7 @@ fn startup_exit_message(code: i32, pairing: PairingState) -> String {
     match code {
         10 => "The Spotify Soloist build has expired. Download a current official build.".into(),
         _ if pairing != PairingState::Paired => format!(
-            "Soloist could not start single-track playback (exit {code}). If not already paired, open Music Connections > Spotify > Configure Spotify Soloist, start pairing mode, then select Harbor Soloist in the official Spotify app. Spotify account authorization alone does not pair Soloist."
+            "Soloist could not start single-track playback (exit {code}). If not already paired, open Music Connections > Spotify > Configure Spotify Soloist, start pairing mode, then select Havoc Cine Soloist in the official Spotify app. Spotify account authorization alone does not pair Soloist."
         ),
         _ => format!("Soloist playback exited early (code {code}). Check the installed build and pair Soloist again if necessary."),
     }
@@ -97,7 +97,7 @@ pub(crate) fn selected_is_managed_soloist(
         .any(|device| device.id == selected && device.name.trim().eq_ignore_ascii_case(DEVICE_NAME))
 }
 
-/// A previous Play-on selection could save Harbor's own Soloist as a remote
+/// A previous Play-on selection could save Havoc Cine's own Soloist as a remote
 /// Connect device. That routes playback through Spotify's remote API instead
 /// of the managed local engine, disabling its native clock and visualizers.
 pub(crate) async fn wants_local_output(
@@ -147,7 +147,7 @@ pub struct SoloistStatus {
     pub executable_path: Option<String>,
     pub key_configured: bool,
     pub pairing_state: &'static str,
-    pub active_in_harbor: bool,
+    pub active_in_havoc: bool,
     pub active_playback_engine: Option<&'static str>,
     pub active_playback_live: bool,
     pub running: bool,
@@ -212,7 +212,7 @@ fn cache_dir(app: &AppHandle) -> Result<PathBuf, String> {
 }
 
 /// The address is deliberately *not* taken from ws.addr: only 127.0.0.1
-/// is permitted. The port belongs to the process launched by Harbor.
+/// is permitted. The port belongs to the process launched by Havoc Cine.
 fn endpoint(data: &Path) -> Option<String> {
     let addr = std::fs::read_to_string(data.join("ws.addr")).ok()?;
     if addr.trim() != "127.0.0.1" {
@@ -229,7 +229,7 @@ fn endpoint(data: &Path) -> Option<String> {
     Some(format!("ws://127.0.0.1:{port}"))
 }
 
-// Only the process launched by Harbor is eligible for visualizer capture.
+// Only the process launched by Havoc Cine is eligible for visualizer capture.
 // Never fall back to the Windows system-output mix.
 pub(super) fn managed_pid() -> Option<u32> {
     let mut guard = child().lock().ok()?;
@@ -357,7 +357,7 @@ pub async fn music_soloist_status(app: AppHandle) -> Result<SoloistStatus, Strin
         executable_path: executable(&app).map(|path| path.to_string_lossy().into_owned()),
         key_configured: keystore::read(&app, KEY).is_some(),
         pairing_state: pairing_state().label(),
-        active_in_harbor: playback::snapshot().is_some_and(|p| p.live),
+        active_in_havoc: playback::snapshot().is_some_and(|p| p.live),
         active_playback_engine,
         active_playback_live,
         running: active,
@@ -532,11 +532,11 @@ pub async fn music_soloist_start(app: AppHandle) -> Result<SoloistStatus, String
     music_soloist_status(app).await
 }
 
-/// For playback controlled by Harbor, use Soloist's documented one-track
+/// For playback controlled by Havoc Cine, use Soloist's documented one-track
 /// mode instead of the Spotify Connect daemon. The daemon has an independent
 /// context/autoplay queue which cannot be disabled by its WebSocket API.
-/// The session is reused from the already paired Harbor Soloist data dir.
-pub(super) async fn start_harbor_track(
+/// The session is reused from the already paired Havoc Cine Soloist data dir.
+pub(super) async fn start_havoc_track(
     app: &AppHandle,
     uri: &str,
     initial_volume: u8,
@@ -546,7 +546,7 @@ pub(super) async fn start_harbor_track(
     if running() && pairing_state() == PairingState::Pairing {
         return Err("Finish Soloist pairing in the official Spotify app before starting playback.".into());
     }
-    // Stop only the process Harbor launched; never touch unrelated Connect
+    // Stop only the process Havoc Cine launched; never touch unrelated Connect
     // devices. Do this before creating the new URI's playback observer.
     terminate_managed()?;
     let executable = executable(app).ok_or("Choose the downloaded Soloist executable first.")?;
@@ -606,7 +606,7 @@ pub(super) async fn start_harbor_track(
         }
         if let Some(url) = endpoint(&data) {
             // The restored session must really be authenticated before
-            // Harbor attaches its playback observer. Connect device activity
+            // Havoc Cine attaches its playback observer. Connect device activity
             // is separate from whether the stored session is logged in.
             saw_endpoint = true;
             match auth_state(&url).await {
@@ -666,7 +666,7 @@ pub fn shutdown() {
 #[tauri::command]
 pub fn music_soloist_stop() -> Result<(), String> {
     if playback::snapshot().is_some_and(|state| state.live) {
-        return Err("Stop the current Harbor track before shutting down Soloist.".into());
+        return Err("Stop the current Havoc Cine track before shutting down Soloist.".into());
     }
     terminate_managed()
 }
@@ -702,7 +702,7 @@ mod tests {
         let devices = vec![
             super::super::devices::SpotifyDevice {
                 id: "soloist-device".into(),
-                name: "  HARBOR SOLOIST  ".into(),
+                name: "  HAVOC CINE SOLOIST  ".into(),
                 kind: "Computer".into(),
                 active: true,
                 restricted: false,
@@ -738,7 +738,7 @@ mod tests {
     #[test]
     fn rejects_non_local_and_invalid_websocket_port() {
         let folder =
-            std::env::temp_dir().join(format!("harbor-soloist-test-{}", uuid::Uuid::new_v4()));
+            std::env::temp_dir().join(format!("havoc-soloist-test-{}", uuid::Uuid::new_v4()));
         std::fs::create_dir_all(&folder).unwrap();
         std::fs::write(folder.join("ws.addr"), "0.0.0.0").unwrap();
         std::fs::write(folder.join("ws.port"), "9090").unwrap();

@@ -16,5 +16,5 @@ fn main() {
             install::run_uninstall,
         ])
         .run(tauri::generate_context!())
-        .expect("failed to start Harbor Uninstall");
+        .expect("failed to start Havoc Cine Uninstall");
 }

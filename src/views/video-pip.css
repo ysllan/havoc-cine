@@ -6,7 +6,7 @@
   overflow: hidden;
   background: transparent;
   color: #fff;
-  cursor: var(--harbor-cursor-default, default);
+  cursor: var(--havoc-cursor-default, default);
   user-select: none;
 }
 .vpip-drag {
@@ -221,7 +221,7 @@
   margin: 0;
   background: transparent;
   appearance: none;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
 }
 .vpip-scrub input[type="range"]::-webkit-slider-thumb {
   appearance: none;

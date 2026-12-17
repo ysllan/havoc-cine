@@ -38,7 +38,7 @@ pub async fn atomic(path: &Path, bytes: &[u8]) -> Result<(), String> {
             return Err("pokemon_file".into());
         }
     }
-    let temp = parent.join(format!(".harbor-pokemon-{}.tmp", uuid::Uuid::new_v4()));
+    let temp = parent.join(format!(".havoc-pokemon-{}.tmp", uuid::Uuid::new_v4()));
     let result = async {
         let mut file = tokio::fs::OpenOptions::new()
             .create_new(true)
@@ -104,11 +104,11 @@ mod tests {
             .file_name()
             .unwrap()
             .to_string_lossy()
-            .starts_with("harbor-pokemon-test-"));
+            .starts_with("havoc-pokemon-test-"));
         tokio::fs::remove_dir_all(path).await.unwrap();
     }
     fn workspace() -> std::path::PathBuf {
-        std::env::temp_dir().join(format!("harbor-pokemon-test-{}", uuid::Uuid::new_v4()))
+        std::env::temp_dir().join(format!("havoc-pokemon-test-{}", uuid::Uuid::new_v4()))
     }
     #[tokio::test]
     async fn reviewed_commit_preserves_original_and_replaces_atomically() {

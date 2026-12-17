@@ -205,7 +205,7 @@ fn local_files(
         let title = state
             .groups
             .iter()
-            .find(|g| g.enabled && file.path.starts_with(&format!("Harbor-{}/", g.id)))
+            .find(|g| g.enabled && file.path.starts_with(&format!("Havoc Cine-{}/", g.id)))
             .map(|g| g.title.clone());
         values.push(snapshot(Source {
             absolute: root.join("Mods").join(&file.path),

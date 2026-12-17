@@ -8,7 +8,7 @@ use tauri::{
 };
 use tokio::sync::Mutex;
 
-const PIP_LABEL: &str = "harbor-pip";
+const PIP_LABEL: &str = "havoc-pip";
 
 #[derive(Debug, Clone)]
 struct WindowSnapshot {
@@ -92,7 +92,7 @@ pub async fn pip_open(
     let result = tauri::async_runtime::spawn_blocking(move || -> Result<(), String> {
         let url = WebviewUrl::App("index.html?pip=1".into());
         let builder = WebviewWindowBuilder::new(&app_for_window, PIP_LABEL, url)
-            .title("Harbor PiP")
+            .title("Havoc Cine PiP")
             .inner_size(560.0, 360.0)
             .position(200.0, 200.0)
             .resizable(true)

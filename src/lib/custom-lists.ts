@@ -15,8 +15,8 @@ import {
   type RemoveMembershipRequest,
 } from "@/lib/membership-operations";
 
-const KEY = "harbor.customlists.v1";
-const PROFILES_KEY = "harbor.profiles.v1";
+const KEY = "havoc.customlists.v1";
+const PROFILES_KEY = "havoc.profiles.v1";
 
 export type ListItem = {
   id: string;
@@ -162,7 +162,7 @@ export function createListStore(storageKey: string): ListStore {
   }
 
   if (typeof window !== "undefined") {
-    window.addEventListener("harbor:profiles-updated", () => {
+    window.addEventListener("havoc:profiles-updated", () => {
       memoryFallback = null;
       for (const s of subs) s();
     });

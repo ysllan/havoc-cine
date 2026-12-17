@@ -1,10 +1,10 @@
-package harbor.capstan.test
+package havoc.capstan.test
 
-import com.harbor.capstan.ExtensionLoader
-import com.harbor.capstan.LoadedExtension
-import com.harbor.capstan.LoaderConfig
-import com.harbor.capstan.Provider
-import harbor.compat.host.PlatformHost
+import com.havoc.capstan.ExtensionLoader
+import com.havoc.capstan.LoadedExtension
+import com.havoc.capstan.LoaderConfig
+import com.havoc.capstan.Provider
+import havoc.compat.host.PlatformHost
 import java.io.File
 
 fun main(args: Array<String>) {

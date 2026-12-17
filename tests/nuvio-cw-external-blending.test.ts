@@ -101,7 +101,7 @@ function fixture(initialNuvioActive = true, nuvioSignedIn = true) {
       },
     },
     "@/lib/tracker-progress-events": {
-      TRACKER_PROGRESS_EVENT: "harbor:tracker-progress-updated",
+      TRACKER_PROGRESS_EVENT: "havoc:tracker-progress-updated",
       notifyTrackerProgress: () => {},
     },
     "@/lib/stremio": {
@@ -237,7 +237,7 @@ test("Nuvio progress push does not wipe Trakt and Simkl items from externalCw", 
   // Now user watches a show on Nuvio
   const nuvioShow = makeItem("nuvio", "tt0903747", "Breaking Bad", 1, 3, "2026-10-22T12:00:00Z");
   h.setNuvioItems([nuvioShow]);
-  h.triggerEvent("harbor:nuvio-progress-pushed", { profileIndex: 1 });
+  h.triggerEvent("havoc:nuvio-progress-pushed", { profileIndex: 1 });
 
   const cwAfterPush = h.api.listExternalCw();
   const ids = new Set(cwAfterPush.map((i) => i._id));

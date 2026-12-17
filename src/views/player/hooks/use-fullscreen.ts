@@ -45,7 +45,7 @@ export function useFullscreen() {
     const mpvKick = async () => {
       if (cancelled) return;
       window.dispatchEvent(new Event("resize"));
-      window.dispatchEvent(new Event("harbor:mpv-refresh-geom"));
+      window.dispatchEvent(new Event("havoc:mpv-refresh-geom"));
       try {
         const { invoke } = await import("@tauri-apps/api/core");
         if (document.documentElement.dataset.mpvEmbed === "1") {

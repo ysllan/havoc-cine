@@ -1,4 +1,4 @@
-//! Sims save snapshots share Harbor's checked copy/review/recovery engine.
+//! Sims save snapshots share Havoc Cine's checked copy/review/recovery engine.
 //! The companion fixes the source to the selected user-data folder's saves.
 use super::{save_files::SaveResult, saves, sims_files as files};
 use serde::Serialize;
@@ -9,7 +9,7 @@ use std::{
 };
 
 const GAME: &str = "steam:1222670";
-const VAULT: &str = "HarborSimsSaves";
+const VAULT: &str = "HavocSimsSaves";
 
 #[derive(Serialize)]
 pub struct Context {

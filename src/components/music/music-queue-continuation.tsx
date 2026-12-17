@@ -21,7 +21,7 @@ import { readMusicPreference, writeMusicPreference } from "@/lib/music/preferenc
 import { filterBlockedTracks } from "@/lib/music/artist-blocks";
 import { musicSourceName } from "@/lib/music/recovery";
 
-const MODE_KEY = "harbor.music.queue-continuation.v1";
+const MODE_KEY = "havoc.music.queue-continuation.v1";
 
 export function MusicQueueContinuation({
   remaining,

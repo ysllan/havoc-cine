@@ -24,8 +24,8 @@ export function AvatarBgControl({
 }) {
   const t = useT();
   const { settings } = useSettings();
-  const harborColor = settings.harborColor;
-  const usingHarbor = !!harborColor && value.toLowerCase() === harborColor.toLowerCase();
+  const havocColor = settings.havocColor;
+  const usingHavocCine = !!havocColor && value.toLowerCase() === havocColor.toLowerCase();
   const isPreset = PRESETS.includes(value.toLowerCase());
   return (
     <div className="flex items-center gap-2.5">
@@ -33,18 +33,18 @@ export function AvatarBgControl({
         {t("Background")}
       </span>
       <div className="flex items-center gap-1.5">
-        {harborColor && (
+        {havocColor && (
           <>
             <button
               type="button"
-              onClick={() => onChange(harborColor)}
-              aria-label={t("Use your Harbor color")}
-              title={t("Use your Harbor color")}
+              onClick={() => onChange(havocColor)}
+              aria-label={t("Use your Havoc Cine color")}
+              title={t("Use your Havoc Cine color")}
               className={`flex h-[18px] w-[18px] items-center justify-center transition-transform duration-150 hover:scale-110 motion-reduce:hover:scale-100 ${
-                usingHarbor ? "text-accent" : "text-ink-subtle hover:text-ink"
+                usingHavocCine ? "text-accent" : "text-ink-subtle hover:text-ink"
               }`}
             >
-              <Star size={16} strokeWidth={2} fill={usingHarbor ? "currentColor" : "none"} />
+              <Star size={16} strokeWidth={2} fill={usingHavocCine ? "currentColor" : "none"} />
             </button>
             <span className="mx-0.5 h-3.5 w-px bg-edge-soft" />
           </>
@@ -67,8 +67,8 @@ export function AvatarBgControl({
         <ColorPopoverTrigger
           value={value}
           onChange={onChange}
-          label={isPreset || usingHarbor ? t("Custom") : value.toUpperCase()}
-          highlighted={!isPreset && !usingHarbor}
+          label={isPreset || usingHavocCine ? t("Custom") : value.toUpperCase()}
+          highlighted={!isPreset && !usingHavocCine}
           align="right"
           direction="down"
           portal

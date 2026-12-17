@@ -1,6 +1,6 @@
 import { REMOTE_PROTO, REMOTE_WS_PATH, WEB_PORT } from "@/lib/remote/protocol";
-import { pairedHarbors, readTrustFrame, speaksTrust, trustTokenFor } from "@/lib/lan-trust";
-import { harborIdentity, isTauri, type HarborInstance } from "./play-on-lan";
+import { pairedHavocCines, readTrustFrame, speaksTrust, trustTokenFor } from "@/lib/lan-trust";
+import { havocIdentity, isTauri, type HavocInstance } from "./play-on-lan";
 
 export type PlayOnPayload = {
   metaId: string;
@@ -49,7 +49,7 @@ function nextNonce(): string {
   return `c${Date.now().toString(36)}${sendSeq.toString(36)}`;
 }
 
-function socketUrl(instance: HarborInstance): string {
+function socketUrl(instance: HavocInstance): string {
   return `ws://${instance.host}:${instance.port}${REMOTE_WS_PATH}`;
 }
 
@@ -59,7 +59,7 @@ type Dispatch = {
   onLegacy: () => PlayOnResult | PlayOnConfigResult | null;
 };
 
-function run(instance: HarborInstance, plan: Dispatch): Promise<PlayOnResult | PlayOnConfigResult> {
+function run(instance: HavocInstance, plan: Dispatch): Promise<PlayOnResult | PlayOnConfigResult> {
   return new Promise<PlayOnResult | PlayOnConfigResult>((resolve) => {
     let socket: WebSocket;
     try {
@@ -101,7 +101,7 @@ function run(instance: HarborInstance, plan: Dispatch): Promise<PlayOnResult | P
     socket.onerror = () => finish({ ok: false, reason: "unreachable" });
     socket.onclose = () => finish({ ok: false, reason: "closed" });
     socket.onopen = () => {
-      socket.send(JSON.stringify({ t: "hello", client: "harbor-remote", proto: REMOTE_PROTO }));
+      socket.send(JSON.stringify({ t: "hello", client: "havoc-remote", proto: REMOTE_PROTO }));
     };
     socket.onmessage = (event) => {
       if (settled) return;
@@ -128,7 +128,7 @@ function run(instance: HarborInstance, plan: Dispatch): Promise<PlayOnResult | P
 }
 
 export function sendToInstance(
-  instance: HarborInstance,
+  instance: HavocInstance,
   action: PlayOnAction,
   payload: PlayOnPayload,
 ): Promise<PlayOnResult> {
@@ -159,7 +159,7 @@ function appliedOf(frame: Record<string, unknown>): number {
 }
 
 export function sendConfigToInstance(
-  instance: HarborInstance,
+  instance: HavocInstance,
   config: PlayOnConfig,
   self?: { id?: string; name?: string } | null,
 ): Promise<PlayOnConfigResult> {
@@ -196,7 +196,7 @@ async function selfIdentity(): Promise<{ id?: string; name?: string } | null> {
   if (identity || identityAsked || !isTauri) return identity;
   identityAsked = true;
   try {
-    identity = await harborIdentity();
+    identity = await havocIdentity();
   } catch {
     identity = null;
   }
@@ -212,11 +212,11 @@ async function flushConfig(): Promise<PlayOnConfigReport[]> {
   const config = pendingConfig;
   pendingConfig = null;
   if (!config) return [];
-  const peers = pairedHarbors();
+  const peers = pairedHavocCines();
   if (peers.length === 0) return [];
   const self = await selfIdentity();
   const jobs = peers.map(async (peer): Promise<PlayOnConfigReport> => {
-    const target: HarborInstance = {
+    const target: HavocInstance = {
       id: peer.peerId,
       name: peer.name,
       host: peer.host,
@@ -253,9 +253,9 @@ function armConfigFlush(): void {
   }, CONFIG_COALESCE_MS);
 }
 
-export function pushConfigToPairedHarbors(config: PlayOnConfig): Promise<PlayOnConfigReport[]> {
+export function pushConfigToPairedHavocCines(config: PlayOnConfig): Promise<PlayOnConfigReport[]> {
   if (typeof window === "undefined" || configEmpty(config)) return Promise.resolve([]);
-  if (pairedHarbors().length === 0) return Promise.resolve([]);
+  if (pairedHavocCines().length === 0) return Promise.resolve([]);
   pendingConfig = config;
   const done = new Promise<PlayOnConfigReport[]>((resolve) => {
     waiters.push(resolve);
@@ -265,18 +265,18 @@ export function pushConfigToPairedHarbors(config: PlayOnConfig): Promise<PlayOnC
 }
 
 export function failureText(reason: string): string {
-  if (reason === "remote-off") return "Remote control is off on that Harbor";
-  if (reason === "off") return "Remote control is switched off on that Harbor";
-  if (reason === "not-paired") return "Pair with that Harbor before you can drive it";
+  if (reason === "remote-off") return "Remote control is off on that Havoc Cine";
+  if (reason === "off") return "Remote control is switched off on that Havoc Cine";
+  if (reason === "not-paired") return "Pair with that Havoc Cine before you can drive it";
   if (reason === "untrusted")
-    return "That Harbor does not trust this computer. Pair with it again.";
-  if (reason === "expired") return "That Harbor forgot this computer. Pair with it again.";
-  if (reason === "no-response") return "That Harbor did not answer";
-  if (reason === "no-ack") return "That Harbor answered but never confirmed the command";
-  if (reason === "busy") return "That Harbor is busy with another device";
-  if (reason === "refused") return "That Harbor refused the command";
-  if (reason === "closed") return "That Harbor closed the connection";
-  return "Could not reach that Harbor";
+    return "That Havoc Cine does not trust this computer. Pair with it again.";
+  if (reason === "expired") return "That Havoc Cine forgot this computer. Pair with it again.";
+  if (reason === "no-response") return "That Havoc Cine did not answer";
+  if (reason === "no-ack") return "That Havoc Cine answered but never confirmed the command";
+  if (reason === "busy") return "That Havoc Cine is busy with another device";
+  if (reason === "refused") return "That Havoc Cine refused the command";
+  if (reason === "closed") return "That Havoc Cine closed the connection";
+  return "Could not reach that Havoc Cine";
 }
 
 export function needsPairing(reason: string): boolean {

@@ -34,7 +34,7 @@ export default {
   "games.dock.client": "Buka di {launcher}",
   "games.dock.openClient": "Buka {name} di {launcher}",
   "games.sidebar.menu": "Menu HAVOC CINE",
-  "games.sidebar.harbor": "Kembali ke HAVOC CINE",
+  "games.sidebar.havoc": "Kembali ke HAVOC CINE",
   "games.sidebar.shelf": "Bagian pustaka",
   "games.sidebar.allGames": "Semua game",
   "games.sidebar.expand": "Perluas daftar game",

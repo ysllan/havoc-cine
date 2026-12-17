@@ -9,7 +9,7 @@ const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.ur
 
 test("the offline Flatpak build ships every subtitle font fetch-fonts.mjs pins", () => {
   const fetchFonts = read("scripts/fetch-fonts.mjs");
-  const manifest = read("flatpak/site.harbor.Harbor.yml");
+  const manifest = read("flatpak/site.havoc.Havoc Cine.yml");
   const pinned = [...fetchFonts.matchAll(/file: "([^"]+)",[\s\S]*?sha256: "([0-9a-f]{64})"/g)];
   assert.equal(pinned.length, 5);
   for (const [, file, sha256] of pinned) {
@@ -19,5 +19,5 @@ test("the offline Flatpak build ships every subtitle font fetch-fonts.mjs pins",
       file,
     );
   }
-  assert.ok(manifest.includes("install -Dm644 -t /app/lib/Harbor/fonts src-tauri/fonts/*"));
+  assert.ok(manifest.includes("install -Dm644 -t /app/lib/Havoc Cine/fonts src-tauri/fonts/*"));
 });

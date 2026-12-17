@@ -352,7 +352,7 @@ test("a partial pass cannot renew the expiry of a verified removal", () => {
 
 test("bad JSON and unavailable storage fail open to the live row", () => {
   const s = store();
-  s.setItem("harbor:cw:validated-display:v1:" + owner, "{not-json");
+  s.setItem("havoc:cw:validated-display:v1:" + owner, "{not-json");
   const missing = restoreCwDisplaySnapshot(owner, [item()], { store: s });
   assert.equal(missing.advanced.size, 0);
   assert.equal(missing.removed.size, 0);

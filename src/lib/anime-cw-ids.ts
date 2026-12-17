@@ -4,10 +4,10 @@ import {
   type AnimeIdentityRecord,
 } from "@/lib/anime-identity-db";
 
-const KEY = "harbor.anime-cw-ids.v2";
-const PLAY_KEY = "harbor.anime-play-ids.v1";
-const LEGACY_KEY = "harbor.anime-cw-ids.v1";
-const FALLBACK_KEY = "harbor.anime-cw-ids.fallback.v1";
+const KEY = "havoc.anime-cw-ids.v2";
+const PLAY_KEY = "havoc.anime-play-ids.v1";
+const LEGACY_KEY = "havoc.anime-cw-ids.v1";
+const FALLBACK_KEY = "havoc.anime-cw-ids.fallback.v1";
 const FALLBACK_MAX = 400;
 
 const ANIME_SCHEME = /^(kitsu|mal|anilist|anidb):/;

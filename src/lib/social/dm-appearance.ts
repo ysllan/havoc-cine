@@ -13,7 +13,7 @@ const limits = {
   textSize: [12, 20],
   spacing: [4, 20],
 } as const;
-const key = "harbor.dm.appearance.v1";
+const key = "havoc.dm.appearance.v1";
 const listeners = new Set<() => void>();
 
 export function normalizeDmAppearance(raw: Partial<DmAppearance>): DmAppearance {

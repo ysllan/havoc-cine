@@ -4,7 +4,7 @@
     {
       "identifier": "app-pip",
       "description": "Detached HTML5 and broadcast PiP window (src/views/pip.tsx). Bundled app content only.",
-      "windows": ["harbor-pip"],
+      "windows": ["havoc-pip"],
       "permissions": [
         "core:default",
         "core:window:allow-start-dragging",
@@ -18,7 +18,7 @@
     {
       "identifier": "app-modal-overlay",
       "description": "Audio and subtitle menu overlay (src/views/modal-overlay-app.tsx). Bundled app content only.",
-      "windows": ["harbor-modal-overlay"],
+      "windows": ["havoc-modal-overlay"],
       "permissions": [
         "core:default",
         "core:window:allow-set-decorations",
@@ -39,22 +39,22 @@
         },
         {
           "identifier": "fs:allow-mkdir",
-          "allow": [{ "path": "$APPDATA" }, { "path": "$TEMP/harbor-subs/**" }]
+          "allow": [{ "path": "$APPDATA" }, { "path": "$TEMP/havoc-subs/**" }]
         },
         {
           "identifier": "fs:allow-write-file",
-          "allow": [{ "path": "$TEMP/harbor-subs/**" }]
+          "allow": [{ "path": "$TEMP/havoc-subs/**" }]
         },
         {
           "identifier": "fs:allow-remove",
-          "allow": [{ "path": "$TEMP/harbor-subs/**" }]
+          "allow": [{ "path": "$TEMP/havoc-subs/**" }]
         }
       ]
     },
     {
       "identifier": "app-dj",
       "description": "DJ deck window (src/views/dj-deck-app.tsx). Bundled app content only.",
-      "windows": ["harbor-dj"],
+      "windows": ["havoc-dj"],
       "permissions": [
         "core:default",
         "core:window:allow-minimize",

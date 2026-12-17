@@ -17,7 +17,7 @@ const TTL = 24 * 60 * 60 * 1000;
 const BACKOFF_MS = 10 * 60 * 1000;
 const FLUSH_MS = 300;
 const MAX_BATCH = 100;
-const LS_KEY = "harbor.mdblist.cards";
+const LS_KEY = "havoc.mdblist.cards";
 const LS_CAP = 1500;
 
 let apiKey = "";

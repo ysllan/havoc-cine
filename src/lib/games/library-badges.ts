@@ -92,8 +92,8 @@ export const defaultLibraryBadges = (): LibraryBadgeChoices =>
     LIBRARY_BADGES.map((badge) => [badge, badge !== "notInstalled"]),
   ) as LibraryBadgeChoices;
 
-const STORE = "harbor.games.library-badges.v1";
-export const LIBRARY_BADGES_CHANGED = "harbor:library-badges-changed";
+const STORE = "havoc.games.library-badges.v1";
+export const LIBRARY_BADGES_CHANGED = "havoc:library-badges-changed";
 
 export function parseLibraryBadges(raw: string | null): LibraryBadgeChoices {
   const choices = defaultLibraryBadges();

@@ -43,7 +43,7 @@ export function BackdropLayer({ src }: { src?: string }) {
   return (
     <div
       aria-hidden
-      className="harbor-picker-backdrop pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      className="havoc-picker-backdrop pointer-events-none absolute inset-0 -z-10 overflow-hidden"
     >
       {src && (
         <BlurUpBackdrop

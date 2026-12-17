@@ -99,10 +99,10 @@ async function harness({
 
   const element = dom.window.document.getElementById("app");
   const root = createRoot(element);
-  let harborId = title;
+  let havocId = title;
   const render = () =>
     act(async () => {
-      root.render(React.createElement(AddToAnilistButton, { harborId, title: "JoJo" }));
+      root.render(React.createElement(AddToAnilistButton, { havocId, title: "JoJo" }));
     });
   await render();
 
@@ -139,7 +139,7 @@ async function harness({
     },
     /** The same mounted button is pointed at another title. */
     async showTitle(id) {
-      harborId = id;
+      havocId = id;
       await render();
     },
     async dispose() {

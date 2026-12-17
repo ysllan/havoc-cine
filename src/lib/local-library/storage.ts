@@ -1,4 +1,4 @@
-const DB_NAME = "harbor-local-library";
+const DB_NAME = "havoc-local-library";
 const DB_VERSION = 1;
 const STORE = "library";
 const ENTRIES_KEY = "entries";

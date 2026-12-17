@@ -17,8 +17,8 @@ import {
   type CustomHoverConfig,
 } from "@/lib/custom-hover";
 
-const PREVIEW_SCOPE = "harbor-ch-editing";
-const EDITOR_STYLE_ID = "harbor-ch-editor-css";
+const PREVIEW_SCOPE = "havoc-ch-editing";
+const EDITOR_STYLE_ID = "havoc-ch-editor-css";
 import { useT } from "@/lib/i18n";
 import { Segmented as SharedSegmented, ToggleRow } from "./shared";
 import { ROW_ACTION, ROW_ACTION_DANGER, ROW_ACTION_PRIMARY, SettingRow } from "./kit";
@@ -82,7 +82,7 @@ export function CustomHoverEditor({
       <div
         role="dialog"
         aria-modal="true"
-        className="flex max-h-[86vh] w-[min(640px,100%)] overflow-hidden rounded-md bg-surface harbor-float"
+        className="flex max-h-[86vh] w-[min(640px,100%)] overflow-hidden rounded-md bg-surface havoc-float"
       >
         <div className="hidden w-[200px] shrink-0 flex-col items-center justify-center gap-3 bg-canvas p-5 sm:flex">
           <div className="w-[150px]">
@@ -128,7 +128,7 @@ export function CustomHoverEditor({
               className="mb-4 h-11 w-full rounded-[8px] bg-canvas px-3 text-[16.5px] text-ink outline-none placeholder:text-ink-subtle focus:ring-1 focus:ring-inset focus:ring-ink-subtle"
             />
 
-            <div className="harbor-settings-group">
+            <div className="havoc-settings-group">
               <Slider
                 label={t("Zoom")}
                 value={draft.scale}
@@ -188,7 +188,7 @@ export function CustomHoverEditor({
                 wide
                 label={t("Custom CSS")}
                 desc={t(
-                  "Advanced. Target .harbor-custom-hover for the poster, .group:hover for the hover state. Shows live in the preview.",
+                  "Advanced. Target .havoc-custom-hover for the poster, .group:hover for the hover state. Shows live in the preview.",
                 )}
               >
                 <textarea
@@ -197,7 +197,7 @@ export function CustomHoverEditor({
                   spellCheck={false}
                   rows={5}
                   placeholder={
-                    ".group:hover .harbor-custom-hover img { transform: rotate(2deg) scale(1.08); }"
+                    ".group:hover .havoc-custom-hover img { transform: rotate(2deg) scale(1.08); }"
                   }
                   className="w-full rounded-[8px] bg-canvas p-3 font-mono text-[15.5px] leading-[22px] text-ink outline-none placeholder:text-ink-subtle focus:ring-1 focus:ring-inset focus:ring-ink-subtle [scrollbar-width:thin]"
                 />
@@ -262,7 +262,7 @@ function Slider({
           max={max}
           value={value}
           onChange={(e) => onChange(Number(e.target.value))}
-          className="harbor-slider min-w-0 flex-1"
+          className="havoc-slider min-w-0 flex-1"
           style={fillStyle(value, min, max)}
         />
         <span className="w-[64px] shrink-0 text-end font-mono text-[15.5px] tabular-nums text-ink-muted">

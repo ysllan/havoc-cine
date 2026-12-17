@@ -1,4 +1,4 @@
-use harbor_core::{
+use havoc_cine_core::{
     scoring, trust, ParsedStream, RankedPicker, Rejection, ScoreOptions, ScoredStream, TrustOptions,
 };
 use serde::{Deserialize, Serialize};

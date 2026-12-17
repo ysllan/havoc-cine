@@ -1,4 +1,4 @@
-/** Play a local custom DM alert when set, otherwise use Harbor's short chime. */
+/** Play a local custom DM alert when set, otherwise use Havoc Cine's short chime. */
 import { currentDmCustomSound, currentDmCustomSoundVolume } from "./dm-preferences";
 
 let ctx: AudioContext | null = null;

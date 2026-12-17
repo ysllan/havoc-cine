@@ -274,8 +274,8 @@ function GamePlayer({ game, onBack }: { game: Game; onBack: () => void }) {
     let restore = () => {};
     void import("@tauri-apps/api/core").then(({ invoke, isTauri }) => {
       if (!isTauri()) return;
-      void invoke("harbor_set_context_menu", { enabled: false }).catch(() => {});
-      restore = () => void invoke("harbor_set_context_menu", { enabled: true }).catch(() => {});
+      void invoke("havoc_set_context_menu", { enabled: false }).catch(() => {});
+      restore = () => void invoke("havoc_set_context_menu", { enabled: true }).catch(() => {});
     });
     return () => restore();
   }, []);

@@ -43,8 +43,8 @@ const requests = new CompanionRequests(async (url, signal) => {
       signal,
       credentials: "omit",
       headers: {
-        "X-Super-Client": "HarborGameCompanions",
-        "X-Super-Contact": "https://github.com/HarborCommunity/Harbor/issues",
+        "X-Super-Client": "HavocGameCompanions",
+        "X-Super-Contact": "https://github.com/Havoc/HavocCine/issues",
         "Accept-Language": "en-US",
       },
     },

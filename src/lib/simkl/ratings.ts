@@ -3,11 +3,11 @@ import { safeFetch } from "@/lib/safe-fetch";
 import { simklRequest } from "./client";
 import type { SimklIds, SimklTarget } from "./types";
 import { updateCachedRatingByTarget, getCachedRatingByTarget } from "./activities";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 
 export { getCachedRatingByTarget };
 
-const RATINGS_PROXY = `${HARBOR_API_BASE}/api/simkl/ratings`;
+const RATINGS_PROXY = `${HAVOC_API_BASE}/api/simkl/ratings`;
 const MAX_BATCH = 120;
 
 const ratingCache = new Map<string, number | null>();

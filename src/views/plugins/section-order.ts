@@ -18,7 +18,7 @@ export type SectionOrder = {
 export const EMPTY_ORDER: SectionOrder = { plugins: [], rows: {}, hidden: [] };
 
 /** The plugins tab's own storage key, versioned so a shape change cannot read an old one. */
-export const ORDER_KEY = "harbor.plugins.order.v1";
+export const ORDER_KEY = "havoc.plugins.order.v1";
 
 type Storage = Pick<globalThis.Storage, "getItem" | "setItem" | "removeItem">;
 

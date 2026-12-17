@@ -122,7 +122,7 @@ export async function modRequest(params: Params, signal: AbortSignal): Promise<u
     else {
       const response = await fetch(url, {
         signal: AbortSignal.any([signal, AbortSignal.timeout(20_000)]),
-        headers: { "User-Agent": "Harbor-Games/0.9 (https://harborcommunity.site)" },
+        headers: { "User-Agent": "Havoc Cine-Games/0.9 (https://harborcommunity.site)" },
       });
       if (!response.ok) throw Error(response.status === 429 ? "mods_rate_limit" : "mods_network");
       const reader = response.body?.getReader();
@@ -272,7 +272,7 @@ export type ModFolder = { path: string; loader: ModLoader; game: string };
 export function modFolders(profile: string): ModFolder[] {
   try {
     const value: unknown = JSON.parse(
-      localStorage.getItem(`harbor:game-mod-folders:${profile}`) ?? "[]",
+      localStorage.getItem(`havoc:game-mod-folders:${profile}`) ?? "[]",
     );
     return Array.isArray(value)
       ? (value
@@ -293,6 +293,6 @@ export function modFolders(profile: string): ModFolder[] {
 }
 export function saveModFolder(profile: string, folder: ModFolder) {
   const next = [folder, ...modFolders(profile).filter((v) => v.path !== folder.path)].slice(0, 20);
-  localStorage.setItem(`harbor:game-mod-folders:${profile}`, JSON.stringify(next));
+  localStorage.setItem(`havoc:game-mod-folders:${profile}`, JSON.stringify(next));
   return next;
 }

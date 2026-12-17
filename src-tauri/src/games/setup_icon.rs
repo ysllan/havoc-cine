@@ -236,13 +236,13 @@ mod tests {
     #[test]
     #[ignore = "requires an explicitly supplied installed executable; reads resources only"]
     fn actual_executable_icon_is_bounded_png() {
-        let path = PathBuf::from(std::env::var_os("HARBOR_SETUP_ICON_EXE").unwrap());
+        let path = PathBuf::from(std::env::var_os("HAVOC_SETUP_ICON_EXE").unwrap());
         let image = windows_api::extract(&path).expect("embedded icon");
         let decoder = png::Decoder::new(std::io::Cursor::new(&image));
         let reader = decoder.read_info().unwrap();
         assert_eq!((reader.info().width, reader.info().height), (SIDE, SIDE));
         assert!(image.len() <= MAX_PNG_BYTES);
-        if let Some(output) = std::env::var_os("HARBOR_SETUP_ICON_PNG") {
+        if let Some(output) = std::env::var_os("HAVOC_SETUP_ICON_PNG") {
             std::fs::write(output, &image).unwrap();
         }
     }

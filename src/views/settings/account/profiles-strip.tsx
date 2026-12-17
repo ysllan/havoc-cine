@@ -22,13 +22,13 @@ export function ProfilesStrip() {
   const [, setVersion] = useState(0);
   useEffect(() => {
     const onSync = () => setVersion((v: number) => v + 1);
-    window.addEventListener("harbor:secondary-privileges-changed", onSync);
-    window.addEventListener("harbor:settings-changed", onSync);
-    window.addEventListener("harbor:profiles-updated", onSync);
+    window.addEventListener("havoc:secondary-privileges-changed", onSync);
+    window.addEventListener("havoc:settings-changed", onSync);
+    window.addEventListener("havoc:profiles-updated", onSync);
     return () => {
-      window.removeEventListener("harbor:secondary-privileges-changed", onSync);
-      window.removeEventListener("harbor:settings-changed", onSync);
-      window.removeEventListener("harbor:profiles-updated", onSync);
+      window.removeEventListener("havoc:secondary-privileges-changed", onSync);
+      window.removeEventListener("havoc:settings-changed", onSync);
+      window.removeEventListener("havoc:profiles-updated", onSync);
     };
   }, []);
 

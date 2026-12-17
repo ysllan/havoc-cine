@@ -3,7 +3,7 @@ import { durableSetItem } from "@/lib/durable-store";
 
 export type GroupPrefs = { pinned: string[]; hidden: string[] };
 
-const KEY = "harbor.iptv.groupPrefs.v1";
+const KEY = "havoc.iptv.groupPrefs.v1";
 const EMPTY: GroupPrefs = { pinned: [], hidden: [] };
 
 let cache: Record<string, GroupPrefs> | null = null;

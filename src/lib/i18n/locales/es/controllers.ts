@@ -10,7 +10,7 @@ const controllers: Record<string, string> = {
   "Controller support": "Compatibilidad con controles",
   Controllers: "Controles",
   "Controllers / gamepad": "Controles / gamepad",
-  "Controllers Harbor can see right now. Connect one over USB or Bluetooth and it shows up here.":
+  "Controllers Havoc Cine can see right now. Connect one over USB or Bluetooth and it shows up here.":
     "Controles que HAVOC CINE puede detectar ahora. Conecta uno por USB o Bluetooth y aparecerá aquí.",
   "D-pad": "Cruceta",
   "D-pad up / down": "Cruceta arriba / abajo",
@@ -19,7 +19,7 @@ const controllers: Record<string, string> = {
   "Exit player": "Salir del reproductor",
   "Fine-tune how far you push the stick before it registers and how quickly held directions repeat.":
     "Ajusta cuánto debes mover la palanca para que responda y la velocidad con que se repiten las direcciones al mantenerlas presionadas.",
-  "How far you push the stick before Harbor reacts. Raise it if the focus drifts on its own.":
+  "How far you push the stick before Havoc Cine reacts. Raise it if the focus drifts on its own.":
     "Cuánto debes mover la palanca antes de que HAVOC CINE responda. Auméntalo si el foco se desplaza solo.",
   "How fast a held direction keeps moving the focus.":
     "La rapidez con que el foco sigue avanzando al mantener una dirección.",
@@ -41,12 +41,12 @@ const controllers: Record<string, string> = {
   "Stick and timing": "Palanca y sincronización",
   Subtitles: "Subtítulos",
   "Triggers (LT / RT)": "Gatillos (LT / RT)",
-  "Use a game controller to browse Harbor and control playback. Tune the sticks and see the button map.":
+  "Use a game controller to browse Havoc Cine and control playback. Tune the sticks and see the button map.":
     "Usa un control de videojuegos para navegar por HAVOC CINE y controlar la reproducción. Ajusta las palancas y consulta la asignación de botones.",
-  "Use a game controller to browse Harbor and control playback. Works with Xbox, PlayStation, and most USB or Bluetooth gamepads.":
+  "Use a game controller to browse Havoc Cine and control playback. Works with Xbox, PlayStation, and most USB or Bluetooth gamepads.":
     "Usa un control de videojuegos para navegar por HAVOC CINE y controlar la reproducción. Funciona con Xbox, PlayStation y la mayoría de los controles USB o Bluetooth.",
   "Volume up or down": "Subir o bajar el volumen",
-  "When on, a connected controller moves focus around Harbor and drives the player. Turn it off to ignore all controllers.":
+  "When on, a connected controller moves focus around Havoc Cine and drives the player. Turn it off to ignore all controllers.":
     "Si se activa, un control conectado desplaza el foco por HAVOC CINE y controla el reproductor. Desactívala para ignorar todos los controles.",
   "X / Square": "X / Cuadrado",
   "Y / Triangle": "Y / Triángulo",

@@ -188,8 +188,8 @@
   border-radius: 0;
 }
 .music-feature-choice > .music-feature-artist button,
-.music-feature-choice > .music-feature-artist .harbor-marquee-line,
-.music-feature-choice > .music-feature-artist .harbor-marquee-line > span {
+.music-feature-choice > .music-feature-artist .havoc-marquee-line,
+.music-feature-choice > .music-feature-artist .havoc-marquee-line > span {
   display: inline;
   min-height: 0;
   padding: 0;

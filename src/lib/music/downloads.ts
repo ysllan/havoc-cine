@@ -71,7 +71,7 @@ export async function musicDownloadFolder(): Promise<string> {
   const chosen = musicDownloadDir();
   if (chosen) return chosen;
   try {
-    return await join(await audioDir(), "Harbor");
+    return await join(await audioDir(), "Havoc Cine");
   } catch {
     return join(await appDataDir(), "music-downloads");
   }
@@ -90,8 +90,8 @@ async function freeTarget(folder: string, name: string): Promise<string> {
   }
   return join(folder, `${stem} ${Date.now()}${extension}`);
 }
-const KEY = "harbor.music.downloads.v1";
-export const DIR_KEY = "harbor.music.download-dir.v1";
+const KEY = "havoc.music.downloads.v1";
+export const DIR_KEY = "havoc.music.download-dir.v1";
 const listeners = new Set<() => void>();
 const handles = new Map<string, DownloadHandle>();
 const jobs = new Map<string, Promise<void>>();
@@ -179,7 +179,7 @@ export async function downloadMusic(track: MusicTrack, withFilters = false): Pro
         const candidates = await invoke<MusicSourceCandidate[]>("music_source_candidates", {
           track,
         });
-        const preferred = readMusicPreference("harbor.music.preferred-source.v1");
+        const preferred = readMusicPreference("havoc.music.preferred-source.v1");
         const playable = candidates.filter(
           (candidate) =>
             musicSourceAllowed(candidate.connectorId) &&

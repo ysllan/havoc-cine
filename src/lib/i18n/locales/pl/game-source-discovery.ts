@@ -42,12 +42,12 @@ export default {
 
   "games.sources.site.title": "Otwórz stronę",
   "games.sources.site.note":
-    "Wklej stronę pobierania z dowolnej witryny. HAVOC CINE otworzy ją we własnym oknie, wybierzesz tam plik, a on trafi do Harbora.",
+    "Wklej stronę pobierania z dowolnej witryny. HAVOC CINE otworzy ją we własnym oknie, wybierzesz tam plik, a on trafi do Havoc Cinea.",
   "games.sources.site.url": "Odnośnik do strony",
   "games.sources.site.open": "Otwórz stronę",
   "games.sources.site.invalid": "To musi być publiczny odnośnik https.",
   "games.sources.browser.intro":
-    "Konto debrid nie jest potrzebne. Wybierz plik w {host}, a potem miejsce zapisu w Harbor.",
+    "Konto debrid nie jest potrzebne. Wybierz plik w {host}, a potem miejsce zapisu w Havoc Cine.",
   "games.sources.browser.fallback":
     "Jeśli pobieranie nie zacznie się samo, użyj zapasowego odnośnika, który {host} pokazuje na stronie. HAVOC CINE i tak przechwyci plik.",
 
@@ -60,7 +60,7 @@ export default {
   "games.sources.browser.another": "Wybierz inny plik",
 
   "games.sources.browser.failed":
-    "{host} nie mógł przekazać pliku do Harbor. Spróbuj ponownie lub otwórz go w {host}.",
+    "{host} nie mógł przekazać pliku do Havoc Cine. Spróbuj ponownie lub otwórz go w {host}.",
 
   "games.sources.browser.timeout":
     "Upłynął czas wyboru pliku. Otwórz {host} ponownie, aby wybrać plik.",
@@ -192,7 +192,7 @@ export default {
 
   "games.sources.discovery.change": "Zmień odnośnik",
 
-  "games.sources.discovery.harbor": "Katalog HAVOC CINE",
+  "games.sources.discovery.havoc": "Katalog HAVOC CINE",
 
   "games.sources.discovery.community": "Katalog zgodny z Hydra",
 
@@ -202,7 +202,7 @@ export default {
     "Zapisywane są tylko wpisy katalogu. Pliki są pobierane dopiero po ich wybraniu.",
 
   "games.sources.source_no_catalog":
-    "Ta strona nie publikuje odnośnika do katalogu obsługiwanego przez Harbor. Wklej odnośnik do jej katalogu JSON.",
+    "Ta strona nie publikuje odnośnika do katalogu obsługiwanego przez Havoc Cine. Wklej odnośnik do jej katalogu JSON.",
 
   "games.sources.source_url":
     "Podaj adres strony, adres HTTP(S) katalogu lub odnośnik instalacyjny Hydra.",

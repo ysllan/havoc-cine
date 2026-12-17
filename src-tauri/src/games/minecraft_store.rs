@@ -19,11 +19,11 @@ pub fn read(root: &Path, profile: &str) -> Result<Option<Account>, &'static str>
     let bytes = fs::read(file).map_err(|_| "minecraft_store")?;
     let raw = unseal(&bytes)?;
     let account: Account = serde_json::from_slice(&raw).map_err(|_| "minecraft_store")?;
-    if account.schema != 1 || account.harbor_profile != profile || uuid::Uuid::parse_str(&account.client_id).is_err() || uuid::Uuid::parse_str(&account.minecraft.id).is_err() || account.refresh_token.is_empty() || account.refresh_token.len() > 131_072 || account.access_token.is_empty() || account.access_token.len() > 131_072 || account.minecraft.capes.len() > 100 || account.minecraft.skins.len() > 20 || account.minecraft.skins.iter().any(|v| super::minecraft_data::texture_url(&v.url).is_none()) || account.minecraft.capes.iter().any(|v| super::minecraft_data::texture_url(&v.url).is_none()) { return Err("minecraft_store"); }
+    if account.schema != 1 || account.havoc_profile != profile || uuid::Uuid::parse_str(&account.client_id).is_err() || uuid::Uuid::parse_str(&account.minecraft.id).is_err() || account.refresh_token.is_empty() || account.refresh_token.len() > 131_072 || account.access_token.is_empty() || account.access_token.len() > 131_072 || account.minecraft.capes.len() > 100 || account.minecraft.skins.len() > 20 || account.minecraft.skins.iter().any(|v| super::minecraft_data::texture_url(&v.url).is_none()) || account.minecraft.capes.iter().any(|v| super::minecraft_data::texture_url(&v.url).is_none()) { return Err("minecraft_store"); }
     Ok(Some(account))
 }
 pub fn write(root: &Path, account: &Account) -> Result<(), &'static str> {
-    if !valid_profile(&account.harbor_profile) { return Err("minecraft_store"); } directory(root)?;
+    if !valid_profile(&account.havoc_profile) { return Err("minecraft_store"); } directory(root)?;
     let bytes = serde_json::to_vec(account).map_err(|_| "minecraft_store")?;
     if bytes.len() > 1_048_576 { return Err("minecraft_store"); }
     let sealed = seal(&bytes)?;
@@ -33,7 +33,7 @@ pub fn write(root: &Path, account: &Account) -> Result<(), &'static str> {
         #[cfg(unix)] { use std::os::unix::fs::OpenOptionsExt; options.mode(0o600); }
         let mut file = options.open(&temporary).map_err(|_| "minecraft_store")?;
         file.write_all(&sealed).and_then(|_| file.sync_all()).map_err(|_| "minecraft_store")?; drop(file);
-        fs::rename(&temporary, path(root, &account.harbor_profile)).map_err(|_| "minecraft_store")
+        fs::rename(&temporary, path(root, &account.havoc_profile)).map_err(|_| "minecraft_store")
     })();
     if result.is_err() { let _ = fs::remove_file(temporary); } result
 }
@@ -57,10 +57,10 @@ fn unseal(bytes: &[u8]) -> Result<Vec<u8>, &'static str> { Ok(bytes.strip_prefix
 mod tests {
     use super::*;
     #[test]
-    fn credential_roundtrip_is_bound_to_harbor_profile_and_windows_user() {
-        let base = std::env::var_os("HARBOR_GAME_TEST_ROOT").map(PathBuf::from).unwrap_or_else(std::env::temp_dir);
+    fn credential_roundtrip_is_bound_to_havoc_profile_and_windows_user() {
+        let base = std::env::var_os("HAVOC_GAME_TEST_ROOT").map(PathBuf::from).unwrap_or_else(std::env::temp_dir);
         fs::create_dir_all(&base).unwrap(); let root = base.join(format!("minecraft-{}", uuid::Uuid::new_v4()));
-        let mut account = Account { schema: 1, harbor_profile: "profile-a".into(), client_id: uuid::Uuid::new_v4().to_string(), refresh_token: "fixture-refresh-secret".into(), access_token: "fixture-access-secret".into(), expires_at: 123, updated_at: 1, minecraft: super::super::minecraft_data::MinecraftProfile { id: uuid::Uuid::new_v4().simple().to_string(), name: "HarborTest".into(), skins: vec![], capes: vec![] } };
+        let mut account = Account { schema: 1, havoc_profile: "profile-a".into(), client_id: uuid::Uuid::new_v4().to_string(), refresh_token: "fixture-refresh-secret".into(), access_token: "fixture-access-secret".into(), expires_at: 123, updated_at: 1, minecraft: super::super::minecraft_data::MinecraftProfile { id: uuid::Uuid::new_v4().simple().to_string(), name: "HavocTest".into(), skins: vec![], capes: vec![] } };
         write(&root, &account).unwrap(); let loaded = read(&root, "profile-a").unwrap().unwrap(); assert_eq!(loaded.refresh_token, account.refresh_token);
         #[cfg(windows)] assert!(!fs::read(path(&root, "profile-a")).unwrap().windows(22).any(|v| v == b"fixture-refresh-secret"));
         account.refresh_token = "new-fixture-refresh".into(); write(&root, &account).unwrap(); assert_eq!(read(&root, "profile-a").unwrap().unwrap().refresh_token, "new-fixture-refresh");

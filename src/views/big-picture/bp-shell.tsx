@@ -154,7 +154,7 @@ export function BigPictureShell() {
   useEffect(() => {
     bpAddonIngestRows(rows);
   }, [rows]);
-  // The splash is Harbor's front door. Flattening rows in order made it show
+  // The splash is Havoc Cine's front door. Flattening rows in order made it show
   // whichever catalog happened to sort first, so it draws one poster per row in
   // turn and keeps anime and user rows behind the broad catalogs.
   const introPool = useMemo(() => {
@@ -241,12 +241,12 @@ export function BigPictureShell() {
   }, [active]);
 
   // Everything the shell itself answers for, expressed as a back HANDLER rather
-  // than as a consumer of the chain. bp-back.ts points window.__harborBack at
+  // than as a consumer of the chain. bp-back.ts points window.__havocBack at
   // runBpBack, and runBpBack only walks handlers registered through pushBpBack.
   // This logic used to sit downstream of that call, so it was reachable from a
   // keyboard but never from the remote: MainActivity read false off every plain
   // route and called leave(). Measured on the stick, one Back on the search page
-  // and pidof app.harbor came back empty.
+  // and pidof gg.havoc.cine came back empty.
   const fallback = useCallback((): boolean => {
     // First, above every other layer. canClose is false while no profile is active,
     // which swallows Back and makes the chooser genuinely modal in the one case where

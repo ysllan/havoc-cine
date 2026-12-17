@@ -101,8 +101,8 @@ function toLibraryItem(raw: RawPlayback): LibraryItem | null {
   return item;
 }
 
-const TRAKT_PLAYBACK_CACHE_PREFIX = "harbor.trakt.playback_items.v2.";
-const TRAKT_LEGACY_PLAYBACK_CACHE_KEY = "harbor.trakt.playback_items";
+const TRAKT_PLAYBACK_CACHE_PREFIX = "havoc.trakt.playback_items.v2.";
+const TRAKT_LEGACY_PLAYBACK_CACHE_KEY = "havoc.trakt.playback_items";
 
 export type TraktPlaybackResult = { items: LibraryItem[]; fresh: boolean };
 

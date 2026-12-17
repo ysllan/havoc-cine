@@ -11,7 +11,7 @@ import {
 
 export const S_TITLE = ROW_TITLE;
 export const S_DESC = ROW_DESC;
-export const S_LABEL = "harbor-settings-label";
+export const S_LABEL = "havoc-settings-label";
 
 export function SSection({
   label,
@@ -24,14 +24,14 @@ export function SSection({
 }) {
   const showHeading = useGroupHeadingVisible(label);
   return (
-    <section className="harbor-settings-section flex flex-col gap-[11px]">
+    <section className="havoc-settings-section flex flex-col gap-[11px]">
       {(showHeading || action) && (
         <div className="flex min-h-[17px] items-center justify-between gap-3">
           {showHeading && label ? <h2 className={S_LABEL}>{label}</h2> : <span />}
           {action}
         </div>
       )}
-      <div className="harbor-settings-group">{children}</div>
+      <div className="havoc-settings-group">{children}</div>
     </section>
   );
 }

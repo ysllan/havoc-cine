@@ -22,7 +22,7 @@ fn edition_manifest_wins_over_generic_and_other_flavors_never_win() {
 }
 struct Fixture(PathBuf);
 impl Fixture {
-    fn new() -> Self { let root=std::env::var_os("HARBOR_GAME_TEST_ROOT").map(PathBuf::from).unwrap_or_else(std::env::temp_dir).join(format!("wow-addons-test-{}-{}",std::process::id(),std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()));fs::create_dir_all(root.join("_retail_/Interface/AddOns")).unwrap();fs::write(root.join("_retail_/Wow.exe"),b"not an executable; never run").unwrap();Self(root) }
+    fn new() -> Self { let root=std::env::var_os("HAVOC_GAME_TEST_ROOT").map(PathBuf::from).unwrap_or_else(std::env::temp_dir).join(format!("wow-addons-test-{}-{}",std::process::id(),std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()));fs::create_dir_all(root.join("_retail_/Interface/AddOns")).unwrap();fs::write(root.join("_retail_/Wow.exe"),b"not an executable; never run").unwrap();Self(root) }
     fn addon(&self, name:&str, toc:&str) { let root=self.0.join("_retail_/Interface/AddOns").join(name);fs::create_dir_all(&root).unwrap();fs::write(root.join(format!("{name}.toc")),toc).unwrap(); }
 }
 impl Drop for Fixture { fn drop(&mut self) { let _=fs::remove_dir_all(&self.0); } }

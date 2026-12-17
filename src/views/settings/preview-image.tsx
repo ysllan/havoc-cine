@@ -26,7 +26,7 @@ export function PreviewImage({
       onLoad={() => setReadySrc(src)}
       onError={() => setFailedSrc(src)}
       style={style}
-      className={`harbor-preview-img ${className}`}
+      className={`havoc-preview-img ${className}`}
     />
   );
 }

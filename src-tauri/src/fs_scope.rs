@@ -140,9 +140,9 @@ fn allow_all<R: Runtime>(app: &AppHandle<R>, paths: &[String]) -> Vec<String> {
         match classify(raw, home.as_deref()) {
             Ok(grant) => match apply(app, &grant) {
                 Ok(()) => granted.push(raw.clone()),
-                Err(error) => eprintln!("[harbor::fs-scope] allow failed: {error}"),
+                Err(error) => eprintln!("[havoc::fs-scope] allow failed: {error}"),
             },
-            Err(reason) => eprintln!("[harbor::fs-scope] skipped a path: {reason:?}"),
+            Err(reason) => eprintln!("[havoc::fs-scope] skipped a path: {reason:?}"),
         }
     }
     granted
@@ -192,12 +192,12 @@ pub fn allow_asset_directory<R: Runtime>(app: &AppHandle<R>, path: &str) -> bool
         Ok(directory) => match app.asset_protocol_scope().allow_directory(&directory, true) {
             Ok(()) => true,
             Err(error) => {
-                eprintln!("[harbor::fs-scope] asset allow failed: {error}");
+                eprintln!("[havoc::fs-scope] asset allow failed: {error}");
                 false
             }
         },
         Err(reason) => {
-            eprintln!("[harbor::fs-scope] skipped an asset folder: {reason:?}");
+            eprintln!("[havoc::fs-scope] skipped an asset folder: {reason:?}");
             false
         }
     }

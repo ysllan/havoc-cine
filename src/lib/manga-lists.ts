@@ -1,8 +1,8 @@
 import { createListStore, readLists, removeFromList, type ListStore } from "./custom-lists";
 
-export const mangaLists: ListStore = createListStore("harbor.mangalists.v1");
+export const mangaLists: ListStore = createListStore("havoc.mangalists.v1");
 
-const MIGRATED_KEY = "harbor.mangalists.migrated.v1";
+const MIGRATED_KEY = "havoc.mangalists.migrated.v1";
 
 export function ensureMangaListsMigrated(): void {
   try {

@@ -1,4 +1,4 @@
-// Shared argument policy for the Harbor Tauri launcher.
+// Shared argument policy for the Havoc Cine Tauri launcher.
 // Keep non-Windows and non-desktop commands exactly as the user entered them.
 export function shouldEnableWindowsWhisper(platform, args) {
   const command = args[0];

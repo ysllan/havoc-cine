@@ -90,7 +90,7 @@ pub fn stable_key(value: &str) -> String {
 
 pub fn read(path: &Path, covers: &Path) -> Result<ScannedTrack, String> {
     // Prefer the external component when available. The legacy reader stays
-    // until every Music runtime path has been migrated and Shipyard guarantees
+    // until every Music runtime path has been migrated and Installer guarantees
     // the complete module is installed.
     if let Some(result) = crate::music::m3u::module_request(serde_json::json!({
         "command": "read_tags",
@@ -100,7 +100,7 @@ pub fn read(path: &Path, covers: &Path) -> Result<ScannedTrack, String> {
         return serde_json::from_value(result?).map_err(|e| format!("Music tag reader returned invalid track: {e}"));
     }
     #[cfg(not(feature = "music-legacy-metadata"))]
-    return Err("Music component is unavailable; repair Music in Shipyard".into());
+    return Err("Music component is unavailable; repair Music in Installer".into());
     #[cfg(feature = "music-legacy-metadata")]
     {
     let tagged = lofty::read_from_path(path).map_err(|error| error.to_string())?;

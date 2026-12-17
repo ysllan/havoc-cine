@@ -55,7 +55,7 @@ export function HoverTip({
                   : "translate(-50%, calc(-100% - 16px))",
               ...SUITE_CHROME,
             }}
-            className="pointer-events-none z-[260] whitespace-nowrap rounded-md bg-raised px-3 py-1.5 text-[15.5px] font-medium leading-[22px] text-ink harbor-float"
+            className="pointer-events-none z-[260] whitespace-nowrap rounded-md bg-raised px-3 py-1.5 text-[15.5px] font-medium leading-[22px] text-ink havoc-float"
           >
             {label}
           </span>,
@@ -130,7 +130,7 @@ export function CodeBlock({
   };
   const download = () => {
     const name = filename ?? "snippet.txt";
-    void downloadText(name, code, [name.split(".").pop() ?? "txt"], t("Harbor snippet"));
+    void downloadText(name, code, [name.split(".").pop() ?? "txt"], t("Havoc Cine snippet"));
   };
   return (
     <div className={`overflow-hidden rounded-md bg-elevated ${compact ? "mt-2.5" : ""}`}>

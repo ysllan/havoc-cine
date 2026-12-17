@@ -29,7 +29,7 @@ export function BigPictureEntryButton({ hidden }: { hidden?: boolean }) {
         SFX.open();
         enterBigPicture();
       }}
-      className={`group harbor-chrome-proxy fixed bottom-5 end-[86px] z-[110] flex h-9 items-center gap-0 overflow-hidden rounded-full border border-edge-soft/50 bg-canvas/85 px-2.5 text-ink-muted shadow-[0_10px_30px_-14px_rgba(0,0,0,0.6)] backdrop-blur-md transition-[opacity,color,gap,padding,background-color] duration-200 ease-out hover:gap-2 hover:bg-elevated hover:pe-3.5 hover:text-ink focus-visible:gap-2 focus-visible:bg-elevated focus-visible:pe-3.5 focus-visible:text-ink motion-reduce:transition-none ${
+      className={`group havoc-chrome-proxy fixed bottom-5 end-[86px] z-[110] flex h-9 items-center gap-0 overflow-hidden rounded-full border border-edge-soft/50 bg-canvas/85 px-2.5 text-ink-muted shadow-[0_10px_30px_-14px_rgba(0,0,0,0.6)] backdrop-blur-md transition-[opacity,color,gap,padding,background-color] duration-200 ease-out hover:gap-2 hover:bg-elevated hover:pe-3.5 hover:text-ink focus-visible:gap-2 focus-visible:bg-elevated focus-visible:pe-3.5 focus-visible:text-ink motion-reduce:transition-none ${
         pad ? "opacity-100" : "opacity-45 hover:opacity-100 focus-visible:opacity-100"
       }`}
     >

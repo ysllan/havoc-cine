@@ -4,7 +4,7 @@ import type { CustomGame } from "./custom-library";
 import { setupVerificationFailed } from "./setup-progress";
 import { archiveSetupSource, type ArchiveJob } from "./archives";
 
-const PREFIX = "harbor.game-setup-context.v1:";
+const PREFIX = "havoc.game-setup-context.v1:";
 const MAX_ENTRIES = 200;
 type SetupContext = SetupSource & { executable?: string };
 const memory = new Map<string, Record<string, SetupContext>>();

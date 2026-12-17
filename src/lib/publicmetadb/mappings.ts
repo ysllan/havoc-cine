@@ -4,7 +4,7 @@ import type { PmdbMediaType } from "./types";
 
 export type { PmdbMediaType };
 
-const LS_KEY = "harbor.pmdb.mappings.v1";
+const LS_KEY = "havoc.pmdb.mappings.v1";
 const NEG_TTL_MS = 24 * 60 * 60 * 1000;
 const MEM_MAX = 2000;
 

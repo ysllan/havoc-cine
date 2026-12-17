@@ -44,7 +44,7 @@ export function TextSyncOverlay({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        if (document.querySelector('[data-harbor-context-layer][data-menu-phase="open"]')) return;
+        if (document.querySelector('[data-havoc-context-layer][data-menu-phase="open"]')) return;
         e.preventDefault();
         e.stopPropagation();
         api.discard();

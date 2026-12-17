@@ -69,7 +69,7 @@ async function withSnapshot(
   checkCalls = true,
 ) {
   storage.clear();
-  storage.set("harbor.account-provider", "nuvio");
+  storage.set("havoc.account-provider", "nuvio");
   const accountId = `progress-${transport}-${name}`;
   saveNuvioState({
     session: {
@@ -230,7 +230,7 @@ for (const switchTo of ["profile", "provider"] as const) {
   test(`a late empty progress fallback cannot clear a different ${switchTo}`, async () => {
     await customSnapshot(`scope-${switchTo}`, async () => {
       const profiles = [1, 2].map((slot) => ({ id: `nuvio-${slot}`, isPrimary: slot === 1 }));
-      storage.set("harbor.profiles.v1", JSON.stringify({ activeId: "nuvio-1", profiles }));
+      storage.set("havoc.profiles.v1", JSON.stringify({ activeId: "nuvio-1", profiles }));
       const entry = {
         id: "scope-survivor",
         type: "series" as const,
@@ -251,8 +251,8 @@ for (const switchTo of ["profile", "provider"] as const) {
       await tick();
       if (switchTo === "profile") {
         saveNuvioState({ ...loadNuvioState(), activeProfileIndex: 2 });
-        storage.set("harbor.profiles.v1", JSON.stringify({ activeId: "nuvio-2", profiles }));
-      } else storage.set("harbor.account-provider", "stremio");
+        storage.set("havoc.profiles.v1", JSON.stringify({ activeId: "nuvio-2", profiles }));
+      } else storage.set("havoc.account-provider", "stremio");
       finish(response([], 503));
       assert.deepEqual(await work, []);
       assert.ok(localCwEntry(entry.id, false, "nuvio-2"));
@@ -331,7 +331,7 @@ test("watched snapshots collect capped pages and reject repeated or contradictor
       content_type: "movie",
     }));
     storage.set(
-      `harbor.watchedFlag.${nuvioWatchedScope(1)}`,
+      `havoc.watchedFlag.${nuvioWatchedScope(1)}`,
       JSON.stringify(rows.map((row) => row.content_id)),
     );
     let pages = 0;
@@ -344,7 +344,7 @@ test("watched snapshots collect capped pages and reject repeated or contradictor
     await reconcileNuvioWatched(1);
     assert.equal(pages, 5);
     assert.equal(
-      JSON.parse(storage.get(`harbor.watchedFlag.${nuvioWatchedScope(1)}`)!).length,
+      JSON.parse(storage.get(`havoc.watchedFlag.${nuvioWatchedScope(1)}`)!).length,
       500,
     );
     globalThis.fetch = async (url) =>
@@ -353,7 +353,7 @@ test("watched snapshots collect capped pages and reject repeated or contradictor
         : response(rows.slice(0, 100), 200, "0-99/500");
     assert.equal(await pullWatchedItemsFromNuvio(1), null);
     assert.equal(
-      JSON.parse(storage.get(`harbor.watchedFlag.${nuvioWatchedScope(1)}`)!).length,
+      JSON.parse(storage.get(`havoc.watchedFlag.${nuvioWatchedScope(1)}`)!).length,
       500,
     );
   });
@@ -364,7 +364,7 @@ test("failed local progress pushes remain protected across complete empty pulls"
     globalThis.fetch = async () => response([], 503);
     assert.equal(await pushWatchProgressToNuvio(1, "offline-progress", 600, 1200, 1, 3), false);
     const journal = [...storage.keys()].find((key) =>
-      key.startsWith("harbor.nuvio.pending-sync.v1."),
+      key.startsWith("havoc.nuvio.pending-sync.v1."),
     );
     assert.ok(journal && Object.keys(JSON.parse(storage.get(journal)!)).length > 0);
     globalThis.fetch = async () => response([], 200, "*/0");
@@ -388,7 +388,7 @@ test("failed watched marks and unmarks survive pulls until cloud confirmation", 
     globalThis.fetch = async () =>
       response([{ content_id: "pending-unmark", content_type: "movie" }], 200, "0-0/1");
     await reconcileNuvioWatched(1);
-    assert.deepEqual(JSON.parse(storage.get(`harbor.watchedFlag.${nuvioWatchedScope(1)}`)!), [
+    assert.deepEqual(JSON.parse(storage.get(`havoc.watchedFlag.${nuvioWatchedScope(1)}`)!), [
       "pending-mark",
     ]);
   });
@@ -423,7 +423,7 @@ test("a pull started before a successful push cannot acknowledge that newer muta
     finish(response([]));
     const result = await pulling;
     assert.equal(result.find((row) => row.content_id === "during-pull")?.progress_seconds, 600);
-    const key = `harbor.nuvio.pending-sync.v1.${accountId}.slot.1`;
+    const key = `havoc.nuvio.pending-sync.v1.${accountId}.slot.1`;
     assert.equal(Object.keys(JSON.parse(storage.get(key)!)).length, 1);
     const cloud = readCachedWatchProgress(1, accountId);
     globalThis.fetch = async () => response(cloud, 200, "0-0/1");
@@ -442,7 +442,7 @@ test("watched storage changed during a pull is preserved before its push starts"
       String(url).includes("/rpc/") ? deferred : response([], 200, "*/0");
     const work = reconcileNuvioWatched(1);
     await tick();
-    const key = `harbor.watchedFlag.${nuvioWatchedScope(1)}`;
+    const key = `havoc.watchedFlag.${nuvioWatchedScope(1)}`;
     storage.set(key, JSON.stringify(["new-local-mark"]));
     finish(response([]));
     await work;
@@ -467,7 +467,7 @@ test("an old mark acknowledgement cannot erase a replacement unmark", async () =
     globalThis.fetch = async () => response([{ content_id: "replacement" }], 200, "0-0/1");
     await reconcileNuvioWatched(1);
     assert.deepEqual(
-      JSON.parse(storage.get(`harbor.watchedFlag.${nuvioWatchedScope(1)}`) ?? "[]"),
+      JSON.parse(storage.get(`havoc.watchedFlag.${nuvioWatchedScope(1)}`) ?? "[]"),
       [],
     );
   });
@@ -554,7 +554,7 @@ test("a capped RPC batch cannot leave a successful deletion permanently unconfir
     };
     await pullWatchProgressFromNuvio(1);
     assert.equal(tableCalls, 1);
-    const key = `harbor.nuvio.pending-sync.v1.${accountId}.slot.1`;
+    const key = `havoc.nuvio.pending-sync.v1.${accountId}.slot.1`;
     assert.equal(Object.keys(JSON.parse(storage.get(key)!)).length, 0);
   });
 });
@@ -590,13 +590,13 @@ test("a table snapshot that contradicts the RPC cannot erase local history", asy
 
 test("a watched table that contradicts the RPC cannot clear watched flags", async () => {
   await customSnapshot("watched-table-conflict", async () => {
-    storage.set(`harbor.watchedFlag.${nuvioWatchedScope(1)}`, JSON.stringify(["keep"]));
+    storage.set(`havoc.watchedFlag.${nuvioWatchedScope(1)}`, JSON.stringify(["keep"]));
     globalThis.fetch = async (url) =>
       String(url).includes("/rpc/")
         ? response([{ content_id: "keep", content_type: "movie" }], 200, "0-0/1")
         : response([], 200, "*/0");
     assert.equal(await pullWatchedItemsFromNuvio(1), null);
-    assert.deepEqual(JSON.parse(storage.get(`harbor.watchedFlag.${nuvioWatchedScope(1)}`)!), [
+    assert.deepEqual(JSON.parse(storage.get(`havoc.watchedFlag.${nuvioWatchedScope(1)}`)!), [
       "keep",
     ]);
   });
@@ -747,7 +747,7 @@ for (const action of ["mark", "unmark", "progress", "episode-delete", "title-del
         sent = await deleteEpisodeWatchProgressFromNuvio(1, "replay", 1, 1);
       if (action === "title-delete") sent = await deleteWatchProgressFromNuvio(1, "replay");
       assert.equal(sent, false);
-      const key = `harbor.nuvio.pending-sync.v1.${accountId}.slot.1`;
+      const key = `havoc.nuvio.pending-sync.v1.${accountId}.slot.1`;
       const pending = JSON.parse(storage.get(key)!);
       assert.ok(Object.keys(pending).length > 0);
       const time = Object.values(pending).map(
@@ -783,7 +783,7 @@ test("replay retains inactive account mutations and resumes delivery when their 
     saveNuvioState({ ...state, session: { ...state.session!, user: { id: "account-B" } } });
     assert.equal(await flushPendingNuvioMutations(), true);
     assert.equal(server.writes.length, 0);
-    assert.ok(storage.get(`harbor.nuvio.pending-sync.v1.${accountId}.slot.1`)!.includes("A-only"));
+    assert.ok(storage.get(`havoc.nuvio.pending-sync.v1.${accountId}.slot.1`)!.includes("A-only"));
     saveNuvioState(state);
     assert.equal(await flushPendingNuvioMutations(), true);
     assert.equal(server.watched.size, 1);
@@ -832,7 +832,7 @@ test("offline watched unmark never erases a newer remote mark", async () => {
     assert.equal(server.watched.size, 1);
     assert.equal([...server.watched.values()][0].watched_at, remote.watched_at);
     assert.deepEqual(
-      JSON.parse(storage.get(`harbor.nuvio.pending-sync.v1.${accountId}.slot.1`)!),
+      JSON.parse(storage.get(`havoc.nuvio.pending-sync.v1.${accountId}.slot.1`)!),
       {},
     );
   });
@@ -855,7 +855,7 @@ test("offline episode deletion never erases a newer remote checkpoint", async ()
     assert.equal(server.progress.size, 1);
     assert.equal([...server.progress.values()][0].progress_seconds, 900);
     assert.deepEqual(
-      JSON.parse(storage.get(`harbor.nuvio.pending-sync.v1.${accountId}.slot.1`)!),
+      JSON.parse(storage.get(`havoc.nuvio.pending-sync.v1.${accountId}.slot.1`)!),
       {},
     );
   });
@@ -887,7 +887,7 @@ test("title deletion replay preserves a newer remote episode and removes older o
     );
     assert.equal([...server.progress.values()][0].progress_seconds, 900);
     assert.deepEqual(
-      JSON.parse(storage.get(`harbor.nuvio.pending-sync.v1.${accountId}.slot.1`)!),
+      JSON.parse(storage.get(`havoc.nuvio.pending-sync.v1.${accountId}.slot.1`)!),
       {},
     );
   });
@@ -904,7 +904,7 @@ test("a legacy pending delete without a timestamp never deletes remote state", a
       duration: 1200000,
     };
     server.progress.set(server.coord(old), old);
-    const key = `harbor.nuvio.pending-sync.v1.${accountId}.slot.1`;
+    const key = `havoc.nuvio.pending-sync.v1.${accountId}.slot.1`;
     storage.set(
       key,
       JSON.stringify({
@@ -974,7 +974,7 @@ test("a persisted journal from a previous application run is delivered without r
       episode: null,
       watched_at: 12345,
     };
-    const key = `harbor.nuvio.pending-sync.v1.${accountId}.slot.1`;
+    const key = `havoc.nuvio.pending-sync.v1.${accountId}.slot.1`;
     storage.set(
       key,
       JSON.stringify({

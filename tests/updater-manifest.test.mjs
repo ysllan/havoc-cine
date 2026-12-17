@@ -10,7 +10,7 @@ const SIGNATURE = Buffer.from("untrusted comment: signature from tauri secret ke
 );
 
 function release(files) {
-  const assets = mkdtempSync(join(tmpdir(), "harbor-manifest-"));
+  const assets = mkdtempSync(join(tmpdir(), "havoc-manifest-"));
   const sigs = join(assets, "sigs");
   mkdirSync(sigs);
   for (const [name, signed] of files) {
@@ -20,20 +20,20 @@ function release(files) {
   return { assets, sigs };
 }
 
-test("latest.json follows the Tauri v2 static format with inline signatures and a Shipyard block", () => {
+test("latest.json follows the Tauri v2 static format with inline signatures and a Installer block", () => {
   const { assets, sigs } = release([
-    ["harbor-shipyard-v1.0.5-beta-windows.exe", true],
-    ["Harbor_1.0.5_beta_macos-apple-silicon-aarch64.app.tar.gz", true],
-    ["Harbor_1.0.5_beta_macos-apple-silicon-aarch64.dmg", false],
-    ["Harbor_1.0.5_beta_macos-intel-x64.app.tar.gz", true],
-    ["Harbor_1.0.5_amd64.AppImage", true],
-    ["Harbor_1.0.5_amd64.deb", false],
-    ["Harbor_1.0.5_aarch64.AppImage", true],
-    ["Harbor_1.0.5_arm64.deb", false],
+    ["havoc-cine-installer-v1.0.5-beta-windows.exe", true],
+    ["Havoc Cine_1.0.5_beta_macos-apple-silicon-aarch64.app.tar.gz", true],
+    ["Havoc Cine_1.0.5_beta_macos-apple-silicon-aarch64.dmg", false],
+    ["Havoc Cine_1.0.5_beta_macos-intel-x64.app.tar.gz", true],
+    ["Havoc Cine_1.0.5_amd64.AppImage", true],
+    ["Havoc Cine_1.0.5_amd64.deb", false],
+    ["Havoc Cine_1.0.5_aarch64.AppImage", true],
+    ["Havoc Cine_1.0.5_arm64.deb", false],
   ]);
   try {
     const manifest = buildManifest({
-      repo: "HarborCommunity/Harbor",
+      repo: "Havoc/HavocCine",
       tag: "v1.0.5-beta",
       version: "1.0.5",
       assetDir: assets,
@@ -41,7 +41,7 @@ test("latest.json follows the Tauri v2 static format with inline signatures and 
       notes: "Fixes",
       now: new Date("2026-12-01T10:00:00.123Z"),
     });
-    const base = "https://github.com/HarborCommunity/Harbor/releases/download/v1.0.5-beta";
+    const base = "https://github.com/Havoc/HavocCine/releases/download/v1.0.5-beta";
     assert.equal(manifest.version, "1.0.5");
     assert.equal(manifest.pub_date, "2026-12-01T10:00:00Z");
     assert.deepEqual(Object.keys(manifest.platforms).sort(), [
@@ -51,11 +51,11 @@ test("latest.json follows the Tauri v2 static format with inline signatures and 
       "linux-x86_64",
       "windows-x86_64",
     ]);
-    assert.equal(manifest.platforms["linux-x86_64"].url, `${base}/Harbor_1.0.5_amd64.AppImage`);
-    assert.equal(manifest.platforms["linux-aarch64"].url, `${base}/Harbor_1.0.5_aarch64.AppImage`);
+    assert.equal(manifest.platforms["linux-x86_64"].url, `${base}/Havoc Cine_1.0.5_amd64.AppImage`);
+    assert.equal(manifest.platforms["linux-aarch64"].url, `${base}/Havoc Cine_1.0.5_aarch64.AppImage`);
     assert.equal(manifest.platforms["darwin-aarch64"].signature, SIGNATURE);
     assert.deepEqual(manifest.installer["windows-x86_64"], {
-      url: `${base}/harbor-shipyard-v1.0.5-beta-windows.exe`,
+      url: `${base}/havoc-cine-installer-v1.0.5-beta-windows.exe`,
       signature: SIGNATURE,
       size: 64,
       payloadVersion: 1000005,
@@ -67,21 +67,21 @@ test("latest.json follows the Tauri v2 static format with inline signatures and 
 
 test("a release without a signed Windows or Apple silicon artifact is refused", () => {
   const { assets, sigs } = release([
-    ["harbor-shipyard-v1.0.5-beta-windows.exe", false],
-    ["Harbor_1.0.5_beta_macos-apple-silicon-aarch64.app.tar.gz", true],
+    ["havoc-cine-installer-v1.0.5-beta-windows.exe", false],
+    ["Havoc Cine_1.0.5_beta_macos-apple-silicon-aarch64.app.tar.gz", true],
   ]);
   try {
     assert.throws(
       () =>
         buildManifest({
-          repo: "HarborCommunity/Harbor",
+          repo: "Havoc/HavocCine",
           tag: "v1.0.5",
           version: "1.0.5",
           assetDir: assets,
           sigDir: sigs,
           notes: "",
         }),
-      /harbor-shipyard-v1\.0\.5-beta-windows\.exe\.sig/,
+      /havoc-cine-installer-v1\.0\.5-beta-windows\.exe\.sig/,
     );
   } finally {
     rmSync(assets, { recursive: true, force: true });

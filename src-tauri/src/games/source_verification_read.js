@@ -1,8 +1,8 @@
 (function () {
-  if (window.__harborSourceRead) return;
-  window.__harborSourceRead = true;
-  var target = __HARBOR_SOURCE_URL__;
-  var maxBytes = __HARBOR_SOURCE_MAX_BYTES__;
+  if (window.__havocSourceRead) return;
+  window.__havocSourceRead = true;
+  var target = __HAVOC_SOURCE_URL__;
+  var maxBytes = __HAVOC_SOURCE_MAX_BYTES__;
   var pending = false;
   function challenged() {
     var title = (document.title || "").toLowerCase();
@@ -15,7 +15,7 @@
     );
   }
   async function read() {
-    if (pending || window.__harborSourceResult || challenged()) return;
+    if (pending || window.__havocSourceResult || challenged()) return;
     pending = true;
     var controller = new AbortController();
     var timeout = setTimeout(function () {
@@ -34,7 +34,7 @@
         return;
       }
       if (Number(response.headers.get("content-length")) > maxBytes) {
-        window.__harborSourceResult = { status: "error", error: "source_limit" };
+        window.__havocSourceResult = { status: "error", error: "source_limit" };
         if (response.body) await response.body.cancel();
         return;
       }
@@ -48,7 +48,7 @@
         if (chunk.done) break;
         bytes += chunk.value.byteLength;
         if (bytes > maxBytes) {
-          window.__harborSourceResult = { status: "error", error: "source_limit" };
+          window.__havocSourceResult = { status: "error", error: "source_limit" };
           return;
         }
         body += decoder.decode(chunk.value, { stream: true });
@@ -60,7 +60,7 @@
         )
       )
         return;
-      window.__harborSourceResult = { status: "ready", body: body };
+      window.__havocSourceResult = { status: "ready", body: body };
     } catch {
     } finally {
       clearTimeout(timeout);
@@ -73,7 +73,7 @@
   }
   var tries = 0;
   var timer = setInterval(function () {
-    if (window.__harborSourceResult || ++tries > 450) {
+    if (window.__havocSourceResult || ++tries > 450) {
       clearInterval(timer);
       return;
     }

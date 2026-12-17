@@ -1,5 +1,5 @@
-const MUTED_KEY = "harbor.hero-muted.v1";
-const AUDIO_KEY = "harbor.hero-known-audio.v1";
+const MUTED_KEY = "havoc.hero-muted.v1";
+const AUDIO_KEY = "havoc.hero-known-audio.v1";
 
 function readFlag(key: string): boolean | null {
   try {

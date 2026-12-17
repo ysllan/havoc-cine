@@ -81,7 +81,7 @@ export function libraryNewsItems(feeds: LibraryNewsFeed[], now = Date.now()): Li
     .sort((a, b) => b.date - a.date || a.key.localeCompare(b.key));
 }
 
-const preferenceKey = (profile: string) => `harbor:game-library-news:${profile}`;
+const preferenceKey = (profile: string) => `havoc:game-library-news:${profile}`;
 export function libraryNewsCollapsed(profile: string): boolean {
   try {
     return localStorage.getItem(preferenceKey(profile)) === "collapsed";

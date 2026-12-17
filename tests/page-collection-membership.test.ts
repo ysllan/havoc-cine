@@ -23,16 +23,16 @@ hook.deregister();
 let values: Map<string, string>;
 let failure = false;
 let writes = 0;
-const key = "harbor.pagecollrows.v1";
+const key = "havoc.pagecollrows.v1";
 const profile = { activeId: "a", settingsLinked: false };
 beforeEach(() => {
   values = new Map([
     [
-      "harbor.profiles.v1",
+      "havoc.profiles.v1",
       JSON.stringify({ activeId: "a", profiles: [{ id: "a", settingsLinked: false }] }),
     ],
     [
-      "harbor.collections.a",
+      "havoc.collections.a",
       JSON.stringify(
         ["a", "b", "c", "d", "e", "f", "g"].map((id) => ({ id, name: id, items: [] })),
       ),
@@ -89,10 +89,10 @@ test("page mutations revalidate capacity, source, profile, and malformed snapsho
   values.set(key, "{bad");
   assert.equal(set().reason, "invalid-data");
   values.delete(key);
-  values.set("harbor.collections.a", "[]");
+  values.set("havoc.collections.a", "[]");
   assert.equal(set().reason, "missing-source");
   values.set(
-    "harbor.profiles.v1",
+    "havoc.profiles.v1",
     JSON.stringify({ activeId: "b", profiles: [{ id: "b", settingsLinked: false }] }),
   );
   assert.equal(set().reason, "profile-changed");

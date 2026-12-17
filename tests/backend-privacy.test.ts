@@ -127,7 +127,7 @@ test("scrubber keeps the app's own stack frames readable on every platform", asy
 
 test("error capture costs nothing and the report scrubs once", async () => {
   const bug = await import("../src/lib/bug-report");
-  store.set("harbor.debrid", JSON.stringify({ apiKey: "stored-secret-value" }));
+  store.set("havoc.debrid", JSON.stringify({ apiKey: "stored-secret-value" }));
   const listeners: Record<string, (e: unknown) => void> = {};
   Object.assign(globalThis, {
     window: {

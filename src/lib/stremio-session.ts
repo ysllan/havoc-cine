@@ -7,10 +7,10 @@ import {
   subscribeSecretsSettled,
 } from "./secret-store";
 
-// localStorage stays the working copy, since many modules read harbor.auth.<profile> synchronously.
-const SESSION_KEY_PREFIX = "harbor.auth.";
+// localStorage stays the working copy, since many modules read havoc.auth.<profile> synchronously.
+const SESSION_KEY_PREFIX = "havoc.auth.";
 // Set by the legacy single-session migration in profiles.tsx; a marker, never a session.
-const MIGRATED_MARKER_KEY = "harbor.auth.migrated.v1";
+const MIGRATED_MARKER_KEY = "havoc.auth.migrated.v1";
 
 export function stremioSessionKey(profileId: string): string {
   return SESSION_KEY_PREFIX + profileId;
@@ -22,7 +22,7 @@ function mirrorKey(profileId: string): string {
 
 function rosterProfileIds(): string[] {
   try {
-    const raw = localStorage.getItem("harbor.profiles.v1");
+    const raw = localStorage.getItem("havoc.profiles.v1");
     const state = raw ? (JSON.parse(raw) as { profiles?: Array<{ id?: unknown }> }) : null;
     const profiles = Array.isArray(state?.profiles) ? state.profiles : [];
     return profiles

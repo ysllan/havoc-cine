@@ -38,7 +38,7 @@ export interface RawIds {
   kitsu?: number | string;
 }
 
-const CACHE_KEY_BASE = "harbor.simkl.cache.v2";
+const CACHE_KEY_BASE = "havoc.simkl.cache.v2";
 function cacheKey(): string {
   return `${CACHE_KEY_BASE}.${activeProfileId()}`;
 }

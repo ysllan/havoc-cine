@@ -52,7 +52,7 @@ export function LibraryPanel({
   useSubTabs(tabs, tab, (id) => setTab(id as Tab));
   return (
     <>
-      <div key={tab} className="harbor-cascade flex flex-col gap-10">
+      <div key={tab} className="havoc-cascade flex flex-col gap-10">
         {tab === "home" && <HomeTab />}
         {tab === "cards" && <CardsTab />}
         {tab === "detail" && <DetailTab />}

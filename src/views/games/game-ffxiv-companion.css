@@ -86,7 +86,7 @@
   color: inherit;
   border-radius: 8px;
   padding: 10px;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
 }
 .games-ffxiv-items > button:hover {
   background: var(--color-surface);

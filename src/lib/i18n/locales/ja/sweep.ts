@@ -4,7 +4,7 @@ const sweep: Record<string, string> = {
   "1 day": "1日",
   "1 hour": "1時間",
   "1 hr": "1時間",
-  "1 other Harbor": "ほかに1つのHAVOC CINE",
+  "1 other Havoc Cine": "ほかに1つのHAVOC CINE",
   "10 GB": "10 GB",
   "100 GB": "100 GB",
   "10k+": "1万+",
@@ -44,20 +44,20 @@ const sweep: Record<string, string> = {
   "10 seconds": "10秒",
   "8-0-4-1. Half the passes, kinder to weaker cards.":
     "8-0-4-1。パス数が半分で、低性能なグラフィックカードへの負荷を抑えられます。",
-  "A Harbor account": "HAVOC CINEアカウント",
+  "A Havoc Cine account": "HAVOC CINEアカウント",
   "A classic neural edge-directed luma doubler. Very high quality, heavy on the GPU. More neurons means sharper and slower.":
     "エッジ指向型の定番ニューラル輝度2倍化処理です。非常に高品質ですが、GPU負荷も高くなります。ニューロン数が多いほどシャープになりますが、処理は遅くなります。",
   "A dead source is dropped and the next one starts.":
     "利用できないソースは除外され、次のソースが開始されます。",
   "A direct .m3u or .m3u8 address from your provider":
     "プロバイダーから提供された.m3uまたは.m3u8の直接アドレス",
-  "A filter applies everywhere Harbor picks a stream: the source picker, the instant pick, and Big Picture on TV.":
+  "A filter applies everywhere Havoc Cine picks a stream: the source picker, the instant pick, and Big Picture on TV.":
     "フィルターは、HAVOC CINEがストリームを選ぶすべての場面に適用されます。ソース選択、即時選択、テレビのBig Pictureが対象です。",
   "A hero up top, then Top 10, Trending, In Theaters and your service rows.":
     "上部にメインバナーを表示し、その下にトップ10、トレンド、劇場公開中、各サービスの行を並べます。",
   "A high quality chroma upscaler. Fixes the color blur and bleeding of default chroma scaling, most visible on saturated edges and subtitles.":
     "高品質な色差アップスケーラーです。標準の色差スケーリングで生じる色のぼやけやにじみを補正します。彩度の高い輪郭や字幕で特に効果が分かります。",
-  "A name people can find you by across Harbor.":
+  "A name people can find you by across Havoc Cine.":
     "HAVOC CINE全体で、ほかのユーザーがあなたを見つけるための名前です。",
   "A neural network that doubles luma resolution. The sharpest general-purpose upscaler, strong on both live action and anime. Pick one variant.":
     "輝度解像度を2倍にするニューラルネットワークです。汎用アップスケーラーの中で最もシャープで、実写にもアニメにも優れています。バリアントを1つ選んでください。",
@@ -134,7 +134,7 @@ const sweep: Record<string, string> = {
   "All times": "全期間",
   "All video": "すべての動画",
   "All-time bests": "歴代ベスト",
-  "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.":
+  "Linking your Discord account also joins you to Havoc Cine's Discord server, so the bot can send your Backup keys privately.":
     "Linking your Discord account also joins you to HAVOC CINE's Discord server, so the bot can send your Backup keys privately.",
   "Always re-encode when casting": "キャスト時は常に再エンコード",
   "Always stream P2P": "常にP2Pでストリーミング",
@@ -180,7 +180,7 @@ const sweep: Record<string, string> = {
   "Artwork and rows": "アートワークと列",
   "Ask after": "確認までの時間",
   "Ask if you are still watching": "視聴を続けているか確認",
-  "Asking that Harbor to show a code": "そのHAVOC CINEにコードの表示を要求しています",
+  "Asking that Havoc Cine to show a code": "そのHAVOC CINEにコードの表示を要求しています",
   "Asks first: carry on, or start over.":
     "最初に、続きから再生するか最初から再生するかを確認します。",
   Aspect: "アスペクト比",
@@ -246,7 +246,7 @@ const sweep: Record<string, string> = {
   "Best VA Performance": "最優秀声優パフォーマンス",
   "Best {label}": "最優秀{label}",
   "Beyond Hollywood": "ハリウッドのその先へ",
-  "Big Picture closes. Harbor keeps running behind it.":
+  "Big Picture closes. Havoc Cine keeps running behind it.":
     "Big Pictureが閉じても、HAVOC CINEはバックグラウンドで動作し続けます。",
   "Bigger buffer for slow connections": "低速回線向けの大容量バッファ",
   "Bingeing on the TV": "テレビで一気見",
@@ -277,7 +277,7 @@ const sweep: Record<string, string> = {
   Broadcast: "放送",
   "Broadcast networks": "放送ネットワーク",
   "Browse community themes": "コミュニティテーマを見る",
-  "Built into Harbor": "HAVOC CINEに内蔵",
+  "Built into Havoc Cine": "HAVOC CINEに内蔵",
   "Buttons & sticks": "ボタンとスティック",
   "By year": "年別",
   CONTENT: "コンテンツ",
@@ -305,9 +305,9 @@ const sweep: Record<string, string> = {
   "Change server": "サーバーを変更",
   "Change source, current source {name}": "ソースを変更、現在のソースは {name}",
   "Change the look": "外観を変更",
-  "Changes not saved to your Harbor account yet":
+  "Changes not saved to your Havoc Cine account yet":
     "変更内容はまだHAVOC CINEアカウントに保存されていません",
-  "Changes you make below will be saved on this computer, but they will not reach your TV. This is a fault in Harbor, not something you did.":
+  "Changes you make below will be saved on this computer, but they will not reach your TV. This is a fault in Havoc Cine, not something you did.":
     "以下の変更はこのパソコンに保存されますが、テレビには反映されません。これはHAVOC CINEの不具合であり、お客様の操作が原因ではありません。",
   Chapters: "話",
   "Character of the Year": "今年のキャラクター",
@@ -331,9 +331,9 @@ const sweep: Record<string, string> = {
   "Claim a handle": "ハンドルを取得",
   "Claim your @handle": "自分の@ハンドルを取得",
   "Classic Hollywood": "クラシック・ハリウッド",
-  "Clears the URL from Harbor. The Worker keeps running on Cloudflare.":
+  "Clears the URL from Havoc Cine. The Worker keeps running on Cloudflare.":
     "HAVOC CINEからURLを削除します。WorkerはCloudflare上で引き続き稼働します。",
-  "Clears the saved URL so you can point Harbor at another relay.":
+  "Clears the saved URL so you can point Havoc Cine at another relay.":
     "保存済みのURLを削除し、HAVOC CINEを別のリレーに接続できるようにします。",
   Click: "クリック",
   Close: "閉じる",
@@ -355,9 +355,9 @@ const sweep: Record<string, string> = {
   Configure: "設定",
   Confirm: "確定",
   Conflict: "競合",
-  "Connect AniList in Harbor on your computer to see your lists here.":
+  "Connect AniList in Havoc Cine on your computer to see your lists here.":
     "パソコンのHAVOC CINEでAniListに接続すると、ここにリストが表示されます。",
-  "Connect MyAnimeList in Harbor on your computer to see your lists here.":
+  "Connect MyAnimeList in Havoc Cine on your computer to see your lists here.":
     "パソコンのHAVOC CINEでMyAnimeListに接続すると、ここにリストが表示されます。",
   "Connect TMDB": "TMDBに接続",
   "Connected to your TV": "テレビに接続済み",
@@ -386,7 +386,7 @@ const sweep: Record<string, string> = {
     "ここで調整済みの設定をまとめてテレビにコピーします。テレビ上の該当する設定は上書きされ、それ以外は変更されません。",
   'Copy the value labelled "API Key (v3 auth)".':
     "「API Key (v3 auth)」と表示された値をコピーしてください。",
-  "Could not reach Harbor. Check your phone's connection and try again.":
+  "Could not reach Havoc Cine. Check your phone's connection and try again.":
     "HAVOC CINEに接続できませんでした。スマートフォンの接続を確認して、もう一度お試しください。",
   "Could not reach Stremio. Check your phone's connection and try again.":
     "Stremioに接続できませんでした。スマートフォンの接続を確認して、もう一度お試しください。",
@@ -409,7 +409,7 @@ const sweep: Record<string, string> = {
   "Couldn't post right now, try again": "現在投稿できません。もう一度お試しください",
   "Couldn't reach AniList. Check the connection and reopen Big Picture.":
     "AniListに接続できませんでした。接続を確認してBig Pictureを開き直してください。",
-  "Couldn't reach Harbor. Showing this device only.":
+  "Couldn't reach Havoc Cine. Showing this device only.":
     "HAVOC CINEに接続できませんでした。このデバイスのみ表示しています。",
   "Couldn't reach MyAnimeList. Check the connection and reopen Big Picture.":
     "MyAnimeListに接続できませんでした。接続を確認してBig Pictureを開き直してください。",
@@ -418,7 +418,7 @@ const sweep: Record<string, string> = {
   "Couldn't save the playlist. Free up storage space in Settings and try again.":
     "プレイリストを保存できませんでした。設定でストレージの空き容量を増やして、もう一度お試しください。",
   Create: "作成",
-  "Create a Harbor account": "HAVOC CINEアカウントを作成",
+  "Create a Havoc Cine account": "HAVOC CINEアカウントを作成",
   "Create your account": "アカウントを作成",
   Critical: "重大",
   "Critics + audiences": "批評家 + 視聴者",
@@ -500,7 +500,7 @@ const sweep: Record<string, string> = {
   Dracula: "Dracula",
   "Drag a dial and watch the still update. Each dial resets on its own.":
     "ダイヤルをドラッグすると静止画が更新されます。各ダイヤルは個別にリセットされます。",
-  "Drift through cinematic backdrops while Harbor sits idle.":
+  "Drift through cinematic backdrops while Havoc Cine sits idle.":
     "HAVOC CINEの待機中に、映画のような背景をゆっくり切り替えます。",
   "Drops anything already finished out of the browse rows.":
     "視聴済みの作品をブラウズ画面の一覧から除外します。",
@@ -508,7 +508,7 @@ const sweep: Record<string, string> = {
   ED: "ED",
   "Each curve shows how much of the bright range it keeps before rolling off.":
     "各カーブは、減衰し始めるまで明部の階調をどれだけ維持するかを示します。",
-  "Each shader is hosted by its author, not bundled with Harbor. Download the ones you want; Harbor chains them in the right order and applies them in the player.":
+  "Each shader is hosted by its author, not bundled with Havoc Cine. Download the ones you want; Havoc Cine chains them in the right order and applies them in the player.":
     "各シェーダーはHAVOC CINEに同梱されず、作者が配布しています。必要なものをダウンロードすると、HAVOC CINEが正しい順序で連結してプレイヤーに適用します。",
   "Each style keeps its own arrangement, icons and profiles, so switching back and forth never loses work.":
     "各スタイルには独自のレイアウト、アイコン、プロフィールが保持されるため、切り替えても設定内容は失われません。",
@@ -545,22 +545,22 @@ const sweep: Record<string, string> = {
   Esportes: "スポーツ",
   "Every 15 min": "15分ごと",
   "Every 30 min": "30分ごと",
-  "Every Harbor that announces itself on this network appears here as it answers, with the theme it is wearing.":
+  "Every Havoc Cine that announces itself on this network appears here as it answers, with the theme it is wearing.":
     "このネットワーク上で通知を送信したHAVOC CINEが、応答すると使用中のテーマとともにここに表示されます。",
   "Every addon": "すべてのアドオン",
   "Every episode of the season uses that same release.":
     "シーズン内の全エピソードに同じリリースを使用します。",
   "Every launch": "起動するたび",
   "Every saga, in order": "すべてのサーガを順番に",
-  "Every source Harbor tried failed to start. Pick a different one, or try again in a moment.":
+  "Every source Havoc Cine tried failed to start. Pick a different one, or try again in a moment.":
     "HAVOC CINEが試したすべてのソースを開始できませんでした。別のソースを選ぶか、しばらくしてからもう一度お試しください。",
-  "Every winner Harbor ships, browsable offline by year and category.":
+  "Every winner Havoc Cine ships, browsable offline by year and category.":
     "HAVOC CINEに収録された歴代の受賞作を、年別・部門別にオフラインで閲覧できます。",
   "Everyone else": "その他全員",
-  "Everyone on this Harbor": "このHAVOC CINEの全員",
+  "Everyone on this Havoc Cine": "このHAVOC CINEの全員",
   "Everything here took effect straight away, and it is saved on this device.":
     "ここでの変更はすべてすぐに反映され、このデバイスに保存されました。",
-  "Everything on this page is written to your Harbor account. Your TV reads it on its next check-in, so you can set the whole thing up from here and never touch the remote.":
+  "Everything on this page is written to your Havoc Cine account. Your TV reads it on its next check-in, so you can set the whole thing up from here and never touch the remote.":
     "このページの内容はすべてHAVOC CINEアカウントに保存されます。次回のチェックイン時にTVへ反映されるため、リモコンを使わずにここですべて設定できます。",
   "Everything on this page of {genre} is hidden by your anime filter.":
     "この{genre}ページの作品は、アニメフィルターによってすべて非表示になっています。",
@@ -637,7 +637,7 @@ const sweep: Record<string, string> = {
     "無料、所要時間は2分です。「トレンド」「劇場公開中」「高評価」と、全サービスのレールが利用可能になります。",
   "French cinema": "フランス映画",
   "Fresh from the studio": "スタジオから届いた新作",
-  "Fresh looks shared by the Harbor community": "HAVOC CINEコミュニティが共有した最新テーマ",
+  "Fresh looks shared by the Havoc Cine community": "HAVOC CINEコミュニティが共有した最新テーマ",
   Friends: "フレンド",
   "Frightening & Intense Scenes": "恐怖を感じる激しいシーン",
   "From Japan": "日本発",
@@ -648,7 +648,7 @@ const sweep: Record<string, string> = {
   "From your addons": "アドオンから",
   "From your own files": "自分のファイルから",
   "Frosted glass": "すりガラス",
-  "Frosted, refractive surfaces on Harbor's floating controls.":
+  "Frosted, refractive surfaces on Havoc Cine's floating controls.":
     "HAVOC CINEのフローティングコントロールに、曇りガラスのような屈折効果を加えます。",
   Fubo: "Fubo",
   FuboTV: "FuboTV",
@@ -684,52 +684,52 @@ const sweep: Record<string, string> = {
   HTML5: "HTML5",
   "Handles P2P playback and transcoding for this machine.":
     "このデバイスでのP2P再生とトランスコードを処理します。",
-  "Harbor accepted that but returned no session. Try again.":
+  "Havoc Cine accepted that but returned no session. Try again.":
     "HAVOC CINEは受け付けましたが、セッションが返されませんでした。もう一度お試しください。",
-  "Harbor account linked as {name}": "HAVOC CINEアカウントを{name}として連携しました",
-  "Harbor account signed in": "HAVOC CINEアカウントにログインしました",
-  "Harbor asks your addons for titles and descriptions in this language. The TV menus stay in English.":
+  "Havoc Cine account linked as {name}": "HAVOC CINEアカウントを{name}として連携しました",
+  "Havoc Cine account signed in": "HAVOC CINEアカウントにログインしました",
+  "Havoc Cine asks your addons for titles and descriptions in this language. The TV menus stay in English.":
     "HAVOC CINEは、アドオンにこの言語のタイトルと説明を要求します。テレビのメニューは英語のままです。",
-  "Harbor cannot find this TV's network address, so the phone hand-off is unavailable here.":
+  "Havoc Cine cannot find this TV's network address, so the phone hand-off is unavailable here.":
     "HAVOC CINEがこのテレビのネットワークアドレスを検出できないため、ここではスマートフォンへの引き継ぎを利用できません。",
-  "Harbor could not open its web server. Try again, or set this up on the TV.":
+  "Havoc Cine could not open its web server. Try again, or set this up on the TV.":
     "HAVOC CINEのWebサーバーを起動できませんでした。もう一度試すか、テレビで設定してください。",
-  "Harbor couldn't play this source": "HAVOC CINEでこのソースを再生できませんでした",
-  "Harbor couldn't reach MyAnimeList or AniList. Check the connection and reopen Big Picture.":
+  "Havoc Cine couldn't play this source": "HAVOC CINEでこのソースを再生できませんでした",
+  "Havoc Cine couldn't reach MyAnimeList or AniList. Check the connection and reopen Big Picture.":
     "HAVOC CINEからMyAnimeListまたはAniListに接続できませんでした。接続を確認し、Big Pictureを開き直してください。",
-  "Harbor couldn't reach the catalog servers.":
+  "Havoc Cine couldn't reach the catalog servers.":
     "HAVOC CINEからカタログサーバーに接続できませんでした。",
-  "Harbor couldn't start any source": "HAVOC CINEでどのソースも起動できませんでした",
-  "Harbor creates a Cloudflare Worker on your own free account and saves the URL.":
+  "Havoc Cine couldn't start any source": "HAVOC CINEでどのソースも起動できませんでした",
+  "Havoc Cine creates a Cloudflare Worker on your own free account and saves the URL.":
     "HAVOC CINEは、ご自身の無料アカウントにCloudflare Workerを作成し、URLを保存します。",
-  "Harbor default": "HAVOC CINEのデフォルト",
-  "Harbor identity (avatar / color)": "HAVOC CINEでのプロフィール（アバター / カラー）",
-  "Harbor is an independent client. It is not affiliated with or endorsed by Stremio.":
+  "Havoc Cine default": "HAVOC CINEのデフォルト",
+  "Havoc Cine identity (avatar / color)": "HAVOC CINEでのプロフィール（アバター / カラー）",
+  "Havoc Cine is an independent client. It is not affiliated with or endorsed by Stremio.":
     "HAVOC CINEは独立したクライアントです。Stremioとの提携関係はなく、Stremioからの承認も受けていません。",
-  "Harbor leads with one big title. Classic leads with rows.":
+  "Havoc Cine leads with one big title. Classic leads with rows.":
     "HAVOC CINEは大きな1作品を中心に表示します。Classicは複数の列を中心に表示します。",
-  "Harbor needs at least one streaming source before it can play {title}. Install a stream addon or add a debrid key in settings.":
+  "Havoc Cine needs at least one streaming source before it can play {title}. Install a stream addon or add a debrid key in settings.":
     "{title}を再生するには、ストリーミングソースが1つ以上必要です。ストリームアドオンをインストールするか、設定でdebridキーを追加してください。",
-  "Harbor needs to be serving on your network before a phone can reach it.":
+  "Havoc Cine needs to be serving on your network before a phone can reach it.":
     "スマートフォンからアクセスするには、HAVOC CINEをネットワーク上で稼働させておく必要があります。",
-  "Harbor on other devices (web app)": "ほかのデバイスのHAVOC CINE（Webアプリ）",
-  "Harbor pick": "HAVOC CINEのおすすめ",
-  "Harbor reads the speech in the audio, then slides the subtitle track until the two line up.":
+  "Havoc Cine on other devices (web app)": "ほかのデバイスのHAVOC CINE（Webアプリ）",
+  "Havoc Cine pick": "HAVOC CINEのおすすめ",
+  "Havoc Cine reads the speech in the audio, then slides the subtitle track until the two line up.":
     "HAVOC CINEが音声内の発話を認識し、内容が一致するまで字幕トラックのタイミングをずらします。",
-  "Harbor signed you up but returned no session. Try signing in instead.":
+  "Havoc Cine signed you up but returned no session. Try signing in instead.":
     "HAVOC CINEへの登録は完了しましたが、セッションが返されませんでした。代わりにログインしてみてください。",
-  "Harbor speaks this everywhere. You can change it later in Settings.":
+  "Havoc Cine speaks this everywhere. You can change it later in Settings.":
     "HAVOC CINEでは、この言語がすべての画面で使われます。後で設定から変更できます。",
-  "Harbor tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.":
+  "Havoc Cine tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.":
     "HAVOC CINEは{title}で{n}件のソースを試しましたが、どれも再生できませんでした。通常は、debridキーの期限切れ、ストリームアドオンが未インストール、またはこの作品がどこにもキャッシュされていないことが原因です。",
-  "Harbor was built in English. Multi-language support is partial, so your addons usually catch what Harbor's own filters miss. If you speak another language and want to help, the source is open.":
+  "Havoc Cine was built in English. Multi-language support is partial, so your addons usually catch what Havoc Cine's own filters miss. If you speak another language and want to help, the source is open.":
     "HAVOC CINEは英語を基準に開発されています。多言語対応は一部に限られるため、通常はHAVOC CINEのフィルターで見つからない作品をアドオンが補います。ほかの言語を話せて協力したい方のために、ソースコードを公開しています。",
-  "Harbor's built-in HDR to SDR conversion is on. Turn it off in Video tuning to use this instead. Running both double-processes the picture.":
+  "Havoc Cine's built-in HDR to SDR conversion is on. Turn it off in Video tuning to use this instead. Running both double-processes the picture.":
     "HAVOC CINE内蔵のHDRからSDRへの変換がオンです。こちらを使用するには、「映像調整」でオフにしてください。両方を有効にすると、映像が二重に処理されます。",
-  "Harbor's own bar": "HAVOC CINE独自のバー",
-  "Harbor's own community server": "HAVOC CINE独自のコミュニティサーバー",
-  "Harbor's public relay": "HAVOC CINEの公開リレー",
-  "Harbors on your network": "ネットワーク上のHAVOC CINE",
+  "Havoc Cine's own bar": "HAVOC CINE独自のバー",
+  "Havoc Cine's own community server": "HAVOC CINE独自のコミュニティサーバー",
+  "Havoc Cine's public relay": "HAVOC CINEの公開リレー",
+  "Havoc Cines on your network": "ネットワーク上のHAVOC CINE",
   "Hard outline": "くっきりした輪郭",
   "Hardware acceleration (hwdec)": "ハードウェアアクセラレーション (hwdec)",
   Head: "頭部",
@@ -738,7 +738,7 @@ const sweep: Record<string, string> = {
   Heavy: "極太",
   Help: "ヘルプ",
   "Help & support": "ヘルプとサポート",
-  "Help translate Harbor": "HAVOC CINEの翻訳に協力",
+  "Help translate Havoc Cine": "HAVOC CINEの翻訳に協力",
   "Hero trailer preview": "ヒーローバナーの予告編プレビュー",
   "Hero trailers": "ヒーローバナーの予告編",
   "Hidden gems": "隠れた名作",
@@ -769,7 +769,7 @@ const sweep: Record<string, string> = {
     "一緒に見る機能とウィンドウボタンの表示方法です。",
   "How large a backdrop image the TV fetches. It does not change video quality. Balanced is the safe choice on older hardware.":
     "テレビが取得する背景画像のサイズです。動画の画質には影響しません。古いハードウェアでは「バランス」がおすすめです。",
-  "How long Harbor waits before drifting off.": "HAVOC CINEがスリープするまでの待機時間です。",
+  "How long Havoc Cine waits before drifting off.": "HAVOC CINEがスリープするまでの待機時間です。",
   "How long a saved frame sticks around before the oldest roll off.":
     "保存したフレームを保持する期間です。期間を過ぎると古いものから削除されます。",
   "How long files stay": "ファイルの保存期間",
@@ -870,7 +870,7 @@ const sweep: Record<string, string> = {
   "Leave Big Picture and open settings": "Big Pictureを終了して設定を開く",
   "Leave setup": "設定を終了",
   "Leave setup?": "設定を終了しますか？",
-  "Leave this blank to use Harbor's own community server, or enter the address of a server you run yourself.":
+  "Leave this blank to use Havoc Cine's own community server, or enter the address of a server you run yourself.":
     "空欄のままにするとHAVOC CINEのコミュニティサーバーを使用します。自分で運用するサーバーのアドレスを入力することもできます。",
   "Let the TV keep its own theme": "テレビ側のテーマを維持",
   Letterboxd: "Letterboxd",
@@ -885,13 +885,13 @@ const sweep: Record<string, string> = {
   "Link Discord": "Discordと連携",
   "Link a title": "作品を関連付ける",
   "Linked as {username}": "{username}として連携済み",
-  "Linked to your Harbor account.": "HAVOC CINEアカウントに連携済みです。",
-  "Listening for Harbors": "HAVOC CINEデバイスを検索中",
+  "Linked to your Havoc Cine account.": "HAVOC CINEアカウントに連携済みです。",
+  "Listening for Havoc Cines": "HAVOC CINEデバイスを検索中",
   Lists: "リスト",
   "Live TV source": "ライブTVのソース",
   "Live TV sources": "ライブTVのソース",
   "Live action": "実写",
-  "Live state of Harbor's own P2P engine on this machine.":
+  "Live state of Havoc Cine's own P2P engine on this machine.":
     "このデバイス上で動作するHAVOC CINE独自のP2Pエンジンの現在の状態。",
   "Loading more collections...": "さらにコレクションを読み込んでいます...",
   "Loads a backup file and restores exactly what it contains, without touching the rest of your setup. Your Stremio sign-in on this device stays as is.":
@@ -925,8 +925,8 @@ const sweep: Record<string, string> = {
   MUBI: "MUBI",
   "Main subtitle line": "主字幕行",
   Maintenance: "メンテナンス",
-  "Make Harbor's interface larger.": "HAVOC CINEの画面を拡大します。",
-  "Make Harbor's interface smaller.": "HAVOC CINEの画面を縮小します。",
+  "Make Havoc Cine's interface larger.": "HAVOC CINEの画面を拡大します。",
+  "Make Havoc Cine's interface smaller.": "HAVOC CINEの画面を縮小します。",
   "Make an award pack": "アワードパックを作成",
   "Make everything bigger and easier to read: sidebar, menus, popups, every page.":
     "サイドバー、メニュー、ポップアップ、すべてのページを大きくし、読みやすくします。",
@@ -935,7 +935,7 @@ const sweep: Record<string, string> = {
   Managers: "マネージャー",
   Marquee: "マーキー",
   "Match this computer": "このパソコンに合わせる",
-  "Matching titles to Harbor": "タイトルをHAVOC CINEと照合中",
+  "Matching titles to Havoc Cine": "タイトルをHAVOC CINEと照合中",
   Max: "最大",
   "Max {n} GB": "最大 {n} GB",
   "Menu / Options": "メニュー / オプション",
@@ -982,7 +982,7 @@ const sweep: Record<string, string> = {
     "NVIDIA Image Scaling。軽量な空間アップスケーラー兼シャープナーです。FSRの代替として、どのGPUでも快適に動作します。",
   "NVIDIA NIS": "NVIDIA NIS",
   "NVIDIA NIS upscaler": "NVIDIA NISアップスケーラー",
-  "Name each file after its award ID. Harbor resizes them and skips anything it cannot match.":
+  "Name each file after its award ID. Havoc Cine resizes them and skips anything it cannot match.":
     "各ファイルにアワードIDを付けてください。HAVOC CINEがサイズを調整し、照合できないものはスキップします。",
   "Name it, tick the resolutions, sources, codecs and audio you want, and leave the rest blank.":
     "名前を付け、必要な解像度、ソース、コーデック、音声にチェックを入れ、残りは空欄にしてください。",
@@ -1004,7 +1004,7 @@ const sweep: Record<string, string> = {
     "保存したテーマの新しいバージョンを利用できます。",
   News: "ニュース",
   "Next episode prompt & auto-play": "次のエピソードの案内と自動再生",
-  "No Harbor account yet": "HAVOC CINEアカウントをお持ちでない場合",
+  "No Havoc Cine account yet": "HAVOC CINEアカウントをお持ちでない場合",
   "No Label": "ラベルなし",
   "No channels here": "ここにはチャンネルがありません",
   "No entries on your AniList lists yet.": "AniListのリストにはまだ作品がありません。",
@@ -1017,8 +1017,8 @@ const sweep: Record<string, string> = {
   "No language matches that search.": "検索に一致する言語がありません。",
   "No movies to show yet": "表示できる映画はまだありません",
   "No network address": "ネットワークアドレスがありません",
-  "No other Harbor answered": "ほかのHAVOC CINEから応答がありません",
-  "No other Harbor answered on this network. One shows up here a moment after it starts.":
+  "No other Havoc Cine answered": "ほかのHAVOC CINEから応答がありません",
+  "No other Havoc Cine answered on this network. One shows up here a moment after it starts.":
     "このネットワーク上のほかのHAVOC CINEから応答がありません。起動すると、しばらくしてここに表示されます。",
   "No quality label": "画質ラベルなし",
   "No series to show yet": "表示するシリーズはまだありません",
@@ -1036,7 +1036,7 @@ const sweep: Record<string, string> = {
   "Not set": "未設定",
   "Not signed in to Stremio. Your library stays local.":
     "Stremioにサインインしていません。ライブラリはこの端末にのみ保存されます。",
-  "Nothing else answered. A Harbor shows up here a moment after it starts on this network.":
+  "Nothing else answered. A Havoc Cine shows up here a moment after it starts on this network.":
     "ほかに応答はありません。このネットワーク上でHAVOC CINEを起動すると、しばらくしてここに表示されます。",
   "Nothing has connected yet. Your phone may be on a guest network, or this TV may be on a different network from your phone.":
     "まだ何も接続されていません。スマートフォンがゲストネットワークに接続されているか、TVとスマートフォンが別のネットワークに接続されている可能性があります。",
@@ -1045,7 +1045,7 @@ const sweep: Record<string, string> = {
   "Nothing left to confirm while P2P is disabled.": "P2Pが無効のため、確認する項目はありません。",
   "Nothing on your TV changes until you confirm you have saved this.":
     "保存したことを確認するまで、TVの設定は変更されません。",
-  "Nothing selected. Harbor will not load a subtitle on its own.":
+  "Nothing selected. Havoc Cine will not load a subtitle on its own.":
     "何も選択されていません。HAVOC CINEが自動で字幕を読み込むことはありません。",
   "Nothing sent yet. Change something and it goes up on its own.":
     "まだ何も送信されていません。何か変更すると自動でアップロードされます。",
@@ -1053,11 +1053,11 @@ const sweep: Record<string, string> = {
   "Nothing to show here yet.": "ここにはまだ表示するものがありません。",
   "Nothing watched yet. Press play on something.":
     "まだ何も視聴していません。何か再生してみましょう。",
-  "Nothing you have already set is lost. Harbor picks this back up where you left it.":
+  "Nothing you have already set is lost. Havoc Cine picks this back up where you left it.":
     "設定済みの内容は失われません。HAVOC CINEは中断したところから再開します。",
   Notifications: "通知",
   "Now Playing card": "再生中カード",
-  "Now on Harbor": "HAVOC CINEで配信中",
+  "Now on Havoc Cine": "HAVOC CINEで配信中",
   "Nudge the daily Home rows toward your region and languages so local releases surface instead of the same worldwide list. Turn it off to see the unweighted picks.":
     "ホームのデイリーセクションを地域や言語に合わせて調整し、世界共通の同じリストではなく現地の新作を表示します。オフにすると、重み付けなしのおすすめが表示されます。",
   OK: "OK",
@@ -1076,8 +1076,8 @@ const sweep: Record<string, string> = {
   "On themoviedb.org, open Settings.": "themoviedb.orgで設定を開きます。",
   Onboarding: "初期ガイド",
   "Onboarding & hints": "初期設定とヒント",
-  "One @name that finds you across Harbor.": "HAVOC CINE全体であなたを見つけられる共通の@名前。",
-  "One Harbor, every screen.": "1つのHAVOC CINEを、すべての画面で。",
+  "One @name that finds you across Havoc Cine.": "HAVOC CINE全体であなたを見つけられる共通の@名前。",
+  "One Havoc Cine, every screen.": "1つのHAVOC CINEを、すべての画面で。",
   "One release": "1件のリリース",
   "One-tap looks": "ワンタップスタイル",
   Oneshot: "読み切り",
@@ -1087,7 +1087,7 @@ const sweep: Record<string, string> = {
   "Only when I press play": "再生を押したときのみ",
   "Open Account": "アカウントを開く",
   "Open AniList profile": "AniListプロフィールを開く",
-  "Open Harbor on desktop to link Discord.":
+  "Open Havoc Cine on desktop to link Discord.":
     "Discordと連携するには、デスクトップ版HAVOC CINEを開いてください。",
   "Open MAL profile": "MALプロフィールを開く",
   "Open Setup": "セットアップを開く",
@@ -1117,16 +1117,16 @@ const sweep: Record<string, string> = {
   PBS: "PBS",
   PIN: "PIN",
   Packs: "パック",
-  "Packs stay hosted by their maker. Harbor keeps the link, not the artwork.":
+  "Packs stay hosted by their maker. Havoc Cine keeps the link, not the artwork.":
     "パックは作成者側でホストされます。HAVOC CINEが保存するのはリンクのみで、画像は保存しません。",
   Page: "ページ",
   "Page base.": "ページのベース。",
   "Paid. Bakes scores into the poster image itself.":
     "有料。評価をポスター画像自体に埋め込みます。",
   Pair: "ペアリング",
-  "Pair once from here and this Harbor will take commands.":
+  "Pair once from here and this Havoc Cine will take commands.":
     "ここから一度ペアリングすれば、このHAVOC CINEを操作できるようになります。",
-  "Pair with this Harbor": "このHAVOC CINEとペアリング",
+  "Pair with this Havoc Cine": "このHAVOC CINEとペアリング",
   Paired: "ペアリング済み",
   "Paired with {name}": "{name}とペアリング済み",
   "Panel and play": "パネルと再生",
@@ -1165,7 +1165,7 @@ const sweep: Record<string, string> = {
   "Pick the palette Big Picture wears on the television. A theme this computer knows but the TV does not is sent whole, colors and all.":
     "テレビの Big Picture で使用するカラーパレットを選択してください。このパソコンにしかないテーマは、配色を含めてテーマ全体がテレビに送信されます。",
   "Pick up exactly where you left off.": "前回の続きからそのまま再開できます。",
-  "Pick up to five. It shapes what Harbor surfaces first.":
+  "Pick up to five. It shapes what Havoc Cine surfaces first.":
     "最大5つ選択してください。HAVOC CINE で優先表示される内容に反映されます。",
   "Pick what to save, then everything you choose lands in one file: theme, home layout, settings, addons, profiles, watchlist, player layouts, watch progress, and more. Your Stremio sign-in is left out on purpose.":
     "保存する項目を選択すると、テーマ、ホーム画面のレイアウト、設定、アドオン、プロフィール、ウォッチリスト、プレイヤーレイアウト、視聴進捗など、選んだすべてが1つのファイルに保存されます。Stremio のログイン情報は意図的に除外されます。",
@@ -1218,7 +1218,7 @@ const sweep: Record<string, string> = {
   "Prepares up to two provider-confirmed cached debrid sources while the picker is open, so Play can start sooner. This may create or update transfers on your debrid account before you click Play. It never touches P2P or uncached sources, is rate-limited, and keeps prepared links in memory for two minutes only. Off by default.":
     "ソース選択画面を開いている間に、プロバイダーがキャッシュ済みと確認した debrid ソースを最大2件準備し、再生を早く開始できるようにします。「再生」を押す前に、debrid アカウントで転送が作成または更新される場合があります。P2P や未キャッシュのソースには一切アクセスしません。リクエスト頻度は制限され、準備したリンクはメモリに2分間だけ保持されます。初期設定ではオフです。",
   Presets: "プリセット",
-  "Press Play and Harbor picks the source itself instead of opening the list.":
+  "Press Play and Havoc Cine picks the source itself instead of opening the list.":
     "「再生」を押すと、リストを開かずに HAVOC CINE がソースを自動で選択します。",
   "Press the star on any channel to keep it at the top of the guide.":
     "チャンネルの星を押すと、番組ガイドの上部に固定できます。",
@@ -1292,11 +1292,11 @@ const sweep: Record<string, string> = {
   Remap: "リマップ",
   "Remap stream badges": "ストリームバッジを再割り当て",
   "Remember your place on show pages": "作品ページの位置を記憶",
-  "Remote control is off on that Harbor, so it cannot be driven from here.":
+  "Remote control is off on that Havoc Cine, so it cannot be driven from here.":
     "そのHAVOC CINEではリモート操作がオフのため、ここから操作できません。",
-  "Remote control is off, so other Harbors can see this one but cannot drive it.":
+  "Remote control is off, so other Havoc Cines can see this one but cannot drive it.":
     "リモート操作がオフのため、ほかのHAVOC CINEからこのHAVOC CINEは見えますが、操作はできません。",
-  "Remote control is on, so other Harbors on this network can drive this one.":
+  "Remote control is on, so other Havoc Cines on this network can drive this one.":
     "リモート操作がオンのため、このネットワーク上のほかのHAVOC CINEからこのHAVOC CINEを操作できます。",
   "Remote off": "リモートオフ",
   Remotes: "リモコン",
@@ -1313,7 +1313,7 @@ const sweep: Record<string, string> = {
   Restart: "最初から再生",
   "Restore + upscale. The best all-rounder for most anime.":
     "復元＋アップスケール。ほとんどのアニメに適した万能設定です。",
-  "Restore Harbor's interface scale to 100%.": "HAVOC CINEのインターフェース倍率を100%に戻します。",
+  "Restore Havoc Cine's interface scale to 100%.": "HAVOC CINEのインターフェース倍率を100%に戻します。",
   "Result order (ranking / addon order)": "結果の順序（ランキング / アドオン順）",
   Retro: "レトロ",
   Revert: "元に戻す",
@@ -1356,23 +1356,23 @@ const sweep: Record<string, string> = {
   "Saturn Award": "サターン賞",
   "Saturn Awards": "サターン賞",
   "Save it anyway": "このまま保存",
-  "Save the last 30 seconds as a video clip with audio, choosing subtitles on or off. Saves to Pictures/Harbor.":
-    "音声付きで直前の30秒を動画クリップとして保存します。字幕のオン・オフを選べます。保存先はPictures/Harborです。",
+  "Save the last 30 seconds as a video clip with audio, choosing subtitles on or off. Saves to Pictures/Havoc Cine.":
+    "音声付きで直前の30秒を動画クリップとして保存します。字幕のオン・オフを選べます。保存先はPictures/Havoc Cineです。",
   "Save video clip": "動画クリップを保存",
   "Save your recovery code": "リカバリーコードを保存してください",
   "Saved on that device. You can close this page, or use this phone as a remote.":
     "そのデバイスに保存しました。このページを閉じるか、このスマートフォンをリモコンとして使用できます。",
   "Saved on this device": "このデバイスに保存済み",
-  "Saved on this device. Another Harbor install starts fresh.":
+  "Saved on this device. Another Havoc Cine install starts fresh.":
     "このデバイスに保存されます。別のHAVOC CINE環境には引き継がれません。",
-  "Saved {when} from Harbor {app}. Your Stremio sign-in stays as is.":
+  "Saved {when} from Havoc Cine {app}. Your Stremio sign-in stays as is.":
     "HAVOC CINE {app}から{when}に保存しました。Stremioのログイン状態は変わりません。",
   "Saves the relay URL and your Cloudflare token to a file.":
     "リレーURLとCloudflareトークンをファイルに保存します。",
   "Saving to your profile": "プロフィールに保存中",
   "Scales the whole interface live as you drag.":
     "ドラッグすると、インターフェース全体の表示倍率がリアルタイムで変わります。",
-  "Scan this with your phone camera to open the Harbor remote, then type straight into the search box.":
+  "Scan this with your phone camera to open the Havoc Cine remote, then type straight into the search box.":
     "スマートフォンのカメラでスキャンしてHAVOC CINEリモコンを開くと、検索ボックスに直接入力できます。",
   "Sci-fi, fantasy & horror": "SF・ファンタジー・ホラー",
   Screenshot: "スクリーンショット",
@@ -1380,7 +1380,7 @@ const sweep: Record<string, string> = {
   "Search languages (Tamil, Telugu, ...)": "検索言語（タミル語、テルグ語など）",
   "Search title": "タイトルを検索",
   "Search your library": "ライブラリを検索",
-  "Searching works without a key. A key lets Harbor line subtitles up with the audio automatically.":
+  "Searching works without a key. A key lets Havoc Cine line subtitles up with the audio automatically.":
     "キーがなくても検索できます。キーを設定すると、HAVOC CINEが字幕を音声に合わせて自動同期します。",
   "Second line": "2行目",
   "Secondary copy.": "補足テキスト。",
@@ -1398,7 +1398,7 @@ const sweep: Record<string, string> = {
   "Send to TV": "テレビに送信",
   "Send to TV now": "今すぐテレビに送信",
   Sending: "送信中",
-  "Sending to that Harbor": "接続先のHAVOC CINEに送信中",
+  "Sending to that Havoc Cine": "接続先のHAVOC CINEに送信中",
   "Sending to your TV": "テレビに送信中",
   Sent: "送信済み",
   "Sentient + Switzer": "Sentient + Switzer",
@@ -1409,7 +1409,7 @@ const sweep: Record<string, string> = {
   "Services you have": "利用中のサービス",
   "Session ID or v4 access token": "セッションIDまたはv4アクセストークン",
   "Set up Anime4K": "Anime4Kを設定",
-  "Set up Harbor": "HAVOC CINEを設定",
+  "Set up Havoc Cine": "HAVOC CINEを設定",
   "Set up my TV from this computer": "このパソコンからテレビを設定",
   "Set up your own Cloudflare Worker rather than borrowing this one.":
     "このWorkerを借りずに、独自のCloudflare Workerを設定してください。",
@@ -1462,7 +1462,7 @@ const sweep: Record<string, string> = {
   "Sign in with Discord": "Discordでログイン",
   "Sign in with a server, username and password": "サーバー、ユーザー名、パスワードでログイン",
   "Signed in. Your library is on the TV.": "ログインしました。ライブラリをテレビで利用できます。",
-  "Signing in to your Harbor account. Your profiles will appear in a moment.":
+  "Signing in to your Havoc Cine account. Your profiles will appear in a moment.":
     "HAVOC CINEアカウントにログインしています。まもなくプロフィールが表示されます。",
   "Signing the TV in to Stremio, Trakt, AniList and the metadata keys. Scan the code with your phone from the TV itself.":
     "テレビをStremio、Trakt、AniList、メタデータキーに接続しています。テレビに表示されたコードをスマートフォンでスキャンしてください。",
@@ -1477,9 +1477,9 @@ const sweep: Record<string, string> = {
   "Skip injected ad": "挿入広告をスキップ",
   "Skip intros and credits": "イントロとクレジットをスキップ",
   "Skip these tracks": "これらのトラックをスキップ",
-  "Skip this and Harbor runs on Cinemeta. You just see fewer rows.":
+  "Skip this and Havoc Cine runs on Cinemeta. You just see fewer rows.":
     "スキップしてもHAVOC CINEはCinemetaで動作します。表示される行が少なくなるだけです。",
-  "Skip this and Harbor still works. Your library just stays local.":
+  "Skip this and Havoc Cine still works. Your library just stays local.":
     "スキップしてもHAVOC CINEは動作します。ライブラリがローカルに保存されるだけです。",
   "Skip, I can do this later": "スキップして後で設定",
   Slider: "スライダー",
@@ -1594,7 +1594,7 @@ const sweep: Record<string, string> = {
   TV: "TVシリーズ",
   "TV Settings": "テレビ設定",
   "TV only": "テレビのみ",
-  "TV only. Older sets crop the outer edge of the picture. Nudge Harbor inward until nothing is cut off.":
+  "TV only. Older sets crop the outer edge of the picture. Nudge Havoc Cine inward until nothing is cut off.":
     "テレビのみ。古いテレビでは画面の外周が切れることがあります。何も切れなくなるまでHAVOC CINEを内側に調整してください。",
   "TVDB list": "TVDBリスト",
   "TVDB lists are unavailable right now.": "TVDBリストは現在利用できません。",
@@ -1613,7 +1613,7 @@ const sweep: Record<string, string> = {
   Text: "テキスト",
   "Text colour": "文字色",
   "Text opacity": "文字の不透明度",
-  "That Harbor is on the network but is not answering, so it cannot be driven.":
+  "That Havoc Cine is on the network but is not answering, so it cannot be driven.":
     "そのHAVOC CINEはネットワーク上にありますが応答していないため、操作できません。",
   "That code has expired": "コードの有効期限が切れました",
   "That code is no longer valid. Look at your TV for a new one.":
@@ -1623,7 +1623,7 @@ const sweep: Record<string, string> = {
   "That does not look like a YouTube link.": "YouTubeのリンクではないようです。",
   "That is five. Deselect one to swap it out.":
     "5件までです。入れ替えるには、いずれかの選択を解除してください。",
-  'That looks like the v4 Read Access Token. Harbor needs the shorter "API Key (v3 auth)" from the same page.':
+  'That looks like the v4 Read Access Token. Havoc Cine needs the shorter "API Key (v3 auth)" from the same page.':
     "これはv4 Read Access Tokenのようです。HAVOC CINEには、同じページにある短い「API Key (v3 auth)」が必要です。",
   "That's all of your collections.": "コレクションは以上です。",
   "That's every TVDB list we could find.": "見つかったTVDBリストは以上です。",
@@ -1663,7 +1663,7 @@ const sweep: Record<string, string> = {
     "プロバイダーがリクエストを拒否しました。リンクの期限切れ、地域制限、または割り当て上限の超過が考えられます。",
   "The provider's server could not be reached. It may be offline, or you have no connection.":
     "プロバイダーのサーバーに接続できませんでした。サーバーが停止しているか、インターネットに接続されていない可能性があります。",
-  "The provider's server returned an error. Nothing on Harbor's side can fix this. Pick another source.":
+  "The provider's server returned an error. Nothing on Havoc Cine's side can fix this. Pick another source.":
     "プロバイダーのサーバーでエラーが発生しました。HAVOC CINE側では解決できません。別のソースを選んでください。",
   "The same camera pan on each setting. The lit lane is what you get right now.":
     "各設定で同じカメラのパン映像を再生します。点灯しているレーンが現在の設定です。",
@@ -1694,7 +1694,7 @@ const sweep: Record<string, string> = {
     "これらの設定はプロフィールに紐づいていますが、このパソコンはプロフィールに入っていません。プロフィールを選ぶと、テレビにもその設定が反映されます。",
   "They said the harbour would be quiet tonight.": "今夜は港が静かだと言っていた。",
   "Things you still do on the TV itself": "テレビ本体で行う操作",
-  "This Harbor takes commands from this computer. Forget it to take that back.":
+  "This Havoc Cine takes commands from this computer. Forget it to take that back.":
     "このHAVOC CINEは、このパソコンからの操作を受け付けます。解除するには登録を削除してください。",
   "This browser blocked the copy. Long-press the code above, or write it down.":
     "このブラウザではコピーがブロックされました。上のコードを長押しするか、書き留めてください。",
@@ -1709,7 +1709,7 @@ const sweep: Record<string, string> = {
   "This is how your subtitles will look.": "字幕はこのように表示されます。",
   "This is the only way back into your account if you forget your password. It is shown once.":
     "パスワードを忘れた場合、これがアカウントに戻る唯一の方法です。表示されるのは一度だけです。",
-  "This opens Harbor to devices on your Wi-Fi. You can turn it off again in Settings.":
+  "This opens Havoc Cine to devices on your Wi-Fi. You can turn it off again in Settings.":
     "Wi-Fi上のデバイスからHAVOC CINEにアクセスできるようになります。設定でいつでもオフにできます。",
   "This page cannot reach your TV": "このページからテレビに接続できません",
   "This page works while your TV is showing its setup screen. Go back to that screen on the TV, then try again.":
@@ -1723,7 +1723,7 @@ const sweep: Record<string, string> = {
     "このセッションではトークンを更新できません。一度サインアウトしてから再度サインインしてください。そうしないと、変更がテレビに反映されません。",
   "This source didn't respond": "このソースから応答がありません",
   "This source is down": "このソースは停止中です",
-  "This source isn't cached on your debrid, so Harbor would pull it directly from peers. It can take a moment to start and may buffer on low-seed torrents.":
+  "This source isn't cached on your debrid, so Havoc Cine would pull it directly from peers. It can take a moment to start and may buffer on low-seed torrents.":
     "このソースはdebridにキャッシュされていないため、HAVOC CINEがピアから直接取得します。再生開始まで少し時間がかかることがあり、シード数の少ないtorrentではバッファリングが発生する場合があります。",
   "This source rejected the stream": "このソースがストリームを拒否しました",
   "This source stays quiet until you add a key.": "キーを追加するまで、このソースは応答しません。",
@@ -1766,7 +1766,7 @@ const sweep: Record<string, string> = {
     "Anime4Kアップスケーリングをオン（自動）またはオフにします。シェーダーが利用できる場合のみ有効です。",
   "Turn Anime4K upscaling on. Only active when shaders are available.":
     "Anime4Kアップスケーリングをオンにします。シェーダーが利用できる場合のみ有効です。",
-  "Turn anime back on in Harbor's content settings to browse it here.":
+  "Turn anime back on in Havoc Cine's content settings to browse it here.":
     "ここでアニメを見るには、HAVOC CINEのコンテンツ設定でアニメを再度オンにしてください。",
   "Turn off mobile data so your phone uses Wi-Fi.":
     "スマートフォンがWi-Fiを使うように、モバイルデータ通信をオフにしてください。",
@@ -1776,7 +1776,7 @@ const sweep: Record<string, string> = {
   "Turn on network serving": "ネットワーク配信をオン",
   "Turn this on to arm the four rules below.": "オンにすると、下の4つのルールが有効になります。",
   "Turning them on": "オンにする方法",
-  "Type the code showing on that Harbor.": "そのHAVOC CINEに表示されているコードを入力してください。",
+  "Type the code showing on that Havoc Cine.": "そのHAVOC CINEに表示されているコードを入力してください。",
   Typeface: "書体",
   Typography: "タイポグラフィ",
   "Typography & custom fonts": "文字設定とカスタムフォント",
@@ -1790,7 +1790,7 @@ const sweep: Record<string, string> = {
   Unreachable: "接続不可",
   "Unsaved changes to your layout, time format and volume style.":
     "レイアウト、時刻形式、音量表示に未保存の変更があります。",
-  "Until you pair, that Harbor ignores anything this computer sends it.":
+  "Until you pair, that Havoc Cine ignores anything this computer sends it.":
     "ペアリングするまで、そのHAVOC CINEはこのパソコンから送られる操作をすべて無視します。",
   Unverified: "未確認",
   "Upcoming episodes and movies from your Simkl watching and plan-to-watch lists":
@@ -1849,14 +1849,14 @@ const sweep: Record<string, string> = {
   "What your catalogs are showing right now.": "現在カタログに表示されている内容。",
   "What's hot right now": "今話題の作品",
   "What's new on the network": "ネットワークの新着",
-  "When playback starts, Harbor finds and loads a subtitle in one of these languages. The first available match wins, so put your main language first.":
+  "When playback starts, Havoc Cine finds and loads a subtitle in one of these languages. The first available match wins, so put your main language first.":
     "再生開始時に、HAVOC CINEがこの中のいずれかの言語の字幕を検索して読み込みます。最初に見つかったものが使われるため、メインの言語を先頭にしてください。",
   "When you open a profile": "プロフィールを開いたとき",
   "When you press Play": "「再生」を押したとき",
   "Where files live": "ファイルの保存先",
   "Where the bookmark sits on the poster.": "ポスター上のブックマークの位置。",
   "Where to find the key": "キーの確認場所",
-  "Whether Harbor reports playback to Simkl while you watch.":
+  "Whether Havoc Cine reports playback to Simkl while you watch.":
     "視聴中の再生状況をHAVOC CINEからSimklに送信するかどうか。",
   "Whether finishing an episode updates your AniList progress.":
     "エピソードを見終えたときにAniListの進捗を更新するかどうか。",
@@ -1873,7 +1873,7 @@ const sweep: Record<string, string> = {
   "Which line sits where while both are on screen.": "両方の行を表示するときの各行の位置。",
   "Which service names the track when you tap Identify song in the player.":
     "プレイヤーで「曲を特定」をタップしたときに、曲名を特定するサービス。",
-  "Which subtitle Harbor lands on when more than one is available.":
+  "Which subtitle Havoc Cine lands on when more than one is available.":
     "複数ある場合にHAVOC CINEが選択する字幕。",
   "Which subtitle languages, in order?": "字幕言語の優先順位は？",
   "While auto-sync is on": "自動同期がオンの間",
@@ -1900,7 +1900,7 @@ const sweep: Record<string, string> = {
   Yesterday: "昨日",
   "You are aboard.": "乗船しました。",
   "You are done.": "完了しました。",
-  "You are not signed in to a Harbor account, so nothing here can reach the TV.":
+  "You are not signed in to a Havoc Cine account, so nothing here can reach the TV.":
     "HAVOC CINEアカウントにログインしていないため、ここからTVへ送信できません。",
   "You are set up": "設定完了",
   "You have no lists yet.": "リストはまだありません。",
@@ -1910,8 +1910,8 @@ const sweep: Record<string, string> = {
     "「視聴を続ける」、ウォッチリスト、アドオンをこのテレビで利用できます。",
   "Your Continue Watching, your watchlist and your addons.":
     "「視聴を続ける」、ウォッチリスト、アドオン。",
-  "Your Harbor account": "HAVOC CINEアカウント",
-  "Your Harbor account is signed in on the TV.": "テレビでHAVOC CINEアカウントにサインインしています。",
+  "Your Havoc Cine account": "HAVOC CINEアカウント",
+  "Your Havoc Cine account is signed in on the TV.": "テレビでHAVOC CINEアカウントにサインインしています。",
   "Your Stremio password": "Stremioのパスワード",
   "Your TV could not use that. It may have been rejected on the TV's side.":
     "テレビで使用できませんでした。テレビ側で拒否された可能性があります。",
@@ -1985,7 +1985,7 @@ const sweep: Record<string, string> = {
   "{n} of {total} chosen": "{total}件中{n}件を選択",
   "{n} of {total} connected": "{total}件中{n}件に接続",
   "{n} on": "{n}件オン",
-  "{n} other Harbors": "ほかのHAVOC CINE {n}件",
+  "{n} other Havoc Cines": "ほかのHAVOC CINE {n}件",
   "{n} picks, refreshed daily": "おすすめ{n}件、毎日更新",
   "{n} recorded winners": "記録済みの受賞者{n}名",
   "{n} seeders": "シーダー{n}人",

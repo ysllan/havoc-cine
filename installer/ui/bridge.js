@@ -25,11 +25,11 @@ function taskbarError() {
 }
 
 export async function defaultInstallDir() {
-  if (!isNative()) return "C:\\Program Files\\Harbor";
+  if (!isNative()) return "C:\\Program Files\\Havoc Cine";
   try {
     return await T.core.invoke("default_install_dir");
   } catch {
-    return "C:\\Harbor";
+    return "C:\\Havoc Cine";
   }
 }
 
@@ -103,7 +103,7 @@ export async function installedFeatures(dest) {
 export async function launch(dest) {
   if (!isNative()) return;
   try {
-    await T.core.invoke("launch_harbor", { dest: dest });
+    await T.core.invoke("launch_havoc", { dest: dest });
   } catch {}
 }
 
@@ -128,7 +128,7 @@ export async function fetchChangelog() {
       if (!local.ok) throw new Error("changelog " + local.status);
       return await local.json();
     } catch {
-      const res = await fetch("https://harborcommunity.site/updates/versions-beta.json", {
+      const res = await fetch("https://havoc.gg/updates/versions-beta.json", {
         cache: "no-store",
       });
       if (!res.ok) throw new Error("changelog " + res.status);
@@ -144,7 +144,7 @@ export async function pickFolder(current) {
   try {
     const picked = await T.core.invoke("plugin:dialog|open", {
       options: {
-        title: "Choose where Harbor is installed",
+        title: "Choose where Havoc Cine is installed",
         directory: true,
         multiple: false,
         recursive: false,
@@ -167,15 +167,15 @@ export async function freeSpaceAt(path) {
   }
 }
 
-/** Read Harbor's existing UI language without changing the installed app's settings. */
-export async function installedHarborLanguage() {
-  // Browser preview cannot read Harbor's on-disk settings. A URL parameter
+/** Read Havoc Cine's existing UI language without changing the installed app's settings. */
+export async function installedHavocLanguage() {
+  // Browser preview cannot read Havoc Cine's on-disk settings. A URL parameter
   // simulates a previously selected language without changing real settings.
   if (!isNative()) {
     return new URLSearchParams(window.location.search).get("installedLang");
   }
   try {
-    const code = await T.core.invoke("installed_harbor_language");
+    const code = await T.core.invoke("installed_havoc_language");
     return typeof code === "string" ? code : null;
   } catch {
     return null;
@@ -209,10 +209,10 @@ export async function saveLicense() {
   }
 }
 
-export async function harborVersion() {
+export async function havocVersion() {
   if (!isNative()) return null;
   try {
-    return await T.core.invoke("harbor_version");
+    return await T.core.invoke("havoc_version");
   } catch {
     return null;
   }
@@ -230,7 +230,7 @@ export async function isUninstallMode() {
 export async function uninstallFacts() {
   if (!isNative()) {
     return {
-      dest: String.raw`C:\Users\you\AppData\Local\Harbor`,
+      dest: String.raw`C:\Users\you\AppData\Local\Havoc Cine`,
       version: "0.9.121",
       program_bytes: 873725952,
       data_bytes: 506855424,
@@ -251,10 +251,10 @@ export async function runUninstall(options) {
 
   if (!isNative()) {
     const fake = [
-      [4, "Closing Harbor"],
+      [4, "Closing Havoc Cine"],
       [22, "Removing shortcuts"],
       [34, "Removing the registry entry"],
-      [58, "Removing harbor.exe"],
+      [58, "Removing havoc.exe"],
       [72, "Removing libmpv-2.dll"],
       [88, "Removing mpv.exe"],
       [100, "Done"],
@@ -313,7 +313,7 @@ export async function installFacts() {
   if (!isNative()) {
     return {
       components: [
-        { key: "harbor", bytes: 113868800 },
+        { key: "havoc", bytes: 113868800 },
         { key: "mpv", bytes: 239075328 },
         { key: "ffmpeg", bytes: 202776576 },
         { key: "ytdlp", bytes: 18454528 },
@@ -327,7 +327,7 @@ export async function installFacts() {
       webview2_present: true,
       webview2_bytes: 136000000,
       free_bytes: 334963998720,
-      dest: String.raw`C:\Users\you\AppData\Local\Harbor`,
+      dest: String.raw`C:\Users\you\AppData\Local\Havoc Cine`,
       version: "0.9.121",
     };
   }

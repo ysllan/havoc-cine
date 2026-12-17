@@ -19,24 +19,24 @@ const VIEWS: Array<{ id: View; label: string; Icon: IconCmp }> = [
 ];
 
 const SWITCHER_CSS = `
-.harbor-vs-panel {
+.havoc-vs-panel {
   transform-origin: top right;
-  animation: harbor-vs-open 220ms var(--ease-out) both;
+  animation: havoc-vs-open 220ms var(--ease-out) both;
 }
-@keyframes harbor-vs-open {
+@keyframes havoc-vs-open {
   0% { opacity: 0; transform: scale(0.94) translateY(-8px); }
   100% { opacity: 1; transform: scale(1) translateY(0); }
 }
-.harbor-vs-row {
-  animation: harbor-vs-row 260ms var(--ease-out) both;
+.havoc-vs-row {
+  animation: havoc-vs-row 260ms var(--ease-out) both;
 }
-@keyframes harbor-vs-row {
+@keyframes havoc-vs-row {
   0% { opacity: 0; transform: translateY(-5px); }
   100% { opacity: 1; transform: translateY(0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .harbor-vs-panel,
-  .harbor-vs-row {
+  .havoc-vs-panel,
+  .havoc-vs-row {
     animation: none;
   }
 }
@@ -92,7 +92,7 @@ export function MobileViewSwitcher({
         <div
           role="menu"
           aria-label={t("Sections")}
-          className="harbor-vs-panel absolute right-0 top-[calc(100%+8px)] flex w-[186px] flex-col gap-0.5 rounded-[18px] border border-edge-soft/60 bg-elevated/95 p-1.5 shadow-[0_20px_46px_-16px_rgba(0,0,0,0.62)] backdrop-blur-xl"
+          className="havoc-vs-panel absolute right-0 top-[calc(100%+8px)] flex w-[186px] flex-col gap-0.5 rounded-[18px] border border-edge-soft/60 bg-elevated/95 p-1.5 shadow-[0_20px_46px_-16px_rgba(0,0,0,0.62)] backdrop-blur-xl"
         >
           {views.map((v, i) => {
             const on = v.id === view;
@@ -105,7 +105,7 @@ export function MobileViewSwitcher({
                 aria-current={on ? "true" : undefined}
                 onClick={() => pick(v.id)}
                 style={{ animationDelay: `${i * 26}ms` }}
-                className={`harbor-vs-row flex h-12 items-center gap-3 rounded-[13px] px-3 text-start transition-colors active:bg-raised/70 ${
+                className={`havoc-vs-row flex h-12 items-center gap-3 rounded-[13px] px-3 text-start transition-colors active:bg-raised/70 ${
                   on ? "bg-raised/55" : ""
                 }`}
               >

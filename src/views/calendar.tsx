@@ -70,7 +70,7 @@ export function CalendarView({
   const [dayModal, setDayModal] = useState<string | null>(null);
   const [configOpen, setConfigOpen] = useState(() => {
     try {
-      return localStorage.getItem("harbor.calendar.filtersOpen") !== "0";
+      return localStorage.getItem("havoc.calendar.filtersOpen") !== "0";
     } catch {
       return true;
     }
@@ -82,7 +82,7 @@ export function CalendarView({
 
   useEffect(() => {
     try {
-      localStorage.setItem("harbor.calendar.filtersOpen", configOpen ? "1" : "0");
+      localStorage.setItem("havoc.calendar.filtersOpen", configOpen ? "1" : "0");
     } catch {
       /* noop */
     }

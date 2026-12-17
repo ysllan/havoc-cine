@@ -103,11 +103,11 @@ function fixture() {
 
 test("saved official relay URLs migrate while custom relays and disabled settings stay intact", () => {
   const f = fixture();
-  for (const old of ["wss://pub.harbor.site", "https://pub.harbor.site/", "pub.harbor.site"]) {
-    f.data.set("harbor.settings", f.complete({ togetherRelayUrl: old }));
+  for (const old of ["wss://pub.havoc.site", "https://pub.havoc.site/", "pub.havoc.site"]) {
+    f.data.set("havoc.settings", f.complete({ togetherRelayUrl: old }));
     assert.equal(
       f.settings.loadStoredSettings().togetherRelayUrl,
-      relayVersion.HARBOR_PUBLIC_RELAY,
+      relayVersion.HAVOC_PUBLIC_RELAY,
     );
   }
   for (const relay of [
@@ -115,7 +115,7 @@ test("saved official relay URLs migrate while custom relays and disabled setting
     "wss://custom.example.test/base",
     "wss://pub.harborcommunity.site.example.test",
   ]) {
-    f.data.set("harbor.settings", f.complete({ togetherRelayUrl: relay }));
+    f.data.set("havoc.settings", f.complete({ togetherRelayUrl: relay }));
     assert.equal(f.settings.loadStoredSettings().togetherRelayUrl, relay);
   }
 });
@@ -123,10 +123,10 @@ test("saved official relay URLs migrate while custom relays and disabled setting
 test("stored local subtitle folders preserve exact paths and reject non-string values", () => {
   const f = fixture();
   const folder = "/media/أفلام/字幕 ";
-  f.data.set("harbor.settings", f.complete({ localSubtitleFolder: folder }));
+  f.data.set("havoc.settings", f.complete({ localSubtitleFolder: folder }));
   assert.equal(f.settings.loadStoredSettings().localSubtitleFolder, folder);
   for (const value of [undefined, null, 100, ["folder"]]) {
-    f.data.set("harbor.settings", f.complete({ localSubtitleFolder: value }));
+    f.data.set("havoc.settings", f.complete({ localSubtitleFolder: value }));
     assert.equal(f.settings.loadStoredSettings().localSubtitleFolder, "");
   }
 });
@@ -134,18 +134,18 @@ test("stored local subtitle folders preserve exact paths and reject non-string v
 test("stored local subtitle pop-up positions preserve supported values and default to top", () => {
   const f = fixture();
   for (const value of ["center", "top", "top-left", "top-right"]) {
-    f.data.set("harbor.settings", f.complete({ localSubtitleToastPosition: value }));
+    f.data.set("havoc.settings", f.complete({ localSubtitleToastPosition: value }));
     assert.equal(f.settings.loadStoredSettings().localSubtitleToastPosition, value);
   }
   for (const value of [undefined, null, 10, "bottom-left"]) {
-    f.data.set("harbor.settings", f.complete({ localSubtitleToastPosition: value }));
+    f.data.set("havoc.settings", f.complete({ localSubtitleToastPosition: value }));
     assert.equal(f.settings.loadStoredSettings().localSubtitleToastPosition, "top");
   }
 });
 
 test("unchanged self-contained settings and image priorities reuse their cached values", () => {
   const f = fixture();
-  f.data.set("harbor.settings", f.complete({ tmdbImageLangs: ["Arabic", "Original", "English"] }));
+  f.data.set("havoc.settings", f.complete({ tmdbImageLangs: ["Arabic", "Original", "English"] }));
   assert.ok(f.settings.loadStoredSettings() === f.settings.loadStoredSettings());
   assert.ok(f.images.imageLangPriority() === f.images.imageLangPriority());
   assert.deepEqual(f.images.imageLangPriority(), ["ar", null, "en"]);
@@ -155,32 +155,32 @@ test("unchanged self-contained settings and image priorities reuse their cached 
 test("changed settings, profile keys, removal, and invalid JSON invalidate cached values", () => {
   const f = fixture();
   const raw = f.complete({ tmdbImageLangs: ["Arabic"] });
-  f.data.set("harbor.settings.one", raw);
-  f.data.set("harbor.settings.two", raw);
-  const one = f.settings.loadStoredSettings("harbor.settings.one");
-  const two = f.settings.loadStoredSettings("harbor.settings.two");
+  f.data.set("havoc.settings.one", raw);
+  f.data.set("havoc.settings.two", raw);
+  const one = f.settings.loadStoredSettings("havoc.settings.one");
+  const two = f.settings.loadStoredSettings("havoc.settings.two");
   assert.notEqual(one, two);
-  f.data.set("harbor.settings", raw);
+  f.data.set("havoc.settings", raw);
   const priority = f.images.imageLangPriority();
-  f.data.set("harbor.settings", f.complete({ tmdbImageLangs: ["Japanese", "Original"] }));
+  f.data.set("havoc.settings", f.complete({ tmdbImageLangs: ["Japanese", "Original"] }));
   assert.deepEqual(f.images.imageLangPriority(), ["ja", null]);
   assert.notEqual(f.images.imageLangPriority(), priority);
-  f.data.delete("harbor.settings");
+  f.data.delete("havoc.settings");
   assert.deepEqual(f.images.imageLangPriority(), ["en", null]);
-  f.data.set("harbor.settings", "invalid fixture JSON");
+  f.data.set("havoc.settings", "invalid fixture JSON");
   assert.deepEqual(f.images.imageLangPriority(), ["en", null]);
-  f.data.set("harbor.settings", raw);
+  f.data.set("havoc.settings", raw);
   assert.deepEqual(f.images.imageLangPriority(), ["ar"]);
 });
 
 test("uncached legacy seek defaults remain live when their separate values change", () => {
   const f = fixture();
   for (const raw of [null, JSON.stringify({ _playlistsTabV1: true })]) {
-    if (raw == null) f.data.delete("harbor.settings");
-    else f.data.set("harbor.settings", raw);
-    f.data.set("harbor.seek-step.back", "5");
+    if (raw == null) f.data.delete("havoc.settings");
+    else f.data.set("havoc.settings", raw);
+    f.data.set("havoc.seek-step.back", "5");
     assert.equal(f.settings.loadStoredSettings().seekBackStepSec, 5);
-    f.data.set("harbor.seek-step.back", "30");
+    f.data.set("havoc.seek-step.back", "30");
     assert.equal(f.settings.loadStoredSettings().seekBackStepSec, 30);
   }
 });
@@ -188,7 +188,7 @@ test("uncached legacy seek defaults remain live when their separate values chang
 test("one malformed language or webhook entry keeps the rest of the saved settings", () => {
   const f = fixture();
   f.data.set(
-    "harbor.settings",
+    "havoc.settings",
     f.complete({
       seekForwardStepSec: 15,
       preferredSubLangs: ["en", null, 7, "el"],
@@ -204,17 +204,17 @@ test("one malformed language or webhook entry keeps the rest of the saved settin
     loaded.webhookRules.map((rule) => [rule.id, rule.channels]),
     [["kept", { discord: true, telegram: false, desktop: false }]],
   );
-  f.data.set("harbor.settings", f.complete({ seekForwardStepSec: 15, preferredSubLangs: "en" }));
+  f.data.set("havoc.settings", f.complete({ seekForwardStepSec: 15, preferredSubLangs: "en" }));
   assert.equal(f.settings.loadStoredSettings().seekForwardStepSec, 15);
 });
 
 test("unfinished playlist migration rechecks current lists and retries failed adoption", () => {
   const f = fixture();
-  f.data.set("harbor.settings", JSON.stringify({ showPlaylistsTab: false }));
+  f.data.set("havoc.settings", JSON.stringify({ showPlaylistsTab: false }));
   assert.equal(f.settings.loadStoredSettings().showPlaylistsTab, false);
   f.setPlaylists([{ kind: "m3u" }]);
   assert.equal(f.settings.loadStoredSettings().showPlaylistsTab, true);
-  f.data.set("harbor.settings", f.complete({ iptvPlaylists: [{ id: "fixture" }] }));
+  f.data.set("havoc.settings", f.complete({ iptvPlaylists: [{ id: "fixture" }] }));
   assert.equal(f.settings.loadStoredSettings().iptvPlaylists.length, 1);
   f.permitAdoption();
   assert.equal(f.settings.loadStoredSettings().iptvPlaylists.length, 0);
@@ -224,15 +224,15 @@ test("unfinished playlist migration rechecks current lists and retries failed ad
 test("image-language defaults, deduplication, and localization policy remain intact", () => {
   const f = fixture();
   f.data.set(
-    "harbor.settings",
+    "havoc.settings",
     f.complete({ tmdbImageLangs: ["Original", "Arabic", "ar", "Original"] }),
   );
   assert.deepEqual(f.images.imageLangPriority(), [null, "ar"]);
   assert.equal(f.images.imageLangParam("ja"), "ja,null,ar");
   assert.equal(f.images.shouldLocalizePosters(), true);
-  f.data.set("harbor.settings", f.complete({ tmdbImageLangs: [], tmdbLanguage: "ar-SA" }));
+  f.data.set("havoc.settings", f.complete({ tmdbImageLangs: [], tmdbLanguage: "ar-SA" }));
   assert.deepEqual(f.images.imageLangPriority(), ["en", null]);
   assert.equal(f.images.shouldLocalizePosters(), true);
-  f.data.set("harbor.settings", f.complete({ tmdbImageLangs: ["English"], tmdbLanguage: "en-US" }));
+  f.data.set("havoc.settings", f.complete({ tmdbImageLangs: ["English"], tmdbLanguage: "en-US" }));
   assert.equal(f.images.shouldLocalizePosters(), false);
 });

@@ -5,7 +5,7 @@ import { animeArtworkKind } from "@/lib/providers/anime-format";
 import { staticHeroArt } from "@/lib/providers/anime-hero-art-static";
 import { imageLangParam } from "@/lib/providers/tmdb/tmdb-image-lang";
 
-const CACHE_KEY = "harbor.anime.herologos.v7";
+const CACHE_KEY = "havoc.anime.herologos.v7";
 const POS_TTL = 30 * 24 * 60 * 60 * 1000;
 const NEG_TTL = 24 * 60 * 60 * 1000;
 const CAP = 300;

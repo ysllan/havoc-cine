@@ -519,7 +519,7 @@ const music: Record<string, string> = {
   "music.transport.repeatAll": "전체 반복",
   "music.transport.repeat": "반복",
   "music.footer.connections": "연결",
-  "music.footer.harbor": "HAVOC CINE",
+  "music.footer.havoc": "HAVOC CINE",
   "music.footer.setup": "설정",
   "music.hero.resumeAt": "{source}의 {artist}, {time}에서 일시정지",
   "music.hero.pausedAt": "{time}에서 일시정지",

@@ -88,13 +88,13 @@ const manga: Record<string, string> = {
     "Для ссылки или изображения обычно нужен атрибут:",
   "For an AI agent": "Для ИИ-агента",
   Go: "Перейти",
-  "Harbor does not host any manga or any sources. Connect your own server or open a folder you already have, and mix as many as you like.":
+  "Havoc Cine does not host any manga or any sources. Connect your own server or open a folder you already have, and mix as many as you like.":
     "HAVOC CINE не размещает ни мангу, ни источники. Подключите свой сервер или откройте уже имеющуюся папку и совмещайте сколько угодно источников.",
-  "Harbor logs into nothing and bypasses no password, paywall, or access control, and must not be used to attempt it. Point it only at content you are legally allowed to read, and never at official or licensed publisher sites. You alone are responsible for what you connect and for following copyright and each site's terms. Harbor bundles and endorses no sites.":
+  "Havoc Cine logs into nothing and bypasses no password, paywall, or access control, and must not be used to attempt it. Point it only at content you are legally allowed to read, and never at official or licensed publisher sites. You alone are responsible for what you connect and for following copyright and each site's terms. Havoc Cine bundles and endorses no sites.":
     "HAVOC CINE никуда не входит и не обходит пароли, платный доступ или ограничения доступа, и не должен использоваться для таких попыток. Указывайте только на материалы, которые вы вправе читать, и никогда на официальные или лицензированные сайты издателей. Вы сами отвечаете за то, что подключаете, и за соблюдение авторских прав и условий каждого сайта. HAVOC CINE не включает в поставку и не одобряет никакие сайты.",
-  "Harbor ships no manga sources and hosts nothing. Extensions come from repositories other people maintain. Paste a repository URL below to browse its plugins, then install the ones you want. Every plugin runs sandboxed in an isolated worker with no access to your files, accounts, or the rest of the app.":
+  "Havoc Cine ships no manga sources and hosts nothing. Extensions come from repositories other people maintain. Paste a repository URL below to browse its plugins, then install the ones you want. Every plugin runs sandboxed in an isolated worker with no access to your files, accounts, or the rest of the app.":
     "HAVOC CINE не поставляет источники манги и ничего не размещает. Расширения берутся из репозиториев, которые ведут другие люди. Вставьте ниже URL репозитория, чтобы просмотреть его плагины, и установите нужные. Каждый плагин работает в песочнице, в изолированном воркере, без доступа к вашим файлам, аккаунтам и остальной части приложения.",
-  "Harbor ships the engine, not the sites. You write a short JSON config that describes a site with CSS selectors, and Harbor reads the site with them. Nothing is bundled: point it only at sites you have the right to read.":
+  "Havoc Cine ships the engine, not the sites. You write a short JSON config that describes a site with CSS selectors, and Havoc Cine reads the site with them. Nothing is bundled: point it only at sites you have the right to read.":
     "HAVOC CINE поставляет движок, а не сайты. Вы пишете короткий JSON-конфиг, описывающий сайт через CSS-селекторы, и HAVOC CINE читает сайт по ним. Ничего не встроено: указывайте только на сайты, которые вы вправе читать.",
   "Hide help": "Скрыть справку",
   "Host it with a repo.json": "Разместите его вместе с repo.json",
@@ -145,7 +145,7 @@ const manga: Record<string, string> = {
   "Oldest first": "Сначала старые",
   "One Piece, Naruto and more worlds": "One Piece, Naruto и другие миры",
   Oneshot: "Ваншот",
-  "Only add repositories you trust. Harbor cannot vouch for third-party plugins.":
+  "Only add repositories you trust. Havoc Cine cannot vouch for third-party plugins.":
     "Добавляйте только те репозитории, которым доверяете. HAVOC CINE не ручается за сторонние плагины.",
   "Only sites you have the right to read.": "Только сайты, которые вы вправе читать.",
   "Open manga details": "Открыть описание манги",
@@ -168,13 +168,13 @@ const manga: Record<string, string> = {
   "Pick up the manga at {label}.": "Продолжить мангу с {label}.",
   "Pick up the manga where the anime ends.":
     "Продолжить мангу с того места, где заканчивается аниме.",
-  "Plugins run sandboxed in an isolated worker with no access to your files, accounts, or the rest of Harbor. What a plugin scrapes is between you and the site it targets. Only install plugins from repositories you trust.":
-    "Плагины работают в песочнице, в изолированном воркере, без доступа к вашим файлам, аккаунтам и остальной части Harbor. То, что плагин собирает с сайта, остаётся между вами и этим сайтом. Устанавливайте плагины только из репозиториев, которым доверяете.",
-  "Point Harbor's built-in scraper at any HTML site with a config":
+  "Plugins run sandboxed in an isolated worker with no access to your files, accounts, or the rest of Havoc Cine. What a plugin scrapes is between you and the site it targets. Only install plugins from repositories you trust.":
+    "Плагины работают в песочнице, в изолированном воркере, без доступа к вашим файлам, аккаунтам и остальной части Havoc Cine. То, что плагин собирает с сайта, остаётся между вами и этим сайтом. Устанавливайте плагины только из репозиториев, которым доверяете.",
+  "Point Havoc Cine's built-in scraper at any HTML site with a config":
     "Направьте встроенный парсер HAVOC CINE на любой HTML-сайт с помощью конфига",
   "Point Local folder at CBZ files or folders of images you already own.":
     "Укажите в «Локальной папке» файлы CBZ или папки с изображениями, которые у вас уже есть.",
-  "Prefer a server? Run every source through your own Suwayomi and point Harbor at it":
+  "Prefer a server? Run every source through your own Suwayomi and point Havoc Cine at it":
     "Предпочитаете сервер? Пропускайте все источники через свой Suwayomi и подключите к нему HAVOC CINE",
   "Previous chapter": "Предыдущая глава",
   "Previous page": "Предыдущая страница",
@@ -184,8 +184,8 @@ const manga: Record<string, string> = {
     "Разместите файл плагина и манифест repo.json на любом статическом HTTPS-хостинге: GitHub Pages, raw gist, объектное хранилище, свой сервер.",
   "Rank #{n} this year": "Место #{n} в этом году",
   "Rank on MangaUpdates": "Место в рейтинге MangaUpdates",
-  "Reach the network with harbor.http(url, opts) and parse HTML with harbor.parseHtml(html). There is no fetch, DOM, or storage in the sandbox.":
-    "Обращайтесь к сети через harbor.http(url, opts) и разбирайте HTML через harbor.parseHtml(html). В песочнице нет fetch, DOM и хранилища.",
+  "Reach the network with havoc.http(url, opts) and parse HTML with havoc.parseHtml(html). There is no fetch, DOM, or storage in the sandbox.":
+    "Обращайтесь к сети через havoc.http(url, opts) и разбирайте HTML через havoc.parseHtml(html). В песочнице нет fetch, DOM и хранилища.",
   "Read Now": "Читать сейчас",
   "Read latest": "Читать последнюю главу",
   "Read {label}": "Читать {label}",
@@ -264,7 +264,7 @@ const manga: Record<string, string> = {
   "Use default": "По умолчанию",
   "Use the download arrow next to any chapter to save it for reading offline.":
     "Нажмите стрелку загрузки рядом с главой, чтобы сохранить её для чтения офлайн.",
-  "Use the harbor bridge": "Использовать мост harbor",
+  "Use the havoc bridge": "Использовать мост havoc",
   "Watch the anime": "Смотреть аниме",
   "We review every source. Yours will be reviewed and approved shortly if it checks out.":
     "Мы проверяем каждый источник. Ваш скоро рассмотрят и одобрят, если всё в порядке.",
@@ -273,7 +273,7 @@ const manga: Record<string, string> = {
   "Write a scraper for any site, host it, and install it like any other plugin":
     "Напишите парсер для любого сайта, разместите его и установите как обычный плагин",
   "Write one JavaScript file": "Напишите один файл JavaScript",
-  "You are solely responsible for what you connect and for complying with copyright and each site's terms. Harbor bundles and endorses no sites; it only runs the config you supply.":
+  "You are solely responsible for what you connect and for complying with copyright and each site's terms. Havoc Cine bundles and endorses no sites; it only runs the config you supply.":
     "Вы несёте полную ответственность за то, что подключаете, и за соблюдение авторских прав и правил каждого сайта. HAVOC CINE не поставляет и не рекомендует никакие сайты; он лишь выполняет предоставленную вами конфигурацию.",
   "You have reached the latest chapter available.": "Это последняя доступная глава.",
   "Your AniList": "Ваш AniList",
@@ -300,7 +300,7 @@ const manga: Record<string, string> = {
   "is a page number. Add": "– номер страницы. Добавьте",
   "is a regex for the part to change": "– регулярное выражение для заменяемой части",
   "is each chapter row": "– строка каждой главы",
-  "is how many items to skip, starting at 0. Harbor auto-detects the site's page size and walks it for you, so you never set a page size. Use this when the URL counts items.":
+  "is how many items to skip, starting at 0. Havoc Cine auto-detects the site's page size and walks it for you, so you never set a page size. Use this when the URL counts items.":
     "– сколько элементов пропустить, начиная с 0. HAVOC CINE сам определяет размер страницы сайта и листает её за вас, поэтому размер страницы задавать не нужно. Используйте, если URL считает элементы.",
   "is the box around one manga; inside it": "– контейнер вокруг одной манги; внутри него",
   "is the manga URL": "– URL манги",

@@ -44,7 +44,7 @@ function harness(snapshot: unknown) {
       currentAuthor: () => ({ handle: identity.handle }),
     },
     "@/lib/active-profile-id": { activeProfileId: () => identity.profile },
-    "@/lib/config/endpoints": { HARBOR_API_BASE: "https://fixture.invalid" },
+    "@/lib/config/endpoints": { HAVOC_API_BASE: "https://fixture.invalid" },
     "@/lib/providers/favorites-types": { searchFavorites: unused },
     "@/lib/profile-favorite-actions": favoritePolicy,
     "@/lib/safe-fetch": {

@@ -230,7 +230,7 @@ export function isAdultText(...fields: Array<string | undefined | null>): boolea
 
 export function adultContentHidden(): boolean {
   try {
-    const raw = localStorage.getItem("harbor.settings");
+    const raw = localStorage.getItem("havoc.settings");
     if (!raw) return true;
     const parsed = JSON.parse(raw) as { hideContent?: { adult?: boolean } };
     return parsed.hideContent?.adult !== false;

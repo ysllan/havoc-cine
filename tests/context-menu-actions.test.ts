@@ -177,7 +177,7 @@ test("membership rows save independently, stay open, and report only their own f
       document.querySelector<HTMLButtonElement>(`[data-context-action='${id}']`)!;
     assert.equal(row("A").getAttribute("role"), "menuitemcheckbox");
     assert.equal(row("A").getAttribute("aria-checked"), "false");
-    const panel = row("A").closest("[data-harbor-menu-panel]");
+    const panel = row("A").closest("[data-havoc-menu-panel]");
     await h.click(row("A"));
     await h.click(row("A"));
     await h.click(row("B"));
@@ -198,7 +198,7 @@ test("membership rows save independently, stay open, and report only their own f
       "Destination B could not be saved",
     );
     assert.equal(
-      row("A").closest("[data-harbor-menu-panel]"),
+      row("A").closest("[data-havoc-menu-panel]"),
       panel,
       "membership updates retain the submenu DOM",
     );
@@ -379,10 +379,10 @@ test("closing a pending menu does not let its completion dismiss a replacement m
     await act(() => h.root.render(render("old")));
     await h.click(document.querySelector("[data-context-action='copy:late-result']")!);
     await act(() => h.root.render(render("new")));
-    const newPanel = document.querySelector("[data-harbor-menu-panel]");
+    const newPanel = document.querySelector("[data-havoc-menu-panel]");
     await act(async () => finish!());
     assert.equal(closes, 0);
-    assert.equal(document.querySelector("[data-harbor-menu-panel]"), newPanel);
+    assert.equal(document.querySelector("[data-havoc-menu-panel]"), newPanel);
     assert.equal(
       document.querySelector("[data-action-phase='success']"),
       null,

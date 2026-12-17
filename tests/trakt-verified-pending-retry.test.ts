@@ -8,7 +8,7 @@ import {
   flushPendingStops,
 } from "../src/lib/trakt/pending-sync.ts";
 test("verified anime completion retains its exact target when queued and retried", async () => {
-  localStorage.removeItem("harbor.trakt.pendingstops.v1.default");
+  localStorage.removeItem("havoc.trakt.pendingstops.v1.default");
   const verifiedTarget = {
     kind: "episode",
     show: { ids: { tvdb: 262954 } },
@@ -33,7 +33,7 @@ test("verified anime completion retains its exact target when queued and retried
 });
 
 test("movie completion is durable before network acknowledgement and does not replay while live", async () => {
-  localStorage.removeItem("harbor.trakt.pendingstops.v1.default");
+  localStorage.removeItem("havoc.trakt.pendingstops.v1.default");
   const settle = beginPendingStop("tt1234567", undefined, 100);
   assert.equal(listPendingStops().length, 1);
   let calls = 0;
@@ -53,7 +53,7 @@ test("movie completion is durable before network acknowledgement and does not re
 });
 
 test("an older acknowledgement does not delete a newer pending completion", async () => {
-  localStorage.removeItem("harbor.trakt.pendingstops.v1.default");
+  localStorage.removeItem("havoc.trakt.pendingstops.v1.default");
   const older = beginPendingStop("tt1234567", { season: 1, episode: 2 }, 100);
   const newer = beginPendingStop("tt1234567", { season: 1, episode: 2 }, 100);
   older("recorded");

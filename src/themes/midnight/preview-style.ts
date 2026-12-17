@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
  * the tiles beside it instead of inside the row: it keeps the poster's own bottom edge, asks
  * nothing of the row, and so nothing in it can move under the hand.
  *
- * Harbor's settings store lives outside this theme, and the theme must stay removable without
+ * Havoc Cine's settings store lives outside this theme, and the theme must stay removable without
  * a trace, so the choice is kept locally and offered from the theme's own account menu.
  */
 export type MidnightPreviewShape = "card" | "panel" | "front";

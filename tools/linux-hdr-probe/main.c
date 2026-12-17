@@ -90,7 +90,7 @@ static void fullscreen_clicked(GtkButton *button, gpointer data) {
 static void close_clicked(GtkButton *button, gpointer data) {
     (void)button; (void)data; gtk_main_quit();
 }
-/* Test the actual GTK3/WebKitGTK overlay used by Harbor, not just a native
+/* Test the actual GTK3/WebKitGTK overlay used by Havoc Cine, not just a native
  * control bar. The document is entirely local with a closed command set. */
 static void web_command(WebKitUserContentManager *manager, WebKitJavascriptResult *result,
                         gpointer data) {
@@ -115,15 +115,15 @@ static GtkWidget *webkit_controls(Probe *p) {
         "gap:8px;padding:12px;background:#222b;border-radius:10px}"
         "button{font:inherit;color:white;background:#333;border:1px solid #888;border-radius:6px;"
         "padding:10px 16px;cursor:pointer}button:focus-visible{outline:2px solid white}</style>"
-        "</head><body><header>Harbor HDR probe — SDR WebKit overlay</header>"
+        "</head><body><header>Havoc Cine HDR probe — SDR WebKit overlay</header>"
         "<footer><button data-c='pause'>Play / pause</button>"
         "<button data-c='fullscreen'>Fullscreen</button>"
         "<button data-c='close'>Close</button></footer>"
         "<script>document.querySelectorAll('button').forEach(b=>b.addEventListener('click',"
-        "()=>window.webkit.messageHandlers.harborProbe.postMessage(b.dataset.c)))</script></body></html>";
+        "()=>window.webkit.messageHandlers.havocProbe.postMessage(b.dataset.c)))</script></body></html>";
     WebKitUserContentManager *manager = webkit_user_content_manager_new();
-    g_signal_connect(manager, "script-message-received::harborProbe", G_CALLBACK(web_command), p);
-    if (!webkit_user_content_manager_register_script_message_handler(manager, "harborProbe")) {
+    g_signal_connect(manager, "script-message-received::havocProbe", G_CALLBACK(web_command), p);
+    if (!webkit_user_content_manager_register_script_message_handler(manager, "havocProbe")) {
         g_object_unref(manager);
         fail(p, "Cannot register local WebKit test control bridge.");
         return NULL;
@@ -183,7 +183,7 @@ static void cleanup(Probe *p) {
 int main(int argc, char **argv) {
     bool native_controls = argc == 3 && !strcmp(argv[1], "--gtk-controls");
     if ((argc != 2 && !native_controls) || !g_file_test(argv[argc - 1], G_FILE_TEST_IS_REGULAR)) {
-        fprintf(stderr, "Usage: harbor-linux-hdr-probe [--gtk-controls] LOCAL_VIDEO_FILE\n");
+        fprintf(stderr, "Usage: havoc-linux-hdr-probe [--gtk-controls] LOCAL_VIDEO_FILE\n");
         return 2;
     }
     const char *path = argv[argc - 1];
@@ -196,7 +196,7 @@ int main(int argc, char **argv) {
     }
     Probe p = { .egl = EGL_NO_DISPLAY, .context = EGL_NO_CONTEXT, .target = EGL_NO_SURFACE };
     p.window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-    gtk_window_set_title(GTK_WINDOW(p.window), "Harbor embedded HDR prototype");
+    gtk_window_set_title(GTK_WINDOW(p.window), "Havoc Cine embedded HDR prototype");
     gtk_window_set_default_size(GTK_WINDOW(p.window), 960, 540);
     gtk_window_set_decorated(GTK_WINDOW(p.window), FALSE);
     GdkVisual *visual = gdk_screen_get_rgba_visual(gtk_widget_get_screen(p.window));

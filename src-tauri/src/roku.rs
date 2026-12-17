@@ -10,7 +10,7 @@ HOST: 239.255.255.250:1900\r\n\
 MAN: \"ssdp:discover\"\r\n\
 MX: 2\r\n\
 ST: roku:ecp\r\n\
-USER-AGENT: Harbor/1.0\r\n\r\n";
+USER-AGENT: Havoc Cine/1.0\r\n\r\n";
 
 const MEDIA_ASSISTANT_CHANNEL: &str = "782875";
 
@@ -34,7 +34,7 @@ pub async fn discover(timeout_ms: u64) -> Vec<RokuDevice> {
             continue;
         }
         if !ecp_url_uses_roku_port(&location) {
-            eprintln!("[harbor::roku] dropping non-8060 candidate: {}", location);
+            eprintln!("[havoc::roku] dropping non-8060 candidate: {}", location);
             continue;
         }
         match fetch_device_info(&location).await {
@@ -50,7 +50,7 @@ pub async fn discover(timeout_ms: u64) -> Vec<RokuDevice> {
             }
             Err(e) => {
                 eprintln!(
-                    "[harbor::roku] device-info probe failed for {}: {}",
+                    "[havoc::roku] device-info probe failed for {}: {}",
                     location, e
                 );
                 out.push(RokuDevice {
@@ -235,11 +235,11 @@ pub async fn load(
     start_time_sec: Option<f64>,
 ) -> Result<(), String> {
     let format = guess_format(&url, content_type.as_deref());
-    let title_str = title.unwrap_or_else(|| "Harbor".into());
+    let title_str = title.unwrap_or_else(|| "Havoc Cine".into());
     let channel_id = match locate_media_player_channel(&ecp_base).await {
         Ok(id) => id,
         Err(e) => {
-            eprintln!("[harbor::roku] no Media Assistant channel: {}", e);
+            eprintln!("[havoc::roku] no Media Assistant channel: {}", e);
             return Err(e);
         }
     };
@@ -256,7 +256,7 @@ pub async fn load(
         launch.push_str(&format!("&startMS={}", (s * 1000.0) as u64));
     }
     eprintln!(
-        "[harbor::roku] launch URL (channel={}): {}",
+        "[havoc::roku] launch URL (channel={}): {}",
         channel_id, launch
     );
     let client = reqwest::Client::builder()
@@ -273,7 +273,7 @@ pub async fn load(
     let status = resp.status();
     let body = resp.text().await.unwrap_or_default();
     eprintln!(
-        "[harbor::roku] launch response: {} body={}",
+        "[havoc::roku] launch response: {} body={}",
         status,
         body.chars().take(200).collect::<String>()
     );
@@ -296,7 +296,7 @@ async fn locate_media_player_channel(ecp_base: &str) -> Result<String, String> {
         .map_err(|e| format!("query/apps: {e}"))?;
     let status = resp.status();
     if !status.is_success() {
-        eprintln!("[harbor::roku] query/apps blocked: {}", status);
+        eprintln!("[havoc::roku] query/apps blocked: {}", status);
         return Err(match status.as_u16() {
             401 | 403 => "ROKU_ECP_BLOCKED: this Roku rejected the request. Network access for mobile apps is disabled on this device.".to_string(),
             404 => "ROKU_ECP_NOT_FOUND: no Roku ECP service at this address (device may not be a Roku).".to_string(),
@@ -309,7 +309,7 @@ async fn locate_media_player_channel(ecp_base: &str) -> Result<String, String> {
         .map_err(|e| format!("query/apps body: {e}"))?;
     let apps = iter_apps(&xml);
     eprintln!(
-        "[harbor::roku] query/apps status={} parsed_apps={}",
+        "[havoc::roku] query/apps status={} parsed_apps={}",
         status,
         apps.len()
     );
@@ -317,14 +317,14 @@ async fn locate_media_player_channel(ecp_base: &str) -> Result<String, String> {
         let lower = name.to_lowercase();
         if lower.contains("media assistant") || id == MEDIA_ASSISTANT_CHANNEL {
             eprintln!(
-                "[harbor::roku] found Media Assistant channel id={} name={}",
+                "[havoc::roku] found Media Assistant channel id={} name={}",
                 id, name
             );
             return Ok(id.clone());
         }
     }
     eprintln!(
-        "[harbor::roku] installed channels: [{}]",
+        "[havoc::roku] installed channels: [{}]",
         apps.iter()
             .map(|(id, name)| format!("{}={:?}", id, name))
             .collect::<Vec<_>>()
@@ -334,12 +334,12 @@ async fn locate_media_player_channel(ecp_base: &str) -> Result<String, String> {
     match client.get(&probe).send().await {
         Ok(r) => {
             let st = r.status();
-            eprintln!("[harbor::roku] Media Assistant icon probe -> {}", st);
+            eprintln!("[havoc::roku] Media Assistant icon probe -> {}", st);
             if st.is_success() {
                 return Ok(MEDIA_ASSISTANT_CHANNEL.to_string());
             }
         }
-        Err(e) => eprintln!("[harbor::roku] Media Assistant icon probe error: {}", e),
+        Err(e) => eprintln!("[havoc::roku] Media Assistant icon probe error: {}", e),
     }
     Err("ROKU_MEDIA_ASSISTANT_MISSING: Media Assistant channel is not installed on this Roku. Casting to Roku requires the free Media Assistant channel from the Roku Channel Store (the built-in Roku Media Player no longer accepts third-party launches on OS 11.5+).".to_string())
 }
@@ -407,7 +407,7 @@ pub async fn stop(ecp_base: String) -> Result<(), String> {
 }
 
 pub async fn seek(_ecp_base: String, _sec: f64) -> Result<(), String> {
-    eprintln!("[harbor::roku] absolute-seek not implemented (ECP has no primitive on Media Assistant; re-launch with startMS is the documented path).");
+    eprintln!("[havoc::roku] absolute-seek not implemented (ECP has no primitive on Media Assistant; re-launch with startMS is the documented path).");
     Ok(())
 }
 

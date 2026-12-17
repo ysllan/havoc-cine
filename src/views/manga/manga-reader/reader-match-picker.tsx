@@ -196,7 +196,7 @@ export function ReaderMatchPicker({
             )}
           </div>
 
-          <div className="harbor-scroll min-h-0 flex-1 overflow-y-auto p-2">
+          <div className="havoc-scroll min-h-0 flex-1 overflow-y-auto p-2">
             <button
               type="button"
               disabled={linkingId != null}

@@ -47,7 +47,7 @@ function harness({ store: initial = {}, roster = ROSTER } = {}) {
   globalThis.localStorage = {
     length: 0,
     key: () => null,
-    getItem: (key) => (key === "harbor.profiles.v1" ? roster : null),
+    getItem: (key) => (key === "havoc.profiles.v1" ? roster : null),
     setItem: () => {},
     removeItem: () => {},
   };
@@ -77,7 +77,7 @@ function harness({ store: initial = {}, roster = ROSTER } = {}) {
       };
     }
     if (name === "./settings/secret-fields") {
-      return { SETTINGS_SECRETS_PREFIX: "harbor.settings-secrets.v1" };
+      return { SETTINGS_SECRETS_PREFIX: "havoc.settings-secrets.v1" };
     }
     throw new Error(`Unexpected import: ${name}`);
   };
@@ -98,21 +98,21 @@ test("session keys persist immediately instead of waiting for the debounce", asy
   const h = harness();
   try {
     await h.api.loadSecrets();
-    h.api.setSecret("harbor.trakt.session.v1", JSON.stringify({ refreshToken: "r" }));
+    h.api.setSecret("havoc.trakt.session.v1", JSON.stringify({ refreshToken: "r" }));
     await h.api.flushSecrets();
     assert.equal(h.timers.length, 0, "a session write must not wait for a timer");
     assert.ok(h.writes.length >= 1, "the session write landed without a timer");
-    assert.deepEqual(h.writes[0], { "harbor.trakt.session.v1": '{"refreshToken":"r"}' });
-    h.api.setSecret("harbor.simkl.session.v1", JSON.stringify({ accessToken: "a" }));
+    assert.deepEqual(h.writes[0], { "havoc.trakt.session.v1": '{"refreshToken":"r"}' });
+    h.api.setSecret("havoc.simkl.session.v1", JSON.stringify({ accessToken: "a" }));
     await h.api.flushSecrets();
     assert.deepEqual(h.writes[h.writes.length - 1], {
-      "harbor.trakt.session.v1": '{"refreshToken":"r"}',
-      "harbor.simkl.session.v1": '{"accessToken":"a"}',
+      "havoc.trakt.session.v1": '{"refreshToken":"r"}',
+      "havoc.simkl.session.v1": '{"accessToken":"a"}',
     });
-    h.api.setSecret("harbor.trakt.session.v1", null);
+    h.api.setSecret("havoc.trakt.session.v1", null);
     await h.api.flushSecrets();
     assert.deepEqual(h.writes[h.writes.length - 1], {
-      "harbor.simkl.session.v1": '{"accessToken":"a"}',
+      "havoc.simkl.session.v1": '{"accessToken":"a"}',
     });
   } finally {
     h.restore();
@@ -123,14 +123,14 @@ test("keys outside the session set still batch behind the debounce", async () =>
   const h = harness();
   try {
     await h.api.loadSecrets();
-    h.api.setSecret("harbor.theme.choice", "dark");
+    h.api.setSecret("havoc.theme.choice", "dark");
     await Promise.resolve();
     assert.equal(h.writes.length, 0, "a plain key waits for the debounce");
     assert.equal(h.timers.length, 1);
     h.timers[0].fn();
     await h.api.flushSecrets();
     assert.ok(h.writes.length >= 1);
-    assert.deepEqual(h.writes[h.writes.length - 1], { "harbor.theme.choice": "dark" });
+    assert.deepEqual(h.writes[h.writes.length - 1], { "havoc.theme.choice": "dark" });
   } finally {
     h.restore();
   }
@@ -138,17 +138,17 @@ test("keys outside the session set still batch behind the debounce", async () =>
 
 test("a session stored by another profile is adopted into the shared key", async () => {
   const h = harness({
-    store: { "harbor.trakt.session.v1.p_main": '{"refreshToken":"from-main"}' },
+    store: { "havoc.trakt.session.v1.p_main": '{"refreshToken":"from-main"}' },
   });
   try {
     await h.api.loadSecrets();
-    const found = h.api.readSharedSecret("harbor.trakt.session.v1");
+    const found = h.api.readSharedSecret("havoc.trakt.session.v1");
     assert.equal(found, '{"refreshToken":"from-main"}');
     await h.api.flushSecrets();
     const secrets = h.api.getAllSecrets();
-    assert.equal(secrets["harbor.trakt.session.v1"], '{"refreshToken":"from-main"}');
+    assert.equal(secrets["havoc.trakt.session.v1"], '{"refreshToken":"from-main"}');
     assert.equal(
-      secrets["harbor.trakt.session.v1.p_main"],
+      secrets["havoc.trakt.session.v1.p_main"],
       undefined,
       "the old copy moves, never duplicates",
     );
@@ -161,20 +161,20 @@ test("a session stored by another profile is adopted into the shared key", async
 test("the active profile's own session is preferred over the main profile's", async () => {
   const h = harness({
     store: {
-      "harbor.trakt.session.v1.p_second": '{"refreshToken":"from-second"}',
-      "harbor.trakt.session.v1.p_main": '{"refreshToken":"from-main"}',
+      "havoc.trakt.session.v1.p_second": '{"refreshToken":"from-second"}',
+      "havoc.trakt.session.v1.p_main": '{"refreshToken":"from-main"}',
     },
   });
   try {
     await h.api.loadSecrets();
     assert.equal(
-      h.api.readSharedSecret("harbor.trakt.session.v1"),
+      h.api.readSharedSecret("havoc.trakt.session.v1"),
       '{"refreshToken":"from-second"}',
     );
     await h.api.flushSecrets();
     const secrets = h.api.getAllSecrets();
     assert.equal(
-      secrets["harbor.trakt.session.v1.p_main"],
+      secrets["havoc.trakt.session.v1.p_main"],
       '{"refreshToken":"from-main"}',
       "the untouched copy stays",
     );
@@ -186,21 +186,21 @@ test("the active profile's own session is preferred over the main profile's", as
 test("a disconnect clears the per-profile copies so nothing resurrects it", async () => {
   const h = harness({
     store: {
-      "harbor.simkl.session.v1": '{"accessToken":"shared"}',
-      "harbor.simkl.session.v1.p_main": '{"accessToken":"copy"}',
-      "harbor.simkl.session.v1.p_second": '{"accessToken":"copy"}',
+      "havoc.simkl.session.v1": '{"accessToken":"shared"}',
+      "havoc.simkl.session.v1.p_main": '{"accessToken":"copy"}',
+      "havoc.simkl.session.v1.p_second": '{"accessToken":"copy"}',
     },
   });
   try {
     await h.api.loadSecrets();
-    h.api.writeSharedSecret("harbor.simkl.session.v1", null);
+    h.api.writeSharedSecret("havoc.simkl.session.v1", null);
     await h.api.flushSecrets();
     const secrets = h.api.getAllSecrets();
     assert.deepEqual(
-      Object.keys(secrets).filter((key) => key.startsWith("harbor.simkl.session")),
+      Object.keys(secrets).filter((key) => key.startsWith("havoc.simkl.session")),
       [],
     );
-    assert.equal(h.api.readSharedSecret("harbor.simkl.session.v1"), null);
+    assert.equal(h.api.readSharedSecret("havoc.simkl.session.v1"), null);
   } finally {
     h.restore();
   }

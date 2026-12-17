@@ -24,7 +24,7 @@ use crate::transcode::TranscodeProfile;
 use std::sync::Arc;
 
 const CAST_SERVICE_TYPE: &str = "_googlecast._tcp.local.";
-const HARBOR_RECEIVER_APP_ID: &str = "120F754D";
+const HAVOC_RECEIVER_APP_ID: &str = "120F754D";
 const DISCOVERY_TIMEOUT_MS: u64 = 5000;
 
 #[derive(Debug, Clone, Serialize)]
@@ -184,7 +184,7 @@ struct SessionExtra {
     summary: Option<PlanSummary>,
     /// UPnP UUID, to find a DLNA renderer that restarted on a new port.
     uuid: Option<String>,
-    /// The receiver plays a stream Harbor converts, so seeking restarts the conversion.
+    /// The receiver plays a stream Havoc Cine converts, so seeking restarts the conversion.
     converted: bool,
 }
 
@@ -537,7 +537,7 @@ fn connect_device<'a>(host: &str, port: u16) -> Result<CastDevice<'a>, String> {
         Ok(d) => Ok(d),
         Err(e1) => {
             eprintln!(
-                "[harbor::cast] connect attempt 1 failed: {} (retrying once)",
+                "[havoc::cast] connect attempt 1 failed: {} (retrying once)",
                 e1
             );
             std::thread::sleep(Duration::from_millis(500));
@@ -549,8 +549,8 @@ fn connect_device<'a>(host: &str, port: u16) -> Result<CastDevice<'a>, String> {
     }
 }
 
-fn launch_harbor_receiver<'a>(device: &CastDevice<'a>) -> Result<(String, String), String> {
-    launch_receiver_app(device, HARBOR_RECEIVER_APP_ID)
+fn launch_havoc_receiver<'a>(device: &CastDevice<'a>) -> Result<(String, String), String> {
+    launch_receiver_app(device, HAVOC_RECEIVER_APP_ID)
 }
 
 fn launch_receiver_app<'a>(
@@ -693,7 +693,7 @@ pub async fn cast_load(
             quality_converts(&url, &req_headers, &options, known_picture(source_width, source_height)).await;
     }
     eprintln!(
-        "[harbor::cast] load kind={} host={} convert={} subtitle={} start={:.1}",
+        "[havoc::cast] load kind={} host={} convert={} subtitle={} start={:.1}",
         kind_str, host, convert, wants_sub, start
     );
     let mut reload = Reload {
@@ -893,14 +893,14 @@ async fn quality_converts(
         None => match cast_transcode::probe(url, headers).await {
             Ok(probe) => Some(probe),
             Err(error) => {
-                eprintln!("[harbor::cast] could not read the source's size ({error}); sending it as it is");
+                eprintln!("[havoc::cast] could not read the source's size ({error}); sending it as it is");
                 None
             }
         },
     };
     let beyond = source_picture(known, probed.as_ref()).is_some_and(|(w, h)| options.picture_beyond_quality(w, h));
     if beyond {
-        eprintln!("[harbor::cast] the source is beyond the {} quality setting; converting it", options.quality);
+        eprintln!("[havoc::cast] the source is beyond the {} quality setting; converting it", options.quality);
     }
     (beyond, probed)
 }
@@ -911,7 +911,7 @@ fn forces_video_encode(transcode: bool, profile: Option<&TranscodeProfile>) -> b
 }
 
 /// The receiver's limits from its device profile. They hold for every conversion, including one
-/// Harbor starts by itself (a file whose URL names no format is remuxed), and only constrain what
+/// Havoc Cine starts by itself (a file whose URL names no format is remuxed), and only constrain what
 /// is converted: the caller's `transcode` decides whether the picture must change.
 fn device_limits(profile: Option<&TranscodeProfile>) -> DeviceLimits {
     match profile {
@@ -954,7 +954,7 @@ async fn prepare_reload(reload: &mut Reload) {
     if reload.probe.is_none() {
         match cast_transcode::probe(&reload.url, &reload.headers).await {
             Ok(probe) => reload.probe = Some(probe),
-            Err(error) => eprintln!("[harbor::cast] probe failed ({error}); converting without stream details"),
+            Err(error) => eprintln!("[havoc::cast] probe failed ({error}); converting without stream details"),
         }
     }
     reload.sub_base = None;
@@ -972,7 +972,7 @@ async fn prepare_reload(reload: &mut Reload) {
     }
     reload.sub_base = cast_subs::prepare_base(&sub, &reload.url, &reload.headers, &reload.options.sub_encoding).await;
     if reload.sub_base.is_none() {
-        eprintln!("[harbor::cast] subtitle could not be prepared; casting without it");
+        eprintln!("[havoc::cast] subtitle could not be prepared; casting without it");
     }
 }
 
@@ -1013,7 +1013,7 @@ async fn start_converted(
     );
     let summary = plan.summary.clone();
     eprintln!(
-        "[harbor::cast] plan video={} audio={} tonemap={:?} hardware={:?} reasons={:?}",
+        "[havoc::cast] plan video={} audio={} tonemap={:?} hardware={:?} reasons={:?}",
         summary.video, summary.audio, summary.tonemap, summary.hardware, summary.reasons
     );
     let stats = SharedStats::default();
@@ -1131,7 +1131,7 @@ async fn restart_active(
     .await?;
     if was_paused {
         if let Err(error) = pause_active().await {
-            eprintln!("[harbor::cast] could not pause again after the restart: {error}");
+            eprintln!("[havoc::cast] could not pause again after the restart: {error}");
         }
     }
     Ok(info)
@@ -1383,17 +1383,17 @@ async fn cast_load_chromecast(
         let device = match connect_device(&host_clone, port) {
             Ok(d) => d,
             Err(e) => {
-                eprintln!("[harbor::cast] connect err: {}", e);
+                eprintln!("[havoc::cast] connect err: {}", e);
                 let _ = result_tx.send(Err(e));
                 return;
             }
         };
-        eprintln!("[harbor::cast] connected to {}:{}", host_clone, port);
+        eprintln!("[havoc::cast] connected to {}:{}", host_clone, port);
         // Google's default receiver supports audio without requiring the video receiver's registration.
         let launched = if is_audio_content_type(content_type.as_deref()) {
             launch_receiver_app(&device, "default")
         } else {
-            launch_harbor_receiver(&device)
+            launch_havoc_receiver(&device)
         };
         let (transport_id, session_id) = match launched {
             Ok(t) => t,
@@ -1403,13 +1403,13 @@ async fn cast_load_chromecast(
             }
         };
         eprintln!(
-            "[harbor::cast] receiver launched (transport={}, session={})",
+            "[havoc::cast] receiver launched (transport={}, session={})",
             transport_id, session_id,
         );
         let metadata = cast_media_metadata(title_clone, poster_clone, content_type.as_deref());
         let content_type = chromecast_content_type(&stream_url_clone, content_type.as_deref());
         eprintln!(
-            "[harbor::cast] sending LOAD: ct={} time={:.1}",
+            "[havoc::cast] sending LOAD: ct={} time={:.1}",
             content_type, start,
         );
         let media = Media {
@@ -1438,13 +1438,13 @@ async fn cast_load_chromecast(
             {
                 Ok(s) => s,
                 Err(e) => {
-                    eprintln!("[harbor::cast] LOAD failed: {}", e);
+                    eprintln!("[havoc::cast] LOAD failed: {}", e);
                     let _ = result_tx.send(Err(format!("load: {e}")));
                     return;
                 }
             };
         let media_session_id = status.entries.first().map(|e| e.media_session_id);
-        eprintln!("[harbor::cast] LOAD ok msid={:?}", media_session_id);
+        eprintln!("[havoc::cast] LOAD ok msid={:?}", media_session_id);
         let _ = result_tx.send(Ok((
             transport_id.clone(),
             session_id.clone(),
@@ -1452,7 +1452,7 @@ async fn cast_load_chromecast(
         )));
 
         eprintln!(
-            "[harbor::cast] receive loop entering for {}:{}",
+            "[havoc::cast] receive loop entering for {}:{}",
             host_clone, port
         );
         loop {
@@ -1460,19 +1460,19 @@ async fn cast_load_chromecast(
                 Ok(rust_cast::ChannelMessage::Heartbeat(_)) => {
                     if let Err(e) = device.heartbeat.pong() {
                         eprintln!(
-                            "[harbor::cast] pong failed for {}:{}: {e}",
+                            "[havoc::cast] pong failed for {}:{}: {e}",
                             host_clone, port
                         );
                         return;
                     }
                 }
                 Ok(rust_cast::ChannelMessage::Connection(msg)) => {
-                    eprintln!("[harbor::cast] connection msg: {:?}", msg);
+                    eprintln!("[havoc::cast] connection msg: {:?}", msg);
                 }
                 Ok(_) => {}
                 Err(e) => {
                     eprintln!(
-                        "[harbor::cast] receive loop ended for {}:{}: {e}",
+                        "[havoc::cast] receive loop ended for {}:{}: {e}",
                         host_clone, port
                     );
                     return;
@@ -1497,7 +1497,7 @@ async fn cast_load_chromecast(
     })
 }
 
-/// Film time at which a Chromecast's own clock reads zero. Harbor's converted HLS stream begins at
+/// Film time at which a Chromecast's own clock reads zero. Havoc Cine's converted HLS stream begins at
 /// the start position, so its clock is offset by it. A stream loaded with `currentTime` (a direct
 /// file) already reports film time, and adding the start again doubled the position (a resume at
 /// 10:00 showed 20:00). Other playlists are loaded from their beginning.
@@ -1793,7 +1793,7 @@ pub async fn cast_status(proxy_state: tauri::State<'_, ProxyState>) -> Result<Op
         return Ok(Some(CastStatus { position_sec: input.start_seconds + state.position_sec, player_state: normalize_player_state(&state.player_state), connected: true, transport_codec: Some("mp3".into()), transcode: None, summary: None }));
     }
     // A paused receiver requests nothing, and the proxy ends streams nobody requests; while
-    // Harbor follows the cast, the stream stays.
+    // Havoc Cine follows the cast, the stream stays.
     if let Some(id) = active_stream_id() {
         proxy_state.keep_alive(&id).await;
     }
@@ -1900,7 +1900,7 @@ pub struct CastStatus {
     pub connected: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub transport_codec: Option<String>,
-    /// Live conversion speed and errors while Harbor converts the stream.
+    /// Live conversion speed and errors while Havoc Cine converts the stream.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub transcode: Option<TranscodeStats>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -1939,7 +1939,7 @@ mod pause_state_tests {
     use super::*;
 
     #[test]
-    fn the_receivers_limits_hold_for_conversions_harbor_starts_itself() {
+    fn the_receivers_limits_hold_for_conversions_havoc_starts_itself() {
         let profile = TranscodeProfile {
             fragmented_mp4: false,
             max_height: 720,
@@ -2046,7 +2046,7 @@ mod pause_state_tests {
             eprintln!("FFmpeg not installed; skipped");
             return;
         };
-        let dir = std::env::temp_dir().join(format!("harbor-quality-{}", uuid::Uuid::new_v4()));
+        let dir = std::env::temp_dir().join(format!("havoc-quality-{}", uuid::Uuid::new_v4()));
         std::fs::create_dir_all(&dir).unwrap();
         let make = |name: &str, size: &str| {
             let path = dir.join(name);
@@ -2106,7 +2106,7 @@ mod pause_state_tests {
 
     #[test]
     fn a_chromecast_position_counts_the_start_once() {
-        // Harbor's converted stream begins at the start position: the receiver's clock is offset.
+        // Havoc Cine's converted stream begins at the start position: the receiver's clock is offset.
         assert_eq!(receiver_clock_offset("http://192.168.1.7:5000/cast/hls/abc/master.m3u8", 600.0), 600.0);
         // A direct file is loaded at currentTime=600 and reports film time itself.
         assert_eq!(receiver_clock_offset("http://192.168.1.7:5000/s/abc", 600.0), 0.0);
@@ -2256,8 +2256,8 @@ mod cast_validation_tests {
 }
 
 /// Casts real films to a real DLNA renderer through the same conversion and transport code the
-/// app uses. Run with `HARBOR_TEST_TV_UUID=<renderer uuid> HARBOR_TEST_MEDIA=<film> cargo test --lib
-/// live_tv -- --ignored --nocapture`; `HARBOR_TEST_MEDIA2` and `HARBOR_TEST_EXTERNAL_AUDIO` add a
+/// app uses. Run with `HAVOC_TEST_TV_UUID=<renderer uuid> HAVOC_TEST_MEDIA=<film> cargo test --lib
+/// live_tv -- --ignored --nocapture`; `HAVOC_TEST_MEDIA2` and `HAVOC_TEST_EXTERNAL_AUDIO` add a
 /// cast of a second film with an added, synced audio track.
 #[cfg(test)]
 mod live_tv_tests {
@@ -2301,7 +2301,7 @@ mod live_tv_tests {
         Reload {
             url: url.to_string(),
             headers: HashMap::new(),
-            title: Some("Harbor live test".into()),
+            title: Some("Havoc Cine live test".into()),
             poster: None,
             kind: "dlna".into(),
             host: host.to_string(),
@@ -2326,7 +2326,7 @@ mod live_tv_tests {
     }
 
     async fn ffprobe_bytes(bytes: &[u8]) -> String {
-        let path = std::env::temp_dir().join(format!("harbor-live-{}.ts", uuid::Uuid::new_v4()));
+        let path = std::env::temp_dir().join(format!("havoc-live-{}.ts", uuid::Uuid::new_v4()));
         std::fs::write(&path, bytes).expect("write sample");
         let ffprobe = crate::transcode::locate_ffprobe().expect("ffprobe");
         let out = tokio::process::Command::new(ffprobe)
@@ -2344,7 +2344,7 @@ mod live_tv_tests {
     #[tokio::test(flavor = "multi_thread")]
     #[ignore]
     async fn live_stream_served_like_a_tv_fetches_it() {
-        let Ok(media) = std::env::var("HARBOR_TEST_MEDIA") else { return };
+        let Ok(media) = std::env::var("HAVOC_TEST_MEDIA") else { return };
         let proxy = ProxyState::start().await.expect("cast server");
         let client = reqwest::Client::new();
         let embedded_sub = CastSub { kind: "embedded".into(), url: None, src_index: Some(0), format: None, off: false };
@@ -2414,7 +2414,7 @@ mod live_tv_tests {
     #[tokio::test(flavor = "multi_thread")]
     #[ignore]
     async fn live_tv_round_trip() {
-        let (Ok(uuid), Ok(media)) = (std::env::var("HARBOR_TEST_TV_UUID"), std::env::var("HARBOR_TEST_MEDIA")) else {
+        let (Ok(uuid), Ok(media)) = (std::env::var("HAVOC_TEST_TV_UUID"), std::env::var("HAVOC_TEST_MEDIA")) else {
             return;
         };
         let proxy = ProxyState::start().await.expect("cast server");

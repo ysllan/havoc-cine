@@ -2,7 +2,7 @@ import type { CrowdResult, PipelineContext, TierPorts } from "./pipeline";
 import type { PiecewiseSegment, SyncTransform } from "./fp-gate";
 import { safeFetch } from "@/lib/safe-fetch";
 import { dwarn, dinfo } from "@/lib/debug";
-import { HARBOR_SYNC_BASE } from "@/lib/config/endpoints";
+import { HAVOC_SYNC_BASE } from "@/lib/config/endpoints";
 
 export type CrowdConfig = {
   baseUrl: string;
@@ -14,7 +14,7 @@ export type CrowdConfig = {
   timeoutMs?: number;
 };
 
-export const DEFAULT_COMMUNITY_SYNC_URL = HARBOR_SYNC_BASE;
+export const DEFAULT_COMMUNITY_SYNC_URL = HAVOC_SYNC_BASE;
 
 type LookupResponse = {
   offsetMs?: number;
@@ -191,7 +191,7 @@ export function crowdConfigFromSettings(
     optOut: settings.communitySyncOptOut === true,
     clientId: extra.clientId,
     appVersion: extra.appVersion,
-    userAgent: extra.userAgent ?? "Harbor autosync",
+    userAgent: extra.userAgent ?? "Havoc Cine autosync",
   };
 }
 

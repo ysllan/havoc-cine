@@ -6,7 +6,7 @@ const musicCast: Record<string, string> = {
   "music.cast.empty": "لم يتم العثور على مكبرات صوت متوافقة. تحقّق من الشبكة وأعد الاكتشاف.",
   "music.cast.compatibility":
     "يعتمد دعم Sonos وMarantz على الطراز. يستخدم HAVOC CINE بروتوكول DLNA أو Chromecast؛ ولا يدعم AirPlay 2.",
-  "music.cast.airplay": "صوت AirPlay 2 غير مدعوم في Harbor.",
+  "music.cast.airplay": "صوت AirPlay 2 غير مدعوم في Havoc Cine.",
   "music.cast.unsupportedDevice": "بروتوكول هذا الجهاز غير مدعوم للموسيقى.",
   "music.cast.invalidDevice": "تفاصيل الجهاز غير مكتملة. أعد الاكتشاف.",
   "music.cast.noTrack": "اختر أغنية قبل إرسالها إلى مكبر صوت.",

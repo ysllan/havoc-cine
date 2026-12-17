@@ -16,7 +16,7 @@ struct Fixture {
 }
 impl Fixture {
     fn new() -> Self {
-        let parent = std::env::var_os("HARBOR_GAME_TEST_ROOT")
+        let parent = std::env::var_os("HAVOC_GAME_TEST_ROOT")
             .map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir);
         fs::create_dir_all(&parent).unwrap();
@@ -107,7 +107,7 @@ fn record_and_hold(marker: &Path, job: &ArchiveJob) {
 }
 
 fn copying_checkpoint(stage: &Path) {
-    let root = PathBuf::from(std::env::var_os("HARBOR_DISC_RECOVERY_ROOT").unwrap());
+    let root = PathBuf::from(std::env::var_os("HAVOC_DISC_RECOVERY_ROOT").unwrap());
     assert_eq!(stage.parent(), Some(root.as_path()));
     let store: Store =
         serde_json::from_slice(&fs::read(root.join("state/jobs.json")).unwrap()).unwrap();
@@ -125,8 +125,8 @@ fn copying_checkpoint(stage: &Path) {
 #[ignore]
 fn disc_recovery_child() {
     let root =
-        PathBuf::from(std::env::var_os("HARBOR_DISC_RECOVERY_ROOT").expect("parent fixture root"));
-    let checkpoint = std::env::var("HARBOR_DISC_RECOVERY_POINT").unwrap();
+        PathBuf::from(std::env::var_os("HAVOC_DISC_RECOVERY_ROOT").expect("parent fixture root"));
+    let checkpoint = std::env::var("HAVOC_DISC_RECOVERY_POINT").unwrap();
     if checkpoint == "copying" {
         archives::FIRST_WRITE_CHECKPOINT
             .set(copying_checkpoint)
@@ -194,8 +194,8 @@ fn disc_process_termination_retains_ownership_and_never_promotes_unconfirmed_fil
                     "--ignored".into(),
                     "--nocapture".into(),
                 ])
-                .env("HARBOR_DISC_RECOVERY_ROOT", &fixture.root)
-                .env("HARBOR_DISC_RECOVERY_POINT", checkpoint)
+                .env("HAVOC_DISC_RECOVERY_ROOT", &fixture.root)
+                .env("HAVOC_DISC_RECOVERY_POINT", checkpoint)
                 .stdin(Stdio::null())
                 .stdout(Stdio::null())
                 .stderr(Stdio::null());

@@ -5,7 +5,7 @@ import android.content.DialogInterface
 import android.view.View
 import android.widget.ListView
 import android.widget.TextView
-import harbor.compat.host.PlatformHost
+import havoc.compat.host.PlatformHost
 
 open class AlertDialog(context: Context? = null) : Dialog(context) {
 

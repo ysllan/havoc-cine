@@ -77,7 +77,7 @@ export function HoverPreview() {
           hoverPreviewEnabled: settings.hoverPreviewEnabled,
           cardHoverStyle: settings.cardHoverStyle,
           layout,
-        }) === "harbor",
+        }) === "havoc",
       finePointer,
       viewClear: view.player === null && view.picker === null && !view.chromeHidden,
       searchClosed: !searchOpen,

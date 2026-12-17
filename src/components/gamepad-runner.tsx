@@ -343,8 +343,8 @@ export function GamepadRunner() {
     const select = (e: Event) => {
       controllerField.current = isTextField(e.target) ? e.target : null;
     };
-    document.addEventListener("harbor-controller-focus", select);
-    return () => document.removeEventListener("harbor-controller-focus", select);
+    document.addEventListener("havoc-controller-focus", select);
+    return () => document.removeEventListener("havoc-controller-focus", select);
   }, []);
 
   useEffect(() => {

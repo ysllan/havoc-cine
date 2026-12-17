@@ -63,17 +63,17 @@ async function anilistToMal(anilistId: number): Promise<number | null> {
   }
 }
 
-export async function resolveMalMediaId(harborId: string): Promise<number | null> {
-  if (harborId.startsWith("mal:")) return leadingInt(harborId.slice(4));
-  if (harborId.startsWith("anilist:")) {
-    const id = leadingInt(harborId.slice(8));
+export async function resolveMalMediaId(havocId: string): Promise<number | null> {
+  if (havocId.startsWith("mal:")) return leadingInt(havocId.slice(4));
+  if (havocId.startsWith("anilist:")) {
+    const id = leadingInt(havocId.slice(8));
     if (id == null) return null;
     const { anilistToMal: mappedAnilistToMal } = await import("@/lib/providers/anime-mapping");
     const viaMap = await mappedAnilistToMal(id).catch(() => null);
     return viaMap ?? anilistToMal(id);
   }
-  if (harborId.startsWith("kitsu:")) {
-    const id = leadingInt(harborId.slice(6));
+  if (havocId.startsWith("kitsu:")) {
+    const id = leadingInt(havocId.slice(6));
     if (id == null) return null;
     const { kitsuToMal, kitsuToAnilist } = await import("@/lib/providers/anime-mapping");
     const direct = await kitsuToMal(id).catch(() => null);

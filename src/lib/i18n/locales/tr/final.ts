@@ -47,7 +47,7 @@ const finalResidual: Record<string, string> = {
   'Designing "{name}"': '"{name}" tasarlanıyor',
   "Designing a theme": "Tema tasarlanıyor",
   Destination: "Hedef",
-  "Direct torrent play needs the Harbor desktop app.":
+  "Direct torrent play needs the Havoc Cine desktop app.":
     "Torrentleri doğrudan oynatmak için HAVOC CINE masaüstü uygulaması gerekir.",
   "Disc Source": "Disk Kaynağı",
   "Double-click to unlink rows": "Satırların bağlantısını kaldırmak için çift tıklayın",
@@ -66,21 +66,21 @@ const finalResidual: Record<string, string> = {
   "Great job!": "Harika iş çıkardın!",
   H: "Sa",
   "HTTP {status}: {body}": "HTTP {status}: {body}",
-  "Harbor Relay Documentation": "HAVOC CINE Relay Belgeleri",
-  "Harbor Relay docs": "HAVOC CINE Relay belgeleri",
-  "Harbor blocks suspicious files and mismatched releases by default. For older shows and unusual titles this is sometimes too tight.":
+  "Havoc Cine Relay Documentation": "HAVOC CINE Relay Belgeleri",
+  "Havoc Cine Relay docs": "HAVOC CINE Relay belgeleri",
+  "Havoc Cine blocks suspicious files and mismatched releases by default. For older shows and unusual titles this is sometimes too tight.":
     "HAVOC CINE, şüpheli dosyaları ve eşleşmeyen sürümleri varsayılan olarak engeller. Eski diziler ve sıra dışı yapımlar için bu bazen fazla katı olabilir.",
-  "Harbor can open only HTTP or HTTPS destinations.":
+  "Havoc Cine can open only HTTP or HTTPS destinations.":
     "HAVOC CINE yalnızca HTTP veya HTTPS hedeflerini açabilir.",
-  "Harbor cannot open links that include embedded credentials.":
+  "Havoc Cine cannot open links that include embedded credentials.":
     "HAVOC CINE, gömülü kimlik bilgileri içeren bağlantıları açamaz.",
-  "Harbor could not verify this destination.": "HAVOC CINE bu hedefi doğrulayamadı.",
-  "Harbor queried 1 addon and got nothing back": "HAVOC CINE 1 eklentiyi sorguladı ancak sonuç alamadı",
-  "Harbor queried {n} addons and got nothing back":
+  "Havoc Cine could not verify this destination.": "HAVOC CINE bu hedefi doğrulayamadı.",
+  "Havoc Cine queried 1 addon and got nothing back": "HAVOC CINE 1 eklentiyi sorguladı ancak sonuç alamadı",
+  "Havoc Cine queried {n} addons and got nothing back":
     "HAVOC CINE {n} eklentiyi sorguladı ancak sonuç alamadı",
-  "Harbor test message ({service}). If you can read this, your webhook is wired up.":
+  "Havoc Cine test message ({service}). If you can read this, your webhook is wired up.":
     "HAVOC CINE test mesajı ({service}). Bunu okuyabiliyorsanız webhook bağlantınız kurulmuştur.",
-  "Harbor's temporary viewer requires HTTPS.": "HAVOC CINE'ın geçici görüntüleyicisi HTTPS gerektirir.",
+  "Havoc Cine's temporary viewer requires HTTPS.": "HAVOC CINE'ın geçici görüntüleyicisi HTTPS gerektirir.",
   "Hidden Gems from the {decade}": "{decade} Döneminden Gizli Cevherler",
   "Hide all sources": "Tüm kaynakları gizle",
   "Hide controls": "Kontrolleri gizle",
@@ -113,7 +113,7 @@ const finalResidual: Record<string, string> = {
   "New {genre} Series": "Yeni {genre} Dizileri",
   "Nice try!": "İyi denemeydi!",
   "No PiP session. Closing.": "PiP oturumu yok. Kapatılıyor.",
-  "No clean release has surfaced yet. This may be too new. Harbor's filters dropped everything that came back as wrong-movie noise.":
+  "No clean release has surfaced yet. This may be too new. Havoc Cine's filters dropped everything that came back as wrong-movie noise.":
     "Henüz temiz bir sürüm bulunamadı. Bu yapım çok yeni olabilir. HAVOC CINE'ın filtreleri, yanlış filmle ilgili gelen tüm sonuçları eledi.",
   "No playable video file was found in this torrent.":
     "Bu torrentte oynatılabilir video dosyası bulunamadı.",
@@ -138,8 +138,8 @@ const finalResidual: Record<string, string> = {
   "Question {current} of {total}": "Soru {current}/{total}",
   "Queued on {provider}": "{provider} üzerinde sıraya alındı",
   "Quietly great, {decade}": "Sessiz Sedasız Harika: {decade}",
-  "Reach HTTP sources with harbor.http(url, opts), binary gRPC sources with harbor.grpc(url, protobufBytes, opts), and parse HTML with harbor.parseHtml(html). There is no fetch, DOM, or storage in the sandbox.":
-    "HTTP kaynaklarına harbor.http(url, opts), ikili gRPC kaynaklarına harbor.grpc(url, protobufBytes, opts) ile erişin ve HTML'yi harbor.parseHtml(html) ile ayrıştırın. Korumalı alanda fetch, DOM veya storage yoktur.",
+  "Reach HTTP sources with havoc.http(url, opts), binary gRPC sources with havoc.grpc(url, protobufBytes, opts), and parse HTML with havoc.parseHtml(html). There is no fetch, DOM, or storage in the sandbox.":
+    "HTTP kaynaklarına havoc.http(url, opts), ikili gRPC kaynaklarına havoc.grpc(url, protobufBytes, opts) ile erişin ve HTML'yi havoc.parseHtml(html) ile ayrıştırın. Korumalı alanda fetch, DOM veya storage yoktur.",
   "Recovery key block {current} of {total}": "Kurtarma anahtarı bloğu {current}/{total}",
   Remux: "Remux",
   "Resize columns": "Sütunları yeniden boyutlandır",
@@ -182,9 +182,9 @@ const finalResidual: Record<string, string> = {
   "Theatrical Capture": "Sinema Çekimi",
   "Theme Studio": "Tema Stüdyosu",
   "Theme is missing a name.": "Temanın adı eksik.",
-  "This file isn't a Harbor theme.": "Bu dosya bir HAVOC CINE teması değil.",
+  "This file isn't a Havoc Cine theme.": "Bu dosya bir HAVOC CINE teması değil.",
   "This file isn't a readable theme.": "Bu dosya okunabilir bir tema değil.",
-  "This link goes to an external site that Harbor does not control or vouch for. Triple-check the address before you continue, and never enter your Harbor password anywhere but Harbor.":
+  "This link goes to an external site that Havoc Cine does not control or vouch for. Triple-check the address before you continue, and never enter your Havoc Cine password anywhere but Havoc Cine.":
     "Bu bağlantı, HAVOC CINE'ın denetlemediği veya güvenilirliğini garanti etmediği harici bir siteye yönlendiriyor. Devam etmeden önce adresi üç kez kontrol edin ve HAVOC CINE parolanızı HAVOC CINE dışında hiçbir yere girmeyin.",
   "This theme file is missing a name.": "Bu tema dosyasının adı eksik.",
   "This theme file is missing its colors.": "Bu tema dosyasının renkleri eksik.",
@@ -209,7 +209,7 @@ const finalResidual: Record<string, string> = {
   Won: "Kazandı",
   Y: "Y",
   "You got {score} of {total} right!": "{total} sorudan {score} tanesini doğru bildin!",
-  "You're leaving Harbor": "HAVOC CINE'dan ayrılıyorsunuz",
+  "You're leaving Havoc Cine": "HAVOC CINE'dan ayrılıyorsunuz",
   "Your changes to this theme aren't saved yet. They'll be lost if you leave now.":
     "Bu temadaki değişiklikleriniz henüz kaydedilmedi. Şimdi çıkarsanız değişiklikler kaybolacak.",
   "Your remote streaming server is not reachable. Check its address in Settings.":

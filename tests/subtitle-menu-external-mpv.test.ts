@@ -5,12 +5,12 @@ import test from "node:test";
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const body = read("src/components/player/subtitle-menu/menu-body.tsx");
 const tv = read("src/views/big-picture/player/bp-player-subtitles.tsx");
-const NOTE = /Harbor sends its subtitles to your mpv\. Pick one in mpv's own subtitle menu\./;
+const NOTE = /Havoc Cine sends its subtitles to your mpv\. Pick one in mpv's own subtitle menu\./;
 
-test("with your own mpv, the subtitle panel says where Harbor's subtitles went", () => {
+test("with your own mpv, the subtitle panel says where Havoc Cine's subtitles went", () => {
   assert.match(body, /const externalMpv = externalMpvEnabled\(/);
   assert.match(body, NOTE);
-  // Harbor's own list is always empty then, so "No subtitles found yet" would be wrong.
+  // Havoc Cine's own list is always empty then, so "No subtitles found yet" would be wrong.
   assert.match(body, /!externalMpv &&\s*\(?\s*<EmptyState/);
 });
 

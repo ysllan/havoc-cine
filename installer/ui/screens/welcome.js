@@ -15,7 +15,7 @@ export const label = "Components";
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 const ROWS = [
-  { key: "harbor", name: "Harbor", note: "Player, library, torrent engine" },
+  { key: "havoc", name: "Havoc Cine", note: "Player, library, torrent engine" },
   { key: "mpv", name: "mpv playback engine", note: "Hardware decoding, HDR, subtitles" },
   { key: "ffmpeg", name: "ffmpeg and ffprobe", note: "Media inspection and remux" },
   { key: "ytdlp", name: "yt-dlp", note: "Web stream extraction" },
@@ -24,7 +24,7 @@ const ROWS = [
 ];
 
 // Native components (Extensions, Games, Music) have removable payload bytes in modular
-// Shipyard builds. eBook and Manga only control tab visibility. Feature keys remain the
+// Installer builds. eBook and Manga only control tab visibility. Feature keys remain the
 // install-marker contract used to retain choices across install, repair and update.
 const OPTIONAL_GROUPS = [
   {
@@ -250,7 +250,7 @@ export function render(mount, ctx) {
   const cleanNote = document.createElement("span");
   cleanNote.className = "t-sub";
   cleanNote.textContent = t(
-    "Permanently removes Harbor settings, accounts, library, add-ons and cached data before reinstalling. Starts fresh with first-run setup.",
+    "Permanently removes Havoc Cine settings, accounts, library, add-ons and cached data before reinstalling. Starts fresh with first-run setup.",
   );
   cleanText.append(cleanName, cleanNote);
   clean.append(cleanInput, cleanText);
@@ -267,15 +267,15 @@ export function render(mount, ctx) {
     }
     if (dismissClean) return;
     const dismiss = openModal({
-      label: t("Erase old Harbor data?"),
+      label: t("Erase old Havoc Cine data?"),
       build(body) {
         const heading = document.createElement("h2");
         heading.className = "t-lead hb-clean-heading";
-        heading.textContent = t("Erase old Harbor data?");
+        heading.textContent = t("Erase old Havoc Cine data?");
         const warning = document.createElement("p");
         warning.className = "t-body hb-modal-p";
         warning.textContent = t(
-          "Clean install permanently deletes your local Harbor settings, sign-ins, library, add-ons, cached data and saves stored in Harbor's data folders. This cannot be undone. Harbor will start with first-run setup after installation.",
+          "Clean install permanently deletes your local Havoc Cine settings, sign-ins, library, add-ons, cached data and saves stored in Havoc Cine's data folders. This cannot be undone. Havoc Cine will start with first-run setup after installation.",
         );
         const actions = document.createElement("div");
         actions.className = "hb-clean-actions";
@@ -363,7 +363,7 @@ export function render(mount, ctx) {
       ? {
           mode: "install",
           label: t("Clean install"),
-          lead: t("All local Harbor data will be permanently removed"),
+          lead: t("All local Havoc Cine data will be permanently removed"),
         }
       : actionFor(prior, facts.version, ctx.state.dest);
     ctx.setState({ mode: verb.mode, installedSize: mb(installedNow()) });
@@ -380,7 +380,7 @@ export function render(mount, ctx) {
     if (!picked || !live.on) return;
     const tail = picked.split(/[\\/]/).filter(Boolean).pop() || "";
     const trimmed = picked.replace(/[\\/]+$/, "");
-    const dest = tail.toLowerCase() === "harbor" ? trimmed : trimmed + String.raw`\Harbor`;
+    const dest = tail.toLowerCase() === "havoc" ? trimmed : trimmed + String.raw`\Havoc Cine`;
     path.textContent = dest;
     ctx.setState({ dest: dest });
     paintAction();
@@ -409,7 +409,7 @@ export function render(mount, ctx) {
     line.classList.remove("hb-skeleton");
     const byKey = componentBytes();
 
-    cells.harbor.size.textContent = mb((byKey.harbor || 0) + (byKey.support || 0));
+    cells.havoc.size.textContent = mb((byKey.havoc || 0) + (byKey.support || 0));
     cells.mpv.size.textContent = mb(byKey.mpv || 0);
     cells.ffmpeg.size.textContent = mb(byKey.ffmpeg || 0);
     cells.ytdlp.size.textContent = mb(byKey.ytdlp || 0);

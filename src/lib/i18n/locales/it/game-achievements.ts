@@ -66,7 +66,7 @@ export default {
   "games.achievementManager.consentRules":
     "HAVOC CINE usa l’interfaccia degli obiettivi di Steam senza iniettare codice nei giochi. Restano valide le regole e i requisiti delle ricompense di ogni gioco.",
   "games.achievementManager.consentSam": "Ispirato alla gestione degli obiettivi di SAM",
-  "games.achievementManager.consentOnce": "Mostrato una volta per questo profilo Harbor.",
+  "games.achievementManager.consentOnce": "Mostrato una volta per questo profilo Havoc Cine.",
   "games.achievementManager.consentAccept": "Ho capito",
   "games.achievementManager.desktopOnly":
     "Usa HAVOC CINE su Windows con Steam aperto per modificare gli obiettivi.",

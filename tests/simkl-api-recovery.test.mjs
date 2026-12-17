@@ -46,10 +46,10 @@ function harness(responses = []) {
     },
     [path.join(root, "config.ts")]: {
       SIMKL_API_BASE: "https://api.simkl.com",
-      SIMKL_APP_NAME: "harbor-test",
+      SIMKL_APP_NAME: "havoc-test",
       SIMKL_APP_VERSION: "test",
       SIMKL_CLIENT_ID: "test-client",
-      SIMKL_USER_AGENT: "Harbor/Test",
+      SIMKL_USER_AGENT: "Havoc Cine/Test",
     },
     [path.join(root, "activities/gate.ts")]: { currentActivitiesAll: async () => "unchanged" },
     [path.join(root, "ids.ts")]: { simklTargetIds: (value) => value },
@@ -165,7 +165,7 @@ test("rolling and archive calendar readers consume v2 and map episode dates, IDs
     h.calls.map((x) => x.url.pathname),
     ["/calendar/v2/tv.json", "/calendar/v2/2026/10/movie_release.json"],
   );
-  assert.equal(h.calls[0].url.searchParams.get("app-name"), "harbor-test");
+  assert.equal(h.calls[0].url.searchParams.get("app-name"), "havoc-test");
 });
 
 test("home Up Next calendar receives joined TV and anime entries and retains its cache", async () => {

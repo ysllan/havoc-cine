@@ -14,7 +14,7 @@ test("Wailing weak excerpts remain rejected while nearby buffered dialogue recov
   for (const report of retryFixture.reports) {
     const result = await matchPlaybackVad(
       {
-        path: "C:/temp/harbor-subs/live/tap-test.wav",
+        path: "C:/temp/havoc-subs/live/tap-test.wav",
         sessionId: "retry-test",
         cues: retryFixture.cues.map(([a, b]: number[]) => [a - report.start, b - report.start]),
       },
@@ -26,7 +26,7 @@ test("Wailing weak excerpts remain rejected while nearby buffered dialogue recov
   }
 });
 const input = {
-  path: "C:/temp/harbor-subs/live/tap-test.wav",
+  path: "C:/temp/havoc-subs/live/tap-test.wav",
   sessionId: "test-silero-session",
   cues: fixture.cues
     .filter((c: { credit: boolean }) => !c.credit)

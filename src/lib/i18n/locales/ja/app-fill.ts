@@ -1,7 +1,7 @@
 const appFill: Record<string, string> = {
   "Only turn this off if you already have a metadata addon installed, such as AIOMetadata or AIOStreams. Without one, titles and collections can open completely blank. Cinemeta can go stale and show released episodes as TBA, which is the reason to replace it.":
     "AIOMetadataやAIOStreamsなどのメタデータアドオンをすでにインストールしている場合にのみ、これをオフにしてください。メタデータアドオンがないと、作品やコレクションを開いても何も表示されないことがあります。Cinemetaは情報が古くなり、配信済みのエピソードがTBAと表示される場合があります。これがCinemetaを置き換える理由です。",
-  "No metadata addon detected. Harbor is falling back to Cinemeta so titles still load, but turn this back on unless you are installing one.":
+  "No metadata addon detected. Havoc Cine is falling back to Cinemeta so titles still load, but turn this back on unless you are installing one.":
     "メタデータアドオンが検出されません。タイトルを読み込めるようHAVOC CINEはCinemetaを代わりに使用していますが、別のアドオンをインストールする場合を除き、この設定をオンに戻してください。",
   "Checking sources and audio": "ソースと音声を確認中",
   "Downloading speech model {pct}%": "音声モデルをダウンロード中 {pct}%",
@@ -22,19 +22,19 @@ const appFill: Record<string, string> = {
   "Timing rate": "タイミング倍率",
   "No timing change was needed. This subtitle already matches the audio.":
     "タイミングを変更する必要はありませんでした。この字幕はすでに音声と合っています。",
-  "Harbor couldn't analyze the audio for this source. Try again or adjust it manually.":
+  "Havoc Cine couldn't analyze the audio for this source. Try again or adjust it manually.":
     "HAVOC CINEはこのソースの音声を解析できませんでした。もう一度試すか、手動で調整してください。",
   "There isn't enough readable dialogue in this subtitle to measure its timing.":
     "この字幕には、タイミングの測定に必要な読み取り可能な会話が足りません。",
   "This subtitle appears to be for a different cut. Try another match.":
     "この字幕は別編集版用のようです。別の字幕を試してください。",
-  "The timing checks disagreed, so Harbor left the subtitle unchanged.":
+  "The timing checks disagreed, so Havoc Cine left the subtitle unchanged.":
     "タイミングの確認結果が一致しなかったため、HAVOC CINEは字幕を変更しませんでした。",
   "The timing difference was too large to correct safely. Try another subtitle.":
     "タイミングの差が大きすぎるため、安全に補正できません。別の字幕を試してください。",
   "There wasn't enough matching dialogue to make a safe correction.":
     "安全に補正するために必要な一致する会話が足りませんでした。",
-  "Harbor couldn't find a reliable timing correction for this subtitle.":
+  "Havoc Cine couldn't find a reliable timing correction for this subtitle.":
     "HAVOC CINEはこの字幕の信頼できるタイミング補正を見つけられませんでした。",
   "Looks right": "合っています",
   "Still off": "まだずれています",
@@ -108,11 +108,11 @@ const appFill: Record<string, string> = {
   "Copy magnet link": "magnetリンクをコピー",
   "Download this subtitle": "この字幕をダウンロード",
   "Open {title}": "{title}を開く",
-  "The ship is sailing away. Thanks for watching with Harbor, it's time to listen to your grown-ups.":
+  "The ship is sailing away. Thanks for watching with Havoc Cine, it's time to listen to your grown-ups.":
     "船はまもなく出航します。HAVOC CINEでご視聴いただきありがとうございました。そろそろ大人の言うことを聞く時間です。",
-  "Use your Harbor color": "HAVOC CINEカラーを使う",
+  "Use your Havoc Cine color": "HAVOC CINEカラーを使う",
   "{n} in your library": "ライブラリ内: {n}件",
-  "These avatars are Harbor originals. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.":
+  "These avatars are Havoc Cine originals. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.":
     "これらのアバターはHAVOC CINEオリジナルです。インポートしたパックはこのデバイスにのみ保存されます。収録内容はご自身で選び、そのコンテンツについて責任を負うものとします。",
   "Import images": "画像をインポート",
   "Pick one or many images. They collect in an Uploads set in your library. PNG, JPG, WebP, and GIF all work.":
@@ -124,7 +124,7 @@ const appFill: Record<string, string> = {
   "Avatars display as squares, so square images fill the tile cleanly. Others are center-cropped.":
     "アバターは正方形で表示されるため、正方形の画像ならタイル全体にきれいに収まります。それ以外は中央でトリミングされます。",
   "You own the content": "コンテンツの所有者はあなたです",
-  "Nothing is uploaded and nothing ships with Harbor. Everything stays on this device and you are responsible for the images you add.":
+  "Nothing is uploaded and nothing ships with Havoc Cine. Everything stays on this device and you are responsible for the images you add.":
     "画像がアップロードされたり、HAVOC CINEに同梱されたりすることはありません。すべてこのデバイスに保存され、追加した画像についてはご自身が責任を負うものとします。",
   "About avatar packs": "アバターパックについて",
   "Bring your own avatars into the library.": "自分のアバターをライブラリに追加できます。",
@@ -167,7 +167,7 @@ const appFill: Record<string, string> = {
   "Remind me about": "リマインド対象",
   Tone: "通知音",
   "Set reminder": "リマインダーを設定",
-  "Harbor checks a few times a day while it's open and lets you know here.":
+  "Havoc Cine checks a few times a day while it's open and lets you know here.":
     "HAVOC CINEを開いている間、1日に数回確認し、こちらでお知らせします。",
   "Reminder on": "リマインダー: オン",
   "Remind me": "リマインドする",
@@ -203,7 +203,7 @@ const appFill: Record<string, string> = {
     "リストは{max}件までです。空きを作るには1件削除してください。",
   "Updated {when}": "{when}に更新",
   "Pick a few you love": "お気に入りをいくつか選択",
-  "Choose up to 5 movies or shows you already like. Harbor uses them to tune your featured picks and recommendations. Totally optional.":
+  "Choose up to 5 movies or shows you already like. Havoc Cine uses them to tune your featured picks and recommendations. Totally optional.":
     "好きな映画や番組を最大5作品選んでください。HAVOC CINEが注目作品やおすすめを好みに合わせて調整します。選択は任意です。",
   "Remove from Home": "ホームから削除",
   "Add to Home Screen": "ホーム画面に追加",
@@ -212,7 +212,7 @@ const appFill: Record<string, string> = {
   "Your report is sent for review before it ever skips anything for anyone. Nothing about the video is uploaded, just the timestamps you mark. It is off by default and you can turn it off anytime in Settings.":
     "報告内容は審査され、承認されるまでほかのユーザーの再生でスキップされることはありません。動画自体はアップロードされず、送信されるのはマークしたタイムスタンプだけです。この機能は初期設定ではオフで、設定からいつでも無効にできます。",
   "Open Voyages": "航海を開く",
-  "Harbor Voyages": "HAVOC CINE Voyages",
+  "Havoc Cine Voyages": "HAVOC CINE Voyages",
   "Set a course": "進路を決める",
   "Pick up where you left off.": "続きから再開しましょう。",
   "A short run of films you'll actually finish. You pick every stop.":
@@ -409,7 +409,7 @@ const appFill: Record<string, string> = {
   "View my profile": "自分のプロフィールを表示",
   "Manage profiles": "プロフィールを管理",
   Reload: "再読み込み",
-  "Quit Harbor": "HAVOC CINEを終了",
+  "Quit Havoc Cine": "HAVOC CINEを終了",
   View: "表示",
   "Toggle Fullscreen": "フルスクリーンを切り替え",
   "Zoom In": "拡大",
@@ -504,7 +504,7 @@ const appFill: Record<string, string> = {
   "Schedule & options": "配信予定とオプション",
   "Nothing found here": "ここには何も見つかりませんでした",
   "That does not look like a repository URL": "リポジトリのURLではないようです",
-  "This server is too old to add repos from Harbor":
+  "This server is too old to add repos from Havoc Cine":
     "このサーバーは古すぎるため、HAVOC CINEからリポジトリを追加できません",
   "The server could not load that repository": "サーバーでこのリポジトリを読み込めませんでした",
   "Extension repositories": "拡張機能リポジトリ",
@@ -531,7 +531,7 @@ const appFill: Record<string, string> = {
   "Add server": "サーバーを追加",
   authenticated: "認証済み",
   "Connect a Suwayomi server": "Suwayomiサーバーに接続",
-  "Point Harbor at your self-hosted library to browse and install sources":
+  "Point Havoc Cine at your self-hosted library to browse and install sources":
     "セルフホストしたライブラリをHAVOC CINEに接続して、ソースを閲覧、インストールできます",
   Servers: "サーバー",
   "{n} / {max} lists": "{n} / {max}件のリスト",
@@ -549,7 +549,7 @@ const appFill: Record<string, string> = {
   "Back to lists": "リストに戻る",
   "{n} / {max} items": "{n} / {max}件",
   "Your folders": "フォルダー",
-  "Folders Harbor imported your movies and shows from. Rescan to pick up new files.":
+  "Folders Havoc Cine imported your movies and shows from. Rescan to pick up new files.":
     "HAVOC CINEが映画や番組をインポートしたフォルダーです。新しいファイルを取り込むには再スキャンしてください。",
   "1 file": "1ファイル",
   "{n} files": "{n}ファイル",
@@ -568,8 +568,8 @@ const appFill: Record<string, string> = {
   "Season {n} has started": "シーズン{n}が始まりました",
   "S{s} E{e} is out now": "S{s} E{e}が配信されました",
   "{n} new episodes are out": "新しいエピソードが{n}話配信されました",
-  "Harbor account": "HAVOC CINEアカウント",
-  "Your handle across Harbor, and your verified status.":
+  "Havoc Cine account": "HAVOC CINEアカウント",
+  "Your handle across Havoc Cine, and your verified status.":
     "HAVOC CINEで使用するユーザー名と認証ステータスです。",
   Titles: "作品",
   "No titles found in this collection.": "このコレクションに作品はありません。",
@@ -579,7 +579,7 @@ const appFill: Record<string, string> = {
   "Two columns": "2列",
   "Stremio didn't confirm the move. Your collection may be unchanged. Reload to see the current state.":
     "Stremioで移動を確認できませんでした。コレクションが変更されていない可能性があります。再読み込みして現在の状態を確認してください。",
-  "Moved, but Harbor couldn't confirm the result. Reload to see the current state.":
+  "Moved, but Havoc Cine couldn't confirm the result. Reload to see the current state.":
     "移動しましたが、HAVOC CINEで結果を確認できませんでした。再読み込みして現在の状態を確認してください。",
   "Everything here is already in your account.": "ここにあるものはすべてアカウントに追加済みです。",
   "Moved 1 addon to your Stremio account. It now syncs everywhere you sign in.":
@@ -603,24 +603,24 @@ const appFill: Record<string, string> = {
   "Install an extension above to get sources":
     "ソースを取得するには、上の拡張機能をインストールしてください",
   "Add a manga source": "マンガソースを追加",
-  "Harbor does not host any manga or any sources. Connect a self-hosted server you run, install a source plugin from a repository you trust, or open a folder you already have.":
+  "Havoc Cine does not host any manga or any sources. Connect a self-hosted server you run, install a source plugin from a repository you trust, or open a folder you already have.":
     "HAVOC CINEはマンガやソースをホストしていません。ご自身で運用するサーバーに接続するか、信頼できるリポジトリからソースプラグインをインストールするか、お持ちのフォルダを開いてください。",
   "Set up a source": "ソースを設定",
   "Browse manga": "マンガを見る",
-  "Read manga in Harbor": "HAVOC CINEでマンガを読む",
-  "Harbor does not host any manga. Add a source plugin from a repository you trust, connect your own server, or open a local folder. You can turn this off anytime in Settings.":
+  "Read manga in Havoc Cine": "HAVOC CINEでマンガを読む",
+  "Havoc Cine does not host any manga. Add a source plugin from a repository you trust, connect your own server, or open a local folder. You can turn this off anytime in Settings.":
     "HAVOC CINEはマンガをホストしていません。信頼できるリポジトリからソースプラグインを追加するか、ご自身のサーバーに接続するか、ローカルフォルダを開いてください。設定でいつでも無効にできます。",
   "Enable manga sources": "マンガソースを有効にする",
-  "“Cached” just means your addon thinks that file is already saved on your debrid, ready to play instantly. That flag isn’t always right: sometimes the file isn’t actually there yet. When that happens the source won’t start, or it plays a short broken clip. It’s not a Harbor problem: pick another source, or give it a minute to finish caching and try again.":
+  "“Cached” just means your addon thinks that file is already saved on your debrid, ready to play instantly. That flag isn’t always right: sometimes the file isn’t actually there yet. When that happens the source won’t start, or it plays a short broken clip. It’s not a Havoc Cine problem: pick another source, or give it a minute to finish caching and try again.":
     "「キャッシュ済み」とは、そのファイルがすでにデブリッドに保存され、すぐに再生できるとアドオンが判断しているという意味です。ただし、この表示が常に正しいとは限らず、ファイルがまだ実際には保存されていない場合があります。その場合、ソースが再生されなかったり、破損した短い映像だけが再生されたりします。HAVOC CINEの問題ではありません。別のソースを選ぶか、キャッシュが完了するまで1分ほど待ってからもう一度お試しください。",
   "On your disk": "ディスク上",
   "Choose subtitles": "字幕を選択",
   "No subtitles": "字幕なし",
   "Couldn't load subtitles. You can start anyway and add one later in the player.":
     "字幕を読み込めませんでした。このまま再生を開始し、後でプレーヤーから追加できます。",
-  "No subtitles found. Start anyway, Harbor keeps looking while you watch.":
+  "No subtitles found. Start anyway, Havoc Cine keeps looking while you watch.":
     "字幕が見つかりませんでした。このまま再生を開始しても、HAVOC CINEは視聴中に検索を続けます。",
-  "Skip, let Harbor choose": "スキップしてHAVOC CINEに任せる",
+  "Skip, let Havoc Cine choose": "スキップしてHAVOC CINEに任せる",
   "Start playback": "再生開始",
   "Best match": "最も一致",
   "Finding subtitles…": "字幕を探しています…",
@@ -661,9 +661,9 @@ const appFill: Record<string, string> = {
   Horizontal: "横向き",
   "Chapter finished": "章を読み終えました",
   "Hidden sections": "非表示のセクション",
-  "This is a Mangayomi repo, but its sources use Dart or are not manga, so Harbor can't import them.":
+  "This is a Mangayomi repo, but its sources use Dart or are not manga, so Havoc Cine can't import them.":
     "これはMangayomiリポジトリですが、ソースがDartを使用しているか、マンガ用ではないため、HAVOC CINEにはインポートできません。",
-  "This is a Mangayomi repo. Harbor runs its JavaScript sources natively. Import them to add these sources to your manga library.":
+  "This is a Mangayomi repo. Havoc Cine runs its JavaScript sources natively. Import them to add these sources to your manga library.":
     "これはMangayomiリポジトリです。HAVOC CINEはJavaScriptソースをネイティブで実行します。インポートすると、これらのソースをマンガライブラリに追加できます。",
   "Imported {n} sources, {f} could not load":
     "{n}件のソースをインポートしました。{f}件は読み込めませんでした",
@@ -672,13 +672,13 @@ const appFill: Record<string, string> = {
   "Importing {done} of {total}": "{total}件中{done}件をインポート中",
   "Import {n} JavaScript sources": "{n}件のJavaScriptソースをインポート",
   "Import JavaScript sources": "JavaScriptソースをインポート",
-  "This is a Tachiyomi / Mihon repo. Those are Android (APK) extensions, so Harbor can't run them directly. To use these sources on desktop, run a Suwayomi server and connect Harbor to it from the Servers section.":
+  "This is a Tachiyomi / Mihon repo. Those are Android (APK) extensions, so Havoc Cine can't run them directly. To use these sources on desktop, run a Suwayomi server and connect Havoc Cine to it from the Servers section.":
     "これはTachiyomi / Mihonリポジトリです。Android（APK）用の拡張機能のため、HAVOC CINEでは直接実行できません。これらのソースをデスクトップで使用するには、Suwayomiサーバーを起動し、「サーバー」セクションからHAVOC CINEに接続してください。",
-  "This is a Mangayomi repo. Native import isn't supported yet. For the largest catalog today, run a Suwayomi server and connect Harbor to it from the Servers section.":
+  "This is a Mangayomi repo. Native import isn't supported yet. For the largest catalog today, run a Suwayomi server and connect Havoc Cine to it from the Servers section.":
     "これはMangayomiリポジトリです。ネイティブインポートにはまだ対応していません。現時点で最大規模のカタログを利用するには、Suwayomiサーバーを起動し、「サーバー」セクションからHAVOC CINEに接続してください。",
-  "This is a Paperback (iOS) repo, which Harbor can't use. For desktop sources, connect a Suwayomi server from the Servers section.":
+  "This is a Paperback (iOS) repo, which Havoc Cine can't use. For desktop sources, connect a Suwayomi server from the Servers section.":
     "これはPaperback（iOS）リポジトリのため、HAVOC CINEでは使用できません。デスクトップ用ソースを利用するには、「サーバー」セクションからSuwayomiサーバーに接続してください。",
-  "This doesn't look like a Harbor plugin repo. Harbor expects a JSON file shaped { name, plugins: [ ... ] }.":
+  "This doesn't look like a Havoc Cine plugin repo. Havoc Cine expects a JSON file shaped { name, plugins: [ ... ] }.":
     "HAVOC CINEプラグインのリポジトリではないようです。HAVOC CINEでは、{ name, plugins: [ ... ] } 形式のJSONファイルが必要です。",
   "Tap again to remove all {n} extensions":
     "もう一度タップすると、{n}件の拡張機能をすべて削除します",
@@ -771,22 +771,22 @@ const appFill: Record<string, string> = {
     "一覧にない新しい字幕は見つかりませんでした。",
   "{time} left": "残り{time}",
   "Loading your library…": "ライブラリを読み込み中…",
-  "Keep controlling Harbor in the background": "バックグラウンドでもHAVOC CINEを操作",
-  "Off by default, so your controller only drives Harbor while it is the focused window. Leave it off if you play games with the same controller.":
+  "Keep controlling Havoc Cine in the background": "バックグラウンドでもHAVOC CINEを操作",
+  "Off by default, so your controller only drives Havoc Cine while it is the focused window. Leave it off if you play games with the same controller.":
     "初期設定ではオフです。コントローラーでHAVOC CINEを操作できるのは、HAVOC CINEのウィンドウが選択されているときだけです。同じコントローラーでゲームをする場合は、オフのままにしてください。",
   "Use Cinemeta for title metadata": "タイトルのメタデータにCinemetaを使用",
   "Turn this off to take Cinemeta out entirely and use only your own metadata addons, such as AIOMetadata or AIOStreams. Cinemeta can go stale and show already released episodes as TBA. Leave it on unless you have a metadata addon installed, or titles will have no details.":
     "オフにするとCinemetaを完全に無効にし、AIOMetadataやAIOStreamsなど、ご自身のメタデータアドオンのみを使用します。Cinemetaの情報は古くなり、配信済みのエピソードがTBAと表示されることがあります。メタデータアドオンをインストールしていない場合はオンのままにしてください。オフにするとタイトルの詳細が表示されません。",
-  "This one also replaces Harbor's bundled players and tools, so it installs through Harbor Shipyard. Harbor closes, the installer finishes, then Harbor reopens.":
-    "このアップデートではHAVOC CINE内蔵のプレイヤーとツールも置き換えるため、HAVOC CINE Shipyardからインストールします。HAVOC CINEが終了し、インストール完了後に再起動します。",
-  "This one installs through Harbor Shipyard, but the update manifest carries no signature for it. Harbor will not run an installer it cannot verify. Download it and run it yourself.":
-    "このアップデートはHAVOC CINE Shipyardからインストールされますが、アップデートマニフェストに署名がありません。HAVOC CINEは検証できないインストーラーを実行しません。ダウンロードしてご自身で実行してください。",
+  "This one also replaces Havoc Cine's bundled players and tools, so it installs through Havoc Cine Installer. Havoc Cine closes, the installer finishes, then Havoc Cine reopens.":
+    "このアップデートではHAVOC CINE内蔵のプレイヤーとツールも置き換えるため、HAVOC CINE Installerからインストールします。HAVOC CINEが終了し、インストール完了後に再起動します。",
+  "This one installs through Havoc Cine Installer, but the update manifest carries no signature for it. Havoc Cine will not run an installer it cannot verify. Download it and run it yourself.":
+    "このアップデートはHAVOC CINE Installerからインストールされますが、アップデートマニフェストに署名がありません。HAVOC CINEは検証できないインストーラーを実行しません。ダウンロードしてご自身で実行してください。",
   "Download installer": "インストーラーをダウンロード",
   "Install and reopen": "インストールして再度開く",
-  "Harbor is closing. Harbor Shipyard will finish and reopen it.":
-    "HAVOC CINEを終了しています。HAVOC CINE Shipyardがインストールを完了し、HAVOC CINEを再起動します。",
-  "Harbor Shipyard did not finish updating Harbor. Nothing was changed.":
-    "HAVOC CINE ShipyardでHAVOC CINEのアップデートを完了できませんでした。変更はありません。",
+  "Havoc Cine is closing. Havoc Cine Installer will finish and reopen it.":
+    "HAVOC CINEを終了しています。HAVOC CINE Installerがインストールを完了し、HAVOC CINEを再起動します。",
+  "Havoc Cine Installer did not finish updating Havoc Cine. Nothing was changed.":
+    "HAVOC CINE InstallerでHAVOC CINEのアップデートを完了できませんでした。変更はありません。",
   Dismiss: "閉じる",
 };
 

@@ -11,7 +11,7 @@ export function clamp(n: number, min: number, max: number): number {
 }
 
 export function resolveAccent(settings: Settings): string {
-  return (settings.seekBarColor || "").trim() || "var(--color-accent, #e11d2e)";
+  return (settings.seekBarColor || "").trim() || "var(--color-accent, #00ff87)";
 }
 
 export type SeekSegmentSpan = { startPct: number; endPct: number; color?: string };
@@ -87,7 +87,7 @@ export function SeekBarVisual({
         className="absolute overflow-hidden rounded-full transition-[height] duration-150"
         style={fillStyle}
       >
-        {style === "pinstripe" && <div className="harbor-barberpole absolute inset-0" />}
+        {style === "pinstripe" && <div className="havoc-barberpole absolute inset-0" />}
         {glassOverlay && <div className="absolute inset-0" style={glassOverlay} />}
       </div>
       {(segments ?? []).map((s, i) => (

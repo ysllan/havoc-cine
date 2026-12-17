@@ -8,7 +8,7 @@ import { pickTmdbTitle, shouldUseEnglishTitle } from "./tmdb-title-fallback";
 const PERSON_NAME_CACHE_MAX = 3000;
 const PERSON_CACHE_MAX = 10;
 
-const PERSON_NAME_KEY = "harbor.tmdb.personName.v1";
+const PERSON_NAME_KEY = "havoc.tmdb.personName.v1";
 const personNameCache = new Map<string, number | null>();
 const personNameInflight = new Map<string, Promise<number | null>>();
 let personNameLoaded = false;

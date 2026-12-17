@@ -2,10 +2,10 @@ import { cwProfileScope, privateCwProfileId } from "./cw-profile";
 import { isNuvioProviderActive, getNuvioActiveSlot } from "./active-profile-id";
 import { durableSetItem, syncDurableStore } from "./durable-store";
 
-const KEY_PREFIX = "harbor.localcw.v1.";
-const PRIVATE_PREFIX = "harbor.localcw.private.v1.";
-const LEGACY_KEY = "harbor.localcw.v1";
-const PROFILES_KEY = "harbor.profiles.v1";
+const KEY_PREFIX = "havoc.localcw.v1.";
+const PRIVATE_PREFIX = "havoc.localcw.private.v1.";
+const LEGACY_KEY = "havoc.localcw.v1";
+const PROFILES_KEY = "havoc.profiles.v1";
 const MAX = 60;
 const FINISHED_RATIO = 0.92;
 
@@ -52,7 +52,7 @@ const cache = new Map<string, Record<string, LocalCwEntry>>();
 function nuvioAccountId(): string {
   try {
     const raw =
-      localStorage.getItem("harbor.nuvio.state.v1") ?? localStorage.getItem("harbor.nuvio.state");
+      localStorage.getItem("havoc.nuvio.state.v1") ?? localStorage.getItem("havoc.nuvio.state");
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed?.session?.user?.id) return String(parsed.session.user.id);
@@ -447,7 +447,7 @@ export function sanitizeStremioLocalCw(): void {
         key &&
         key.startsWith(KEY_PREFIX) &&
         !key.includes(".nuvio-") &&
-        !key.startsWith("harbor.localcw.v1.nuvio-")
+        !key.startsWith("havoc.localcw.v1.nuvio-")
       ) {
         const all = readAll(key);
         let keyChanged = false;
@@ -476,9 +476,9 @@ export function clearAllNuvioLocalCw(): void {
       const key = localStorage.key(i);
       if (
         key &&
-        (key.startsWith("harbor.localcw.v1.nuvio-") ||
+        (key.startsWith("havoc.localcw.v1.nuvio-") ||
           key.includes(".nuvio-") ||
-          key.startsWith("harbor.localcw.private.v1.nuvio-"))
+          key.startsWith("havoc.localcw.private.v1.nuvio-"))
       ) {
         toRemove.push(key);
       }
@@ -530,11 +530,11 @@ if (typeof window !== "undefined") {
     cache.clear();
     emit();
   };
-  window.addEventListener("harbor:active-profile-changed", onProfileChange);
-  window.addEventListener("harbor:profiles-updated", onProfileChange);
-  window.addEventListener("harbor:nuvio-profile-changed", onProfileChange);
-  window.addEventListener("harbor:nuvio-state-changed", onProfileChange);
-  window.addEventListener("harbor:account-provider-changed", () => {
+  window.addEventListener("havoc:active-profile-changed", onProfileChange);
+  window.addEventListener("havoc:profiles-updated", onProfileChange);
+  window.addEventListener("havoc:nuvio-profile-changed", onProfileChange);
+  window.addEventListener("havoc:nuvio-state-changed", onProfileChange);
+  window.addEventListener("havoc:account-provider-changed", () => {
     onProfileChange();
     if (!isNuvioProviderActive()) sanitizeStremioLocalCw();
   });

@@ -755,7 +755,7 @@ export function MangaReader({
         e.ctrlKey ||
         e.metaKey ||
         document.querySelector(
-          "[data-harbor-context-layer],[data-harbor-image-viewer],dialog[open],[aria-modal='true'],[data-dropdown-menu]",
+          "[data-havoc-context-layer],[data-havoc-image-viewer],dialog[open],[aria-modal='true'],[data-dropdown-menu]",
         )
       )
         return;
@@ -1848,7 +1848,7 @@ export function MangaReader({
 
   return createPortal(
     <div
-      data-harbor-manga-reader
+      data-havoc-manga-reader
       style={night.style}
       data-reader-keyboard-active={
         !settingsOpen && !bookmarksOpen && !pickBookmark && matchQueue.length === 0

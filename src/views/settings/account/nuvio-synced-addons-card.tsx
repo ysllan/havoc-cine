@@ -79,8 +79,8 @@ export function NuvioSyncedAddonsCard() {
 
   const setMode = (mode: "separate" | "combined") => {
     update({ nuvioAddonMode: mode });
-    window.dispatchEvent(new CustomEvent("harbor:addons-changed"));
-    window.dispatchEvent(new CustomEvent("harbor:nuvio-addons-changed"));
+    window.dispatchEvent(new CustomEvent("havoc:addons-changed"));
+    window.dispatchEvent(new CustomEvent("havoc:nuvio-addons-changed"));
   };
 
   return (

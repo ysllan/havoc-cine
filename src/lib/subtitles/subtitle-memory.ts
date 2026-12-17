@@ -3,7 +3,7 @@ import type { SubtitleDownloadAuthKind } from "./provider-auth";
 import type { SubtitleLoadMetadata } from "./types";
 import type { PlayerStreamRef } from "@/lib/view";
 
-const STORAGE_KEY = "harbor.subtitle.memory.v1";
+const STORAGE_KEY = "havoc.subtitle.memory.v1";
 const MAX_ENTRIES = 500;
 
 export type SubtitleFormat = "srt" | "vtt" | "ass" | "ssa" | "sub";

@@ -8,7 +8,7 @@ const bpSources: Record<string, string> = {
   "No sources match these filters": "このフィルターに一致するソースはありません",
   "No sources found": "ソースが見つかりません",
   "Stream over P2P?": "P2Pでストリーミングしますか？",
-  "This source is not cached. Harbor will stream it peer to peer, which shares data with other peers.":
+  "This source is not cached. Havoc Cine will stream it peer to peer, which shares data with other peers.":
     "このソースはキャッシュされていません。HAVOC CINEはP2Pでストリーミングし、ほかのピアとデータを共有します。",
   "Your debrid service is not responding. Try a different source.":
     "debridサービスが応答していません。別のソースをお試しください。",

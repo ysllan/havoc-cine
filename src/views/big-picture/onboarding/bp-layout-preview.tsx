@@ -39,13 +39,13 @@ function Frame({ on, children }: { on: boolean; children: React.ReactNode }) {
   );
 }
 
-export function BpLayoutPreview({ mode }: { mode: "harbor" | "classic" }) {
+export function BpLayoutPreview({ mode }: { mode: "havoc" | "classic" }) {
   const w = "clamp(20px, 2.4vw, 40px)";
 
   return (
     <BpOnboardAside>
       <div className="flex items-stretch gap-[clamp(10px,1.1vw,20px)]">
-        <Frame on={mode === "harbor"}>
+        <Frame on={mode === "havoc"}>
           <span
             className="relative block w-full overflow-hidden rounded-[3px] bg-[var(--bp-panel-2)]"
             style={{ aspectRatio: "16 / 7" }}

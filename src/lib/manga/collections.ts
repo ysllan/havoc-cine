@@ -225,7 +225,7 @@ export function collectionsForTitle(title?: string): MangaCollection[] {
 
 const resolveCache = new Map<string, MangaSummary[]>();
 
-const COLLECTION_CACHE_KEY = "harbor.manga.collections.v1";
+const COLLECTION_CACHE_KEY = "havoc.manga.collections.v1";
 const COLLECTION_TTL = 24 * 60 * 60 * 1000;
 const COLLECTION_CACHE_CAP = 12;
 

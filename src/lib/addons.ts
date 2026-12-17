@@ -186,7 +186,7 @@ export function invalidateUserAddons(): void {
 }
 
 if (typeof window !== "undefined") {
-  window.addEventListener("harbor:addons-changed", invalidateUserAddons);
+  window.addEventListener("havoc:addons-changed", invalidateUserAddons);
 }
 
 export function cachedUserAddons(authKey: string): Promise<Addon[]> {
@@ -289,7 +289,7 @@ export function normalizeName(name: string, type: string): string {
 
 // Region-gated addons (Max, Disney+, ...) decide what to serve from the request
 // language. On web the browser attaches Accept-Language automatically, but the
-// app's harbor_fetch sends none, so those catalogs come back empty until the user
+// app's havoc_fetch sends none, so those catalogs come back empty until the user
 // changes region by hand. Send an Accept-Language built from the region/language
 // they actually picked, so the app matches web and honours their choice.
 function addonAcceptLanguage(): string | null {
@@ -438,7 +438,7 @@ const manifestMemo = new Map<string, { at: number; manifest: Addon["manifest"] }
 let manifestGeneration = 0;
 
 if (typeof window !== "undefined") {
-  window.addEventListener("harbor:addons-changed", () => {
+  window.addEventListener("havoc:addons-changed", () => {
     manifestGeneration += 1;
     manifestMemo.clear();
   });
@@ -460,10 +460,10 @@ export async function gatherCatalogAddons(authKey: string | null): Promise<Addon
   const isNuvio = isNuvioProviderActive();
   let nuvioAddonMode = "separate";
   try {
-    // An empty `harbor.settings` string falls through to the shared mirror, as before.
-    const parsed = localStorage.getItem("harbor.settings")
-      ? readSettingsMirror("harbor.settings")
-      : readSettingsMirror("harbor.settings.shared");
+    // An empty `havoc.settings` string falls through to the shared mirror, as before.
+    const parsed = localStorage.getItem("havoc.settings")
+      ? readSettingsMirror("havoc.settings")
+      : readSettingsMirror("havoc.settings.shared");
     if (parsed?.nuvioAddonMode) nuvioAddonMode = parsed.nuvioAddonMode as string;
   } catch {}
 

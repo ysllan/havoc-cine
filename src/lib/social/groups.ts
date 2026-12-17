@@ -1,8 +1,8 @@
 import { socialGet, socialPost, socialPatch } from "./client";
 import { authToken } from "@/lib/theme-auth";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 
-const API = `${HARBOR_API_BASE}/themes/api`;
+const API = `${HAVOC_API_BASE}/themes/api`;
 
 export type GroupRole = "owner" | "admin" | "manager" | "member";
 

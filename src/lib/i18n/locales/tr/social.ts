@@ -37,7 +37,7 @@ const social: Record<string, string> = {
   "Keep chat history open": "Sohbet geçmişini açık tut",
   "Shows earlier messages over the video": "Önceki mesajları videonun üzerinde gösterir",
   Guided: "Yönlendirmeli",
-  "Harbor's public relay has not rolled out the latest protocol yet.":
+  "Havoc Cine's public relay has not rolled out the latest protocol yet.":
     "HAVOC CINE'ın herkese açık aktarıcısına en son protokol henüz dağıtılmadı.",
   "Hide streams": "Yayınları gizle",
   IMDb: "IMDb",
@@ -86,7 +86,7 @@ const social: Record<string, string> = {
   "Prompts guests to choose instead of auto-matching":
     "Otomatik eşleştirme yerine konuklardan seçim yapmalarını ister",
   "Ready to save": "Kaydetmeye hazır",
-  "Redeploy it to get the latest Watch Together fixes. Harbor's public relay updates on its own.":
+  "Redeploy it to get the latest Watch Together fixes. Havoc Cine's public relay updates on its own.":
     "En son Birlikte İzle düzeltmelerini almak için yeniden dağıtın. HAVOC CINE'ın herkese açık aktarıcısı kendiliğinden güncellenir.",
   "Relay outdated. Your self-hosted relay is running an older version.":
     "Aktarıcı güncel değil. Kendi barındırdığınız aktarıcı eski bir sürüm çalıştırıyor.",
@@ -103,7 +103,7 @@ const social: Record<string, string> = {
   "Show cursors": "İmleçleri göster",
   "Show remaining time": "Kalan süreyi göster",
   "Show streams": "Yayınları göster",
-  "Show your AniList lists as rails on the Anime page, keep your watch progress in sync as you finish episodes, and use your AniList avatar as your Harbor photo. Free at anilist.co.":
+  "Show your AniList lists as rails on the Anime page, keep your watch progress in sync as you finish episodes, and use your AniList avatar as your Havoc Cine photo. Free at anilist.co.":
     "AniList listelerinizi Anime sayfasında şeritler hâlinde gösterin, bölümleri bitirdikçe izleme ilerlemenizi senkronize edin ve AniList avatarınızı HAVOC CINE profil fotoğrafınız olarak kullanın. anilist.co adresinde ücretsizdir.",
   "Sign in to": "Oturum açılacak hizmet",
   "Sign in to Stremio or connect Trakt to see what you've been watching here.":
@@ -117,7 +117,7 @@ const social: Record<string, string> = {
   "Start a new room": "Yeni bir oda başlat",
   "Start a room first.": "Önce bir oda başlatın.",
   "Starting…": "Başlatılıyor…",
-  "Sync and track movies, shows, and anime across everything you use. Harbor marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
+  "Sync and track movies, shows, and anime across everything you use. Havoc Cine marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
     "Kullandığınız tüm hizmetlerde filmleri, dizileri ve animeleri senkronize edip takip edin. HAVOC CINE, bitirdiğiniz içerikleri Simkl'da izlendi olarak işaretler ve izleme planı listenizi güncel tutar. simkl.com adresinde ücretsizdir.",
   "Sync subtitles via text": "Altyazıları metinle eşitle",
   "Sync unavailable": "Senkronizasyon kullanılamıyor",

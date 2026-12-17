@@ -5,7 +5,7 @@
 // so it costs one command instead of twenty, and writes its findings out so they
 // can be pasted into tv-bench-history.md.
 //
-// Usage from D:\harbor-beta, needs the app past onboarding and on home:
+// Usage from D:\havoc-beta, needs the app past onboarding and on home:
 //   node tools/tv-verify-visual.mjs
 //   node tools/tv-verify-visual.mjs --shots=C:/some/dir
 //
@@ -16,7 +16,7 @@ import http from "node:http";
 import { execSync } from "node:child_process";
 import fs from "node:fs";
 
-const PKG = "app.harbor";
+const PKG = "gg.havoc.cine";
 const argv = Object.fromEntries(
   process.argv.slice(2).map((a) => {
     const m = a.match(/^--([^=]+)(?:=(.*))?$/);
@@ -123,7 +123,7 @@ const say = (label, verdict, detail) => {
 };
 
 preflight();
-console.log("preflight ok: screen ON, harbor foreground\n");
+console.log("preflight ok: screen ON, havoc foreground\n");
 
 const c = await cdp();
 if (!c) {

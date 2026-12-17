@@ -4,10 +4,10 @@ fn baseline() -> minecraft_pack_state::Manifest { minecraft_pack_state::Manifest
 struct Fixture { base: PathBuf, root: PathBuf, library: PathBuf, value: Instance, folder: PathBuf }
 impl Fixture {
     fn new() -> Self {
-        let base = std::env::var_os("HARBOR_GAME_TEST_ROOT").map(PathBuf::from).unwrap_or_else(std::env::temp_dir); fs::create_dir_all(&base).unwrap(); let root = base.join(format!("minecraft-pack-transaction-{}", uuid::Uuid::new_v4())); fs::create_dir(&root).unwrap();
+        let base = std::env::var_os("HAVOC_GAME_TEST_ROOT").map(PathBuf::from).unwrap_or_else(std::env::temp_dir); fs::create_dir_all(&base).unwrap(); let root = base.join(format!("minecraft-pack-transaction-{}", uuid::Uuid::new_v4())); fs::create_dir(&root).unwrap();
         let value = instances::create("pack-transaction", root.to_str().unwrap(), "Original instance", "1.21.1").unwrap(); let library = instances::library("pack-transaction", root.to_str().unwrap()).unwrap(); let folder = library.join(&value.id);
         fs::create_dir_all(folder.join("game/saves/world")).unwrap(); fs::write(folder.join("game/saves/world/level.dat"), b"world bytes").unwrap(); fs::write(folder.join("game/options.txt"), b"custom controls").unwrap();
-        fs::create_dir_all(folder.join("game/mods/.harbor-mods-backups")).unwrap(); fs::write(folder.join("game/mods/.harbor-mods.json"), b"owned mod workspace").unwrap(); fs::write(folder.join("game/mods/.harbor-mods-backups/old.jar"), b"previous mod").unwrap();
+        fs::create_dir_all(folder.join("game/mods/.havoc-mods-backups")).unwrap(); fs::write(folder.join("game/mods/.havoc-mods.json"), b"owned mod workspace").unwrap(); fs::write(folder.join("game/mods/.havoc-mods-backups/old.jar"), b"previous mod").unwrap();
         Self { base, root, library, value, folder }
     }
     fn stage(&self) -> (Staging, String, Instance) { let stage = Staging::new(&self.library).unwrap(); let before = fingerprint(&self.folder, "pack-transaction", &self.value.id).unwrap(); let mut value = self.value.clone(); value.name = "Updated instance".into(); (stage, before, value) }
@@ -18,7 +18,7 @@ impl Drop for Fixture { fn drop(&mut self) { let root = self.root.canonicalize()
 fn instance_update_copy_commit_retains_identity_and_an_independent_previous_snapshot() {
     let f = Fixture::new(); let cancel = AtomicBool::new(false); let tree = scan(&f.folder, &cancel).unwrap(); let (stage, before, next) = f.stage(); let mut progressed = 0;
     copy(&f.folder, &stage.path, &tree, 0, &cancel, |bytes| progressed = bytes).unwrap(); assert_eq!(progressed, tree.bytes);
-    assert_eq!(fs::read(stage.path.join("game/mods/.harbor-mods.json")).unwrap(),b"owned mod workspace"); assert_eq!(fs::read(stage.path.join("game/mods/.harbor-mods-backups/old.jar")).unwrap(),b"previous mod");
+    assert_eq!(fs::read(stage.path.join("game/mods/.havoc-mods.json")).unwrap(),b"owned mod workspace"); assert_eq!(fs::read(stage.path.join("game/mods/.havoc-mods-backups/old.jar")).unwrap(),b"previous mod");
     fs::write(stage.path.join("game/new-pack-file.txt"), b"new").unwrap(); commit("pack-transaction", &f.folder, stage, &before, &next, &baseline()).unwrap();
     let active: Instance = instances::read(&f.folder.join(instances::RECORD)).unwrap(); assert_eq!(active.id, f.value.id); assert_eq!(active.name, "Updated instance");
     let (previous, old, _) = previous(&f.library, &f.folder, "pack-transaction", &f.value.id).unwrap().unwrap(); assert_eq!(old.name, f.value.name); assert!(!previous.join("game/new-pack-file.txt").exists());

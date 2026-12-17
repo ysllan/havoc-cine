@@ -48,7 +48,7 @@ function harness(storage = new Map<string, string>()) {
         return true;
       },
       setItemWithRecovery: (key: string, value: string) => {
-        if (failMigrationCopy && key.startsWith("harbor.queue.v2.")) return false;
+        if (failMigrationCopy && key.startsWith("havoc.queue.v2.")) return false;
         storage.set(key, value);
         return true;
       },
@@ -75,13 +75,13 @@ function harness(storage = new Map<string, string>()) {
     storage,
     switchProfile: (id: string, notify = true) => {
       profile = id;
-      if (notify) events.dispatchEvent(new Event("harbor:active-profile-changed"));
+      if (notify) events.dispatchEvent(new Event("havoc:active-profile-changed"));
     },
     switchNuvio: (owner: string, index: number) => {
       nuvio = true;
       account = owner;
       slot = index;
-      events.dispatchEvent(new Event("harbor:nuvio-state-changed"));
+      events.dispatchEvent(new Event("havoc:nuvio-state-changed"));
     },
     notifications: () => notifications,
     storageChanged: (key: string) => {
@@ -229,9 +229,9 @@ test("mutations resolve the current profile even before its change event", () =>
 test("legacy queue migrates once to the primary profile with its resume pointer", () => {
   const legacy = JSON.stringify([{ id: "legacy", meta: movie("old"), addedAt: 1 }]);
   const storage = new Map([
-    ["harbor.queue.v1", legacy],
-    ["harbor.queue.resumeItem.v1", "legacy"],
-    ["harbor.queue.sleepAtEnd.v1", "1"],
+    ["havoc.queue.v1", legacy],
+    ["havoc.queue.resumeItem.v1", "legacy"],
+    ["havoc.queue.sleepAtEnd.v1", "1"],
   ]);
   const h = harness(storage);
   h.switchProfile("child");
@@ -239,7 +239,7 @@ test("legacy queue migrates once to the primary profile with its resume pointer"
   h.switchProfile("primary");
   assert.equal(h.queue.useQueueResumeItem()?.id, "legacy");
   assert.equal(h.queue.getSleepAtEnd(), true);
-  assert.equal(storage.get("harbor.queue.v1"), legacy);
+  assert.equal(storage.get("havoc.queue.v1"), legacy);
   h.queue.queueClear();
   assert.equal(harness(storage).queue.getQueueStartItem(true), null);
 });
@@ -267,21 +267,21 @@ test("Nuvio accounts and slots have separate queues and signed-out storage is no
 
 test("migration failure retains the original data and retries only for its claimed owner", () => {
   const legacy = JSON.stringify([{ id: "old", meta: movie("old"), addedAt: 1 }]);
-  const h = harness(new Map([["harbor.queue.v1", legacy]]));
+  const h = harness(new Map([["havoc.queue.v1", legacy]]));
   h.failMigrationCopy(true);
   assert.equal(h.queue.getQueueStartItem(), null);
-  assert.equal(h.storage.get("harbor.queue.v1"), legacy);
+  assert.equal(h.storage.get("havoc.queue.v1"), legacy);
   h.failMigrationCopy(false);
   h.switchNuvio("account-a", 1);
   assert.equal(h.queue.getQueueStartItem(), null);
-  assert.equal(JSON.parse(h.storage.get("harbor.queue.v2.profile.primary")!).items[0].id, "old");
+  assert.equal(JSON.parse(h.storage.get("havoc.queue.v2.profile.primary")!).items[0].id, "old");
 });
 
 test("migration never overwrites an existing scoped queue", () => {
   const storage = new Map([
-    ["harbor.queue.v1", JSON.stringify([{ id: "old", meta: movie("old"), addedAt: 1 }])],
+    ["havoc.queue.v1", JSON.stringify([{ id: "old", meta: movie("old"), addedAt: 1 }])],
     [
-      "harbor.queue.v2.profile.primary",
+      "havoc.queue.v2.profile.primary",
       JSON.stringify({
         items: [{ id: "new", meta: movie("new"), addedAt: 2 }],
         resumeItemId: "new",
@@ -293,7 +293,7 @@ test("migration never overwrites an existing scoped queue", () => {
   assert.equal(h.queue.getQueueStartItem(true)?.id, "new");
   h.switchProfile("child");
   assert.equal(h.queue.getQueueStartItem(), null);
-  assert.ok(storage.has("harbor.queue.v1"));
+  assert.ok(storage.has("havoc.queue.v1"));
 });
 
 test("storage events refresh only the affected profile data", () => {
@@ -302,7 +302,7 @@ test("storage events refresh only the affected profile data", () => {
   h.switchProfile("child");
   h.queue.queueAdd(movie("child-old"));
   h.switchProfile("primary");
-  const key = "harbor.queue.v2.profile.child";
+  const key = "havoc.queue.v2.profile.child";
   h.storage.set(
     key,
     JSON.stringify({
@@ -319,11 +319,11 @@ test("storage events refresh only the affected profile data", () => {
 
 test("Nuvio legacy migration targets slot one of a known account, not the first viewed slot", () => {
   const storage = new Map([
-    ["harbor.queue.v1", JSON.stringify([{ id: "old", meta: movie("old"), addedAt: 1 }])],
+    ["havoc.queue.v1", JSON.stringify([{ id: "old", meta: movie("old"), addedAt: 1 }])],
   ]);
   const h = harness(storage);
   h.switchNuvio("", 2);
-  assert.equal(storage.has("harbor.queue.migration.v2"), false);
+  assert.equal(storage.has("havoc.queue.migration.v2"), false);
   h.switchNuvio("account-a", 2);
   assert.equal(h.queue.getQueueStartItem(), null);
   h.switchNuvio("account-a", 1);
@@ -587,7 +587,7 @@ test("manual removal does not add history entries", () => {
 test("existing scoped queues without history remain readable", () => {
   const storage = new Map([
     [
-      "harbor.queue.v2.profile.primary",
+      "havoc.queue.v2.profile.primary",
       JSON.stringify({
         items: [{ id: "existing", meta: movie("existing"), addedAt: 1 }],
         resumeItemId: "existing",

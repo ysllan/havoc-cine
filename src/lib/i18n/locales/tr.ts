@@ -392,15 +392,15 @@ const tr: Record<string, string> = {
   ...liveWeb,
   ...seekSteps,
   "Refract sync": "Refract eşitlemesi",
-  "Sync watched history and Harbor watchlist changes with Refract.":
+  "Sync watched history and Havoc Cine watchlist changes with Refract.":
     "İzleme geçmişini ve HAVOC CINE izleme listesi değişikliklerini Refract ile eşitle.",
   "Refract personal API key": "Refract kişisel API anahtarı",
   "Verifying...": "Doğrulanıyor…",
   "Connect Refract": "Refract'ı bağla",
-  "Refract key saved in Harbor's secret store":
+  "Refract key saved in Havoc Cine's secret store":
     "Refract anahtarı HAVOC CINE'ın güvenli deposuna kaydedildi",
   "Sync watched history and watchlist": "İzleme geçmişini ve izleme listesini eşitle",
-  "Send watched history and watchlist changes from Harbor to Refract. Only the primary Harbor profile is synced.":
+  "Send watched history and watchlist changes from Havoc Cine to Refract. Only the primary Havoc Cine profile is synced.":
     "İzleme geçmişini ve izleme listesi değişikliklerini HAVOC CINE'dan Refract'a gönder. Yalnızca HAVOC CINE'ın ana profili eşitlenir.",
   "Retry pending watches": "Bekleyen izleme kayıtlarını yeniden gönder",
   "Disconnect Refract": "Refract bağlantısını kes",
@@ -414,9 +414,9 @@ const tr: Record<string, string> = {
   "Automatic watch threshold": "Otomatik izleme kaydı eşiği",
   "After {count} minutes": "{count} dakika sonra",
   "{count}% (default)": "%{count} (varsayılan)",
-  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Harbor's own completion threshold is unchanged.":
+  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Havoc Cine's own completion threshold is unchanged.":
     "Oynatma seçilen süreye veya yüzdeye ulaştığında filmi ya da bölümü Refract'a kaydet. Eşiğin ilerisine atlamak da geçerlidir. Erken kayıt, içeriği kısmen izlenmiş değil, izlenmiş olarak işaretler. HAVOC CINE'ın kendi tamamlanma eşiği değişmez.",
-  "Harbor → Refract Plan to Watch": "HAVOC CINE → Refract: izlenecekler",
+  "Havoc Cine → Refract Plan to Watch": "HAVOC CINE → Refract: izlenecekler",
   "New watchlist additions and removals are sent automatically while sync is enabled. Requires library:write; reconnect with an updated key if needed. Existing Refract history and other library statuses are preserved.":
     "Eşitleme etkin olduğunda izleme listesine yapılan eklemeler ve çıkarmalar otomatik gönderilir. library:write izni gerekir; gerekirse güncel bir anahtarla yeniden bağlan. Mevcut Refract geçmişi ve diğer kitaplık durumları korunur.",
   "{sent} sent · {pending} pending · {failed} unmatched":

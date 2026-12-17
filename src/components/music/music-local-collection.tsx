@@ -90,8 +90,8 @@ export function MusicLocalCollection({
   }, [load, revision, query]);
   useEffect(() => {
     const changed = () => setRevision((value) => value + 1);
-    window.addEventListener("harbor:music-library-changed", changed);
-    return () => window.removeEventListener("harbor:music-library-changed", changed);
+    window.addEventListener("havoc:music-library-changed", changed);
+    return () => window.removeEventListener("havoc:music-library-changed", changed);
   }, []);
   return (
     <section

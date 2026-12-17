@@ -131,7 +131,7 @@ export function MediaPicker({
       </div>
 
       {hits.length > 0 && (
-        <div className="harbor-scroll flex max-h-[240px] flex-col gap-0.5 overflow-y-auto pe-0.5">
+        <div className="havoc-scroll flex max-h-[240px] flex-col gap-0.5 overflow-y-auto pe-0.5">
           {hits.map((h) => (
             <button
               key={`${h.kind}:${h.id}`}

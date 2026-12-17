@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
-import { AllAddonsIcon } from "@/components/icons/harbor-glyphs";
+import { AllAddonsIcon } from "@/components/icons/havoc-glyphs";
 import { useT } from "@/lib/i18n";
 import type { MangaChapter } from "@/views/manga/manga-reader/reader-types";
 
-const CHAPTER_SOURCE_KEY = "harbor.manga.chaptersource.v1";
+const CHAPTER_SOURCE_KEY = "havoc.manga.chaptersource.v1";
 
 export function loadChapterSource(): string {
   try {

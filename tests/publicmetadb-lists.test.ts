@@ -203,13 +203,13 @@ test("account changes during list preparation prevent writes and discard cached 
   });
 });
 
-test("default list preferences are scoped to the active Harbor profile", async () => {
+test("default list preferences are scoped to the active Havoc Cine profile", async () => {
   await fixture(async () => {
     setPmdbDefaultListId("primary-list");
-    localStorage.setItem("harbor.profiles.v1", JSON.stringify({ activeId: "second" }));
+    localStorage.setItem("havoc.profiles.v1", JSON.stringify({ activeId: "second" }));
     assert.equal(getPmdbDefaultListId(), null);
     setPmdbDefaultListId("second-list");
-    localStorage.removeItem("harbor.profiles.v1");
+    localStorage.removeItem("havoc.profiles.v1");
     assert.equal(getPmdbDefaultListId(), "primary-list");
     assert.equal(
       [...Array(localStorage.length)]

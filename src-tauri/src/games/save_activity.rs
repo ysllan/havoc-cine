@@ -30,10 +30,10 @@ mod tests {
     #[test]
     fn save_owner_excludes_other_writers_and_releases_on_drop() {
         let dir = std::env::temp_dir();
-        let path = dir.join(format!("harbor-save-lease-{}", uuid::Uuid::new_v4()));
+        let path = dir.join(format!("havoc-save-lease-{}", uuid::Uuid::new_v4()));
         let game = acquire(&path).unwrap();
         assert!(acquire(&path).is_err());
-        let other = acquire(&dir.join(format!("harbor-save-lease-{}", uuid::Uuid::new_v4()))).unwrap();
+        let other = acquire(&dir.join(format!("havoc-save-lease-{}", uuid::Uuid::new_v4()))).unwrap();
         drop(game);
         assert!(acquire(&path).is_ok());
         drop(other);

@@ -18,12 +18,12 @@ impl Guard {
 }
 
 // Generic folder actions must obey the same launch lock when their destination
-// belongs to a Harbor instance. A folder picker must not bypass this protection.
+// belongs to a Havoc Cine instance. A folder picker must not bypass this protection.
 pub fn guard(profile: &str, root: &Path) -> Result<Option<Guard>> {
     if !named(root, "mods") { return Ok(None); }
     let Some(game) = root.parent().filter(|p| named(p, "game")) else { return Ok(None); };
     let folder = game.parent().ok_or("mods_folder")?;
-    let managed_layout = folder.parent().and_then(Path::parent).is_some_and(|p| named(p, "Harbor Minecraft"));
+    let managed_layout = folder.parent().and_then(Path::parent).is_some_and(|p| named(p, "Havoc Cine Minecraft"));
     if !managed_layout && !folder.join(instances::RECORD).exists() { return Ok(None); }
     let _work = minecraft_runtime::start(profile, &uuid::Uuid::new_v4().to_string()).map_err(|_| "mods_busy")?;
     let id = folder.file_name().and_then(|v| v.to_str()).ok_or("mods_record")?;

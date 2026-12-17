@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { clearMangaReading } from "@/lib/manga-reading-state";
 
-export const MANGA_READER_PREFS_KEY = "harbor.manga.reader.v1";
+export const MANGA_READER_PREFS_KEY = "havoc.manga.reader.v1";
 
 const listeners = new Set<() => void>();
 const volatile = new Map<string, boolean>();

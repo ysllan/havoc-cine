@@ -155,7 +155,7 @@ export function RowSkeleton({
         {Array.from({ length: landscape ? 8 : 14 }).map((_, i) => (
           <div
             key={i}
-            className="harbor-skel flex-shrink-0 bg-elevated/50"
+            className="havoc-skel flex-shrink-0 bg-elevated/50"
             style={{
               width: w,
               aspectRatio: landscape ? "16 / 9" : "2 / 3",

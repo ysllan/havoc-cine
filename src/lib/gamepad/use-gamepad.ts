@@ -22,7 +22,7 @@ import {
 
 const isTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
-const CONTROLLER_ACTIVITY = "harbor:controller-activity";
+const CONTROLLER_ACTIVITY = "havoc:controller-activity";
 const NAV_WHEN_CONTROLS_UP = new Set<GpButton>(["dup", "ddown", "dleft", "dright", "south"]);
 
 function controlsUp(): boolean {
@@ -151,7 +151,7 @@ export function useGamepad(): void {
     };
 
     const contentOverlayOpen = () =>
-      !!document.querySelector("[data-harbor-context-layer],[data-harbor-image-viewer]");
+      !!document.querySelector("[data-havoc-context-layer],[data-havoc-image-viewer]");
     const fireButton = (button: GpButton, repeat = false) => {
       if (isGamepadCaptured()) return;
       if (playerRef.current && !contentOverlayOpen()) {
@@ -166,7 +166,7 @@ export function useGamepad(): void {
       if (nav && !keyboardNav(nav)) {
         dispatchTvNav(nav, repeat);
         document.activeElement?.dispatchEvent(
-          new CustomEvent("harbor-controller-focus", { bubbles: true }),
+          new CustomEvent("havoc-controller-focus", { bubbles: true }),
         );
       }
     };

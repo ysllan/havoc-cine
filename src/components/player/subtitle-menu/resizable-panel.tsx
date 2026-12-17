@@ -14,7 +14,7 @@ import {
   type SubtitlePanelSize,
 } from "./panel-size";
 
-const STORAGE_KEY = "harbor.subtitle-menu-size-v1";
+const STORAGE_KEY = "havoc.subtitle-menu-size-v1";
 
 function currentViewport(): SubtitlePanelSize {
   return { width: window.innerWidth, height: window.innerHeight };

@@ -52,7 +52,7 @@ export function MultiviewView({
   const hideControls = collapsed || windowFullscreen;
   const [bannerHidden, setBannerHidden] = useState(() => {
     try {
-      return localStorage.getItem("harbor.multiview.banner-dismissed") === "1";
+      return localStorage.getItem("havoc.multiview.banner-dismissed") === "1";
     } catch {
       return false;
     }
@@ -60,14 +60,14 @@ export function MultiviewView({
   const dismissBanner = () => {
     setBannerHidden(true);
     try {
-      localStorage.setItem("harbor.multiview.banner-dismissed", "1");
+      localStorage.setItem("havoc.multiview.banner-dismissed", "1");
     } catch {
       /* ignore */
     }
   };
 
   useEffect(() => {
-    window.dispatchEvent(new CustomEvent("harbor:immersive", { detail: hideControls }));
+    window.dispatchEvent(new CustomEvent("havoc:immersive", { detail: hideControls }));
   }, [hideControls]);
 
   useEffect(() => {
@@ -84,7 +84,7 @@ export function MultiviewView({
 
   useEffect(
     () => () => {
-      window.dispatchEvent(new CustomEvent("harbor:immersive", { detail: false }));
+      window.dispatchEvent(new CustomEvent("havoc:immersive", { detail: false }));
       void exitWindowFullscreen();
     },
     [],
@@ -116,7 +116,7 @@ export function MultiviewView({
 
   return (
     <div
-      data-harbor-multiview-active={active ? "true" : undefined}
+      data-havoc-multiview-active={active ? "true" : undefined}
       className="flex h-full min-h-0 flex-col"
     >
       <div

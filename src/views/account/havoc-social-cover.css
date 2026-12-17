@@ -1,0 +1,49 @@
+.havoc-social-cover .havoc-social-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.havoc-social-cover .havoc-social-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: havoc-social-typing 1800ms ease-in-out infinite;
+}
+
+.havoc-social-cover .havoc-social-dot-1 {
+  animation-delay: 120ms;
+}
+
+.havoc-social-cover .havoc-social-dot-2 {
+  animation-delay: 240ms;
+}
+
+.havoc-social-cover[data-paused="true"] .havoc-social-dot {
+  animation-play-state: paused;
+}
+
+.havoc-social-cover[data-active="false"] .havoc-social-dot {
+  animation: none;
+}
+
+@keyframes havoc-social-typing {
+  0%,
+  12%,
+  44%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  28% {
+    transform: translateY(-5px);
+    opacity: 0.82;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .havoc-social-cover .havoc-social-dot {
+    animation: none;
+  }
+}

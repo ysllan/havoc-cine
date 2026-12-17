@@ -8,7 +8,7 @@ type StreamLike = {
   title?: string | null;
 };
 
-const STORAGE_KEY = "harbor.dead-streams.v1";
+const STORAGE_KEY = "havoc.dead-streams.v1";
 const DEFAULT_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 export const STUB_TTL_MS = 4 * 60 * 60 * 1000;
 export const SHORT_PLAYBACK_SEC = 180;

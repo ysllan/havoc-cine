@@ -490,7 +490,7 @@ export function RemoteHostMount() {
 
   useEffect(() => {
     if (!isTauri) return;
-    void invoke<{ name: string }>("harbor_lan_identity")
+    void invoke<{ name: string }>("havoc_lan_identity")
       .then((id) => {
         setRemoteHostName(id.name);
         if (enabled) pushSnapshot();
@@ -551,7 +551,7 @@ export function RemoteHostMount() {
                   sendToRemoteClient(clientId, {
                     t: "error",
                     code: "remote-update-required",
-                    message: "Refresh the Harbor remote page to update the reader controls.",
+                    message: "Refresh the Havoc Cine remote page to update the reader controls.",
                   });
                 } else {
                   // The old bundle understands only the pairing alert. Stop its

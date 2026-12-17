@@ -165,7 +165,7 @@ export function ColorPopover({
                 if (panelRef.current?.contains(next) || wrapRef.current?.contains(next)) return;
                 setOpen(false);
               }}
-              className="animate-nudge-in fixed z-[320] w-[280px] rounded-md bg-surface p-3 harbor-float"
+              className="animate-nudge-in fixed z-[320] w-[280px] rounded-md bg-surface p-3 havoc-float"
               style={{
                 top: pos.top,
                 left: pos.left,

@@ -21,7 +21,7 @@ export function DesktopOnlyBlock({ children }: { children: ReactNode }) {
 }
 
 export function Label({ children }: { children: React.ReactNode }) {
-  return <span className="harbor-settings-label">{children}</span>;
+  return <span className="havoc-settings-label">{children}</span>;
 }
 
 export function SubField({
@@ -49,7 +49,7 @@ export function SubField({
 export function previewFamily(id: string): string {
   if (id.startsWith("custom:")) {
     const slug = id.slice("custom:".length);
-    return `"harbor-font-${slug}", "Inter", system-ui, sans-serif`;
+    return `"havoc-font-${slug}", "Inter", system-ui, sans-serif`;
   }
   switch (id) {
     case "system":

@@ -12,8 +12,8 @@ use tauri::{
 #[path = "tray_popup_geometry.rs"]
 mod geometry;
 
-pub const LABEL: &str = "harbor-tray-menu";
-const EVENT: &str = "harbor://tray-menu-state";
+pub const LABEL: &str = "havoc-tray-menu";
+const EVENT: &str = "havoc://tray-menu-state";
 const READY_TIMEOUT: Duration = Duration::from_secs(10);
 const CLOSE_TIMEOUT: Duration = Duration::from_millis(250);
 /// How long a freshly presented menu ignores a focus loss.
@@ -134,7 +134,7 @@ impl TrayDisplay {
     }
 }
 
-/// The branded menu is what a right click opens, so the popup holds Harbor's own
+/// The branded menu is what a right click opens, so the popup holds Havoc Cine's own
 /// palette until the frontend publishes the active theme. Without it the tray
 /// would fall back to the native menu for as long as the app takes to load.
 fn default_display() -> TrayDisplay {
@@ -160,17 +160,17 @@ fn default_display() -> TrayDisplay {
         theme_id: "cool-grey".to_string(),
         themes: vec![ThemeEntry {
             id: "cool-grey".to_string(),
-            name: "Harbor default".to_string(),
+            name: "Havoc Cine default".to_string(),
         }],
         tokens,
         labels: Labels {
-            show: "Show Harbor".to_string(),
+            show: "Show Havoc Cine".to_string(),
             theme: "Theme".to_string(),
             always_on_top: "Always on Top".to_string(),
             pause_minimized: "Pause When Minimized".to_string(),
             pause_unfocused: "Pause When Unfocused".to_string(),
             close_to_tray: "Close to Tray".to_string(),
-            quit: "Quit Harbor".to_string(),
+            quit: "Quit Havoc Cine".to_string(),
             error: "Could not apply this change. Try again.".to_string(),
         },
         direction: Direction::Ltr,
@@ -359,7 +359,7 @@ fn ensure_window(app: AppHandle) {
     std::thread::spawn(move || {
         let result = (|| -> Result<WebviewWindow, String> {
             let tray = app
-                .tray_by_id("harbor-tray")
+                .tray_by_id("havoc-tray")
                 .ok_or("tray owner unavailable")?;
             let owner = tray
                 .with_inner_tray_icon(|inner| inner.window_handle() as isize)
@@ -372,7 +372,7 @@ fn ensure_window(app: AppHandle) {
             let builder =
                 WebviewWindowBuilder::new(&app, LABEL, WebviewUrl::App("tray.html".into()))
                     .owner_raw(windows::Win32::Foundation::HWND(owner as *mut _))
-                    .title("Harbor")
+                    .title("Havoc Cine")
                     .inner_size(520.0, 450.0)
                     .visible(false)
                     .focused(false)
@@ -389,7 +389,7 @@ fn ensure_window(app: AppHandle) {
                 .map_err(|error| error.to_string())?;
             if let Err(error) = disable_native_transitions(&window) {
                 // A cosmetic DWM failure must not take away the working menu.
-                eprintln!("[harbor::tray] disable native transitions: {error}");
+                eprintln!("[havoc::tray] disable native transitions: {error}");
             }
             // The window must not keep the decorations it was created with: the
             // native layer paints a caption over the menu while it is shown.
@@ -405,13 +405,13 @@ fn ensure_window(app: AppHandle) {
         match result {
             Ok(window) => {
                 if let Err(error) = with_state(&app, |state| state.creating = false) {
-                    eprintln!("[harbor::tray] window state: {error}");
+                    eprintln!("[havoc::tray] window state: {error}");
                 }
                 if !with_state(&app, |state| state.enabled).unwrap_or(false)
                     || app.get_webview_window("main").is_none()
                 {
                     if let Err(error) = window.destroy() {
-                        eprintln!("[harbor::tray] late window cleanup: {error}");
+                        eprintln!("[havoc::tray] late window cleanup: {error}");
                     }
                     return;
                 }
@@ -436,14 +436,14 @@ fn ensure_window(app: AppHandle) {
                                 return;
                             }
                             if let Err(error) = dismiss(&handle) {
-                                eprintln!("[harbor::tray] dismiss: {error}");
+                                eprintln!("[havoc::tray] dismiss: {error}");
                             }
                         }
                     }
                     WindowEvent::CloseRequested { api, .. } => {
                         api.prevent_close();
                         if let Err(error) = dismiss(&handle) {
-                            eprintln!("[harbor::tray] dismiss: {error}");
+                            eprintln!("[havoc::tray] dismiss: {error}");
                         }
                     }
                     _ => {}
@@ -461,7 +461,7 @@ fn ensure_window(app: AppHandle) {
                 if let Ok(Some(id)) = requested {
                     fallback(&app, id, &format!("create menu: {error}"));
                 } else {
-                    eprintln!("[harbor::tray] create menu: {error}");
+                    eprintln!("[havoc::tray] create menu: {error}");
                 }
             }
         }
@@ -584,7 +584,7 @@ pub fn request_open(app: &AppHandle, anchor: tauri::Rect) {
                         fallback(&fallback_handle, id, "menu render timeout");
                     }
                 }) {
-                    eprintln!("[harbor::tray] schedule fallback: {error}");
+                    eprintln!("[havoc::tray] schedule fallback: {error}");
                 }
             });
             if let Err(error) = with_state(app, |state| {
@@ -594,7 +594,7 @@ pub fn request_open(app: &AppHandle, anchor: tauri::Rect) {
                     watchdog.abort();
                 }
             }) {
-                eprintln!("[harbor::tray] watchdog: {error}");
+                eprintln!("[havoc::tray] watchdog: {error}");
             }
         }
         Ok(None) => {}
@@ -610,13 +610,13 @@ fn fallback(app: &AppHandle, id: u64, error: &str) {
     if !current {
         return;
     }
-    eprintln!("[harbor::tray] {error}; using native menu");
+    eprintln!("[havoc::tray] {error}; using native menu");
     if let Err(error) = dismiss_immediately(app) {
-        eprintln!("[harbor::tray] fallback dismiss: {error}");
+        eprintln!("[havoc::tray] fallback dismiss: {error}");
     }
-    if let Some(tray) = app.tray_by_id("harbor-tray") {
+    if let Some(tray) = app.tray_by_id("havoc-tray") {
         if let Err(error) = tray.with_inner_tray_icon(|inner| inner.show_menu()) {
-            eprintln!("[harbor::tray] native fallback: {error}");
+            eprintln!("[havoc::tray] native fallback: {error}");
         }
     }
 }
@@ -638,10 +638,10 @@ fn dismiss(app: &AppHandle) -> Result<Snapshot, String> {
             let close_handle = handle.clone();
             if let Err(error) = handle.run_on_main_thread(move || {
                 if let Err(error) = complete_dismiss(&close_handle, id) {
-                    eprintln!("[harbor::tray] finish close: {error}");
+                    eprintln!("[havoc::tray] finish close: {error}");
                 }
             }) {
-                eprintln!("[harbor::tray] schedule close: {error}");
+                eprintln!("[havoc::tray] schedule close: {error}");
             }
         });
         with_state(app, |state| {
@@ -1151,7 +1151,7 @@ mod tests {
             theme_id: "cool-grey".into(),
             themes: vec![ThemeEntry {
                 id: "cool-grey".into(),
-                name: "Harbor default".into(),
+                name: "Havoc Cine default".into(),
             }],
             tokens: TOKEN_KEYS
                 .iter()
@@ -1233,7 +1233,7 @@ mod tests {
     fn publish_and_actions_accept_only_their_exact_window_label() {
         assert!(check_caller_label("main", "main").is_ok());
         assert!(check_caller_label(LABEL, LABEL).is_ok());
-        for label in ["main", "harbor-browser", "harbor-tray-menu-other", ""] {
+        for label in ["main", "havoc-browser", "havoc-tray-menu-other", ""] {
             assert!(check_caller_label(label, LABEL).is_err());
         }
         assert!(check_caller_label(LABEL, "main").is_err());
@@ -1253,7 +1253,7 @@ mod tests {
         for command in [
             "tray_popup_publish",
             "tray_set_prefs",
-            "harbor_scan_folder",
+            "havoc_scan_folder",
             "games_launch_custom",
             "unknown",
         ] {
@@ -1275,14 +1275,14 @@ mod tests {
     fn popup_invoke_gate_preserves_existing_windows_dispatch() {
         for label in [
             "main",
-            "harbor-browser",
-            "harbor-pip",
-            "harbor-tray-menu-other",
+            "havoc-browser",
+            "havoc-pip",
+            "havoc-tray-menu-other",
         ] {
             for command in [
                 "tray_popup_publish",
                 "tray_set_prefs",
-                "harbor_scan_folder",
+                "havoc_scan_folder",
                 "games_launch_custom",
                 "unknown",
             ] {

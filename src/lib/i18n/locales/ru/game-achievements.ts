@@ -63,7 +63,7 @@ export default {
   "games.achievementManager.consentRules":
     "HAVOC CINE использует интерфейс достижений Steam без внедрения в игры. Правила игр и условия получения наград продолжают действовать.",
   "games.achievementManager.consentSam": "На основе подхода SAM к управлению достижениями",
-  "games.achievementManager.consentOnce": "Показывается один раз для этого профиля Harbor.",
+  "games.achievementManager.consentOnce": "Показывается один раз для этого профиля Havoc Cine.",
   "games.achievementManager.consentAccept": "Понятно",
   "games.achievementManager.desktopOnly":
     "Для изменения достижений используйте HAVOC CINE в Windows с запущенным Steam.",

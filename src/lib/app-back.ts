@@ -4,7 +4,7 @@ export function requestAppBack(
   goBack: () => void,
   events: Pick<EventTarget, "dispatchEvent"> = window,
 ): boolean {
-  if (!events.dispatchEvent(new Event("harbor:local-back", { cancelable: true }))) return true;
+  if (!events.dispatchEvent(new Event("havoc:local-back", { cancelable: true }))) return true;
   if (!canGoBack) return false;
   goBack();
   return true;

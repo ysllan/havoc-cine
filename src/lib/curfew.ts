@@ -6,7 +6,7 @@ function todayKey(): string {
 }
 
 function storageKey(id: string): string {
-  return `harbor.curfew.${id}`;
+  return `havoc.curfew.${id}`;
 }
 
 export function loadCurfew(id: string): CurfewRecord {

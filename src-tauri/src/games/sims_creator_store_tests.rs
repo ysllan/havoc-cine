@@ -84,7 +84,7 @@ fn manual_creator_group_is_updated_only_after_explicit_selection_and_restores_un
     .unwrap();
     let state = Store::connect(f.path()).unwrap().apply(p).unwrap();
     let group = &state.groups[0];
-    let live = f.0.join("Mods").join(format!("Harbor-{}", group.id));
+    let live = f.0.join("Mods").join(format!("Havoc Cine-{}", group.id));
     fs::write(live.join("mc_settings.cfg"), "keep preferences").unwrap();
     let folder = files::inventory(f.path()).unwrap();
     assert_eq!(
@@ -270,7 +270,7 @@ fn required_core_cannot_be_disabled_removed_downgraded_or_silently_modified() {
     )
     .unwrap();
     p.source = Some(lot_source("fashion-authority", "2.5.2", Some("1.27")));
-    let core_file = f.0.join("Mods").join(format!("Harbor-{core}/core.package"));
+    let core_file = f.0.join("Mods").join(format!("Havoc Cine-{core}/core.package"));
     fs::write(&core_file, dbpf(3)).unwrap();
     assert_eq!(
         Store::connect(f.path()).unwrap().apply(p).unwrap_err(),

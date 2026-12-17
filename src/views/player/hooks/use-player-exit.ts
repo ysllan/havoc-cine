@@ -117,7 +117,7 @@ export function usePlayerExit(params: {
     }
     exitPlayback();
     if (isNuvioProviderActive()) {
-      window.dispatchEvent(new CustomEvent("harbor:playback-session-ended"));
+      window.dispatchEvent(new CustomEvent("havoc:playback-session-ended"));
     }
   }, [
     captureExitSnapshot,

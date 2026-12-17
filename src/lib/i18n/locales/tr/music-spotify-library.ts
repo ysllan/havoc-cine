@@ -4,7 +4,7 @@ const musicSpotifyLibrary: Record<string, string> = {
   "music.spotifyLibrary.connect": "Spotify’ı bağla",
   "music.spotifyLibrary.liked": "Beğenilen şarkılar",
   "music.spotifyLibrary.playlists": "Spotify çalma listeleri",
-  "music.spotifyLibrary.harbor": "HAVOC CINE çalma listeleri",
+  "music.spotifyLibrary.havoc": "HAVOC CINE çalma listeleri",
   "music.spotifyLibrary.back": "Spotify kitaplığına dön",
   "music.spotifyLibrary.import": "HAVOC CINE’a aktar",
   "music.spotifyLibrary.importBody":

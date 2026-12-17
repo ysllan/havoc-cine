@@ -4,7 +4,7 @@ import type { MusicPlaybackOrigin } from "./playback-origin";
 import type { MusicTrack } from "./types";
 import { queueTrackKey } from "./queue-order";
 export const PLAYLIST_AUTOPLAY_BATCH_SIZE = 50;
-const KEY = "harbor.music.playlist-autoplay.v1";
+const KEY = "havoc.music.playlist-autoplay.v1";
 const listeners = new Set<() => void>();
 export const playlistAutoplayEnabled = () => readMusicPreference(KEY) !== "0";
 export function setPlaylistAutoplayEnabled(enabled: boolean) {

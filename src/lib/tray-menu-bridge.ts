@@ -50,7 +50,7 @@ export function startTrayMenuBridge(readSettings: () => Settings): TrayMenuBridg
   function solidSurfaces(tokens: Record<string, string>): void {
     if (!context) {
       if (!warnedCanvas) {
-        console.warn("[harbor] tray color canvas unavailable; using default solid surfaces");
+        console.warn("[havoc] tray color canvas unavailable; using default solid surfaces");
         warnedCanvas = true;
       }
       for (const key of [
@@ -112,13 +112,13 @@ export function startTrayMenuBridge(readSettings: () => Settings): TrayMenuBridg
     solidSurfaces(tokens);
     tokens[TRAY_HOVER_TOKEN] = hoverToken(tokens);
     const labels: TrayLabels = {
-      show: t("Show Harbor"),
+      show: t("Show Havoc Cine"),
       theme: t("Theme"),
       alwaysOnTop: label("Always on top", "Always on Top"),
       pauseMinimized: label("Pause when minimized", "Pause When Minimized"),
       pauseUnfocused: label("Pause when unfocused", "Pause When Unfocused"),
       closeToTray: label("Close to the system tray", "Close to Tray"),
-      quit: t("Quit Harbor"),
+      quit: t("Quit Havoc Cine"),
       error: t("Could not apply this change. Try again."),
     };
     const themes = getTrayThemes();
@@ -147,7 +147,7 @@ export function startTrayMenuBridge(readSettings: () => Settings): TrayMenuBridg
       })
       .catch((error) => {
         lastPublished = "";
-        console.warn("[harbor] tray_popup_publish failed", error);
+        console.warn("[havoc] tray_popup_publish failed", error);
       });
   }
 

@@ -17,7 +17,7 @@ export type QueueSnapshot = {
 let db: Promise<IDBDatabase> | undefined;
 function openDb(): Promise<IDBDatabase> {
   return (db ??= new Promise((resolve, reject) => {
-    const request = indexedDB.open("harbor-music-queue-snapshots", 1);
+    const request = indexedDB.open("havoc-music-queue-snapshots", 1);
     request.onupgradeneeded = () =>
       request.result.createObjectStore("queues", { keyPath: ["profile", "id"] });
     request.onsuccess = () => resolve(request.result);

@@ -173,8 +173,8 @@ fn split_sevenzip_cancellation_keeps_parts_and_a_following_job_usable() {
 #[ignore]
 fn official_split_sevenzip_encoder_interoperability() {
     let _serial = SERIAL.lock().unwrap();
-    let tool = std::env::var_os("HARBOR_TEST_7ZIP")
-        .expect("Set HARBOR_TEST_7ZIP to the official console executable");
+    let tool = std::env::var_os("HAVOC_TEST_7ZIP")
+        .expect("Set HAVOC_TEST_7ZIP to the official console executable");
     for (name, options, password) in [
         ("copy", vec!["-m0=Copy"], None),
         ("solid", vec!["-m0=LZMA2:d=8m", "-ms=on"], None),

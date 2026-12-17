@@ -18,7 +18,7 @@ export function StreamBadgesPanel() {
   useSubTabs(tabs, tab, (id) => setTab(id as Tab));
   return (
     <>
-      <div key={tab} className="harbor-cascade flex flex-col gap-10">
+      <div key={tab} className="havoc-cascade flex flex-col gap-10">
         {tab === "badges" && <BadgesTab />}
         {tab === "rules" && <RulesTab />}
         {tab === "packs" && <PacksTab />}

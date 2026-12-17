@@ -3,8 +3,8 @@ export const ES = {
   "Choose your language": "Elige tu idioma",
   "Terms of service": "Términos de servicio",
   "What gets installed": "¿Qué se instala?",
-  "Installing Harbor": "Instalación del puerto",
-  "Harbor is ready": "El puerto está listo.",
+  "Installing Havoc Cine": "Instalación del puerto",
+  "Havoc Cine is ready": "El puerto está listo.",
   Back: "Atrás",
   Continue: "Continuar",
   Install: "Instalar",
@@ -13,11 +13,11 @@ export const ES = {
   Downgrade: "Rebajar",
   Cancel: "Cancelar",
   Close: "Cerrar",
-  "Launch Harbor": "Puerto de lanzamiento",
+  "Launch Havoc Cine": "Puerto de lanzamiento",
   "MIT License": "Licencia MIT",
   "Free and open source": "Gratis y de código abierto",
-  "Harbor contributors": "Contribuyentes del puerto",
-  "The licence file ships alongside Harbor in the install folder.":
+  "Havoc Cine contributors": "Contribuyentes del puerto",
+  "The licence file ships alongside Havoc Cine in the install folder.":
     "El archivo de licencia se envía junto con Harbour en la carpeta de instalación.",
   Download: "Descargar",
   "Saved to Downloads": "Guardado en Descargas",
@@ -29,7 +29,7 @@ export const ES = {
   Repair: "Reparación",
   "Only broken files are replaced": "Sólo se reemplazan los archivos rotos",
   "Your data is left alone": "Tus datos se quedan solos",
-  "Repairing Harbor": "Reparación de puerto",
+  "Repairing Havoc Cine": "Reparación de puerto",
   "Install failed: {error}": "Error de instalación: {error}",
   "Repair failed: {error}": "Reparación fallida: {error}",
   Preparing: "preparando",
@@ -42,7 +42,7 @@ export const ES = {
   "Checking shortcuts": "Comprobando atajos",
   "Checking the uninstall entry": "Comprobando la entrada de desinstalación",
   Finished: "Terminado",
-  "Harbor is repaired": "Se repara el puerto",
+  "Havoc Cine is repaired": "Se repara el puerto",
   "Checked {total} files and restored {count}.":
     "Se comprobaron los archivos {total} y se restauró {count}.",
   "Checked {total} files. Nothing needed repair.":
@@ -50,14 +50,14 @@ export const ES = {
   "The Start Menu shortcut was put back.": "Se restableció el acceso directo del menú Inicio.",
   "The uninstall entry was rewritten.": "Se reescribió la entrada de desinstalación.",
   "Your library and settings were not touched.": "Su biblioteca y configuración no fueron tocadas.",
-  "Uninstall Harbor": "Desinstalar puerto",
-  "Harbor has been removed": "El puerto ha sido eliminado.",
-  "Uninstalling Harbor": "Desinstalación de Harbour",
-  "This removes the Harbor app from this computer. Nothing else is touched.":
-    "Esto elimina la aplicación Harbor de esta computadora. No se toca nada más.",
+  "Uninstall Havoc Cine": "Desinstalar puerto",
+  "Havoc Cine has been removed": "El puerto ha sido eliminado.",
+  "Uninstalling Havoc Cine": "Desinstalación de Harbour",
+  "This removes the Havoc Cine app from this computer. Nothing else is touched.":
+    "Esto elimina la aplicación Havoc Cine de esta computadora. No se toca nada más.",
   "What gets removed": "lo que se elimina",
   "What stays": "lo que queda",
-  "Harbor {version} and its player files": "Harbor {version} y sus archivos de reproductor",
+  "Havoc Cine {version} and its player files": "Havoc Cine {version} y sus archivos de reproductor",
   "{size} in {path}": "{size} en {path}",
   "Start Menu and desktop shortcuts": "Menú Inicio y accesos directos del escritorio",
   "Your library, watch history and continue watching":
@@ -66,18 +66,18 @@ export const ES = {
   "Downloaded manga and subtitle caches": "Cachés de manga y subtítulos descargados",
   "Remove my data too": "Eliminar mis datos también",
   "Remove my data too ({size})": "Eliminar mis datos también ({size})",
-  "If Harbor was not for you": "Si Harbour no fuera para ti",
-  "Keep Harbor": "Mantener el puerto",
+  "If Havoc Cine was not for you": "Si Harbour no fuera para ti",
+  "Keep Havoc Cine": "Mantener el puerto",
   Uninstall: "Desinstalar",
   "This takes a moment.": "Esto lleva un momento.",
   "Your data was removed as well.": "Tus datos también fueron eliminados.",
   "Thanks for giving it a run.": "Gracias por intentarlo.",
   "Your library and settings are still on this computer, so reinstalling picks up exactly where you left off.":
     "Su biblioteca y configuración todavía están en esta computadora, por lo que la reinstalación continúa exactamente donde lo dejó.",
-  "Download Harbor again": "Descargar Harbor nuevamente",
-  "Harbor could not be removed": "El puerto no se pudo eliminar",
-  "Close Harbor if it is running, then try again.":
-    "Cierre Harbor si se está ejecutando y vuelva a intentarlo.",
+  "Download Havoc Cine again": "Descargar Havoc Cine nuevamente",
+  "Havoc Cine could not be removed": "El puerto no se pudo eliminar",
+  "Close Havoc Cine if it is running, then try again.":
+    "Cierre Havoc Cine si se está ejecutando y vuelva a intentarlo.",
   "The original. Addons, catalogs, its own player.":
     "El original. Addons, catálogos, reproductor propio.",
   "Stremio with community themes and plugins.": "Stremio con temas y complementos comunitarios.",
@@ -88,14 +88,14 @@ export const ES = {
   Maximize: "maximizar",
   "Close installer": "Cerrar instalador",
   "Change the install location": "Cambiar la ubicación de instalación",
-  "Choose where Harbor is installed": "Elija dónde está instalado Harbour",
-  "Harbor is a media client that runs on your own computer. This installer sets it up for your account only, and needs no administrator rights.":
-    "Harbor es un cliente multimedia que se ejecuta en su propia computadora. Este instalador lo configura sólo para su cuenta y no necesita derechos de administrador.",
+  "Choose where Havoc Cine is installed": "Elija dónde está instalado Harbour",
+  "Havoc Cine is a media client that runs on your own computer. This installer sets it up for your account only, and needs no administrator rights.":
+    "Havoc Cine es un cliente multimedia que se ejecuta en su propia computadora. Este instalador lo configura sólo para su cuenta y no necesita derechos de administrador.",
   "What happens next": "¿Qué pasa después?",
-  "Pick the language Harbor opens in": "Elija el idioma en el que se abre Harbour",
+  "Pick the language Havoc Cine opens in": "Elija el idioma en el que se abre Harbour",
   "Read the terms and accept them": "Lee los términos y acéptalos.",
   "Review every component before it lands": "Revise cada componente antes de aterrizar",
-  "Install, then launch Harbor": "Instalar y luego iniciar Harbor",
+  "Install, then launch Havoc Cine": "Instalar y luego iniciar Havoc Cine",
   Website: "Sitio web",
   Source: "Fuente",
   Bugs: "Errores",
@@ -108,49 +108,49 @@ export const ES = {
   "No {channel} releases listed yet.": "Aún no se han publicado lanzamientos de {channel}.",
   beta: "beta",
   stable: "estable",
-  "Harbor will open in {name}.": "El puerto se abrirá en {name}.",
-  "Last updated 12 August 2026. These terms cover the Harbor application and the installer you are running now. They are short on purpose. Read them before you continue.":
-    "Última actualización el 12 de agosto de 2026. Estos términos cubren la aplicación Harbor y el instalador que está ejecutando ahora. Son cortos a propósito. Léelos antes de continuar.",
-  "Harbor is a media client": "Harbour es un cliente de medios",
-  "Harbor is a media client that runs on your own computer. It plays video, remembers what you have watched, and organizes the libraries you point it at.":
-    "Harbor es un cliente multimedia que se ejecuta en su propia computadora. Reproduce vídeos, recuerda lo que has visto y organiza las bibliotecas a las que apuntas.",
-  "Harbor is not a streaming service, not a subscription, and not a catalog. Freshly installed and left alone, it has nothing to play.":
+  "Havoc Cine will open in {name}.": "El puerto se abrirá en {name}.",
+  "Last updated 12 August 2026. These terms cover the Havoc Cine application and the installer you are running now. They are short on purpose. Read them before you continue.":
+    "Última actualización el 12 de agosto de 2026. Estos términos cubren la aplicación Havoc Cine y el instalador que está ejecutando ahora. Son cortos a propósito. Léelos antes de continuar.",
+  "Havoc Cine is a media client": "Harbour es un cliente de medios",
+  "Havoc Cine is a media client that runs on your own computer. It plays video, remembers what you have watched, and organizes the libraries you point it at.":
+    "Havoc Cine es un cliente multimedia que se ejecuta en su propia computadora. Reproduce vídeos, recuerda lo que has visto y organiza las bibliotecas a las que apuntas.",
+  "Havoc Cine is not a streaming service, not a subscription, and not a catalog. Freshly installed and left alone, it has nothing to play.":
     "Harbour no es un servicio de transmisión, ni una suscripción, ni un catálogo. Recién instalado y dejado solo, no tiene nada que jugar.",
   "You supply the sources": "Tu suministras las fuentes",
-  "Every catalog, stream, subtitle and piece of artwork that Harbor shows you arrives from an addon. You choose which addons to install and you supply the address of each one. Harbor ships with none of its own.":
+  "Every catalog, stream, subtitle and piece of artwork that Havoc Cine shows you arrives from an addon. You choose which addons to install and you supply the address of each one. Havoc Cine ships with none of its own.":
     "Cada catálogo, transmisión, subtítulo y obra de arte que Harbour le muestra proviene de un complemento. Tú eliges qué complementos instalar y proporcionas la dirección de cada uno. Puerto de barcos sin nada propio.",
-  "Harbor does not curate, rank, endorse or verify addons, and it has no relationship with the people who write them. An addon you install can answer any request Harbor makes on your behalf, so install only the ones you trust.":
-    "Harbor no selecciona, clasifica, respalda ni verifica complementos, y no tiene relación con las personas que los escriben. Un complemento que instales puede responder a cualquier solicitud que Harbor haga en tu nombre, así que instala solo aquellos en los que confíes.",
+  "Havoc Cine does not curate, rank, endorse or verify addons, and it has no relationship with the people who write them. An addon you install can answer any request Havoc Cine makes on your behalf, so install only the ones you trust.":
+    "Havoc Cine no selecciona, clasifica, respalda ni verifica complementos, y no tiene relación con las personas que los escriben. Un complemento que instales puede responder a cualquier solicitud que Havoc Cine haga en tu nombre, así que instala solo aquellos en los que confíes.",
   "No content is hosted or provided": "No se aloja ni proporciona ningún contenido",
-  "Harbor hosts no media, stores no media and indexes no media. Harbor operates no source, no tracker, no index and no debrid service. Nothing you watch is served by us.":
-    "Harbor no aloja medios, no almacena medios ni indexa medios. Harbor no opera ninguna fuente, ni rastreador, ni índice ni servicio de desbridamiento. Nada de lo que ves es servido por nosotros.",
+  "Havoc Cine hosts no media, stores no media and indexes no media. Havoc Cine operates no source, no tracker, no index and no debrid service. Nothing you watch is served by us.":
+    "Havoc Cine no aloja medios, no almacena medios ni indexa medios. Havoc Cine no opera ninguna fuente, ni rastreador, ni índice ni servicio de desbridamiento. Nada de lo que ves es servido por nosotros.",
   "When you press play, the request goes to a service you chose and configured, and the response comes back from that service. What it makes available, and whether you are entitled to reach it, is a matter between you and them.":
     "Cuando presiona reproducir, la solicitud va a un servicio que usted eligió y configuró, y la respuesta regresa de ese servicio. Lo que pone a disposición y si usted tiene derecho a acceder a él es un asunto entre usted y ellos.",
   "Your responsibility": "Tu responsabilidad",
-  "You are responsible for the addons you install, the accounts you connect, and the material you reach through them. You agree to use Harbor only in ways that are lawful where you live, and to respect the rights of the people who made the work you are watching. If you cannot tell whether a source is legitimate, do not use it.":
-    "Eres responsable de los complementos que instalas, las cuentas que conectas y el material al que accedes a través de ellos. Usted acepta utilizar Harbor solo de manera que sea legal en el lugar donde vive y respetar los derechos de las personas que realizaron el trabajo que está viendo. Si no puede saber si una fuente es legítima, no la utilice.",
+  "You are responsible for the addons you install, the accounts you connect, and the material you reach through them. You agree to use Havoc Cine only in ways that are lawful where you live, and to respect the rights of the people who made the work you are watching. If you cannot tell whether a source is legitimate, do not use it.":
+    "Eres responsable de los complementos que instalas, las cuentas que conectas y el material al que accedes a través de ellos. Usted acepta utilizar Havoc Cine solo de manera que sea legal en el lugar donde vive y respetar los derechos de las personas que realizaron el trabajo que está viendo. Si no puede saber si una fuente es legítima, no la utilice.",
   "Your data": "Tus datos",
-  "Your settings, your library and your playback history stay on this computer. If you create a Harbor account and turn on sync, the data you choose to sync is also held on Harbor servers so that your devices can share it. Credentials for the services you connect are kept on your machine and are never sent to us.":
-    "Tus configuraciones, tu biblioteca y tu historial de reproducción permanecen en esta computadora. Si crea una cuenta de Harbor y activa la sincronización, los datos que elija sincronizar también se guardan en los servidores de Harbor para que sus dispositivos puedan compartirlos. Las credenciales para los servicios que conecta se guardan en su máquina y nunca nos las envían.",
+  "Your settings, your library and your playback history stay on this computer. If you create a Havoc Cine account and turn on sync, the data you choose to sync is also held on Havoc Cine servers so that your devices can share it. Credentials for the services you connect are kept on your machine and are never sent to us.":
+    "Tus configuraciones, tu biblioteca y tu historial de reproducción permanecen en esta computadora. Si crea una cuenta de Havoc Cine y activa la sincronización, los datos que elija sincronizar también se guardan en los servidores de Havoc Cine para que sus dispositivos puedan compartirlos. Las credenciales para los servicios que conecta se guardan en su máquina y nunca nos las envían.",
   Updates: "Actualizaciones",
-  "Harbor checks for updates and can install them for you. A later release may carry revised terms, and the current text always travels with the application. If you keep using Harbor after an update, you accept the terms that came with it.":
-    "Harbor busca actualizaciones y puede instalarlas por usted. Una versión posterior puede contener términos revisados ​​y el texto actual siempre viaja con la aplicación. Si continúas usando Harbour después de una actualización, aceptas los términos que la acompañan.",
+  "Havoc Cine checks for updates and can install them for you. A later release may carry revised terms, and the current text always travels with the application. If you keep using Havoc Cine after an update, you accept the terms that came with it.":
+    "Havoc Cine busca actualizaciones y puede instalarlas por usted. Una versión posterior puede contener términos revisados ​​y el texto actual siempre viaja con la aplicación. Si continúas usando Harbour después de una actualización, aceptas los términos que la acompañan.",
   "No warranty": "Sin garantía",
-  "Harbor is provided as is and as available, without warranty of any kind, whether express or implied, including the implied warranties of merchantability, fitness for a particular purpose, and noninfringement. We do not warrant that playback will be uninterrupted, that any addon will keep working, or that the software is free of defects.":
-    "Harbor se proporciona tal como está y según está disponible, sin garantía de ningún tipo, ya sea expresa o implícita, incluidas las garantías implícitas de comerciabilidad, idoneidad para un propósito particular y no infracción. No garantizamos que la reproducción será ininterrumpida, que cualquier complemento seguirá funcionando o que el software esté libre de defectos.",
+  "Havoc Cine is provided as is and as available, without warranty of any kind, whether express or implied, including the implied warranties of merchantability, fitness for a particular purpose, and noninfringement. We do not warrant that playback will be uninterrupted, that any addon will keep working, or that the software is free of defects.":
+    "Havoc Cine se proporciona tal como está y según está disponible, sin garantía de ningún tipo, ya sea expresa o implícita, incluidas las garantías implícitas de comerciabilidad, idoneidad para un propósito particular y no infracción. No garantizamos que la reproducción será ininterrumpida, que cualquier complemento seguirá funcionando o que el software esté libre de defectos.",
   "Limitation of liability": "Limitación de responsabilidad",
-  "To the fullest extent permitted by law, the Harbor authors and contributors are not liable for any claim, damage, loss of data, lost profit, or other liability arising out of the software or the use of it, whether in an action of contract, tort or otherwise. Where a limitation of this kind is not permitted, our liability is limited to the smallest amount the law allows.":
+  "To the fullest extent permitted by law, the Havoc Cine authors and contributors are not liable for any claim, damage, loss of data, lost profit, or other liability arising out of the software or the use of it, whether in an action of contract, tort or otherwise. Where a limitation of this kind is not permitted, our liability is limited to the smallest amount the law allows.":
     "En la máxima medida permitida por la ley, los autores y contribuyentes de Harbour no son responsables de ningún reclamo, daño, pérdida de datos, pérdida de ganancias u otra responsabilidad que surja del software o su uso, ya sea en una acción contractual, agraviada o de otro tipo. Cuando no se permita una limitación de este tipo, nuestra responsabilidad se limitará a la cantidad más pequeña que permita la ley.",
   License: "Licencia",
-  "Harbor is open source. The license file that ships with the application governs the source code itself, and nothing written here reduces the rights that license grants you.":
+  "Havoc Cine is open source. The license file that ships with the application governs the source code itself, and nothing written here reduces the rights that license grants you.":
     "Harbour es de código abierto. El archivo de licencia que se envía con la aplicación rige el código fuente en sí y nada de lo escrito aquí reduce los derechos que le otorga la licencia.",
   "Accepting these terms": "Aceptando estos términos",
   "Ticking the box below records that you have read these terms and that you accept them. If you do not accept them, close this installer and nothing will be written to your computer.":
     "Al marcar la casilla a continuación, indica que ha leído estos términos y que los acepta. Si no los acepta, cierre este instalador y no se escribirá nada en su computadora.",
-  "I accept the Harbor Terms of Service": "Acepto los Términos de Servicio del Puerto",
+  "I accept the Havoc Cine Terms of Service": "Acepto los Términos de Servicio del Puerto",
   "Continue to choose what gets installed.": "Continúe eligiendo lo que se instala.",
   "Accept the terms to continue.": "Acepta los términos para continuar.",
-  Harbor: "puerto",
+  Havoc Cine: "puerto",
   "Player, library, torrent engine": "Reproductor, biblioteca, motor de torrents",
   "mpv playback engine": "motor de reproducción mpv",
   "Hardware decoding, HDR, subtitles": "Decodificación de hardware, HDR, subtítulos",
@@ -171,7 +171,7 @@ export const ES = {
   "Free space unknown": "Espacio libre desconocido",
   "Your own sources": "Tus propias fuentes",
   "Bring the addons you already trust": "Trae los complementos en los que ya confías",
-  "Harbor never decides where your streams come from.":
+  "Havoc Cine never decides where your streams come from.":
     "Harbour nunca decide de dónde provienen tus transmisiones.",
   Playback: "Reproducción",
   "Real mpv, not a browser video tag": "MPV real, no una etiqueta de video del navegador",
@@ -197,24 +197,24 @@ export const ES = {
   "Copying application files": "Copiar archivos de aplicación",
   "Registering file associations": "Registrar asociaciones de archivos",
   "Writing configuration": "Configuración de escritura",
-  "Harbor is installed": "El puerto está instalado.",
-  "Launch Harbor now": "Lanzar Harbor ahora",
+  "Havoc Cine is installed": "El puerto está instalado.",
+  "Launch Havoc Cine now": "Lanzar Havoc Cine ahora",
   "Create a desktop shortcut": "Crear un acceso directo en el escritorio",
-  "Harbor will open when this window closes.": "Harbor se abrirá cuando se cierre esta ventana.",
-  "Harbor will not open now.": "El puerto no se abrirá ahora.",
+  "Havoc Cine will open when this window closes.": "Havoc Cine se abrirá cuando se cierre esta ventana.",
+  "Havoc Cine will not open now.": "El puerto no se abrirá ahora.",
   "Version {version}, {size}": "Versión {version}, {size}",
   "Installed to {path}": "Instalado en {path}",
 };
 
 Object.assign(ES, {
   "Clean install": "Instalación limpia",
-  "Permanently removes Harbor settings, accounts, library, add-ons and cached data before reinstalling. Starts fresh with first-run setup.":
+  "Permanently removes Havoc Cine settings, accounts, library, add-ons and cached data before reinstalling. Starts fresh with first-run setup.":
     "Elimina permanentemente la configuración, las cuentas, la biblioteca, los complementos y los datos almacenados en caché de Harbour antes de volver a instalarlo. Comienza de nuevo con la configuración de primera ejecución.",
-  "Erase old Harbor data?": "¿Borrar datos antiguos de Harbour?",
-  "Clean install permanently deletes your local Harbor settings, sign-ins, library, add-ons, cached data and saves stored in Harbor's data folders. This cannot be undone. Harbor will start with first-run setup after installation.":
-    "La instalación limpia elimina permanentemente la configuración local de Harbor, los inicios de sesión, la biblioteca, los complementos, los datos en caché y los archivos guardados almacenados en las carpetas de datos de Harbor. Esto no se puede deshacer. Harbour comenzará con la configuración de primera ejecución después de la instalación.",
+  "Erase old Havoc Cine data?": "¿Borrar datos antiguos de Harbour?",
+  "Clean install permanently deletes your local Havoc Cine settings, sign-ins, library, add-ons, cached data and saves stored in Havoc Cine's data folders. This cannot be undone. Havoc Cine will start with first-run setup after installation.":
+    "La instalación limpia elimina permanentemente la configuración local de Havoc Cine, los inicios de sesión, la biblioteca, los complementos, los datos en caché y los archivos guardados almacenados en las carpetas de datos de Havoc Cine. Esto no se puede deshacer. Harbour comenzará con la configuración de primera ejecución después de la instalación.",
   "Confirm clean install": "Confirmar instalación limpia",
-  "All local Harbor data will be permanently removed":
+  "All local Havoc Cine data will be permanently removed":
     "Todos los datos locales del puerto se eliminarán permanentemente.",
   "Not in this build": "No en esta construcción",
   "Plugins tab only; the extension runtime is not part of this build":

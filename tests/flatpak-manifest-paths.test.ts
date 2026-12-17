@@ -11,9 +11,9 @@ type Source =
 type Module = string | { modules?: Module[]; sources?: Source[]; "build-commands"?: string[] };
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const manifestPath = resolve(root, "flatpak/site.harbor.Harbor.yml");
+const manifestPath = resolve(root, "flatpak/site.havoc.Havoc Cine.yml");
 // Produced by an earlier build command, so never in a checkout.
-const BUILT = ["tools/linux-hdr-probe/libharbor-linux-hdr.so"];
+const BUILT = ["tools/linux-hdr-probe/libhavoc-linux-hdr.so"];
 
 const repoPath = (file: string) => relative(root, file).replaceAll("\\", "/");
 

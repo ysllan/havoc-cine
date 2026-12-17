@@ -60,7 +60,7 @@ function addonsHarness(response) {
           ),
       },
       "@/lib/debug": { dlog() {}, dwarn() {} },
-      "@/lib/fetch-fallback-policy": { isHarborFetchPolicyError: () => false },
+      "@/lib/fetch-fallback-policy": { isHavocFetchPolicyError: () => false },
       "./addon-detect": { ...detect, isAddonRanked: () => false, isStatusOnlyAddon: () => false },
       "./cached": { hasUncachedMarker: () => false },
       "@/lib/torrent/magnet": {},

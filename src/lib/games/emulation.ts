@@ -151,7 +151,7 @@ export const EMPTY_EMULATION = (): EmulationStore => ({
   matches: {},
 });
 export const emulationKey = (profileId: string) =>
-  `harbor.games.emulation.v1:${encodeURIComponent(profileId)}`;
+  `havoc.games.emulation.v1:${encodeURIComponent(profileId)}`;
 export const folderKey = (root: string, system: number) =>
   `${system}:${/^[a-z]:|^\\\\/i.test(root) ? root.toLowerCase().replaceAll("\\", "/") : root}`;
 const path = (value: unknown): value is string =>

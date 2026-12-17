@@ -21,7 +21,7 @@ export function ListingPreview({
   const t = useT();
   return (
     <div className="flex flex-col gap-3">
-      <span className="harbor-settings-label">{t("How it'll look")}</span>
+      <span className="havoc-settings-label">{t("How it'll look")}</span>
       <div className="w-full max-w-[280px] overflow-hidden rounded-md border border-edge-soft bg-surface shadow-[0_18px_40px_-24px_rgba(0,0,0,0.5)]">
         <div className="relative aspect-video w-full overflow-hidden bg-elevated">
           {coverUrl ? (

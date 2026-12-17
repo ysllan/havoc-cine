@@ -107,11 +107,11 @@ export function useQueueAutomation(): void {
     window.addEventListener("focus", tick);
     document.addEventListener("visibilitychange", tick);
     const events = [
-      "harbor:active-profile-changed",
-      "harbor:profiles-updated",
-      "harbor:account-provider-changed",
-      "harbor:nuvio-profile-changed",
-      "harbor:nuvio-state-changed",
+      "havoc:active-profile-changed",
+      "havoc:profiles-updated",
+      "havoc:account-provider-changed",
+      "havoc:nuvio-profile-changed",
+      "havoc:nuvio-state-changed",
     ];
     for (const event of events) window.addEventListener(event, tick);
     return () => {

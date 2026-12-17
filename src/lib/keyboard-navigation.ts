@@ -68,7 +68,7 @@ const BACK_KEYCODES = new Set([27, 4, 461, 10009, 166]);
 const BACK_KEYS = new Set(["Escape", "Esc", "BrowserBack", "GoBack", "Back"]);
 
 const MODAL_SELECTOR = '[role="dialog"], [aria-modal="true"]';
-const CONTEXT_INPUT_SELECTOR = "[data-harbor-context-layer],[data-harbor-image-viewer]";
+const CONTEXT_INPUT_SELECTOR = "[data-havoc-context-layer],[data-havoc-image-viewer]";
 const LOCAL_KEYBOARD_SELECTOR = [
   // Embedded surfaces handle their own keys; shadow DOM retargets events to their host.
   "[data-local-keyboard]",
@@ -135,7 +135,7 @@ function borrowRadius(el: HTMLElement) {
 
   // Check child elements (e.g. poster container, thumbnail, preview anchor)
   const child = el.querySelector<HTMLElement>(
-    ".harbor-poster, [data-preview-anchor], img, [class*='rounded']",
+    ".havoc-poster, [data-preview-anchor], img, [class*='rounded']",
   );
   if (child) {
     const childRadius = getComputedStyle(child).borderRadius;
@@ -277,10 +277,10 @@ export function isVisible(el: HTMLElement) {
   if (el.matches("button, a")) {
     const label = el.getAttribute("aria-label") ?? "";
     if (
-      label.toLowerCase().includes("harbor home") ||
-      (label.includes("Harbor") && label.includes("الرئيسية")) ||
+      label.toLowerCase().includes("havoc home") ||
+      (label.includes("Havoc Cine") && label.includes("الرئيسية")) ||
       el.hasAttribute("data-brand-logo") ||
-      !!el.querySelector("svg.harbor-logo, img.harbor-logo")
+      !!el.querySelector("svg.havoc-logo, img.havoc-logo")
     ) {
       return false;
     }
@@ -304,7 +304,7 @@ export function isVisible(el: HTMLElement) {
 
 function isInSidebar(el: HTMLElement): boolean {
   if (el.closest("[data-tv-top-chrome]")) return false;
-  return !!el.closest("[data-harbor-sidebar], [data-tv-nav-zone], aside");
+  return !!el.closest("[data-havoc-sidebar], [data-tv-nav-zone], aside");
 }
 
 /** Horizontal top chrome (TopDock / Royal / etc.) — not the left sidebar. */
@@ -314,7 +314,7 @@ function isInTopChrome(el: HTMLElement): boolean {
 
 function isInNav(el: HTMLElement): boolean {
   if (isInTopChrome(el)) return false;
-  return !!el.closest("[data-tv-nav-zone], [data-harbor-sidebar], [data-harbor-nav], aside");
+  return !!el.closest("[data-tv-nav-zone], [data-havoc-sidebar], [data-havoc-nav], aside");
 }
 
 function isInHero(el: HTMLElement): boolean {
@@ -486,7 +486,7 @@ function getInitialFocus(list: HTMLElement[]) {
 }
 
 const NAV_FOCUS_SELECTOR =
-  "[data-harbor-nav], [data-tv-nav-zone] button, [data-harbor-sidebar] button, aside button, [data-tv-nav-zone] a[href], [data-harbor-sidebar] a[href], aside a[href], [data-tv-nav-zone] [data-focusable='true'], [data-harbor-sidebar] [data-focusable='true'], aside [data-focusable='true']";
+  "[data-havoc-nav], [data-tv-nav-zone] button, [data-havoc-sidebar] button, aside button, [data-tv-nav-zone] a[href], [data-havoc-sidebar] a[href], aside a[href], [data-tv-nav-zone] [data-focusable='true'], [data-havoc-sidebar] [data-focusable='true'], aside [data-focusable='true']";
 
 export function getNavCandidates(root: ParentNode = document): HTMLElement[] {
   return Array.from(root.querySelectorAll<HTMLElement>(NAV_FOCUS_SELECTOR)).filter(
@@ -562,7 +562,7 @@ function closeTopFocusScope(): boolean {
   }
   // Player root traps focus but is not dismissible — skip it.
   const scopes = Array.from(document.querySelectorAll<HTMLElement>("[data-tv-focus-scope]")).filter(
-    (el) => isVisible(el) && !el.hasAttribute("data-harbor-player"),
+    (el) => isVisible(el) && !el.hasAttribute("data-havoc-player"),
   );
   const scope = scopes[scopes.length - 1] ?? null;
   if (!scope) return false;
@@ -658,7 +658,7 @@ function ensureFocusStyles() {
 
 function scrollNavItemIntoView(el: HTMLElement, mode: "center" | "nearest" = "center") {
   const sidebarRoot =
-    el.closest<HTMLElement>("[data-harbor-sidebar]") ??
+    el.closest<HTMLElement>("[data-havoc-sidebar]") ??
     el.closest<HTMLElement>("[data-tv-nav-zone]");
   if (!sidebarRoot) return;
 
@@ -1640,7 +1640,7 @@ export function dispatchTvNav(
         active instanceof HTMLElement &&
         active.isConnected &&
         document.activeElement === active &&
-        active.closest("[data-harbor-context-layer],[data-harbor-image-viewer]") &&
+        active.closest("[data-havoc-context-layer],[data-havoc-image-viewer]") &&
         !isEditable(active)
       )
         active.click();
@@ -1648,11 +1648,11 @@ export function dispatchTvNav(
     return;
   }
   if (typeof window !== "undefined") {
-    window.dispatchEvent(new Event("harbor:user-activity"));
+    window.dispatchEvent(new Event("havoc:user-activity"));
   }
 
   if (action === "home") {
-    const homeNav = document.querySelector('[data-harbor-nav="home"]');
+    const homeNav = document.querySelector('[data-havoc-nav="home"]');
     if (homeNav instanceof HTMLElement) homeNav.click();
     return;
   }

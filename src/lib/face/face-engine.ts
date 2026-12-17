@@ -39,7 +39,7 @@ function getWorker(): Worker {
   if (worker) return worker;
   const next = new Worker(new URL("./face-worker.ts", import.meta.url), {
     type: "module",
-    name: "harbor-xray-face",
+    name: "havoc-xray-face",
   });
   next.addEventListener("message", (event: MessageEvent<FaceWorkerResponse>) => {
     const response = event.data;

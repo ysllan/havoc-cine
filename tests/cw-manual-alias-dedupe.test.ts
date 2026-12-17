@@ -50,9 +50,9 @@ const poster = "https://image.tmdb.org/t/p/w500/3I2zJkHQpu8t9c44u8UBSLDum4O.jpg"
 
 test("manual watched aliases collapse to one Continue Watching card", () => {
   const h = manualStore();
-  h.data.set("harbor.manualwatched.v1", JSON.stringify(["tmdb:tv:124744|1|1", "tt12861248|1|1"]));
+  h.data.set("havoc.manualwatched.v1", JSON.stringify(["tmdb:tv:124744|1|1", "tt12861248|1|1"]));
   h.data.set(
-    "harbor.manualwatched.meta.v1",
+    "havoc.manualwatched.meta.v1",
     JSON.stringify({
       "tmdb:tv:124744": {
         type: "series",
@@ -80,11 +80,11 @@ test("manual watched aliases collapse to one Continue Watching card", () => {
 test("derived id variants do not create extra manual cards", () => {
   const h = manualStore();
   h.data.set(
-    "harbor.manualwatched.v1",
+    "havoc.manualwatched.v1",
     JSON.stringify(["tmdb:tv:124744|1|2", "tv:124744|1|2", "series:tv:124744|1|2"]),
   );
   h.data.set(
-    "harbor.manualwatched.meta.v1",
+    "havoc.manualwatched.meta.v1",
     JSON.stringify({
       "tmdb:tv:124744": {
         type: "series",
@@ -104,5 +104,5 @@ test("derived id variants do not create extra manual cards", () => {
 test("manual watched writes keep one key instead of expanding every alias", () => {
   const h = manualStore();
   h.store.setManualWatchedMany("tmdb:tv:124744", [{ season: 1, episode: 1 }], true);
-  assert.deepEqual(JSON.parse(h.data.get("harbor.manualwatched.v1")!), ["tmdb:tv:124744|1|1"]);
+  assert.deepEqual(JSON.parse(h.data.get("havoc.manualwatched.v1")!), ["tmdb:tv:124744|1|1"]);
 });

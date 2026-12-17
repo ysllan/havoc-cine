@@ -172,7 +172,7 @@ function cachedFormat<T>(cache: Map<string, T>, key: string, make: () => T, fall
   return format;
 }
 
-/** One decimal in the UI language's separator. Digits stay Latin like the rest of Harbor's UI. */
+/** One decimal in the UI language's separator. Digits stay Latin like the rest of Havoc Cine's UI. */
 export function formatRating(rating: number, locale: string): string {
   const options: Intl.NumberFormatOptions = {
     minimumFractionDigits: 1,

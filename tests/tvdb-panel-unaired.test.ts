@@ -12,7 +12,7 @@ import {
 
 // Runs the real useAnimeTvdbPanel builder against a Black Clover S2 replica:
 // a currently-airing sequel cour whose TVDB rows carry dates only for the
-// first episodes and whose IMDb rating map (the Harbor backend grid) has a
+// first episodes and whose IMDb rating map (the Havoc Cine backend grid) has a
 // rating for every "2:N" key, aired or not. Dates are relative to the clock.
 
 function load(path: string, mocks: Record<string, unknown>) {
@@ -97,7 +97,7 @@ const franchise = [
   },
 ];
 
-// Real TVDB rows for 331753 season 2 (fetched from the harbor proxy): dates
+// Real TVDB rows for 331753 season 2 (fetched from the havoc proxy): dates
 // exist only for the first episodes; the rest are undated.
 const tvdbRows = [
   {
@@ -228,10 +228,10 @@ const { useAnimeTvdbPanel } = load("src/views/detail/anime-episodes/use-anime-tv
     pickLocalizedText: (cands: Array<{ text?: string | null }>) =>
       cands.find((c) => c?.text != null && c.text !== "")?.text,
   },
-  "@/lib/providers/harbor-imdb": {
+  "@/lib/providers/havoc-imdb": {
     // The backend grid for tt7441658 carries a rating for every "2:N" key,
     // unaired episodes included.
-    harborImdbEpisodesCached: () =>
+    havocImdbEpisodesCached: () =>
       new Map([
         ["2:1", 7.8],
         ["2:2", 8],

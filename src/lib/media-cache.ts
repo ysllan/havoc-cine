@@ -54,7 +54,7 @@ function validRecord(record: MediaCacheRecord | null, key: string): record is Me
 
 function traceCache(key: string, result: string): void {
   if (typeof window !== "undefined") {
-    window.__harborProfiler?.mark("metadata-cache", {
+    window.__havocProfiler?.mark("metadata-cache", {
       namespace: key.split(":")[1] ?? "metadata",
       result,
     });

@@ -13,7 +13,7 @@ from contextlib import contextmanager
 ROOT = Path(__file__).resolve().parent.parent
 STAGE = ROOT / "src-tauri/resources/capstan"
 MANIFEST = json.loads((STAGE / "extensions-module.json").read_text())
-EXE = "harbor-extensions-module.exe" if os.name == "nt" else "harbor-extensions-module"
+EXE = "havoc-extensions-module.exe" if os.name == "nt" else "havoc-extensions-module"
 FIXTURE = ROOT / "src-tauri/extensions-module/target/debug" / ("extensions-test-runtime.exe" if os.name == "nt" else "extensions-test-runtime")
 
 
@@ -26,7 +26,7 @@ def session():
         data = root / "data"
         child = subprocess.Popen(
             [str(root / EXE), "--abi", "2", "--host-version", MANIFEST["version"], "--data-dir", str(data)],
-            env={**os.environ, "HARBOR_JAVA": str(FIXTURE)},
+            env={**os.environ, "HAVOC_JAVA": str(FIXTURE)},
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
         )
         incoming = queue.Queue()

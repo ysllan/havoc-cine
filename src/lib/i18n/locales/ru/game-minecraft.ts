@@ -296,7 +296,7 @@ export default {
   "games.minecraft.instances.phase.overrides": "Применение конфигурации…",
   "games.minecraft.instances.phase.done": "Файлы установлены",
   "games.minecraft.instances.folderError":
-    "Выберите доступную локальную папку для этого профиля Harbor.",
+    "Выберите доступную локальную папку для этого профиля Havoc Cine.",
   "games.minecraft.instances.writeError":
     "Не удалось записать сборку. Проверьте права на папку и свободное место.",
   "games.minecraft.instances.readError":
@@ -431,7 +431,7 @@ export default {
   "games.minecraft.previewHint": "Перетаскивайте для вращения · Прокручивайте для масштаба",
   "games.minecraft.editHint": "Стрелки перемещают по пикселям. Enter рисует. Ctrl / ⌘ Z отменяет.",
   "games.minecraft.library": "Ваши скины",
-  "games.minecraft.localNote": "Сохранены на этом устройстве для этого профиля Harbor.",
+  "games.minecraft.localNote": "Сохранены на этом устройстве для этого профиля Havoc Cine.",
   "games.minecraft.new": "Новый скин",
   "games.minecraft.empty":
     "Импортируйте скин или начните рисовать. Изменения сохраняются автоматически.",

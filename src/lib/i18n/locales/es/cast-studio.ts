@@ -14,7 +14,7 @@ const castStudio: Record<string, string> = {
   "If the TV shows nothing or stops:": "Si la TV no muestra nada o se detiene:",
   "Keep the TV and this computer on the same Wi-Fi or router.":
     "Mantén la TV y este ordenador en la misma Wi-Fi o router.",
-  "Allow Harbor through the Windows firewall on private networks.":
+  "Allow Havoc Cine through the Windows firewall on private networks.":
     "Permite HAVOC CINE en el firewall de Windows para redes privadas.",
   "Set Streaming to MPEG-TS for older TVs, or HLS for TV boxes.":
     "Elige MPEG-TS en Transmisión para TV antiguas, o HLS para TV boxes.",
@@ -88,7 +88,7 @@ const castStudio: Record<string, string> = {
   "Applying…": "Aplicando…",
   "Converting {speed}×": "Convirtiendo {speed}×",
   Direct: "Directo",
-  "The TV stopped answering. Harbor keeps looking for it.":
+  "The TV stopped answering. Havoc Cine keeps looking for it.":
     "La TV dejó de responder. HAVOC CINE sigue buscándola.",
   "Playback stopped on the TV.": "La reproducción se detuvo en la TV.",
   "Resume on TV": "Reanudar en la TV",

@@ -1,219 +1,219 @@
 const catalog06: Record<string, string> = {
-  "Harbor accepted that but returned no session. Try again.":
+  "Havoc Cine accepted that but returned no session. Try again.":
     "HAVOC CINE zaakceptował żądanie, ale nie zwrócił sesji. Spróbuj ponownie.",
-  "Harbor account": "Konto HAVOC CINE",
-  "Harbor account linked as {name}": "Połączono konto HAVOC CINE jako {name}",
-  "Harbor account signed in": "Zalogowano się na konto HAVOC CINE",
-  "Harbor asks your addons for titles and descriptions in this language. The TV menus stay in English.":
+  "Havoc Cine account": "Konto HAVOC CINE",
+  "Havoc Cine account linked as {name}": "Połączono konto HAVOC CINE jako {name}",
+  "Havoc Cine account signed in": "Zalogowano się na konto HAVOC CINE",
+  "Havoc Cine asks your addons for titles and descriptions in this language. The TV menus stay in English.":
     "HAVOC CINE prosi dodatki o tytuły i opisy w tym języku. Menu telewizora pozostają w języku angielskim.",
-  "Harbor blocks suspicious files and mismatched releases by default. For older shows and unusual titles this is sometimes too tight.":
+  "Havoc Cine blocks suspicious files and mismatched releases by default. For older shows and unusual titles this is sometimes too tight.":
     "HAVOC CINE domyślnie blokuje podejrzane pliki i niedopasowane wydania. W przypadku starszych seriali i nietypowych tytułów filtry bywają zbyt restrykcyjne.",
-  "Harbor can open only HTTP or HTTPS destinations.":
+  "Havoc Cine can open only HTTP or HTTPS destinations.":
     "HAVOC CINE może otwierać tylko miejsca docelowe HTTP lub HTTPS.",
-  "Harbor cannot find this TV's network address, so the phone hand-off is unavailable here.":
+  "Havoc Cine cannot find this TV's network address, so the phone hand-off is unavailable here.":
     "HAVOC CINE nie może znaleźć adresu sieciowego tego telewizora, więc przekazywanie z telefonu jest tutaj niedostępne.",
-  "Harbor cannot open links that include embedded credentials.":
+  "Havoc Cine cannot open links that include embedded credentials.":
     "HAVOC CINE nie może otwierać linków zawierających dane logowania.",
-  "Harbor caps playlists at 80 MB to stay responsive. Most providers offer a filtered URL with fewer channels.":
+  "Havoc Cine caps playlists at 80 MB to stay responsive. Most providers offer a filtered URL with fewer channels.":
     "Aby zachować płynne działanie, HAVOC CINE ogranicza rozmiar playlist do 80 MB. Większość dostawców oferuje filtrowany adres URL z mniejszą liczbą kanałów.",
-  "Harbor catches stremio:// install links so the configure-and-install flow stays inside the app.":
+  "Havoc Cine catches stremio:// install links so the configure-and-install flow stays inside the app.":
     "HAVOC CINE przechwytuje łącza instalacyjne stremio://, dzięki czemu konfiguracja i instalacja odbywają się w aplikacji.",
-  "Harbor catches stremio:// install links so the configure-and-install flow stays inside the app. Every install also syncs to your Stremio account, so the official app remains the canonical home for your library.":
+  "Havoc Cine catches stremio:// install links so the configure-and-install flow stays inside the app. Every install also syncs to your Stremio account, so the official app remains the canonical home for your library.":
     "HAVOC CINE przechwytuje linki instalacyjne stremio://, dzięki czemu konfiguracja i instalacja odbywają się w aplikacji. Każda instalacja jest również synchronizowana z Twoim kontem Stremio, więc oficjalna aplikacja pozostaje głównym miejscem przechowywania biblioteki.",
-  "Harbor checks a few times a day while it's open and lets you know here.":
+  "Havoc Cine checks a few times a day while it's open and lets you know here.":
     "Gdy HAVOC CINE jest otwarty, sprawdza dostępność kilka razy dziennie i powiadamia o niej tutaj.",
-  "Harbor checks automatically every few hours.":
+  "Havoc Cine checks automatically every few hours.":
     "HAVOC CINE automatycznie sprawdza dostępność aktualizacji co kilka godzin.",
-  "Harbor checks harborcommunity.site for new versions and installs them in place.":
+  "Havoc Cine checks havoc.gg for new versions and installs them in place.":
     "HAVOC CINE sprawdza dostępność nowych wersji w witrynie harborcommunity.site i instaluje je w miejscu bieżącej wersji.",
-  "Harbor could not find these": "HAVOC CINE nie znalazł tych pozycji",
-  "Harbor could not open its web server. Try again, or set this up on the TV.":
+  "Havoc Cine could not find these": "HAVOC CINE nie znalazł tych pozycji",
+  "Havoc Cine could not open its web server. Try again, or set this up on the TV.":
     "HAVOC CINE nie mógł uruchomić serwera WWW. Spróbuj ponownie lub skonfiguruj to na telewizorze.",
-  "Harbor could not verify this destination.":
+  "Havoc Cine could not verify this destination.":
     "HAVOC CINE nie mógł zweryfikować tego miejsca docelowego.",
-  "Harbor couldn't analyze the audio for this source. Try again or adjust it manually.":
+  "Havoc Cine couldn't analyze the audio for this source. Try again or adjust it manually.":
     "HAVOC CINE nie mógł przeanalizować dźwięku z tego źródła. Spróbuj ponownie lub dostosuj synchronizację ręcznie.",
-  "Harbor couldn't find a reliable timing correction for this subtitle.":
+  "Havoc Cine couldn't find a reliable timing correction for this subtitle.":
     "HAVOC CINE nie znalazł wiarygodnej korekty synchronizacji dla tych napisów.",
-  "Harbor couldn't play this source": "HAVOC CINE nie mógł odtworzyć tego źródła",
-  "Harbor couldn't reach MyAnimeList or AniList. Check the connection and reopen Big Picture.":
+  "Havoc Cine couldn't play this source": "HAVOC CINE nie mógł odtworzyć tego źródła",
+  "Havoc Cine couldn't reach MyAnimeList or AniList. Check the connection and reopen Big Picture.":
     "HAVOC CINE nie mógł połączyć się z MyAnimeList ani AniList. Sprawdź połączenie i ponownie otwórz tryb Big Picture.",
-  "Harbor couldn't reach MyAnimeList or AniList. Check your connection and try again.":
+  "Havoc Cine couldn't reach MyAnimeList or AniList. Check your connection and try again.":
     "Aplikacja HAVOC CINE nie mogła połączyć się z MyAnimeList ani AniList. Sprawdź połączenie i spróbuj ponownie.",
-  "Harbor couldn't reach the catalog servers.":
+  "Havoc Cine couldn't reach the catalog servers.":
     "HAVOC CINE nie mógł połączyć się z serwerami katalogów.",
-  "Harbor couldn't reach the catalog servers. Check the connection and reopen Big Picture.":
+  "Havoc Cine couldn't reach the catalog servers. Check the connection and reopen Big Picture.":
     "HAVOC CINE nie mógł połączyć się z serwerami katalogów. Sprawdź połączenie i ponownie otwórz Big Picture.",
-  "Harbor couldn't reach the catalog servers. Check your connection and try again.":
+  "Havoc Cine couldn't reach the catalog servers. Check your connection and try again.":
     "Aplikacja HAVOC CINE nie mogła połączyć się z serwerami katalogu. Sprawdź połączenie i spróbuj ponownie.",
-  "Harbor couldn't resolve a usable ID for this title. Add a TMDB key in Library settings or sign in to Stremio to broaden coverage.":
+  "Havoc Cine couldn't resolve a usable ID for this title. Add a TMDB key in Library settings or sign in to Stremio to broaden coverage.":
     "HAVOC CINE nie mógł ustalić prawidłowego identyfikatora tego tytułu. Dodaj klucz TMDB w ustawieniach biblioteki lub zaloguj się do Stremio, aby zwiększyć zakres wyszukiwania.",
-  "Harbor couldn't start any source": "HAVOC CINE nie mógł uruchomić żadnego źródła",
-  "Harbor creates a Cloudflare Worker on your own free account and saves the URL.":
+  "Havoc Cine couldn't start any source": "HAVOC CINE nie mógł uruchomić żadnego źródła",
+  "Havoc Cine creates a Cloudflare Worker on your own free account and saves the URL.":
     "HAVOC CINE tworzy Cloudflare Worker na Twoim bezpłatnym koncie i zapisuje URL.",
-  "Harbor curated": "Selekcja HAVOC CINE",
-  "Harbor default": "Domyślne ustawienie HAVOC CINE",
-  "Harbor does not host any manga or any sources. Connect a self-hosted server you run, install a source plugin from a repository you trust, or open a folder you already have.":
+  "Havoc Cine curated": "Selekcja HAVOC CINE",
+  "Havoc Cine default": "Domyślne ustawienie HAVOC CINE",
+  "Havoc Cine does not host any manga or any sources. Connect a self-hosted server you run, install a source plugin from a repository you trust, or open a folder you already have.":
     "HAVOC CINE nie udostępnia żadnych mang ani źródeł. Połącz się z własnym serwerem, zainstaluj wtyczkę źródła z zaufanego repozytorium lub otwórz posiadany folder.",
-  "Harbor does not host any manga or any sources. Connect your own server or open a folder you already have, and mix as many as you like.":
+  "Havoc Cine does not host any manga or any sources. Connect your own server or open a folder you already have, and mix as many as you like.":
     "HAVOC CINE nie udostępnia żadnych mang ani źródeł. Połącz własny serwer lub otwórz folder, który już masz, i łącz dowolną liczbę źródeł.",
-  "Harbor does not host any manga. Add a source plugin from a repository you trust, connect your own server, or open a local folder. You can turn this off anytime in Settings.":
+  "Havoc Cine does not host any manga. Add a source plugin from a repository you trust, connect your own server, or open a local folder. You can turn this off anytime in Settings.":
     "HAVOC CINE nie udostępnia żadnych mang. Dodaj wtyczkę źródła z zaufanego repozytorium, połącz się z własnym serwerem lub otwórz folder lokalny. Możesz to wyłączyć w dowolnym momencie w Ustawieniach.",
-  "Harbor double-checks with Stremio after saving, so a half-written order can't slip through.":
+  "Havoc Cine double-checks with Stremio after saving, so a half-written order can't slip through.":
     "Po zapisaniu HAVOC CINE ponownie sprawdza dane w Stremio, aby nie dopuścić do zapisania niepełnej kolejności.",
-  "Harbor dropped {n} suspicious or mismatched result.":
+  "Havoc Cine dropped {n} suspicious or mismatched result.":
     "HAVOC CINE odrzucił {n} podejrzany lub niedopasowany wynik.",
-  "Harbor dropped {n} suspicious or mismatched results.":
+  "Havoc Cine dropped {n} suspicious or mismatched results.":
     "HAVOC CINE odrzucił {n} podejrzanych lub niedopasowanych wyników.",
-  "Harbor eBook": "E-book HAVOC CINE",
-  "Harbor finds intro and credits timing from AniSkip, TheIntroDB, and the file's own chapters, then shows a Skip button at the right moment.":
+  "Havoc Cine eBook": "E-book HAVOC CINE",
+  "Havoc Cine finds intro and credits timing from AniSkip, TheIntroDB, and the file's own chapters, then shows a Skip button at the right moment.":
     "HAVOC CINE pobiera czasy czołówek i napisów końcowych z AniSkip, TheIntroDB oraz rozdziałów w pliku, a następnie w odpowiednim momencie wyświetla przycisk Pomiń.",
-  "Harbor found episode sources for {season}, but none of them is a single downloadable package. It can still fetch the episodes one at a time.":
+  "Havoc Cine found episode sources for {season}, but none of them is a single downloadable package. It can still fetch the episodes one at a time.":
     "HAVOC CINE znalazł źródła odcinków dla sezonu {season}, ale żadne z nich nie jest pojedynczym pakietem do pobrania. Nadal może pobrać odcinki pojedynczo.",
-  "Harbor found episode sources, but none was a downloadable package for {season}. Try another addon or refresh the sources.":
+  "Havoc Cine found episode sources, but none was a downloadable package for {season}. Try another addon or refresh the sources.":
     "HAVOC CINE znalazł źródła odcinków, ale żadne z nich nie było pakietem do pobrania dla sezonu {season}. Wypróbuj inny dodatek lub odśwież źródła.",
-  "Harbor found something at this address that looked like a Roku, but it didn't respond like one. The device may be offline or another product picked up the same broadcast.":
+  "Havoc Cine found something at this address that looked like a Roku, but it didn't respond like one. The device may be offline or another product picked up the same broadcast.":
     "HAVOC CINE znalazł pod tym adresem urządzenie, które wyglądało jak Roku, ale nie odpowiadało jak Roku. Urządzenie może być offline albo inny produkt odebrał ten sam komunikat rozgłoszeniowy.",
-  "Harbor identity": "Tożsamość HAVOC CINE",
-  "Harbor identity (avatar / color)": "Tożsamość HAVOC CINE (awatar / kolor)",
-  "Harbor in a browser": "HAVOC CINE w przeglądarce",
-  "Harbor in your browser": "HAVOC CINE w przeglądarce",
-  "Harbor is an independent client. It is not affiliated with or endorsed by Stremio.":
+  "Havoc Cine identity": "Tożsamość HAVOC CINE",
+  "Havoc Cine identity (avatar / color)": "Tożsamość HAVOC CINE (awatar / kolor)",
+  "Havoc Cine in a browser": "HAVOC CINE w przeglądarce",
+  "Havoc Cine in your browser": "HAVOC CINE w przeglądarce",
+  "Havoc Cine is an independent client. It is not affiliated with or endorsed by Stremio.":
     "HAVOC CINE jest niezależnym klientem. Nie jest powiązany ze Stremio ani przez nie wspierany.",
-  "Harbor is having trouble, try again in a moment":
+  "Havoc Cine is having trouble, try again in a moment":
     "HAVOC CINE ma problemy. Spróbuj ponownie za chwilę.",
-  "Harbor is open source. PRs that reference a bug get reviewed within 48h and ship with credit in the release notes.":
+  "Havoc Cine is open source. PRs that reference a bug get reviewed within 48h and ship with credit in the release notes.":
     "HAVOC CINE ma otwarty kod źródłowy. PR-y odwołujące się do błędu są sprawdzane w ciągu 48 godz. i publikowane z podziękowaniem w informacjach o wydaniu.",
-  "Harbor keeps your MyAnimeList watch progress in sync.":
+  "Havoc Cine keeps your MyAnimeList watch progress in sync.":
     "HAVOC CINE synchronizuje postępy oglądania z MyAnimeList.",
-  "Harbor leads with one big title. Classic leads with rows.":
+  "Havoc Cine leads with one big title. Classic leads with rows.":
     "HAVOC CINE wyróżnia jeden duży tytuł. Classic stawia na rzędy.",
-  "Harbor list": "Lista HAVOC CINE",
-  "Harbor loads it automatically when a track in that language exists. You can also set or clear the second track for one video from the subtitle menu in the player.":
+  "Havoc Cine list": "Lista HAVOC CINE",
+  "Havoc Cine loads it automatically when a track in that language exists. You can also set or clear the second track for one video from the subtitle menu in the player.":
     "HAVOC CINE wczytuje je automatycznie, gdy dostępna jest ścieżka w tym języku. Drugą ścieżkę dla pojedynczego filmu można również ustawić lub wyłączyć w menu napisów odtwarzacza.",
-  "Harbor loads the native svpflow filter through VapourSynth and starts SVP Manager when available. Restart playback to apply.":
+  "Havoc Cine loads the native svpflow filter through VapourSynth and starts SVP Manager when available. Restart playback to apply.":
     "HAVOC CINE wczytuje natywny filtr svpflow przez VapourSynth i uruchamia SVP Manager, gdy jest dostępny. Uruchom odtwarzanie ponownie, aby zastosować zmiany.",
-  "Harbor logs into nothing and bypasses no password, paywall, or access control, and must not be used to attempt it. Point it only at content you are legally allowed to read, and never at official or licensed publisher sites. You alone are responsible for what you connect and for following copyright and each site's terms. Harbor bundles and endorses no sites.":
+  "Havoc Cine logs into nothing and bypasses no password, paywall, or access control, and must not be used to attempt it. Point it only at content you are legally allowed to read, and never at official or licensed publisher sites. You alone are responsible for what you connect and for following copyright and each site's terms. Havoc Cine bundles and endorses no sites.":
     "HAVOC CINE nie loguje się do żadnych usług ani nie omija haseł, zapór płatniczych czy kontroli dostępu i nie wolno go używać do takich prób. Wskazuj mu wyłącznie treści, do których masz legalny dostęp, nigdy oficjalne ani licencjonowane strony wydawców. Tylko Ty odpowiadasz za podłączane zasoby oraz przestrzeganie praw autorskich i warunków poszczególnych witryn. HAVOC CINE nie zawiera ani nie promuje żadnych witryn.",
-  "Harbor needs a TMDB key for artwork, rows and collections. It is free.":
+  "Havoc Cine needs a TMDB key for artwork, rows and collections. It is free.":
     "HAVOC CINE potrzebuje klucza TMDB do grafik, rzędów i kolekcji. Klucz jest bezpłatny.",
-  "Harbor needs at least one streaming source before it can play {title}. Install a stream addon or add a debrid key in settings.":
+  "Havoc Cine needs at least one streaming source before it can play {title}. Install a stream addon or add a debrid key in settings.":
     "HAVOC CINE potrzebuje co najmniej jednego źródła strumieniowego, aby odtworzyć {title}. Zainstaluj dodatek ze strumieniami lub dodaj klucz debrid w ustawieniach.",
-  "Harbor needs to be serving on your network before a phone can reach it.":
+  "Havoc Cine needs to be serving on your network before a phone can reach it.":
     "HAVOC CINE musi być dostępny w twojej sieci, zanim telefon będzie mógł się z nim połączyć.",
-  "Harbor never hosts your books or source files.":
+  "Havoc Cine never hosts your books or source files.":
     "HAVOC CINE nigdy nie przechowuje Twoich książek ani plików źródłowych.",
-  "Harbor never hosts your books.": "HAVOC CINE nigdy nie przechowuje Twoich książek.",
-  "Harbor normally starts its P2P engine at launch so the first P2P stream connects faster. That keeps a DHT node running and talking to the network even when you are not watching anything. Turn this on if you are on a metered or limited connection: the engine then starts the first time you actually play a P2P stream. Takes effect next launch.":
+  "Havoc Cine never hosts your books.": "HAVOC CINE nigdy nie przechowuje Twoich książek.",
+  "Havoc Cine normally starts its P2P engine at launch so the first P2P stream connects faster. That keeps a DHT node running and talking to the network even when you are not watching anything. Turn this on if you are on a metered or limited connection: the engine then starts the first time you actually play a P2P stream. Takes effect next launch.":
     "HAVOC CINE zwykle uruchamia silnik P2P przy starcie, aby pierwszy strumień P2P łączył się szybciej. Oznacza to, że węzeł DHT działa i komunikuje się z siecią nawet wtedy, gdy nic nie jest oglądane. Włącz tę opcję w przypadku połączenia taryfowego lub z limitem danych. Silnik uruchomi się wtedy dopiero przy pierwszym odtworzeniu strumienia P2P. Zmiana zacznie obowiązywać po następnym uruchomieniu.",
-  "Harbor on other devices": "HAVOC CINE na innych urządzeniach",
-  "Harbor on other devices (web app)": "HAVOC CINE na innych urządzeniach (aplikacja internetowa)",
-  "Harbor on the server display": "HAVOC CINE na ekranie serwera",
-  "Harbor opens 4 parallel requests to": "HAVOC CINE wysyła 4 równoległe żądania do",
-  "Harbor pick": "Wybór HAVOC CINE",
-  "Harbor plays IPTV from your own provider. Add a playlist and the guide fills in.":
+  "Havoc Cine on other devices": "HAVOC CINE na innych urządzeniach",
+  "Havoc Cine on other devices (web app)": "HAVOC CINE na innych urządzeniach (aplikacja internetowa)",
+  "Havoc Cine on the server display": "HAVOC CINE na ekranie serwera",
+  "Havoc Cine opens 4 parallel requests to": "HAVOC CINE wysyła 4 równoległe żądania do",
+  "Havoc Cine pick": "Wybór HAVOC CINE",
+  "Havoc Cine plays IPTV from your own provider. Add a playlist and the guide fills in.":
     "HAVOC CINE odtwarza IPTV od Twojego dostawcy. Dodaj playlistę, a przewodnik zostanie uzupełniony.",
-  "Harbor pulls the most popular titles each service has right now. Toggle off anything you don't subscribe to.":
+  "Havoc Cine pulls the most popular titles each service has right now. Toggle off anything you don't subscribe to.":
     "HAVOC CINE pobiera najpopularniejsze tytuły dostępne obecnie w każdym serwisie. Wyłącz serwisy, których nie subskrybujesz.",
-  "Harbor pulls your addon collection from Stremio. Manage individual addons in Streaming sources.":
+  "Havoc Cine pulls your addon collection from Stremio. Manage individual addons in Streaming sources.":
     "HAVOC CINE pobiera kolekcję dodatków ze Stremio. Poszczególnymi dodatkami można zarządzać w sekcji Źródła strumieni.",
-  "Harbor queried 1 addon and got nothing back":
+  "Havoc Cine queried 1 addon and got nothing back":
     "HAVOC CINE odpytał 1 dodatek, ale nie otrzymał żadnych wyników",
-  "Harbor queried {n} addons and got nothing back":
+  "Havoc Cine queried {n} addons and got nothing back":
     "HAVOC CINE odpytał {n} dodatków, ale nie otrzymał żadnych wyników",
-  "Harbor ranking": "Ranking HAVOC CINE",
-  "Harbor ranking puts the best-scoring sources first. Addon order follows your addon priority (organize it in Addons, Installed tab, Reorder) and keeps each addon's results in the order it returned them, like the Stremio and Vidi apps.":
+  "Havoc Cine ranking": "Ranking HAVOC CINE",
+  "Havoc Cine ranking puts the best-scoring sources first. Addon order follows your addon priority (organize it in Addons, Installed tab, Reorder) and keeps each addon's results in the order it returned them, like the Stremio and Vidi apps.":
     "Ranking HAVOC CINE umieszcza najwyżej najlepiej ocenione źródła. Kolejność dodatków odpowiada ich priorytetom (można ją ustawić w sekcji Dodatki, na karcie Zainstalowane, za pomocą opcji Zmień kolejność), a wyniki każdego dodatku pozostają w kolejności, w której zostały zwrócone, tak jak w aplikacjach Stremio i Vidi.",
-  "Harbor ranking puts the best-scoring sources first. Addon order keeps each addon's results in the order it returned them, like the Stremio and Vidi apps. Stream priority below decides which addon leads, in both modes.":
+  "Havoc Cine ranking puts the best-scoring sources first. Addon order keeps each addon's results in the order it returned them, like the Stremio and Vidi apps. Stream priority below decides which addon leads, in both modes.":
     "Ranking HAVOC CINE umieszcza najwyżej najlepiej ocenione źródła. Kolejność dodatków zachowuje wyniki każdego dodatku w kolejności, w której zostały zwrócone, podobnie jak w aplikacjach Stremio i Vidi. Poniższy priorytet strumieni określa w obu trybach, który dodatek ma pierwszeństwo.",
-  "Harbor reading room": "Czytelnia HAVOC CINE",
-  "Harbor reads the speech in the audio, then slides the subtitle track until the two line up.":
+  "Havoc Cine reading room": "Czytelnia HAVOC CINE",
+  "Havoc Cine reads the speech in the audio, then slides the subtitle track until the two line up.":
     "HAVOC CINE rozpoznaje mowę w ścieżce dźwiękowej, a następnie przesuwa napisy, aż obie ścieżki się zsynchronizują.",
-  "Harbor runs a small streaming server right on this computer. This is where it lives. To stream from this machine on another device, copy the Wi-Fi address and paste it into Remote streaming server in Harbor over there.":
+  "Havoc Cine runs a small streaming server right on this computer. This is where it lives. To stream from this machine on another device, copy the Wi-Fi address and paste it into Remote streaming server in Havoc Cine over there.":
     "HAVOC CINE uruchamia mały serwer strumieniowania bezpośrednio na tym komputerze. Tutaj znajduje się jego adres. Aby przesyłać strumieniowo z tego komputera na inne urządzenie, skopiuj adres Wi-Fi i wklej go w polu Zdalny serwer strumieniowania w aplikacji HAVOC CINE na tamtym urządzeniu.",
-  "Harbor scans your IPTV playlists' EPG every 30 min for programs about to start.":
+  "Havoc Cine scans your IPTV playlists' EPG every 30 min for programs about to start.":
     "HAVOC CINE co 30 min skanuje EPG Twoich playlist IPTV w poszukiwaniu programów, które wkrótce się rozpoczną.",
-  "Harbor searches every source you enable at the same time, then merges and de-duplicates the results into one clean list. Turn a source off to stop pulling from it.":
+  "Havoc Cine searches every source you enable at the same time, then merges and de-duplicates the results into one clean list. Turn a source off to stop pulling from it.":
     "HAVOC CINE przeszukuje jednocześnie wszystkie włączone źródła, a następnie scala wyniki i usuwa duplikaty, tworząc jedną przejrzystą listę. Wyłącz źródło, aby przestać z niego pobierać.",
-  "Harbor sends no telemetry. This also drops outbound ad, analytics, and tracker requests that addons or metadata providers try to make, before they leave your machine.":
+  "Havoc Cine sends no telemetry. This also drops outbound ad, analytics, and tracker requests that addons or metadata providers try to make, before they leave your machine.":
     "HAVOC CINE nie wysyła telemetrii. Blokuje też wychodzące żądania reklamowe, analityczne i śledzące wysyłane przez dodatki lub dostawców metadanych, zanim opuszczą Twój komputer.",
-  "Harbor ships a neutral trophy for every award. Install an icon pack or upload your own image per award to make them yours. Packs are hosted by whoever makes them, so the artwork is theirs, not bundled with Harbor.":
-    "HAVOC CINE zawiera neutralne trofeum dla każdej nagrody. Zainstaluj pakiet ikon lub prześlij własny obraz dla każdej nagrody, aby nadać im osobisty charakter. Pakiety są hostowane przez ich twórców, więc grafiki należą do nich i nie są dołączone do Harbor.",
-  "Harbor ships no manga sources and hosts nothing. Extensions come from repositories other people maintain. Paste a repository URL below to browse its plugins, then install the ones you want. Every plugin runs sandboxed in an isolated worker with no access to your files, accounts, or the rest of the app.":
+  "Havoc Cine ships a neutral trophy for every award. Install an icon pack or upload your own image per award to make them yours. Packs are hosted by whoever makes them, so the artwork is theirs, not bundled with Havoc Cine.":
+    "HAVOC CINE zawiera neutralne trofeum dla każdej nagrody. Zainstaluj pakiet ikon lub prześlij własny obraz dla każdej nagrody, aby nadać im osobisty charakter. Pakiety są hostowane przez ich twórców, więc grafiki należą do nich i nie są dołączone do Havoc Cine.",
+  "Havoc Cine ships no manga sources and hosts nothing. Extensions come from repositories other people maintain. Paste a repository URL below to browse its plugins, then install the ones you want. Every plugin runs sandboxed in an isolated worker with no access to your files, accounts, or the rest of the app.":
     "HAVOC CINE nie zawiera źródeł mangi ani niczego nie udostępnia. Rozszerzenia pochodzą z repozytoriów utrzymywanych przez inne osoby. Wklej poniżej URL repozytorium, aby przeglądać jego wtyczki, a następnie zainstaluj wybrane. Każda wtyczka działa w piaskownicy, w odizolowanym procesie roboczym bez dostępu do Twoich plików, kont ani pozostałej części aplikacji.",
-  "Harbor ships the engine, not the sites. You write a short JSON config that describes a site with CSS selectors, and Harbor reads the site with them. Nothing is bundled: point it only at sites you have the right to read.":
+  "Havoc Cine ships the engine, not the sites. You write a short JSON config that describes a site with CSS selectors, and Havoc Cine reads the site with them. Nothing is bundled: point it only at sites you have the right to read.":
     "HAVOC CINE dostarcza mechanizm, nie witryny. Tworzysz krótki plik konfiguracyjny JSON opisujący witrynę za pomocą selektorów CSS, a HAVOC CINE używa ich do odczytywania witryny. Nic nie jest dołączone, wskazuj wyłącznie witryny, do których masz prawo dostępu.",
-  "Harbor shows your AniList lists on the Anime page and keeps your progress in sync.":
+  "Havoc Cine shows your AniList lists on the Anime page and keeps your progress in sync.":
     "HAVOC CINE wyświetla Twoje listy AniList na stronie Anime i synchronizuje postęp.",
-  "Harbor signed you up but returned no session. Try signing in instead.":
+  "Havoc Cine signed you up but returned no session. Try signing in instead.":
     "HAVOC CINE utworzył konto, ale nie zwrócił sesji. Zamiast tego spróbuj się zalogować.",
-  "Harbor sizes the head start for each title and grows it once playback settles. Right for almost everyone.":
+  "Havoc Cine sizes the head start for each title and grows it once playback settles. Right for almost everyone.":
     "HAVOC CINE sam dobiera zapas danych do każdego tytułu i zwiększa go, gdy odtwarzanie się ustabilizuje. Odpowiednie dla niemal każdego.",
-  "Harbor snippet": "Fragment kodu HAVOC CINE",
-  "Harbor speaks Stremio's addon protocol, and the whole ecosystem of addons grows out of their work. Stremio is funded by its community, and supporters who chip in get early access to experimental features. If you have it to spare, send some their way too.":
+  "Havoc Cine snippet": "Fragment kodu HAVOC CINE",
+  "Havoc Cine speaks Stremio's addon protocol, and the whole ecosystem of addons grows out of their work. Stremio is funded by its community, and supporters who chip in get early access to experimental features. If you have it to spare, send some their way too.":
     "HAVOC CINE korzysta z protokołu dodatków Stremio, a cały ekosystem dodatków wyrósł z ich pracy. Stremio jest finansowane przez swoją społeczność, a osoby, które je wspierają, otrzymują wcześniejszy dostęp do funkcji eksperymentalnych. Jeśli możesz sobie na to pozwolić, wesprzyj również ich.",
-  "Harbor speaks this everywhere. You can change it later in Settings.":
+  "Havoc Cine speaks this everywhere. You can change it later in Settings.":
     "HAVOC CINE będzie wszędzie używać tego języka. Możesz go później zmienić w Ustawieniach.",
-  "Harbor still finds and loads subtitles so they're one click away in the player, it just won't turn them on automatically.":
+  "Havoc Cine still finds and loads subtitles so they're one click away in the player, it just won't turn them on automatically.":
     "HAVOC CINE nadal wyszukuje i wczytuje napisy, dzięki czemu można je włączyć w odtwarzaczu jednym kliknięciem, ale nie włącza ich automatycznie.",
-  "Harbor test message (Discord). If you can read this, your webhook is wired up.":
+  "Havoc Cine test message (Discord). If you can read this, your webhook is wired up.":
     "Wiadomość testowa HAVOC CINE (Discord). Jeśli możesz ją odczytać, webhook jest prawidłowo skonfigurowany.",
-  "Harbor test message (Telegram). If you can read this, your webhook is wired up.":
+  "Havoc Cine test message (Telegram). If you can read this, your webhook is wired up.":
     "Wiadomość testowa HAVOC CINE (Telegram). Jeśli możesz ją odczytać, webhook jest prawidłowo skonfigurowany.",
-  "Harbor test message ({service}). If you can read this, your webhook is wired up.":
+  "Havoc Cine test message ({service}). If you can read this, your webhook is wired up.":
     "Wiadomość testowa HAVOC CINE ({service}). Jeśli możesz ją przeczytać, webhook jest prawidłowo skonfigurowany.",
-  "Harbor theme": "Motyw HAVOC CINE",
-  "Harbor times out-of-sync subtitles to the audio for you, on any external subtitle. It works on the mpv player and leaves embedded tracks alone, since those are already in sync.":
+  "Havoc Cine theme": "Motyw HAVOC CINE",
+  "Havoc Cine times out-of-sync subtitles to the audio for you, on any external subtitle. It works on the mpv player and leaves embedded tracks alone, since those are already in sync.":
     "HAVOC CINE dopasowuje do dźwięku czas wyświetlania niesynchronizowanych napisów zewnętrznych. Funkcja działa w odtwarzaczu mpv i nie zmienia osadzonych ścieżek, ponieważ są już zsynchronizowane.",
-  "Harbor tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.":
+  "Havoc Cine tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.":
     "HAVOC CINE wypróbował {n} źródeł dla „{title}”, ale żadnego nie udało się odtworzyć. Zwykle oznacza to, że klucz debrid wygasł, nie zainstalowano jeszcze dodatku ze strumieniami albo ten tytuł nie jest nigdzie zapisany w pamięci podręcznej.",
-  "Harbor uses ffmpeg to convert streams into formats TVs can play. It's a one-time install and Harbor will pick it up automatically.":
+  "Havoc Cine uses ffmpeg to convert streams into formats TVs can play. It's a one-time install and Havoc Cine will pick it up automatically.":
     "HAVOC CINE używa ffmpeg do konwertowania strumieni na formaty obsługiwane przez telewizory. Wystarczy jednorazowa instalacja, a HAVOC CINE wykryje go automatycznie.",
-  "Harbor uses the graphics card when it's safe and falls back to the CPU when it isn't. The right call for almost everyone.":
+  "Havoc Cine uses the graphics card when it's safe and falls back to the CPU when it isn't. The right call for almost everyone.":
     "HAVOC CINE używa karty graficznej, gdy jest to bezpieczne, a w przeciwnym razie przełącza się na procesor. To właściwy wybór dla niemal wszystkich.",
-  "Harbor was built in English. Multi-language support is partial, so your addons usually catch what Harbor's own filters miss. If you speak another language and want to help, the source is open.":
-    "HAVOC CINE powstał w języku angielskim. Obsługa innych języków jest częściowa, dlatego dodatki zwykle znajdują to, czego nie wykrywają własne filtry Harbor. Jeśli znasz inny język i chcesz pomóc, kod źródłowy jest otwarty.",
-  "Harbor will mark what you finish as watched on Simkl and sync your plan-to-watch list.":
+  "Havoc Cine was built in English. Multi-language support is partial, so your addons usually catch what Havoc Cine's own filters miss. If you speak another language and want to help, the source is open.":
+    "HAVOC CINE powstał w języku angielskim. Obsługa innych języków jest częściowa, dlatego dodatki zwykle znajdują to, czego nie wykrywają własne filtry Havoc Cine. Jeśli znasz inny język i chcesz pomóc, kod źródłowy jest otwarty.",
+  "Havoc Cine will mark what you finish as watched on Simkl and sync your plan-to-watch list.":
     "HAVOC CINE będzie oznaczać ukończone pozycje jako obejrzane w Simkl i synchronizować Twoją listę planowanych do obejrzenia.",
-  "Harbor will not start the P2P engine, contact trackers, or run DHT. Use this if you only want debrid and direct links. Turn off to re-enable P2P streaming.":
+  "Havoc Cine will not start the P2P engine, contact trackers, or run DHT. Use this if you only want debrid and direct links. Turn off to re-enable P2P streaming.":
     "HAVOC CINE nie uruchomi silnika P2P, nie połączy się z trackerami ani nie użyje DHT. Użyj tej opcji, jeśli chcesz korzystać wyłącznie z usług debrid i bezpośrednich linków. Wyłącz ją, aby ponownie włączyć strumieniowanie P2P.",
-  "Harbor will scrobble your playback to Trakt and sync your watchlist.":
+  "Havoc Cine will scrobble your playback to Trakt and sync your watchlist.":
     "HAVOC CINE będzie rejestrować odtwarzanie w Trakt i synchronizować Twoją listę do obejrzenia.",
-  "Harbor would not be possible without Stremio. It is the foundation everything here is built on.":
+  "Havoc Cine would not be possible without Stremio. It is the foundation everything here is built on.":
     "HAVOC CINE nie mógłby istnieć bez Stremio. To fundament, na którym zbudowano wszystko, co tu widzisz.",
-  "Harbor {version} available": "Dostępny jest HAVOC CINE {version}",
-  "Harbor's backend runs on ElfHosted. They run our servers at no cost to the community.":
+  "Havoc Cine {version} available": "Dostępny jest HAVOC CINE {version}",
+  "Havoc Cine's backend runs on ElfHosted. They run our servers at no cost to the community.":
     "Backend HAVOC CINE działa na ElfHosted. Firma bezpłatnie utrzymuje serwery dla naszej społeczności.",
-  "Harbor's backend runs on ElfHosted. They took it on without being asked, and Harbor has never charged for anything.":
+  "Havoc Cine's backend runs on ElfHosted. They took it on without being asked, and Havoc Cine has never charged for anything.":
     "Backend HAVOC CINE działa na ElfHosted. Firma podjęła się jego utrzymania bez żadnej prośby, a HAVOC CINE nigdy nie pobierał opłat.",
-  "Harbor's built-in HDR to SDR conversion is on. Turn it off in Video tuning to use this instead. Running both double-processes the picture.":
+  "Havoc Cine's built-in HDR to SDR conversion is on. Turn it off in Video tuning to use this instead. Running both double-processes the picture.":
     "Wbudowana w HAVOC CINE konwersja HDR na SDR jest włączona. Wyłącz ją w sekcji Dostrajanie obrazu, aby użyć tej opcji. Jednoczesne działanie obu funkcji powoduje podwójne przetwarzanie obrazu.",
-  "Harbor's built-in OpenSubtitles search, on by default. If you install an OpenSubtitles addon, this steps aside automatically so your results are never duplicated.":
+  "Havoc Cine's built-in OpenSubtitles search, on by default. If you install an OpenSubtitles addon, this steps aside automatically so your results are never duplicated.":
     "Wbudowane wyszukiwanie OpenSubtitles w HAVOC CINE, domyślnie włączone. Po zainstalowaniu dodatku OpenSubtitles zostanie automatycznie wyłączone, aby wyniki nigdy się nie powtarzały.",
-  "Harbor's built-in frame interpolation. Smooths panning, best on anime. Needs a display refresh rate above the video's frame rate, and can stutter on weak GPUs. Lighter than SVP.":
+  "Havoc Cine's built-in frame interpolation. Smooths panning, best on anime. Needs a display refresh rate above the video's frame rate, and can stutter on weak GPUs. Lighter than SVP.":
     "Wbudowana w HAVOC CINE interpolacja klatek. Wygładza panoramy i najlepiej sprawdza się w anime. Wymaga częstotliwości odświeżania ekranu wyższej niż liczba klatek filmu i może zacinać się na słabych układach GPU. Obciąża komputer mniej niż SVP.",
-  "Harbor's full video engine. Plays anything you throw at it.":
-    "Pełny silnik wideo Harbor. Odtwarza wszystko, co mu podasz.",
-  "Harbor's in-app installer animates the manifest install and keeps you in context. Anything Harbor installs is also synced to your Stremio account, so the official app stays the canonical library. Turn this off and Stremio becomes the only handler for stremio:// links; Harbor still installs anything you trigger from inside the app (Configure & install, paste, drag-and-drop).":
+  "Havoc Cine's full video engine. Plays anything you throw at it.":
+    "Pełny silnik wideo Havoc Cine. Odtwarza wszystko, co mu podasz.",
+  "Havoc Cine's in-app installer animates the manifest install and keeps you in context. Anything Havoc Cine installs is also synced to your Stremio account, so the official app stays the canonical library. Turn this off and Stremio becomes the only handler for stremio:// links; Havoc Cine still installs anything you trigger from inside the app (Configure & install, paste, drag-and-drop).":
     "Instalator w aplikacji HAVOC CINE pokazuje animację instalacji manifestu i nie odrywa Cię od bieżącego widoku. Wszystko, co zainstaluje HAVOC CINE, jest też synchronizowane z Twoim kontem Stremio, dzięki czemu oficjalna aplikacja pozostaje nadrzędnym źródłem biblioteki. Wyłącz tę opcję, a Stremio stanie się jedyną aplikacją obsługującą łącza stremio://. HAVOC CINE nadal będzie instalować wszystko, co uruchomisz z poziomu aplikacji (Skonfiguruj i zainstaluj, wklejanie, przeciąganie i upuszczanie).",
-  "Harbor's native player chrome.": "Natywny interfejs odtwarzacza Harbor.",
-  "Harbor's own bar": "Własny pasek HAVOC CINE",
-  "Harbor's own community server": "Własny serwer społeczności HAVOC CINE",
-  "Harbor's own menus and labels. Subtitle languages come later, and you can change both in Settings.":
-    "Własne menu i etykiety Harbor. Języki napisów pojawią się później, a oba ustawienia można zmienić w Ustawieniach.",
-  "Harbor's player applies the interpolation itself, embedded like normal playback, and starts SVP Manager in the tray for licensing. Restart playback to apply. If video goes black or won't start, turn this off.":
+  "Havoc Cine's native player chrome.": "Natywny interfejs odtwarzacza Havoc Cine.",
+  "Havoc Cine's own bar": "Własny pasek HAVOC CINE",
+  "Havoc Cine's own community server": "Własny serwer społeczności HAVOC CINE",
+  "Havoc Cine's own menus and labels. Subtitle languages come later, and you can change both in Settings.":
+    "Własne menu i etykiety Havoc Cine. Języki napisów pojawią się później, a oba ustawienia można zmienić w Ustawieniach.",
+  "Havoc Cine's player applies the interpolation itself, embedded like normal playback, and starts SVP Manager in the tray for licensing. Restart playback to apply. If video goes black or won't start, turn this off.":
     "Odtwarzacz HAVOC CINE sam stosuje interpolację bezpośrednio podczas zwykłego odtwarzania i uruchamia SVP Manager w zasobniku systemowym ze względu na licencjonowanie. Uruchom odtwarzanie ponownie, aby zastosować zmianę. Jeśli obraz stanie się czarny lub odtwarzanie się nie rozpocznie, wyłącz tę opcję.",
-  "Harbor's public relay": "Publiczny przekaźnik HAVOC CINE",
-  "Harbor's public relay has not rolled out the latest protocol yet.":
+  "Havoc Cine's public relay": "Publiczny przekaźnik HAVOC CINE",
+  "Havoc Cine's public relay has not rolled out the latest protocol yet.":
     "Publiczny przekaźnik HAVOC CINE nie obsługuje jeszcze najnowszego protokołu.",
-  "Harbor's public relay updates automatically; nothing to do.":
+  "Havoc Cine's public relay updates automatically; nothing to do.":
     "Publiczny przekaźnik HAVOC CINE aktualizuje się automatycznie, nie musisz nic robić.",
-  "Harbor's streaming server only runs in the desktop app.":
+  "Havoc Cine's streaming server only runs in the desktop app.":
     "Serwer strumieniowania HAVOC CINE działa tylko w aplikacji komputerowej.",
-  "Harbor's temporary viewer requires HTTPS.":
+  "Havoc Cine's temporary viewer requires HTTPS.":
     "Tymczasowa przeglądarka HAVOC CINE wymaga protokołu HTTPS.",
-  "Harbor, from a public domain frame": "HAVOC CINE, z kadru należącego do domeny publicznej",
-  "Harbors on your network": "Instancje HAVOC CINE w twojej sieci",
+  "Havoc Cine, from a public domain frame": "HAVOC CINE, z kadru należącego do domeny publicznej",
+  "Havoc Cines on your network": "Instancje HAVOC CINE w twojej sieci",
   "Hard Boiled": "Kryminały w stylu hard-boiled",
   "Hard outline": "Wyraźny kontur",
   "Hard stroke around each letter. High contrast.": "Wyraźny obrys każdej litery. Wysoki kontrast.",
@@ -227,9 +227,9 @@ const catalog06: Record<string, string> = {
   "Headings above every row on Home.": "Nagłówki nad każdym rzędem na ekranie głównym.",
   "Headphone series": "Seriale do słuchawek",
   "Heads up": "Uwaga",
-  "Heads up: Harbor was built in English. Multi-language support is partial, so your addons usually catch what Harbor's own filters miss. If you speak another language and want to help fill the gaps, the source is open.":
-    "Uwaga: HAVOC CINE został stworzony w języku angielskim. Obsługa wielu języków jest częściowa, dlatego dodatki zwykle znajdują treści pominięte przez własne filtry Harbor. Jeśli znasz inny język i chcesz pomóc uzupełnić braki, kod źródłowy jest otwarty.",
-  "Heads up: if Stremio is also installed, Windows may ask which app to use the first time a stremio:// link fires. Pick Harbor to make it stick.":
+  "Heads up: Havoc Cine was built in English. Multi-language support is partial, so your addons usually catch what Havoc Cine's own filters miss. If you speak another language and want to help fill the gaps, the source is open.":
+    "Uwaga: HAVOC CINE został stworzony w języku angielskim. Obsługa wielu języków jest częściowa, dlatego dodatki zwykle znajdują treści pominięte przez własne filtry Havoc Cine. Jeśli znasz inny język i chcesz pomóc uzupełnić braki, kod źródłowy jest otwarty.",
+  "Heads up: if Stremio is also installed, Windows may ask which app to use the first time a stremio:// link fires. Pick Havoc Cine to make it stick.":
     "Uwaga: jeśli aplikacja Stremio jest również zainstalowana, przy pierwszym otwarciu łącza stremio:// system Windows może zapytać, której aplikacji użyć. Wybierz HAVOC CINE, aby zapamiętać ten wybór.",
   "Heads up: most IPTV providers cap how many streams an account can run at the same time. If other devices or players are using these credentials, close them and try again.":
     "Uwaga: większość dostawców IPTV ogranicza liczbę transmisji, które mogą być jednocześnie odtwarzane na jednym koncie. Jeśli inne urządzenia lub odtwarzacze korzystają z tych danych logowania, zamknij je i spróbuj ponownie.",
@@ -252,7 +252,7 @@ const catalog06: Record<string, string> = {
   "Hello World": "Hello World",
   "Help & feedback": "Pomoc i opinie",
   "Help & support": "Pomoc i wsparcie",
-  "Help translate Harbor": "Pomóż tłumaczyć HAVOC CINE",
+  "Help translate Havoc Cine": "Pomóż tłumaczyć HAVOC CINE",
   "Here for the late-night sci-fi": "Jestem tu dla nocnego science fiction",
   Hero: "Bohater",
   "Hero carousel, Top 10, Trending, In Theaters, per-service rails.":
@@ -363,22 +363,22 @@ const catalog06: Record<string, string> = {
   Highlights: "Najważniejsze informacje",
   "Highly Rated, Quietly Loved": "Wysoko oceniane, po cichu uwielbiane",
   "Highly rated by the community": "Wysoko oceniane przez społeczność",
-  "Highly recommended. This is what gives you the full Harbor experience: Popular, Trending, In Theaters, and per-service rails. Free at":
-    "Zdecydowanie zalecane. Zapewnia pełne możliwości Harbor: Popularne, Na czasie, W kinach oraz sekcje poszczególnych serwisów. Bezpłatnie na",
+  "Highly recommended. This is what gives you the full Havoc Cine experience: Popular, Trending, In Theaters, and per-service rails. Free at":
+    "Zdecydowanie zalecane. Zapewnia pełne możliwości Havoc Cine: Popularne, Na czasie, W kinach oraz sekcje poszczególnych serwisów. Bezpłatnie na",
   "His Best": "Jego najlepsze role",
   "His Comedy": "Jego komedie",
   "Historical Drama": "Dramat historyczny",
   "History Buff": "Dla miłośników historii",
   Hit: "Kliknij",
-  "Hit your daily quota? Use Harbor's public relay, or host your own.":
+  "Hit your daily quota? Use Havoc Cine's public relay, or host your own.":
     "Wyczerpano dzienny limit? Użyj publicznego przekaźnika HAVOC CINE albo uruchom własny.",
   Hits: "Odbicia",
-  "Hitting Play jumps straight into playback with the best stream Harbor finds.":
-    "Naciśnięcie przycisku Odtwórz natychmiast rozpoczyna odtwarzanie najlepszego strumienia znalezionego przez Harbor.",
+  "Hitting Play jumps straight into playback with the best stream Havoc Cine finds.":
+    "Naciśnięcie przycisku Odtwórz natychmiast rozpoczyna odtwarzanie najlepszego strumienia znalezionego przez Havoc Cine.",
   "Hitting Play opens the source list so you can choose quality, debrid, and audio yourself.":
     "Naciśnięcie przycisku Odtwórz otwiera listę źródeł, na której można samodzielnie wybrać jakość, usługę debrid i ścieżkę dźwiękową.",
-  "Hold Ctrl or Cmd and scroll to resize Harbor's interface smoothly.":
-    "Przytrzymaj Ctrl lub Cmd i przewijaj, aby płynnie zmieniać rozmiar interfejsu Harbor.",
+  "Hold Ctrl or Cmd and scroll to resize Havoc Cine's interface smoothly.":
+    "Przytrzymaj Ctrl lub Cmd i przewijaj, aby płynnie zmieniać rozmiar interfejsu Havoc Cine.",
   "Hold for more options": "Przytrzymaj, aby wyświetlić więcej opcji",
   "Hold or right-click for models":
     "Przytrzymaj lub kliknij prawym przyciskiem, aby wyświetlić modele",
@@ -403,7 +403,7 @@ const catalog06: Record<string, string> = {
   "Home rail categories (Movies, TV, Anime)":
     "Kategorie rzędów strony głównej (Filmy, Seriale, Anime)",
   "Home style": "Styl ekranu głównego",
-  "Home style (Harbor curated / Classic Stremio)":
+  "Home style (Havoc Cine curated / Classic Stremio)":
     "Styl strony głównej (wyselekcjonowany przez HAVOC CINE / klasyczny Stremio)",
   "Home · Continue Watching": "Ekran główny · Oglądaj dalej",
   "Honored writers": "Uhonorowani scenarzyści",
@@ -425,16 +425,16 @@ const catalog06: Record<string, string> = {
   "Hover the speaker to reveal a horizontal slider.":
     "Najedź kursorem na głośnik, aby wyświetlić poziomy suwak.",
   "Hover to peek": "Najedź, aby podejrzeć",
-  "How Harbor finds and resolves playable streams. Debrid keys and addon installs live here.":
+  "How Havoc Cine finds and resolves playable streams. Debrid keys and addon installs live here.":
     "Sposób, w jaki HAVOC CINE wyszukuje strumienie możliwe do odtworzenia i ustala ich adresy. Tutaj znajdują się klucze usług debrid i instalacje dodatków.",
-  "How Harbor squeezes HDR movies onto a normal screen. Auto is right for almost everyone; the curves below just change the look (punchy vs soft). Only matters on HDR sources.":
+  "How Havoc Cine squeezes HDR movies onto a normal screen. Auto is right for almost everyone; the curves below just change the look (punchy vs soft). Only matters on HDR sources.":
     "Sposób, w jaki HAVOC CINE dopasowuje filmy HDR do zwykłego ekranu. Tryb automatyczny jest odpowiedni dla niemal wszystkich, a poniższe krzywe zmieniają jedynie charakter obrazu (wyrazisty lub łagodny). Ma to znaczenie tylko w przypadku materiałów HDR.",
   "How Play works": "Jak działa odtwarzanie",
   "How Watch Together and the window buttons are drawn.":
     "Sposób wyświetlania funkcji Wspólne oglądanie i przycisków okna.",
   "How a show or movie detail page behaves when you open it.":
     "Sposób działania strony szczegółów serialu lub filmu po jej otwarciu.",
-  "How aggressively Harbor rejects shady or mismatched streams before showing them in the picker.":
+  "How aggressively Havoc Cine rejects shady or mismatched streams before showing them in the picker.":
     "Określa, jak rygorystycznie HAVOC CINE odrzuca podejrzane lub niedopasowane strumienie przed pokazaniem ich w oknie wyboru.",
   "How award packs work": "Jak działają zestawy nagród",
   "How badge packs work": "Jak działają zestawy odznak",
@@ -448,7 +448,7 @@ const catalog06: Record<string, string> = {
     "Sposób grupowania odcinków seriali i anime. Domyślnie używany jest TVDB: zapewnia oczekiwaną przez fanów anime kolejność według wątków, wydań DVD i numeracji bezwzględnej, bez konieczności używania klucza. TMDB zachowuje zwykłą kolejność emisji. Niezależnie od wyboru każdy odcinek odtwarza się i jest oznaczany jako obejrzany w ten sam sposób.",
   "How far you can boost past 100 percent on the volume bar. Higher settings can get very loud.":
     "Określa, o ile można zwiększyć głośność powyżej 100 procent na pasku głośności. Wyższe ustawienia mogą dawać bardzo głośny dźwięk.",
-  "How far you push the stick before Harbor reacts. Raise it if the focus drifts on its own.":
+  "How far you push the stick before Havoc Cine reacts. Raise it if the focus drifts on its own.":
     "Określa, jak daleko trzeba wychylić drążek, zanim HAVOC CINE zareaguje. Zwiększ tę wartość, jeśli fokus przesuwa się samoczynnie.",
   "How fast a held direction keeps moving the focus.":
     "Określa, jak szybko przytrzymany kierunek dalej przesuwa fokus.",
@@ -458,9 +458,9 @@ const catalog06: Record<string, string> = {
   "How keys behave during playback.": "Działanie klawiszy podczas odtwarzania.",
   "How large a backdrop image the TV fetches. It does not change video quality. Balanced is the safe choice on older hardware.":
     "Rozmiar obrazu tła pobieranego przez telewizor. Nie wpływa to na jakość wideo. Ustawienie Zrównoważone jest bezpiecznym wyborem na starszym sprzęcie.",
-  "How long Harbor waits before drifting off.":
+  "How long Havoc Cine waits before drifting off.":
     "Czas bezczynności, po którym HAVOC CINE przechodzi w stan uśpienia.",
-  "How long Harbor waits for each addon to return streams. Aggregators that search many sources can need 45s or more. Results appear as each addon answers, so a longer wait never delays the fast ones.":
+  "How long Havoc Cine waits for each addon to return streams. Aggregators that search many sources can need 45s or more. Results appear as each addon answers, so a longer wait never delays the fast ones.":
     "Jak długo HAVOC CINE czeka na zwrócenie źródeł przez każdy dodatek. Agregatory przeszukujące wiele źródeł mogą potrzebować co najmniej 45 s. Wyniki pojawiają się w miarę odpowiedzi dodatków, więc dłuższy czas oczekiwania nigdy nie opóźnia tych szybkich.",
   "How long a saved frame sticks around before the oldest roll off.":
     "Czas przechowywania zapisanej klatki, zanim najstarsze klatki zaczną być usuwane.",
@@ -478,7 +478,7 @@ const catalog06: Record<string, string> = {
   "How often the profile screen appears when you have more than one profile.":
     "Częstotliwość wyświetlania ekranu profilu, gdy dostępny jest więcej niż jeden profil.",
   "How packs work": "Jak działają pakiety",
-  "How people find you across Harbor.": "Dzięki niemu inni mogą Cię znaleźć w Harbor.",
+  "How people find you across Havoc Cine.": "Dzięki niemu inni mogą Cię znaleźć w Havoc Cine.",
   "How posters appear as they load. Blur up looks smoothest; Fade is lighter on older or low-power devices; Instant turns it off.":
     "Sposób wyświetlania plakatów podczas wczytywania. Rozmycie wygląda najpłynniej. Zanikanie mniej obciąża starsze lub mniej wydajne urządzenia, a opcja Natychmiast wyłącza efekt.",
   "How sharp the trailer is when you hit the preview button. Auto picks from your connection speed. 1080p and Best merge separate video and audio with the bundled ffmpeg, so they take a beat longer to start.":
@@ -572,7 +572,7 @@ const catalog06: Record<string, string> = {
     "Jeśli w wyskakującym oknie Wspólnego oglądania pojawi się baner o nieaktualnym przekaźniku, wdróż go ponownie zgodnie z powyższymi instrukcjami. Baner zniknie automatycznie przy następnym połączeniu, gdy przekaźnik zgłosi aktualną wersję.",
   "If the server is unreachable, playback fails instead of streaming locally. Use this when your VPN runs on the server machine and torrent traffic must never leave this one.":
     "Jeśli serwer jest nieosiągalny, odtwarzanie zakończy się niepowodzeniem zamiast przełączyć się na strumieniowanie lokalne. Użyj tej opcji, gdy VPN działa na serwerze i ruch torrentów nie może być przesyłany z tego urządzenia.",
-  "If video keeps pausing to buffer, or you're on spotty Wi-Fi or a far-away server, this gives Harbor a bigger head start so playback rides through the rough patches.":
+  "If video keeps pausing to buffer, or you're on spotty Wi-Fi or a far-away server, this gives Havoc Cine a bigger head start so playback rides through the rough patches.":
     "Jeśli wideo często zatrzymuje się na buforowanie albo korzystasz z niestabilnej sieci Wi-Fi lub odległego serwera, HAVOC CINE wczyta większy zapas danych, aby odtwarzanie przebiegało płynnie mimo problemów z połączeniem.",
   "If you already rated a title, the imported score replaces it.":
     "Jeśli tytuł ma już Twoją ocenę, zostanie ona zastąpiona oceną z importu.",
@@ -580,7 +580,7 @@ const catalog06: Record<string, string> = {
     "Jeśli przekroczysz limit planu bezpłatnego, plan Workers Paid kosztuje 5 USD miesięcznie i zwiększa limit żądań do 10 milionów dziennie.",
   "If you left a {service} username, you'll be tagged in the release notes when this lands.":
     "Jeśli podano nazwę użytkownika w {service}, otrzymasz oznaczenie w informacjach o wydaniu po wdrożeniu tej zmiany.",
-  "If you want to put money somewhere and you use Harbor, an ElfHosted subscription is the most useful place for it. You get a managed instance, and the servers Harbor depends on stay paid for.":
+  "If you want to put money somewhere and you use Havoc Cine, an ElfHosted subscription is the most useful place for it. You get a managed instance, and the servers Havoc Cine depends on stay paid for.":
     "Jeśli korzystasz z HAVOC CINE i chcesz przeznaczyć na coś pieniądze, najskuteczniej będzie wykupić subskrypcję ElfHosted. Otrzymasz zarządzaną instancję, a serwery, od których zależy HAVOC CINE, nadal będą opłacane.",
   "If you were going to send something, send it to ElfHosted above so the servers stay paid for, or to one of the charities below. Both do more good with it.":
     "Jeśli zamierzasz coś przekazać, przekaż to ElfHosted powyżej, aby serwery nadal były opłacane, albo jednej z poniższych organizacji charytatywnych. W obu przypadkach pieniądze przyniosą więcej pożytku.",
@@ -641,9 +641,9 @@ const catalog06: Record<string, string> = {
   "Importing {done} / {total}": "Importowanie {done} / {total}",
   "Importing {done} of {total}": "Importowanie {done} z {total}",
   "In Cinema": "W kinach",
-  "In Harbor: Settings, Harbor Relay, then":
+  "In Havoc Cine: Settings, Havoc Cine Relay, then":
     "W HAVOC CINE wybierz: Ustawienia, Przekaźnik HAVOC CINE, a następnie",
-  "In Harbor: Settings, Harbor Relay, then {kbd}. Paste the URL with {code1} as the scheme instead of {code2}.":
+  "In Havoc Cine: Settings, Havoc Cine Relay, then {kbd}. Paste the URL with {code1} as the scheme instead of {code2}.":
     "W HAVOC CINE wybierz kolejno Ustawienia, Przekaźnik HAVOC CINE, a następnie {kbd}. Wklej adres URL, używając {code1} jako schematu zamiast {code2}.",
   "In My List": "Na mojej liście",
   "In Theaters": "W kinach",
@@ -699,7 +699,7 @@ const catalog06: Record<string, string> = {
   "Insomnia Lineup": "Repertuar dla bezsennych",
   Inspector: "Inspektor",
   "Install Media Assistant": "Zainstaluj Media Assistant",
-  "Install SVP once (the free tier is enough). It bundles VapourSynth + svpflow; Harbor reuses them, no extra setup.":
+  "Install SVP once (the free tier is enough). It bundles VapourSynth + svpflow; Havoc Cine reuses them, no extra setup.":
     "Zainstaluj SVP jeden raz (wystarczy bezpłatny plan). Pakiet zawiera VapourSynth + svpflow, które HAVOC CINE wykorzysta bez dodatkowej konfiguracji.",
   "Install a Stremio addon and its catalogs show up here as poster rails, ready to browse.":
     "Zainstaluj dodatek Stremio, a jego katalogi pojawią się tutaj jako przewijane rzędy plakatów, gotowe do przeglądania.",
@@ -723,9 +723,9 @@ const catalog06: Record<string, string> = {
   "Install pack": "Zainstaluj pakiet",
   "Install wrangler and authenticate:": "Zainstaluj wrangler i uwierzytelnij się:",
   "Installed addons": "Zainstalowane dodatki",
-  "Installed and detected. Harbor found its interpolation engine and will drive it directly.":
+  "Installed and detected. Havoc Cine found its interpolation engine and will drive it directly.":
     "Zainstalowano i wykryto. HAVOC CINE znalazł silnik interpolacji i będzie sterować nim bezpośrednio.",
-  "Installed and detected. Harbor found the native svpflow plugins and VapourSynth script library.":
+  "Installed and detected. Havoc Cine found the native svpflow plugins and VapourSynth script library.":
     "Zainstalowano i wykryto. HAVOC CINE znalazł natywne wtyczki svpflow i bibliotekę skryptów VapourSynth.",
   "Installed locally": "Zainstalowano lokalnie",
   "Installed packs": "Zainstalowane pakiety",
@@ -739,7 +739,7 @@ const catalog06: Record<string, string> = {
     "Instalowanie i porządkowanie dodatków na telewizorze. Listy dodatków są już synchronizowane z kontem, więc zainstaluj je tutaj, a telewizor automatycznie je pobierze.",
   "Installing {name}": "Instalowanie {name}",
   "Installing {title}": "Instalowanie {title}",
-  "Installing. Harbor will restart.": "Instalowanie. HAVOC CINE uruchomi się ponownie.",
+  "Installing. Havoc Cine will restart.": "Instalowanie. HAVOC CINE uruchomi się ponownie.",
   "Installing...": "Instalowanie...",
   "Installing…": "Instalowanie…",
   Instant: "Natychmiast",

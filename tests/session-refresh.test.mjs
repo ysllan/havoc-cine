@@ -23,12 +23,12 @@ const rotated = (id = "a") => Response.json({ token: `renewed-${id}`, refresh: `
 function fixture(options = {}) {
   const storage = new Map([
     [
-      "harbor.profiles.v1",
+      "havoc.profiles.v1",
       JSON.stringify({ activeId: "p1", profiles: [{ id: "p1", isPrimary: true }, { id: "p2" }] }),
     ],
-    ["harbor.theme-session.repaired.v2", "1"],
-    ["harbor.theme-session.p1", JSON.stringify(fixtureSession("a", options.session))],
-    ["harbor.theme-session.p2", JSON.stringify(fixtureSession("b"))],
+    ["havoc.theme-session.repaired.v2", "1"],
+    ["havoc.theme-session.p1", JSON.stringify(fixtureSession("a", options.session))],
+    ["havoc.theme-session.p2", JSON.stringify(fixtureSession("b"))],
   ]);
   let now = 100 * HOUR;
   const timers = new Map();
@@ -80,7 +80,7 @@ function fixture(options = {}) {
     clearTimeout: (id) => timers.delete(id),
   });
   const modules = {
-    "@/lib/config/endpoints": { HARBOR_API_BASE: "https://example.invalid" },
+    "@/lib/config/endpoints": { HAVOC_API_BASE: "https://example.invalid" },
     "@/lib/safe-fetch": { safeFetch: transport },
     "@/lib/storage-recovery": {
       persistCritical(key, value) {
@@ -127,7 +127,7 @@ function fixture(options = {}) {
     flush,
     authenticated: authenticated.authenticatedFetch,
     stored: (profile = "p1") =>
-      JSON.parse(storage.get(`harbor.theme-session.${profile}`) ?? "null"),
+      JSON.parse(storage.get(`havoc.theme-session.${profile}`) ?? "null"),
     advance: async (ms) => {
       now += ms;
       // Snapshot: callbacks may schedule new timers that belong to the next tick.
@@ -141,9 +141,9 @@ function fixture(options = {}) {
       await flush();
     },
     switchProfile: (activeId) => {
-      const profiles = JSON.parse(storage.get("harbor.profiles.v1"));
-      storage.set("harbor.profiles.v1", JSON.stringify({ ...profiles, activeId }));
-      window.dispatchEvent(new Event("harbor:active-profile-changed"));
+      const profiles = JSON.parse(storage.get("havoc.profiles.v1"));
+      storage.set("havoc.profiles.v1", JSON.stringify({ ...profiles, activeId }));
+      window.dispatchEvent(new Event("havoc:active-profile-changed"));
     },
     reload: () => load("src/lib/theme-auth.ts"),
   };

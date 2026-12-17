@@ -1,6 +1,6 @@
 @file:OptIn(InternalCoroutinesApi::class)
 
-package harbor.compat.host
+package havoc.compat.host
 
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.InternalCoroutinesApi

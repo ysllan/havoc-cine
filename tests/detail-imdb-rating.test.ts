@@ -29,8 +29,8 @@ test("a Cinemeta detail rating remains IMDb when the incoming catalog has no rat
     "9.3",
   );
 });
-test("full Cinemeta metadata restores the badge without a Harbor rating service", () => {
-  assert.equal(detailImdbRating({ id: "tt1", fullId: "tt1", full: "8.2", harbor: null }), "8.2");
+test("full Cinemeta metadata restores the badge without a Havoc Cine rating service", () => {
+  assert.equal(detailImdbRating({ id: "tt1", fullId: "tt1", full: "8.2", havoc: null }), "8.2");
 });
 test("metadata from the previous title cannot supply the current title rating", () => {
   assert.equal(detailImdbRating({ id: "tt2", fullId: "tt1", full: "8.2" }), undefined);
@@ -86,8 +86,8 @@ test("the configured rating chain controls the primary rating", () => {
 });
 
 test("a service rating wins and inline metadata fills in only when services are unavailable", () => {
-  assert.equal(detailImdbRating({ id: "tt1", inline: "8.1", harbor: "9.0" }), "9.0");
+  assert.equal(detailImdbRating({ id: "tt1", inline: "8.1", havoc: "9.0" }), "9.0");
   assert.equal(detailImdbRating({ id: "tt1", inline: "8.1" }), "8.1");
   assert.equal(detailImdbRating({ id: "tt1", inline: "N/A", cinemeta: "", omdb: "7.9" }), "7.9");
-  assert.equal(detailImdbRating({ id: "tt1", inline: 11, harbor: 0 }), undefined);
+  assert.equal(detailImdbRating({ id: "tt1", inline: 11, havoc: 0 }), undefined);
 });

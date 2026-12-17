@@ -35,7 +35,7 @@ import {
 const PREVIEW_DWELL_MS = 2000;
 const COL_MIN = 140;
 const COL_MAX = 560;
-const COL_KEY = "harbor.guide.channel-col-px";
+const COL_KEY = "havoc.guide.channel-col-px";
 
 function loadColPx(): number {
   try {

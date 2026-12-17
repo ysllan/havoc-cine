@@ -56,7 +56,7 @@ const BINDING_CHIP =
   "flex h-11 min-w-[128px] shrink-0 items-center justify-center whitespace-nowrap rounded-[8px] border border-edge-soft bg-elevated px-4 text-[15.5px] font-semibold text-ink-muted";
 
 const BINDING_BUTTON =
-  "harbor-press-pop flex h-11 min-w-[128px] shrink-0 items-center justify-center whitespace-nowrap rounded-[8px] border border-edge-soft bg-elevated px-4 text-[15.5px] font-semibold text-ink transition-colors hover:border-edge hover:bg-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "havoc-press-pop flex h-11 min-w-[128px] shrink-0 items-center justify-center whitespace-nowrap rounded-[8px] border border-edge-soft bg-elevated px-4 text-[15.5px] font-semibold text-ink transition-colors hover:border-edge hover:bg-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 const BINDING_CAPTURING =
   "flex h-11 min-w-[152px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[8px] border border-accent bg-accent-soft px-4 text-[15.5px] font-semibold text-accent";
@@ -153,7 +153,7 @@ export function HotkeysPanel() {
   );
 
   return (
-    <div key={tab} className="harbor-cascade flex flex-col gap-10">
+    <div key={tab} className="havoc-cascade flex flex-col gap-10">
       <SettingsModal
         open={resetOpen}
         onClose={() => setResetOpen(false)}
@@ -204,7 +204,7 @@ export function HotkeysPanel() {
                     ? t("Inside the playback view.")
                     : scope === "Manga"
                       ? t("In the manga reader.")
-                      : t("Anywhere in Harbor.")
+                      : t("Anywhere in Havoc Cine.")
                 }
               >
                 {scope === "Player" && (
@@ -258,7 +258,7 @@ export function HotkeysPanel() {
                       <ReadOnlyHotkeyRow
                         label={t("Adjust interface scale with wheel")}
                         description={t(
-                          "Hold Ctrl or Cmd and scroll to resize Harbor's interface smoothly. This one cannot be changed.",
+                          "Hold Ctrl or Cmd and scroll to resize Havoc Cine's interface smoothly. This one cannot be changed.",
                         )}
                         binding="Ctrl / ⌘ + Scroll"
                       />
@@ -279,7 +279,7 @@ export function HotkeysPanel() {
             <ToggleRow
               label={t("TV navigation")}
               sub={t(
-                "Use the arrow keys and Enter to move focus through Harbor. Turn this off to keep arrow keys free and disable focus navigation everywhere.",
+                "Use the arrow keys and Enter to move focus through Havoc Cine. Turn this off to keep arrow keys free and disable focus navigation everywhere.",
               )}
               value={settings.tvNavigation}
               onChange={(v) => update({ tvNavigation: v })}

@@ -45,7 +45,7 @@ export function DmSettings() {
           {t("Reset appearance")}
         </button>
       </div>
-      <div className="harbor-scroll min-h-0 flex-1 space-y-5 overflow-y-auto p-4">
+      <div className="havoc-scroll min-h-0 flex-1 space-y-5 overflow-y-auto p-4">
         <DmAppearancePreview appearance={appearance} />
         <p className="text-xs text-ink-subtle">{t("Settings apply to all conversations.")}</p>
         {sliders.map(([field, label, min, max]) => (

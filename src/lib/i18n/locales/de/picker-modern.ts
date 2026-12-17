@@ -1,4 +1,4 @@
-// The Harbor Modern picker look.
+// The Havoc Cine Modern picker look.
 const pickerModern: Record<string, string> = {
   "Single episode": "Einzelne Folge",
   Batch: "Batch",
@@ -12,14 +12,14 @@ const pickerModern: Record<string, string> = {
   "{ready} ready to start at once": "{ready} sofort startbereit",
   "No source matches these filters.": "Keine Quelle passt zu diesen Filtern.",
   "None of the {n} sources match these filters.": "Keine der {n} Quellen passt zu diesen Filtern.",
-  "Harbor's pick is {name} in {resolution}, {size}.":
-    "Harbors Empfehlung ist {name} in {resolution}, {size}.",
-  "With these filters, Harbor's pick is {name} in {resolution}, {size}.":
-    "Mit diesen Filtern ist Harbors Empfehlung {name} in {resolution}, {size}.",
-  "Harbor's pick comes from {addon}, in {resolution}, {size}.":
-    "Harbors Empfehlung kommt von {addon}, in {resolution}, {size}.",
-  "With these filters, Harbor's pick comes from {addon}, in {resolution}, {size}.":
-    "Mit diesen Filtern kommt Harbors Empfehlung von {addon}, in {resolution}, {size}.",
+  "Havoc Cine's pick is {name} in {resolution}, {size}.":
+    "Havoc Cines Empfehlung ist {name} in {resolution}, {size}.",
+  "With these filters, Havoc Cine's pick is {name} in {resolution}, {size}.":
+    "Mit diesen Filtern ist Havoc Cines Empfehlung {name} in {resolution}, {size}.",
+  "Havoc Cine's pick comes from {addon}, in {resolution}, {size}.":
+    "Havoc Cines Empfehlung kommt von {addon}, in {resolution}, {size}.",
+  "With these filters, Havoc Cine's pick comes from {addon}, in {resolution}, {size}.":
+    "Mit diesen Filtern kommt Havoc Cines Empfehlung von {addon}, in {resolution}, {size}.",
   "unknown quality": "unbekannter Qualität",
   "size unknown": "Größe unbekannt",
   "Played last time.": "Zuletzt abgespielt.",
@@ -35,7 +35,7 @@ const pickerModern: Record<string, string> = {
   "A batch.": "Ein Batch.",
   "With {first} and {second}.": "Mit {first} und {second}.",
   "With {format}.": "Mit {format}.",
-  "In Harbor ranking order.": "In der Reihenfolge der Harbor-Rangliste.",
+  "In Havoc Cine ranking order.": "In der Reihenfolge der Havoc Cine-Rangliste.",
   "In addon order.": "In Add-on-Reihenfolge.",
   "In Watch Together order, the host's source first.":
     "In der Reihenfolge von „Gemeinsam ansehen“, die Quelle des Gastgebers zuerst.",
@@ -48,19 +48,19 @@ const pickerModern: Record<string, string> = {
   "Sorted by seeders, fewest first.": "Nach Seedern sortiert, die wenigsten zuerst.",
   "Sorted by size, largest first.": "Nach Größe sortiert, größte zuerst.",
   "Sorted by size, smallest first.": "Nach Größe sortiert, kleinste zuerst.",
-  "Back to Harbor ranking": "Zurück zur Harbor-Rangliste",
+  "Back to Havoc Cine ranking": "Zurück zur Havoc Cine-Rangliste",
   "Back to addon order": "Zurück zur Add-on-Reihenfolge",
   "Back to Watch Together order": "Zurück zur Reihenfolge von „Gemeinsam ansehen“",
   "The list has changed.": "Die Liste hat sich geändert.",
   Seeders: "Seeder",
-  "Harbor's pick": "Harbors Empfehlung",
-  "Harbor Modern": "HAVOC CINE Modern",
-  "Harbor Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
+  "Havoc Cine's pick": "Havoc Cines Empfehlung",
+  "Havoc Cine Modern": "HAVOC CINE Modern",
+  "Havoc Cine Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
     "„HAVOC CINE Modern“ zeigt Bild und Filter an der Seite und alle Quellen in einer Liste, die du über ihre Spaltenüberschriften sortierst.",
-  "In Harbor Modern it shows file names in full, and the addon's whole description where there is no file name.":
+  "In Havoc Cine Modern it shows file names in full, and the addon's whole description where there is no file name.":
     "In „HAVOC CINE Modern“ werden Dateinamen vollständig angezeigt und, wo es keinen Dateinamen gibt, die ganze Beschreibung des Add-ons.",
   "Artwork behind the picker": "Hintergrundbild hinter der Quellenauswahl",
-  "Fades the title's artwork in behind the whole picker. Harbor Modern only.":
+  "Fades the title's artwork in behind the whole picker. Havoc Cine Modern only.":
     "Blendet das Bild des Titels hinter der gesamten Quellenauswahl ein. Nur in „HAVOC CINE Modern“.",
 };
 

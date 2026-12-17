@@ -38,7 +38,7 @@ export default {
   "games.pokemon.emulatorSave": "ينشئ المحاكي ملف حفظ عندما تحفظ من قائمة اللعبة نفسها.",
   "games.pokemon.saveStep1": "افتح اللعبة واختر الحفظ من قائمتها.",
   "games.pokemon.saveStep2": "أغلق اللعبة، ثم ابحث عن حفظ البطارية أو صدّره (.sav أو .srm أو .dsv).",
-  "games.pokemon.saveStep3": "اختر فتح ملف حفظ أعلاه لتعديله في Harbor.",
+  "games.pokemon.saveStep3": "اختر فتح ملف حفظ أعلاه لتعديله في Havoc Cine.",
   "games.pokemon.findSave": "أين ملف الحفظ؟",
   "games.pokemon.saveLocations":
     "ابحث بجوار ملف ROM أو في مجلد الحفظ الخاص بالمحاكي. إذا كان لديك حالة حفظ فقط، حمّلها في المحاكي ثم احفظ من قائمة اللعبة.",

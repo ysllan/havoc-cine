@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
 import { Loader2, LogOut, Pencil } from "@/views/settings/icons";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HavocMark } from "@/components/icons/havoc-mark";
 import { logoutAuthor, type Author } from "@/lib/theme-auth";
 import { useT } from "@/lib/i18n";
 import { ROW_ACTION, ROW_ACTION_DANGER } from "@/views/settings/kit";
@@ -22,7 +22,7 @@ export function AccountIdentityCard({ author }: { author: Author }) {
     <div className="flex flex-col gap-6 border-b border-edge-soft py-7">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-5">
         <span className="grid h-20 w-20 shrink-0 place-items-center rounded-[18px] border border-edge-soft bg-canvas text-ink">
-          <HarborMark className="h-14 w-14" />
+          <HavocMark className="h-14 w-14" />
         </span>
 
         <span className="flex min-w-0 flex-[1_1_240px] flex-col gap-2">
@@ -39,7 +39,7 @@ export function AccountIdentityCard({ author }: { author: Author }) {
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-success" />
             {author.handle
               ? t("Signed in as {username}", { username: author.username })
-              : t("Signed in to your Harbor account")}
+              : t("Signed in to your Havoc Cine account")}
           </span>
         </span>
 

@@ -30,7 +30,7 @@ function validEpisodeList(value: PlayEpisode[]): boolean {
 
 function metadataSettingsRevision(): { revision: string | null; addonOnly: boolean } {
   try {
-    const settings = JSON.parse(localStorage.getItem("harbor.settings") ?? "{}") as {
+    const settings = JSON.parse(localStorage.getItem("havoc.settings") ?? "{}") as {
       addonOnlyMetadata?: boolean;
       metadataSources?: { episodes?: unknown };
       metadataAddonOrder?: unknown;

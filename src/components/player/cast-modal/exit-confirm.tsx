@@ -2,7 +2,7 @@ import { Check } from "lucide-react";
 import { useState } from "react";
 import { useT } from "@/lib/i18n";
 
-export const SKIP_EXIT_CONFIRM_KEY = "harbor.player.skipExitConfirm";
+export const SKIP_EXIT_CONFIRM_KEY = "havoc.player.skipExitConfirm";
 
 export function ExitConfirm({
   onCancel,

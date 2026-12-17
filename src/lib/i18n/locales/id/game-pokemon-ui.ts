@@ -40,7 +40,7 @@ export default {
   "games.pokemon.saveStep1": "Buka game dan pilih Simpan di menu game.",
   "games.pokemon.saveStep2":
     "Tutup game, lalu cari atau ekspor battery save (.sav, .srm, atau .dsv).",
-  "games.pokemon.saveStep3": "Pilih Buka save game di atas untuk mengeditnya di Harbor.",
+  "games.pokemon.saveStep3": "Pilih Buka save game di atas untuk mengeditnya di Havoc Cine.",
   "games.pokemon.findSave": "Di mana save saya?",
   "games.pokemon.saveLocations":
     "Cari di samping ROM atau folder save emulator. Jika hanya punya save state, muat di emulator lalu simpan melalui menu game.",

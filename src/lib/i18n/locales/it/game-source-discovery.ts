@@ -41,12 +41,12 @@ export default {
 
   "games.sources.site.title": "Apri un sito",
   "games.sources.site.note":
-    "Incolla una pagina di download da qualsiasi sito. HAVOC CINE la apre in una finestra dedicata, scegli il file lì e arriva in Harbor.",
+    "Incolla una pagina di download da qualsiasi sito. HAVOC CINE la apre in una finestra dedicata, scegli il file lì e arriva in Havoc Cine.",
   "games.sources.site.url": "Link della pagina",
   "games.sources.site.open": "Apri sito",
   "games.sources.site.invalid": "Deve essere un link https pubblico.",
   "games.sources.browser.intro":
-    "Non serve un account debrid. Scegli un file su {host}, poi dove salvarlo in Harbor.",
+    "Non serve un account debrid. Scegli un file su {host}, poi dove salvarlo in Havoc Cine.",
   "games.sources.browser.fallback":
     "Se il download non parte da solo, usa il link alternativo che {host} mostra nella pagina. HAVOC CINE prende comunque il file.",
 
@@ -60,7 +60,7 @@ export default {
   "games.sources.browser.another": "Scegli un altro file",
 
   "games.sources.browser.failed":
-    "{host} non ha potuto passare il file a Harbor. Riprova o aprilo su {host}.",
+    "{host} non ha potuto passare il file a Havoc Cine. Riprova o aprilo su {host}.",
 
   "games.sources.browser.timeout":
     "Il tempo per scegliere il file è scaduto. Riapri {host} per scegliere un file.",
@@ -197,7 +197,7 @@ export default {
 
   "games.sources.discovery.change": "Cambia link",
 
-  "games.sources.discovery.harbor": "Catalogo HAVOC CINE",
+  "games.sources.discovery.havoc": "Catalogo HAVOC CINE",
 
   "games.sources.discovery.community": "Catalogo compatibile con Hydra",
 
@@ -207,7 +207,7 @@ export default {
     "Vengono salvate solo le voci del catalogo. I file vengono scaricati quando li scegli.",
 
   "games.sources.source_no_catalog":
-    "Questo sito non pubblica un link al catalogo leggibile da Harbor. Incolla il link al suo catalogo JSON.",
+    "Questo sito non pubblica un link al catalogo leggibile da Havoc Cine. Incolla il link al suo catalogo JSON.",
 
   "games.sources.source_url":
     "Inserisci un indirizzo web, un URL HTTP(S) del catalogo o un link di installazione di Hydra.",

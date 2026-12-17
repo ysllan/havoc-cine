@@ -193,8 +193,8 @@ export function MusicSpotifyLibrary({
 
   useEffect(() => {
     const changed = () => setRefresh((value) => value + 1);
-    window.addEventListener("harbor:spotify-library-changed", changed);
-    return () => window.removeEventListener("harbor:spotify-library-changed", changed);
+    window.addEventListener("havoc:spotify-library-changed", changed);
+    return () => window.removeEventListener("havoc:spotify-library-changed", changed);
   }, []);
 
   const back = useCallback(() => {

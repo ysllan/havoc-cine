@@ -33,7 +33,7 @@ export default {
   "games.dock.client": "Mở trong {launcher}",
   "games.dock.openClient": "Mở {name} trong {launcher}",
   "games.sidebar.menu": "Menu HAVOC CINE",
-  "games.sidebar.harbor": "Quay lại HAVOC CINE",
+  "games.sidebar.havoc": "Quay lại HAVOC CINE",
   "games.sidebar.shelf": "Mục thư viện",
   "games.sidebar.allGames": "Tất cả trò chơi",
   "games.sidebar.expand": "Mở rộng danh sách trò chơi",

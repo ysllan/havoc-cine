@@ -27,7 +27,7 @@ fn zip_passwords_round_trip_aes_strengths_and_zipcrypto_with_mixed_entries() {
     let _guard = SERIAL.lock().unwrap();
     for mode in [Some(AesMode::Aes128), Some(AesMode::Aes192), Some(AesMode::Aes256), None] {
         let f = Fixture::new();
-        let password = "Harbor 雨 🔑";
+        let password = "Havoc Cine 雨 🔑";
         let source = encrypted(&f, mode, true, password);
         let original = fs::read(&source).unwrap();
         assert_eq!(review(&source).err(), Some("archive_encrypted"));
@@ -77,7 +77,7 @@ fn aes_authentication_failure_never_publishes_partial_output() {
     let plan = unlock(&source, "correct").unwrap();
     assert_eq!(run(&f, &plan, "Corrupt").err(), Some("archive_checksum"));
     assert!(!f.0.join("Corrupt").exists());
-    assert!(!fs::read_dir(&f.0).unwrap().any(|entry| entry.unwrap().file_name().to_string_lossy().starts_with(".harbor-extract-")));
+    assert!(!fs::read_dir(&f.0).unwrap().any(|entry| entry.unwrap().file_name().to_string_lossy().starts_with(".havoc-extract-")));
     assert_eq!(fs::read(source).unwrap(), bytes);
 }
 

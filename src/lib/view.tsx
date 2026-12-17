@@ -25,7 +25,7 @@ import { currentAuthor } from "@/lib/theme-auth";
 import { isNuvioProviderActive, loadNuvioState } from "@/lib/nuvio/nuvio-client";
 import { useBigPicture } from "@/lib/big-picture";
 import type { Meta } from "./cinemeta";
-import type { PeopleDept, RankSource } from "./harbor-rank";
+import type { PeopleDept, RankSource } from "./havoc-rank";
 import { profileFromMeta, trackEvent } from "./discover";
 import type { StreamingService } from "./settings";
 import { useSettings } from "./settings";
@@ -893,15 +893,15 @@ export function ViewProvider({ children }: { children: ReactNode }) {
   const setView = useCallback(
     (v: View) => {
       if (typeof window !== "undefined") {
-        window.__harborProfiler?.recordNav(`view:${v}`);
+        window.__havocProfiler?.recordNav(`view:${v}`);
       }
       if (v === "home") setHomeResetTick((n) => n + 1);
       if (typeof window !== "undefined" && v !== "settings") {
         window.dispatchEvent(
-          new CustomEvent("harbor:reset-row-scrolls", { detail: { prefix: `${v}:` } }),
+          new CustomEvent("havoc:reset-row-scrolls", { detail: { prefix: `${v}:` } }),
         );
         const fireScrollTop = () =>
-          window.dispatchEvent(new CustomEvent("harbor:scroll-top", { detail: { view: v } }));
+          window.dispatchEvent(new CustomEvent("havoc:scroll-top", { detail: { view: v } }));
         fireScrollTop();
         window.requestAnimationFrame(fireScrollTop);
         window.setTimeout(fireScrollTop, 60);
@@ -1206,8 +1206,8 @@ export function ViewProvider({ children }: { children: ReactNode }) {
       });
     };
 
-    window.addEventListener("harbor:account-provider-changed", onProviderChange);
-    return () => window.removeEventListener("harbor:account-provider-changed", onProviderChange);
+    window.addEventListener("havoc:account-provider-changed", onProviderChange);
+    return () => window.removeEventListener("havoc:account-provider-changed", onProviderChange);
   }, [setNavStack]);
   useLayoutEffect(
     () => registerProfileDestination(() => (top.kind === "profile" ? top.handle : null)),
@@ -1865,8 +1865,8 @@ export function useScrollMemory(
       if (!el) return;
       el.scrollTo({ top: 0, left: 0, behavior: "auto" });
     };
-    window.addEventListener("harbor:scroll-top", onReset);
-    return () => window.removeEventListener("harbor:scroll-top", onReset);
+    window.addEventListener("havoc:scroll-top", onReset);
+    return () => window.removeEventListener("havoc:scroll-top", onReset);
   }, [key, ref]);
 
   useLayoutEffect(() => {

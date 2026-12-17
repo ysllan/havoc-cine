@@ -5,7 +5,7 @@ import type { Meta } from "@/lib/cinemeta";
 import { extractTitleFromChannelName } from "./channel-title";
 
 const CINEMETA = "https://v3-cinemeta.strem.io";
-const STORAGE_KEY = "harbor.iptv.hydration.v2";
+const STORAGE_KEY = "havoc.iptv.hydration.v2";
 const TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const MAX_CACHE = 5000;
 const CHANNEL_TO_QUERY_MAX = 2000;

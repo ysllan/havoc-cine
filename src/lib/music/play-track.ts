@@ -2,8 +2,8 @@ import { getMusicState, playMusic } from "./player";
 import { queueTrackKey } from "./queue-order";
 import type { MusicTrack } from "./types";
 
-export const MUSIC_SOURCE_KEY = "harbor.music.preferred-source.v1";
-export const MUSIC_SOURCE_REQUIRED = "harbor:music-playback-source-required";
+export const MUSIC_SOURCE_KEY = "havoc.music.preferred-source.v1";
+export const MUSIC_SOURCE_REQUIRED = "havoc:music-playback-source-required";
 
 export type ResolvedMusicPlayback = { track: MusicTrack; queue: MusicTrack[] };
 

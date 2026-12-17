@@ -1,7 +1,7 @@
 import type { MetaType } from "@/lib/cinemeta";
 
-const STORAGE_KEY = "harbor.feed-prefs.v2";
-const LEGACY_KEY = "harbor.feed-prefs.v1";
+const STORAGE_KEY = "havoc.feed-prefs.v2";
+const LEGACY_KEY = "havoc.feed-prefs.v1";
 
 export type FeedVote = "up" | "down";
 

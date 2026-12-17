@@ -1,13 +1,13 @@
 import { convertFileSrc } from "@tauri-apps/api/core";
 import { BaseDirectory, mkdir, remove, writeFile } from "@tauri-apps/plugin-fs";
 
-const INDEX_KEY = "harbor.games.collection-covers.v1";
+const INDEX_KEY = "havoc.games.collection-covers.v1";
 const DIR = "game-store/covers";
 const MAX_EDGE = 900;
 const MAX_INPUT_BYTES = 24 * 1024 * 1024;
 const QUALITY = 0.9;
 const ACCEPTED = /^image\/(png|jpeg|webp|gif|avif)$/;
-const EVENT = "harbor:game-collection-cover";
+const EVENT = "havoc:game-collection-cover";
 const IS_TAURI = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
 type CoverIndex = Record<string, { file: string; at: number }>;

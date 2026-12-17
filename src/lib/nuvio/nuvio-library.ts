@@ -15,11 +15,11 @@ import type { NuvioLibraryDeltaItem, NuvioLibraryItem, NuvioLibrarySyncKey } fro
 
 export type { NuvioLibraryItem };
 
-const LIBRARY_KEY_PREFIX = "harbor.nuvio.library.";
-const CURSOR_KEY_PREFIX = "harbor.nuvio.library.cursor.";
-const PENDING_UPSERT_KEY_PREFIX = "harbor.nuvio.library.pending_upsert.";
-const PENDING_DELETE_KEY_PREFIX = "harbor.nuvio.library.pending_delete.";
-const TOMBSTONE_KEY_PREFIX = "harbor.nuvio.library.tombstone.";
+const LIBRARY_KEY_PREFIX = "havoc.nuvio.library.";
+const CURSOR_KEY_PREFIX = "havoc.nuvio.library.cursor.";
+const PENDING_UPSERT_KEY_PREFIX = "havoc.nuvio.library.pending_upsert.";
+const PENDING_DELETE_KEY_PREFIX = "havoc.nuvio.library.pending_delete.";
+const TOMBSTONE_KEY_PREFIX = "havoc.nuvio.library.tombstone.";
 
 function getLibraryKey(slot: number, accountId?: string): string {
   const acc = accountId || getNuvioAccountId() || "anon";
@@ -47,7 +47,7 @@ export function clearNuvioLibraryCache(): void {
     const keysToRemove: string[] = [];
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i);
-      if (key && key.startsWith("harbor.nuvio.library.")) {
+      if (key && key.startsWith("havoc.nuvio.library.")) {
         keysToRemove.push(key);
       }
     }
@@ -133,7 +133,7 @@ function notifySubscribers(slot: number): void {
     }
   }
   if (typeof window !== "undefined") {
-    window.dispatchEvent(new CustomEvent("harbor:nuvio-library-changed", { detail: { slot } }));
+    window.dispatchEvent(new CustomEvent("havoc:nuvio-library-changed", { detail: { slot } }));
   }
 }
 

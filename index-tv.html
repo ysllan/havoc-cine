@@ -201,7 +201,7 @@
           fill="currentColor"
           d="M42 10H53C54.1046 10 55 10.8954 55 12V52C55 53.1046 54.1046 54 53 54H42V10Z"
         />
-        <path fill="#e11d2e" d="M22 22.5L42 30.2V33.8L22 41.5V22.5Z" />
+        <path fill="#00ff87" d="M22 22.5L42 30.2V33.8L22 41.5V22.5Z" />
       </svg>
       <span class="boot-spin">
         <svg viewBox="0 0 50 50" fill="none">
@@ -211,7 +211,7 @@
             cx="25"
             cy="25"
             r="20"
-            stroke="#e11d2e"
+            stroke="#00ff87"
             stroke-width="3"
             stroke-linecap="round"
           />
@@ -221,7 +221,7 @@
     <div id="root"></div>
     <script>
       try {
-        var art = JSON.parse(localStorage.getItem("harbor.custom-artwork.v1") || "{}").launch;
+        var art = JSON.parse(localStorage.getItem("havoc.custom-artwork.v1") || "{}").launch;
         if (
           art &&
           /^[\w-]{1,80}$/.test(art.id) &&
@@ -231,7 +231,7 @@
         ) {
           var mark = document.querySelector("#boot > .boot-mark");
           var custom = document.createElement("div");
-          custom.id = "harbor-custom-boot-art";
+          custom.id = "havoc-custom-boot-art";
           custom.style.cssText = "position:relative;width:min(24vw,200px);height:min(22vh,200px)";
           custom.setAttribute("aria-hidden", "true");
           var poster = document.createElement("img");

@@ -12,7 +12,7 @@ mod win {
         TX.get_or_init(|| {
             let (tx, rx) = channel::<bool>();
             std::thread::Builder::new()
-                .name("harbor-power".into())
+                .name("havoc-power".into())
                 .spawn(move || {
                     let mut held = false;
                     while let Ok(on) = rx.recv() {
@@ -57,7 +57,7 @@ mod mac {
         unsafe {
             let info: *mut AnyObject = msg_send![cls, processInfo];
             let info = info.as_ref()?;
-            let reason = NSString::from_str("Harbor playback");
+            let reason = NSString::from_str("Havoc Cine playback");
             let opts: u64 = IDLE_DISPLAY_SLEEP_DISABLED | IDLE_SYSTEM_SLEEP_DISABLED;
             let token: Retained<AnyObject> =
                 msg_send![info, beginActivityWithOptions: opts, reason: &*reason];
@@ -138,7 +138,7 @@ mod linux {
         let cookie = proxy
             .call(
                 "Inhibit",
-                &("Harbor", 0u32, "Harbor playback", INHIBIT_SUSPEND_AND_IDLE),
+                &("Havoc Cine", 0u32, "Havoc Cine playback", INHIBIT_SUSPEND_AND_IDLE),
             )
             .await
             .ok()?;
@@ -159,7 +159,7 @@ mod linux {
         .await
         .ok()?;
         let cookie = proxy
-            .call("Inhibit", &("Harbor", "Harbor playback"))
+            .call("Inhibit", &("Havoc Cine", "Havoc Cine playback"))
             .await
             .ok()?;
 
@@ -178,7 +178,7 @@ mod linux {
         )
         .await
         .ok()?;
-        let options = HashMap::from([("reason", Value::from("Harbor playback"))]);
+        let options = HashMap::from([("reason", Value::from("Havoc Cine playback"))]);
         let handle = proxy
             .call("Inhibit", &("", INHIBIT_SUSPEND_AND_IDLE, options))
             .await

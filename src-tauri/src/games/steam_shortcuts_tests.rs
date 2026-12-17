@@ -37,11 +37,11 @@ fn entry(id: u32, executable: &str) -> Vec<u8> {
 struct Fixture(PathBuf);
 impl Fixture {
     fn new() -> Self {
-        let parent = std::env::var_os("HARBOR_GAME_TEST_ROOT")
+        let parent = std::env::var_os("HAVOC_GAME_TEST_ROOT")
             .map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir);
         let path = parent.join(format!(
-            "harbor-shortcuts-{}-{}",
+            "havoc-shortcuts-{}-{}",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)

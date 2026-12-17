@@ -72,7 +72,7 @@ export function useFontLink(href: string): void {
     const link = document.createElement("link");
     link.rel = "stylesheet";
     link.href = href;
-    link.setAttribute("data-harbor-userfont", "");
+    link.setAttribute("data-havoc-userfont", "");
     document.head.appendChild(link);
     return () => {
       link.remove();

@@ -30,7 +30,7 @@ function chapterLabel(c: MangaChapter): string {
   return c.chapter ? t("Chapter {n}", { n: c.chapter }) : c.title || t("Oneshot");
 }
 
-const CHAPTER_SORT_KEY = "harbor.manga.chaptersort.v1";
+const CHAPTER_SORT_KEY = "havoc.manga.chaptersort.v1";
 function loadChapterDesc(): boolean {
   try {
     return localStorage.getItem(CHAPTER_SORT_KEY) !== "asc";

@@ -7,7 +7,7 @@ import {
 
 type Identity = { key: string; id: string; productId: string };
 export type LauncherIdentities = { version: 1; entries: Identity[] };
-export const launcherIdentityKey = "harbor.games.launcher-identities.v1";
+export const launcherIdentityKey = "havoc.games.launcher-identities.v1";
 const MAX_BYTES = 4 * 1024 * 1024;
 const validKey = (key: unknown): key is string =>
   typeof key === "string" &&

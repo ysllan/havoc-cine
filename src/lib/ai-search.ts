@@ -9,7 +9,7 @@ import { safeFetch } from "@/lib/safe-fetch";
 import { meta as fetchFullMeta, type Meta } from "./cinemeta";
 
 import { releaseText } from "@/lib/release-info";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 const MAX_SUGGESTIONS = 12;
@@ -71,7 +71,7 @@ const SCHEMA_NOTE = 'Return the array under a top-level "results" key, as {"resu
 const SUGGESTION_SCHEMA = {
   type: "json_schema",
   json_schema: {
-    name: "harbor_suggestions",
+    name: "havoc_suggestions",
     strict: true,
     schema: {
       type: "object",
@@ -114,8 +114,8 @@ export async function aiSuggest(
     "Content-Type": "application/json",
   };
   if (!isGroq) {
-    headers["HTTP-Referer"] = HARBOR_API_BASE;
-    headers["X-Title"] = "Harbor";
+    headers["HTTP-Referer"] = HAVOC_API_BASE;
+    headers["X-Title"] = "Havoc Cine";
   }
   const systemPrompt = webContext?.trim()
     ? `${SYSTEM_PROMPT}\n\nLive web context for this query (use it when relevant, fall back to your own knowledge otherwise):\n${webContext}`

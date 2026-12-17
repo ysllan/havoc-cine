@@ -27,7 +27,7 @@ export async function mountSpooktober({ root, scroller, onIntent }) {
     typeof onIntent !== "function"
   )
     throw new Error(
-      "Spooktober requires a shadow root, its Harbor scroller, and an intent callback.",
+      "Spooktober requires a shadow root, its Havoc Cine scroller, and an intent callback.",
     );
   mounts.get(root)?.dispose?.();
   const mount = {};

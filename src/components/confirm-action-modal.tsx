@@ -30,7 +30,7 @@ export function ConfirmActionModal() {
           type="button"
           autoFocus
           onClick={() => resolveConfirmAction(false)}
-          className="harbor-press-pop h-9 rounded-md bg-elevated px-4 text-[12.5px] font-semibold text-ink-muted transition-colors hover:text-ink"
+          className="havoc-press-pop h-9 rounded-md bg-elevated px-4 text-[12.5px] font-semibold text-ink-muted transition-colors hover:text-ink"
         >
           {t("common.cancel")}
         </button>
@@ -39,8 +39,8 @@ export function ConfirmActionModal() {
           onClick={() => resolveConfirmAction(true)}
           className={
             state.destructive
-              ? "harbor-press-pop h-9 rounded-md bg-danger px-4 text-[12.5px] font-semibold text-white transition-opacity hover:opacity-90"
-              : "harbor-press-pop h-9 rounded-md bg-ink px-4 text-[12.5px] font-semibold text-canvas transition-opacity hover:opacity-90"
+              ? "havoc-press-pop h-9 rounded-md bg-danger px-4 text-[12.5px] font-semibold text-white transition-opacity hover:opacity-90"
+              : "havoc-press-pop h-9 rounded-md bg-ink px-4 text-[12.5px] font-semibold text-canvas transition-opacity hover:opacity-90"
           }
         >
           {state.confirmLabel}

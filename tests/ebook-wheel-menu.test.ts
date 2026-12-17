@@ -94,7 +94,7 @@ test("book details resolve source metadata and chapter statistics without a load
 });
 
 test("continue reading persists a profile-scoped chapter resume", () => {
-  assert.match(readerState, /harbor\.ebook\.resume\.v1/);
+  assert.match(readerState, /havoc\.ebook\.resume\.v1/);
   assert.match(view, /loadEBookResume\(profile, ebook\.id\)/);
   assert.match(view, /saveEBookResume\(profile, ebook\.id/);
   assert.match(view, /chapter\.id === resume\?\.chapterId/);
@@ -174,7 +174,7 @@ test("the eBook home replaces Universes with the live Shelf view", () => {
   assert.match(view, /setScreen\("shelf"\)/);
   assert.match(view, /items=\{displaySaved\}/);
   assert.match(view, /Books you add to your shelf will appear here/);
-  assert.match(view, /harbor:ebook-library/);
+  assert.match(view, /havoc:ebook-library/);
 });
 
 test("the home bookmark rail is distinct from the Shelf collection", () => {
@@ -183,7 +183,7 @@ test("the home bookmark rail is distinct from the Shelf collection", () => {
   assert.match(view, /items: continueBookmarks/);
   assert.match(view, /resumeReading: true/);
   assert.match(view, /if \(rail\.resumeReading\) setReadIntent\(ebook\.id\)/);
-  assert.match(view, /harbor:ebook-resume/);
+  assert.match(view, /havoc:ebook-resume/);
   assert.match(view, /items=\{displaySaved\}/);
   assert.match(view, /resumeProfile=\{activeId \?\? "default"\}/);
   assert.match(view, /hideZeroProgress/);

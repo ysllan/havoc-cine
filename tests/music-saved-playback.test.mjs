@@ -161,7 +161,7 @@ function fixture({ preferred = null, candidates = [] } = {}) {
     },
     react,
     "./preferences": {
-      readMusicPreference: (key) => (key === "harbor.music.preferred-source.v1" ? preferred : null),
+      readMusicPreference: (key) => (key === "havoc.music.preferred-source.v1" ? preferred : null),
       readStoredMusicPreference: () => null,
       writeMusicPreference: noop,
     },

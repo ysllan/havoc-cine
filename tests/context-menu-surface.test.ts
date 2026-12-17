@@ -303,7 +303,7 @@ test("quick navigation, closing guards, and destination search preserve keyboard
     assert.ok(descriptionTip, "explicit row descriptions still appear");
     assert.equal(descriptionTip.textContent, "Extra details");
     assert.equal(described.getAttribute("aria-describedby"), descriptionTip.id);
-    const tipLayer = descriptionTip.closest<HTMLElement>("[data-harbor-context-layer]")!;
+    const tipLayer = descriptionTip.closest<HTMLElement>("[data-havoc-context-layer]")!;
     assert.equal(
       tipLayer.parentElement,
       document.body,
@@ -354,7 +354,7 @@ test("quick navigation, closing guards, and destination search preserve keyboard
     pointer(outside, "click");
     assert.equal(outsideClicks, 0, "the old held gesture remains consumed after replacement");
     assert.ok(
-      document.querySelector("[data-harbor-menu-panel]"),
+      document.querySelector("[data-havoc-menu-panel]"),
       "old release cannot dismiss the new menu",
     );
     const replacementItem = document.querySelector("[role='menuitem']")!;
@@ -437,7 +437,7 @@ test("quick navigation, closing guards, and destination search preserve keyboard
     let modalMenuCloses = 0;
     let modalClicks = 0;
     const modal = document.createElement("div");
-    modal.setAttribute("data-harbor-modal", "");
+    modal.setAttribute("data-havoc-modal", "");
     const modalButton = document.createElement("button");
     modalButton.textContent = "Confirm";
     modalButton.addEventListener("click", () => {

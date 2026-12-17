@@ -61,7 +61,7 @@ export function BookmarksButton() {
       <button
         aria-label={t("Bookmarks")}
         onClick={() => setOpen((v) => !v)}
-        className="harbor-navbtn relative flex h-11 w-11 items-center justify-center rounded-xl bg-elevated/70 text-ink-muted transition-colors duration-150 hover:bg-elevated hover:text-ink"
+        className="havoc-navbtn relative flex h-11 w-11 items-center justify-center rounded-xl bg-elevated/70 text-ink-muted transition-colors duration-150 hover:bg-elevated hover:text-ink"
       >
         <Bookmark size={17} strokeWidth={1.9} />
       </button>

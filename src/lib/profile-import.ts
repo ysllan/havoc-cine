@@ -6,7 +6,7 @@ import {
   sourceKeyFor,
 } from "@/lib/settings/profile-store";
 
-const PROFILES_KEY = "harbor.profiles.v1";
+const PROFILES_KEY = "havoc.profiles.v1";
 
 // Addons pre-selected when seeding a fresh separate profile. Matched against the
 // stored transportUrl first; the name check is a fallback for forks of these
@@ -27,31 +27,31 @@ export type ImportDomain =
 // separately because their source key depends on whether the source profile is
 // linked to shared settings. Keep prefixes in sync with the owning modules.
 const DOMAIN_PREFIXES: Record<Exclude<ImportDomain, "settings" | "addons">, readonly string[]> = {
-  watchlist: ["harbor.watchlist.v1.", "harbor.watchlist.aggregate.v1."],
-  favorites: ["harbor.favorites.v1.", "harbor.mangafav.v1.", "harbor.charfavorites.v1."],
+  watchlist: ["havoc.watchlist.v1.", "havoc.watchlist.aggregate.v1."],
+  favorites: ["havoc.favorites.v1.", "havoc.mangafav.v1.", "havoc.charfavorites.v1."],
   watched: [
-    "harbor.watchedFlag.v1.",
-    "harbor.moviewatched.v1.",
-    "harbor.watchevents.v1.",
-    "harbor.stremio.freshwatched.v1.",
-    "harbor.manualwatched.v1.",
-    "harbor.manualunwatched.v1.",
-    "harbor.manualwatched.meta.v1.",
-    "harbor.manualwatched.dismissed.v1.",
-    "harbor.manualunwatched.at.v1.",
-    "harbor.manualwatched.fromremote.v1.",
+    "havoc.watchedFlag.v1.",
+    "havoc.moviewatched.v1.",
+    "havoc.watchevents.v1.",
+    "havoc.stremio.freshwatched.v1.",
+    "havoc.manualwatched.v1.",
+    "havoc.manualunwatched.v1.",
+    "havoc.manualwatched.meta.v1.",
+    "havoc.manualwatched.dismissed.v1.",
+    "havoc.manualunwatched.at.v1.",
+    "havoc.manualwatched.fromremote.v1.",
   ],
   continueWatching: [
-    "harbor.localcw.v1.",
-    "harbor.playback-history.v1.",
-    "harbor.localcw.private.v1.",
-    "harbor.resume.private.v1.",
-    "harbor.cw.dismissed.private.v1.",
+    "havoc.localcw.v1.",
+    "havoc.playback-history.v1.",
+    "havoc.localcw.private.v1.",
+    "havoc.resume.private.v1.",
+    "havoc.cw.dismissed.private.v1.",
   ],
 };
 
-const INSTALLED_PREFIX = "harbor.installed-addons.";
-const DISABLED_PREFIX = "harbor.addons.disabled.";
+const INSTALLED_PREFIX = "havoc.installed-addons.";
+const DISABLED_PREFIX = "havoc.addons.disabled.";
 
 type StoredAddon = {
   id?: string;
@@ -213,7 +213,7 @@ export function summarizeSource(profileId: string): ImportSourceSummary {
       )
     : [];
   let watchlistCount = 0;
-  const watchlist = readJson<unknown>("harbor.watchlist.v1." + profileId);
+  const watchlist = readJson<unknown>("havoc.watchlist.v1." + profileId);
   if (Array.isArray(watchlist)) {
     watchlistCount = watchlist.length;
   } else if (watchlist && typeof watchlist === "object") {

@@ -77,7 +77,7 @@ export function GroupPosts({
           {Array.from({ length: 3 }).map((_, i) => (
             <div
               key={i}
-              className="harbor-shimmer relative h-[104px] rounded-lg ring-1 ring-edge-soft"
+              className="havoc-shimmer relative h-[104px] rounded-lg ring-1 ring-edge-soft"
               style={{ ["--ai-delay" as string]: `${i * 110}ms` }}
             />
           ))}

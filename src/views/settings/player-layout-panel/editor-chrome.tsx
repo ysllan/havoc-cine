@@ -155,8 +155,8 @@ function CyclingBackdrop({ bg }: { bg: string | null }) {
               filter: "saturate(1.15)",
               willChange: "opacity, transform",
               animation: isNew
-                ? "harbor-bg-fade 2200ms ease-out both, harbor-bg-drift 30s ease-in-out infinite alternate"
-                : "harbor-bg-drift 30s ease-in-out infinite alternate",
+                ? "havoc-bg-fade 2200ms ease-out both, havoc-bg-drift 30s ease-in-out infinite alternate"
+                : "havoc-bg-drift 30s ease-in-out infinite alternate",
             }}
           />
         );

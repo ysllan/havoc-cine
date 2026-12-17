@@ -323,12 +323,12 @@ test("a Trakt token refresh for the same account does not fail the playback fetc
 
 test("clearing one Trakt account cache leaves another account cache intact", () => {
   const storage = new Map<string, string>();
-  storage.set("harbor.trakt.playback_items.v2.acct-a", "[]");
-  storage.set("harbor.trakt.playback_items.v2.acct-b", "[]");
+  storage.set("havoc.trakt.playback_items.v2.acct-a", "[]");
+  storage.set("havoc.trakt.playback_items.v2.acct-b", "[]");
   const h = load(async () => ({ data: [] }), { storage });
   h.api.clearCachedTraktPlaybackItems("acct-a");
-  assert.equal(storage.has("harbor.trakt.playback_items.v2.acct-a"), false);
-  assert.equal(storage.has("harbor.trakt.playback_items.v2.acct-b"), true);
+  assert.equal(storage.has("havoc.trakt.playback_items.v2.acct-a"), false);
+  assert.equal(storage.has("havoc.trakt.playback_items.v2.acct-b"), true);
 });
 
 test("Trakt playback cache is account-scoped and never leaks across accounts", async () => {
@@ -375,10 +375,10 @@ test("Trakt playback cache is account-scoped and never leaks across accounts", a
 
 test("reading the account cache drops the unattributable legacy cache", () => {
   const storage = new Map<string, string>();
-  storage.set("harbor.trakt.playback_items", JSON.stringify([{ _id: "legacy" }]));
+  storage.set("havoc.trakt.playback_items", JSON.stringify([{ _id: "legacy" }]));
   const h = load(async () => ({ data: [] }), { storage });
   h.setSession({ username: "acct-a" });
 
   assert.deepEqual(h.api.readCachedTraktPlaybackItems(), []);
-  assert.equal(storage.has("harbor.trakt.playback_items"), false);
+  assert.equal(storage.has("havoc.trakt.playback_items"), false);
 });

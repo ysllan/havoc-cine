@@ -23,11 +23,11 @@ type NativeNarrationResult = {
   audioBase64: string;
   boundaries: NarrationBoundary[];
 };
-const CACHE = "harbor-ebook-edge-narration-v1";
+const CACHE = "havoc-ebook-edge-narration-v1";
 const CACHE_MAX_AGE = 30 * 24 * 60 * 60 * 1_000;
-const CACHED_AT = "X-Harbor-Cached-At";
-const CACHED_VOICE = "X-Harbor-Voice";
-const CACHED_LOCALE = "X-Harbor-Locale";
+const CACHED_AT = "X-Havoc Cine-Cached-At";
+const CACHED_VOICE = "X-Havoc Cine-Voice";
+const CACHED_LOCALE = "X-Havoc Cine-Locale";
 let voicesRequest: Promise<EdgeNarrationVoice[]> | null = null;
 
 export function narrationWordCount(text: string, locale: string): number {
@@ -79,11 +79,11 @@ export async function synthesizeNarration(
   onProgress: (progress: NarrationProgress) => void,
 ): Promise<{ blob: Blob; boundaries: NarrationBoundary[] }> {
   if (!("__TAURI_INTERNALS__" in window)) {
-    throw new Error("Direct Edge TTS is available in the Harbor desktop app");
+    throw new Error("Direct Edge TTS is available in the Havoc Cine desktop app");
   }
   const cache = "caches" in globalThis ? await caches.open(CACHE) : null;
   const cacheKey = new Request(
-    `https://harbor.local/ebook-edge-audio/${hash(`${voice}\n${locale}\n${text}`)}`,
+    `https://havoc.local/ebook-edge-audio/${hash(`${voice}\n${locale}\n${text}`)}`,
   );
   const cached = await cache?.match(cacheKey);
   if (cached) {

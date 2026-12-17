@@ -276,8 +276,8 @@ export const EBOOK_AWARD_COLLECTIONS: EBookAwardCollection[] = [
   },
 ];
 
-const CACHE_KEY = "harbor.ebook.source-collections.v2";
-const AWARD_SEARCH_CACHE_KEY = "harbor.ebook.award-search.v1";
+const CACHE_KEY = "havoc.ebook.source-collections.v2";
+const AWARD_SEARCH_CACHE_KEY = "havoc.ebook.award-search.v1";
 const CACHE_TTL = 24 * 60 * 60 * 1000;
 const CACHE_CAP = 12;
 const RAIL_LIMIT = 24;

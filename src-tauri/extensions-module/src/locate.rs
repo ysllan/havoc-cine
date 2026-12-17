@@ -72,7 +72,7 @@ pub(crate) fn resolve_jvm(app: &Path) -> Result<Jvm, String> {
         let source = format!("bundled runtime, {}", exe.display());
         return Ok(Jvm { exe, source });
     }
-    if let Some(raw) = std::env::var_os("HARBOR_JAVA") {
+    if let Some(raw) = std::env::var_os("HAVOC_JAVA") {
         let configured = PathBuf::from(&raw);
         let found = if configured.is_file() {
             Some(configured.clone())
@@ -81,11 +81,11 @@ pub(crate) fn resolve_jvm(app: &Path) -> Result<Jvm, String> {
         };
         return match found {
             Some(exe) => {
-                let source = format!("HARBOR_JAVA, {}", exe.display());
+                let source = format!("HAVOC_JAVA, {}", exe.display());
                 Ok(Jvm { exe, source })
             }
             None => Err(format!(
-                "HARBOR_JAVA points at {} but there is no java there. Set it to a Java 17 or newer directory, or to the java program itself.",
+                "HAVOC_JAVA points at {} but there is no java there. Set it to a Java 17 or newer directory, or to the java program itself.",
                 configured.display()
             )),
         };
@@ -103,7 +103,7 @@ pub(crate) fn resolve_jvm(app: &Path) -> Result<Jvm, String> {
             source: "java on PATH".into(),
         });
     }
-    Err("Harbor could not find a Java runtime, which extensions need. Install Java 17 or newer, or set HARBOR_JAVA to a copy you already have, then try again.".into())
+    Err("Havoc Cine could not find a Java runtime, which extensions need. Install Java 17 or newer, or set HAVOC_JAVA to a copy you already have, then try again.".into())
 }
 
 pub(crate) struct Layout {
@@ -152,5 +152,5 @@ pub(crate) fn resolve_layout(app: &Path) -> Result<Layout, String> {
     roots(app)
         .iter()
         .find_map(|root| layout_at(root))
-        .ok_or_else(|| "The extension runtime is missing from this install. Reinstall Harbor, or build the layer with tools/build.sh if you are running from source.".into())
+        .ok_or_else(|| "The extension runtime is missing from this install. Reinstall Havoc Cine, or build the layer with tools/build.sh if you are running from source.".into())
 }

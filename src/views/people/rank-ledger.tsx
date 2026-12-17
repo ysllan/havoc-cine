@@ -5,11 +5,11 @@ import { useSettings } from "@/lib/settings";
 import { useT } from "@/lib/i18n";
 import type { Meta } from "@/lib/cinemeta";
 import {
-  HARBOR_RANK_WEIGHTS,
-  type HarborRankExplanation,
+  HAVOC_RANK_WEIGHTS,
+  type HavocRankExplanation,
   type ScoreComponents,
   type TopTitle,
-} from "@/lib/harbor-rank";
+} from "@/lib/havoc-rank";
 import { titleToMeta } from "./people-utils";
 
 type PillarKey = keyof ScoreComponents;
@@ -29,15 +29,15 @@ const PILLARS: Array<{ key: PillarKey; shade: string }> = [
 ];
 
 function weightPct(key: PillarKey): number {
-  return Math.round(HARBOR_RANK_WEIGHTS[key] * 100);
+  return Math.round(HAVOC_RANK_WEIGHTS[key] * 100);
 }
 
 function segWidths(c: ScoreComponents): Record<PillarKey, number> {
   const raw: Record<PillarKey, number> = {
-    quality: Math.max(0, c.quality) * HARBOR_RANK_WEIGHTS.quality,
-    acclaim: Math.max(0, c.acclaim) * HARBOR_RANK_WEIGHTS.acclaim,
-    awards: Math.max(0, c.awards) * HARBOR_RANK_WEIGHTS.awards,
-    roles: Math.max(0, c.roles) * HARBOR_RANK_WEIGHTS.roles,
+    quality: Math.max(0, c.quality) * HAVOC_RANK_WEIGHTS.quality,
+    acclaim: Math.max(0, c.acclaim) * HAVOC_RANK_WEIGHTS.acclaim,
+    awards: Math.max(0, c.awards) * HAVOC_RANK_WEIGHTS.awards,
+    roles: Math.max(0, c.roles) * HAVOC_RANK_WEIGHTS.roles,
   };
   const total = raw.quality + raw.acclaim + raw.awards + raw.roles || 1;
   return {
@@ -59,7 +59,7 @@ export function RankLedger({
   mode,
   onOpenMeta,
 }: {
-  person: HarborRankExplanation;
+  person: HavocRankExplanation;
   mode: "micro" | "full";
   onOpenMeta: (meta: Meta) => void;
 }) {
@@ -67,7 +67,7 @@ export function RankLedger({
   return <FullLedger person={person} onOpenMeta={onOpenMeta} />;
 }
 
-function MicroLedger({ person }: { person: HarborRankExplanation }) {
+function MicroLedger({ person }: { person: HavocRankExplanation }) {
   const w = segWidths(person.components);
   return (
     <div
@@ -92,7 +92,7 @@ function FullLedger({
   person,
   onOpenMeta,
 }: {
-  person: HarborRankExplanation;
+  person: HavocRankExplanation;
   onOpenMeta: (meta: Meta) => void;
 }) {
   const t = useT();
@@ -160,7 +160,7 @@ function FullLedger({
   );
 }
 
-function ReadoutRows({ person }: { person: HarborRankExplanation }) {
+function ReadoutRows({ person }: { person: HavocRankExplanation }) {
   const t = useT();
   const c = person.components;
   const rows: Array<{ key: PillarKey; value: number; sub: string }> = [

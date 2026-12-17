@@ -136,7 +136,7 @@ export const QUICKSTART: QuickStep[] = [
   {
     step: "Build custom chrome visually",
     detail:
-      "On Custom, the builder makes a sidebar or top bar with no code. Wire items to window.harbor.navigate().",
+      "On Custom, the builder makes a sidebar or top bar with no code. Wire items to window.havoc.navigate().",
   },
   {
     step: "Go deeper with code",
@@ -146,43 +146,43 @@ export const QUICKSTART: QuickStep[] = [
   {
     step: "Save or export",
     detail:
-      "Save adds it to Your themes. Export writes a .harborstyle file you can share with anyone.",
+      "Save adds it to Your themes. Export writes a .havocstyle file you can share with anyone.",
   },
 ];
 
-export type HarborApi = { call: string; desc: string };
+export type HavocApi = { call: string; desc: string };
 
-export const WINDOW_HARBOR: HarborApi[] = [
+export const WINDOW_HAVOC: HavocApi[] = [
   {
-    call: "window.harbor.navigate(view)",
-    desc: "Switch the app to a view. Pass a view id below, e.g. window.harbor.navigate('movies').",
+    call: "window.havoc.navigate(view)",
+    desc: "Switch the app to a view. Pass a view id below, e.g. window.havoc.navigate('movies').",
   },
-  { call: "window.harbor.back()", desc: "Go back one step, same as the back button." },
-  { call: "window.harbor.search()", desc: "Open the full-screen search overlay." },
-  { call: "window.harbor.openSettings()", desc: "Jump straight to Settings." },
+  { call: "window.havoc.back()", desc: "Go back one step, same as the back button." },
+  { call: "window.havoc.search()", desc: "Open the full-screen search overlay." },
+  { call: "window.havoc.openSettings()", desc: "Jump straight to Settings." },
   {
-    call: "window.harbor.openNotifications()",
+    call: "window.havoc.openNotifications()",
     desc: "Open the real notification center panel. Wire this to your bell button so users never lose their notifications on your theme.",
   },
   {
-    call: "window.harbor.openAccountMenu(el?)",
-    desc: "Open Harbor's real account dropdown (profiles, View my profile, Notifications, Manage profiles, sign in/out). Pass the clicked element and the menu anchors under it; omit it and the menu opens top-right.",
+    call: "window.havoc.openAccountMenu(el?)",
+    desc: "Open Havoc Cine's real account dropdown (profiles, View my profile, Notifications, Manage profiles, sign in/out). Pass the clicked element and the menu anchors under it; omit it and the menu opens top-right.",
   },
   {
-    call: "window.harbor.viewMyProfile()",
-    desc: "Open the signed-in user's own Harbor profile page.",
+    call: "window.havoc.viewMyProfile()",
+    desc: "Open the signed-in user's own Havoc Cine profile page.",
   },
   {
-    call: "window.harbor.tryViewMyProfile()",
-    desc: "Open the signed-in user's own Harbor profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.",
+    call: "window.havoc.tryViewMyProfile()",
+    desc: "Open the signed-in user's own Havoc Cine profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.",
   },
   {
-    call: "window.harbor.unreadCount()",
+    call: "window.havoc.unreadCount()",
     desc: "Returns the current unread notification count as a number.",
   },
   {
-    call: "window.harbor.onUnread(cb)",
-    desc: "Subscribe to unread-count changes. cb receives the new number; returns an unsubscribe function. Prefer the data-harbor-unread attribute below if you just need a badge.",
+    call: "window.havoc.onUnread(cb)",
+    desc: "Subscribe to unread-count changes. cb receives the new number; returns an unsubscribe function. Prefer the data-havoc-unread attribute below if you just need a badge.",
   },
 ];
 
@@ -237,10 +237,10 @@ export const ROOT_DATA_ATTRS: DataAttr[] = [
     example: "html[data-chrome-hidden] .my-sidebar { display: none !important; }",
   },
   {
-    attr: "data-harbor-bridge",
+    attr: "data-havoc-bridge",
     values: ["present", "absent"],
-    desc: "Present on <html> when this Harbor understands the data-harbor-notifications / data-harbor-account hooks. Gate those controls on it so your theme degrades cleanly on older versions.",
-    example: "html:not([data-harbor-bridge]) .my-bell { display: none; }",
+    desc: "Present on <html> when this Havoc Cine understands the data-havoc-notifications / data-havoc-account hooks. Gate those controls on it so your theme degrades cleanly on older versions.",
+    example: "html:not([data-havoc-bridge]) .my-bell { display: none; }",
   },
 ];
 
@@ -272,59 +272,59 @@ export type HookSelector = { selector: string; where: string; tip?: string };
 
 export const STABLE_SELECTORS: HookSelector[] = [
   {
-    selector: "[data-harbor-notifications]",
+    selector: "[data-havoc-notifications]",
     where:
       "Put this attribute on any element in your chrome and clicking it opens the real notification center. No JS needed.",
-    tip: "Add a child span with data-harbor-unread for a live badge.",
+    tip: "Add a child span with data-havoc-unread for a live badge.",
   },
   {
-    selector: "[data-harbor-account]",
+    selector: "[data-havoc-account]",
     where:
-      "Put this attribute on your profile button and clicking it opens Harbor's real account dropdown, anchored under it.",
+      "Put this attribute on your profile button and clicking it opens Havoc Cine's real account dropdown, anchored under it.",
     tip: "You get profile switching, View my profile, Notifications, Manage profiles, and sign in/out for free, forever current.",
   },
   {
-    selector: "[data-harbor-unread]",
+    selector: "[data-havoc-unread]",
     where:
-      "Harbor keeps this element's text set to the unread count (9+ capped) and sets data-empty when it is zero.",
-    tip: "Style [data-harbor-unread][data-empty] { display: none } to hide an empty badge. Builder chrome does this already.",
+      "Havoc Cine keeps this element's text set to the unread count (9+ capped) and sets data-empty when it is zero.",
+    tip: "Style [data-havoc-unread][data-empty] { display: none } to hide an empty badge. Builder chrome does this already.",
   },
   {
-    selector: "[data-harbor-status]",
+    selector: "[data-havoc-status]",
     where:
-      "A presence dot Harbor keeps painted with the user's live status (green online, gold away, red do-not-disturb, grey offline) and sets data-status on. Clicking it opens the real status picker.",
-    tip: "Give it a size, radius, and position; Harbor handles color, cursor, and the picker. Gate behind html[data-harbor-bridge].",
+      "A presence dot Havoc Cine keeps painted with the user's live status (green online, gold away, red do-not-disturb, grey offline) and sets data-status on. Clicking it opens the real status picker.",
+    tip: "Give it a size, radius, and position; Havoc Cine handles color, cursor, and the picker. Gate behind html[data-havoc-bridge].",
   },
   {
-    selector: "[data-harbor-avatar]",
+    selector: "[data-havoc-avatar]",
     where:
-      "Harbor keeps this filled with the signed-in user's real avatar. On an <img> it sets src and unhides it; on anything else it sets a cover background-image. data-empty is set when there is no avatar.",
+      "Havoc Cine keeps this filled with the signed-in user's real avatar. On an <img> it sets src and unhides it; on anything else it sets a cover background-image. data-empty is set when there is no avatar.",
     tip: "Perfect for a profile pill: pair with your own lettered fallback and hide it when the image is showing.",
   },
   {
-    selector: "[data-harbor-search]",
+    selector: "[data-havoc-search]",
     where: "Clicking any element with this attribute opens the search overlay.",
   },
   {
-    selector: "[data-harbor-bigpicture]",
+    selector: "[data-havoc-bigpicture]",
     where:
-      "Clicking any element with this attribute enters Big Picture, the couch-mode interface. Harbor floats its own Big Picture button on custom layouts so older themes are not stranded, and hides it the moment your chrome carries this hook.",
-    tip: "On a kid profile, or when the Big Picture button is turned off in settings, Harbor sets data-empty on your element and ignores the click. Style [data-harbor-bigpicture][data-empty] { display: none } so the control never sits there dead. Builder chrome does this already.",
+      "Clicking any element with this attribute enters Big Picture, the couch-mode interface. Havoc Cine floats its own Big Picture button on custom layouts so older themes are not stranded, and hides it the moment your chrome carries this hook.",
+    tip: "On a kid profile, or when the Big Picture button is turned off in settings, Havoc Cine sets data-empty on your element and ignores the click. Style [data-havoc-bigpicture][data-empty] { display: none } so the control never sits there dead. Builder chrome does this already.",
   },
   {
-    selector: ".harbor-profile-dropdown",
+    selector: ".havoc-profile-dropdown",
     where: "The account dropdown panel itself. Restyle it to match your theme.",
   },
   { selector: ".pick-card", where: "Portrait poster cards in every rail." },
-  { selector: ".harbor-cinema-badge", where: "In-cinema chip on hero + detail." },
-  { selector: ".harbor-chat-toast", where: "Together chat bubble. Floating bottom-right." },
-  { selector: ".harbor-together-pill", where: "Together status pill. Top bar / floating dock." },
+  { selector: ".havoc-cinema-badge", where: "In-cinema chip on hero + detail." },
+  { selector: ".havoc-chat-toast", where: "Together chat bubble. Floating bottom-right." },
+  { selector: ".havoc-together-pill", where: "Together status pill. Top bar / floating dock." },
   {
-    selector: ".harbor-search-backdrop",
+    selector: ".havoc-search-backdrop",
     where: "Full-screen backdrop behind the search overlay.",
     tip: "Override to change blur amount or tint.",
   },
-  { selector: ".harbor-minui-shell", where: "The floating dock container (Floating dock layout)." },
+  { selector: ".havoc-minui-shell", where: "The floating dock container (Floating dock layout)." },
   {
     selector: ".glass-card",
     where: "Cards that opt into the glass treatment.",
@@ -332,11 +332,11 @@ export const STABLE_SELECTORS: HookSelector[] = [
   },
   { selector: ".modal-panel", where: "Modal bodies (auth, profile picker, together, etc.)." },
   {
-    selector: "[data-harbor-player]",
+    selector: "[data-havoc-player]",
     where: "The video player root. Player surfaces scope to this.",
   },
   {
-    selector: "[data-harbor-nav]",
+    selector: "[data-havoc-nav]",
     where: "Nav buttons in builder-generated custom chrome.",
     tip: "Gets [data-active] on the current view. Style the active item.",
   },
@@ -379,27 +379,27 @@ export type WindowEvent = { name: string; payload?: string; when: string };
 
 export const WINDOW_EVENTS: WindowEvent[] = [
   {
-    name: "harbor:unread",
+    name: "havoc:unread",
     payload: "CustomEvent<{ count }>",
     when: "The unread notification count changed. Drive a custom badge from detail.count.",
   },
   {
-    name: "harbor:immersive",
+    name: "havoc:immersive",
     payload: "CustomEvent<boolean>",
     when: "Live TV enters or exits immersive mode.",
   },
   {
-    name: "harbor:reset-row-scrolls",
+    name: "havoc:reset-row-scrolls",
     payload: "CustomEvent<{ prefix }>",
     when: "View change. Reset rail scrollers.",
   },
   {
-    name: "harbor:scroll-top",
+    name: "havoc:scroll-top",
     payload: "CustomEvent<{ view }>",
     when: "View change. Scroll main to the top.",
   },
   {
-    name: "harbor:error",
+    name: "havoc:error",
     payload: "CustomEvent<{ message }>",
     when: "An application-level error surfaced.",
   },

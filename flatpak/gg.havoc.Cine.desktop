@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Havoc Cine
+Comment=Havoc Cine - streaming client by HAVOC
+Exec=havoc-cine %U
+Icon=gg.havoc.Cine
+Terminal=false
+Type=Application
+Categories=AudioVideo;Video;Player;
+MimeType=x-scheme-handler/havoc;x-scheme-handler/stremio;
+StartupNotify=true
+StartupWMClass=gg.havoc.Cine

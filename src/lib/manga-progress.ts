@@ -22,11 +22,11 @@ export type MangaProgressEntry = {
   upNext?: boolean;
 };
 
-const PREFIX = "harbor.mangaread.v1.";
+const PREFIX = "havoc.mangaread.v1.";
 const keyFor = (pid: string) => PREFIX + pid;
 export const CONTINUE_READING_LIMIT = 24;
 
-const READ_PREFIX = "harbor.mangaread.chapters.v1.";
+const READ_PREFIX = "havoc.mangaread.chapters.v1.";
 const readKeyFor = (pid: string) => READ_PREFIX + pid;
 
 // Preserve legacy small stores. Larger histories are partitioned so a page turn

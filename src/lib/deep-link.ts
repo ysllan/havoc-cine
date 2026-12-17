@@ -9,10 +9,10 @@ import {
   type MusicDeepLink,
 } from "@/lib/music/deep-link";
 
-const EVENT = "harbor:deeplink-install";
-const OPEN_EVENT = "harbor:deeplink-open";
-const OPEN_LIST_EVENT = "harbor:deeplink-open-list";
-const PROFILE_EDIT_EVENT = "harbor:deeplink-profile-edit";
+const EVENT = "havoc:deeplink-install";
+const OPEN_EVENT = "havoc:deeplink-open";
+const OPEN_LIST_EVENT = "havoc:deeplink-open-list";
+const PROFILE_EDIT_EVENT = "havoc:deeplink-profile-edit";
 
 type DeepLinkDetail = { rawUrl: string };
 type DeepLinkOpen = { type: string; id: string; videoId?: string };
@@ -118,10 +118,10 @@ export function onOpenProfileEdit(handler: () => void): () => void {
 }
 
 export function isProfileEditUrl(url: string): boolean {
-  return url.startsWith("harbor://profile");
+  return url.startsWith("havoc://profile");
 }
 
-const OPEN_FILE_EVENT = "harbor:open-local-file";
+const OPEN_FILE_EVENT = "havoc:open-local-file";
 
 export function emitOpenLocalFile(path: string): void {
   window.dispatchEvent(new CustomEvent<{ path: string }>(OPEN_FILE_EVENT, { detail: { path } }));
@@ -158,18 +158,18 @@ export function parseStremioOpen(url: string): DeepLinkOpen | null {
 }
 
 export function shareDeepLink(type: string, id: string): string {
-  return `harbor://detail/${encodeURIComponent(type)}/${encodeURIComponent(id)}`;
+  return `havoc://detail/${encodeURIComponent(type)}/${encodeURIComponent(id)}`;
 }
 
-export function parseHarborOpen(url: string): DeepLinkOpen | null {
-  if (!url.startsWith("harbor://")) return null;
-  return parseDetailPath(url.slice("harbor://".length));
+export function parseHavocOpen(url: string): DeepLinkOpen | null {
+  if (!url.startsWith("havoc://")) return null;
+  return parseDetailPath(url.slice("havoc://".length));
 }
 
-export function parseHarborList(url: string): DeepLinkList | null {
-  if (!url.startsWith("harbor://")) return null;
+export function parseHavocList(url: string): DeepLinkList | null {
+  if (!url.startsWith("havoc://")) return null;
   const parts = url
-    .slice("harbor://".length)
+    .slice("havoc://".length)
     .split("/")
     .filter((p) => p.length > 0);
   if (parts[0] !== "list" || parts.length < 3) return null;
@@ -180,20 +180,20 @@ export function parseHarborList(url: string): DeepLinkList | null {
 }
 
 function shouldForward(url: string): boolean {
-  if (url.startsWith("harbor://mal")) return false;
+  if (url.startsWith("havoc://mal")) return false;
   if (isMusicDeepLink(url)) return false;
-  if (url.startsWith("harbor://together")) return false;
-  if (url.startsWith("harbor://")) return true;
+  if (url.startsWith("havoc://together")) return false;
+  if (url.startsWith("havoc://")) return true;
   if (url.startsWith("stremio://")) {
-    if (window.__harborInstallerOpen) return true;
-    return !!window.__harborStremioDeeplink;
+    if (window.__havocInstallerOpen) return true;
+    return !!window.__havocStremioDeeplink;
   }
   return url.includes("manifest.json");
 }
 
 // Windows can relaunch the app with its original deep-link argv (app-restart
 // features, self-restarts), redelivering an old install URL on every start.
-const LAUNCH_SEEN_KEY = "harbor.deeplink.launchseen.v1";
+const LAUNCH_SEEN_KEY = "havoc.deeplink.launchseen.v1";
 const LAUNCH_SEEN_MAX = 50;
 
 function loadLaunchSeen(): Record<string, number> {
@@ -232,12 +232,12 @@ export async function startDeepLinkBridge(): Promise<() => void> {
         if (typeof u !== "string" || u.length === 0) continue;
         if (receiveMalCallback(u)) continue;
         if (routeTogetherInvite(u)) continue;
-        const open = parseStremioOpen(u) || parseHarborOpen(u);
+        const open = parseStremioOpen(u) || parseHavocOpen(u);
         if (open) {
           emitDeepLinkOpen(open);
           continue;
         }
-        const list = parseHarborList(u);
+        const list = parseHavocList(u);
         if (list) {
           emitDeepLinkOpenList(list);
           continue;
@@ -253,17 +253,17 @@ export async function startDeepLinkBridge(): Promise<() => void> {
     const unlisten = makeSafeTauriUnlisten(await mod.onOpenUrl(handle));
     const { listen } = await import("@tauri-apps/api/event");
     const unlistenNative = makeSafeTauriUnlisten(
-      await listen<string>("harbor:stremio-deeplink", (e) => {
+      await listen<string>("havoc:stremio-deeplink", (e) => {
         const u = e.payload;
         if (typeof u !== "string" || !u) return;
         if (receiveMalCallback(u)) return;
         if (routeTogetherInvite(u)) return;
-        const open = parseStremioOpen(u) || parseHarborOpen(u);
+        const open = parseStremioOpen(u) || parseHavocOpen(u);
         if (open) {
           emitDeepLinkOpen(open);
           return;
         }
-        const list = parseHarborList(u);
+        const list = parseHavocList(u);
         if (list) {
           emitDeepLinkOpenList(list);
           return;
@@ -277,10 +277,10 @@ export async function startDeepLinkBridge(): Promise<() => void> {
       }),
     );
     const unlistenNotificationClick = makeSafeTauriUnlisten(
-      await listen<string>("harbor:notification-click", (e) => {
+      await listen<string>("havoc:notification-click", (e) => {
         const u = e.payload;
         if (typeof u !== "string" || !u) return;
-        const open = parseHarborOpen(u);
+        const open = parseHavocOpen(u);
         if (open) {
           emitDeepLinkOpen(open);
           void focusWindow();
@@ -294,12 +294,12 @@ export async function startDeepLinkBridge(): Promise<() => void> {
       if (typeof u !== "string" || !u) return;
       if (receiveMalCallback(u)) return;
       if (routeTogetherInvite(u)) return;
-      const open = parseStremioOpen(u) || parseHarborOpen(u);
+      const open = parseStremioOpen(u) || parseHavocOpen(u);
       if (open) {
         emitDeepLinkOpen(open);
         return;
       }
-      const list = parseHarborList(u);
+      const list = parseHavocList(u);
       if (list) {
         emitDeepLinkOpenList(list);
         return;
@@ -318,16 +318,16 @@ export async function startDeepLinkBridge(): Promise<() => void> {
       invoke("browser_close").catch(() => {});
     };
     const unlistenBrowserCap = makeSafeTauriUnlisten(
-      await listen<string>("harbor://browser-stremio-capture", forwardLinuxBrowserInstall),
+      await listen<string>("havoc://browser-stremio-capture", forwardLinuxBrowserInstall),
     );
     const unlistenOpenFile = makeSafeTauriUnlisten(
-      await listen<string>("harbor:open-file", (e) => {
+      await listen<string>("havoc:open-file", (e) => {
         if (typeof e.payload === "string" && e.payload) emitOpenLocalFile(e.payload);
       }),
     );
     try {
       const { invoke } = await import("@tauri-apps/api/core");
-      const pending = await invoke<string | null>("harbor_take_pending_file");
+      const pending = await invoke<string | null>("havoc_take_pending_file");
       if (typeof pending === "string" && pending) emitOpenLocalFile(pending);
     } catch {}
     try {
@@ -367,7 +367,7 @@ export async function startDeepLinkBridge(): Promise<() => void> {
       } catch {}
     };
   } catch (e) {
-    console.warn("[harbor] deep-link bridge failed", e);
+    console.warn("[havoc] deep-link bridge failed", e);
     return () => {};
   }
 }

@@ -109,13 +109,13 @@ test("the dump names the host and bridge behind a stalled request", () => {
   resetBridgeStats();
   recordBridge("direct", CINEMETA, 8003, "timeout");
   recordBridge("direct", CINEMETA, 8001, "timeout");
-  recordBridge("harborFetch", CINEMETA, 240, "ok");
+  recordBridge("havocFetch", CINEMETA, 240, "ok");
   const rows = bridgeRows();
   assert.equal(rows[0].key, "direct v3-cinemeta.strem.io");
   assert.equal(rows[0].count, 2);
   assert.equal(rows[0].outcomes.timeout, 2);
   assert.equal(rows[0].p95Ms, 8003);
-  assert.equal(rows[1].key, "harborFetch v3-cinemeta.strem.io");
+  assert.equal(rows[1].key, "havocFetch v3-cinemeta.strem.io");
   const text = formatBridgeSection(rows).join("\n");
   assert.match(text, /direct v3-cinemeta\.strem\.io/);
   assert.match(text, /0\/0\/2\/0/);
@@ -127,7 +127,7 @@ test("the dump names the host and bridge behind a stalled request", () => {
 test("bridge outcomes separate an abort from a deadline from a real error", () => {
   assert.equal(bridgeOutcome({ name: "AbortError" }), "abort");
   assert.equal(bridgeOutcome({ name: "TimeoutError" }), "timeout");
-  assert.equal(bridgeOutcome(new Error("harbor_fetch exceeded deadline")), "timeout");
+  assert.equal(bridgeOutcome(new Error("havoc_fetch exceeded deadline")), "timeout");
   assert.equal(bridgeOutcome(new Error("timeout after 30000 ms")), "timeout");
   assert.equal(bridgeOutcome(new Error("send: offline")), "error");
 });
@@ -147,7 +147,7 @@ test("a dump from a webview with no heap api says so instead of printing zero", 
     caches: [],
     cacheHistory: new Map<string, number[]>(),
     renderReport: [],
-    nativeMem: { harborRss: 512, webviewRss: 0, total: 512 },
+    nativeMem: { havocRss: 512, webviewRss: 0, total: 512 },
     ramTier: "high",
     drift: { ticks: 20, maxDriftMs: 6, stalls: 0, hiddenTicks: 0 },
     bridges: [],

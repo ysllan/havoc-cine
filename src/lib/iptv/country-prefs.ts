@@ -3,7 +3,7 @@ import { durableSetItem } from "@/lib/durable-store";
 
 export type CountryPrefs = { selected: string[] };
 
-const KEY = "harbor.iptv.countryPrefs.v1";
+const KEY = "havoc.iptv.countryPrefs.v1";
 const EMPTY: CountryPrefs = { selected: [] };
 
 let cache: Record<string, CountryPrefs> | null = null;

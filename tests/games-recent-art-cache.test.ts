@@ -13,7 +13,7 @@ const source: GameSource = {
   id: "source",
   name: "Source",
   url: "https://source.test/feed",
-  format: "harbor",
+  format: "havoc",
   entries: [],
   enabled: true,
   checkedAt: 1,

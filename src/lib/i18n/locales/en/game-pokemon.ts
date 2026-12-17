@@ -22,7 +22,7 @@ export default {
     "Could not check for saves. Try refreshing or choose a save file.",
   "games.pokemon.noDetectedSaves":
     "No save found yet. Save inside the game first, or choose a save file from your emulator.",
-  "games.pokemon.saveOrigin.harbor": "Saved in HAVOC CINE",
+  "games.pokemon.saveOrigin.havoc": "Saved in HAVOC CINE",
   "games.pokemon.saveOrigin.adjacent": "Alongside your ROM",
   "games.pokemon.error.pokemon_hack_export":
     "Bank export for this ROM hack is not ready: its extra Pokémon data cannot yet be preserved. You can still inspect and edit this save.",
@@ -152,7 +152,7 @@ export default {
   "games.pokemon.error.pokemon_read": "The selected file could not be read.",
   "games.pokemon.error.pokemon_file": "Choose a supported save or Pokémon file.",
   "games.pokemon.error.pokemon_save_changed":
-    "The game save changed outside Harbor. Reopen it before continuing.",
+    "The game save changed outside Havoc Cine. Reopen it before continuing.",
   "games.pokemon.error.pokemon_review_changed":
     "This review is out of date. Preview the changes again.",
   "games.pokemon.error.pokemon_write":

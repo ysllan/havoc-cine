@@ -10,8 +10,8 @@ import { useSyncExternalStore } from "react";
 import { isMovieWatchedLocal, subscribeMovieWatched } from "./movie-watched";
 import { persistCritical } from "./storage-recovery";
 
-const KEY_PREFIX = "harbor.watchedFlag.v1.";
-const LEGACY_KEY = "harbor.watchedFlag.v1";
+const KEY_PREFIX = "havoc.watchedFlag.v1.";
+const LEGACY_KEY = "havoc.watchedFlag.v1";
 
 const subs = new Set<() => void>();
 let version = 0;
@@ -22,7 +22,7 @@ export function watchedFlagStoreKey(slotOrProfile?: string | number): string {
   if (isNuvioProviderActive()) {
     const slot =
       slotOrProfile != null ? Number(slotOrProfile) || getNuvioActiveSlot() : getNuvioActiveSlot();
-    return `harbor.watchedFlag.${nuvioWatchedScope(slot)}`;
+    return `havoc.watchedFlag.${nuvioWatchedScope(slot)}`;
   }
   const id = slotOrProfile ? String(slotOrProfile) : activeProfileId();
   return id ? KEY_PREFIX + id : LEGACY_KEY;
@@ -81,7 +81,7 @@ export function reconcileNuvioWatchedFlags(
   accountId: string,
 ): void {
   if (!accountId) return;
-  const key = `harbor.watchedFlag.${nuvioWatchedScope(slot, accountId)}`;
+  const key = `havoc.watchedFlag.${nuvioWatchedScope(slot, accountId)}`;
   let previous: string[] = [];
   try {
     const parsed: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
@@ -231,7 +231,7 @@ export function clearAllNuvioWatchedFlags(): void {
       const k = localStorage.key(i);
       if (
         k &&
-        (k.startsWith("harbor.watchedFlag.nuvio.v1.") || k.startsWith("harbor.watchedFlag.nuvio."))
+        (k.startsWith("havoc.watchedFlag.nuvio.v1.") || k.startsWith("havoc.watchedFlag.nuvio."))
       ) {
         toRemove.push(k);
       }
@@ -258,10 +258,10 @@ if (typeof window !== "undefined") {
     version += 1;
     for (const fn of subs) fn();
   };
-  window.addEventListener("harbor:active-profile-changed", onReset);
-  window.addEventListener("harbor:profiles-updated", onReset);
-  window.addEventListener("harbor:account-provider-changed", onReset);
-  window.addEventListener("harbor:nuvio-profile-changed", onReset);
-  window.addEventListener("harbor:nuvio-state-changed", onReset);
-  window.addEventListener("harbor:watched-changed", onReset);
+  window.addEventListener("havoc:active-profile-changed", onReset);
+  window.addEventListener("havoc:profiles-updated", onReset);
+  window.addEventListener("havoc:account-provider-changed", onReset);
+  window.addEventListener("havoc:nuvio-profile-changed", onReset);
+  window.addEventListener("havoc:nuvio-state-changed", onReset);
+  window.addEventListener("havoc:watched-changed", onReset);
 }

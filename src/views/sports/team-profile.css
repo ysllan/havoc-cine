@@ -9,7 +9,7 @@
   color: inherit;
   font: inherit;
   text-align: inherit;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
   min-width: 0;
   position: relative;
   z-index: 2;

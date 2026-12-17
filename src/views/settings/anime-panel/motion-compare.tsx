@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import animeFrame from "@/assets/settings-preview/harbor-coast-anime.png";
+import animeFrame from "@/assets/settings-preview/havoc-coast-anime.png";
 import { useT } from "@/lib/i18n";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { ROW_ACTION } from "../kit";

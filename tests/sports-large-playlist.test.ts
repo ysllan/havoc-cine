@@ -7,7 +7,7 @@ import { matchChannelsForGame, matchChannelsForGameAsync } from "../src/lib/spor
 import type { SportsGame } from "../src/lib/sports/espn-types.ts";
 
 const playlist =
-  '#EXTM3U\n#EXTGRP:Sports\n#EXTINF:-1 tvg-id="espn" tvg-name="ESPN HD",ESPN\n#EXTVLCOPT:http-user-agent=HarborTest\nhttps://example.com/live.m3u8|Referer=https%3A%2F%2Fexample.com\n#EXTINF:-1,UFC Van vs Pantoja\nhttps://example.com/fight.m3u8';
+  '#EXTM3U\n#EXTGRP:Sports\n#EXTINF:-1 tvg-id="espn" tvg-name="ESPN HD",ESPN\n#EXTVLCOPT:http-user-agent=HavocTest\nhttps://example.com/live.m3u8|Referer=https%3A%2F%2Fexample.com\n#EXTINF:-1,UFC Van vs Pantoja\nhttps://example.com/fight.m3u8';
 test("cooperative M3U parsing preserves IDs, groups and playback headers", async () => {
   assert.deepEqual(await parseM3uAsync(playlist, "qa"), parseM3u(playlist, "qa"));
 });

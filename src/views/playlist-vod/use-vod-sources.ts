@@ -10,7 +10,7 @@ import { clearXtreamVodLibraryCache } from "./use-xtream-vod-library";
 import { alertDialog } from "@/lib/dialog";
 import { useT } from "@/lib/i18n";
 
-const ACTIVE_KEY = "harbor.vod.active";
+const ACTIVE_KEY = "havoc.vod.active";
 
 function readActive(): string | null {
   try {
@@ -106,7 +106,7 @@ export function useVodSources() {
       const id = `pl-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
       const persisted = writePlaylists([...playlists, materialize(id, entry)]);
       if (!persisted) {
-        console.warn("harbor: playlist not persisted (storage quota)", id);
+        console.warn("havoc: playlist not persisted (storage quota)", id);
         void alertDialog(
           t("Couldn't save the playlist. Free up storage space in Settings and try again."),
         );

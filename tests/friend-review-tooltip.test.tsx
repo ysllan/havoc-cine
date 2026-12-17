@@ -6,7 +6,7 @@ import * as React from "react";
 import * as jsxRuntime from "react/jsx-runtime";
 import { renderToStaticMarkup } from "react-dom/server";
 import { JSDOM } from "jsdom";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HavocMark } from "@/components/icons/havoc-mark";
 
 let summary: unknown;
 const dependencies: Record<string, unknown> = {
@@ -31,7 +31,7 @@ const dependencies: Record<string, unknown> = {
     }) => React.createElement("div", null, children, details),
   },
   "@/views/profile/profile-bits": { Avatar: () => React.createElement("span") },
-  "@/components/icons/harbor-mark": { HarborMark },
+  "@/components/icons/havoc-mark": { HavocMark },
 };
 const source = ts.transpileModule(
   readFileSync(
@@ -52,7 +52,7 @@ new Function("require", "exports", source)((name: string) => {
   return dependencies[name];
 }, exports);
 
-test("rated and unrated hover descriptions share a centered gold Harbor icon at the original 20px size", () => {
+test("rated and unrated hover descriptions share a centered gold Havoc Cine icon at the original 20px size", () => {
   for (const fixture of [
     { friends: [{ handle: "fixture", alias: "Fixture", score: 8 }], averageScore: 8 },
     { friends: [], community: [], averageScore: null },
@@ -63,7 +63,7 @@ test("rated and unrated hover descriptions share a centered gold Harbor icon at 
     );
     try {
       const icon = dom.window.document.querySelector('svg[class*="mx-auto"]')!;
-      assert.ok(icon, "Harbor mark uses gold");
+      assert.ok(icon, "Havoc Cine mark uses gold");
       assert.match(icon.getAttribute("class")!, /mx-auto/);
       assert.match(icon.getAttribute("class")!, /eba018/);
       const badge = dom.window.document.querySelector("div[role=img]");

@@ -55,7 +55,7 @@ fn minecraft_runtime_quilt_artifacts_stay_within_published_maven_roots() {
 
 #[test]
 fn minecraft_runtime_real_fixture_keeps_java_assets_and_launch_arguments() {
-    let Ok(root) = std::env::var("HARBOR_MINECRAFT_RUNTIME_FIXTURE") else { return; };
+    let Ok(root) = std::env::var("HAVOC_MINECRAFT_RUNTIME_FIXTURE") else { return; };
     let value: serde_json::Value = serde_json::from_slice(&std::fs::read(std::path::Path::new(&root).join("minecraft-version.json")).unwrap()).unwrap();
     let instance = super::minecraft_instances::Instance { schema:1,id:uuid::Uuid::new_v4().to_string(),owner:"test".into(),name:"Fixture".into(),game_version:value["id"].as_str().unwrap().into(),loader:"vanilla".into(),loader_version:String::new(),created_at:0,pack:None,files:0,bytes:0 };
     let mut runtime = data::base(&value,&instance,"windows","amd64","10.0.26100").unwrap();

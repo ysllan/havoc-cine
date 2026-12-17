@@ -12,7 +12,7 @@ const MAX_URL_ENCODING_DEPTH = 8;
 function safeString(value: string): string | undefined {
   if (/^file:\/\//i.test(value) && persistablePlaybackUrl(value)) return value;
   if (/^local[:-]/i.test(value) && persistablePlaybackUrl(value.slice(6))) return value;
-  if (/^harbor-plugin:\/\/[A-Za-z0-9._:-]+(?:\/[A-Za-z0-9._:-]+)*$/.test(value)) return value;
+  if (/^havoc-plugin:\/\/[A-Za-z0-9._:-]+(?:\/[A-Za-z0-9._:-]+)*$/.test(value)) return value;
   let decoded = value;
   for (let depth = 0; depth < MAX_URL_ENCODING_DEPTH; depth++) {
     if (/(?:https?|rtmps?|rtsp|mms|ftp|sftp|wss?):\s*[/\\]|\/\//i.test(decoded)) return undefined;

@@ -40,7 +40,7 @@ export default {
   "games.stardew.dependentsError":
     "Một bản mod đang bật cần phiên bản này. Tắt mod đó trước hoặc chọn phiên bản tương thích.",
   "games.stardew.unmanagedError":
-    "Bản mod này đã tồn tại ngoài hồ sơ Harbor. Di chuyển bản hiện có trước khi nhập.",
+    "Bản mod này đã tồn tại ngoài hồ sơ Havoc Cine. Di chuyển bản hiện có trước khi nhập.",
   "games.stardew.archiveError":
     "Chọn ZIP chứa một thư mục mod sẵn dùng, tối đa 32 MB (128 MB sau giải nén). Mã nguồn tải về không phải bản mod có thể cài.",
   "games.stardew.moreFiles": "Thêm {count} tệp",

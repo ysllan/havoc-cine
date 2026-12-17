@@ -71,7 +71,7 @@ async fn errors_and_identity_changes_remain_actionable_without_echoing_provider_
 #[tokio::test]
 #[ignore = "explicit read-only public metadata acceptance; never downloads a payload"]
 async fn live_public_metadata_contract() {
-    let url=std::env::var("HARBOR_PIXELDRAIN_TEST_URL").expect("explicit public file/list URL");
+    let url=std::env::var("HAVOC_PIXELDRAIN_TEST_URL").expect("explicit public file/list URL");
     let result=review(Request {url, file:String::new()}).await.unwrap();
     assert!(!result.files.is_empty());assert!(result.files.iter().all(|file|valid_id(&file.id)&&!file.name.is_empty()));
     println!("public metadata accepted: {} files; no payload requested",result.files.len());

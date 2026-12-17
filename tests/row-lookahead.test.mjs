@@ -66,7 +66,7 @@ async function withRows(run, { saved = null } = {}) {
         return () => {};
       },
       observeWithin: (el, margin, callback) => {
-        const row = el.classList.contains("harbor-row-shell");
+        const row = el.classList.contains("havoc-row-shell");
         const list = !row ? cells : margin === "0px" ? seen : near;
         const entry = { el, callback };
         list.push(entry);
@@ -104,7 +104,7 @@ async function withRows(run, { saved = null } = {}) {
     );
   const buttons = () => [...document.querySelectorAll("main button:not([aria-label])")];
   const cellsIn = (row) => {
-    const track = document.querySelectorAll(".harbor-row-track")[row];
+    const track = document.querySelectorAll(".havoc-row-track")[row];
     return track && [...track.children].map((el) => cells.find((entry) => entry.el === el));
   };
   // The test's screen is 768 high and a row 300.
@@ -119,7 +119,7 @@ async function withRows(run, { saved = null } = {}) {
       !!buttons()
         .find((button) => button.textContent === name)
         ?.closest("[data-tv-skip]"),
-    offset: () => document.querySelector(".harbor-row-track").scrollLeft,
+    offset: () => document.querySelector(".havoc-row-track").scrollLeft,
     render: (...elements) =>
       React.act(() => root.render(React.createElement("main", null, ...elements))),
     row: (name, count = 20, props = {}) =>
@@ -128,7 +128,7 @@ async function withRows(run, { saved = null } = {}) {
     measure: (width = 1000) =>
       React.act(async () => {
         for (const { el, callback } of widths)
-          if (el.classList.contains("harbor-row-shell")) callback({ width, height: 300 });
+          if (el.classList.contains("havoc-row-shell")) callback({ width, height: 300 });
         await Promise.resolve();
       }),
     // The container only reports while the browser renders the row.
@@ -177,7 +177,7 @@ async function withRows(run, { saved = null } = {}) {
       ),
     push: (offset) =>
       React.act(() => {
-        const track = document.querySelector(".harbor-row-track");
+        const track = document.querySelector(".havoc-row-track");
         track.scrollLeft = offset;
         track.dispatchEvent(new dom.window.Event("scroll"));
       }),

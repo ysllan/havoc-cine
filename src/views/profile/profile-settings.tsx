@@ -943,7 +943,7 @@ export function ProfileSettings({
                     <ActionRow
                       title={t("Show join date")}
                       desc={t(
-                        "Show when you joined Harbor on your profile, cards, and other public views.",
+                        "Show when you joined Havoc Cine on your profile, cards, and other public views.",
                       )}
                     >
                       <button

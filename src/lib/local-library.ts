@@ -10,7 +10,7 @@ import {
   restoreLocalPaths,
 } from "@/lib/local-library/removals";
 
-const KEY = "harbor.library.local.v1";
+const KEY = "havoc.library.local.v1";
 const subs = new Set<() => void>();
 
 export type LocalEntry = {

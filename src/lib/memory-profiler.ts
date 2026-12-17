@@ -25,7 +25,7 @@ declare global {
     memory?: MemoryStats;
   }
   interface Window {
-    __harborProfiler?: ProfilerApi;
+    __havocProfiler?: ProfilerApi;
   }
 }
 
@@ -679,7 +679,7 @@ export function startProfiler(): void {
     }, TICK_INTERVAL_MS);
   }
   console.info(
-    `%c[profiler] started — baseline ${baselineHeapMB}MB. Console reports every ${REPORT_INTERVAL_MS / 1000}s. Call window.__harborProfiler.dumpReport() for instant snapshot.`,
+    `%c[profiler] started — baseline ${baselineHeapMB}MB. Console reports every ${REPORT_INTERVAL_MS / 1000}s. Call window.__havocProfiler.dumpReport() for instant snapshot.`,
     "color:#7eb6ff;font-weight:bold",
   );
 }
@@ -737,7 +737,7 @@ function dumpReport(): { filename: string; bytes: number; events: number } {
   const text = buildDump();
   const ts = new Date();
   const stamp = `${ts.getFullYear()}${String(ts.getMonth() + 1).padStart(2, "0")}${String(ts.getDate()).padStart(2, "0")}-${String(ts.getHours()).padStart(2, "0")}${String(ts.getMinutes()).padStart(2, "0")}${String(ts.getSeconds()).padStart(2, "0")}`;
-  const filename = `harbor-profile-${stamp}.txt`;
+  const filename = `havoc-profile-${stamp}.txt`;
   downloadText(text, filename);
   lastDumpAt = Date.now();
   const sinceReset = resetAt || (fullHistory[0]?.ts ?? Date.now());
@@ -798,5 +798,5 @@ const api: ProfilerApi = {
 };
 
 if (typeof window !== "undefined") {
-  window.__harborProfiler = api;
+  window.__havocProfiler = api;
 }

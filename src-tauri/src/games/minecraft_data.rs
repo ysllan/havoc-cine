@@ -25,7 +25,7 @@ pub struct MinecraftProfile {
 #[derive(Clone, Serialize, Deserialize)]
 pub struct Account {
     pub schema: u32,
-    pub harbor_profile: String,
+    pub havoc_profile: String,
     pub client_id: String,
     pub refresh_token: String,
     pub access_token: String,
@@ -100,10 +100,10 @@ mod tests {
     #[test]
     fn profile_keeps_only_mojang_textures_and_actual_cosmetic_states() {
         let hash = "a".repeat(64);
-        let value = json!({"id":"123456781234123412341234567890ab","name":"HarborTest","skins":[{"id":"12345678-1234-1234-1234-1234567890ab","state":"ACTIVE","variant":"SLIM","url":format!("http://textures.minecraft.net/texture/{hash}")}],"capes":[{"id":"12345678-1234-1234-1234-1234567890ac","state":"INACTIVE","alias":"Example","url":format!("https://textures.minecraft.net/texture/{hash}")}]});
+        let value = json!({"id":"123456781234123412341234567890ab","name":"HavocTest","skins":[{"id":"12345678-1234-1234-1234-1234567890ab","state":"ACTIVE","variant":"SLIM","url":format!("http://textures.minecraft.net/texture/{hash}")}],"capes":[{"id":"12345678-1234-1234-1234-1234567890ac","state":"INACTIVE","alias":"Example","url":format!("https://textures.minecraft.net/texture/{hash}")}]});
         let profile = parse_profile(&value).unwrap(); assert_eq!(profile.skins[0].variant, "slim"); assert!(profile.skins[0].url.starts_with("https://")); assert!(!profile.capes[0].active);
         for bad in [format!("https://textures.minecraft.net.evil.test/texture/{hash}"), format!("https://textures.minecraft.net/texture/{hash}?token=secret"), "file:///C:/secret".into()] { assert!(texture_url(&bad).is_none()); }
-        assert!(parse_profile(&json!({"id":"bad","name":"HarborTest","skins":[],"capes":[]})).is_err());
+        assert!(parse_profile(&json!({"id":"bad","name":"HavocTest","skins":[],"capes":[]})).is_err());
     }
     #[test]
     fn license_and_failure_states_do_not_invent_ownership_or_expose_provider_messages() {

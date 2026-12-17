@@ -8,7 +8,7 @@ export default {
   "games.searchUi.settings": "Pengaturan AI",
   "games.searchUi.setup": "Hubungkan penyedia AI",
   "games.searchUi.setupNote":
-    "Gunakan akun OpenRouter atau Groq dan model yang sama dengan yang kamu pakai di Harbor.",
+    "Gunakan akun OpenRouter atau Groq dan model yang sama dengan yang kamu pakai di Havoc Cine.",
   "games.searchUi.aiHint": "Tekan Enter saat siap. Filter pilihanmu juga berlaku untuk hasil AI.",
   "games.searchUi.thinking": "Mencari game dan memeriksa Steam…",
   "games.searchUi.verified": "{count} hasil Steam · Saran AI",

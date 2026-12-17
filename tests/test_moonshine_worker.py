@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import unittest
 
 MODULE_PATH = Path(__file__).resolve().parents[1] / "src-tauri" / "src" / "subsync" / "moonshine_worker.py"
-SPEC = importlib.util.spec_from_file_location("harbor_moonshine_worker", MODULE_PATH)
+SPEC = importlib.util.spec_from_file_location("havoc_moonshine_worker", MODULE_PATH)
 worker = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(worker)
 

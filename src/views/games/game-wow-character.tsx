@@ -46,7 +46,7 @@ export function GameWowCharacter({
   const t = useT(),
     language = useUiLanguage(),
     root = useRef<HTMLElement>(null);
-  const storageKey = `harbor.games.wow.character:${profile}:${region}`;
+  const storageKey = `havoc.games.wow.character:${profile}:${region}`;
   const [remembered, setRemembered] = useState(() => initialCharacter(storageKey, region));
   const [realm, setRealm] = useState(remembered?.realm ?? ""),
     [name, setName] = useState(remembered?.name ?? "");

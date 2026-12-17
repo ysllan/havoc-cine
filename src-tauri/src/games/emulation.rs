@@ -596,7 +596,7 @@ mod tests {
     struct Fixture(PathBuf);
     impl Fixture {
         fn new() -> Self {
-            let root = std::env::var_os("HARBOR_GAME_TEST_ROOT")
+            let root = std::env::var_os("HAVOC_GAME_TEST_ROOT")
                 .map(PathBuf::from)
                 .unwrap_or_else(std::env::temp_dir)
                 .join(format!("roms-{}", uuid::Uuid::new_v4()));

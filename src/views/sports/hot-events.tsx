@@ -449,7 +449,7 @@ export function HotEventsContent({
               onOpen={onOpen}
             />
 
-            <aside className="hot-week harbor-scroll">
+            <aside className="hot-week havoc-scroll">
               <div>
                 <h3>{t("This week")}</h3>
               </div>

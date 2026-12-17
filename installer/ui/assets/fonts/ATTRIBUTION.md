@@ -27,7 +27,7 @@ SIL Open Font License 1.1, full text in `OFL-Fraunces.txt`.
 
 Files: `fraunces-00.woff2` .. `fraunces-02.woff2`.
 
-Used only for the Harbor wordmark on the boot screen, matching the app sidebar, which renders
+Used only for the Havoc Cine wordmark on the boot screen, matching the app sidebar, which renders
 live text rather than an SVG: "Harb", an "o" rotated 7deg, then "r".
 
 ## Regenerating

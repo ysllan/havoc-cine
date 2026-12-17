@@ -76,7 +76,7 @@ export function LeagueStatus({
 function readPool(profile: string): number[] {
   try {
     const value: unknown = JSON.parse(
-      localStorage.getItem(`harbor.league.pool:${encodeURIComponent(profile)}`) ?? "[]",
+      localStorage.getItem(`havoc.league.pool:${encodeURIComponent(profile)}`) ?? "[]",
     );
     return Array.isArray(value)
       ? [...new Set(value.filter((v): v is number => Number.isInteger(v) && v > 0))].slice(0, 100)
@@ -150,7 +150,7 @@ function Companion({
         : [...previous, id].slice(-100);
       try {
         localStorage.setItem(
-          `harbor.league.pool:${encodeURIComponent(profile)}`,
+          `havoc.league.pool:${encodeURIComponent(profile)}`,
           JSON.stringify(next),
         );
       } catch {

@@ -1,8 +1,8 @@
 {
   "notes": {
     "1.0.0": {
-      "title": "Harbor 1.0.0",
-      "intro": "Harbor 1.0.0 is here, happy to have you guys aboard.",
+      "title": "Havoc Cine 1.0.0",
+      "intro": "Havoc Cine 1.0.0 is here, happy to have you guys aboard.",
       "sections": [
         {
           "heading": "Highlights",
@@ -26,7 +26,7 @@
           "heading": "Music — Spotify",
           "items": [
             "Connect Spotify with a pairing code.",
-            "Choose Harbor's player or your own Spotify app.",
+            "Choose Havoc Cine's player or your own Spotify app.",
             "The quality badge shows what Spotify is playing.",
             "Visualizers and meters move with what you hear.",
             "They no longer follow the volume slider.",
@@ -39,7 +39,7 @@
             "Pin playlists to Home.",
             "Open them from the pinned row.",
             "Edit playlist details in a dialog.",
-            "Works for Harbor and Spotify playlists.",
+            "Works for Havoc Cine and Spotify playlists.",
             "Right-click tracks, playlists, albums and artists for quick actions.",
             "Jump back in, Made for you and recents get the same menus.",
             "The add-to-playlist picker is a cover grid."
@@ -113,11 +113,11 @@
         {
           "heading": "Installer and updates",
           "items": [
-            "Meet Harbor Shipyard, the refreshed installer.",
+            "Meet Havoc Cine Installer, the refreshed installer.",
             "Pick optional components: extension support and the game engine.",
             "Pick optional tabs: Music, eBook and Manga.",
             "Everything is on by default.",
-            "Harbor honors your choices everywhere.",
+            "Havoc Cine honors your choices everywhere.",
             "Hidden tabs stay hidden; links do nothing.",
             "Updates and repairs keep your setup.",
             "Settings → Updates & backup → Modify installation changes it later."
@@ -249,7 +249,7 @@
             "Continue Watching cards name the episode.",
             "Timestamps stay correct when you seek.",
             "Anime presence uses your preferred title.",
-            "Presence links point at Harbor's address."
+            "Presence links point at Havoc Cine's address."
           ]
         },
         {
@@ -258,7 +258,7 @@
             "IMDb scores agree everywhere.",
             "The hero and the cards always match.",
             "Episode ratings are back for every series.",
-            "Harbor's own ratings rank above OMDb."
+            "Havoc Cine's own ratings rank above OMDb."
           ]
         },
         {
@@ -312,7 +312,7 @@
             "Extension builds no longer hit Windows' command-line limits.",
             "They work on macOS and BSD too.",
             "Toolchain updates handle new CMake and spaced paths.",
-            "Harbor's services now live at harborcommunity.site."
+            "Havoc Cine's services now live at harborcommunity.site."
           ]
         },
         {

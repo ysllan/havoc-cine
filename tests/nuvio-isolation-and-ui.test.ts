@@ -15,13 +15,13 @@ const useCwAdvance = read("../src/views/home/hooks/use-cw-advance.ts");
 const useMarkSeason = read("../src/views/detail/series-episodes/use-mark-season.ts");
 
 test("watched-flag scopes storage key by active Nuvio slot", () => {
-  assert.match(watchedFlag, /harbor\.watchedFlag\./);
-  assert.match(watchedFlag, /harbor:nuvio-profile-changed/);
-  assert.match(watchedFlag, /harbor:account-provider-changed/);
+  assert.match(watchedFlag, /havoc\.watchedFlag\./);
+  assert.match(watchedFlag, /havoc:nuvio-profile-changed/);
+  assert.match(watchedFlag, /havoc:account-provider-changed/);
 });
 
 test("movie-watched scopes storage key by active Nuvio slot and supports profile parameter", () => {
-  assert.match(movieWatched, /harbor\.moviewatched\./);
+  assert.match(movieWatched, /havoc\.moviewatched\./);
   assert.match(movieWatched, /export function movieWatchedStoreKey/);
   assert.match(
     movieWatched,
@@ -38,7 +38,7 @@ test("reconcileNuvioWatched passes profileIndex to setWatchedFlag and setMovieWa
 
 test("detail page clears watched state on profile switch and isolates Nuvio profile slot", () => {
   assert.match(detail, /setStremioWatched\(new Set\(\)\)/);
-  assert.match(detail, /harbor:nuvio-profile-changed/);
+  assert.match(detail, /havoc:nuvio-profile-changed/);
   assert.match(detail, /profileTick/);
 });
 
@@ -48,7 +48,7 @@ test("useMarkSeason pushes and deletes watched items to Nuvio cloud for the acti
 });
 
 test("disconnecting Nuvio redirects to account provider settings tab", () => {
-  assert.match(accountSettings, /harbor:account-provider-changed/);
+  assert.match(accountSettings, /havoc:account-provider-changed/);
   assert.match(accountSettings, /setTab\("provider"\)/);
 });
 
@@ -101,7 +101,7 @@ test("signing out or switching accounts cleanly purges watched badges and catalo
   // Stremio auth purge
   assert.match(auth, /export function purgeStremioAccountData/);
   assert.match(auth, /purgeStremioAccountData\(pid\)/);
-  assert.match(auth, /harbor:watched-changed/);
+  assert.match(auth, /havoc:watched-changed/);
 
   // Watched flag and movie watched clear exports
   assert.match(watchedFlag, /export function clearWatchedFlags/);
@@ -113,7 +113,7 @@ test("signing out or switching accounts cleanly purges watched badges and catalo
   assert.match(nuvioAuth, /clearAllNuvioWatchedFlags\(\)/);
   assert.match(nuvioAuth, /clearAllNuvioMovieWatched\(\)/);
   assert.match(nuvioAuth, /clearAllNuvioManualWatched\(\)/);
-  assert.match(nuvioAuth, /harbor:watched-changed/);
+  assert.match(nuvioAuth, /havoc:watched-changed/);
 });
 
 test("CW tray retains next up episode and protects against unwanted removal upon marking episodes", () => {
@@ -148,7 +148,7 @@ test("dismissedNextUpKeys syncs to Nuvio Cloud, isolates profile slots, and prev
   assert.match(nuvioSync, /export function isDismissedNextUp/);
   assert.match(nuvioSync, /export async function pullDismissedNextUpKeysFromNuvio/);
   assert.match(nuvioSync, /export async function undismissNextUpInNuvioCloud/);
-  assert.match(nuvioSync, /harbor\.nuvio\.dismissedNextUp\.v1\.\$\{profileIndex\}/);
+  assert.match(nuvioSync, /havoc\.nuvio\.dismissedNextUp\.v1\.\$\{profileIndex\}/);
 
   // reconcileNuvioWatched checks dismissedKeys and seeds un-dismissed midway shows
   assert.match(nuvioSync, /await pullDismissedNextUpKeysFromNuvio\(profileIndex\)/);

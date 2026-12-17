@@ -10,7 +10,7 @@ function loadTranslation(safeFetch: (url: string) => Promise<Response>) {
       migrateModelId: (id: string) => id,
       supportsSampling: () => true,
     },
-    "@/lib/config/endpoints": { HARBOR_API_BASE: "https://example.invalid" },
+    "@/lib/config/endpoints": { HAVOC_API_BASE: "https://example.invalid" },
     "@/lib/i18n": { LANGUAGES: [{ code: "ar", label: "Arabic" }] },
     "@/lib/safe-fetch": { safeFetch },
   };

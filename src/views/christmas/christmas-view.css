@@ -19,7 +19,7 @@
   grid-template-columns: minmax(0, 1fr);
   align-items: end;
   min-height: 380px;
-  /* Rows indent their heading by 9px (harbor-row-shell); the title lines up with them. */
+  /* Rows indent their heading by 9px (havoc-row-shell); the title lines up with them. */
   padding-block: 104px 56px;
   padding-inline: 57px 48px;
   overflow: hidden;

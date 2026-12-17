@@ -17,16 +17,16 @@ export function ProfileIdentitySync() {
   useEffect(() => {
     if (isNuvio) return;
     if (!activeProfile || activeProfile.kid) return;
-    if (settings.harborColor !== activeProfile.color) {
-      update({ harborColor: activeProfile.color });
+    if (settings.havocColor !== activeProfile.color) {
+      update({ havocColor: activeProfile.color });
     }
   }, [activeProfile?.id, activeProfile?.color]);
 
   useEffect(() => {
     if (isNuvio) return;
     if (!activeProfile || activeProfile.kid || !activeProfile.isPrimary) return;
-    if (settings.harborAvatar !== activeProfile.avatar) {
-      update({ harborAvatar: activeProfile.avatar });
+    if (settings.havocAvatar !== activeProfile.avatar) {
+      update({ havocAvatar: activeProfile.avatar });
     }
   }, [activeProfile?.id, activeProfile?.avatar]);
 

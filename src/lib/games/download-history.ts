@@ -4,7 +4,7 @@ import type { DownloadItem } from "./download-presentation";
 export const COMPLETED_DOWNLOAD_RETENTION = 86_400_000;
 export type DownloadDismissals = Record<string, number>;
 export const downloadHistoryKey = (profile: string) =>
-  `harbor.games.download-history.v1:${profile}`;
+  `havoc.games.download-history.v1:${profile}`;
 export const downloadHistoryId = (item: DownloadItem) => `${item.kind}:${item.record.id}`;
 
 /** Completed engines persist their final update time; unknown legacy dates stay visible. */

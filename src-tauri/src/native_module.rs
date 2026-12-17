@@ -34,9 +34,9 @@ fn specification(module: &str) -> Result<ModuleSpec, String> {
             crate::install_features::require_plugins()?;
             Ok(ModuleSpec {
                 directory: "capstan",
-                executable: "harbor-extensions-module",
+                executable: "havoc-extensions-module",
                 manifest: "extensions-module.json",
-                kind: "harbor-extensions",
+                kind: "havoc-extensions",
                 abi: 2,
                 data_directory: "capstan",
                 services: &["browser.clearance"],

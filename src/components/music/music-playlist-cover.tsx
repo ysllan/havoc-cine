@@ -62,7 +62,7 @@ function MosaicTile({ src, seed, span }: { src: string; seed: string; span: bool
       style={state === "failed" ? { background: posterPlate(seed) } : undefined}
     >
       {state !== "ready" && state !== "failed" && (
-        <span aria-hidden="true" className="harbor-shimmer absolute inset-0" />
+        <span aria-hidden="true" className="havoc-shimmer absolute inset-0" />
       )}
       {state !== "failed" && resolved && (
         <img

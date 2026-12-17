@@ -61,7 +61,7 @@ pub async fn discover(timeout_ms: u64) -> Vec<AirPlayDevice> {
             out.push(d);
         } else {
             eprintln!(
-                "[harbor::airplay] dropping {} ({}:{}) — needs AirPlay 2 pairing or doesn't accept legacy /play",
+                "[havoc::airplay] dropping {} ({}:{}) — needs AirPlay 2 pairing or doesn't accept legacy /play",
                 d.name, d.host, d.port
             );
         }

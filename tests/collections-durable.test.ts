@@ -15,14 +15,14 @@ import {
   resetCollectionsSessionCache,
 } from "../src/lib/collections.ts";
 
-const COLLECTIONS = "harbor.collections.v1";
+const COLLECTIONS = "havoc.collections.v1";
 
 function installStorage(full = false) {
   const store = new Map<string, string>();
   (globalThis as { localStorage?: unknown }).localStorage = {
     getItem: (key: string) => store.get(key) ?? null,
     setItem(key: string, value: string) {
-      if (full && key.startsWith("harbor.collections")) {
+      if (full && key.startsWith("havoc.collections")) {
         throw new DOMException("quota", "QuotaExceededError");
       }
       store.set(key, String(value));
@@ -145,13 +145,13 @@ test("collection membership writes are mirrored durably", async () => {
   const mirror = await readMembershipMirror<{ id: string; items: unknown[] }[]>(COLLECTIONS);
   const collection = mirror?.data.find((entry) => entry.id === id);
   assert.equal(collection?.items.length, 1);
-  assert.equal((await idbCacheGet(`harbor.membership.durable.v1:${COLLECTIONS}`)) != null, true);
+  assert.equal((await idbCacheGet(`havoc.membership.durable.v1:${COLLECTIONS}`)) != null, true);
 });
 
 test("profile-isolated collections hydrate only the active profile", async () => {
   const store = installStorage(false);
   store.set(
-    "harbor.profiles.v1",
+    "havoc.profiles.v1",
     JSON.stringify({
       activeId: "b",
       profiles: [
@@ -161,13 +161,13 @@ test("profile-isolated collections hydrate only the active profile", async () =>
     }),
   );
   mirrorMembershipSnapshot(
-    "harbor.collections.a",
+    "havoc.collections.a",
     [{ id: "a", name: "Profile A", items: [], createdAt: 1, updatedAt: 1 }],
     100,
     false,
   );
   mirrorMembershipSnapshot(
-    "harbor.collections.b",
+    "havoc.collections.b",
     [{ id: "b", name: "Profile B", items: [], createdAt: 1, updatedAt: 1 }],
     100,
     false,

@@ -28,7 +28,7 @@ test("releasing a PDF book settles its retired references without affecting anot
   assert.notEqual(first[0], second[0]);
   releasePdfFlipbookPageUrls(first);
   await assert.rejects(
-    loadPdfFlipbookPageBitmap("harbor-pdf-page:999999/1"),
+    loadPdfFlipbookPageBitmap("havoc-pdf-page:999999/1"),
     /no longer available/,
   );
   releasePdfFlipbookPageUrls(second);
@@ -144,7 +144,7 @@ test("a real active PDF render failure still produces a visible error page", asy
   assert.deepEqual(await h.api.loadPdfFlipbookPageBitmap(pages[0]), { width: 800, height: 1100 });
   assert.equal(h.warnings.length, 1);
   await assert.rejects(
-    h.api.loadPdfFlipbookPageBitmap("harbor-pdf-page:9999/1"),
+    h.api.loadPdfFlipbookPageBitmap("havoc-pdf-page:9999/1"),
     /no longer available/,
   );
   h.api.releasePdfFlipbookPageUrls(pages);

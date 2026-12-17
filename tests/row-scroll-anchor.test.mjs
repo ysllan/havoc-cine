@@ -75,7 +75,7 @@ test("row resets its horizontal position when its anchored head changes", async 
 
   try {
     await React.act(() => root.render(render("a")));
-    const track = document.querySelector(".harbor-row-track");
+    const track = document.querySelector(".havoc-row-track");
     assert.ok(track);
     track.scrollLeft = 300;
 

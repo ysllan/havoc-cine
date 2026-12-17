@@ -1,5 +1,5 @@
 //! Lightweight Music engine facade for builds that keep native playback in the
-//! optional components/music/harbor-music-module.exe, like Games/Plugins.
+//! optional components/music/havoc-music-module.exe, like Games/Plugins.
 use super::{audio::MusicAudioSettings, m3u, MusicStream, MusicTrack};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -75,7 +75,7 @@ pub struct BroadcastStatus {
 
 fn module(command: serde_json::Value) -> Result<serde_json::Value,String> {
     m3u::module_request(command)
-        .unwrap_or_else(||Err("Music native component is not installed. Repair Music in Shipyard.".into()))
+        .unwrap_or_else(||Err("Music native component is not installed. Repair Music in Installer.".into()))
 }
 
 async fn request(command: serde_json::Value) -> Result<serde_json::Value,String> {

@@ -8,8 +8,8 @@ import {
 } from "@/lib/providers/jikan";
 import type { LibraryItem } from "@/lib/stremio";
 
-const MAL_CACHE_KEY = "harbor.anime.mal_id_by_franchise.v1";
-const REC_CACHE_KEY = "harbor.anime.recs_by_mal.v1";
+const MAL_CACHE_KEY = "havoc.anime.mal_id_by_franchise.v1";
+const REC_CACHE_KEY = "havoc.anime.recs_by_mal.v1";
 const REC_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
 type MalIdCache = Record<string, number>;

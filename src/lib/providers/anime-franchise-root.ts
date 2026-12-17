@@ -10,7 +10,7 @@ const inflight = new Map<string, Promise<string>>();
 
 // Memory only meant every launch re-walked the whole continue-watching row, up to
 // eight sequential kitsu calls per title, for relations that change about never.
-const ROOT_KEY = "harbor.animefranchiseroot.v1";
+const ROOT_KEY = "havoc.animefranchiseroot.v1";
 const ROOT_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const ROOT_MAX = 600;
 const ROOT_FLUSH_MS = 800;

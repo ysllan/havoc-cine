@@ -64,7 +64,7 @@ test("the up next rows expose focus and pointer affordance on the controls that 
     watchCss,
     /\.music-watch-next-art:focus-visible,\.music-watch-next-label button:focus-visible\{outline:/,
   );
-  const pointerCursor = /cursor:(?:pointer|var\(--harbor-cursor-pointer,pointer\))(?:;|$)/;
+  const pointerCursor = /cursor:(?:pointer|var\(--havoc-cursor-pointer,pointer\))(?:;|$)/;
   assert.doesNotMatch(rule(watchCss, ".music-watch-video-next"), pointerCursor);
   assert.match(rule(watchCss, ".music-watch-next-art"), pointerCursor);
 });

@@ -87,13 +87,13 @@ const manga: Record<string, string> = {
   "For a link or image you usually want an attribute:": "リンクや画像には通常、次の属性が必要です:",
   "For an AI agent": "AIエージェント向け",
   Go: "移動",
-  "Harbor does not host any manga or any sources. Connect your own server or open a folder you already have, and mix as many as you like.":
+  "Havoc Cine does not host any manga or any sources. Connect your own server or open a folder you already have, and mix as many as you like.":
     "HAVOC CINEは漫画やソースを一切ホストしていません。自分のサーバーを接続するか、手元のフォルダーを開いて、好きなだけ組み合わせられます。",
-  "Harbor logs into nothing and bypasses no password, paywall, or access control, and must not be used to attempt it. Point it only at content you are legally allowed to read, and never at official or licensed publisher sites. You alone are responsible for what you connect and for following copyright and each site's terms. Harbor bundles and endorses no sites.":
+  "Havoc Cine logs into nothing and bypasses no password, paywall, or access control, and must not be used to attempt it. Point it only at content you are legally allowed to read, and never at official or licensed publisher sites. You alone are responsible for what you connect and for following copyright and each site's terms. Havoc Cine bundles and endorses no sites.":
     "HAVOC CINEはどこにもログインせず、パスワード、ペイウォール、アクセス制限を回避しません。また、そのような目的で使用してはなりません。合法的に閲覧できるコンテンツのみを指定し、公式またはライセンスを受けた出版社のサイトは絶対に指定しないでください。接続先の選択、著作権および各サイトの利用規約の順守は、すべてご自身の責任です。HAVOC CINEはいかなるサイトも同梱、推奨しません。",
-  "Harbor ships no manga sources and hosts nothing. Extensions come from repositories other people maintain. Paste a repository URL below to browse its plugins, then install the ones you want. Every plugin runs sandboxed in an isolated worker with no access to your files, accounts, or the rest of the app.":
+  "Havoc Cine ships no manga sources and hosts nothing. Extensions come from repositories other people maintain. Paste a repository URL below to browse its plugins, then install the ones you want. Every plugin runs sandboxed in an isolated worker with no access to your files, accounts, or the rest of the app.":
     "HAVOC CINEには漫画ソースは付属せず、コンテンツも一切ホストしていません。拡張機能は、第三者が管理するリポジトリから提供されます。下にリポジトリのURLを貼り付けてプラグインを確認し、必要なものをインストールしてください。各プラグインは隔離されたワーカー内のサンドボックスで動作し、ファイル、アカウント、アプリの他の部分にはアクセスできません。",
-  "Harbor ships the engine, not the sites. You write a short JSON config that describes a site with CSS selectors, and Harbor reads the site with them. Nothing is bundled: point it only at sites you have the right to read.":
+  "Havoc Cine ships the engine, not the sites. You write a short JSON config that describes a site with CSS selectors, and Havoc Cine reads the site with them. Nothing is bundled: point it only at sites you have the right to read.":
     "HAVOC CINEが提供するのはエンジンであり、サイトではありません。CSSセレクターでサイトを記述する短いJSON設定を作成すると、HAVOC CINEがそれを使ってサイトを読み取ります。サイトは一切同梱されていません。閲覧する権利のあるサイトのみを指定してください。",
   "Hide help": "ヘルプを非表示",
   "Host it with a repo.json": "repo.jsonと一緒にホスト",
@@ -144,7 +144,7 @@ const manga: Record<string, string> = {
   "Oldest first": "古い順",
   "One Piece, Naruto and more worlds": "One Piece、Narutoなどの世界",
   Oneshot: "読み切り",
-  "Only add repositories you trust. Harbor cannot vouch for third-party plugins.":
+  "Only add repositories you trust. Havoc Cine cannot vouch for third-party plugins.":
     "信頼できるリポジトリのみ追加してください。HAVOC CINEはサードパーティ製プラグインの安全性を保証できません。",
   "Only sites you have the right to read.": "閲覧する権利のあるサイトのみ。",
   "Open manga details": "マンガの詳細を開く",
@@ -165,13 +165,13 @@ const manga: Record<string, string> = {
     "フォルダーを1つ選択してください。その中の各サブフォルダーが1作品になるため、作品名とまったく同じ名前を付けます。各サブフォルダーには、画像入りのチャプターフォルダーまたは.cbz / .zipファイルを追加してください。cover.jpgを置くとカスタム表紙になります。",
   "Pick up the manga at {label}.": "{label}からマンガの続きを読む。",
   "Pick up the manga where the anime ends.": "アニメの続きからマンガを読む。",
-  "Plugins run sandboxed in an isolated worker with no access to your files, accounts, or the rest of Harbor. What a plugin scrapes is between you and the site it targets. Only install plugins from repositories you trust.":
+  "Plugins run sandboxed in an isolated worker with no access to your files, accounts, or the rest of Havoc Cine. What a plugin scrapes is between you and the site it targets. Only install plugins from repositories you trust.":
     "プラグインは隔離されたワーカー内のサンドボックスで実行され、ファイル、アカウント、HAVOC CINEのほかの部分にはアクセスできません。プラグインによるスクレイピングについては、利用者と対象サイトとの間の問題となります。信頼できるリポジトリのプラグインのみインストールしてください。",
-  "Point Harbor's built-in scraper at any HTML site with a config":
+  "Point Havoc Cine's built-in scraper at any HTML site with a config":
     "設定ファイルを使って、HAVOC CINE内蔵スクレイパーで任意のHTMLサイトを読み込む",
   "Point Local folder at CBZ files or folders of images you already own.":
     "「ローカルフォルダー」に、所有しているCBZファイルまたは画像フォルダーを指定してください。",
-  "Prefer a server? Run every source through your own Suwayomi and point Harbor at it":
+  "Prefer a server? Run every source through your own Suwayomi and point Havoc Cine at it":
     "サーバーを使うなら、すべての配信元を自分のSuwayomi経由で利用し、HAVOC CINEを接続できます",
   "Previous chapter": "前のチャプター",
   "Previous page": "前のページ",
@@ -181,8 +181,8 @@ const manga: Record<string, string> = {
     "プラグインファイルとrepo.jsonマニフェストを、GitHub Pages、raw gist、オブジェクトストレージ、独自サーバーなど、任意の静的HTTPSホストに配置してください。",
   "Rank #{n} this year": "今年のランキング #{n}",
   "Rank on MangaUpdates": "MangaUpdatesでの順位",
-  "Reach the network with harbor.http(url, opts) and parse HTML with harbor.parseHtml(html). There is no fetch, DOM, or storage in the sandbox.":
-    "harbor.http(url, opts)でネットワークにアクセスし、harbor.parseHtml(html)でHTMLを解析します。サンドボックスではfetch、DOM、ストレージは使用できません。",
+  "Reach the network with havoc.http(url, opts) and parse HTML with havoc.parseHtml(html). There is no fetch, DOM, or storage in the sandbox.":
+    "havoc.http(url, opts)でネットワークにアクセスし、havoc.parseHtml(html)でHTMLを解析します。サンドボックスではfetch、DOM、ストレージは使用できません。",
   "Read Now": "今すぐ読む",
   "Read latest": "最新話を読む",
   "Read {label}": "{label}を読む",
@@ -260,7 +260,7 @@ const manga: Record<string, string> = {
   "Use default": "デフォルトを使用",
   "Use the download arrow next to any chapter to save it for reading offline.":
     "各章の横にあるダウンロード矢印をタップすると、オフラインで読めるよう保存できます。",
-  "Use the harbor bridge": "harbor bridgeを使用",
+  "Use the havoc bridge": "havoc bridgeを使用",
   "Watch the anime": "アニメを見る",
   "We review every source. Yours will be reviewed and approved shortly if it checks out.":
     "すべてのソースを審査しています。問題がなければ、まもなく審査、承認されます。",
@@ -269,7 +269,7 @@ const manga: Record<string, string> = {
   "Write a scraper for any site, host it, and install it like any other plugin":
     "任意のサイト用スクレイパーを作成してホストし、通常のプラグインと同じようにインストールできます",
   "Write one JavaScript file": "JavaScriptファイルを1つ作成",
-  "You are solely responsible for what you connect and for complying with copyright and each site's terms. Harbor bundles and endorses no sites; it only runs the config you supply.":
+  "You are solely responsible for what you connect and for complying with copyright and each site's terms. Havoc Cine bundles and endorses no sites; it only runs the config you supply.":
     "接続先の選択と、著作権および各サイトの利用規約の順守は、すべてご自身の責任です。HAVOC CINEはいかなるサイトも同梱、推奨せず、指定された設定を実行するだけです。",
   "You have reached the latest chapter available.": "公開されている最新の章まで到達しました。",
   "Your AniList": "あなたのAniList",
@@ -297,7 +297,7 @@ const manga: Record<string, string> = {
   "is a page number. Add": "はページ番号です。次を追加します",
   "is a regex for the part to change": "は変更する部分に一致する正規表現です",
   "is each chapter row": "は各章の行です",
-  "is how many items to skip, starting at 0. Harbor auto-detects the site's page size and walks it for you, so you never set a page size. Use this when the URL counts items.":
+  "is how many items to skip, starting at 0. Havoc Cine auto-detects the site's page size and walks it for you, so you never set a page size. Use this when the URL counts items.":
     "は0から数えてスキップする項目数です。HAVOC CINEがサイトのページサイズを自動検出してページをたどるため、ページサイズを設定する必要はありません。URLが項目数を数える形式の場合に使用してください。",
   "is the box around one manga; inside it": "は1件のマンガを囲む要素です。その中の",
   "is the manga URL": "はマンガのURLです",

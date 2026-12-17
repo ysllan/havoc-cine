@@ -15,8 +15,8 @@ export type EBookPluginManifest = {
 
 export type EBookPluginRepo = { name: string; url: string; plugins: EBookPluginManifest[] };
 
-const DB = "harbor-ebook-plugins";
-const LEGACY_DB = "harbor-novel-plugins";
+const DB = "havoc-ebook-plugins";
+const LEGACY_DB = "havoc-novel-plugins";
 const REPOS = "repos";
 const PLUGINS = "plugins";
 const listeners = new Set<() => void>();

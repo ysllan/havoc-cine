@@ -6,11 +6,11 @@ import { buildRosterValue, newSyncId, parseRoster, planRoster, toWire } from "./
 import { registerSection } from "./sections";
 import type { RosterValue, WireProfile } from "./types";
 
-const TOMBSTONE_KEY = "harbor.sync.tombstones";
+const TOMBSTONE_KEY = "havoc.sync.tombstones";
 // The last roster this device built or adopted. buildRosterValue reuses its updatedAt
 // stamps for unchanged profiles, which is what keeps the section's serialization stable
 // between reads and lets the engine's sent-hash suppress the re-push loop.
-const KNOWN_KEY = "harbor.sync.roster.known";
+const KNOWN_KEY = "havoc.sync.roster.known";
 
 function knownRoster(): WireProfile[] {
   return readJson<WireProfile[]>(KNOWN_KEY, []);

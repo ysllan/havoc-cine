@@ -8,7 +8,7 @@ import { idbCacheGet, idbCacheDelete, idbCacheKeys } from "@/lib/idb-cache";
 
 const isTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
-type HarborFetchResponse = {
+type HavocFetchResponse = {
   status: number;
   ok: boolean;
   body: string;
@@ -30,7 +30,7 @@ function base64ToBytes(b64: string): Uint8Array<ArrayBuffer> {
 
 // Some manga image hosts deny cross-site embeds unless the original site is
 // provided as the Referer. These exact hosts must use native HTTP rather than
-// WebView <img>, which sends Harbor\'s origin instead.
+// WebView <img>, which sends Havoc Cine\'s origin instead.
 function sourceImageReferer(url: string): string | undefined {
   try {
     const target = new URL(url);
@@ -72,7 +72,7 @@ const blobCache = createObjectUrlCache();
 type BlobEntry = NonNullable<ReturnType<typeof blobCache.get>>;
 type ProxyImageResult = BlobEntry | string;
 // Module scoped, like the blob cache beside it. A failure used to live in
-// component state, so every remount re-invoked harbor_fetch for a url already
+// component state, so every remount re-invoked havoc_fetch for a url already
 // known to be dead, and each of those is a bridge crossing carrying a base64
 // image body. The in-flight map is for the row where twenty cells share a logo.
 const deadUrls = new Map<string, number>();
@@ -185,7 +185,7 @@ function proxyImage(
         }
       }
       const requestCover = (useCache: boolean, acceptImage: boolean) =>
-        invoke<HarborFetchResponse>("harbor_fetch", {
+        invoke<HavocFetchResponse>("havoc_fetch", {
           args: {
             url,
             method: "GET",
@@ -214,7 +214,7 @@ function proxyImage(
             : Promise.reject(new Error("image cache cleared")),
         );
       };
-      let resp: HarborFetchResponse;
+      let resp: HavocFetchResponse;
       phase = "native-fetch";
       try {
         resp = await fetchCover(persist);
@@ -234,8 +234,8 @@ function proxyImage(
       if (generation !== cacheGeneration) return null;
       phase = "content-type";
       if (persistent && typeof window !== "undefined")
-        window.__harborProfiler?.mark("image-cache", {
-          result: resp.headers?.["x-harbor-image-cache"] ?? "bypass",
+        window.__havocProfiler?.mark("image-cache", {
+          result: resp.headers?.["x-havoc-image-cache"] ?? "bypass",
         });
       const type = resp.headers?.["content-type"] || resp.contentType || "image/jpeg";
       if (type && !type.startsWith("image/")) throw new Error(`type ${type}`);
@@ -246,7 +246,7 @@ function proxyImage(
       const blob = new Blob([bytes], { type });
       const control = resp.headers?.["cache-control"] ?? "";
       const age =
-        resp.headers?.["x-harbor-image-max-age"] ?? /(?:^|,)\s*max-age="?(\d+)/i.exec(control)?.[1];
+        resp.headers?.["x-havoc-image-max-age"] ?? /(?:^|,)\s*max-age="?(\d+)/i.exec(control)?.[1];
       const ttl = /(?:^|,)\s*(?:no-store|no-cache|private)(?:,|$)/i.test(control)
         ? 0
         : age !== undefined

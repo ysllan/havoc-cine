@@ -40,7 +40,7 @@ const ctx = (req: StreamPluginRequest) => ({
   req,
   addonId: "plugin:abc.example",
   addonName: "Example",
-  addonUrl: "harbor-plugin://plugin:abc.example",
+  addonUrl: "havoc-plugin://plugin:abc.example",
   pluginName: "Example",
 });
 
@@ -100,7 +100,7 @@ test("provider headers are retained for the original server, unsafe headers are 
           Cookie: "a=b",
           Range: "bytes=0-",
           "X-Secret": "nope",
-          "X-Harbor-Auth": "must-not-pass",
+          "X-Havoc Cine-Auth": "must-not-pass",
           Host: "wrong.example",
           Connection: "keep-alive",
           "user-agent": "UA",

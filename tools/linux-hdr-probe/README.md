@@ -1,8 +1,8 @@
 # Linux embedded HDR developer preview
 
-This standalone Linux test isolates the hardest requirement for Harbor's true
+This standalone Linux test isolates the hardest requirement for Havoc Cine's true
 embedded HDR: a separately tagged high-bit-depth Wayland video subsurface under
-a transparent GTK3/WebKitGTK parent that draws ordinary SDR controls. The optional shared library connects the same surface implementation to Harbor's
+a transparent GTK3/WebKitGTK parent that draws ordinary SDR controls. The optional shared library connects the same surface implementation to Havoc Cine's
 existing MPV session. Normal builds do not link or ship it; the developer-only
 setting is gated by explicit runtime configuration.
 
@@ -19,9 +19,9 @@ substituting the legacy renderer. Use a development build for this test only.
 cd tools/linux-hdr-probe
 make check
 make
-GDK_BACKEND=wayland ./harbor-linux-hdr-probe /path/to/local-hdr10-video.mkv
+GDK_BACKEND=wayland ./havoc-linux-hdr-probe /path/to/local-hdr10-video.mkv
 # Compare against pure GTK controls if WebKit composition is broken:
-GDK_BACKEND=wayland ./harbor-linux-hdr-probe --gtk-controls /path/to/local-hdr10-video.mkv
+GDK_BACKEND=wayland ./havoc-linux-hdr-probe --gtk-controls /path/to/local-hdr10-video.mkv
 ```
 
 The app accepts local regular files only, ignores user mpv configs, and uses
@@ -38,31 +38,31 @@ The prototype uses a fixed 1000-nit target for testing, integer GTK scale,
 and a simple UI timer. It does not yet adapt to the display's preferred image
 description or monitor changes, implement proper frame callbacks/pacing,
 handle fractional scale exactly, or support HDR format transitions with independent
-SDR targets. Full Harbor UI validation is pending. EGL/Wayland
+SDR targets. Full Havoc Cine UI validation is pending. EGL/Wayland
 WSI color-surface ownership must be validated on each driver: a duplicate
 color-management object is a fatal Wayland protocol error. The standalone probe isolates that risk; the in-process developer preview
 requires additional driver validation. A compositor accepting a PQ tag does not
 prove a physical monitor is in HDR mode; SDR compositors may tone-map the child.
 
-## Optional Harbor integration
+## Optional Havoc Cine integration
 
-Build against the same libmpv (client API 2.7+) that the rebuilt Harbor process
+Build against the same libmpv (client API 2.7+) that the rebuilt Havoc Cine process
 will load. Set PKG_CONFIG_PATH and the runtime library search path as required
 by your distribution. Then:
 
 ```sh
 make embedded
 make check-embedded VIDEO=/absolute/path/to/hdr10-video.mkv
-export HARBOR_LINUX_EMBEDDED_HDR_LIBRARY="$PWD/libharbor-linux-hdr.so"
-# Launch the rebuilt Harbor from this environment.
+export HAVOC_LINUX_EMBEDDED_HDR_LIBRARY="$PWD/libhavoc-linux-hdr.so"
+# Launch the rebuilt Havoc Cine from this environment.
 ```
 
 The smoke test requires a local video longer than six seconds and a Wayland
 desktop with the required compositor protocols. It attaches to an existing
 WebKit host and checks playback events, pause, seek, cleanup and a second
-session. It is not an end-to-end Harbor test.
+session. It is not an end-to-end Havoc Cine test.
 
-In Harbor's Player settings, select True HDR, embedded (developer preview).
+In Havoc Cine's Player settings, select True HDR, embedded (developer preview).
 Without the configured library and API version, the option stays hidden and
 existing separate-window HDR routing is retained. If native initialization
 fails after explicit selection, playback reports an error; choose another
@@ -83,8 +83,8 @@ verification and production packaging remain experimental or pending.
    input, pause, resize, fullscreen, minimize/restore, mixed-DPI monitors,
    and repeated startup/teardown. Confirm no protocol errors.
 4. Verify refusal on X11, an old libmpv, an unsupported compositor, and an
-   8-bit-only EGL config. Do not expose an enabled Harbor option on failure.
-5. Build Harbor with the new bridge and test its real playback UI, subtitles,
+   8-bit-only EGL config. Do not expose an enabled Havoc Cine option on failure.
+5. Build Havoc Cine with the new bridge and test its real playback UI, subtitles,
    playback recovery, and switching between all existing modes. Implement
    compositor frame timing and display-aware output before shipping.
 

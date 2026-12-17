@@ -118,7 +118,7 @@ test("switching anime seasons rebinds one button per tracker without reconciliat
             cases.map(({ name, component, type }) =>
               React.createElement(component, {
                 key: `${name.toLowerCase()}:kitsu:${season}`,
-                harborId: `kitsu:${season}`,
+                havocId: `kitsu:${season}`,
                 title: "JoJo",
                 type,
               }),

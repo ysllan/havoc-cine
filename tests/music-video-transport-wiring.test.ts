@@ -355,8 +355,8 @@ test("the fullscreen overlay stopped chasing a rectangle and stopped poking a na
   const banned = [
     "getBoundingClientRect",
     "mpv_force_below",
-    "harbor:mpv-force-geom",
-    "harbor:mpv-refresh-geom",
+    "havoc:mpv-force-geom",
+    "havoc:mpv-refresh-geom",
     "webview_reapply_transparency",
     "enterWindowFullscreen",
     'addEventListener("scroll"',

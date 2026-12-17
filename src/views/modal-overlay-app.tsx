@@ -25,7 +25,7 @@ export function ModalOverlayApp() {
 
   return (
     <AuthProvider>
-      <SettingsProvider preserveStoredHarborCursor>
+      <SettingsProvider preserveStoredHavocCursor>
         <ModalRouter />
       </SettingsProvider>
     </AuthProvider>

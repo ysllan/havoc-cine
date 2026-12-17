@@ -31,12 +31,12 @@ export type QueueSubscription = {
 
 const HISTORY_LIMIT = 20;
 
-const KEY = "harbor.queue.v1";
-const SLEEP_KEY = "harbor.queue.sleepAtEnd.v1";
-const RESUME_KEY = "harbor.queue.resumeItem.v1";
+const KEY = "havoc.queue.v1";
+const SLEEP_KEY = "havoc.queue.sleepAtEnd.v1";
+const RESUME_KEY = "havoc.queue.resumeItem.v1";
 
-const PREFIX = "harbor.queue.v2.";
-const MIGRATION_KEY = "harbor.queue.migration.v2";
+const PREFIX = "havoc.queue.v2.";
+const MIGRATION_KEY = "havoc.queue.migration.v2";
 type QueueState = {
   items: QueueItem[];
   history: QueueHistoryItem[];
@@ -423,11 +423,11 @@ if (typeof window !== "undefined") {
     listeners.forEach((listener) => listener());
   };
   for (const event of [
-    "harbor:active-profile-changed",
-    "harbor:profiles-updated",
-    "harbor:account-provider-changed",
-    "harbor:nuvio-profile-changed",
-    "harbor:nuvio-state-changed",
+    "havoc:active-profile-changed",
+    "havoc:profiles-updated",
+    "havoc:account-provider-changed",
+    "havoc:nuvio-profile-changed",
+    "havoc:nuvio-state-changed",
   ])
     window.addEventListener(event, onScopeChange);
   window.addEventListener("storage", (event) => {

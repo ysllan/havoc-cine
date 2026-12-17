@@ -42,7 +42,7 @@ export function searchAddonIndex(query: string, limit = 6): AddonHit[] {
         curated: curatedById(a.id),
         manifest: a.manifest ?? null,
         transportUrl: a.transportUrl,
-        source: "harbor-local",
+        source: "havoc-local",
         installed: true,
       })
     )

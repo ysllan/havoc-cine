@@ -1,5 +1,5 @@
 # Windows-only native Whisper toolchain setup, shared by dev and release builds.
-# Dependencies are build-time only; end users download just the model in Harbor.
+# Dependencies are build-time only; end users download just the model in Havoc Cine.
 
 # whisper-rs-sys bundled bindings were generated for a different target.
 # Always generate correct Windows bindings rather than using those layouts.

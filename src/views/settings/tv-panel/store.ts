@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { isSectionKey, registerSection } from "@/lib/profile-sync/sections";
 import { flushSyncNow, markSectionDirty, requestSyncPull } from "@/lib/profile-sync/scheduler";
-import { pushConfigToPairedHarbors } from "@/components/play-on-send";
+import { pushConfigToPairedHavocCines } from "@/components/play-on-send";
 import type { TvDoc, TvValue, TvWire } from "./model";
 
 export type TvWireName = TvWire;
@@ -18,7 +18,7 @@ export type TvBundle = {
   theme: TvThemeDoc | null;
 };
 
-const LS = "harbor.tvsettings.v1.";
+const LS = "havoc.tvsettings.v1.";
 const EMPTY: TvBundle = { settings: {}, playerlayout: {}, theme: null };
 
 const cache = new Map<string, TvBundle>();
@@ -94,7 +94,7 @@ function commit(profileId: string, next: TvBundle): void {
 function queue(wire: TvWire, profileId: string): void {
   if (!isSectionKey(wire)) return;
   markSectionDirty(wire, profileId);
-  void pushConfigToPairedHarbors(load(profileId));
+  void pushConfigToPairedHavocCines(load(profileId));
 }
 
 export function writeTvSettings(profileId: string, patch: TvDoc): void {

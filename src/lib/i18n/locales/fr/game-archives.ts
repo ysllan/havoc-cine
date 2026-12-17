@@ -13,7 +13,7 @@ export default {
   "games.cleanup.uncertainNote":
     "HAVOC CINE n’a pas pu confirmer le résultat. Vérifiez le dossier d’origine et la corbeille avant de continuer.",
   "games.cleanup.recoveryNote":
-    "Certaines parties peuvent être dans le dossier temporaire de Harbor. Poursuivez le nettoyage ou restaurez-les sans remplacer les fichiers existants.",
+    "Certaines parties peuvent être dans le dossier temporaire de Havoc Cine. Poursuivez le nettoyage ou restaurez-les sans remplacer les fichiers existants.",
   "games.cleanup.working": "Vérification des archives",
   "games.cleanup.restore": "Restaurer les fichiers conservés",
   "games.cleanup.resume": "Poursuivre le nettoyage",
@@ -133,7 +133,7 @@ export default {
   "games.archive.archive_links":
     "Cette archive contient des liens ou des fichiers spéciaux. Suivez plutôt les instructions d'installation du projet.",
   "games.archive.archive_limit":
-    "Cette archive dépasse les limites d'extraction actuelles de Harbor.",
+    "Cette archive dépasse les limites d'extraction actuelles de Havoc Cine.",
   "games.archive.archive_changed":
     "L'archive a changé depuis votre examen. Examinez-la à nouveau avant l'extraction.",
   "games.archive.archive_path":
@@ -205,7 +205,7 @@ export default {
   "games.archive.continueSetup": "Configurer le jeu",
   "games.archive.dismissRecord": "Supprimer l’entrée · conserver les fichiers",
   "games.archive.archive_multipart":
-    "Ce format d’archive fractionnée n’est pas encore pris en charge. Extrayez-le avec un logiciel d’archivage, puis ouvrez le dossier extrait dans Harbor.",
+    "Ce format d’archive fractionnée n’est pas encore pris en charge. Extrayez-le avec un logiciel d’archivage, puis ouvrez le dossier extrait dans Havoc Cine.",
   "games.archive.partsCount": "{count} parties d’archive",
   "games.archive.partsNote":
     "Gardez toutes les parties dans le même dossier. HAVOC CINE les extrait ensemble.",

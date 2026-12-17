@@ -128,7 +128,7 @@ fn scan_checked(
             group
                 .files
                 .iter()
-                .map(move |file| (format!("Harbor-{}/{}", group.id, file.name), (group, file)))
+                .map(move |file| (format!("Havoc Cine-{}/{}", group.id, file.name), (group, file)))
         })
         .collect();
     for ((_, size), entries) in sizes {

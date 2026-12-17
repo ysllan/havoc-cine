@@ -1,16 +1,16 @@
-package com.harbor.capstan.bridge
+package com.havoc.capstan.bridge
 
 import com.google.gson.JsonArray
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
-import com.harbor.capstan.CatalogueRow
-import com.harbor.capstan.CatalogueSection
-import com.harbor.capstan.EpisodeItem
-import com.harbor.capstan.MediaItem
-import com.harbor.capstan.SearchItem
-import com.harbor.capstan.StreamLink
-import com.harbor.capstan.SubtitleItem
-import com.harbor.capstan.UnconvertedMethod
+import com.havoc.capstan.CatalogueRow
+import com.havoc.capstan.CatalogueSection
+import com.havoc.capstan.EpisodeItem
+import com.havoc.capstan.MediaItem
+import com.havoc.capstan.SearchItem
+import com.havoc.capstan.StreamLink
+import com.havoc.capstan.SubtitleItem
+import com.havoc.capstan.UnconvertedMethod
 
 object BridgeEncode {
 

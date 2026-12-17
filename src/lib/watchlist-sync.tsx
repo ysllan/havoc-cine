@@ -229,9 +229,9 @@ export function WatchlistSync() {
       if (document.visibilityState === "visible") updateNuvio(true);
     };
 
-    window.addEventListener("harbor:nuvio-profile-changed", onProfileOrState);
-    window.addEventListener("harbor:nuvio-state-changed", onProfileOrState);
-    window.addEventListener("harbor:nuvio-library-changed", onLibraryChange);
+    window.addEventListener("havoc:nuvio-profile-changed", onProfileOrState);
+    window.addEventListener("havoc:nuvio-state-changed", onProfileOrState);
+    window.addEventListener("havoc:nuvio-library-changed", onLibraryChange);
     window.addEventListener("focus", onFocus);
     document.addEventListener("visibilitychange", onFocus);
 
@@ -242,9 +242,9 @@ export function WatchlistSync() {
     return () => {
       cancelled = true;
       clearInterval(interval);
-      window.removeEventListener("harbor:nuvio-profile-changed", onProfileOrState);
-      window.removeEventListener("harbor:nuvio-state-changed", onProfileOrState);
-      window.removeEventListener("harbor:nuvio-library-changed", onLibraryChange);
+      window.removeEventListener("havoc:nuvio-profile-changed", onProfileOrState);
+      window.removeEventListener("havoc:nuvio-state-changed", onProfileOrState);
+      window.removeEventListener("havoc:nuvio-library-changed", onLibraryChange);
       window.removeEventListener("focus", onFocus);
       document.removeEventListener("visibilitychange", onFocus);
     };

@@ -1,9 +1,9 @@
 use std::sync::atomic::{AtomicBool, Ordering};
 use tauri::{AppHandle, Emitter, Manager, WebviewUrl, WebviewWindowBuilder};
 
-/// Distinct from pip.rs's `harbor-pip`, which is an HTML5 element that re-opens the
+/// Distinct from pip.rs's `havoc-pip`, which is an HTML5 element that re-opens the
 /// URL. This one hosts the live mpv surface instead.
-pub const PIP_LABEL: &str = "harbor-video-pip";
+pub const PIP_LABEL: &str = "havoc-video-pip";
 
 #[derive(Default)]
 pub struct PipWindowState {
@@ -29,7 +29,7 @@ mod win {
         let title = String::from_utf16_lossy(&title_buf[..title_len as usize]);
         let is_mpv = class_name == "mpv"
             || class_name.starts_with("mpv ")
-            || (class_name.is_empty() && title.starts_with("Harbor"));
+            || (class_name.is_empty() && title.starts_with("Havoc Cine"));
         if is_mpv {
             (*(lparam.0 as *mut Vec<isize>)).push(hwnd.0 as isize);
         }
@@ -172,11 +172,11 @@ async fn ensure_pip_window(app: &AppHandle) -> Result<(), String> {
     }
     let app_clone = app.clone();
     // WebView2 creation must not run inside the UI event loop: it can deadlock that loop,
-    // including the tray and every other Harbor window.
+    // including the tray and every other Havoc Cine window.
     tauri::async_runtime::spawn_blocking(move || -> Result<(), String> {
-        let url = WebviewUrl::App("index.html?harbor-video-pip=1".into());
+        let url = WebviewUrl::App("index.html?havoc-video-pip=1".into());
         let builder = WebviewWindowBuilder::new(&app_clone, PIP_LABEL, url)
-            .title("Harbor")
+            .title("Havoc Cine")
             .inner_size(480.0, 270.0)
             .min_inner_size(240.0, 135.0)
             .resizable(true)
@@ -184,7 +184,7 @@ async fn ensure_pip_window(app: &AppHandle) -> Result<(), String> {
             .skip_taskbar(true)
             .shadow(false)
             .visible(false)
-            // Deliberately unowned. An owned window only floats above Harbor, and this
+            // Deliberately unowned. An owned window only floats above Havoc Cine, and this
             // has to stay above whatever the viewer switches to.
             .always_on_top(true);
         // transparent() needs macos-private-api, so only Windows sets it here. The mac
@@ -311,11 +311,11 @@ pub async fn pip_window_exit(
     }
     let _ = app.emit_to("main", "pip://detached-exited", ());
     // The player owns the video rect, so it re-asserts the geometry it wants.
-    let _ = app.emit_to("main", "harbor:mpv-refresh-geom", ());
+    let _ = app.emit_to("main", "havoc:mpv-refresh-geom", ());
     Ok(())
 }
 
-/// Restore floating playback to Harbor and reveal its existing main window.
+/// Restore floating playback to Havoc Cine and reveal its existing main window.
 #[tauri::command]
 pub async fn pip_window_restore(app: AppHandle, state: tauri::State<'_, PipWindowState>) -> Result<(), String> {
     pip_window_exit(app.clone(), state).await?;

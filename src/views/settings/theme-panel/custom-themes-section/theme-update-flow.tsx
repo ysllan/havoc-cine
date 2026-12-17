@@ -186,7 +186,7 @@ export function ThemeUpdateFlow({
             <div className="grid min-h-0 flex-1 gap-10 lg:grid-cols-[1fr_300px]">
               <div
                 key={step}
-                className="harbor-step min-h-0 overflow-y-auto pe-1 [scrollbar-width:thin]"
+                className="havoc-step min-h-0 overflow-y-auto pe-1 [scrollbar-width:thin]"
               >
                 {step === 0 && (
                   <PickThemeStep themes={localThemes} selected={theme} onSelect={setTheme} />

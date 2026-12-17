@@ -3,7 +3,7 @@ export default {
     "Konto Battle.net zostało zmienione. Zaloguj się ponownie, aby zastąpić importy tego profilu.",
   "games.battlenet.connect": "Zaloguj się",
   "games.battlenet.intro":
-    "Zaloguj się do Battle.net, aby zaimportować gry. To połączenie należy do bieżącego profilu Harbor.",
+    "Zaloguj się do Battle.net, aby zaimportować gry. To połączenie należy do bieżącego profilu Havoc Cine.",
   "games.battlenet.installed": "Pokaż zainstalowane gry",
   "games.battlenet.uninstalled": "Pokaż niezainstalowane gry z konta",
   "games.battlenet.partial":
@@ -39,7 +39,7 @@ export default {
   "games.steamImport.ignoreSaved": "Zapisano ignorowane ID.",
   "games.steamImport.title": "Importuj gry Steam",
   "games.steamImport.note":
-    "Zapisz wpisy gier w tym profilu Harbor. Własność i instalacja są sprawdzane osobno.",
+    "Zapisz wpisy gier w tym profilu Havoc Cine. Własność i instalacja są sprawdzane osobno.",
   "games.steamImport.input": "Identyfikatory aplikacji Steam lub adresy sklepu",
   "games.steamImport.profile": "Wybierz profil Depressurizer",
   "games.steamImport.count": "Wybrano {selected} · Wpisów: {total}",
@@ -81,7 +81,7 @@ export default {
   "games.libraryStatus.onHold": "Wstrzymana",
   "games.libraryStatus.stopped": "Porzucona",
   "games.libraryStatus.note":
-    "Wybór dla tej kopii jest zapisywany w tym profilu Harbor. Czas gry i osiągnięcia nigdy go nie zmieniają.",
+    "Wybór dla tej kopii jest zapisywany w tym profilu Havoc Cine. Czas gry i osiągnięcia nigdy go nie zmieniają.",
 
   "games.unified.playtime": "Czas gry",
   "games.unified.playtime.all": "Dowolny czas gry",
@@ -93,7 +93,7 @@ export default {
   "games.unified.playtime.most": "Najdłuższy zarejestrowany czas",
   "games.unified.playtime.steam": "{time} na Steam",
   "games.unified.playtime.zeroSteam": "Brak czasu gry zarejestrowanego na Steam",
-  "games.unified.playtime.zeroHarbor": "Brak czasu gry zarejestrowanego w HAVOC CINE",
+  "games.unified.playtime.zeroHavoc Cine": "Brak czasu gry zarejestrowanego w HAVOC CINE",
   "games.unified.playtime.unknownHint":
     "Czas gry konta Steam jest niedostępny lub to źródło go nie udostępnia.",
   "games.unified.playtime.note":

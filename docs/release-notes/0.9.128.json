@@ -1,7 +1,7 @@
 {
   "notes": {
     "0.9.128": {
-      "title": "Harbor Beta 0.9.128",
+      "title": "Havoc Cine Beta 0.9.128",
       "intro": "The biggest beta yet: a full Sports section, a complete DJ deck, a much larger Music experience, a rebuilt Manga library with a phone remote, and a curated film canon running through discovery and detail pages, alongside a deep pass on speed, caching and reliability.",
       "sections": [
         {
@@ -40,7 +40,7 @@
             "Added Listen Together so a mix can be followed live between windows.",
             "Added a Hatsune Miku visualizer that dances, changes expression and reacts to rhythm and tempo.",
             "Added an animated GIF visualizer with its own decoder and settings.",
-            "Added virtual audio cable output with PulseAudio, PipeWire and CoreAudio backends for broadcasting Harbor audio.",
+            "Added virtual audio cable output with PulseAudio, PipeWire and CoreAudio backends for broadcasting Havoc Cine audio.",
             "Added artist pages with galleries, rarities, linked biographies, related artists and a performance spotlight.",
             "Added genre browsing with per-genre catalogs, scenes, insights, videos and a full set of genre artwork.",
             "Added record label pages with label metadata and roster.",

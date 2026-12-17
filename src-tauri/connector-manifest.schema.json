@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://harbor.app/schemas/music-connector-manifest.json",
-  "title": "Harbor Music Connector Manifest",
+  "$id": "https://havoc.app/schemas/music-connector-manifest.json",
+  "title": "Havoc Cine Music Connector Manifest",
   "type": "object",
   "additionalProperties": false,
   "required": ["id", "name", "version", "permissions", "entry"],

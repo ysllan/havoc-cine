@@ -36,16 +36,16 @@ export function RendererSheet({
   const target = snapshot.target;
   const localActive = target.kind === "local";
   const localName =
-    hostLabel(target.kind === "local" ? target.label : undefined) ?? t("This Harbor");
+    hostLabel(target.kind === "local" ? target.label : undefined) ?? t("This Havoc Cine");
 
   return (
     <div
-      className={`fixed inset-0 z-[70] flex flex-col justify-end bg-black/60 backdrop-blur-sm ${leaving ? "harbor-sheet-scrim-out" : "animate-fade-in"}`}
+      className={`fixed inset-0 z-[70] flex flex-col justify-end bg-black/60 backdrop-blur-sm ${leaving ? "havoc-sheet-scrim-out" : "animate-fade-in"}`}
       onClick={onClose}
     >
       <style>{SHEET_EXIT_CSS}</style>
       <div
-        className={`rounded-t-2xl border-t border-edge-soft/60 bg-elevated ${leaving ? "harbor-sheet-panel-out" : "animate-in slide-in-from-bottom-4 duration-300"}`}
+        className={`rounded-t-2xl border-t border-edge-soft/60 bg-elevated ${leaving ? "havoc-sheet-panel-out" : "animate-in slide-in-from-bottom-4 duration-300"}`}
         style={{ paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 22px)" }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -57,10 +57,10 @@ export function RendererSheet({
           )}
         </div>
         <div className="flex flex-col px-2 pb-2">
-          <SectionLabel>Harbor</SectionLabel>
+          <SectionLabel>Havoc Cine</SectionLabel>
           <DeviceRow
             name={localName}
-            badge={`Harbor ${hostVersion}`}
+            badge={`Havoc Cine ${hostVersion}`}
             icon={<MonitorSmartphone size={20} strokeWidth={2} />}
             active={localActive}
             onSelect={() => {

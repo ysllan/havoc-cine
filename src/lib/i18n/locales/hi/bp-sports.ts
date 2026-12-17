@@ -15,7 +15,7 @@ const bpSports: Record<string, string> = {
   "Following {name}": "{name} को फ़ॉलो कर रहे हैं",
   "Game finished": "मैच समाप्त",
   "Grand Prix weekend": "Grand Prix सप्ताहांत",
-  "Harbor couldn't reach the sports servers. Check the connection and open the event again.":
+  "Havoc Cine couldn't reach the sports servers. Check the connection and open the event again.":
     "HAVOC CINE खेल सर्वर तक नहीं पहुँच सका। कनेक्शन जाँचें और इवेंट को फिर से खोलें।",
   "Hide bench": "बेंच छिपाएँ",
   "Hot right now": "अभी सबसे चर्चित",
@@ -37,7 +37,7 @@ const bpSports: Record<string, string> = {
     "अभी तक किसी भी इंस्टॉल किए गए ऐडऑन में खेलों का कैटलॉग नहीं है।",
   "No matching addon listing yet. Browse every addon channel to look for the broadcast.":
     "अभी कोई मिलती-जुलती ऐडऑन लिस्टिंग नहीं है। प्रसारण ढूँढने के लिए सभी ऐडऑन चैनल देखें।",
-  "No playlists yet. Add one in Live TV and Harbor will match its channels to fixtures.":
+  "No playlists yet. Add one in Live TV and Havoc Cine will match its channels to fixtures.":
     "अभी कोई प्लेलिस्ट नहीं है। लाइव TV में एक जोड़ें और HAVOC CINE उसके चैनलों को मैचों से जोड़ देगा।",
   "No venue page published": "मैदान का कोई पेज प्रकाशित नहीं है",
   "None of your channels match this fixture. Search your channels and pin the one that carries it.":

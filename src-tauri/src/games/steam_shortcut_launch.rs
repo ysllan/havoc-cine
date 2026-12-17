@@ -5,7 +5,7 @@ use sha2::{Digest, Sha256};
 use std::path::Path;
 
 type Result<T> = std::result::Result<T, &'static str>;
-const ID_PREFIX: [u8; 8] = *b"HarborSS";
+const ID_PREFIX: [u8; 8] = *b"HavocSS1";
 
 #[derive(Clone, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -141,7 +141,7 @@ fn arguments(raw: &str) -> Result<Vec<String>> {
                 UI::Shell::CommandLineToArgvW,
             },
         };
-        let line: Vec<u16> = format!("harbor.exe {raw}")
+        let line: Vec<u16> = format!("havoc.exe {raw}")
             .encode_utf16()
             .chain(Some(0))
             .collect();

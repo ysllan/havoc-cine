@@ -1,4 +1,4 @@
-import harborDiscord from "@/assets/harbor-discord.svg";
+import havocDiscord from "@/assets/havoc-discord.svg";
 import { useSettings } from "@/lib/settings";
 import { useT } from "@/lib/i18n";
 import { ROW_DESC, Section, ToggleRow } from "../shared";
@@ -21,7 +21,7 @@ export function PrivacyTab() {
       {isTauri && (
         <Section
           title={t("Discord Rich Presence")}
-          subtitle={t("Control what appears on your Discord profile while you use Harbor.")}
+          subtitle={t("Control what appears on your Discord profile while you use Havoc Cine.")}
         >
           <DiscordPresenceRow />
         </Section>
@@ -43,7 +43,7 @@ function DiscordPresenceRow() {
         )}
         leading={
           <img
-            src={harborDiscord}
+            src={havocDiscord}
             alt=""
             draggable={false}
             className="h-5 w-5 shrink-0 object-contain"
@@ -68,7 +68,7 @@ function DiscordPresenceRow() {
           />
           <ToggleRow
             label={t("Show while browsing")}
-            sub={t("Display 'Browsing Harbor' when nothing is playing.")}
+            sub={t("Display 'Browsing Havoc Cine' when nothing is playing.")}
             value={settings.discordShowWhenBrowsing}
             onChange={(discordShowWhenBrowsing) => update({ discordShowWhenBrowsing })}
           />
@@ -91,7 +91,7 @@ function DiscordPresenceRow() {
           <ToggleRow
             label={t("Show what you are listening to")}
             sub={t(
-              "Share the track, artist and album art while music plays, with a Listen in Harbor button.",
+              "Share the track, artist and album art while music plays, with a Listen in Havoc Cine button.",
             )}
             value={settings.discordMusicPresence}
             onChange={(discordMusicPresence) => update({ discordMusicPresence })}

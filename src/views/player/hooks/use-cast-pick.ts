@@ -279,7 +279,7 @@ export function useCastPick(params: {
         setCastErrorInfo({
           title: t("Install ffmpeg"),
           message: t(
-            "{deviceLabel} can't decode this stream natively ({reasons}). Harbor uses ffmpeg to convert it into a format your TV understands.",
+            "{deviceLabel} can't decode this stream natively ({reasons}). Havoc Cine uses ffmpeg to convert it into a format your TV understands.",
             {
               deviceLabel: resolved.caps.label,
               reasons: formatCastReasons(resolved.reasons),
@@ -287,7 +287,7 @@ export function useCastPick(params: {
           ),
           steps: [
             localizedFfmpegInstallStep(),
-            t("Restart Harbor after the install completes."),
+            t("Restart Havoc Cine after the install completes."),
             t("Open the cast menu and try this device again."),
           ],
           deviceName: device.name,
@@ -329,7 +329,7 @@ export function useCastPick(params: {
         : media.audioTrackOrdinal;
       const burnSub = media.subtitle;
       const forceTranscode = castNeedsConversion(resolved.kind, isLiveIptv, media, picture);
-      // Any conversion (burning in subtitles, audio work, or one Harbor starts itself) keeps to
+      // Any conversion (burning in subtitles, audio work, or one Havoc Cine starts itself) keeps to
       // the receiver's resolution and bit rate, and changes no codec it plays; live TV gets the
       // safe 1080p H.264 profile.
       const profile = castProfile(resolved, isLiveIptv);

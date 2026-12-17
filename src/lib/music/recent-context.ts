@@ -7,7 +7,7 @@ import type { MusicTrack } from "./types";
 
 export type MusicTrackIdentity = Pick<MusicTrack, "id" | "connectorId" | "title" | "artist">;
 
-const KEY = "harbor.music.recent-contexts.v1";
+const KEY = "havoc.music.recent-contexts.v1";
 const CONTEXT_LIMIT = 200;
 const LINK_LIMIT = 8000;
 const LINKS_PER_CONTEXT = 120;

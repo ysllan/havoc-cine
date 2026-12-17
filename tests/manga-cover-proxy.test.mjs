@@ -32,7 +32,7 @@ async function withCoverProxy(
     "@tauri-apps/api/core": {
       invoke: async (name, { args }) => {
         if (name === "cached_thumb_path") return null;
-        assert.equal(name, "harbor_fetch");
+        assert.equal(name, "havoc_fetch");
         calls.push(args);
         const result = responses.shift();
         if (result instanceof Error) throw result;

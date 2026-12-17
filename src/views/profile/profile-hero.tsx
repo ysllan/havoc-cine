@@ -53,7 +53,7 @@ import {
 } from "./profile-bits";
 import { StatusBubble } from "./status-bubble";
 import type { ProfileSummary } from "./profile-types";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 
 type HeroBadge = { id: string; name: string; iconUrl?: string };
 
@@ -109,7 +109,7 @@ export function ProfileHero({
     .filter((b) => b.iconUrl)
     .slice(0, 6);
   const [sharing, setSharing] = useState(false);
-  const shareUrl = `${HARBOR_API_BASE}/u/${p.customUrl || p.handle}`;
+  const shareUrl = `${HAVOC_API_BASE}/u/${p.customUrl || p.handle}`;
   const myStatus = useMyPresence();
   const meta = PRESENCE_META[myStatus];
   const dotClass = p.isOwner ? meta.dot : p.online ? "bg-success" : "bg-ink-subtle";
@@ -281,7 +281,7 @@ export function ProfileHero({
               linkLabel: t("Profile link"),
               url: shareUrl,
               cardUrl: `${shareUrl}/card.png`,
-              text: t("{name} on Harbor", { name: p.alias }),
+              text: t("{name} on Havoc Cine", { name: p.alias }),
               name: p.alias,
             }}
             onClose={() => setSharing(false)}

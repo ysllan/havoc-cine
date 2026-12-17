@@ -39,7 +39,7 @@ export function YouTubeMusicAccount({
     void connectSource("youtube")
       .then(() => {
         onRefresh();
-        window.dispatchEvent(new Event("harbor:music-library-changed"));
+        window.dispatchEvent(new Event("havoc:music-library-changed"));
       })
       .catch((reason) => setFailure(errorText(reason)))
       .finally(() => setBusy(null));
@@ -49,7 +49,7 @@ export function YouTubeMusicAccount({
     setBusy("signout");
     setFailure(null);
     void disconnectSource("youtube")
-      .then(() => window.dispatchEvent(new Event("harbor:music-library-changed")))
+      .then(() => window.dispatchEvent(new Event("havoc:music-library-changed")))
       .catch((reason) => setFailure(errorText(reason)))
       .finally(() => {
         setBusy(null);

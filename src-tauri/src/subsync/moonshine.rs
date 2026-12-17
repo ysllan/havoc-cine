@@ -1,5 +1,5 @@
 //! Optional Moonshine speech recognition testing backend.
-//! Native inference runs in a child Python process, never inside Harbor/mpv.
+//! Native inference runs in a child Python process, never inside Havoc Cine/mpv.
 //! The app-private runtime is installed on explicit user request only.
 
 use serde::{Deserialize, Serialize};
@@ -10,7 +10,7 @@ use tauri::Manager;
 use tokio::process::Command;
 
 const VERSION: &str = "0.1.6";
-const RESULT_PREFIX: &str = "HARBOR_MOONSHINE_RESULT=";
+const RESULT_PREFIX: &str = "HAVOC_MOONSHINE_RESULT=";
 const SUPPORTED_LANGUAGES: &[&str] = &["en", "ar", "de", "es", "ja", "zh", "tl", "vi"];
 
 #[derive(Serialize, Deserialize)]

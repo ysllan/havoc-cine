@@ -8,7 +8,7 @@ let connection: Promise<IDBDatabase> | undefined;
 export function sourceDatabase() {
   if (!connection)
     connection = new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open("harbor-game-sources", 2);
+      const request = indexedDB.open("havoc-game-sources", 2);
       request.onupgradeneeded = () => {
         if (!request.result.objectStoreNames.contains("profiles"))
           request.result.createObjectStore("profiles");

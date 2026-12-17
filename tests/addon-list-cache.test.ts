@@ -82,7 +82,7 @@ test("an addon change or a write makes the next read fetch again", async () => {
   const api = mockStremioApi();
   try {
     await addons.cachedUserAddons("key");
-    events.dispatchEvent(new Event("harbor:addons-changed"));
+    events.dispatchEvent(new Event("havoc:addons-changed"));
     await addons.cachedUserAddons("key");
     assert.equal(reads(api.calls), 2);
 
@@ -139,7 +139,7 @@ test("the Big Picture addon row follows the shared cache invalidation", async ()
     await bpEntries.loadCloudAddons("key");
     await bpEntries.loadCloudAddons("key");
     assert.equal(reads(api.calls), 1);
-    events.dispatchEvent(new Event("harbor:addons-changed"));
+    events.dispatchEvent(new Event("havoc:addons-changed"));
     await bpEntries.loadCloudAddons("key");
     assert.equal(reads(api.calls), 2);
   } finally {
@@ -328,7 +328,7 @@ test("background refreshes of stale rows run at most six at a time", () =>
 
 test("a queued catalog refresh sends the language its cache key was built with", () =>
   withClock(10_000_000, async (advance) => {
-    store.set("harbor.settings", JSON.stringify({ region: "US", tmdbLanguage: "en" }));
+    store.set("havoc.settings", JSON.stringify({ region: "US", tmdbLanguage: "en" }));
     const original = globalThis.fetch;
     const languages: (string | null)[] = [];
     globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -360,7 +360,7 @@ test("a queued catalog refresh sends the language its cache key was built with",
         );
       for (const key of blockers) await catalogCache.cachedCatalogRow(key, hang);
       await addons.fetchCatalogRow(addon, cat);
-      store.set("harbor.settings", JSON.stringify({ region: "FR", tmdbLanguage: "fr" }));
+      store.set("havoc.settings", JSON.stringify({ region: "FR", tmdbLanguage: "fr" }));
       while (gates.length > 0) {
         gates.shift()?.();
         await new Promise((r) => setTimeout(r, 0));
@@ -369,7 +369,7 @@ test("a queued catalog refresh sends the language its cache key was built with",
       assert.deepEqual(languages, ["en-US,en;q=0.8", "en-US,en;q=0.8"]);
     } finally {
       globalThis.fetch = original;
-      store.delete("harbor.settings");
+      store.delete("havoc.settings");
     }
   }));
 
@@ -427,7 +427,7 @@ test("an addon change marks cached catalog rows stale and drops loads that were 
     const slow = () => new Promise<{ value: string; ok: boolean }>((resolve) => (finish = resolve));
     const pending = catalogCache.cachedCatalogRow("changed-pending", slow);
 
-    events.dispatchEvent(new Event("harbor:addons-changed"));
+    events.dispatchEvent(new Event("havoc:addons-changed"));
     // The old row still paints at once, and a background refresh replaces it.
     assert.equal((await catalogCache.cachedCatalogRow("changed", load)).value, "v1");
     await new Promise((r) => setTimeout(r, 0));
@@ -442,7 +442,7 @@ test("an addon change marks cached catalog rows stale and drops loads that were 
   }));
 
 test("an empty settings mirror still sends the default catalog language", async () => {
-  store.set("harbor.settings", "");
+  store.set("havoc.settings", "");
   const original = globalThis.fetch;
   const languages: (string | null)[] = [];
   globalThis.fetch = (async (_input: RequestInfo | URL, init?: RequestInit) => {
@@ -458,7 +458,7 @@ test("an empty settings mirror still sends the default catalog language", async 
     assert.deepEqual(languages, ["en-US,en;q=0.8"]);
   } finally {
     globalThis.fetch = original;
-    store.delete("harbor.settings");
+    store.delete("havoc.settings");
   }
 });
 
@@ -485,26 +485,26 @@ test("a catalog response whose body stalls fails the row at the deadline", async
 });
 
 test("settings flags follow every change to the stored settings", () => {
-  store.delete("harbor.settings");
+  store.delete("havoc.settings");
   assert.equal(policy.addonOnlyMetadata(), false);
   assert.equal(policy.useTmdbTopMatch(), true);
-  store.set("harbor.settings", JSON.stringify({ addonOnlyMetadata: true }));
+  store.set("havoc.settings", JSON.stringify({ addonOnlyMetadata: true }));
   assert.equal(policy.addonOnlyMetadata(), true);
   store.set(
-    "harbor.settings",
+    "havoc.settings",
     JSON.stringify({ addonOnlyMetadata: false, searchTmdbTopMatch: false }),
   );
   assert.equal(policy.addonOnlyMetadata(), false);
   assert.equal(policy.useTmdbTopMatch(), false);
-  store.set("harbor.settings", "{not json");
+  store.set("havoc.settings", "{not json");
   assert.equal(policy.addonOnlyMetadata(), false);
   assert.equal(policy.useTmdbTopMatch(), true);
-  store.set("harbor.settings", "null");
+  store.set("havoc.settings", "null");
   assert.equal(policy.addonOnlyMetadata(), false);
   // An empty or unparseable mirror reads as absent instead of throwing.
-  store.set("harbor.settings", "");
+  store.set("havoc.settings", "");
   assert.equal(policy.readSettingsMirror(), null);
-  store.set("harbor.settings", "{not json");
+  store.set("havoc.settings", "{not json");
   assert.equal(policy.readSettingsMirror(), null);
-  store.delete("harbor.settings");
+  store.delete("havoc.settings");
 });

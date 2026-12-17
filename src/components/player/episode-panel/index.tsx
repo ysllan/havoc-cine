@@ -11,7 +11,7 @@ import {
   X,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { HarborLoader } from "@/components/harbor-loader";
+import { HavocLoader } from "@/components/havoc-loader";
 import type { Meta } from "@/lib/cinemeta";
 import { useDebridClients } from "@/lib/debrid/registry";
 import { invalidatePreparedDebridLink } from "@/lib/debrid/playback-preparation";
@@ -566,7 +566,7 @@ export function EpisodePanel({
       >
         {resolvingFor && (
           <div className="pointer-events-auto absolute inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-black/82 backdrop-blur-md animate-in fade-in duration-150">
-            <HarborLoader
+            <HavocLoader
               size="md"
               caption={t(resolvingIntent === "download" ? "Preparing download" : "Connecting")}
             />
@@ -772,7 +772,7 @@ export function EpisodePanel({
                     <div className={followQueue ? "mt-3" : undefined}>
                       {meta.type === "series" && loading && episodes.length === 0 && (
                         <div className="flex items-center justify-center py-16">
-                          <HarborLoader size="sm" />
+                          <HavocLoader size="sm" />
                         </div>
                       )}
                       {meta.type === "series" && !loading && episodes.length === 0 && (
@@ -897,7 +897,7 @@ export function EpisodePanel({
           title={preDownloadToast.label}
           aria-label={preDownloadToast.label}
           style={{ animationDuration: `${preDownloadToastDurationMs(preDownloadToast.kind)}ms` }}
-          className={`harbor-pre-download-toast pointer-events-none absolute top-1/2 z-[60] flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border bg-canvas/95 shadow-lg backdrop-blur-lg ${
+          className={`havoc-pre-download-toast pointer-events-none absolute top-1/2 z-[60] flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border bg-canvas/95 shadow-lg backdrop-blur-lg ${
             preDownloadToast.kind === "enabled" || preDownloadToast.kind === "completed"
               ? "border-emerald-400/35 text-emerald-400"
               : preDownloadToast.kind === "downloading"

@@ -20,7 +20,7 @@ const source = liveChannelSource({
   catchupSource: null,
   durationSec: null,
   attrs: {
-    "vlcopt-user-agent": "HarborQA",
+    "vlcopt-user-agent": "HavocQA",
     "vlcopt-referrer": "https://example.com/",
   },
 });
@@ -39,7 +39,7 @@ test("channel changes replace stacked playback while preserving the match undern
 test("Live TV source settings survive docking; changes in channel, headers or retry trigger loading", () => {
   assert.equal(source.notWebReady, true);
   assert.equal(source.isLive, true);
-  assert.equal(source.headers?.["User-Agent"], "HarborQA");
+  assert.equal(source.headers?.["User-Agent"], "HavocQA");
   const key = (src: PlayerSrc) => playerLoadIdentity(src, src.url);
   assert.equal(key(source), key({ ...source, sportsDocked: true }));
   assert.notEqual(key(source), key({ ...source, meta: { ...source.meta, id: "iptv:other" } }));

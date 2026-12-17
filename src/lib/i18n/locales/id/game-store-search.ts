@@ -1,7 +1,7 @@
 export default {
   "Search shortcuts": "Pintasan pencarian",
   "Steam search shortcut": "Pintasan pencarian Steam",
-  "Type “st ” or “st:” to search the Steam store. Turn off to use normal Harbor search for these queries.":
+  "Type “st ” or “st:” to search the Steam store. Turn off to use normal Havoc Cine search for these queries.":
     "Ketik “st ” atau “st:” untuk mencari di toko Steam. Nonaktifkan untuk menggunakan pencarian HAVOC CINE biasa untuk kueri ini.",
   "games.storeSearch.title": "Toko Steam",
   "games.storeSearch.hint": "Gunakan “st ” dalam pencarian HAVOC CINE untuk mencari langsung di Steam.",

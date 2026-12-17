@@ -471,7 +471,7 @@ function LibraryTrack({
               close();
             } else if (event.key === "Tab") close();
           }}
-          className="music-library-track-menu harbor-float rounded-md bg-elevated p-1 ring-1 ring-edge-soft"
+          className="music-library-track-menu havoc-float rounded-md bg-elevated p-1 ring-1 ring-edge-soft"
         >
           {actions.map((action, actionIndex) => (
             <button
@@ -696,7 +696,7 @@ export function PlaylistHeader({
             role="menu"
             aria-label={t("music.playlist.likeThisAsk")}
             ref={likeMenu}
-            className="music-like-this-ask harbor-float"
+            className="music-like-this-ask havoc-float"
             onKeyDown={(event) => {
               const buttons = [
                 ...(likeMenu.current?.querySelectorAll<HTMLButtonElement>("button") ?? []),

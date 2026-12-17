@@ -81,7 +81,7 @@ export function HdrOverlayApp() {
     <OverlayErrorBoundary>
       <CompanionProfilesProvider>
         <AuthProvider>
-          <SettingsProvider preserveStoredHarborCursor>
+          <SettingsProvider preserveStoredHavocCursor>
             <PlayerNavigationProvider value={navigation}>
               <HdrOverlayChrome />
             </PlayerNavigationProvider>
@@ -164,7 +164,7 @@ function HdrOverlayChrome() {
     if (!payload?.stageId) return;
     // This effect runs after the actual shell commits. Hidden WebViews may not
     // receive animation frames, so rAF must not gate the first ready signal.
-    document.getElementById("harbor-boot")?.remove();
+    document.getElementById("havoc-boot")?.remove();
     const root = document.getElementById("root");
     if (root) {
       root.removeAttribute("data-startup-hidden");

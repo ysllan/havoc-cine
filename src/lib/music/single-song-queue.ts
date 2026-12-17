@@ -94,6 +94,6 @@ export async function singleSongRecommendations(seed: MusicTrack): Promise<Music
         return [];
     }
   }
-  // Other providers use Harbor's existing multi-source similarity ranking.
+  // Other providers use Havoc Cine's existing multi-source similarity ranking.
   return (await import("./radio")).loadSimilarTracks(seed);
 }

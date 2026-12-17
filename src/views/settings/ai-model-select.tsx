@@ -69,7 +69,7 @@ export function AiModelSelect({
 
   return (
     <div className="flex items-center gap-2.5">
-      <span className="harbor-settings-label shrink-0">{t("Model")}</span>
+      <span className="havoc-settings-label shrink-0">{t("Model")}</span>
       <div className="relative min-w-0 flex-1">
         <button
           ref={ref}
@@ -107,7 +107,7 @@ export function AiModelSelect({
             ref={enterMenu}
             role="listbox"
             onKeyDown={onMenuKeyDown}
-            className="flex max-h-[320px] flex-col overflow-y-auto rounded-md bg-elevated py-1.5 harbor-float"
+            className="flex max-h-[320px] flex-col overflow-y-auto rounded-md bg-elevated py-1.5 havoc-float"
           >
             {models.map((m) => {
               const sel = m.id === value;

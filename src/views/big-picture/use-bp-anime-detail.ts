@@ -1,5 +1,5 @@
 import { isUpcomingDate } from "@/lib/dates";
-import { useHarborEpisodeRatings } from "@/views/detail/use-episode-imdb-ratings";
+import { useHavocEpisodeRatings } from "@/views/detail/use-episode-imdb-ratings";
 import { withEpisodeImdbRatings } from "@/lib/providers/anime-episode-enrich";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Meta } from "@/lib/cinemeta";
@@ -283,7 +283,7 @@ export function useBpAnimeDetail(meta: Meta | null, opts?: BpAnimeDetailOptions)
     orderOn && !tvdb.active,
   );
 
-  const ratings = useHarborEpisodeRatings(isAnime ? imdbId : null);
+  const ratings = useHavocEpisodeRatings(isAnime ? imdbId : null);
   const unratedVisible = tvdb.panel
     ? tvdb.panel.visibleEpisodes
     : (order?.visibleEpisodes ?? episodes);

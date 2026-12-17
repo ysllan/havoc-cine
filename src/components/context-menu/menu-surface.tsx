@@ -90,7 +90,7 @@ export function selectMenuFocusTarget<T>(
 export function menuItems(panel: HTMLElement): HTMLElement[] {
   return Array.from(
     panel.querySelectorAll<HTMLElement>("[role^='menuitem']:not(:disabled), [data-context-search]"),
-  ).filter((item) => item.closest("[data-harbor-menu-panel]") === panel);
+  ).filter((item) => item.closest("[data-havoc-menu-panel]") === panel);
 }
 
 export function useMenuFocus(ref: RefObject<HTMLElement | null>, enabled = true, autofocus = true) {
@@ -103,7 +103,7 @@ export function useMenuFocus(ref: RefObject<HTMLElement | null>, enabled = true,
     let focused: HTMLElement | null = null;
     const remember = (event: FocusEvent) => {
       if (!(event.target instanceof HTMLElement)) return;
-      if (event.target.closest("[data-harbor-menu-panel]") !== panel) return;
+      if (event.target.closest("[data-havoc-menu-panel]") !== panel) return;
       focused = event.target;
       previous = menuItems(panel);
     };
@@ -254,9 +254,9 @@ export function MenuSurface({
 
   useEffect(() => {
     const outside = (event: PointerEvent) => {
-      if (!(event.target instanceof Element) || event.target.closest("[data-harbor-context-layer]"))
+      if (!(event.target instanceof Element) || event.target.closest("[data-havoc-context-layer]"))
         return;
-      if (event.target.closest("[data-harbor-modal]")) {
+      if (event.target.closest("[data-havoc-modal]")) {
         // A modal owns this gesture. Dismiss the menu without consuming the
         // click, otherwise the first press on a dialog button is lost.
         close.current(false);
@@ -272,11 +272,11 @@ export function MenuSurface({
     };
     const keydown = (event: KeyboardEvent) => {
       // A global modal owns keyboard focus while it is open, including Escape.
-      if (document.querySelector("[data-harbor-modal]")) return;
+      if (document.querySelector("[data-havoc-modal]")) return;
       const active = document.activeElement;
       const panel =
         active instanceof Element
-          ? active.closest<HTMLElement>("[data-harbor-menu-panel]")
+          ? active.closest<HTMLElement>("[data-havoc-menu-panel]")
           : ref.current;
       if (
         active instanceof Element &&
@@ -350,7 +350,7 @@ export function MenuSurface({
         if (next) focusMenuCommand(next);
         return;
       }
-      // Harbor's gamepad adapter dispatches at window rather than the focused
+      // Havoc Cine's gamepad adapter dispatches at window rather than the focused
       // control. Re-target these keys so submenu and activation behavior match.
       if (
         event.target === window &&
@@ -404,8 +404,8 @@ export function MenuSurface({
       tabIndex={-1}
       aria-label={label}
       aria-busy={busy || undefined}
-      data-harbor-context-layer
-      data-harbor-menu-panel
+      data-havoc-context-layer
+      data-havoc-menu-panel
       data-menu-phase={phase}
       data-menu-presentation={popout ? "popout" : undefined}
       data-menu-positioned={reveal != null || undefined}

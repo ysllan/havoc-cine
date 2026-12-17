@@ -11,7 +11,7 @@ struct Fixture {
 impl Fixture {
     fn build(name: &str) -> Self {
         let mut f = Self::new();
-        let catalog = PathBuf::from(std::env::var("HARBOR_SIMS_CC_FIXTURES").unwrap());
+        let catalog = PathBuf::from(std::env::var("HAVOC_SIMS_CC_FIXTURES").unwrap());
         let archive = catalog.join(match name {
             "starter" => "../base-game-starter.zip",
             "bedroom" => "pixelfro-bedroom.zip",
@@ -38,13 +38,13 @@ impl Fixture {
     }
     fn new() -> Self {
         let parent = PathBuf::from(
-            std::env::var("HARBOR_SIMS_PROOF_ROOT").expect("Owned proof root is required"),
+            std::env::var("HAVOC_SIMS_PROOF_ROOT").expect("Owned proof root is required"),
         );
         fs::create_dir_all(&parent).unwrap();
         let root = parent
             .canonicalize()
             .unwrap()
-            .join(format!("harbor-sims-cc-{}", uuid::Uuid::new_v4()));
+            .join(format!("havoc-sims-cc-{}", uuid::Uuid::new_v4()));
         fs::create_dir_all(root.join("Mods")).unwrap();
         fs::create_dir(root.join("saves")).unwrap();
         fs::write(root.join("GameVersion.txt"), "1.120.123.1020").unwrap();
@@ -59,7 +59,7 @@ impl Fixture {
         )
         .unwrap();
         let catalog = PathBuf::from(
-            std::env::var("HARBOR_SIMS_CC_FIXTURES")
+            std::env::var("HAVOC_SIMS_CC_FIXTURES")
                 .expect("Original public creator archives required"),
         );
         let imported = store::tray::format::unpack_zip_checked(
@@ -226,7 +226,7 @@ fn original_lots_and_room_reach_the_fresh_managed_creation_scan() {
 #[ignore = "requires original creator archives and owned proof folder"]
 fn lot_wall_and_floor_references_require_exact_groups_and_remain_incomplete() {
     let f = Fixture::build("bedroom");
-    let root = PathBuf::from(std::env::var("HARBOR_SIMS_CC_FIXTURES").unwrap())
+    let root = PathBuf::from(std::env::var("HAVOC_SIMS_CC_FIXTURES").unwrap())
         .join("architecture-proof/bedroom");
     let lot = build::read(
         &fs::read(root.join("content.bin")).unwrap(),
@@ -269,7 +269,7 @@ fn lot_wall_and_floor_references_require_exact_groups_and_remain_incomplete() {
 #[ignore = "requires original creator archives and owned proof folder"]
 fn room_groups_filter_false_matches_and_overrides_without_losing_deleted_records() {
     let f = Fixture::build("kitchen");
-    let fixture = PathBuf::from(std::env::var("HARBOR_SIMS_LOT_FIXTURES").unwrap()).join("kitchen");
+    let fixture = PathBuf::from(std::env::var("HAVOC_SIMS_LOT_FIXTURES").unwrap()).join("kitchen");
     let room = build::read(
         &fs::read(fixture.join("content.bin")).unwrap(),
         &fs::read(fixture.join("metadata.bin")).unwrap(),

@@ -3,5 +3,5 @@
 set -e
 R=$(cd "$(dirname "$0")/.." && pwd)
 "$JAVA_HOME/bin/javac" -nowarn -cp "$(cygpath -w "$R/libs/gson-2.11.0.jar")" \
-  -d "$(cygpath -w "$R/tools/verifier")" "$(cygpath -w "$R/tools/verifier/harbor/Contract.java")"
+  -d "$(cygpath -w "$R/tools/verifier")" "$(cygpath -w "$R/tools/verifier/havoc/Contract.java")"
 echo "VERIFIER ok"

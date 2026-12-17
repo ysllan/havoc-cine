@@ -67,7 +67,7 @@ function ChapterContextButton({
 }
 
 type ChapterView = "grid" | "list";
-const VIEW_KEY = "harbor.manga.chapterview";
+const VIEW_KEY = "havoc.manga.chapterview";
 const PAGE_SIZE = 200;
 const VIRTUALIZE_AT = 200;
 
@@ -244,8 +244,8 @@ function ownSourceId(mangaId?: string): string {
   return active === "all" ? "" : active;
 }
 
-const CHAPTER_SOURCE_KEY = "harbor.manga.chaptersource.v1.";
-const CHAPTER_SCAN_KEY = "harbor.manga.chapterscan.v1.";
+const CHAPTER_SOURCE_KEY = "havoc.manga.chaptersource.v1.";
+const CHAPTER_SCAN_KEY = "havoc.manga.chapterscan.v1.";
 
 function readStored(key: string): string | null {
   try {

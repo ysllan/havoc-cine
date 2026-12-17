@@ -22,7 +22,7 @@ export default {
     "No se pudieron buscar partidas. Actualiza la lista o elige un archivo.",
   "games.pokemon.noDetectedSaves":
     "Aún no se encontró ninguna partida. Guarda dentro del juego o elige un archivo de tu emulador.",
-  "games.pokemon.saveOrigin.harbor": "Guardada en HAVOC CINE",
+  "games.pokemon.saveOrigin.havoc": "Guardada en HAVOC CINE",
   "games.pokemon.saveOrigin.adjacent": "Junto a tu ROM",
   "games.pokemon.error.pokemon_hack_export":
     "La exportación al banco de este ROM hack aún no está lista: todavía no se pueden conservar sus datos Pokémon adicionales. Puedes seguir consultando y editando esta partida.",
@@ -95,7 +95,7 @@ export default {
   "games.pokemon.openSave": "Abrir partida guardada",
   "games.pokemon.importPokemon": "Importar archivo Pokémon",
   "games.pokemon.engineMissing":
-    "El motor Pokémon aún no está instalado en esta versión de Harbor.",
+    "El motor Pokémon aún no está instalado en esta versión de Havoc Cine.",
   "games.pokemon.bankError": "No se pudo completar la acción.",
   "games.pokemon.bankBrowse": "Explorar tus Pokémon",
   "games.pokemon.gameSave": "Partida guardada",
@@ -149,14 +149,14 @@ export default {
   "games.pokemon.training": "Valores individuales y puntos de esfuerzo",
   "games.pokemon.previewEdits": "Revisar cambios",
   "games.pokemon.error.pokemon_engine_missing":
-    "El motor Pokémon aún no está instalado en esta versión de Harbor.",
+    "El motor Pokémon aún no está instalado en esta versión de Havoc Cine.",
   "games.pokemon.error.pokemon_engine_start": "No se pudo iniciar el motor Pokémon.",
   "games.pokemon.error.pokemon_engine_timeout":
     "El motor tardó demasiado. Tu partida no ha cambiado.",
   "games.pokemon.error.pokemon_read": "No se pudo leer el archivo seleccionado.",
   "games.pokemon.error.pokemon_file": "Elige un archivo de partida o Pokémon compatible.",
   "games.pokemon.error.pokemon_save_changed":
-    "La partida cambió fuera de Harbor. Vuelve a abrirla antes de continuar.",
+    "La partida cambió fuera de Havoc Cine. Vuelve a abrirla antes de continuar.",
   "games.pokemon.error.pokemon_review_changed":
     "Esta revisión ya no está actualizada. Revisa los cambios de nuevo.",
   "games.pokemon.error.pokemon_write":

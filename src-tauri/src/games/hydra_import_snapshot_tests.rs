@@ -1,6 +1,6 @@
 use super::*;
 fn folder() -> PathBuf {
-    let root = std::env::var_os("HARBOR_GAME_TEST_ROOT")
+    let root = std::env::var_os("HAVOC_GAME_TEST_ROOT")
         .map(PathBuf::from)
         .unwrap_or_else(std::env::temp_dir)
         .join(format!("hydra-snapshot-{}", uuid::Uuid::new_v4()));

@@ -12,7 +12,7 @@ export default {
   "games.playtime.note":
     "Ajoutez du temps joué ailleurs ou corrigez votre total. HAVOC CINE conserve les sessions enregistrées et ajoute les sessions futures à ce total.",
   "games.playtime.localNote":
-    "S’applique à cette copie locale dans votre profil Harbor. Steam et les autres comptes restent inchangés.",
+    "S’applique à cette copie locale dans votre profil Havoc Cine. Steam et les autres comptes restent inchangés.",
   "games.playtime.running": "Fermez ce jeu avant d’ajuster son temps de jeu.",
   "games.playtime.save": "Enregistrer le temps de jeu",
   "games.playtime.finishEdit":

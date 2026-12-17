@@ -24,8 +24,8 @@ fn is_stremio_server_image(name: &std::ffi::OsStr) -> bool {
         .starts_with("stremio-server")
 }
 
-/// Older versions ran stremio-server from Harbor's own folder; one started from anywhere else is the user's.
-fn is_harbor_sidecar(exe: &Path, install_dir: &Path) -> bool {
+/// Older versions ran stremio-server from Havoc Cine's own folder; one started from anywhere else is the user's.
+fn is_havoc_sidecar(exe: &Path, install_dir: &Path) -> bool {
     exe.file_name().is_some_and(is_stremio_server_image)
         && exe.parent().is_some_and(|dir| same_dir(dir, install_dir))
 }
@@ -68,7 +68,7 @@ fn kill_sidecars_in(install_dir: &Path) {
         let sidecar = system
             .process(pid)
             .and_then(|process| process.exe())
-            .is_some_and(|exe| is_harbor_sidecar(exe, install_dir));
+            .is_some_and(|exe| is_havoc_sidecar(exe, install_dir));
         if sidecar {
             win::terminate(pid.as_u32());
         }
@@ -87,7 +87,7 @@ fn kill_sidecars_in(install_dir: &Path) {
         .lines()
         .filter_map(|line| line.trim().parse::<i32>().ok())
     {
-        if executable_of(pid).is_some_and(|exe| is_harbor_sidecar(&exe, install_dir)) {
+        if executable_of(pid).is_some_and(|exe| is_havoc_sidecar(&exe, install_dir)) {
             unsafe { libc::kill(pid, libc::SIGKILL) };
         }
     }
@@ -174,20 +174,20 @@ pub fn cast_server_stop() {
 
 #[cfg(test)]
 mod tests {
-    use super::{is_harbor_sidecar, run_once};
+    use super::{is_havoc_sidecar, run_once};
     use std::net::{Ipv4Addr, TcpListener};
     use std::path::Path;
     use std::time::Duration;
     use tokio::sync::OnceCell;
 
     #[test]
-    fn only_a_stremio_server_in_harbors_own_folder_is_a_sidecar() {
-        let dir = Path::new("C:/Program Files/Harbor");
-        assert!(is_harbor_sidecar(&dir.join("stremio-server.exe"), dir));
-        assert!(is_harbor_sidecar(&dir.join("Stremio-Server-x86_64.exe"), dir));
-        assert!(!is_harbor_sidecar(Path::new("C:/Stremio/stremio-server.exe"), dir));
-        assert!(!is_harbor_sidecar(&dir.join("sub/stremio-server.exe"), dir));
-        assert!(!is_harbor_sidecar(&dir.join("harbor.exe"), dir));
+    fn only_a_stremio_server_in_havocs_own_folder_is_a_sidecar() {
+        let dir = Path::new("C:/Program Files/Havoc Cine");
+        assert!(is_havoc_sidecar(&dir.join("stremio-server.exe"), dir));
+        assert!(is_havoc_sidecar(&dir.join("Stremio-Server-x86_64.exe"), dir));
+        assert!(!is_havoc_sidecar(Path::new("C:/Stremio/stremio-server.exe"), dir));
+        assert!(!is_havoc_sidecar(&dir.join("sub/stremio-server.exe"), dir));
+        assert!(!is_havoc_sidecar(&dir.join("havoc.exe"), dir));
     }
 
     #[tokio::test]

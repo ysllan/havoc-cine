@@ -3,10 +3,10 @@ import { GitHubIcon } from "@/components/github-icon";
 import cornerSvg from "@/assets/corner.svg";
 import { openUrl } from "@/lib/window";
 import { useT } from "@/lib/i18n";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 import { ROW_DESC } from "../shared";
 
-const DOWNLOAD_URL = `${HARBOR_API_BASE}/download`;
+const DOWNLOAD_URL = `${HAVOC_API_BASE}/download`;
 const SOURCE_URL = "https://github.com/HarborCommunity/Harbor";
 
 const BANNER_BTN =
@@ -39,7 +39,7 @@ export function WebBuildBanner() {
         </h2>
         <p className={`max-w-[66ch] ${ROW_DESC}`}>
           {t(
-            "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Harbor servers never see any of it. Clearing your browser data wipes it.",
+            "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Havoc Cine servers never see any of it. Clearing your browser data wipes it.",
           )}
         </p>
         <p className={`max-w-[66ch] ${ROW_DESC}`}>
@@ -54,7 +54,7 @@ export function WebBuildBanner() {
             className={`${BANNER_BTN} bg-ink text-canvas`}
           >
             <Download size={16} strokeWidth={2.4} />
-            {t("Get Harbor for desktop")}
+            {t("Get Havoc Cine for desktop")}
           </button>
           <button
             type="button"

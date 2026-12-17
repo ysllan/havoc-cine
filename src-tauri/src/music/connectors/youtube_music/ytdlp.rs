@@ -66,7 +66,7 @@ fn cookie_file_for(session: Option<&super::auth::Session>) -> Option<CookieFile>
         .map(|elapsed| elapsed.as_nanos())
         .unwrap_or_default();
     let path = std::env::temp_dir().join(format!(
-        "harbor-ytmusic-{}-{stamp}.cookies",
+        "havoc-ytmusic-{}-{stamp}.cookies",
         std::process::id()
     ));
     if let Err(error) = std::fs::write(&path, super::auth::netscape(&session.cookies)) {
@@ -100,7 +100,7 @@ fn cookie_args(file: &Option<CookieFile>) -> Vec<String> {
 /// borrowed cookies cannot be used. Say so instead of pretending the account was ignored.
 fn note_downgrade(reason: &str) {
     crate::music::trace::log(format!("music session downgraded to anonymous: {reason}"));
-    eprintln!("[harbor::music] session downgraded to anonymous: {reason}");
+    eprintln!("[havoc::music] session downgraded to anonymous: {reason}");
 }
 
 /// Anonymous extraction answers public audio about 1.7s faster than a cookie-authenticated
@@ -116,7 +116,7 @@ fn stream_args(video_id: &str, cookies: &Option<CookieFile>) -> Vec<String> {
         "--js-runtimes".to_string(),
         "node".to_string(),
         // Use yt-dlp's supported default clients and validate the selected format
-        // inside the extractor before handing its URL to Harbor. A successful
+        // inside the extractor before handing its URL to Havoc Cine. A successful
         // metadata extraction alone can still yield a CDN URL that returns 403.
         "--check-formats".to_string(),
         "--no-playlist".to_string(),
@@ -427,7 +427,7 @@ mod tests {
     #[test]
     fn a_session_extraction_passes_a_short_lived_cookie_file() {
         let path = std::env::temp_dir().join(format!(
-            "harbor-ytmusic-test-{}-{}.cookies",
+            "havoc-ytmusic-test-{}-{}.cookies",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)

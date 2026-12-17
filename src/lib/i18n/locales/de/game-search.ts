@@ -9,7 +9,7 @@ export default {
   "games.searchUi.settings": "KI-Einstellungen",
   "games.searchUi.setup": "KI-Anbieter verbinden",
   "games.searchUi.setupNote":
-    "Nutze dasselbe OpenRouter- oder Groq-Konto und Modell wie sonst in Harbor.",
+    "Nutze dasselbe OpenRouter- oder Groq-Konto und Modell wie sonst in Havoc Cine.",
   "games.searchUi.aiHint": "Drücke die Eingabetaste. Deine Filter gelten auch für KI-Treffer.",
   "games.searchUi.thinking": "Spiele werden gesucht und auf Steam geprüft…",
   "games.searchUi.verified": "{count} Steam-Treffer · KI-Vorschläge",

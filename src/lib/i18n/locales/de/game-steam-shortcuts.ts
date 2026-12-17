@@ -7,7 +7,7 @@ export default {
   "games.shortcuts.activity.open": "Aktivität",
   "games.shortcuts.activity.title": "Verknüpfungsaktivität",
   "games.shortcuts.activity.note":
-    "Letzte Suchläufe und Starts für dieses Harbor-Profil. Bis zu 300 Einträge.",
+    "Letzte Suchläufe und Starts für dieses Havoc Cine-Profil. Bis zu 300 Einträge.",
   "games.shortcuts.activity.remember": "Zwischen Sitzungen speichern",
   "games.shortcuts.activity.detailed": "Suchlaufdetails erfassen",
   "games.shortcuts.activity.storageError":

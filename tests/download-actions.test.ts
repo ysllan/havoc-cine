@@ -58,7 +58,7 @@ function harness(initial: DownloadItem[] = []) {
     command: string,
     args: { path: string; folder?: string; protectedPaths?: string[] },
   ) => {
-    if (command === "harbor_download_dir") return "C:/fixtures";
+    if (command === "havoc_download_dir") return "C:/fixtures";
     if (command === "download_remove_empty_folder") {
       cleanedFolders.push(args.folder!);
       return;
@@ -137,7 +137,7 @@ function harness(initial: DownloadItem[] = []) {
     module,
     module.exports,
     {
-      getItem: (key: string) => (key === "harbor.downloads.v1" ? persisted : null),
+      getItem: (key: string) => (key === "havoc.downloads.v1" ? persisted : null),
       setItem: (_key: string, value: string) => {
         if (storage.failWrites) throw new Error("Storage quota exceeded");
         persisted = value;

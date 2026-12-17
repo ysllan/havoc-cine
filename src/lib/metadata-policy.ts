@@ -18,7 +18,7 @@ const parsedMirrors = new Map<string, { raw: string; value: Record<string, unkno
  * Read a settings mirror from localStorage without importing the React settings provider.
  * An empty or unparseable mirror reads as absent, so every caller falls back to its defaults.
  */
-export function readSettingsMirror(key = "harbor.settings"): Record<string, unknown> | null {
+export function readSettingsMirror(key = "havoc.settings"): Record<string, unknown> | null {
   const raw = typeof localStorage !== "undefined" ? localStorage.getItem(key) : null;
   if (!raw) return null;
   const cached = parsedMirrors.get(key);

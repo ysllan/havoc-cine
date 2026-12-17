@@ -1,7 +1,7 @@
 // @ts-expect-error Node test types are intentionally outside the browser-only tsconfig.
 import { readFileSync } from "node:fs";
 
-const KT_DIR = "../android-native/app/src/main/java/com/harbor/tv/";
+const KT_DIR = "../android-native/app/src/main/java/com/havoc/tv/";
 
 export function drift(what: string): never {
   throw new Error(

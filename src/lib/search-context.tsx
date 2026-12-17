@@ -71,7 +71,7 @@ type SearchValue = SearchState & SearchActions;
 // stable actions from the open flag from the query data lets the chrome subscribe to just the
 // slice it reads: opening the box or typing now leaves `Shell` and the nav alone.
 export type { SearchData } from "./search-context-state";
-const RECENT_KEY = "harbor.search.recent";
+const RECENT_KEY = "havoc.search.recent";
 const MAX_RECENT = 8;
 const SOURCE_TIMEOUT_MS = 8000;
 const TMDB_CACHE_TTL_MS = 60_000;
@@ -228,8 +228,8 @@ export function SearchProvider({ children }: { children: ReactNode }) {
       addonsRef.current = null;
       setRetryNonce((value) => value + 1);
     };
-    window.addEventListener("harbor:addons-changed", onAddonsChanged);
-    return () => window.removeEventListener("harbor:addons-changed", onAddonsChanged);
+    window.addEventListener("havoc:addons-changed", onAddonsChanged);
+    return () => window.removeEventListener("havoc:addons-changed", onAddonsChanged);
   }, []);
 
   const excludeGenres = useMemo(() => {

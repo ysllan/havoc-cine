@@ -4,7 +4,7 @@ use std::os::windows::process::CommandExt;
 struct Fixture(PathBuf);
 impl Fixture {
     fn new() -> Self {
-        let parent = std::env::var_os("HARBOR_GAME_TEST_ROOT")
+        let parent = std::env::var_os("HAVOC_GAME_TEST_ROOT")
             .map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir);
         fs::create_dir_all(&parent).unwrap();
@@ -17,7 +17,7 @@ impl Fixture {
         fs::create_dir(&dir).unwrap();
         let installer = dir.join("setup.exe");
         fs::copy(
-            std::env::var_os("HARBOR_SETUP_RESUME_EXE").expect("locally compiled fixture"),
+            std::env::var_os("HAVOC_SETUP_RESUME_EXE").expect("locally compiled fixture"),
             &installer,
         )
         .unwrap();
@@ -36,7 +36,7 @@ impl Fixture {
 impl Drop for Fixture {
     fn drop(&mut self) {
         let parent = dunce::canonicalize(
-            std::env::var_os("HARBOR_GAME_TEST_ROOT")
+            std::env::var_os("HAVOC_GAME_TEST_ROOT")
                 .map(PathBuf::from)
                 .unwrap_or_else(std::env::temp_dir),
         )
@@ -79,9 +79,9 @@ fn crash_worker(fixture: &Fixture, bootstrap: bool) -> SetupJob {
             "--ignored",
             "--nocapture",
         ])
-        .env("HARBOR_SETUP_RESUME_WORKER_ROOT", &fixture.0)
+        .env("HAVOC_SETUP_RESUME_WORKER_ROOT", &fixture.0)
         .env(
-            "HARBOR_SETUP_RESUME_BOOTSTRAP",
+            "HAVOC_SETUP_RESUME_BOOTSTRAP",
             if bootstrap { "1" } else { "0" },
         )
         .creation_flags(0x08000000)
@@ -98,8 +98,8 @@ fn crash_worker(fixture: &Fixture, bootstrap: bool) -> SetupJob {
 #[test]
 #[ignore = "child of the forced-exit fixture; never run without an isolated root"]
 fn snapshot_worker() {
-    let root = PathBuf::from(std::env::var_os("HARBOR_SETUP_RESUME_WORKER_ROOT").unwrap());
-    let bootstrap = std::env::var("HARBOR_SETUP_RESUME_BOOTSTRAP").unwrap() == "1";
+    let root = PathBuf::from(std::env::var_os("HAVOC_SETUP_RESUME_WORKER_ROOT").unwrap());
+    let bootstrap = std::env::var("HAVOC_SETUP_RESUME_BOOTSTRAP").unwrap() == "1";
     let manager = Setups::load(root.join("state"), |_| {}).unwrap();
     let installer = root.join("download/setup.exe");
     let plan = manager

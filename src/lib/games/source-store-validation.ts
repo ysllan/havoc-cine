@@ -43,7 +43,7 @@ export function validateSourceStore(value: unknown): GameSource[] {
           ? "website"
           : item.format === "community"
             ? "community"
-            : "harbor",
+            : "havoc",
       website: item.format === "website" ? website : undefined,
       skipped: Number.isSafeInteger(item.skipped) && item.skipped >= 0 ? item.skipped : 0,
       error:

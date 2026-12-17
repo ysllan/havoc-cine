@@ -18,7 +18,7 @@ const source: GameSource = {
   id: "summary",
   name: "Summary",
   url: "https://catalog.example/source.json",
-  format: "harbor",
+  format: "havoc",
   entries: [],
   enabled: false,
   checkedAt: 1,

@@ -8,10 +8,10 @@ fn scan(profile: &str, path: &str, operation: &str, emit: impl Fn(Progress)) -> 
 struct Fixture(PathBuf);
 impl Fixture {
     fn new() -> Self {
-        let parent = std::env::var_os("HARBOR_TEST_ROOT")
+        let parent = std::env::var_os("HAVOC_TEST_ROOT")
             .map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir);
-        let root = parent.join(format!("harbor-sims-packs-{}", uuid::Uuid::new_v4()));
+        let root = parent.join(format!("havoc-sims-packs-{}", uuid::Uuid::new_v4()));
         fs::create_dir_all(&root).unwrap();
         Self(root.canonicalize().unwrap())
     }
@@ -43,7 +43,7 @@ impl Drop for Fixture {
         if self
             .0
             .file_name()
-            .is_some_and(|v| v.to_string_lossy().starts_with("harbor-sims-packs-"))
+            .is_some_and(|v| v.to_string_lossy().starts_with("havoc-sims-packs-"))
             && fs::symlink_metadata(&self.0).is_ok_and(|m| m.is_dir() && !files::linked(&m))
             && self.0.canonicalize().ok().as_ref() == Some(&self.0)
         {

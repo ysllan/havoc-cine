@@ -59,7 +59,7 @@ function CleanupConfirmation({
   return (
     <dialog
       ref={ref}
-      data-harbor-context-layer
+      data-havoc-context-layer
       aria-label={t("Clean up originals")}
       onCancel={(e) => {
         e.preventDefault();
@@ -162,7 +162,7 @@ function Preview({
       // A nested selector owns its own keyboard interaction.
       if (
         dialog.querySelector("[data-dropdown-menu]") ||
-        document.querySelector("[data-harbor-context-layer]")
+        document.querySelector("[data-havoc-context-layer]")
       )
         return;
       const target = event.target;
@@ -182,7 +182,7 @@ function Preview({
   return (
     <dialog
       ref={ref}
-      data-harbor-image-viewer
+      data-havoc-image-viewer
       onCancel={(e) => {
         e.preventDefault();
         if (!busy) onClose();

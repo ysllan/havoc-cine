@@ -31,7 +31,7 @@ import { hostTriple } from "./capstan-jdk.mjs";
 
 // The classes src/host/DexConverter.kt and src-tauri/src/capstan.rs load by name. A jar set
 // missing one of them links and then throws on the first install a user attempts.
-const BRIDGE_CLASS = "com/harbor/capstan/bridge/Bridge.class";
+const BRIDGE_CLASS = "com/havoc/capstan/bridge/Bridge.class";
 const DEX_CLASSES = [
   "com/googlecode/d2j/dex/Dex2jar.class",
   "com/googlecode/d2j/reader/BaseDexFileReader.class",

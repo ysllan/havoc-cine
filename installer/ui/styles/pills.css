@@ -41,7 +41,7 @@
   margin-right: calc(var(--hb-track) * -1);
 }
 .hb-pill::before {
-  content: "Launch Harbor" / "";
+  content: "Launch Havoc Cine" / "";
   grid-area: label;
   height: 0;
   visibility: hidden;

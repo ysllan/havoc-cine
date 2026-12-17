@@ -756,7 +756,7 @@ export function Row({
         userInteractedRef.current = false;
       });
     };
-    window.addEventListener("harbor:reset-row-scrolls", onReset);
+    window.addEventListener("havoc:reset-row-scrolls", onReset);
     return () => {
       stopContainerResize();
       stopShellResize?.();
@@ -767,7 +767,7 @@ export function Row({
       track.removeEventListener("wheel", onWheel);
       track.removeEventListener("pointerdown", markInteracted);
       track.removeEventListener("keydown", markInteracted);
-      window.removeEventListener("harbor:reset-row-scrolls", onReset);
+      window.removeEventListener("havoc:reset-row-scrolls", onReset);
       if (saveTimer != null) window.clearTimeout(saveTimer);
       if (wheelSettle != null) window.clearTimeout(wheelSettle);
       if (rafId.current != null) cancelAnimationFrame(rafId.current);
@@ -994,7 +994,7 @@ export function Row({
     <div
       ref={shellRef}
       data-row-near={near ? "" : undefined}
-      className={`harbor-row-shell flex min-w-0 flex-col gap-5 ps-[9px] ${shellRoom} ${className}`}
+      className={`havoc-row-shell flex min-w-0 flex-col gap-5 ps-[9px] ${shellRoom} ${className}`}
     >
       {hasHeader && (
         <div
@@ -1068,9 +1068,9 @@ export function Row({
             }}
             onClickCapture={onClickCapture}
             onDragStart={(e) => e.preventDefault()}
-            className={`harbor-row-track items-start gap-5 overflow-x-auto overflow-y-hidden ${trackPad} [scroll-snap-type:x_mandatory] [&>*]:[scroll-snap-align:start] [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] [overflow-anchor:none] [overscroll-behavior-x:contain] [&_img]:select-none [&_img]:[-webkit-user-drag:none] ${
+            className={`havoc-row-track items-start gap-5 overflow-x-auto overflow-y-hidden ${trackPad} [scroll-snap-type:x_mandatory] [&>*]:[scroll-snap-align:start] [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] [overflow-anchor:none] [overscroll-behavior-x:contain] [&_img]:select-none [&_img]:[-webkit-user-drag:none] ${
               expandingCards
-                ? "harbor-expanding-card-scope harbor-expanding-row flex flex-nowrap"
+                ? "havoc-expanding-card-scope havoc-expanding-row flex flex-nowrap"
                 : "grid grid-flow-col"
             }`}
             style={

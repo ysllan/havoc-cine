@@ -1,15 +1,15 @@
 const plurals: Record<string, string> = {
-  "Add {n} titles from your Harbor watchlist to Trakt? Trakt skips any it already has.":
+  "Add {n} titles from your Havoc Cine watchlist to Trakt? Trakt skips any it already has.":
     "HAVOC CINEのウォッチリストから{n}件の作品をTraktに追加しますか？Traktにすでにある作品はスキップされます。",
-  "Add {n} titles from your Harbor watchlist to Trakt? Trakt skips any it already has.#one":
+  "Add {n} titles from your Havoc Cine watchlist to Trakt? Trakt skips any it already has.#one":
     "HAVOC CINEのウォッチリストから{n}件をTraktに追加しますか？Traktにすでにあるタイトルはスキップされます。",
-  "Add {n} titles from your Harbor watchlist to Trakt? Trakt skips any it already has.#few":
+  "Add {n} titles from your Havoc Cine watchlist to Trakt? Trakt skips any it already has.#few":
     "HAVOC CINEのウォッチリストから{n}件をTraktに追加しますか？Traktにすでにあるタイトルはスキップされます。",
-  "Add {n} titles from your Trakt watchlist to Harbor?":
+  "Add {n} titles from your Trakt watchlist to Havoc Cine?":
     "Traktのウォッチリストから{n}件の作品をHAVOC CINEに追加しますか？",
-  "Add {n} titles from your Trakt watchlist to Harbor?#one":
+  "Add {n} titles from your Trakt watchlist to Havoc Cine?#one":
     "Traktのウォッチリストから{n}件をHAVOC CINEに追加しますか？",
-  "Add {n} titles from your Trakt watchlist to Harbor?#few":
+  "Add {n} titles from your Trakt watchlist to Havoc Cine?#few":
     "Traktのウォッチリストから{n}件をHAVOC CINEに追加しますか？",
   "After {n} episodes": "{n}話後",
   "After {n} episodes#one": "{n}話後",
@@ -71,12 +71,12 @@ const plurals: Record<string, string> = {
   "Rising · +{n} stars in 24h": "急上昇 · 24時間で星+{n}個",
   "Rising · +{n} stars in 24h#one": "急上昇 · 24時間で+{n}スター",
   "Rising · +{n} stars in 24h#few": "急上昇 · 24時間で+{n}スター",
-  "Saved harbor-anime-diagnostics.txt ({n} entries). Send us that file.":
-    "harbor-anime-diagnostics.txt（{n}件）を保存しました。そのファイルをお送りください。",
-  "Saved harbor-anime-diagnostics.txt ({n} entries). Send us that file.#one":
-    "harbor-anime-diagnostics.txtを保存しました（{n}件）。そのファイルをお送りください。",
-  "Saved harbor-anime-diagnostics.txt ({n} entries). Send us that file.#few":
-    "harbor-anime-diagnostics.txtを保存しました（{n}件）。そのファイルをお送りください。",
+  "Saved havoc-anime-diagnostics.txt ({n} entries). Send us that file.":
+    "havoc-anime-diagnostics.txt（{n}件）を保存しました。そのファイルをお送りください。",
+  "Saved havoc-anime-diagnostics.txt ({n} entries). Send us that file.#one":
+    "havoc-anime-diagnostics.txtを保存しました（{n}件）。そのファイルをお送りください。",
+  "Saved havoc-anime-diagnostics.txt ({n} entries). Send us that file.#few":
+    "havoc-anime-diagnostics.txtを保存しました（{n}件）。そのファイルをお送りください。",
   "Saved {n} entries to {path}. Send us that file.":
     "{n}件を{path}に保存しました。そのファイルをお送りください。",
   "Saved {n} entries to {path}. Send us that file.#one":
@@ -295,11 +295,11 @@ const plurals: Record<string, string> = {
     "{n}作品の確認が必要です。特定にご協力ください。",
   "{n} titles together#one": "{n}作品を一緒に",
   "{n} titles together#few": "{n}作品を一緒に",
-  "{n} tracker request blocked this session. Harbor itself sends zero telemetry.":
+  "{n} tracker request blocked this session. Havoc Cine itself sends zero telemetry.":
     "このセッションでトラッカーのリクエストを{n}件ブロックしました。HAVOC CINE自体はテレメトリを一切送信しません。",
-  "{n} tracker request blocked this session. Harbor itself sends zero telemetry.#one":
+  "{n} tracker request blocked this session. Havoc Cine itself sends zero telemetry.#one":
     "このセッションでトラッカーのリクエストを{n}件ブロックしました。HAVOC CINE自体はテレメトリを一切送信しません。",
-  "{n} tracker request blocked this session. Harbor itself sends zero telemetry.#few":
+  "{n} tracker request blocked this session. Havoc Cine itself sends zero telemetry.#few":
     "このセッションでトラッカーのリクエストを{n}件ブロックしました。HAVOC CINE自体はテレメトリを一切送信しません。",
   "{n} votes": "{n}票",
   "{n} votes#one": "{n}票",

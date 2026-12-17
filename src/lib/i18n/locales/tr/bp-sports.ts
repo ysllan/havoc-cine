@@ -16,7 +16,7 @@ const bpSports: Record<string, string> = {
   "Following {name}": "Takip ediliyor: {name}",
   "Game finished": "Maç bitti",
   "Grand Prix weekend": "Grand Prix hafta sonu",
-  "Harbor couldn't reach the sports servers. Check the connection and open the event again.":
+  "Havoc Cine couldn't reach the sports servers. Check the connection and open the event again.":
     "HAVOC CINE spor sunucularına ulaşamadı. Bağlantınızı kontrol edip etkinliği yeniden açın.",
   "Hide bench": "Yedekleri gizle",
   "Hot right now": "Şu anda gündemde",
@@ -39,7 +39,7 @@ const bpSports: Record<string, string> = {
     "Yüklü eklentilerin hiçbiri henüz spor kataloğu sunmuyor.",
   "No matching addon listing yet. Browse every addon channel to look for the broadcast.":
     "Henüz eşleşen bir eklenti kaydı yok. Yayını aramak için tüm eklenti kanallarına göz atın.",
-  "No playlists yet. Add one in Live TV and Harbor will match its channels to fixtures.":
+  "No playlists yet. Add one in Live TV and Havoc Cine will match its channels to fixtures.":
     "Henüz oynatma listeniz yok. Canlı TV'den bir liste ekleyin; HAVOC CINE da kanallarını maçlarla eşleştirir.",
   "No venue page published": "Yayımlanmış saha sayfası yok",
   "None of your channels match this fixture. Search your channels and pin the one that carries it.":

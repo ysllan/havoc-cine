@@ -118,7 +118,7 @@ export function NotificationBell({ onOpenTheme }: { onOpenTheme: (themeId: strin
       >
         <Bell size={18} strokeWidth={2.1} />
         {unread > 0 && (
-          <span className="harbor-pop absolute -end-0.5 -top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[13px] font-bold leading-[17px] text-canvas">
+          <span className="havoc-pop absolute -end-0.5 -top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[13px] font-bold leading-[17px] text-canvas">
             {unread > 9 ? "9+" : unread}
           </span>
         )}
@@ -138,12 +138,12 @@ export function NotificationBell({ onOpenTheme }: { onOpenTheme: (themeId: strin
               width: box.width,
               maxHeight: box.maxHeight,
             }}
-            className={`z-[10000] flex flex-col overflow-hidden rounded-xl border border-edge bg-elevated harbor-float ${
+            className={`z-[10000] flex flex-col overflow-hidden rounded-xl border border-edge bg-elevated havoc-float ${
               box.dropUp ? "animate-menu-in-up" : "animate-menu-in"
             }`}
           >
             <div className="flex shrink-0 items-center justify-between gap-3 border-b border-edge-soft px-4 py-2">
-              <span className="harbor-settings-label">{t("Notifications")}</span>
+              <span className="havoc-settings-label">{t("Notifications")}</span>
               <span className="flex shrink-0 items-center gap-0.5">
                 {unread > 0 && (
                   <button

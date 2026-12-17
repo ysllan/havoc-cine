@@ -26,81 +26,81 @@ const fileKeys = () => JSON.parse(userDataFile ?? "{}") as Record<string, string
 // Every stored key of one area, as an existing user has them in localStorage before the update.
 const AREAS: Record<string, string[]> = {
   history: [
-    "harbor.playback-history.v1.p1",
-    "harbor.watchlist.v1.p1",
-    "harbor.watchlist.v1",
-    "harbor.manualwatched.v1.p1",
-    "harbor.manualunwatched.v1.p1",
-    "harbor.manualwatched.meta.v1.p1",
-    "harbor.manualwatched.dismissed.v1.p1",
-    "harbor.manualunwatched.at.v1.p1",
-    "harbor.manualwatched.at.v1.p1",
-    "harbor.manualwatched.fromremote.v1.p1",
-    "harbor.manualwatched.v1.nuvio.2",
+    "havoc.playback-history.v1.p1",
+    "havoc.watchlist.v1.p1",
+    "havoc.watchlist.v1",
+    "havoc.manualwatched.v1.p1",
+    "havoc.manualunwatched.v1.p1",
+    "havoc.manualwatched.meta.v1.p1",
+    "havoc.manualwatched.dismissed.v1.p1",
+    "havoc.manualunwatched.at.v1.p1",
+    "havoc.manualwatched.at.v1.p1",
+    "havoc.manualwatched.fromremote.v1.p1",
+    "havoc.manualwatched.v1.nuvio.2",
   ],
   lists: [
-    "harbor.customlists.v1",
-    "harbor.customlists.v1.p2",
-    "harbor.mangalists.v1",
-    "harbor.collections.v1",
-    "harbor.collections.p2",
-    "harbor.favorites.v1.p1",
-    "harbor.mangafav.v1.p1",
-    "harbor.charfavorites.v1.p1",
-    "harbor.localcw.v1.p1",
-    "harbor.localcw.private.v1.p1",
-    "harbor.library.local.removed.v1",
-    "harbor.hiddenepisodes.v1",
+    "havoc.customlists.v1",
+    "havoc.customlists.v1.p2",
+    "havoc.mangalists.v1",
+    "havoc.collections.v1",
+    "havoc.collections.p2",
+    "havoc.favorites.v1.p1",
+    "havoc.mangafav.v1.p1",
+    "havoc.charfavorites.v1.p1",
+    "havoc.localcw.v1.p1",
+    "havoc.localcw.private.v1.p1",
+    "havoc.library.local.removed.v1",
+    "havoc.hiddenepisodes.v1",
   ],
-  ratings: ["harbor.ratings.v1", "harbor.ratings.p2", "harbor.ratings.imports.v1"],
-  manga: ["harbor.mangaread.v1.p1", "harbor.mangaread.chapters.v1.p1"],
+  ratings: ["havoc.ratings.v1", "havoc.ratings.p2", "havoc.ratings.imports.v1"],
+  manga: ["havoc.mangaread.v1.p1", "havoc.mangaread.chapters.v1.p1"],
   bookmarks: [
-    "harbor.mangabookmarks.v1.p1",
-    "harbor.ebook.bookmarks.v1.p1.book-1",
-    "harbor.ebook.annotations.v1.p1.book-1",
+    "havoc.mangabookmarks.v1.p1",
+    "havoc.ebook.bookmarks.v1.p1.book-1",
+    "havoc.ebook.annotations.v1.p1.book-1",
   ],
-  games: ["harbor.games.saved.v1:p1"],
+  games: ["havoc.games.saved.v1:p1"],
   preferences: [
-    "harbor.games.collections.v1:p1",
-    "harbor.games.steam-imports.v1:p1",
-    "harbor.games.presentation.v1:p1",
-    "harbor.games.custom.v1:p1",
-    "harbor.games.notes.v1:p1:game-1",
-    "harbor.installed-addons.p1",
-    "harbor.addons.disabled.p1",
-    "harbor.addonOrder",
-    "harbor.iptv.favorites.v2",
-    "harbor.iptv.pins.v1",
-    "harbor.iptv.groupPrefs.v1",
-    "harbor.iptv.countryPrefs.v1",
-    "harbor.sports.reminders.v1",
-    "harbor.sports.sources.v1",
-    "harbor.feed.saved",
-    "harbor.feed.blocked",
-    "harbor.pinnedcatalogs.v1",
-    "harbor.detailLayout",
-    "harbor.sub.presets.v1",
-    "harbor.custom-hover.v1",
-    "harbor.music.listening-profiles.v1",
-    "harbor.media-server.connections.v1",
-    "harbor.auto-download.v1",
-    "harbor.kids.learn.v1",
+    "havoc.games.collections.v1:p1",
+    "havoc.games.steam-imports.v1:p1",
+    "havoc.games.presentation.v1:p1",
+    "havoc.games.custom.v1:p1",
+    "havoc.games.notes.v1:p1:game-1",
+    "havoc.installed-addons.p1",
+    "havoc.addons.disabled.p1",
+    "havoc.addonOrder",
+    "havoc.iptv.favorites.v2",
+    "havoc.iptv.pins.v1",
+    "havoc.iptv.groupPrefs.v1",
+    "havoc.iptv.countryPrefs.v1",
+    "havoc.sports.reminders.v1",
+    "havoc.sports.sources.v1",
+    "havoc.feed.saved",
+    "havoc.feed.blocked",
+    "havoc.pinnedcatalogs.v1",
+    "havoc.detailLayout",
+    "havoc.sub.presets.v1",
+    "havoc.custom-hover.v1",
+    "havoc.music.listening-profiles.v1",
+    "havoc.media-server.connections.v1",
+    "havoc.auto-download.v1",
+    "havoc.kids.learn.v1",
   ],
 };
 // Caches and per-device state next to them that must stay out of the file.
 const LOCAL_ONLY = [
-  "harbor.watchlist.aggregate.v1.p1",
-  "harbor.playback-online-source.v1.p1",
-  "harbor.mangalists.migrated.v1",
-  "harbor.ratingposters.v1",
-  "harbor.manga.match.mal.v2.p1",
-  "harbor.ebook.progress.v1.p1.book-1.ch-1",
-  "harbor.ebook.resume.v1.p1.book-1",
-  "harbor.feed.skipped",
-  "harbor.addonOrderBackups",
-  "harbor.addons.seeded.v1",
-  "harbor.media-server.token.v1",
-  "harbor.omdb.v1",
+  "havoc.watchlist.aggregate.v1.p1",
+  "havoc.playback-online-source.v1.p1",
+  "havoc.mangalists.migrated.v1",
+  "havoc.ratingposters.v1",
+  "havoc.manga.match.mal.v2.p1",
+  "havoc.ebook.progress.v1.p1.book-1.ch-1",
+  "havoc.ebook.resume.v1.p1.book-1",
+  "havoc.feed.skipped",
+  "havoc.addonOrderBackups",
+  "havoc.addons.seeded.v1",
+  "havoc.media-server.token.v1",
+  "havoc.omdb.v1",
 ];
 
 for (const [area, keys] of Object.entries(AREAS)) {
@@ -133,14 +133,14 @@ for (const [area, keys] of Object.entries(AREAS)) {
 test("history: dismissing a watched mark reaches user-data.json", async () => {
   localStorage.clear();
   localStorage.setItem(
-    "harbor.profiles.v1",
+    "havoc.profiles.v1",
     JSON.stringify({ activeId: "p1", profiles: [{ id: "p1", isPrimary: true }] }),
   );
   await store.flushDurableStore();
   const watched = await import("../src/lib/manual-watched.ts");
   watched.dismissManualWatched("tt0903747");
   await store.flushDurableStore();
-  assert.match(fileKeys()["harbor.manualwatched.dismissed.v1.p1"] ?? "", /tt0903747/);
+  assert.match(fileKeys()["havoc.manualwatched.dismissed.v1.p1"] ?? "", /tt0903747/);
 });
 
 test("lists: removing a local file from the library reaches user-data.json", async () => {
@@ -149,8 +149,8 @@ test("lists: removing a local file from the library reaches user-data.json", asy
   const removals = await import("../src/lib/local-library/removals.ts");
   removals.rememberLocalRemovals(["D:/Movies/Heat (1995).mkv"]);
   await store.flushDurableStore();
-  assert.match(fileKeys()["harbor.library.local.removed.v1"] ?? "", /heat \(1995\)\.mkv/);
+  assert.match(fileKeys()["havoc.library.local.removed.v1"] ?? "", /heat \(1995\)\.mkv/);
   removals.clearLocalRemovals();
   await store.flushDurableStore();
-  assert.equal(fileKeys()["harbor.library.local.removed.v1"], undefined);
+  assert.equal(fileKeys()["havoc.library.local.removed.v1"], undefined);
 });

@@ -117,7 +117,7 @@ function PickerModal({ track, onDismiss }: { track: MusicTrack; onDismiss: () =>
   const list = useRef<HTMLUListElement>(null);
   const titleId = useId();
   const filtered = playlists.filter((playlist) => matchesPlaylistSearch(playlist.name, query));
-  const [destination, setDestination] = useState<"harbor" | "spotify">("harbor");
+  const [destination, setDestination] = useState<"havoc" | "spotify">("havoc");
   const { openConnections } = useMusicConnections();
   const listScroll = useScrollPreserved(list);
 
@@ -230,7 +230,7 @@ function PickerModal({ track, onDismiss }: { track: MusicTrack; onDismiss: () =>
           role="group"
           aria-label={t("music.spotifyLibrary.destination")}
         >
-          {(["harbor", "spotify"] as const).map((value) => (
+          {(["havoc", "spotify"] as const).map((value) => (
             <button
               type="button"
               key={value}
@@ -241,8 +241,8 @@ function PickerModal({ track, onDismiss }: { track: MusicTrack; onDismiss: () =>
             >
               {value === "spotify" && <MusicServiceLogo source="spotify" size={16} />}
               {t(
-                value === "harbor"
-                  ? "music.spotifyLibrary.harbor"
+                value === "havoc"
+                  ? "music.spotifyLibrary.havoc"
                   : "music.spotifyLibrary.playlists",
               )}
             </button>

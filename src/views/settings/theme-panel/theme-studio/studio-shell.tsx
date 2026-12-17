@@ -38,7 +38,7 @@ export function StudioShell({
           top: position.y,
           width: `min(${PANEL_W}px, calc(100vw - 48px))`,
         }}
-        className={`pointer-events-auto absolute flex max-h-[calc(100vh-48px)] flex-col overflow-hidden rounded-md bg-surface ring-1 ring-edge harbor-float harbor-studio-panel ${dragging ? "cursor-grabbing select-none" : ""}`}
+        className={`pointer-events-auto absolute flex max-h-[calc(100vh-48px)] flex-col overflow-hidden rounded-md bg-surface ring-1 ring-edge havoc-float havoc-studio-panel ${dragging ? "cursor-grabbing select-none" : ""}`}
       >
         {children}
       </div>

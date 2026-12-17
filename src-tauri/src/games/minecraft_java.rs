@@ -78,7 +78,7 @@ pub fn memory(profile: &str, path: &str, id: &str, memory: u32) -> Result<State>
     instances::write(&folder, "java.json", &config)?; state(profile, path, id)
 }
 fn client() -> Result<reqwest::Client> {
-    reqwest::Client::builder().user_agent("Harbor-Games/0.9 (https://harborcommunity.site)").connect_timeout(Duration::from_secs(10)).read_timeout(Duration::from_secs(30)).timeout(Duration::from_secs(300))
+    reqwest::Client::builder().user_agent("Havoc Cine-Games/0.9 (https://harborcommunity.site)").connect_timeout(Duration::from_secs(10)).read_timeout(Duration::from_secs(30)).timeout(Duration::from_secs(300))
         .redirect(reqwest::redirect::Policy::custom(|a| { if a.previous().len() >= 5 || data::download_url(a.url().as_str(),true).is_err() { a.error("java redirect") } else { a.follow() } })).build().map_err(|_| "instance_network")
 }
 async fn package(major: u32, cancel: &AtomicBool) -> Result<Package> {
@@ -141,7 +141,7 @@ pub async fn install(profile: String, token: String, memory: u32, operation: Str
     // STATUS_BUFFER_TOO_SMALL inside a long staging/provider directory tree.
     let mut installed = Installed::place(&managed,&provider_root,&prepared.package.sha256)?;
     let java = probe(&installed.path.join(binary),true,&cancel).await?; data::compatible(&java,prepared.package.major)?;
-    instances::write(&installed.path,"harbor-source.json",&prepared.package)?; minecraft_pack::canceled(&cancel)?;
+    instances::write(&installed.path,"havoc-source.json",&prepared.package)?; minecraft_pack::canceled(&cancel)?;
     instances::write(&folder,"java.json",&Config { java, memory_mib: memory })?; installed.committed = true; state(&profile,&prepared.path,&prepared.instance)
 }
 
@@ -149,12 +149,12 @@ pub async fn install(profile: String, token: String, memory: u32, operation: Str
 mod tests {
     use super::*;
     struct Fixture { base: PathBuf, root: PathBuf }
-    impl Fixture { fn new() -> Self { let base = PathBuf::from(std::env::var_os("HARBOR_GAME_TEST_ROOT").expect("explicit test root")); fs::create_dir_all(&base).unwrap(); let root = base.join(format!("java-qa-{}",uuid::Uuid::new_v4())); fs::create_dir(&root).unwrap(); Self { base,root } } }
+    impl Fixture { fn new() -> Self { let base = PathBuf::from(std::env::var_os("HAVOC_GAME_TEST_ROOT").expect("explicit test root")); fs::create_dir_all(&base).unwrap(); let root = base.join(format!("java-qa-{}",uuid::Uuid::new_v4())); fs::create_dir(&root).unwrap(); Self { base,root } } }
     impl Drop for Fixture { fn drop(&mut self) { let root = self.root.canonicalize().unwrap(); assert!(root.starts_with(self.base.canonicalize().unwrap())); assert!(root.file_name().unwrap().to_string_lossy().starts_with("java-qa-")); fs::remove_dir_all(root).unwrap(); } }
     #[tokio::test]
     #[ignore = "Explicit opt-in: probes a selected existing local Java, never launches Minecraft"]
     async fn minecraft_java_probe_existing_runtime() {
-        let input = PathBuf::from(std::env::var_os("HARBOR_MINECRAFT_JAVA_PROBE").expect("explicit executable"));
+        let input = PathBuf::from(std::env::var_os("HAVOC_MINECRAFT_JAVA_PROBE").expect("explicit executable"));
         let result = probe(&input,false,&AtomicBool::new(false)).await.unwrap(); assert!(!result.vendor.is_empty()); assert!((8..=40).contains(&result.major));
         assert_eq!(data::executable(&result.path).unwrap(),input.canonicalize().unwrap());
         assert!(matches!(probe(&input,false,&AtomicBool::new(true)).await,Err("instance_canceled")));
@@ -165,7 +165,7 @@ mod tests {
     async fn minecraft_java_real_install_transaction() {
         use super::super::minecraft_runtime_data as game_data;
         let fixture = Fixture::new(); let path = fixture.root.to_str().unwrap(); let profile = "java-install-qa";
-        let value:serde_json::Value=serde_json::from_slice(&fs::read(PathBuf::from(std::env::var_os("HARBOR_MINECRAFT_RUNTIME_FIXTURE").expect("runtime fixture")).join("minecraft-version.json")).unwrap()).unwrap();
+        let value:serde_json::Value=serde_json::from_slice(&fs::read(PathBuf::from(std::env::var_os("HAVOC_MINECRAFT_RUNTIME_FIXTURE").expect("runtime fixture")).join("minecraft-version.json")).unwrap()).unwrap();
         let instance = instances::create(profile,path,"Java installation QA",value["id"].as_str().unwrap()).unwrap();
         let root = instances::library(profile,path).unwrap(); let (folder,_) = instances::load(&root,profile,&instance.id).unwrap();
         let os = if cfg!(target_os="macos") { "osx" } else { std::env::consts::OS }; let arch=if cfg!(target_arch="x86_64") { "amd64" } else { "aarch64" };

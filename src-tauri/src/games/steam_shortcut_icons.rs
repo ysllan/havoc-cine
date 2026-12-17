@@ -79,7 +79,7 @@ mod tests {
     #[test]
     fn file_replacement_changes_key_even_for_a_previous_miss() {
         let path =
-            std::env::var_os("HARBOR_GAME_TEST_ROOT").map(PathBuf::from).unwrap_or_else(std::env::temp_dir)
+            std::env::var_os("HAVOC_GAME_TEST_ROOT").map(PathBuf::from).unwrap_or_else(std::env::temp_dir)
                 .join(format!("shortcut-icon-{}-test.ico", std::process::id()));
         let mut game = game();
         game.icon = path.to_string_lossy().into_owned();

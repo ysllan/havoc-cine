@@ -5,7 +5,7 @@ export type BpOnboardStepId =
   | "phone"
   | "tmdb"
   | "stremio"
-  | "harbor"
+  | "havoc"
   | "layout"
   | "streaming"
   | "subtitles"
@@ -42,7 +42,7 @@ export const BP_ONBOARD_STEPS: readonly BpOnboardStep[] = [
     id: "language",
     eyebrow: "Language",
     headline: "Choose your language",
-    body: "Harbor speaks this everywhere. You can change it later in Settings.",
+    body: "Havoc Cine speaks this everywhere. You can change it later in Settings.",
     focus: "decision",
     primary: "Continue",
   },
@@ -78,9 +78,9 @@ export const BP_ONBOARD_STEPS: readonly BpOnboardStep[] = [
     skip: "Not now",
   },
   {
-    id: "harbor",
-    eyebrow: "Harbor account",
-    headline: "Create a Harbor account",
+    id: "havoc",
+    eyebrow: "Havoc Cine account",
+    headline: "Create a Havoc Cine account",
     body: "Sync your profile, themes, lists and friends. You can do this any time.",
     focus: "skip",
     primary: "Continue",
@@ -90,7 +90,7 @@ export const BP_ONBOARD_STEPS: readonly BpOnboardStep[] = [
     id: "layout",
     eyebrow: "Home",
     headline: "How should the home screen read?",
-    body: "Harbor leads with one big title. Classic leads with rows.",
+    body: "Havoc Cine leads with one big title. Classic leads with rows.",
     focus: "decision",
     primary: "Continue",
   },
@@ -116,7 +116,7 @@ export const BP_ONBOARD_STEPS: readonly BpOnboardStep[] = [
     id: "taste",
     eyebrow: "Taste",
     headline: "What do you like?",
-    body: "Pick up to five. It shapes what Harbor surfaces first.",
+    body: "Pick up to five. It shapes what Havoc Cine surfaces first.",
     focus: "decision",
     primary: "Continue",
     skip: "Skip",
@@ -125,7 +125,7 @@ export const BP_ONBOARD_STEPS: readonly BpOnboardStep[] = [
     id: "done",
     eyebrow: "Ready",
     headline: "You are set up",
-    body: "Saved on this device. Another Harbor install starts fresh.",
+    body: "Saved on this device. Another Havoc Cine install starts fresh.",
     focus: "primary",
     primary: "Start watching",
   },

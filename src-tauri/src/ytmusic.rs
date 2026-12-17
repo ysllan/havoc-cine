@@ -16,12 +16,12 @@ fn embed_lock() -> &'static tokio::sync::Mutex<()> {
     LOCK.get_or_init(|| tokio::sync::Mutex::new(()))
 }
 
-const YTM_LABEL: &str = "harbor-ytmusic";
+const YTM_LABEL: &str = "havoc-ytmusic";
 const YTM_URL: &str = "https://music.youtube.com/";
 #[cfg(windows)]
-const YTM_EMBED_LABEL: &str = "harbor-ytmusic-embed";
+const YTM_EMBED_LABEL: &str = "havoc-ytmusic-embed";
 /// A short-lived hidden window that reads the persisted cookie jar when no music window is open.
-const YTM_PROBE_LABEL: &str = "harbor-ytmusic-session";
+const YTM_PROBE_LABEL: &str = "havoc-ytmusic-session";
 const YTM_BLANK_URL: &str = "about:blank";
 
 #[tauri::command]
@@ -64,7 +64,7 @@ pub async fn ytmusic_open(app: AppHandle) -> Result<(), String> {
         #[allow(unused_mut)]
         let mut builder =
             WebviewWindowBuilder::new(&app_for_main, YTM_LABEL, WebviewUrl::External(parsed))
-                .title("Harbor Music")
+                .title("Havoc Cine Music")
                 .inner_size(width, height)
                 .position(x, y)
                 .resizable(true)
@@ -91,7 +91,7 @@ pub async fn ytmusic_open(app: AppHandle) -> Result<(), String> {
                 tx.send(Ok(()))
             }
             Err(error) => {
-                eprintln!("[harbor::ytmusic] build failed: {error}");
+                eprintln!("[havoc::ytmusic] build failed: {error}");
                 tx.send(Err(format!("open YouTube Music: {error}")))
             }
         };
@@ -241,7 +241,7 @@ async fn probe_window(app: &AppHandle) -> Result<tauri::WebviewWindow, String> {
         };
         let mut builder =
             WebviewWindowBuilder::new(&app_for_main, YTM_PROBE_LABEL, WebviewUrl::External(parsed))
-                .title("Harbor session")
+                .title("Havoc Cine session")
                 .visible(false)
                 .skip_taskbar(true)
                 .focused(false)
@@ -267,7 +267,7 @@ async fn probe_window(app: &AppHandle) -> Result<tauri::WebviewWindow, String> {
         .ok_or_else(|| "YouTube Music session window disappeared".to_string())
 }
 
-/// Embedding puts YouTube Music inside Harbor's own window, so the sidebar and title bar stay
+/// Embedding puts YouTube Music inside Havoc Cine's own window, so the sidebar and title bar stay
 /// around it, instead of it being a second window on the taskbar.
 ///
 /// Windows only, and deliberately so. `parent_raw` is a real WS_CHILD there, clipped to the
@@ -303,10 +303,10 @@ pub async fn ytmusic_embed(app: AppHandle, geom: crate::mpv::MpvGeometry) -> Res
         let parent = windows::Win32::Foundation::HWND(parent_raw as *mut _);
         let built =
             WebviewWindowBuilder::new(&app_for_main, YTM_EMBED_LABEL, WebviewUrl::External(parsed))
-                // Do NOT let this title start with "Harbor". mpv.rs finds its own embedded
+                // Do NOT let this title start with "Havoc Cine". mpv.rs finds its own embedded
                 // child by enumerating children of the main HWND and matching
-                // `class == "mpv"` or `(class.is_empty() && title.starts_with("Harbor"))`.
-                // A "Harbor..." title here risks this webview being taken for mpv and shoved
+                // `class == "mpv"` or `(class.is_empty() && title.starts_with("Havoc Cine"))`.
+                // A "Havoc Cine..." title here risks this webview being taken for mpv and shoved
                 // to HWND_BOTTOM or hidden with it.
                 .title("YouTube Music")
                 .parent_raw(parent)
@@ -315,7 +315,7 @@ pub async fn ytmusic_embed(app: AppHandle, geom: crate::mpv::MpvGeometry) -> Res
                 .shadow(false)
                 // A window.open() or target=_blank inside YouTube Music is cancelled by
                 // default, silently. Anything it wants to pop out (a share link, a policy page)
-                // belongs in the user's real browser, not a chromeless child of Harbor.
+                // belongs in the user's real browser, not a chromeless child of Havoc Cine.
                 .on_new_window(|url, _features| {
                     let _ = tauri_plugin_opener::open_url(url.as_str(), None::<&str>);
                     tauri::webview::NewWindowResponse::Deny
@@ -333,7 +333,7 @@ pub async fn ytmusic_embed(app: AppHandle, geom: crate::mpv::MpvGeometry) -> Res
                 tx.send(Ok(()))
             }
             Err(error) => {
-                eprintln!("[harbor::ytmusic] embed build failed: {error}");
+                eprintln!("[havoc::ytmusic] embed build failed: {error}");
                 tx.send(Err(format!("embed YouTube Music: {error}")))
             }
         };
@@ -346,7 +346,7 @@ pub async fn ytmusic_embed(app: AppHandle, geom: crate::mpv::MpvGeometry) -> Res
     ytmusic_set_visible(app, true).await
 }
 
-/// Harbor keeps an inactive view mounted and merely display:none's it for a minute, and a
+/// Havoc Cine keeps an inactive view mounted and merely display:none's it for a minute, and a
 /// native child window does not honour CSS. Leaving the Music tab therefore has to hide this
 /// explicitly, or YouTube Music stays painted over whatever comes next.
 #[cfg(windows)]

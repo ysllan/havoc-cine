@@ -1479,7 +1479,7 @@ impl Setups {
                 let id = job.id.clone();
                 let profile = job.profile.clone();
                 if std::thread::Builder::new()
-                    .name("harbor-game-setup".into())
+                    .name("havoc-game-setup".into())
                     .spawn(move || {
                         let mut last_activity = Instant::now() - FILE_ACTIVITY_INTERVAL;
                         #[cfg(windows)]

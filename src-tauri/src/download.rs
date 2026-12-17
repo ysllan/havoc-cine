@@ -140,7 +140,7 @@ async fn run_download(
         req = req.header(reqwest::header::RANGE, "bytes=0-");
     }
     eprintln!(
-        "[harbor::download] GET {} resume-from={}",
+        "[havoc::download] GET {} resume-from={}",
         log_host(url),
         start_byte
     );
@@ -151,7 +151,7 @@ async fn run_download(
     };
     let status = resp.status();
     eprintln!(
-        "[harbor::download] status={} content-length={:?}",
+        "[havoc::download] status={} content-length={:?}",
         status.as_u16(),
         resp.content_length()
     );
@@ -165,7 +165,7 @@ async fn run_download(
     }
     if !status.is_success() {
         eprintln!(
-            "[harbor::download] upstream rejected: HTTP {}",
+            "[havoc::download] upstream rejected: HTTP {}",
             status.as_u16()
         );
         return Err(DownloadEnd::Failed(format!("HTTP {}", status.as_u16())));
@@ -179,7 +179,7 @@ async fn run_download(
         .to_lowercase();
     let declared = resp.content_length();
     eprintln!(
-        "[harbor::download] content-type={} content-length={:?}",
+        "[havoc::download] content-type={} content-length={:?}",
         content_type, declared
     );
     let non_video = content_type.starts_with("text/")
@@ -190,7 +190,7 @@ async fn run_download(
         let body = resp.text().await.unwrap_or_default();
         let snippet: String = body.chars().take(500).collect();
         eprintln!(
-            "[harbor::download] NON-VIDEO response ({} bytes): {}",
+            "[havoc::download] NON-VIDEO response ({} bytes): {}",
             body.len(),
             snippet
         );
@@ -264,7 +264,7 @@ async fn run_download(
 
     if received < if audio { 1024 } else { MIN_VIDEO_BYTES } {
         eprintln!(
-            "[harbor::download] refusing {} bytes (not a video file)",
+            "[havoc::download] refusing {} bytes (not a video file)",
             received
         );
         let _ = tokio::fs::remove_file(&part).await;
@@ -278,7 +278,7 @@ async fn run_download(
         .await
         .map_err(|e| DownloadEnd::Failed(format!("rename: {}", e)))?;
 
-    eprintln!("[harbor::download] done {} bytes -> {}", received, dest);
+    eprintln!("[havoc::download] done {} bytes -> {}", received, dest);
     let _ = on_event.send(DownloadEvent::Progress { received, total });
     let _ = on_event.send(DownloadEvent::Done { received });
     Ok(())

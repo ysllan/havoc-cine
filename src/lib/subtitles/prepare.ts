@@ -527,7 +527,7 @@ async function defaultCreatePlayable(
       import("@tauri-apps/api/path"),
       import("@tauri-apps/plugin-fs"),
     ]);
-    const dir = await join(await tempDir(), "harbor-subs", "prepared");
+    const dir = await join(await tempDir(), "havoc-subs", "prepared");
     const random =
       globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(16).slice(2)}`;
     const privateDir = await join(dir, random);

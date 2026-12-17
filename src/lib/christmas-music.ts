@@ -15,7 +15,7 @@ type ChristmasMusicIndex = { builtAt: string; playlists: { id: string; songs: Ch
 
 export type ChristmasPlaylist = { id: string; tracks: MusicTrack[] };
 
-/** Harbor's catalog identity, so its source picker resolves the full recording. */
+/** Havoc Cine's catalog identity, so its source picker resolves the full recording. */
 function toTrack(song: ChristmasSong): MusicTrack {
   return {
     id: `itunes:track:${song.id}`,

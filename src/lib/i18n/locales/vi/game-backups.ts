@@ -52,7 +52,7 @@ export default {
   "games.backups.restore": "Khôi phục bản lưu",
   "games.backups.recoveryNote":
     "HAVOC CINE giữ một bản lưu phục hồi và thư mục gốc trước khi thay thế dữ liệu lưu.",
-  "games.backups.localNote": "Được giữ trong thư mục đã chọn, riêng cho từng hồ sơ Harbor.",
+  "games.backups.localNote": "Được giữ trong thư mục đã chọn, riêng cho từng hồ sơ Havoc Cine.",
   "games.backups.openRecovery": "Mở thư mục gốc",
   "games.backups.reviewUndo": "Xem xét hoàn tác",
   "games.backups.result.restored": "Bản lưu của bạn đã được khôi phục",

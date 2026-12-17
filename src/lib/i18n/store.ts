@@ -19,7 +19,7 @@ function storedUiLocale(): { language: UiLanguage; region?: string } {
   const fallback = { language: "en" as const, region: resolveUiRegion(undefined, runtimeLocale()) };
   if (typeof localStorage === "undefined") return fallback;
   try {
-    const profileState = JSON.parse(localStorage.getItem("harbor.profiles.v1") ?? "null") as {
+    const profileState = JSON.parse(localStorage.getItem("havoc.profiles.v1") ?? "null") as {
       activeId?: string | null;
       profiles?: Array<{ id: string; settingsLinked?: boolean }>;
     } | null;
@@ -27,9 +27,9 @@ function storedUiLocale(): { language: UiLanguage; region?: string } {
     const activeProfile = profileState?.profiles?.find((p) => p.id === activeId);
     const preferredKey =
       activeProfile?.settingsLinked === false
-        ? `harbor.settings.${activeId}`
-        : "harbor.settings.shared";
-    for (const key of [preferredKey, "harbor.settings.shared", "harbor.settings"]) {
+        ? `havoc.settings.${activeId}`
+        : "havoc.settings.shared";
+    for (const key of [preferredKey, "havoc.settings.shared", "havoc.settings"]) {
       const raw = localStorage.getItem(key);
       if (!raw) continue;
       const stored = JSON.parse(raw) as { uiLanguage?: unknown; region?: unknown };

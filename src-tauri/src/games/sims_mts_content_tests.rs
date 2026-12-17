@@ -129,9 +129,9 @@ fn markup_gaps_and_limits_remain_visible() {
     );
 }
 #[test]
-#[ignore = "Requires original public creator HTML via HARBOR_SIMS_CC_FIXTURES"]
+#[ignore = "Requires original public creator HTML via HAVOC_SIMS_CC_FIXTURES"]
 fn observed_creator_list_keeps_all_twenty_nine_items_and_duplicate_destinations() {
-    let root = std::path::PathBuf::from(std::env::var("HARBOR_SIMS_CC_FIXTURES").unwrap());
+    let root = std::path::PathBuf::from(std::env::var("HAVOC_SIMS_CC_FIXTURES").unwrap());
     for file in ["../tray-images/echron.html", "mts-cc-current.html"] {
         let value = read(&std::fs::read_to_string(root.join(file)).unwrap());
         assert!(value.listed && !value.partial, "{file}");

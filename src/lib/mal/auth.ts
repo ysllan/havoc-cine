@@ -19,7 +19,7 @@ type PendingAuthorization = {
   profileId: string;
   createdAt: number;
 };
-const PENDING_KEY = "harbor.mal.authorization.v1";
+const PENDING_KEY = "havoc.mal.authorization.v1";
 let pendingAuthorization: PendingAuthorization | null = null;
 
 export function cancelAuthorization(): void {

@@ -3,8 +3,8 @@ import type { MusicConnection, MusicSourceCandidate, MusicTrack } from "./types"
 import { hydrateJsonStore, readJsonStore, writeLocalJson } from "./local-store";
 
 export const MUSIC_SOURCE_CONSENT_VERSION = 1;
-export const MUSIC_SOURCE_CONSENT_KEY = "harbor.music.source-consent.v1";
-export const MUSIC_SOURCE_CONSENT_EVENT = "harbor:music-source-consent";
+export const MUSIC_SOURCE_CONSENT_KEY = "havoc.music.source-consent.v1";
+export const MUSIC_SOURCE_CONSENT_EVENT = "havoc:music-source-consent";
 const CONSENT_STORE = "source-consent";
 const CONSENT_CHECKPOINT_KEY = `${MUSIC_SOURCE_CONSENT_KEY}.checkpoint`;
 

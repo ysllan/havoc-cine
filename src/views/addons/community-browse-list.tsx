@@ -241,7 +241,7 @@ function RisingList({
         <p className="font-display text-[18px] font-medium text-ink">{t("No velocity data yet")}</p>
         <p className="mt-1.5 text-[12.5px] text-ink-muted">
           {t(
-            "Trending tracks star growth across your Harbor visits. Open the addons page again tomorrow and the top risers will appear here.",
+            "Trending tracks star growth across your Havoc Cine visits. Open the addons page again tomorrow and the top risers will appear here.",
           )}
         </p>
       </div>
@@ -353,7 +353,7 @@ function CommunityRow({
           <span className="truncate text-[16px] font-semibold text-ink">{name}</span>
           {addon.stars > 0 && (
             <span className="inline-flex h-5 items-center gap-1 rounded-full bg-canvas/70 px-1.5 text-[10.5px] font-bold text-accent ring-1 ring-accent/30">
-              <Star size={9} strokeWidth={2.6} fill="currentColor" className="harbor-rating-star" />
+              <Star size={9} strokeWidth={2.6} fill="currentColor" className="havoc-rating-star" />
               {addon.stars.toLocaleString()}
             </span>
           )}

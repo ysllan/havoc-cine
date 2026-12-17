@@ -8,7 +8,7 @@ export type MalWatched = { watchedKeys: Set<string>; completed: boolean };
 
 const EMPTY: MalWatched = { watchedKeys: new Set(), completed: false };
 
-export function useMalWatched(harborId: string, episodes: KitsuEpisode[]): MalWatched {
+export function useMalWatched(havocId: string, episodes: KitsuEpisode[]): MalWatched {
   const { isConnected } = useMal();
   const [result, setResult] = useState<MalWatched>(EMPTY);
   const epSig = useMemo(
@@ -22,13 +22,13 @@ export function useMalWatched(harborId: string, episodes: KitsuEpisode[]): MalWa
   episodesRef.current = episodes;
 
   useEffect(() => {
-    if (!isConnected || !harborId) {
+    if (!isConnected || !havocId) {
       setResult(EMPTY);
       return;
     }
     let cancelled = false;
     void (async () => {
-      const malId = await resolveMalMediaId(harborId).catch(() => null);
+      const malId = await resolveMalMediaId(havocId).catch(() => null);
       if (cancelled || malId == null) return;
       const info = await fetchListEntry(malId).catch(() => null);
       if (cancelled || !info) return;
@@ -59,7 +59,7 @@ export function useMalWatched(harborId: string, episodes: KitsuEpisode[]): MalWa
     return () => {
       cancelled = true;
     };
-  }, [harborId, isConnected, epSig]);
+  }, [havocId, isConnected, epSig]);
 
   return result;
 }

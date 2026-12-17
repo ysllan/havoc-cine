@@ -52,19 +52,19 @@ export function ProfilePickerModal() {
     if (!isNuvio) return;
     void fetchNuvioAvatarCatalog();
     const onNuvioSync = () => setNuvioState(loadNuvioState());
-    window.addEventListener("harbor:nuvio-state-changed", onNuvioSync);
-    window.addEventListener("harbor:nuvio-profile-changed", onNuvioSync);
-    window.addEventListener("harbor:nuvio-profiles-updated", onNuvioSync);
-    window.addEventListener("harbor:secondary-privileges-changed", onNuvioSync);
-    window.addEventListener("harbor:settings-changed", onNuvioSync);
-    window.addEventListener("harbor:profiles-updated", onNuvioSync);
+    window.addEventListener("havoc:nuvio-state-changed", onNuvioSync);
+    window.addEventListener("havoc:nuvio-profile-changed", onNuvioSync);
+    window.addEventListener("havoc:nuvio-profiles-updated", onNuvioSync);
+    window.addEventListener("havoc:secondary-privileges-changed", onNuvioSync);
+    window.addEventListener("havoc:settings-changed", onNuvioSync);
+    window.addEventListener("havoc:profiles-updated", onNuvioSync);
     return () => {
-      window.removeEventListener("harbor:secondary-privileges-changed", onNuvioSync);
-      window.removeEventListener("harbor:settings-changed", onNuvioSync);
-      window.removeEventListener("harbor:profiles-updated", onNuvioSync);
-      window.removeEventListener("harbor:nuvio-state-changed", onNuvioSync);
-      window.removeEventListener("harbor:nuvio-profile-changed", onNuvioSync);
-      window.removeEventListener("harbor:nuvio-profiles-updated", onNuvioSync);
+      window.removeEventListener("havoc:secondary-privileges-changed", onNuvioSync);
+      window.removeEventListener("havoc:settings-changed", onNuvioSync);
+      window.removeEventListener("havoc:profiles-updated", onNuvioSync);
+      window.removeEventListener("havoc:nuvio-state-changed", onNuvioSync);
+      window.removeEventListener("havoc:nuvio-profile-changed", onNuvioSync);
+      window.removeEventListener("havoc:nuvio-profiles-updated", onNuvioSync);
     };
   }, [isNuvio]);
 
@@ -131,10 +131,10 @@ export function ProfilePickerModal() {
       });
     };
     reload();
-    window.addEventListener("harbor:picker-bg-changed", reload);
+    window.addEventListener("havoc:picker-bg-changed", reload);
     return () => {
       alive = false;
-      window.removeEventListener("harbor:picker-bg-changed", reload);
+      window.removeEventListener("havoc:picker-bg-changed", reload);
     };
   }, [pickerOpen, isNuvio]);
 

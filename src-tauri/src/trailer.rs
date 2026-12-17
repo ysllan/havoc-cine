@@ -21,7 +21,7 @@ const FORMAT_HIGH_MERGED: &str =
     "bestvideo[height<=720][ext=mp4][vcodec^=avc1]+bestaudio[ext=m4a]/bestvideo[height<=720][ext=mp4]+bestaudio[ext=m4a]/bestvideo[height<=720]+bestaudio/best[height<=720][ext=mp4][vcodec!=none][acodec!=none]";
 
 fn cache_dir() -> PathBuf {
-    std::env::temp_dir().join("harbor-trailers")
+    std::env::temp_dir().join("havoc-trailers")
 }
 
 fn sanitize_id(id: &str) -> Result<String, String> {
@@ -124,7 +124,7 @@ fn download_metadata(output: &YtDlpOutput) -> Result<DownloadMetadata, String> {
     let stdout = String::from_utf8_lossy(&output.stdout);
     let json = stdout
         .lines()
-        .find_map(|line| line.strip_prefix("HARBOR_TRAILER:"))
+        .find_map(|line| line.strip_prefix("HAVOC_TRAILER:"))
         .ok_or_else(|| "yt-dlp did not report completed trailer metadata".to_string())?;
     let metadata: DownloadMetadata =
         serde_json::from_str(json).map_err(|error| format!("trailer metadata: {error}"))?;
@@ -171,7 +171,7 @@ impl KillProcess for CommandChild {
 }
 
 fn ytdlp_temp_dir() -> PathBuf {
-    std::env::temp_dir().join("harbor-ytdlp")
+    std::env::temp_dir().join("havoc-ytdlp")
 }
 
 fn ytdlp_sidecar(app: &tauri::AppHandle, label: &str) -> Result<Command, String> {
@@ -255,7 +255,7 @@ pub(crate) fn sweep_ytdlp_extractions() {
         removed += purge_extractions(&shared, Duration::from_secs(6 * 3600), true, now);
     }
     if removed > 0 {
-        eprintln!("[harbor::trailer] removed {removed} orphaned yt-dlp extraction directories");
+        eprintln!("[havoc::trailer] removed {removed} orphaned yt-dlp extraction directories");
     }
 }
 
@@ -344,7 +344,7 @@ pub(crate) async fn run_yt_dlp(
                             stderr: output.stderr,
                         };
                         if output.success {
-                            eprintln!("[harbor::trailer] system yt-dlp completed {label}");
+                            eprintln!("[havoc::trailer] system yt-dlp completed {label}");
                             return Ok(output);
                         }
                         yt_dlp_failure("system", label, &output)
@@ -352,7 +352,7 @@ pub(crate) async fn run_yt_dlp(
                     Err(error) => format!("system yt-dlp {label} could not start: {error}"),
                 }
             };
-            eprintln!("[harbor::trailer] {system_failure}; trying bundled yt-dlp");
+            eprintln!("[havoc::trailer] {system_failure}; trying bundled yt-dlp");
 
             let bundled = match ytdlp_sidecar(app, label) {
                 Ok(command) => collect_sidecar_output(command, args, label).await,
@@ -361,7 +361,7 @@ pub(crate) async fn run_yt_dlp(
             match bundled {
                 Ok(output) => {
                     if output.success {
-                        eprintln!("[harbor::trailer] bundled yt-dlp completed {label}");
+                        eprintln!("[havoc::trailer] bundled yt-dlp completed {label}");
                         Ok(output)
                     } else {
                         Err(format!(
@@ -401,7 +401,7 @@ fn download_args(format: &str, output: &str, url: &str, ffmpeg: Option<&Path>) -
         "--no-mtime".into(),
         "--no-simulate".into(),
         "--print".into(),
-        "after_move:HARBOR_TRAILER:{\"title\":%(title)j,\"duration\":%(duration)j,\"height\":%(height)j}".into(),
+        "after_move:HAVOC_TRAILER:{\"title\":%(title)j,\"duration\":%(duration)j,\"height\":%(height)j}".into(),
     ];
     if let Some(path) = ffmpeg {
         args.push("--ffmpeg-location".into());
@@ -797,7 +797,7 @@ pub async fn fetch_trailer(
             let Some((fallback_format, fallback_merges)) =
                 fallback_format(quality, wants_merge, ffmpeg.is_some())
             else {
-                eprintln!("[harbor::trailer] download failed quality={quality}: {primary_error}");
+                eprintln!("[havoc::trailer] download failed quality={quality}: {primary_error}");
                 return Err(primary_error);
             };
             let fallback_label = if fallback_merges {
@@ -806,7 +806,7 @@ pub async fn fetch_trailer(
                 "progressive fallback"
             };
             eprintln!(
-            "[harbor::trailer] primary download failed quality={quality}: {primary_error}; retrying {fallback_label}"
+            "[havoc::trailer] primary download failed quality={quality}: {primary_error}; retrying {fallback_label}"
         );
             let _ = std::fs::remove_file(&file_path);
             let fallback_ffmpeg = if fallback_merges {
@@ -827,13 +827,13 @@ pub async fn fetch_trailer(
         )
         .map_err(|fallback_error| {
             eprintln!(
-                "[harbor::trailer] {fallback_label} failed quality={quality}: {fallback_error}"
+                "[havoc::trailer] {fallback_label} failed quality={quality}: {fallback_error}"
             );
             format!(
                 "primary trailer download failed: {primary_error}; {fallback_label} failed: {fallback_error}"
             )
         })?;
-            eprintln!("[harbor::trailer] {fallback_label} completed quality={quality}");
+            eprintln!("[havoc::trailer] {fallback_label} completed quality={quality}");
             output
         }
     };
@@ -846,12 +846,12 @@ pub async fn fetch_trailer(
         return Err("downloaded file is too small".to_string());
     }
 
-    eprintln!("[harbor::trailer] verified download bytes={size_bytes} quality={quality}");
+    eprintln!("[havoc::trailer] verified download bytes={size_bytes} quality={quality}");
 
     let metadata = download_metadata(&output)?;
     if let Ok(json) = serde_json::to_vec(&metadata) {
         if let Err(error) = std::fs::write(file_path.with_extension("json"), json) {
-            eprintln!("[harbor::trailer] could not cache metadata: {error}");
+            eprintln!("[havoc::trailer] could not cache metadata: {error}");
         }
     }
     sweep_cache();

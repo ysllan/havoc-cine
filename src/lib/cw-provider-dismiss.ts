@@ -66,7 +66,7 @@ export type ProviderQueueOrigin = {
 type ProviderSnapshot = { items: LibraryItem[]; complete: boolean };
 type ProviderDeleteOutcome = { ok: boolean; retryAfterMs?: number; rateLimited?: boolean };
 
-const QUEUE_KEY = "harbor.cw.provider-clear.v1";
+const QUEUE_KEY = "havoc.cw.provider-clear.v1";
 const MAX_QUEUE = 100;
 const RETRY_BASE_MS = 30_000;
 const RETRY_MAX_MS = 30 * 60_000;
@@ -632,7 +632,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
   // also covers a launch while the provider account is still restoring.
   window.setTimeout(() => void flushProviderDismissQueue(), 3_000);
   window.addEventListener("online", () => void flushProviderDismissQueue());
-  window.addEventListener("harbor:active-profile-changed", () => void flushProviderDismissQueue());
+  window.addEventListener("havoc:active-profile-changed", () => void flushProviderDismissQueue());
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") void flushProviderDismissQueue(false);
   });

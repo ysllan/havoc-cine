@@ -28,7 +28,7 @@ test("HDR shell mounts with the actual profile, auth and navigation contexts", (
   const writes = [];
   const store = new Map([
     [
-      "harbor.profiles.v1",
+      "havoc.profiles.v1",
       JSON.stringify({
         activeId: "selected",
         profiles: [
@@ -37,7 +37,7 @@ test("HDR shell mounts with the actual profile, auth and navigation contexts", (
         ],
       }),
     ],
-    ["harbor.settings.shared", JSON.stringify({ defaultProfileId: "primary" })],
+    ["havoc.settings.shared", JSON.stringify({ defaultProfileId: "primary" })],
   ]);
   const localStorage = {
     getItem: (key) => store.get(key) ?? null,

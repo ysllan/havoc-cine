@@ -90,7 +90,7 @@ export function BeforeAfter({
               value={pos}
               onChange={(e) => setPos(Number(e.target.value))}
               aria-label={t("Compare before and after")}
-              className="harbor-slider w-full"
+              className="havoc-slider w-full"
               style={fillStyle(pos, 0, 100, 5)}
             />
           </div>

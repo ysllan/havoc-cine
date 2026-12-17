@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.DialogInterface
 import android.view.View
 import android.widget.Button
-import harbor.compat.host.PlatformHost
+import havoc.compat.host.PlatformHost
 
 open class AlertDialog(private val host: Context? = null) : DialogInterface {
 

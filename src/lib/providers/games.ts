@@ -1,6 +1,6 @@
 import { registerEvictable } from "@/lib/maintenance";
 import { safeFetch } from "@/lib/safe-fetch";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 import type { FavoriteMedia, FavoriteSearchResult } from "./favorites-types";
 
 export type GameSource = "igdb" | "steam";
@@ -31,7 +31,7 @@ export type GameSearchOptions = {
 };
 
 const IGDB_API = "https://api.igdb.com/v4/games";
-const IGDB_PROXY = `${HARBOR_API_BASE}/api/igdb/games`;
+const IGDB_PROXY = `${HAVOC_API_BASE}/api/igdb/games`;
 const IGDB_IMAGE = "https://images.igdb.com/igdb/image/upload";
 const STEAM_SEARCH = "https://store.steampowered.com/api/storesearch/";
 const STEAM_CDN = "https://cdn.cloudflare.steamstatic.com/steam/apps";

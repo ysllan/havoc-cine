@@ -25,7 +25,7 @@ const RULES: Rule[] = [
     (_m, head, scheme) => `${head}${scheme ?? ""}${REDACTED}`,
   ],
   [
-    /(harbor\.(?:theme-session|session\.token|auth(?:\.[A-Za-z0-9_.-]+)?))("?\s*[:=]\s*"?)([^"'\s,;&})]+)/gi,
+    /(havoc\.(?:theme-session|session\.token|auth(?:\.[A-Za-z0-9_.-]+)?))("?\s*[:=]\s*"?)([^"'\s,;&})]+)/gi,
     (_m, key, sep) => `${key}${sep}${REDACTED}`,
   ],
   [

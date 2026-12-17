@@ -22,7 +22,7 @@ import {
   X,
 } from "lucide-react";
 import { NavGlyph } from "@/components/icons/nav-glyph";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HavocMark } from "@/components/icons/havoc-mark";
 import { sourceTransfer } from "@/lib/games/source-transfer-state";
 import { uniqueSourceFiles } from "@/lib/games/source-files";
 import { SourceTransferStatus } from "./game-source-transfer";
@@ -539,7 +539,7 @@ export function SourceReleaseRow({
               <div className="games-source-file-identity">
                 {file.kind === "magnet" ? (
                   <span className="games-source-art games-source-file-art" aria-hidden="true">
-                    <HarborMark />
+                    <HavocMark />
                   </span>
                 ) : (
                   <GameSourceIcon

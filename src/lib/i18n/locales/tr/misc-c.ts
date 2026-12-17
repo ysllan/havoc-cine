@@ -9,7 +9,7 @@ const miscC: Record<string, string> = {
   "Send to TV now": "Şimdi TV'ye gönder",
   Sending: "Gönderiliyor",
   "Sending to Trakt…": "Trakt'a gönderiliyor…",
-  "Sending to that Harbor": "O HAVOC CINE'a gönderiliyor",
+  "Sending to that Havoc Cine": "O HAVOC CINE'a gönderiliyor",
   "Sending to your TV": "TV'nize gönderiliyor",
   "Sending...": "Gönderiliyor...",
   "Sends only the chapter you open to DeepSeek. Volumes, chapters, and metadata stay unchanged.":
@@ -29,7 +29,7 @@ const miscC: Record<string, string> = {
   "Services you have": "Sahip olduğunuz hizmetler",
   "Session ID or v4 access token": "Oturum kimliği veya v4 erişim belirteci",
   "Set a 4-digit PIN": "4 haneli bir PIN belirleyin",
-  "Set a Harbor profile picture first": "Önce bir HAVOC CINE profil resmi ayarlayın",
+  "Set a Havoc Cine profile picture first": "Önce bir HAVOC CINE profil resmi ayarlayın",
   "Set as theme backdrop": "Tema arka planı olarak ayarla",
   "Set on <html>. Use them to scope styles to a specific layout/card/button choice.":
     "<html> üzerinde ayarlanır. Stilleri belirli bir düzen, kart veya düğme seçimiyle sınırlamak için kullanın.",
@@ -38,17 +38,17 @@ const miscC: Record<string, string> = {
   "Set sail": "Yelken aç",
   "Set to where the video is right now": "Videonun şu anki konumuna ayarla",
   "Set up Anime4K": "Anime4K'yı kur",
-  "Set up Harbor": "HAVOC CINE'ı kur",
+  "Set up Havoc Cine": "HAVOC CINE'ı kur",
   "Set up a debrid": "Debrid hizmeti kur",
-  "Set up at least one readable eBook source to begin. Metadata can describe a book, but a folder, extension, or custom source is what lets Harbor open it.":
+  "Set up at least one readable eBook source to begin. Metadata can describe a book, but a folder, extension, or custom source is what lets Havoc Cine open it.":
     "Başlamak için okunabilir en az bir eKitap kaynağı ayarlayın. Meta veriler bir kitabı tanımlayabilir ancak HAVOC CINE'ın kitabı açabilmesi için bir klasör, eklenti veya özel kaynak gerekir.",
   "Set up eBooks": "eKitapları ayarla",
   "Set up my TV from this computer": "TV'mi bu bilgisayardan kur",
   "Set up your own Cloudflare Worker rather than borrowing this one.":
     "Bunu kullanmak yerine kendi Cloudflare Worker'ınızı kurun.",
-  "Set your MyAnimeList profile picture as your Harbor avatar.":
+  "Set your MyAnimeList profile picture as your Havoc Cine avatar.":
     "MyAnimeList profil resminizi HAVOC CINE avatarınız olarak ayarlayın.",
-  "Sets streaming availability and the Now Playing release window. Pick a country and Harbor offers to match the interface, metadata, subtitle, and audio languages to it.":
+  "Sets streaming availability and the Now Playing release window. Pick a country and Havoc Cine offers to match the interface, metadata, subtitle, and audio languages to it.":
     "Yayın erişilebilirliğini ve Vizyondakiler için gösterim aralığını belirler. Bir ülke seçtiğinizde HAVOC CINE; arayüz, meta veri, altyazı ve ses dillerini bu ülkeye göre ayarlamayı önerir.",
   "Setting up an addon": "Eklenti ayarlanıyor",
   "Setting up the hand-off…": "Aktarım hazırlanıyor…",
@@ -64,7 +64,7 @@ const miscC: Record<string, string> = {
   "Shaders (Anime4K + installed)": "Gölgelendiriciler (Anime4K + yüklü olanlar)",
   "Shaders installed": "Gölgelendiriciler yüklendi",
   Shadow: "Gölge",
-  "Shape the metadata and reading language Harbor uses without changing your original files.":
+  "Shape the metadata and reading language Havoc Cine uses without changing your original files.":
     "Özgün dosyalarınızı değiştirmeden HAVOC CINE'ın kullandığı meta verileri ve okuma dilini belirleyin.",
   "Share a pack": "Paket paylaş",
   "Share a theme": "Tema paylaş",
@@ -105,7 +105,7 @@ const miscC: Record<string, string> = {
   "Show TMDB score on cards": "Kartlarda TMDB puanını göster",
   "Show Trakt score on cards": "Kartlarda Trakt puanını göster",
   "Show Up Next on Simkl rail": "Simkl şeridinde Sıradaki'ni göster",
-  "Show a Skip Intro / Skip Credits button when Harbor detects one. Turn this off to never show it. The button hides itself when the intro or credits end, or after the delay below.":
+  "Show a Skip Intro / Skip Credits button when Havoc Cine detects one. Turn this off to never show it. The button hides itself when the intro or credits end, or after the delay below.":
     "HAVOC CINE algıladığında Jeneriği Atla / Kapanış Jeneriğini Atla düğmesini gösterir. Hiç gösterilmemesi için bunu kapatın. Düğme, jenerik veya kapanış jeneriği bittiğinde ya da aşağıdaki gecikmeden sonra kendini gizler.",
   "Show a Skip button when a known injected ad plays, and a small report button on new releases so you can mark ads for review.":
     "Bilinen bir gömülü reklam oynatıldığında Atla düğmesini, yeni çıkan içeriklerdeyse reklamları incelenmek üzere işaretleyebilmeniz için küçük bir bildirme düğmesini gösterir.",
@@ -178,9 +178,9 @@ const miscC: Record<string, string> = {
     "Gerçekte ne izlediğinizi oynatıcıda başlığın altında gösterir.",
   "Show what you're actually watching, under the title in the player.":
     "Gerçekte ne izlediğinizi oynatıcıda başlığın altında gösterir.",
-  "Show your Harbor profile picture on the community":
+  "Show your Havoc Cine profile picture on the community":
     "HAVOC CINE profil fotoğrafını toplulukta göster",
-  "Show your operating system's own title bar with its minimize, maximize, and close buttons. They stay reachable everywhere, including while a video is playing. Turn this off to use Harbor's built-in window buttons.":
+  "Show your operating system's own title bar with its minimize, maximize, and close buttons. They stay reachable everywhere, including while a video is playing. Turn this off to use Havoc Cine's built-in window buttons.":
     "İşletim sisteminizin kendi başlık çubuğunu simge durumuna küçültme, ekranı kaplama ve kapatma düğmeleriyle birlikte gösterir. Video oynatılırken bile her yerden erişilebilirler. HAVOC CINE'ın yerleşik pencere düğmelerini kullanmak için bunu kapatın.",
   "Show {label}": "{label} öğesini göster",
   "Show {n} more reviews": "{n} inceleme daha göster",
@@ -207,7 +207,7 @@ const miscC: Record<string, string> = {
   "Sign in from the My themes tab to join the conversation.":
     "Sohbete katılmak için Temalarım sekmesinden oturum açın.",
   "Sign in to Stremio": "Stremio'ya giriş yap",
-  "Sign in to Stremio first so Harbor knows which watchlist to sync.":
+  "Sign in to Stremio first so Havoc Cine knows which watchlist to sync.":
     "HAVOC CINE'ın hangi izleme listesini eşitleyeceğini bilmesi için önce Stremio'da oturum açın.",
   "Sign in to Stremio first. This reads the active profile's library.":
     "Önce Stremio'da oturum açın. Bu işlem etkin profilin kitaplığını okur.",
@@ -219,9 +219,9 @@ const miscC: Record<string, string> = {
     "Kütüphanenizi burada görmek için Stremio'da oturum açın veya Ayarlar'dan Trakt'ı bağlayın.",
   "Sign in to comment": "Yorum yapmak için oturum açın",
   "Sign in to get a shareable link.": "Paylaşılabilir bir bağlantı almak için giriş yapın.",
-  "Sign in to mirror your Continue Watching, watchlist, and any addons you've already curated. Optional; Harbor works fully signed-out.":
+  "Sign in to mirror your Continue Watching, watchlist, and any addons you've already curated. Optional; Havoc Cine works fully signed-out.":
     "İzlemeye Devam Et listenizi, İzleme Listenizi ve daha önce düzenlediğiniz eklentileri eşitlemek için giriş yapın. Bu adım isteğe bağlıdır; HAVOC CINE, giriş yapmadan da tüm özellikleriyle çalışır.",
-  "Sign in to your Harbor account first. Imported ratings are saved to your profile.":
+  "Sign in to your Havoc Cine account first. Imported ratings are saved to your profile.":
     "Önce HAVOC CINE hesabınızda oturum açın. İçe aktarılan puanlar profilinize kaydedilir.",
   "Sign in with": "Şununla giriş yap",
   "Sign in with Discord": "Discord ile oturum aç",
@@ -231,7 +231,7 @@ const miscC: Record<string, string> = {
   "Sign in, or make an account": "Oturum açın veya hesap oluşturun",
   "Sign-in failed": "Giriş başarısız oldu",
   "Signed in. Your library is on the TV.": "Oturum açıldı. Kütüphaneniz artık TV'de.",
-  "Signing in to your Harbor account. Your profiles will appear in a moment.":
+  "Signing in to your Havoc Cine account. Your profiles will appear in a moment.":
     "HAVOC CINE hesabınızda oturum açılıyor. Profilleriniz birazdan görünecek.",
   "Signing in...": "Oturum açılıyor...",
   "Signing in…": "Giriş yapılıyor…",
@@ -251,7 +251,7 @@ const miscC: Record<string, string> = {
     "Kim izliyor ekranını atlayıp her zaman bu profille başlatır. PIN kilitli profiller varsayılan olamaz.",
   "Skip ad": "Reklamı geç",
   "Skip for now": "Şimdilik atla",
-  "Skip if you'd rather just use Cinemeta. Harbor still works, you'll just see fewer rails.":
+  "Skip if you'd rather just use Cinemeta. Havoc Cine still works, you'll just see fewer rails.":
     "Yalnızca Cinemeta kullanmayı tercih ediyorsanız bu adımı atlayın. HAVOC CINE çalışmaya devam eder, yalnızca daha az satır görürsünüz.",
   "Skip injected ad": "Eklenen reklamı atla",
   "Skip injected ad?": "Gömülü reklam atlansın mı?",
@@ -259,12 +259,12 @@ const miscC: Record<string, string> = {
   "Skip intros & credits": "Açılış ve kapanış jeneriklerini atla",
   "Skip intros and credits": "Girişleri ve kapanış jeneriklerini atla",
   "Skip setup": "Kurulumu atla",
-  "Skip the 'stream over peer-to-peer?' prompt and start uncached torrents immediately. Harbor remembers your choice after the first confirmation anyway.":
+  "Skip the 'stream over peer-to-peer?' prompt and start uncached torrents immediately. Havoc Cine remembers your choice after the first confirmation anyway.":
     "“Eşler arası ağ üzerinden yayınlansın mı?” istemini atlayıp önbelleğe alınmamış torrentleri hemen başlatır. HAVOC CINE ilk onaydan sonra seçiminizi zaten hatırlar.",
   "Skip these tracks": "Bu parçaları atla",
-  "Skip this and Harbor runs on Cinemeta. You just see fewer rows.":
+  "Skip this and Havoc Cine runs on Cinemeta. You just see fewer rows.":
     "Bunu atlarsanız HAVOC CINE, Cinemeta ile çalışır. Yalnızca daha az satır görürsünüz.",
-  "Skip this and Harbor still works. Your library just stays local.":
+  "Skip this and Havoc Cine still works. Your library just stays local.":
     "Bunu atlarsanız HAVOC CINE yine çalışır. Kütüphaneniz yerel kalır.",
   "Skip, I can do this later": "Atla, bunu daha sonra yapabilirim",
   "Skipped, not rated or not supported": "Atlandı, puanlanmadı veya desteklenmiyor",
@@ -382,7 +382,7 @@ const miscC: Record<string, string> = {
   "Stops the TV playing to an empty room all night.":
     "TV'nin boş bir odada bütün gece oynatmaya devam etmesini engeller.",
   Storage: "Depolama",
-  "Storage is full. Clear Harbor cache storage, then try saving again.":
+  "Storage is full. Clear Havoc Cine cache storage, then try saving again.":
     "Depolama alanı dolu. HAVOC CINE önbelleğini temizleyip yeniden kaydetmeyi deneyin.",
   "Store each title in its own folder with its EPUB or PDF":
     "Her eseri EPUB veya PDF dosyasıyla birlikte ayrı bir klasörde sakla",
@@ -398,7 +398,7 @@ const miscC: Record<string, string> = {
   "Stream quality in player": "Oynatıcıda yayın kalitesi",
   "Stream ranking": "Yayın sıralaması",
   "Stream this via peer-to-peer?": "Bunu P2P üzerinden oynatmak istiyor musunuz?",
-  "Stream torrents straight from Harbor's built-in engine when you have no debrid set up, or a torrent isn't cached. This connects to peers over your own connection. Turn off to only ever play debrid and direct links.":
+  "Stream torrents straight from Havoc Cine's built-in engine when you have no debrid set up, or a torrent isn't cached. This connects to peers over your own connection. Turn off to only ever play debrid and direct links.":
     "Debrid ayarlamadığınızda veya bir torrent önbellekte olmadığında torrentleri doğrudan HAVOC CINE'ın yerleşik motoruyla yayınlayın. Bu, kendi bağlantınız üzerinden eşlere bağlanır. Yalnızca debrid ve doğrudan bağlantıları oynatmak için kapatın.",
   "Streaming catalogs (Netflix, Disney+, etc.)": "Yayın katalogları (Netflix, Disney+ vb.)",
   "Streaming quality": "Yayın kalitesi",
@@ -493,7 +493,7 @@ const miscC: Record<string, string> = {
     "TMDB, kaydolurken bir captcha gösterebilir. Devam etmek için bunu tamamlayın.",
   "TV Settings": "TV Ayarları",
   "TV only": "Yalnızca TV",
-  "TV only. Older sets crop the outer edge of the picture. Nudge Harbor inward until nothing is cut off.":
+  "TV only. Older sets crop the outer edge of the picture. Nudge Havoc Cine inward until nothing is cut off.":
     "Yalnızca TV. Eski televizyonlar görüntünün dış kenarını kırpar. Hiçbir şey kesilmeyene kadar HAVOC CINE'ı içeri doğru kaydırın.",
   "TV shows wide art cards with the logo on them. Poster is the classic grid.":
     "TV, üzerinde logo bulunan geniş görsel kartları gösterir. Poster ise klasik ızgara görünümüdür.",
@@ -538,7 +538,7 @@ const miscC: Record<string, string> = {
   "Thanks! This helps us know the betas are heading the right way.":
     "Teşekkürler! Bu, beta sürümlerin doğru yönde ilerleyip ilerlemediğini anlamamıza yardımcı oluyor.",
   "Thanks. Sent for review.": "Teşekkürler. İncelenmek üzere gönderildi.",
-  "That Harbor is on the network but is not answering, so it cannot be driven.":
+  "That Havoc Cine is on the network but is not answering, so it cannot be driven.":
     "HAVOC CINE ağda ancak yanıt vermiyor, bu nedenle uzaktan kontrol edilemiyor.",
   "That SVG is {size} (max 512 KB). Optimize it at svgomg or save it smaller and try again.":
     "Bu SVG {size} boyutunda (en fazla 512 KB). svgomg ile optimize edin veya daha küçük kaydedip tekrar deneyin.",
@@ -558,7 +558,7 @@ const miscC: Record<string, string> = {
     "Beş seçim sınırına ulaştınız. Değiştirmek için birinin seçimini kaldırın.",
   "That list is private or doesn't exist. Public lists only.":
     "Bu liste gizli veya mevcut değil. Yalnızca herkese açık listeler kullanılabilir.",
-  'That looks like the v4 Read Access Token. Harbor needs the shorter "API Key (v3 auth)" from the same page.':
+  'That looks like the v4 Read Access Token. Havoc Cine needs the shorter "API Key (v3 auth)" from the same page.':
     "Bu, v4 Read Access Token'a benziyor. HAVOC CINE'a aynı sayfadaki daha kısa \"API Key (v3 auth)\" gerekiyor.",
   "That page is full": "Bu sayfa dolu",
   "That was the hard part": "Zor kısmı tamamladınız",
@@ -631,7 +631,7 @@ const miscC: Record<string, string> = {
     "Sağlayıcı isteği reddetti. Bağlantının süresi dolmuş, bölge kısıtlamalı veya kotası tükenmiş olabilir.",
   "The provider's server could not be reached. It may be offline, or you have no connection.":
     "Sağlayıcının sunucusuna ulaşılamadı. Sunucu çevrimdışı olabilir veya bağlantınız olmayabilir.",
-  "The provider's server returned an error. Nothing on Harbor's side can fix this. Pick another source.":
+  "The provider's server returned an error. Nothing on Havoc Cine's side can fix this. Pick another source.":
     "Sağlayıcının sunucusu hata döndürdü. HAVOC CINE tarafında bunu düzeltecek bir işlem yok. Başka bir kaynak seçin.",
   "The quick brown fox jumps": "Hızlı kahverengi tilki zıplar",
   "The same as gross": "Brüt ücretle aynı tutar",
@@ -678,7 +678,7 @@ const miscC: Record<string, string> = {
     "Bu iki nokta birbirine çok yakın (aralarında {n} sn var). Birini başlangıca, diğerini sona yakın seçin; aksi halde zamanlama uçlarda kayabilir.",
   "They said the harbour would be quiet tonight.": "Limanın bu gece sakin olacağını söylemişlerdi.",
   "Things you still do on the TV itself": "Yine de doğrudan TV'de yapmanız gerekenler",
-  "This Harbor takes commands from this computer. Forget it to take that back.":
+  "This Havoc Cine takes commands from this computer. Forget it to take that back.":
     "Bu HAVOC CINE, bu bilgisayardan komut alıyor. Bu yetkiyi geri almak için cihazı unutun.",
   "This browser blocked the copy. Long-press the code above, or write it down.":
     "Bu tarayıcı kopyalamayı engelledi. Yukarıdaki koda uzun basın veya kodu bir yere yazın.",
@@ -698,7 +698,7 @@ const miscC: Record<string, string> = {
   "This file restores its {n} saved entries and replaces only those parts of your setup. Anything it does not contain stays exactly as it is.":
     "Bu dosya, kayıtlı {n} öğesini geri yükler ve kurulumunuzun yalnızca bu bölümlerini değiştirir. Dosyada bulunmayan her şey olduğu gibi kalır.",
   "This game couldn't load right now.": "Bu oyun şu anda yüklenemedi.",
-  "This instance of Harbor is made for desktop. Our standalone iOS and Android apps are coming soon, each with a bespoke, mobile-first experience built for its native platform.":
+  "This instance of Havoc Cine is made for desktop. Our standalone iOS and Android apps are coming soon, each with a bespoke, mobile-first experience built for its native platform.":
     "HAVOC CINE'ın bu sürümü masaüstü için tasarlandı. Her biri kendi platformuna özel, mobil öncelikli bir deneyim sunan bağımsız iOS ve Android uygulamalarımız yakında geliyor.",
   "This is how a subtitle will look.": "Bir altyazı böyle görünecek.",
   "This is how your subtitles will look.": "Altyazılarınız böyle görünecek.",
@@ -717,7 +717,7 @@ const miscC: Record<string, string> = {
     "Bu liste boş veya listedeki öğeler eşleştirilemedi.",
   "This list needs your {key} API key. Add it in Settings, then refresh.":
     "Bu liste için {key} API anahtarınız gerekli. Ayarlar'a ekleyip yenileyin.",
-  "This opens Harbor to devices on your Wi-Fi. You can turn it off again in Settings.":
+  "This opens Havoc Cine to devices on your Wi-Fi. You can turn it off again in Settings.":
     "Bu seçenek HAVOC CINE'ı Wi-Fi ağınızdaki cihazlara açar. Ayarlar'dan yeniden kapatabilirsiniz.",
   "This page cannot reach your TV": "Bu sayfa TV'nize ulaşamıyor",
   "This page works while your TV is showing its setup screen. Go back to that screen on the TV, then try again.":
@@ -730,13 +730,13 @@ const miscC: Record<string, string> = {
     "Bu ekran yanıt vermiyor. Ana Sayfaya dönmek genellikle sorunu giderir.",
   "This session cannot refresh its token. Sign out and back in, or the TV will never see these changes.":
     "Bu oturum belirtecini yenileyemiyor. Oturumu kapatıp yeniden açın, aksi takdirde TV bu değişiklikleri hiçbir zaman göremez.",
-  "This site may not support Harbor's temporary viewer. Retry the original link or open it in your browser.":
+  "This site may not support Havoc Cine's temporary viewer. Retry the original link or open it in your browser.":
     "Bu site HAVOC CINE'ın geçici görüntüleyicisini desteklemiyor olabilir. Orijinal bağlantıyı yeniden deneyin veya tarayıcınızda açın.",
   "This source": "Bu kaynak",
   "This source did not provide any chapters.": "Bu kaynakta hiç bölüm yok.",
   "This source didn't respond": "Bu kaynak yanıt vermedi",
   "This source is down": "Bu kaynak kullanılamıyor",
-  "This source isn't cached on your debrid, so Harbor would pull it directly from peers. It can take a moment to start and may buffer on low-seed torrents.":
+  "This source isn't cached on your debrid, so Havoc Cine would pull it directly from peers. It can take a moment to start and may buffer on low-seed torrents.":
     "Bu kaynak debrid hizmetinizde önbelleğe alınmamış, dolayısıyla HAVOC CINE yayını doğrudan eşlerden alır. Başlaması biraz sürebilir ve az sayıda göndericisi olan torrentlerde arabelleğe alma yaşanabilir.",
   "This source rejected the stream": "Bu kaynak yayını reddetti",
   "This source returned no chapters for this title.": "Bu kaynakta bu eser için bölüm bulunamadı.",
@@ -744,7 +744,7 @@ const miscC: Record<string, string> = {
     "Bir anahtar ekleyene kadar bu kaynak içerik göstermez.",
   "This thread is locked.": "Bu konu kilitli.",
   "This trailer plays on YouTube.": "Bu fragman YouTube'da oynatılır.",
-  "This usually means antivirus removed the server file (stremio-server.exe). Add Harbor's install folder to your antivirus exclusions, then reinstall.":
+  "This usually means antivirus removed the server file (stremio-server.exe). Add Havoc Cine's install folder to your antivirus exclusions, then reinstall.":
     "Bu genellikle antivirüsün sunucu dosyasını (stremio-server.exe) kaldırdığı anlamına gelir. HAVOC CINE'ın kurulum klasörünü antivirüs istisnalarına ekleyip yeniden kurun.",
   "Thread body (optional)": "Konu içeriği (isteğe bağlı)",
   "Thread title": "Konu başlığı",
@@ -822,7 +822,7 @@ const miscC: Record<string, string> = {
   Torrents: "Torrentler",
   "Total fees in fixed dollars": "Sabit para tutarı cinsinden toplam ücretleri",
   Touchpad: "Dokunmatik yüzey",
-  "Track everything you watch, see your watchlist, and get personalized recommendations on Harbor's home page. Free at trakt.tv.":
+  "Track everything you watch, see your watchlist, and get personalized recommendations on Havoc Cine's home page. Free at trakt.tv.":
     "İzlediğiniz her şeyi takip edin, İzleme Listenizi görün ve HAVOC CINE'ın Ana Sayfa'sında kişiselleştirilmiş öneriler alın. trakt.tv'de ücretsiz.",
   "Track people": "Kişileri takip et",
   Trackers: "Tracker'lar",
@@ -876,7 +876,7 @@ const miscC: Record<string, string> = {
   "True stories": "Gerçek hikâyeler",
   "TrueHD audio unsupported": "TrueHD ses biçimi desteklenmiyor",
   "Try a genre": "Bir tür deneyin",
-  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need Torrentio + a debrid addon to find anything.":
+  "Try signing in to Stremio so Havoc Cine can use your addon collection. Older or foreign titles often need Torrentio + a debrid addon to find anything.":
     "HAVOC CINE'ın eklenti koleksiyonunuzu kullanabilmesi için Stremio'da oturum açmayı deneyin. Eski veya yabancı içeriklerde sonuç bulmak için genellikle Torrentio ve bir debrid eklentisi gerekir.",
   Tubi: "Tubi",
   Tue: "Sal",
@@ -891,7 +891,7 @@ const miscC: Record<string, string> = {
     "Anime4K yükseltmesini açın (otomatik) veya kapatın. Yalnızca gölgelendiriciler kullanılabildiğinde etkindir.",
   "Turn Anime4K upscaling on. Only active when shaders are available.":
     "Anime4K yükseltmesini açın. Yalnızca gölgelendiriciler kullanılabildiğinde etkindir.",
-  "Turn anime back on in Harbor's content settings to browse it here.":
+  "Turn anime back on in Havoc Cine's content settings to browse it here.":
     "Burada animelere göz atmak için HAVOC CINE'ın içerik ayarlarından animeyi yeniden açın.",
   "Turn off": "Kapat",
   "Turn off for a cleaner grid. Score chips are controlled separately below.":
@@ -910,7 +910,7 @@ const miscC: Record<string, string> = {
   "Turning them on": "Bunları açma",
   "Type on your keyboard or tap the digits above.":
     "Klavyenizden yazın veya yukarıdaki rakamlara dokunun.",
-  "Type the code showing on that Harbor.": "O HAVOC CINE'da gösterilen kodu girin.",
+  "Type the code showing on that Havoc Cine.": "O HAVOC CINE'da gösterilen kodu girin.",
   "Type the same PIN one more time.": "Aynı PIN'i bir kez daha girin.",
   "Type what you want in plain language and let a model find it. Bring your own API key from either service.":
     "İstediğinizi doğal bir dille yazın, model sizin için bulsun. İki hizmetten birine ait kendi API anahtarınızı kullanın.",
@@ -941,9 +941,9 @@ const miscC: Record<string, string> = {
   Unreachable: "Erişilemiyor",
   "Unsaved changes to your layout, time format and volume style.":
     "Düzen, saat biçimi ve ses düzeyi stiliyle ilgili kaydedilmemiş değişiklikler.",
-  "Unsupported profile version ({version}). Update Harbor or use an older profile.":
+  "Unsupported profile version ({version}). Update Havoc Cine or use an older profile.":
     "Desteklenmeyen profil sürümü ({version}). HAVOC CINE'ı güncelleyin veya daha eski bir profil kullanın.",
-  "Until you pair, that Harbor ignores anything this computer sends it.":
+  "Until you pair, that Havoc Cine ignores anything this computer sends it.":
     "Eşleştirme yapana kadar HAVOC CINE bu bilgisayarın gönderdiği her şeyi yok sayar.",
   Untitled: "Adsız",
   "Untitled filter": "Adsız filtre",
@@ -1111,13 +1111,13 @@ const miscC: Record<string, string> = {
   "When a movie or episode starts, briefly show its IMDb parental guide (violence, profanity, substances, frightening scenes and more) with severity. Fades on its own.":
     "Bir film veya bölüm başladığında IMDb ebeveyn rehberini (şiddet, küfür, madde kullanımı, korkutucu sahneler ve daha fazlası) dereceleriyle birlikte kısa süreliğine gösterir. Kendiliğinden kaybolur.",
   "When a title is in your local library": "Bir yapım yerel kütüphanenizdeyse",
-  "When auto-playing the next episode, keep the same release/source you were just watching instead of Harbor's top-ranked stream. Falls back to the best stream if that source isn't available.":
+  "When auto-playing the next episode, keep the same release/source you were just watching instead of Havoc Cine's top-ranked stream. Falls back to the best stream if that source isn't available.":
     "Sonraki bölüm otomatik oynatılırken HAVOC CINE'ın en üst sıradaki yayını yerine az önce izlediğiniz sürümü/kaynağı korur. Bu kaynak kullanılamıyorsa en iyi yayına geçer.",
   "When in fullscreen, Esc leaves fullscreen instead of closing the player. Press Esc again to close. Turn off to make Esc always close.":
     "Tam ekrandayken Esc oynatıcıyı kapatmak yerine tam ekrandan çıkar. Kapatmak için Esc tuşuna tekrar basın. Esc'nin her zaman kapatması için bu seçeneği devre dışı bırakın.",
-  "When playback starts, Harbor finds and loads a subtitle in one of these languages automatically. The first available match wins, so put your main language first.":
+  "When playback starts, Havoc Cine finds and loads a subtitle in one of these languages automatically. The first available match wins, so put your main language first.":
     "Oynatma başladığında HAVOC CINE, bu dillerden birinde altyazıyı otomatik olarak bulup yükler. Bulunan ilk uygun altyazı kullanılır; bu nedenle ana dilinizi ilk sıraya koyun.",
-  "When playback starts, Harbor finds and loads a subtitle in one of these languages. The first available match wins, so put your main language first.":
+  "When playback starts, Havoc Cine finds and loads a subtitle in one of these languages. The first available match wins, so put your main language first.":
     "Oynatma başladığında HAVOC CINE bu dillerden birinde altyazı bulup yükler. Kullanılabilir ilk eşleşme seçilir, bu nedenle ana dilinizi ilk sıraya koyun.",
   "When the latest episode ends": "En son bölüm bittiğinde",
   "When time's up, the ship sails away until a parent unlocks it.":
@@ -1140,7 +1140,7 @@ const miscC: Record<string, string> = {
     "Ses düzeyi göstergesinin videoda görüneceği konum.",
   "Where to find the key": "Anahtarın bulunacağı yer",
   "Where you watch from": "İzlediğiniz ülke",
-  "Whether Harbor reports playback to Simkl while you watch.":
+  "Whether Havoc Cine reports playback to Simkl while you watch.":
     "HAVOC CINE'ın siz izlerken oynatma durumunu Simkl'e bildirip bildirmeyeceği.",
   "Whether finishing an episode updates your AniList progress.":
     "Bir bölümü bitirmenin AniList ilerlemenizi güncelleyip güncellemeyeceği.",
@@ -1158,7 +1158,7 @@ const miscC: Record<string, string> = {
     "İkisi de ekrandayken hangi satırın nerede yer alacağı.",
   "Which service names the track when you tap Identify song in the player.":
     "Oynatıcıda Şarkıyı tanı seçeneğine dokunduğunuzda parçayı hangi hizmetin tanımlayacağı.",
-  "Which subtitle Harbor lands on when more than one is available.":
+  "Which subtitle Havoc Cine lands on when more than one is available.":
     "Birden fazla seçenek olduğunda HAVOC CINE'ın hangi altyazıyı seçeceği.",
   "Which subtitle languages, in order?": "Sırasıyla hangi altyazı dilleri?",
   "While auto-sync is on": "Otomatik eşitleme açıkken",
@@ -1216,7 +1216,7 @@ const miscC: Record<string, string> = {
   "You are done.": "İşiniz tamam.",
   "You are not a member yet. Accept to join and take part.":
     "Henüz üye değilsiniz. Katılmak ve yer almak için daveti kabul edin.",
-  "You are not signed in to a Harbor account, so nothing here can reach the TV.":
+  "You are not signed in to a Havoc Cine account, so nothing here can reach the TV.":
     "Bir HAVOC CINE hesabında oturum açmadığınız için buradaki hiçbir şey TV'ye ulaşamaz.",
   "You are set up": "Kurulumunuz hazır",
   'You buy something "in installments". That means you:':
@@ -1275,14 +1275,14 @@ const miscC: Record<string, string> = {
   "Your Continue Watching, your watchlist and your addons.":
     "İzlemeye Devam Et listeniz, İzleme Listeniz ve eklentileriniz.",
   "Your Discovery Queue": "Keşif Kuyruğunuz",
-  "Your HTML and CSS render inside a sandboxed frame, fully isolated from the rest of Harbor. Write it like a tiny self-contained page. Font and page background are separate controls above, applied to the whole profile.":
+  "Your HTML and CSS render inside a sandboxed frame, fully isolated from the rest of Havoc Cine. Write it like a tiny self-contained page. Font and page background are separate controls above, applied to the whole profile.":
     "HTML ve CSS'niz, HAVOC CINE'ın geri kalanından tamamen yalıtılmış korumalı bir çerçevede işlenir. Küçük ve bağımsız bir sayfa gibi yazın. Yukarıdaki yazı tipi ve sayfa arka planı ayrı denetimlerdir ve profilin tamamına uygulanır.",
-  "Your Harbor account": "HAVOC CINE hesabınız",
-  "Your Harbor account is signed in on the TV.": "TV'de HAVOC CINE hesabınızda oturum açıldı.",
+  "Your Havoc Cine account": "HAVOC CINE hesabınız",
+  "Your Havoc Cine account is signed in on the TV.": "TV'de HAVOC CINE hesabınızda oturum açıldı.",
   "Your Lists": "Listeleriniz",
   "Your MAL Lists": "MAL Listeleriniz",
   "Your MAL: {name}": "MAL hesabınız: {name}",
-  "Your Roku is set to block control requests from apps on your network, so Harbor can't reach it. This is a one-time setting on the Roku.":
+  "Your Roku is set to block control requests from apps on your network, so Havoc Cine can't reach it. This is a one-time setting on the Roku.":
     "Roku'nuz, ağınızdaki uygulamalardan gelen kontrol isteklerini engelleyecek şekilde ayarlandığından HAVOC CINE cihaza erişemiyor. Bu ayarı Roku'da yalnızca bir kez yapmanız gerekir.",
   "Your Streaming": "Yayınlarınız",
   "Your Stremio library + addons sync in untouched.":
@@ -1315,7 +1315,7 @@ const miscC: Record<string, string> = {
   "Your favorites": "Favorileriniz",
   "Your filters": "Filtreleriniz",
   "Your handle": "Kullanıcı adınız",
-  "Your handle across Harbor.": "HAVOC CINE genelindeki kullanıcı adınız.",
+  "Your handle across Havoc Cine.": "HAVOC CINE genelindeki kullanıcı adınız.",
   "Your handle, your themes, your settings. Signed in once, waiting on the next machine you open.":
     "Kullanıcı adınız, temalarınız ve ayarlarınız. Bir kez oturum açın, açacağınız bir sonraki cihazda sizi beklesin.",
   "Your holiday plans": "Tatil planlarınızı",
@@ -1375,7 +1375,7 @@ const miscC: Record<string, string> = {
   "e.g. 1.35": "örn. 1.35",
   "e.g. 20": "örn. 20",
   "eBook actions": "eKitap işlemleri",
-  "eBook extensions use Harbor’s isolated worker, HTTP bridge, and HTML parser—the same sandbox used by Manga extensions. Only add repositories you trust.":
+  "eBook extensions use Havoc Cine’s isolated worker, HTTP bridge, and HTML parser—the same sandbox used by Manga extensions. Only add repositories you trust.":
     "eKitap eklentileri HAVOC CINE'ın yalıtılmış çalışma ortamını, HTTP köprüsünü ve HTML ayrıştırıcısını kullanır. Bu, manga eklentilerinin kullandığı korumalı alanla aynıdır. Yalnızca güvendiğiniz depoları ekleyin.",
   "eBook source settings": "eKitap kaynağı ayarları",
   eBooks: "e-Kitaplar",
@@ -1460,7 +1460,7 @@ const miscC: Record<string, string> = {
   "update.errorServer": "Güncelleme sunucusuna bağlanırken bir hata oluştu.",
   "update.failed": "Güncelleme başarısız oldu",
   "update.fetching": "En son sürüm alınıyor",
-  "update.harborVersion": "HAVOC CINE {version}",
+  "update.havocVersion": "HAVOC CINE {version}",
   "update.installRestart": "Yükle ve yeniden başlat",
   "update.installing": "Güncelleme yükleniyor",
   "update.keepUsing": "İndirme sırasında HAVOC CINE'ı kullanmaya devam et",
@@ -1472,7 +1472,7 @@ const miscC: Record<string, string> = {
   via: "üzerinden",
   voices: "sesler",
   "wants to connect": "bağlantı kurmak istiyor",
-  "window.harbor API": "window.harbor API",
+  "window.havoc API": "window.havoc API",
   "you@example.com": "you@example.com",
   "{actor} commented on {name}": "{actor} {name} hakkında yorum yaptı",
   "{actor} left a comment": "{actor} yorum yaptı",
@@ -1522,7 +1522,7 @@ const miscC: Record<string, string> = {
     "{count} içerik için içerik uyarısı bir daha gösterilmeyecek.",
   "{count} titles will never show the content advisory again.#few":
     "{count} içerik için içerik uyarısı bir daha gösterilmeyecek.",
-  "{count} tracker request blocked this session. Harbor itself sends zero telemetry.":
+  "{count} tracker request blocked this session. Havoc Cine itself sends zero telemetry.":
     "Bu oturumda {count} takip isteği engellendi. HAVOC CINE'ın kendisi hiçbir telemetri verisi göndermez.",
   "{count} views": "{count} görüntüleme",
   "{count} vols": "{count} cilt",
@@ -1540,16 +1540,16 @@ const miscC: Record<string, string> = {
   "{count}w": "{count}h",
   "{count}w ago": "{count} hafta önce",
   "{count}y ago": "{count} yıl önce",
-  "{deviceLabel} can't decode this stream natively ({reasons}). Harbor uses ffmpeg to convert it into a format your TV understands.":
+  "{deviceLabel} can't decode this stream natively ({reasons}). Havoc Cine uses ffmpeg to convert it into a format your TV understands.":
     "{deviceLabel} bu yayının kodunu yerel olarak çözemiyor ({reasons}). HAVOC CINE, yayını TV'nizin anlayabileceği bir biçime dönüştürmek için ffmpeg kullanır.",
   "{deviceLabel} can't play this stream ({reasons}) and none of the {count} available alternatives match its capabilities.":
     "{deviceLabel} bu yayını oynatamıyor ({reasons}) ve mevcut {count} alternatiften hiçbiri cihazın özellikleriyle uyumlu değil.",
   '{deviceLabel} can\'t play this stream ({reasons}). Click "Pick another" first to load alternatives, then try casting again.':
     '{deviceLabel} bu yayını oynatamıyor ({reasons}). Önce alternatifleri yüklemek için "Başka bir tane seç" seçeneğine tıklayın, ardından tekrar aktarmayı deneyin.',
-  "{deviceName} is an audio-only device. Harbor can't transcode video to audio yet, so this device can only stream audio files. Pick a TV, Chromecast, or display-equipped device to stream video.":
+  "{deviceName} is an audio-only device. Havoc Cine can't transcode video to audio yet, so this device can only stream audio files. Pick a TV, Chromecast, or display-equipped device to stream video.":
     "{deviceName} yalnızca ses destekleyen bir cihaz. HAVOC CINE henüz videoyu sese dönüştüremediğinden bu cihazda yalnızca ses dosyaları yayınlanabilir. Video yayınlamak için bir TV, Chromecast veya ekranlı cihaz seçin.",
   "{d}d ago": "{d} gün önce",
-  "{file} is empty. Start typing to restyle Harbor.":
+  "{file} is empty. Start typing to restyle Havoc Cine.":
     "{file} boş. HAVOC CINE'ın görünümünü değiştirmek için yazmaya başlayın.",
   "{format} added to Downloads": "{format} İndirilenler'e eklendi",
   "{honor} winner": "{honor} sahibi",
@@ -1607,7 +1607,7 @@ const miscC: Record<string, string> = {
   "{n} on": "{n} açık",
   "{n} option": "{n} seçenek",
   "{n} options": "{n} seçenek",
-  "{n} other Harbors": "{n} diğer HAVOC CINE",
+  "{n} other Havoc Cines": "{n} diğer HAVOC CINE",
   "{n} picks, refreshed daily": "Her gün yenilenen {n} öneri",
   "{n} px/s": "{n} px/sn",
   "{n} ratings were saved before you stopped.": "Siz durdurmadan önce {n} puan kaydedildi.",
@@ -1645,7 +1645,7 @@ const miscC: Record<string, string> = {
   "{title} overview": "{title} özeti",
   "{title} poster": "{title} posteri",
   "{title} trailer": "{title} fragmanı",
-  "{title} won't load inside Harbor.": "{title}, HAVOC CINE içinde yüklenmiyor.",
+  "{title} won't load inside Havoc Cine.": "{title}, HAVOC CINE içinde yüklenmiyor.",
   "{v} avg": "ortalama {v}",
   "{v} · weight {p}%": "{v} · ağırlık %{p}",
   "{wins} major award wins, {noms} nominations": "{wins} büyük ödül, {noms} adaylık",

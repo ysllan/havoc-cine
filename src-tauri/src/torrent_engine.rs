@@ -497,7 +497,7 @@ fn mark_persisted_torrents_paused(dir: &std::path::Path) -> Result<usize, String
         return Ok(0);
     }
     let bytes = serde_json::to_vec(&value).map_err(|e| e.to_string())?;
-    let tmp = path.with_extension("json.harbor-pause.tmp");
+    let tmp = path.with_extension("json.havoc-pause.tmp");
     std::fs::write(&tmp, bytes).map_err(|e| e.to_string())?;
     if let Err(error) = std::fs::rename(&tmp, &path) {
         let _ = std::fs::remove_file(&tmp);
@@ -542,7 +542,7 @@ fn read_config(app: &AppHandle) -> EngineConfig {
 #[cfg(not(target_os = "android"))]
 fn engine_dir(app: &AppHandle, cfg: &EngineConfig) -> Result<std::path::PathBuf, String> {
     if let Some(custom) = cfg.dir.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
-        return Ok(std::path::PathBuf::from(custom).join("harbor-stream-cache"));
+        return Ok(std::path::PathBuf::from(custom).join("havoc-stream-cache"));
     }
     app.path()
         .app_cache_dir()
@@ -553,7 +553,7 @@ fn engine_dir(app: &AppHandle, cfg: &EngineConfig) -> Result<std::path::PathBuf,
 #[cfg(target_os = "android")]
 fn engine_dir(app: &AppHandle, cfg: &EngineConfig) -> Result<std::path::PathBuf, String> {
     if let Some(custom) = cfg.dir.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
-        return Ok(std::path::PathBuf::from(custom).join("harbor-stream-cache"));
+        return Ok(std::path::PathBuf::from(custom).join("havoc-stream-cache"));
     }
     app.path()
         .app_data_dir()
@@ -619,7 +619,7 @@ async fn init(app: AppHandle, cancellation: CancellationToken) -> Result<(), Str
         }
     };
     // Persisted stream-cache torrents must never resume peer traffic merely
-    // because Harbor started. A real HTTP stream request resumes them on demand.
+    // because Havoc Cine started. A real HTTP stream request resumes them on demand.
     pause_all_torrents(&session).await;
     let side_dht = dht_boot::build(session.cancellation_token().child_token()).await;
     let listener = TcpListener::bind(SocketAddr::from(([127, 0, 0, 1], 0)))

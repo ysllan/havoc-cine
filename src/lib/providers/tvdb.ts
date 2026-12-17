@@ -2,7 +2,7 @@ import { addonOnlyMetadata } from "@/lib/metadata-policy";
 import { lruSet } from "@/lib/cache";
 import { registerCache } from "@/lib/memory-profiler";
 import { safeFetch as tauriFetch } from "@/lib/safe-fetch";
-import { HARBOR_TVDB_BASE } from "@/lib/config/endpoints";
+import { HAVOC_TVDB_BASE } from "@/lib/config/endpoints";
 import { episodeTextLanguage } from "@/lib/episode-text-language";
 import {
   cachedMedia,
@@ -15,8 +15,8 @@ import {
 } from "@/lib/media-cache";
 
 const BASE = "https://api4.thetvdb.com/v4";
-const PROXY_V4 = `${HARBOR_TVDB_BASE}/api/tvdb/v4`;
-const TOKEN_KEY = "harbor.tvdb.token.v1";
+const PROXY_V4 = `${HAVOC_TVDB_BASE}/api/tvdb/v4`;
+const TOKEN_KEY = "havoc.tvdb.token.v1";
 const TOKEN_TTL_MS = 23 * 60 * 60 * 1000;
 
 function tvdbImg(v: unknown): string | undefined {

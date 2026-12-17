@@ -56,7 +56,7 @@ export function SubtitleOffsetSettings() {
         <>
           <div className="relative h-56 overflow-hidden rounded-[10px] border border-edge-soft bg-canvas">
             <div className="absolute inset-0 bg-gradient-to-br from-elevated via-canvas to-accent-soft" />
-            <span className="harbor-settings-label absolute start-4 top-4">{t("Preview")}</span>
+            <span className="havoc-settings-label absolute start-4 top-4">{t("Preview")}</span>
             <SubtitleOffsetIndicator delaySec={0.3} preview />
           </div>
 

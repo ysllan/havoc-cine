@@ -1,7 +1,7 @@
 .music-surprise-prompt {
   position: fixed;
   inset-inline-start: 24px;
-  bottom: calc(var(--harbor-music-dock, 0px) + 18px);
+  bottom: calc(var(--havoc-music-dock, 0px) + 18px);
   z-index: 140;
   width: min(392px, calc(100vw - 48px));
   padding: 14px 16px;

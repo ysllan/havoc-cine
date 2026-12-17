@@ -7,7 +7,7 @@ export type HdrNavigationRequest = {
   [K in keyof PlayerNavigation]: { action: K; args: Parameters<PlayerNavigation[K]> };
 }[keyof PlayerNavigation];
 
-export const HDR_OVERLAY_WINDOW_LABEL = "harbor-hdr-overlay";
+export const HDR_OVERLAY_WINDOW_LABEL = "havoc-hdr-overlay";
 export const HDR_STAGE_SET_SUBTITLE_TRACK = "hdr-stage://set-subtitle-track";
 export const HDR_STAGE_SET_SECONDARY_SUBTITLE_TRACK = "hdr-stage://set-secondary-subtitle-track";
 export const HDR_STAGE_ADD_SUBTITLE = "hdr-stage://add-subtitle";

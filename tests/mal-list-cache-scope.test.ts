@@ -63,10 +63,10 @@ function listsFixture(store: Map<string, string>) {
 }
 
 test("a cached MAL list belongs to its profile and account", async () => {
-  const store = new Map([["harbor.mal.list.v1", '[{"status":"watching","entries":[]}]']]);
+  const store = new Map([["havoc.mal.list.v1", '[{"status":"watching","entries":[]}]']]);
   const f = listsFixture(store);
   assert.equal(f.api.readCachedMalList(), null, "the unscoped list may be another profile's");
-  assert.equal(store.has("harbor.mal.list.v1"), false);
+  assert.equal(store.has("havoc.mal.list.v1"), false);
   f.serve("First list");
   await f.api.fetchMalList();
   assert.equal(f.api.readCachedMalList()?.[0].entries[0].anime.title, "First list");

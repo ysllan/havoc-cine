@@ -16,7 +16,7 @@ export type PlayOrderBranch = {
   storyOrder?: boolean;
   entries: PlayOrderEntry[];
 };
-// Exact IGDB identities verified against Harbor's gateway, 2026-10-05.
+// Exact IGDB identities verified against Havoc Cine's gateway, 2026-10-05.
 // Release years are original release years, not the dates of ports or collections.
 export const MEGA_MAN_ORDERS: PlayOrderBranch[] = [
   {

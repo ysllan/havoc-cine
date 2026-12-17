@@ -1,6 +1,6 @@
 import { writeReaderBackground } from "./reader-background-storage";
 
-const DB_NAME = "harbor-reader-backgrounds";
+const DB_NAME = "havoc-reader-backgrounds";
 const STORE = "backgrounds";
 const AUTHORITY_SUFFIX = ".authority";
 

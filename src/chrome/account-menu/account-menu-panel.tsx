@@ -65,8 +65,8 @@ export function AccountMenuPanel({
     requestSwitch,
     viewMyProfile,
     openNotifications,
-    openHarborAuth,
-    signOutHarbor,
+    openHavocAuth,
+    signOutHavocCine,
     manageOpen,
     setManageOpen,
     setMenuOpen,
@@ -82,21 +82,21 @@ export function AccountMenuPanel({
 
   useEffect(() => {
     const onNuvioChange = () => setNuvioState(loadNuvioState());
-    window.addEventListener("harbor:nuvio-state-changed", onNuvioChange);
-    window.addEventListener("harbor:nuvio-profile-changed", onNuvioChange);
-    window.addEventListener("harbor:nuvio-profiles-updated", onNuvioChange);
-    window.addEventListener("harbor:secondary-privileges-changed", onNuvioChange);
-    window.addEventListener("harbor:settings-changed", onNuvioChange);
-    window.addEventListener("harbor:profiles-updated", onNuvioChange);
-    window.addEventListener("harbor:active-profile-changed", onNuvioChange);
+    window.addEventListener("havoc:nuvio-state-changed", onNuvioChange);
+    window.addEventListener("havoc:nuvio-profile-changed", onNuvioChange);
+    window.addEventListener("havoc:nuvio-profiles-updated", onNuvioChange);
+    window.addEventListener("havoc:secondary-privileges-changed", onNuvioChange);
+    window.addEventListener("havoc:settings-changed", onNuvioChange);
+    window.addEventListener("havoc:profiles-updated", onNuvioChange);
+    window.addEventListener("havoc:active-profile-changed", onNuvioChange);
     return () => {
-      window.removeEventListener("harbor:secondary-privileges-changed", onNuvioChange);
-      window.removeEventListener("harbor:settings-changed", onNuvioChange);
-      window.removeEventListener("harbor:profiles-updated", onNuvioChange);
-      window.removeEventListener("harbor:active-profile-changed", onNuvioChange);
-      window.removeEventListener("harbor:nuvio-state-changed", onNuvioChange);
-      window.removeEventListener("harbor:nuvio-profile-changed", onNuvioChange);
-      window.removeEventListener("harbor:nuvio-profiles-updated", onNuvioChange);
+      window.removeEventListener("havoc:secondary-privileges-changed", onNuvioChange);
+      window.removeEventListener("havoc:settings-changed", onNuvioChange);
+      window.removeEventListener("havoc:profiles-updated", onNuvioChange);
+      window.removeEventListener("havoc:active-profile-changed", onNuvioChange);
+      window.removeEventListener("havoc:nuvio-state-changed", onNuvioChange);
+      window.removeEventListener("havoc:nuvio-profile-changed", onNuvioChange);
+      window.removeEventListener("havoc:nuvio-profiles-updated", onNuvioChange);
     };
   }, []);
 
@@ -143,7 +143,7 @@ export function AccountMenuPanel({
   return (
     <>
       <div
-        className={`harbor-profile-dropdown absolute z-40 overflow-hidden rounded-md bg-elevated ring-1 ring-edge shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)] ${positionClass}`}
+        className={`havoc-profile-dropdown absolute z-40 overflow-hidden rounded-md bg-elevated ring-1 ring-edge shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)] ${positionClass}`}
       >
         {showHeader && (
           <div className="border-b border-edge-soft px-4 py-2.5">
@@ -361,16 +361,16 @@ export function AccountMenuPanel({
               </button>
             )}
 
-            {/* HARBOR SIGN OUT / SIGN IN */}
+            {/* HAVOC CINE SIGN OUT / SIGN IN */}
             {author ? (
-              <button onClick={signOutHarbor} className={`${ITEM} border-t border-edge-soft`}>
+              <button onClick={signOutHavocCine} className={`${ITEM} border-t border-edge-soft`}>
                 <LogOut size={14} strokeWidth={2.2} />
-                {t("Sign out of Harbor")}
+                {t("Sign out of Havoc Cine")}
               </button>
             ) : !isNuvio ? (
-              <button onClick={openHarborAuth} className={`${ITEM} border-t border-edge-soft`}>
+              <button onClick={openHavocAuth} className={`${ITEM} border-t border-edge-soft`}>
                 <LogIn size={14} strokeWidth={2.2} />
-                {t("Sign in to Harbor")}
+                {t("Sign in to Havoc Cine")}
               </button>
             ) : null}
           </div>

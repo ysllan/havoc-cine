@@ -135,7 +135,7 @@ pub(super) fn spawn_event_loop(loop_state: EventLoop) {
                                 }
                                 Ok(false) => {}
                                 Err(error) => {
-                                    eprintln!("[harbor::music] Last.fm scrobble failed: {error}");
+                                    eprintln!("[havoc::music] Last.fm scrobble failed: {error}");
                                     let _ = scrobble_app.emit(
                                         "music://lastfm",
                                         json!({ "status": "error", "message": error }),

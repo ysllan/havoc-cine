@@ -46,7 +46,7 @@ export function CastingOverlay({
         .join(" · ")
     : null;
   return (
-    <div className="pointer-events-none absolute inset-0 z-10 flex animate-[harbor-cast-in_240ms_ease-out] items-center justify-center bg-canvas">
+    <div className="pointer-events-none absolute inset-0 z-10 flex animate-[havoc-cast-in_240ms_ease-out] items-center justify-center bg-canvas">
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-canvas via-canvas to-canvas/95" />
       {poster && (
         <div
@@ -69,7 +69,7 @@ export function CastingOverlay({
             }`}
             style={{
               animation:
-                streaming || connecting ? "harbor-cast-pulse 2.6s ease-in-out infinite" : undefined,
+                streaming || connecting ? "havoc-cast-pulse 2.6s ease-in-out infinite" : undefined,
               opacity: streaming || connecting ? undefined : 0.45,
             }}
           />
@@ -79,7 +79,7 @@ export function CastingOverlay({
                 key={ring}
                 aria-hidden
                 className="pointer-events-none absolute inset-0 rounded-[22px] border border-accent/40"
-                style={{ animation: `harbor-cast-wave 2.4s ease-out ${ring * 0.8}s infinite both` }}
+                style={{ animation: `havoc-cast-wave 2.4s ease-out ${ring * 0.8}s infinite both` }}
               />
             ))}
           <span
@@ -94,15 +94,15 @@ export function CastingOverlay({
               <span className="flex gap-1.5">
                 <span
                   className="h-1.5 w-1.5 rounded-full bg-accent"
-                  style={{ animation: "harbor-cast-dot 1.2s ease-in-out 0s infinite" }}
+                  style={{ animation: "havoc-cast-dot 1.2s ease-in-out 0s infinite" }}
                 />
                 <span
                   className="h-1.5 w-1.5 rounded-full bg-accent"
-                  style={{ animation: "harbor-cast-dot 1.2s ease-in-out 0.18s infinite" }}
+                  style={{ animation: "havoc-cast-dot 1.2s ease-in-out 0.18s infinite" }}
                 />
                 <span
                   className="h-1.5 w-1.5 rounded-full bg-accent"
-                  style={{ animation: "harbor-cast-dot 1.2s ease-in-out 0.36s infinite" }}
+                  style={{ animation: "havoc-cast-dot 1.2s ease-in-out 0.36s infinite" }}
                 />
               </span>
             </span>
@@ -114,7 +114,7 @@ export function CastingOverlay({
             className={`inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.24em] ${
               trouble ? "text-danger" : "text-ink-subtle"
             }`}
-            style={{ animation: "harbor-cast-rise 320ms var(--ease-out) both" }}
+            style={{ animation: "havoc-cast-rise 320ms var(--ease-out) both" }}
           >
             {streaming && (
               <span aria-hidden className="relative flex h-1.5 w-1.5">
@@ -128,7 +128,7 @@ export function CastingOverlay({
             className="text-[28px] font-semibold leading-tight text-ink"
             style={{
               fontFamily: "Fraunces, serif",
-              animation: "harbor-cast-rise 420ms var(--ease-out) 60ms both",
+              animation: "havoc-cast-rise 420ms var(--ease-out) 60ms both",
             }}
           >
             {device.name}
@@ -136,7 +136,7 @@ export function CastingOverlay({
           {title && !connecting && (
             <span
               className="mt-3 max-w-[28rem] truncate text-[14px] font-medium text-ink-muted"
-              style={{ animation: "harbor-cast-rise 420ms var(--ease-out) 140ms both" }}
+              style={{ animation: "havoc-cast-rise 420ms var(--ease-out) 140ms both" }}
             >
               {title}
             </span>
@@ -145,7 +145,7 @@ export function CastingOverlay({
             <span
               key={sent}
               className="mt-1 max-w-[32rem] truncate text-[11.5px] text-ink-subtle"
-              style={{ animation: "harbor-cast-rise 420ms var(--ease-out) 200ms both" }}
+              style={{ animation: "havoc-cast-rise 420ms var(--ease-out) 200ms both" }}
             >
               {sent}
             </span>
@@ -153,23 +153,23 @@ export function CastingOverlay({
         </div>
       </div>
       <style>{`
-        @keyframes harbor-cast-pulse {
+        @keyframes havoc-cast-pulse {
           0%, 100% { opacity: 0.55; transform: scale(1); }
           50% { opacity: 0.9; transform: scale(1.08); }
         }
-        @keyframes harbor-cast-dot {
+        @keyframes havoc-cast-dot {
           0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); }
           40% { opacity: 1; transform: scale(1); }
         }
-        @keyframes harbor-cast-in {
+        @keyframes havoc-cast-in {
           from { opacity: 0; transform: scale(0.985); }
           to { opacity: 1; transform: scale(1); }
         }
-        @keyframes harbor-cast-wave {
+        @keyframes havoc-cast-wave {
           0% { opacity: 0.55; transform: scale(1); }
           100% { opacity: 0; transform: scale(1.55); }
         }
-        @keyframes harbor-cast-rise {
+        @keyframes havoc-cast-rise {
           from { opacity: 0; transform: translateY(6px); }
           to { opacity: 1; transform: none; }
         }

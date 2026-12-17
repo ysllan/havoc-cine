@@ -162,7 +162,7 @@ export function DownloadsView({ active = false }: { active?: boolean }) {
   return (
     <main
       ref={scrollRef}
-      className="flex-1 overflow-y-auto bg-canvas px-5 pb-24 pt-[max(6rem,var(--harbor-floating-back-space,0px))] sm:px-8 lg:px-12 lg:pt-[max(7rem,var(--harbor-floating-back-space,0px))]"
+      className="flex-1 overflow-y-auto bg-canvas px-5 pb-24 pt-[max(6rem,var(--havoc-floating-back-space,0px))] sm:px-8 lg:px-12 lg:pt-[max(7rem,var(--havoc-floating-back-space,0px))]"
     >
       <div className="mx-auto w-full max-w-4xl">
         <header className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
@@ -237,12 +237,12 @@ export function DownloadsView({ active = false }: { active?: boolean }) {
         )}
 
         <div
-          className={`harbor-download-selection-panel ${selectionMode ? "is-open" : ""}`}
+          className={`havoc-download-selection-panel ${selectionMode ? "is-open" : ""}`}
           inert={!selectionMode}
           aria-hidden={!selectionMode}
         >
           <div className="min-h-0 overflow-hidden">
-            <div className="harbor-download-selection-toolbar flex flex-wrap items-center gap-2 rounded-xl border border-edge-soft bg-elevated/45 px-3 py-2">
+            <div className="havoc-download-selection-toolbar flex flex-wrap items-center gap-2 rounded-xl border border-edge-soft bg-elevated/45 px-3 py-2">
               <span className="mr-auto text-[12px] font-semibold tabular-nums text-ink-muted">
                 {t("{count} selected", { count: selected.length })}
               </span>
@@ -499,7 +499,7 @@ function ShowGroup({
             source,
           );
         }}
-        className={`harbor-download-select-group flex items-center gap-3 px-3 py-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent ${selectionMode ? "cursor-pointer" : ""}`}
+        className={`havoc-download-select-group flex items-center gap-3 px-3 py-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent ${selectionMode ? "cursor-pointer" : ""}`}
       >
         <div className="h-[52px] w-[36px] shrink-0 overflow-hidden rounded-md">
           <Poster src={poster.src} onError={poster.onError} seed={group.metaId} ratio="portrait" />
@@ -517,10 +517,10 @@ function ShowGroup({
           </span>
         </div>
         <div
-          className={`harbor-download-selection-slot ${selectionMode ? "is-visible" : ""}`}
+          className={`havoc-download-selection-slot ${selectionMode ? "is-visible" : ""}`}
           aria-hidden={!selectionMode}
         >
-          <div className="harbor-download-selection-slot-inner">
+          <div className="havoc-download-selection-slot-inner">
             {selectionMode && (
               <DownloadSelectionCheck
                 checked={allSelected}

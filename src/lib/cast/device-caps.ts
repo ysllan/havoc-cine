@@ -253,7 +253,7 @@ export function getDeviceCaps(device: Pick<CastDeviceInfo, "kind" | "name" | "mo
   return CAPS_CHROMECAST_GEN1_2;
 }
 
-/** The DLNA fallback is a guess for renderers Harbor does not recognise, not knowledge of them. */
+/** The DLNA fallback is a guess for renderers Havoc Cine does not recognise, not knowledge of them. */
 export function isGuessedDlnaCaps(caps: DeviceCaps): boolean {
   return caps === CAPS_GENERIC_DLNA;
 }
@@ -423,7 +423,7 @@ export const UNIVERSAL_SAFE_PROFILE: TranscodeProfile = {
 
 /**
  * The receiver's profile sent with every cast. Whatever converts the stream (the receiver's needs,
- * live TV, burning in subtitles, or Harbor remuxing a file whose URL names no format), the
+ * live TV, burning in subtitles, or Havoc Cine remuxing a file whose URL names no format), the
  * conversion keeps to the receiver's limits; without them FFmpeg falls back to its default
  * ceilings. A stream sent as it is ignores them.
  */

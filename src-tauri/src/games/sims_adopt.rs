@@ -35,7 +35,7 @@ fn relative(value: &str) -> Result<PathBuf> {
     if value
         .split('/')
         .next()
-        .is_some_and(|s| s.to_ascii_lowercase().starts_with("harbor-"))
+        .is_some_and(|s| s.to_ascii_lowercase().starts_with("havoc-"))
         || value.eq_ignore_ascii_case("Resource.cfg")
     {
         return Err("sims_adopt_managed");

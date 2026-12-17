@@ -1,8 +1,8 @@
-const DB_NAME = "harbor-theme";
+const DB_NAME = "havoc-theme";
 const DB_VERSION = 1;
 const STORE = "kv";
 const BG_KEY = "bg";
-const LEGACY_LOCALSTORAGE_KEY = "harbor.theme.bg";
+const LEGACY_LOCALSTORAGE_KEY = "havoc.theme.bg";
 
 let dbPromise: Promise<IDBDatabase | null> | null = null;
 
@@ -135,7 +135,7 @@ function readLegacy(): string | null {
 function getEffectivePickerProvider(mode?: "stremio" | "nuvio"): "stremio" | "nuvio" {
   if (mode === "nuvio" || mode === "stremio") return mode;
   try {
-    const raw = localStorage.getItem("harbor.account-provider");
+    const raw = localStorage.getItem("havoc.account-provider");
     if (raw === "nuvio") return "nuvio";
   } catch {}
   return "stremio";
@@ -188,7 +188,7 @@ export async function savePickerBg(
   else ok = await themeKvPut(bgKey, data);
   if (ok && typeof window !== "undefined") {
     window.dispatchEvent(
-      new CustomEvent("harbor:picker-bg-changed", { detail: { mode: provider } }),
+      new CustomEvent("havoc:picker-bg-changed", { detail: { mode: provider } }),
     );
   }
   return ok;
@@ -199,7 +199,7 @@ export async function savePickerBgDim(dim: number, mode?: "stremio" | "nuvio"): 
   const ok = await themeKvPut(dimKey, String(dim));
   if (ok && typeof window !== "undefined") {
     window.dispatchEvent(
-      new CustomEvent("harbor:picker-bg-changed", { detail: { mode: provider } }),
+      new CustomEvent("havoc:picker-bg-changed", { detail: { mode: provider } }),
     );
   }
   return ok;

@@ -196,7 +196,7 @@ async function pull(): Promise<SimklProgress> {
   await add(data?.shows, "show");
   await add(data?.anime, "show", true);
   if (typeof window !== "undefined") {
-    window.__harborProfiler?.mark("simkl:progress-processed", {
+    window.__havocProfiler?.mark("simkl:progress-processed", {
       durationMs: Math.round(performance.now() - processingStarted),
       statuses: statuses.size,
       watched: watched.size,
@@ -245,7 +245,7 @@ export async function loadSimklWatchedMap(): Promise<Map<string, Set<string>>> {
 }
 
 function simklWatchedKey(): string {
-  return `harbor.simkl.watched.v1.${activeProfileId()}`;
+  return `havoc.simkl.watched.v1.${activeProfileId()}`;
 }
 
 // Synchronous starting point for the first paint. The async load still runs and replaces

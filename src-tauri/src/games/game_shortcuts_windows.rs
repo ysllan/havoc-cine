@@ -127,7 +127,7 @@ fn filename(name: &str) -> String {
         .collect();
     let clean = clean.trim().trim_end_matches(['.', ' ']);
     // The prefix also keeps reserved DOS names (CON, AUX, COM1...) out of the filename.
-    format!("{} (Harbor)", if clean.is_empty() { "Game" } else { clean })
+    format!("{} (Havoc Cine)", if clean.is_empty() { "Game" } else { clean })
 }
 
 fn location(root: &Path, name: &str, id: &str, config: &LaunchConfig) -> PathBuf {
@@ -149,7 +149,7 @@ fn save(path: &Path, config: &LaunchConfig, name: &str) -> Result<(), &'static s
     }
     let parent = path.parent().ok_or("shortcut_folder")?;
     fs::create_dir_all(parent).map_err(|_| "shortcut_folder")?;
-    let temporary = parent.join(format!(".harbor-{}.lnk", uuid::Uuid::new_v4()));
+    let temporary = parent.join(format!(".havoc-{}.lnk", uuid::Uuid::new_v4()));
     let result = (|| {
         let link = link()?;
         unsafe {
@@ -199,7 +199,7 @@ pub(super) fn run(
     let _apartment = Apartment::new()?;
     let desktop = location(&folder(&FOLDERID_Desktop)?, name, id, config);
     let menu = location(
-        &folder(&FOLDERID_Programs)?.join("Harbor Games"),
+        &folder(&FOLDERID_Programs)?.join("Havoc Cine Games"),
         name,
         id,
         config,
@@ -252,7 +252,7 @@ mod tests {
     fn link_roundtrip_preserves_icon_target_arguments_and_existing_files() {
         let _apartment = Apartment::new().unwrap();
         let root =
-            std::env::temp_dir().join(format!("harbor-shortcut-test-{}", uuid::Uuid::new_v4()));
+            std::env::temp_dir().join(format!("havoc-shortcut-test-{}", uuid::Uuid::new_v4()));
         fs::create_dir_all(&root).unwrap();
         let config = LaunchConfig {
             executable: std::env::current_exe()

@@ -131,13 +131,13 @@ import {
   subscribeMusicSpeakerState,
 } from "./casting";
 
-const LIKED_KEY = "harbor.music.liked.v1";
-const RECENTS_KEY = "harbor.music.recents.v1";
-const QUEUE_KEY = "harbor.music.queue.v1";
-const SESSION_KEY = "harbor.music.session.v1";
-const PLAYER_CLOSED_KEY = "harbor.music.player.closed.v1";
+const LIKED_KEY = "havoc.music.liked.v1";
+const RECENTS_KEY = "havoc.music.recents.v1";
+const QUEUE_KEY = "havoc.music.queue.v1";
+const SESSION_KEY = "havoc.music.session.v1";
+const PLAYER_CLOSED_KEY = "havoc.music.player.closed.v1";
 let lastSessionWrite = 0;
-const VOLUME_KEY = "harbor.music.volume.v1";
+const VOLUME_KEY = "havoc.music.volume.v1";
 const listeners = new Set<() => void>();
 let playRequest = 0;
 let recommendationContinuation: RecommendationContinuation | null = null;
@@ -258,7 +258,7 @@ function warmNextTrack(): void {
     return;
   const target = nextWarmTarget();
   if (!target || target.mediaKind === "video") return;
-  const preferred = readMusicPreference("harbor.music.preferred-source.v1") || "youtube";
+  const preferred = readMusicPreference("havoc.music.preferred-source.v1") || "youtube";
   const resolve =
     (target.connectorId === "catalog" && !target.playbackUrl) ||
     !musicPlaybackSourceAllowed(target) ||
@@ -275,7 +275,7 @@ function warmNextTrack(): void {
       state.currentTime >= 3 &&
       !getMusicSpeakerState().active &&
       key ===
-        `${activeProfile}:${queueTrackKey(next)}:${next.connectorId}:${next.id}:${readMusicPreference("harbor.music.preferred-source.v1") || "youtube"}`
+        `${activeProfile}:${queueTrackKey(next)}:${next.connectorId}:${next.id}:${readMusicPreference("havoc.music.preferred-source.v1") || "youtube"}`
     );
   };
   void nextTrackWarmup.run(key, current, async (stillCurrent) => {
@@ -642,7 +642,7 @@ function updateMediaSession(track: MusicTrack): void {
   navigator.mediaSession.metadata = new MediaMetadata({
     title: track.title,
     artist: track.artist,
-    album: track.album ?? "Harbor Music",
+    album: track.album ?? "Havoc Cine Music",
     artwork: track.artwork ? [{ src: track.artwork, sizes: "544x544" }] : [],
   });
 }
@@ -1082,7 +1082,7 @@ async function nextPlayableSource(
       candidate.track.connectorId !== "catalog" &&
       !failedAttempts.has(`${candidate.track.connectorId}:${candidate.track.id}`),
   );
-  const want = readMusicPreference("harbor.music.preferred-source.v1");
+  const want = readMusicPreference("havoc.music.preferred-source.v1");
   return (usable.find((candidate) => candidate.connectorId === want) ?? usable[0])?.track ?? null;
 }
 
@@ -1386,7 +1386,7 @@ export async function playMusic(
   const catalog =
     (track.connectorId === "catalog" && !track.playbackUrl) ||
     (sourceBlocked && track.mediaKind !== "video");
-  const preferredSource = readMusicPreference("harbor.music.preferred-source.v1") || "youtube";
+  const preferredSource = readMusicPreference("havoc.music.preferred-source.v1") || "youtube";
   const resolvePreferred = shouldResolvePreferredSource(
     track,
     preferredSource,
@@ -1574,7 +1574,7 @@ export async function playMusic(
               candidate.track.connectorId !== "catalog" &&
               !failedAttempts.has(`${candidate.track.connectorId}:${candidate.track.id}`),
           );
-          const want = readMusicPreference("harbor.music.preferred-source.v1");
+          const want = readMusicPreference("havoc.music.preferred-source.v1");
           const replacement =
             !chosenByHand && failedAttempts.size < SOURCE_ATTEMPT_CEILING
               ? (usable.find((candidate) => candidate.connectorId === want) ?? usable[0])?.track
@@ -1585,7 +1585,7 @@ export async function playMusic(
             if (skipUnavailable && skipUnavailableTrack(attemptTrack, state.queue)) return;
             publish({ phase: "error", error: message ?? "music.source.none" });
             if (!skipUnavailable && typeof window !== "undefined")
-              window.dispatchEvent(new Event("harbor:music-playback-source-required"));
+              window.dispatchEvent(new Event("havoc:music-playback-source-required"));
             return;
           }
           const next = adoptRequestedIdentity(replacement, attemptTrack);
@@ -1784,7 +1784,7 @@ export async function playMusic(
     }
     publish({ phase: "error", error: message });
     if (!skipUnavailable && searchedAlternatives && typeof window !== "undefined")
-      window.dispatchEvent(new Event("harbor:music-playback-source-required"));
+      window.dispatchEvent(new Event("havoc:music-playback-source-required"));
     throw error instanceof Error ? error : new Error(message);
   } finally {
     finishAudio(ownsRequest() && enginePrimed);
@@ -2218,7 +2218,7 @@ export async function closeMusicPlayer(): Promise<void> {
     writeCheckpointToDb(null);
     writeMusicPreference(SESSION_KEY, "null");
     if (typeof window !== "undefined")
-      window.dispatchEvent(new Event("harbor:music-player-closed"));
+      window.dispatchEvent(new Event("havoc:music-player-closed"));
   } catch (error) {
     if (request === playRequest)
       publish({ error: error instanceof Error ? error.message : String(error) });

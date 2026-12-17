@@ -1,6 +1,6 @@
 const musicCast: Record<string, string> = {
   "music.cast.title": "Loa mạng",
-  "music.cast.body": "Giữ loa hoạt động và kết nối cùng mạng với Harbor.",
+  "music.cast.body": "Giữ loa hoạt động và kết nối cùng mạng với Havoc Cine.",
   "music.cast.discover": "Tìm loa",
   "music.cast.discovering": "Đang tìm loa…",
   "music.cast.empty": "Không tìm thấy loa tương thích. Kiểm tra mạng và tìm lại.",

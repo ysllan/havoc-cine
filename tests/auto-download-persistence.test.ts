@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import ts from "typescript";
 
-const KEY = "harbor.auto-download.v1";
+const KEY = "havoc.auto-download.v1";
 const meta = { id: "tt7654321", type: "series", name: "Fixture series" };
 
 function store() {

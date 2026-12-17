@@ -2,7 +2,7 @@ import { t } from "../i18n.js";
 import { openExternal, runUninstall, closeWindow } from "../bridge.js";
 
 export const id = "removed";
-export const title = "Uninstalling Harbor";
+export const title = "Uninstalling Havoc Cine";
 export const label = "Removed";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -38,7 +38,7 @@ export function render(mount, ctx) {
 
   const lead = document.createElement("p");
   lead.className = "t-lead";
-  lead.textContent = t("Uninstalling Harbor");
+  lead.textContent = t("Uninstalling Havoc Cine");
 
   const sub = document.createElement("p");
   sub.className = "t-sub";
@@ -82,10 +82,10 @@ export function render(mount, ctx) {
       if (!live.on) return;
       sub.classList.remove("hb-rm-step-in");
       badge.classList.add("is-done");
-      setTitle(t("Harbor has been removed"));
+      setTitle(t("Havoc Cine has been removed"));
       path.classList.add("hb-draw");
 
-      lead.textContent = t("Harbor has been removed");
+      lead.textContent = t("Havoc Cine has been removed");
       sub.textContent = ctx.state.removeData
         ? t("Your data was removed as well.")
         : t("Thanks for giving it a run.");
@@ -99,8 +99,8 @@ export function render(mount, ctx) {
       const back = document.createElement("button");
       back.type = "button";
       back.className = "hb-rm-link";
-      back.textContent = t("Download Harbor again");
-      back.addEventListener("click", () => openExternal("https://harborcommunity.site"));
+      back.textContent = t("Download Havoc Cine again");
+      back.addEventListener("click", () => openExternal("https://havoc.gg"));
       mount.appendChild(back);
 
       ctx.setFooter({ nextEnabled: true, onNext: () => closeWindow() });
@@ -108,9 +108,9 @@ export function render(mount, ctx) {
     .catch(() => {
       if (!live.on) return;
       sub.classList.remove("hb-rm-step-in");
-      setTitle(t("Harbor could not be removed"));
-      lead.textContent = t("Harbor could not be removed");
-      sub.textContent = t("Close Harbor if it is running, then try again.");
+      setTitle(t("Havoc Cine could not be removed"));
+      lead.textContent = t("Havoc Cine could not be removed");
+      sub.textContent = t("Close Havoc Cine if it is running, then try again.");
       ctx.setFooter({ nextEnabled: true, onNext: () => closeWindow() });
     });
 

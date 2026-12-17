@@ -209,7 +209,7 @@ async function firstDecoded(candidates: (string | undefined)[]): Promise<string 
   }
 }
 
-/** Harbor's player group mark, kept legible beside compact live counts. */
+/** Havoc Cine's player group mark, kept legible beside compact live counts. */
 export function PlayersMark() {
   return (
     <svg

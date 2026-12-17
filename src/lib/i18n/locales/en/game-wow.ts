@@ -17,7 +17,7 @@ export default {
     "Keep your installed files. HAVOC CINE checks the author’s bundle and saves the previous version before future updates or removal.",
   "games.wow.manager.keepVersion": "Keep installed version {version}",
   "games.wow.manager.keep": "Keep",
-  "games.wow.manager.importSuccess": "This addon is now managed by Harbor.",
+  "games.wow.manager.importSuccess": "This addon is now managed by Havoc Cine.",
 
   "games.wow.manager.browse": "Find addons",
   "games.wow.manager.managed": "Managed by HAVOC CINE",
@@ -60,7 +60,7 @@ export default {
   "games.wow.manager.errorCompatibility":
     "This package does not match your installed WoW edition or version.",
   "games.wow.manager.errorUnmanaged":
-    "These folders were installed outside Harbor. They cannot be overwritten here.",
+    "These folders were installed outside Havoc Cine. They cannot be overwritten here.",
   "games.wow.manager.errorChanged":
     "Files have changed or need attention. Rescan before trying again.",
   "games.wow.manager.errorDependency":

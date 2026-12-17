@@ -26,7 +26,7 @@ export function BundleListingPreview({
   const extra = previews.length - shown.length;
   return (
     <div className="flex flex-col gap-3">
-      <span className="harbor-settings-label">{t("How it'll look")}</span>
+      <span className="havoc-settings-label">{t("How it'll look")}</span>
       <div className="w-full max-w-[288px] overflow-hidden rounded-md bg-elevated">
         <div className="relative aspect-video w-full overflow-hidden bg-surface">
           {coverUrl ? (

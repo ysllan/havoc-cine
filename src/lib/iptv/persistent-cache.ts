@@ -2,7 +2,7 @@ import type { IptvPlaylistSource } from "./types";
 
 export const IPTV_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 
-const DB_NAME = "harbor-iptv-cache";
+const DB_NAME = "havoc-iptv-cache";
 const STORE_NAME = "entries";
 const DB_VERSION = 1;
 const SCHEMA_VERSION = 1;

@@ -2,7 +2,7 @@
   "channel": "beta",
   "notes": {
     "1.0.1": {
-      "title": "Harbor v1.0.1 Beta",
+      "title": "Havoc Cine v1.0.1 Beta",
       "intro": "This release adds a redesigned Season Explorer with TVDB anime support, improved split-cour anime tracking, the \"More Like This\" end-screen player, experimental external mpv playback and Nuvio Cloud integration, custom library groups, episode and movie release countdowns, and improvements to playback reliability, browsing performance, PublicMetaDB, games, and reader views.",
       "sections": [
         {
@@ -10,7 +10,7 @@
           "items": [
             "Nuvio Cloud Integration: Added Nuvio as an account provider for syncing your library, watch progress, profiles, and addons. Connect and switch between Stremio and Nuvio under Settings → Account → Account provider (@glpc-blaze).",
             "Cloud Profiles & PIN Protection: Added support for up to six Nuvio cloud profiles with server-side PIN protection and per-profile Continue Watching. Manage profiles under Settings → Account → Profiles (@glpc-blaze).",
-            "Profile Mapping & Synced Addons: Choose which Nuvio profile slot syncs with your Harbor profile and view its synced addons under Settings → Account → Nuvio → Profile mapping / Synced addons, available when Nuvio is selected (@glpc-blaze).",
+            "Profile Mapping & Synced Addons: Choose which Nuvio profile slot syncs with your Havoc Cine profile and view its synced addons under Settings → Account → Nuvio → Profile mapping / Synced addons, available when Nuvio is selected (@glpc-blaze).",
             "Secondary Profile Permissions: Added controls for allowing secondary profiles to manage accounts, switch providers, add profiles, and configure startup preferences. Configure these from the primary profile under Settings → Account → Profiles → Privileges for secondary profiles (@glpc-blaze).",
             "Account-Isolated Progress & Libraries: Improved isolation of Continue Watching, resume points, watched status, libraries, and profile PINs across accounts and profiles, while preserving library changes made during synchronization (@glpc-blaze).",
             "Safer Account Switching: Prevented stale background sync requests from overwriting the active account's watchlist or discarding cached playback progress after switching accounts (@glpc-blaze, @thunderhawkk).",
@@ -26,7 +26,7 @@
             "Multi-Tier Artwork Fallbacks: Season artwork now gracefully falls back from TVDB to TMDB, and finally to the main show poster if season art is missing or fails to load (@comet776).",
             "Localized Season Synopses: Season descriptions now follow your chosen metadata language, cleanly falling back to English when untranslated (@comet776).",
             "Performance & Layout Optimization: Reduced layout overhead and eliminated unnecessary re-renders when browsing and switching seasons (@comet776).",
-            "Season Explorer Setting: The season shelf is on by default and can be turned off under Settings → Library → Metadata → Episode order → Season explorer. Anime uses Harbor's TVDB service without a key, while regular shows use your TVDB key or TMDB metadata (@comet776).",
+            "Season Explorer Setting: The season shelf is on by default and can be turned off under Settings → Library → Metadata → Episode order → Season explorer. Anime uses Havoc Cine's TVDB service without a key, while regular shows use your TVDB key or TMDB metadata (@comet776).",
             "Streaming Links Beside the Overview: Moved watch-provider and streaming links beside the overview and awards on wide detail layouts (@comet776)."
           ]
         },
@@ -53,7 +53,7 @@
             "Corner Mini-Player: While browsing suggestions before a title concludes, your current video shrinks into a rounded corner mini-player with compact play, pause, progress, and volume controls so playback is never interrupted.",
             "Big Picture & Controller Navigation: Full D-pad and keyboard navigation support across cards, preview actions, mini-player controls, and \"Keep Watching / Close\" actions.",
             "Customizable Countdown & Timing: Configure custom lead times (up to 30 minutes, with convenient presets like 5 minutes), countdown rings, and default countdown actions under Settings → Player & quality → Up next.",
-            "Play in Your Own MPV (Experimental): You can now launch and watch video streams directly inside your system's standalone mpv player (Settings → Player & quality → Engine → External player). Harbor cleanly preserves pause states, track selections, resume checkpoints, and episode titles (@momo-labsz).",
+            "Play in Your Own MPV (Experimental): You can now launch and watch video streams directly inside your system's standalone mpv player (Settings → Player & quality → Engine → External player). Havoc Cine cleanly preserves pause states, track selections, resume checkpoints, and episode titles (@momo-labsz).",
             "Linux Picture-in-Picture (PiP): Fixed detached Picture-in-Picture window lifecycle and video restoration specifically for Linux desktop environments (@pengunnn).",
             "Consistent Sources Between Episodes: Improved next-episode playback and queue transitions to retain your selected addon, release group, quality, and dub, including when preferred addons respond late (@thunderhawkk).",
             "Smoother Stream Recovery: Fixed playback restart loops and improved recovery to preserve your position when a stream unexpectedly stops (@thunderhawkk).",
@@ -98,7 +98,7 @@
         {
           "heading": "🌐 Metadata & Localization",
           "items": [
-            "English Fallback for Untranslated Titles: When movie or series titles lack a translation in your preferred interface language, Harbor smoothly falls back to English rather than displaying empty labels or raw IDs (@comet776).",
+            "English Fallback for Untranslated Titles: When movie or series titles lack a translation in your preferred interface language, Havoc Cine smoothly falls back to English rather than displaying empty labels or raw IDs (@comet776).",
             "Preserved Japanese Anime Titles: Addressed an issue where anime titles were overridden with English translations when Japanese was selected as the metadata language (@thunderhawkk).",
             "Custom Poster Service Compatibility: Added support for Pictorium's combined ID templates, corrected series poster requests, and ensured artwork updates when the custom poster-service URL changes (@thunderhawkk).",
             "Arabic & RTL Layout Fixes: Corrected ordering for ranking numbers, episode metadata, awards, and stream labels in Arabic and right-to-left layouts (@thunderhawkk)."
@@ -108,7 +108,7 @@
           "heading": "🪟 Windows System Tray & Accounts",
           "items": [
             "Theme-Aware Tray Menu: Added a custom, theme-aware system tray menu on Windows with smooth outside-click dismissal, native menu behavior, and localized preference labels (@OwaisByte).",
-            "Primary Harbor Account: Made the Harbor profile account the primary account across the app (@thunderhawkk).",
+            "Primary Havoc Cine Account: Made the Havoc Cine profile account the primary account across the app (@thunderhawkk).",
             "Reliable Tray Preferences: Fixed unrelated tray-menu toggles unexpectedly re-enabling Pause When Minimized (@thunderhawkk)."
           ]
         },
@@ -131,7 +131,7 @@
         {
           "heading": "📚 eBooks & Reading",
           "items": [
-            "Inline EPUB Images: Chapter illustrations, diagrams, and figures in EPUB books now load and render properly inside Harbor Reader (@thunderhawkk).",
+            "Inline EPUB Images: Chapter illustrations, diagrams, and figures in EPUB books now load and render properly inside Havoc Cine Reader (@thunderhawkk).",
             "Book Mode Performance: Fixed a freeze where dual-page Book View could hang while preparing pages for display (@thunderhawkk).",
             "Reader Window Controls: Fixed reader controls overlapping the application's window chrome (@thunderhawkk).",
             "Fresh Suwayomi Chapters: Manga chapters now refresh from Suwayomi when opening a title, with a manual refresh option that keeps existing chapters visible while checking for updates (@thunderhawkk)."
@@ -163,10 +163,10 @@
           ]
         },
         {
-          "heading": "🌐 Platform & Shipyard",
+          "heading": "🌐 Platform & Installer",
           "items": [
-            "New Community Domain: Migrated all community endpoints, updater references, Shipyard installer screens, Flatpak metadata, and Winget manifests to the new official domain at harborcommunity.site (@thunderhawkk).",
-            "Clean Install Option: Added Clean install to Shipyard's installation options, with explicit confirmation before removing existing application data (@thunderhawkk).",
+            "New Community Domain: Migrated all community endpoints, updater references, Installer installer screens, Flatpak metadata, and Winget manifests to the new official domain at harborcommunity.site (@thunderhawkk).",
+            "Clean Install Option: Added Clean install to Installer's installation options, with explicit confirmation before removing existing application data (@thunderhawkk).",
             "Scaled Display Support: Improved installer layout so controls remain visible on scaled displays (@thunderhawkk)."
           ]
         }

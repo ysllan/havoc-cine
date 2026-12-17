@@ -198,7 +198,7 @@ async fn fetch(body: &Value, work: &Work<'_>) -> Result<(Vec<Update>, u64)> {
         return Ok((result.clone(), *at));
     }
     let client = reqwest::Client::builder()
-        .user_agent("Harbor/1.0")
+        .user_agent("Havoc Cine/1.0")
         .timeout(Duration::from_secs(30))
         .redirect(reqwest::redirect::Policy::none())
         .build()

@@ -169,14 +169,14 @@ export function LiveChannelOverlay({
 
   const [guideStyle, setGuideStyle] = useState<"timeline" | "list">(() => {
     try {
-      return localStorage.getItem("harbor.guide.style") === "list" ? "list" : "timeline";
+      return localStorage.getItem("havoc.guide.style") === "list" ? "list" : "timeline";
     } catch {
       return "timeline";
     }
   });
   useEffect(() => {
     try {
-      localStorage.setItem("harbor.guide.style", guideStyle);
+      localStorage.setItem("havoc.guide.style", guideStyle);
     } catch {}
   }, [guideStyle]);
   const toggleGuideStyle = () => {

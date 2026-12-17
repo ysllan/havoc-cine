@@ -10,19 +10,19 @@ const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 const SWITCH_CSS = `
-.harbor-ring-lock {
-  animation: harbor-ring-lock 380ms var(--ease-out) both;
+.havoc-ring-lock {
+  animation: havoc-ring-lock 380ms var(--ease-out) both;
 }
-@keyframes harbor-ring-lock {
+@keyframes havoc-ring-lock {
   0% { opacity: 0; transform: scale(1.28); }
   55% { opacity: 1; }
   72% { transform: scale(0.965); }
   100% { opacity: 1; transform: scale(1); }
 }
-.harbor-switch-out {
-  animation: harbor-switch-out 200ms cubic-bezier(0.4, 0, 1, 1) both;
+.havoc-switch-out {
+  animation: havoc-switch-out 200ms cubic-bezier(0.4, 0, 1, 1) both;
 }
-@keyframes harbor-switch-out {
+@keyframes havoc-switch-out {
   from { opacity: 1; }
   to { opacity: 0; }
 }
@@ -61,7 +61,7 @@ export function MobileWhosWatching({ onClose }: { onClose: () => void }) {
       aria-modal="true"
       aria-label={t("Who's watching")}
       className={`fixed inset-0 z-[70] flex flex-col overflow-hidden bg-canvas ${
-        exiting ? "harbor-switch-out pointer-events-none" : "animate-fade-in"
+        exiting ? "havoc-switch-out pointer-events-none" : "animate-fade-in"
       }`}
       style={{
         paddingTop: "calc(env(safe-area-inset-top, 0px) + 14px)",
@@ -92,7 +92,7 @@ export function MobileWhosWatching({ onClose }: { onClose: () => void }) {
       <div className="relative flex flex-1 flex-col overflow-y-auto px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <div className="my-auto flex w-full flex-col items-center py-8">
           <div
-            className={`mb-9 flex flex-col items-center gap-1.5 ${reduced ? "" : "harbor-step"}`}
+            className={`mb-9 flex flex-col items-center gap-1.5 ${reduced ? "" : "havoc-step"}`}
           >
             <h1 className="font-display text-[26px] font-medium tracking-tight text-ink">
               {t("Who's watching?")}
@@ -150,7 +150,7 @@ function ProfileTile({
         ? "scale-90 opacity-0"
         : reduced
           ? ""
-          : "harbor-pop";
+          : "havoc-pop";
   const initial = profile.name.slice(0, 1).toUpperCase();
 
   return (
@@ -184,7 +184,7 @@ function ProfileTile({
         {state === "chosen" && (
           <span
             aria-hidden
-            className="harbor-ring-lock pointer-events-none absolute -inset-[7px] rounded-full border-[2.5px] border-accent"
+            className="havoc-ring-lock pointer-events-none absolute -inset-[7px] rounded-full border-[2.5px] border-accent"
           />
         )}
         {active && (

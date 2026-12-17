@@ -191,7 +191,7 @@ export default {
   "games.archive.continueSetup": "Set up game",
   "games.archive.dismissRecord": "Remove record · keep files",
   "games.archive.archive_multipart":
-    "This split archive format is not supported yet. Extract it with an archive app, then open the extracted folder in Harbor.",
+    "This split archive format is not supported yet. Extract it with an archive app, then open the extracted folder in Havoc Cine.",
   "games.archive.partsCount": "{count} archive parts",
   "games.archive.partsNote": "Keep all parts in the same folder. HAVOC CINE extracts them together.",
   "games.archive.partsMore": "Show more parts",

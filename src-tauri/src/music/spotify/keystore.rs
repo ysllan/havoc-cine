@@ -4,11 +4,11 @@ use serde_json::Value;
 use std::path::{Path, PathBuf};
 use tauri::AppHandle;
 
-pub const SESSION_KEY: &str = "harbor.spotify.v1.credentials";
-pub const DEVICE_ID_KEY: &str = "harbor.spotify.v1.deviceId";
-pub const WEB_TOKEN_KEY: &str = "harbor.spotify.v1.webToken";
-pub const CLIENT_ID_KEY: &str = "harbor.spotify.v1.clientId";
-pub const PLAY_TARGET_KEY: &str = "harbor.spotify.v1.playTarget";
+pub const SESSION_KEY: &str = "havoc.spotify.v1.credentials";
+pub const DEVICE_ID_KEY: &str = "havoc.spotify.v1.deviceId";
+pub const WEB_TOKEN_KEY: &str = "havoc.spotify.v1.webToken";
+pub const CLIENT_ID_KEY: &str = "havoc.spotify.v1.clientId";
+pub const PLAY_TARGET_KEY: &str = "havoc.spotify.v1.playTarget";
 
 const TOKEN_SKEW_SECONDS: u64 = 60;
 const LEGACY_FILE: &str = "credentials.json";
@@ -50,7 +50,7 @@ pub fn write(app: &AppHandle, key: &str, value: Option<&str>) -> Result<(), Stri
     }
     let entries = document
         .as_object_mut()
-        .ok_or_else(|| "Harbor secrets are not a JSON object".to_string())?;
+        .ok_or_else(|| "Havoc Cine secrets are not a JSON object".to_string())?;
     match value {
         Some(value) => {
             entries.insert(key.to_string(), Value::String(value.to_string()));

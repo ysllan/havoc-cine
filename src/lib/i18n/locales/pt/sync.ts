@@ -30,12 +30,12 @@ const sync: Record<string, string> = {
   "Shows earlier messages over the video": "Mostra as mensagens anteriores sobre o vídeo",
   "Prompts guests to choose instead of auto-matching":
     "Pede que os convidados escolham em vez de corresponder automaticamente",
-  "Harbor's public relay has not rolled out the latest protocol yet.":
+  "Havoc Cine's public relay has not rolled out the latest protocol yet.":
     "O relay público do HAVOC CINE ainda não implantou o protocolo mais recente.",
   "It updates automatically; nothing to do.": "Ele atualiza automaticamente; nada a fazer.",
   "Relay outdated. Your self-hosted relay is running an older version.":
     "Relay desatualizado. Seu relay autogerenciado está rodando uma versão mais antiga.",
-  "Redeploy it to get the latest Watch Together fixes. Harbor's public relay updates on its own.":
+  "Redeploy it to get the latest Watch Together fixes. Havoc Cine's public relay updates on its own.":
     "Reimplante para obter as últimas correções do Watch Together. O relay público do HAVOC CINE se atualiza sozinho.",
   "Open relay settings": "Abrir configurações do relay",
   Dismiss: "Dispensar",
@@ -137,21 +137,21 @@ const sync: Record<string, string> = {
   "to bring in your library.": "para importar sua biblioteca.",
   "Bring your lists with you": "Leve suas listas com você",
   "Connect your AniList account": "Conecte sua conta do AniList",
-  "Show your AniList lists as rails on the Anime page, keep your watch progress in sync as you finish episodes, and use your AniList avatar as your Harbor photo. Free at anilist.co.":
-    "Mostra suas listas do AniList como trilhas na página de Anime, mantém seu progresso de exibição sincronizado ao terminar episódios, e usa seu avatar do AniList como sua foto no Harbor. Gratuito em anilist.co.",
+  "Show your AniList lists as rails on the Anime page, keep your watch progress in sync as you finish episodes, and use your AniList avatar as your Havoc Cine photo. Free at anilist.co.":
+    "Mostra suas listas do AniList como trilhas na página de Anime, mantém seu progresso de exibição sincronizado ao terminar episódios, e usa seu avatar do AniList como sua foto no Havoc Cine. Gratuito em anilist.co.",
   "Connect AniList": "Conectar AniList",
   "About AniList": "Sobre o AniList",
   Connected: "Conectado",
-  "Harbor shows your AniList lists on the Anime page and keeps your progress in sync.":
+  "Havoc Cine shows your AniList lists on the Anime page and keeps your progress in sync.":
     "O HAVOC CINE exibe suas listas do AniList na página de Anime e mantém seu progresso sincronizado.",
   Authorized: "Autorizado",
   "Open profile": "Abrir perfil",
   "Sync watch progress": "Sincronizar progresso de exibição",
   "Finishing an anime episode updates your AniList progress. Forward only: it never lowers a count you already have.":
     "Terminar um episódio de anime atualiza seu progresso no AniList. Só avança: nunca reduz uma contagem que você já tem.",
-  "Use my AniList avatar as my Harbor avatar": "Usar meu avatar do AniList como avatar do HAVOC CINE",
-  "Show your AniList profile picture as your Harbor avatar.":
-    "Mostra sua foto de perfil do AniList como seu avatar no Harbor.",
+  "Use my AniList avatar as my Havoc Cine avatar": "Usar meu avatar do AniList como avatar do HAVOC CINE",
+  "Show your AniList profile picture as your Havoc Cine avatar.":
+    "Mostra sua foto de perfil do AniList como seu avatar no Havoc Cine.",
   "Disconnect from AniList": "Desconectar do AniList",
   "Disconnect AniList? Your lists will stop showing on the Anime page until you reconnect.":
     "Desconectar do AniList? Suas listas deixarão de aparecer na página de Anime até você reconectar.",
@@ -163,15 +163,15 @@ const sync: Record<string, string> = {
   "1 month ago": "1 mês atrás",
   "{count} months ago": "há {count} meses",
   "Connect your Simkl account": "Conecte sua conta do Simkl",
-  "Sync and track movies, shows, and anime across everything you use. Harbor marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
+  "Sync and track movies, shows, and anime across everything you use. Havoc Cine marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
     "Sincronize e acompanhe filmes, séries e animes em tudo o que você usa. O HAVOC CINE marca o que você termina como assistido no Simkl e mantém sua lista de planos para assistir em dia. Gratuito em simkl.com.",
   "Connect Simkl": "Conectar Simkl",
   "About Simkl": "Sobre o Simkl",
-  "Harbor will mark what you finish as watched on Simkl and sync your plan-to-watch list.":
+  "Havoc Cine will mark what you finish as watched on Simkl and sync your plan-to-watch list.":
     "O HAVOC CINE marcará o que você concluir como assistido no Simkl e sincronizará sua lista de planejo para assistir.",
   "Authorized on this device": "Autorizado neste dispositivo",
-  "Use my Simkl avatar as my Harbor avatar": "Usar meu avatar do Simkl como avatar do HAVOC CINE",
-  "Wear your Simkl profile picture across Harbor instead of the default.":
+  "Use my Simkl avatar as my Havoc Cine avatar": "Usar meu avatar do Simkl como avatar do HAVOC CINE",
+  "Wear your Simkl profile picture across Havoc Cine instead of the default.":
     "Use sua foto de perfil do Simkl em todo o HAVOC CINE em vez da padrão.",
   "Disconnect from Simkl": "Desconectar do Simkl",
   "Disconnect Simkl? Syncing will stop until you reconnect.":

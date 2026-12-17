@@ -18,7 +18,7 @@ import {
 } from "@/lib/social/profile-audio-native";
 import { registerStreamProxy, releaseStreamProxy } from "@/lib/stream-proxy";
 
-const VOLUME_KEY = "harbor.profileAudioVolume.v1";
+const VOLUME_KEY = "havoc.profileAudioVolume.v1";
 
 function readSavedVolume(): number {
   try {

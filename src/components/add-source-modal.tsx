@@ -90,10 +90,10 @@ export function AddSourceModal({
         <div className="relative flex rounded-md bg-canvas p-0.5">
           <span
             aria-hidden
-            className="harbor-seg-thumb absolute inset-y-0.5 w-[calc(50%-2px)] rounded-[6px] bg-raised ring-1 ring-edge"
+            className="havoc-seg-thumb absolute inset-y-0.5 w-[calc(50%-2px)] rounded-[6px] bg-raised ring-1 ring-edge"
             style={{
               left: mode === "url" ? "2px" : "calc(50% + 0px)",
-              animation: `${mode === "url" ? "harbor-seg-a" : "harbor-seg-b"} 300ms ease-in-out`,
+              animation: `${mode === "url" ? "havoc-seg-a" : "havoc-seg-b"} 300ms ease-in-out`,
             }}
           />
           <button
@@ -137,14 +137,14 @@ export function AddSourceModal({
           <button
             onClick={onClose}
             disabled={loading}
-            className="harbor-press-pop inline-flex h-9 items-center justify-center rounded-md px-3.5 text-[12.5px] font-medium text-ink-muted transition-colors hover:bg-elevated hover:text-ink disabled:opacity-40"
+            className="havoc-press-pop inline-flex h-9 items-center justify-center rounded-md px-3.5 text-[12.5px] font-medium text-ink-muted transition-colors hover:bg-elevated hover:text-ink disabled:opacity-40"
           >
             {t("Cancel")}
           </button>
           <button
             onClick={handleSave}
             disabled={loading}
-            className="harbor-press-pop inline-flex h-9 items-center justify-center rounded-md bg-ink px-3.5 text-[12.5px] font-medium text-canvas transition-transform hover:scale-[1.01] disabled:opacity-40 disabled:hover:scale-100"
+            className="havoc-press-pop inline-flex h-9 items-center justify-center rounded-md bg-ink px-3.5 text-[12.5px] font-medium text-canvas transition-transform hover:scale-[1.01] disabled:opacity-40 disabled:hover:scale-100"
           >
             {loading ? t("Loading...") : t("Add Source")}
           </button>

@@ -6,7 +6,7 @@ import type { LibraryItem } from "./stremio";
 import { decodeWatchedEpisodes } from "./stremio-watched";
 import { isWatchedFlagged } from "./watched-flag";
 
-const CACHE_PREFIX = "harbor.watchlistSeriesFinished.v1.";
+const CACHE_PREFIX = "havoc.watchlistSeriesFinished.v1.";
 const CACHE_MAX_AGE = 30 * 24 * 60 * 60 * 1000;
 const CACHE_MAX_ENTRIES = 2000;
 

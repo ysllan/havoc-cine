@@ -19,8 +19,8 @@ import { expungeLeachedNuvioItemsFromStremio } from "@/lib/stremio";
 
 export function activateNuvioAccountProvider(): void {
   try {
-    localStorage.setItem("harbor.account-provider", "nuvio");
-    for (const key of ["harbor.settings", "harbor.settings.shared", "harbor.settings.v1"]) {
+    localStorage.setItem("havoc.account-provider", "nuvio");
+    for (const key of ["havoc.settings", "havoc.settings.shared", "havoc.settings.v1"]) {
       const raw = localStorage.getItem(key);
       if (raw) {
         const p = JSON.parse(raw);
@@ -32,7 +32,7 @@ export function activateNuvioAccountProvider(): void {
     void expungeLeachedNuvioItemsFromStremio().catch(() => {});
   } catch {}
   window.dispatchEvent(
-    new CustomEvent("harbor:account-provider-changed", { detail: { provider: "nuvio" } }),
+    new CustomEvent("havoc:account-provider-changed", { detail: { provider: "nuvio" } }),
   );
 }
 import { clearAllNuvioPinCaches, clearNuvioSessionUnlocks } from "./nuvio-profiles";
@@ -119,11 +119,11 @@ export async function signInWithEmailPassword(
     await fetchNuvioProfiles();
     void fetchNuvioAvatarCatalog();
     void fetchNuvioAddons().then(() => {
-      window.dispatchEvent(new CustomEvent("harbor:nuvio-addons-changed"));
+      window.dispatchEvent(new CustomEvent("havoc:nuvio-addons-changed"));
     });
     await reconcileNuvioWatched(undefined, { force: true });
     void fetchNuvioPlaybackItems(undefined, true).then(() => {
-      window.dispatchEvent(new CustomEvent("harbor:continue-watching-updated"));
+      window.dispatchEvent(new CustomEvent("havoc:continue-watching-updated"));
     });
 
     return { ok: true, session };
@@ -151,7 +151,7 @@ export async function startDeviceCodeSession(
     body: JSON.stringify({
       p_device_nonce: deviceNonce,
       p_redirect_base_url: NUVIO_DEFAULT_LINK_URL,
-      p_device_name: "Harbor Desktop",
+      p_device_name: "Havoc Cine Desktop",
       p_device_type: "mobile",
     }),
   });
@@ -269,11 +269,11 @@ export async function pollDeviceCodeSession(
         await fetchNuvioProfiles();
         void fetchNuvioAvatarCatalog();
         void fetchNuvioAddons().then(() => {
-          window.dispatchEvent(new CustomEvent("harbor:nuvio-addons-changed"));
+          window.dispatchEvent(new CustomEvent("havoc:nuvio-addons-changed"));
         });
         void reconcileNuvioWatched(undefined, { force: true });
         void fetchNuvioPlaybackItems().then(() => {
-          window.dispatchEvent(new CustomEvent("harbor:continue-watching-updated"));
+          window.dispatchEvent(new CustomEvent("havoc:continue-watching-updated"));
         });
         return session;
       }
@@ -383,23 +383,23 @@ export async function signOutNuvio(): Promise<void> {
       const k = localStorage.key(i);
       if (!k) continue;
       if (
-        k.startsWith("harbor.nuvio.") ||
-        k.startsWith("harbor.newEpisodes.dismissed.nuvio.") ||
-        k.startsWith("harbor.manualwatched.v1.nuvio.") ||
-        k.startsWith("harbor.manualwatched.v1.nuvio.v2.") ||
-        k.startsWith("harbor.manualunwatched.v1.nuvio.") ||
-        k.startsWith("harbor.manualunwatched.v1.nuvio.v2.") ||
-        k.startsWith("harbor.moviewatched.nuvio.") ||
-        k.startsWith("harbor.watchedFlag.nuvio.") ||
-        k.startsWith("harbor.watchlist.v1.nuvio.") ||
-        k.startsWith("harbor.watchlist.aggregate.v1.nuvio.") ||
-        k.startsWith("harbor.watchlistSeriesFinished.v1.nuvio-") ||
-        k.startsWith("harbor.localcw.v1.nuvio-") ||
-        k.startsWith("harbor.localcw.private.v1.nuvio-") ||
-        k.startsWith("harbor.resume.private.v1.nuvio-") ||
-        k.startsWith("harbor.installed-addons.nuvio-") ||
-        k.startsWith("harbor.cw.dismissed.private.v1.nuvio-") ||
-        k.startsWith("harbor.theme-session.nuvio")
+        k.startsWith("havoc.nuvio.") ||
+        k.startsWith("havoc.newEpisodes.dismissed.nuvio.") ||
+        k.startsWith("havoc.manualwatched.v1.nuvio.") ||
+        k.startsWith("havoc.manualwatched.v1.nuvio.v2.") ||
+        k.startsWith("havoc.manualunwatched.v1.nuvio.") ||
+        k.startsWith("havoc.manualunwatched.v1.nuvio.v2.") ||
+        k.startsWith("havoc.moviewatched.nuvio.") ||
+        k.startsWith("havoc.watchedFlag.nuvio.") ||
+        k.startsWith("havoc.watchlist.v1.nuvio.") ||
+        k.startsWith("havoc.watchlist.aggregate.v1.nuvio.") ||
+        k.startsWith("havoc.watchlistSeriesFinished.v1.nuvio-") ||
+        k.startsWith("havoc.localcw.v1.nuvio-") ||
+        k.startsWith("havoc.localcw.private.v1.nuvio-") ||
+        k.startsWith("havoc.resume.private.v1.nuvio-") ||
+        k.startsWith("havoc.installed-addons.nuvio-") ||
+        k.startsWith("havoc.cw.dismissed.private.v1.nuvio-") ||
+        k.startsWith("havoc.theme-session.nuvio")
       ) {
         keysToRemove.push(k);
       }
@@ -410,23 +410,23 @@ export async function signOutNuvio(): Promise<void> {
   } catch {}
 
   const wasNuvio =
-    isNuvioProviderActive() || localStorage.getItem("harbor.account-provider") === "nuvio";
+    isNuvioProviderActive() || localStorage.getItem("havoc.account-provider") === "nuvio";
   if (wasNuvio) {
     try {
-      localStorage.setItem("harbor.account-provider", "stremio");
-      const raw = localStorage.getItem("harbor.settings");
+      localStorage.setItem("havoc.account-provider", "stremio");
+      const raw = localStorage.getItem("havoc.settings");
       if (raw) {
         const p = JSON.parse(raw);
         localStorage.setItem(
-          "harbor.settings",
+          "havoc.settings",
           JSON.stringify({ ...p, accountProvider: "stremio" }),
         );
       }
-      const sharedRaw = localStorage.getItem("harbor.settings.shared");
+      const sharedRaw = localStorage.getItem("havoc.settings.shared");
       if (sharedRaw) {
         const p = JSON.parse(sharedRaw);
         localStorage.setItem(
-          "harbor.settings.shared",
+          "havoc.settings.shared",
           JSON.stringify({ ...p, accountProvider: "stremio" }),
         );
       }
@@ -443,19 +443,19 @@ export async function signOutNuvio(): Promise<void> {
 
   if (wasNuvio) {
     window.dispatchEvent(
-      new CustomEvent("harbor:account-provider-changed", {
+      new CustomEvent("havoc:account-provider-changed", {
         detail: { provider: "stremio" },
       }),
     );
   }
-  window.dispatchEvent(new CustomEvent("harbor:nuvio-state-changed"));
-  window.dispatchEvent(new CustomEvent("harbor:nuvio-addons-changed"));
-  window.dispatchEvent(new CustomEvent("harbor:continue-watching-updated"));
-  window.dispatchEvent(new CustomEvent("harbor:watched-changed"));
-  window.dispatchEvent(new CustomEvent("harbor:library-changed"));
-  window.dispatchEvent(new CustomEvent("harbor:watchlist-changed"));
-  window.dispatchEvent(new CustomEvent("harbor:profiles-changed"));
-  window.dispatchEvent(new CustomEvent("harbor:settings-changed"));
+  window.dispatchEvent(new CustomEvent("havoc:nuvio-state-changed"));
+  window.dispatchEvent(new CustomEvent("havoc:nuvio-addons-changed"));
+  window.dispatchEvent(new CustomEvent("havoc:continue-watching-updated"));
+  window.dispatchEvent(new CustomEvent("havoc:watched-changed"));
+  window.dispatchEvent(new CustomEvent("havoc:library-changed"));
+  window.dispatchEvent(new CustomEvent("havoc:watchlist-changed"));
+  window.dispatchEvent(new CustomEvent("havoc:profiles-changed"));
+  window.dispatchEvent(new CustomEvent("havoc:settings-changed"));
 
   if (token) {
     try {

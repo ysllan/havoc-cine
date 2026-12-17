@@ -79,7 +79,7 @@ test("unauthed connections lose every control command", () => {
 });
 
 test("unauthed connections keep the frames other subsystems authenticate or need", () => {
-  assert.equal(remoteFrameAllowed({ t: "hello", client: "harbor-remote", proto: 1 }, false), true);
+  assert.equal(remoteFrameAllowed({ t: "hello", client: "havoc-remote", proto: 1 }, false), true);
   assert.equal(remoteFrameAllowed({ t: "cmd", command: { action: "ping" } }, false), true);
   const playOn = {
     t: "cmd",

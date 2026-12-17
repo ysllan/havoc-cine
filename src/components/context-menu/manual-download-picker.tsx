@@ -190,9 +190,9 @@ export function ManualDownloadPicker({
 
   return createPortal(
     <div
-      data-harbor-context-layer
+      data-havoc-context-layer
       data-context-submenu
-      data-harbor-menu-panel
+      data-havoc-menu-panel
       className="context-download-overlay"
       onPointerDown={(event) => {
         if (event.target === event.currentTarget) {

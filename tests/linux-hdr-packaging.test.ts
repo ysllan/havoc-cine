@@ -14,9 +14,9 @@ const base = JSON.parse(
 );
 
 test("native and portable packages stage the same private HDR runtime without losing dependencies", () => {
-  const runtime = mkdtempSync(join(tmpdir(), "harbor-hdr-bundle-"));
+  const runtime = mkdtempSync(join(tmpdir(), "havoc-hdr-bundle-"));
   try {
-    for (const name of ["libmpv.so.2", "libharbor-linux-hdr.so", "check-api", "sources.txt"]) {
+    for (const name of ["libmpv.so.2", "libhavoc-linux-hdr.so", "check-api", "sources.txt"]) {
       writeFileSync(join(runtime, name), "fixture");
     }
     for (const mode of ["native", "appimage"]) {
@@ -28,7 +28,7 @@ test("native and portable packages stage the same private HDR runtime without lo
       const config = JSON.parse(readFileSync(out, "utf8"));
       assert.equal(config.bundle.createUpdaterArtifacts, false);
       for (const kind of mode === "native" ? ["deb", "rpm"] : ["appimage"]) {
-        assert.equal(config.bundle.linux[kind].files["/usr/lib/harbor-hdr"], runtime);
+        assert.equal(config.bundle.linux[kind].files["/usr/lib/havoc-hdr"], runtime);
         if (kind !== "appimage") {
           for (const dep of base.bundle.linux[kind].depends) {
             assert.ok(config.bundle.linux[kind].depends.includes(dep), dep);
@@ -46,7 +46,7 @@ test("native and portable packages stage the same private HDR runtime without lo
         }
       }
     }
-    rmSync(join(runtime, "libharbor-linux-hdr.so"));
+    rmSync(join(runtime, "libhavoc-linux-hdr.so"));
     const failed = spawnSync(process.execPath, [
       generator,
       runtime,
@@ -62,7 +62,7 @@ test("native and portable packages stage the same private HDR runtime without lo
 test("the native and Flatpak builds pin the tested MPV, libplacebo and protocol revisions", () => {
   const script = readFileSync(new URL("../scripts/linux-hdr-runtime.sh", import.meta.url), "utf8");
   const manifest = readFileSync(
-    new URL("../flatpak/site.harbor.Harbor.yml", import.meta.url),
+    new URL("../flatpak/site.havoc.Havoc Cine.yml", import.meta.url),
     "utf8",
   );
   for (const rev of [
@@ -73,7 +73,7 @@ test("the native and Flatpak builds pin the tested MPV, libplacebo and protocol 
     assert.ok(script.includes(rev));
     assert.ok(manifest.includes(rev));
   }
-  assert.match(manifest, /\/app\/bin\/harbor --verify-linux-hdr-runtime/);
+  assert.match(manifest, /\/app\/bin\/havoc --verify-linux-hdr-runtime/);
 });
 
 test("the native HDR runtime collects the tested recursive compatibility family", () => {

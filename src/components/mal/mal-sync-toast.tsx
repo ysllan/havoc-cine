@@ -39,7 +39,7 @@ export function MalSyncToast() {
 
   return (
     <div className={syncToastWrapClass(settings.syncIndicatorPosition)}>
-      <div className="harbor-together-pill flex items-center gap-2.5 rounded-full border border-edge bg-surface/98 py-2 ps-2.5 pe-4 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.75)] animate-popover-in">
+      <div className="havoc-together-pill flex items-center gap-2.5 rounded-full border border-edge bg-surface/98 py-2 ps-2.5 pe-4 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.75)] animate-popover-in">
         <span
           className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
             good

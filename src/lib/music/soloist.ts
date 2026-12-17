@@ -5,7 +5,7 @@ export type SoloistStatus = {
   executablePath: string | null;
   keyConfigured: boolean;
   pairingState: "unknown" | "pairing" | "paired" | "failed";
-  activeInHarbor: boolean;
+  activeInHavocCine: boolean;
   activePlaybackEngine: "soloist" | "librespot" | null;
   activePlaybackLive: boolean;
   running: boolean;

@@ -1,4 +1,4 @@
-const REVISION_KEY = "harbor.manga.library-revision.v1";
+const REVISION_KEY = "havoc.manga.library-revision.v1";
 
 const listeners = new Set<() => void>();
 

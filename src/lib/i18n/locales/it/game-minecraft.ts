@@ -242,7 +242,7 @@ export default {
   "games.minecraft.runtime.metadataError":
     "Non è stato possibile verificare questi file. Riprova più tardi.",
   "games.minecraft.runtime.legacyError":
-    "Questa versione usa un formato di installazione o avvio non ancora supportato da Harbor.",
+    "Questa versione usa un formato di installazione o avvio non ancora supportato da Havoc Cine.",
   "games.minecraft.runtime.loaderError":
     "Il formato di installazione di questo loader non è ancora supportato.",
   "games.minecraft.runtime.platformError":
@@ -304,7 +304,7 @@ export default {
   "games.minecraft.instances.phase.overrides": "Applicazione configurazione…",
   "games.minecraft.instances.phase.done": "File installati",
   "games.minecraft.instances.folderError":
-    "Scegli una cartella locale accessibile per questo profilo Harbor.",
+    "Scegli una cartella locale accessibile per questo profilo Havoc Cine.",
   "games.minecraft.instances.writeError":
     "Impossibile scrivere l’istanza. Controlla i permessi della cartella e lo spazio disponibile.",
   "games.minecraft.instances.readError":
@@ -320,7 +320,7 @@ export default {
   "games.minecraft.instances.loaderError":
     "Il pacchetto usa un loader sconosciuto o incompatibile con un altro.",
   "games.minecraft.instances.sourceError":
-    "Il pacchetto richiede una fonte di download non supportata da Harbor.",
+    "Il pacchetto richiede una fonte di download non supportata da Havoc Cine.",
   "games.minecraft.instances.limitError":
     "Il pacchetto o la libreria supera il limite di dimensione supportato.",
   "games.minecraft.instances.busyError":
@@ -377,7 +377,7 @@ export default {
     "Collega Microsoft per vedere skin e mantelli Minecraft e applicare le tue creazioni.",
   "games.minecraft.account.desktop": "Apri HAVOC CINE desktop per collegare il tuo account Minecraft.",
   "games.minecraft.account.setup":
-    "L’accesso Microsoft non è ancora configurato per questa versione di Harbor. Puoi modificare le skin localmente.",
+    "L’accesso Microsoft non è ancora configurato per questa versione di Havoc Cine. Puoi modificare le skin localmente.",
   "games.minecraft.account.codeNote": "Inserisci questo codice nella pagina di accesso Microsoft.",
   "games.minecraft.account.copy": "Copia codice",
   "games.minecraft.account.openMicrosoft": "Continua su Microsoft",
@@ -440,7 +440,7 @@ export default {
   "games.minecraft.previewHint": "Trascina per ruotare · Scorri per ingrandire",
   "games.minecraft.editHint": "Le frecce spostano il cursore. Invio dipinge. Ctrl / ⌘ Z annulla.",
   "games.minecraft.library": "Le tue skin",
-  "games.minecraft.localNote": "Salvate su questo dispositivo per questo profilo Harbor.",
+  "games.minecraft.localNote": "Salvate su questo dispositivo per questo profilo Havoc Cine.",
   "games.minecraft.new": "Nuova skin",
   "games.minecraft.empty":
     "Importa una skin o inizia a dipingere. Le modifiche si salvano automaticamente.",

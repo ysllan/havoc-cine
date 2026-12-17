@@ -10,7 +10,7 @@ export function useRetroPreferences(
   send: (type: string, extra?: object) => void,
   ready: boolean,
 ) {
-  const key = `harbor.retro.viewer.${encodeURIComponent(profile)}.${system}`;
+  const key = `havoc.retro.viewer.${encodeURIComponent(profile)}.${system}`;
   const [value, setValue] = useState(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(key) ?? "null");

@@ -10,7 +10,7 @@ import { useSearchActions } from "@/lib/search-context";
 import { useBigPictureEntry } from "@/chrome/use-big-picture-entry";
 import { useContextMenu } from "@/lib/context-menu";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HavocMark } from "@/components/icons/havoc-mark";
 import { Search } from "@/components/icons/search-icon";
 import { NotificationCenter } from "@/components/notification-center/notification-center";
 import { RecordingPill } from "@/chrome/recording-pill";
@@ -408,16 +408,16 @@ export function MidnightTopNav() {
               data-tv-skip="true"
               onClick={() => setView("home")}
               className="flex shrink-0 items-center gap-2 px-1 text-ink transition-transform active:scale-95"
-              aria-label={t("chrome.harborHome")}
+              aria-label={t("chrome.havocHome")}
             >
               {customMark ? (
                 <img src={customMark} alt="" draggable={false} className="h-7 w-7 object-contain" />
               ) : (
-                <HarborMark className="h-7 w-7" />
+                <HavocMark className="h-7 w-7" />
               )}
               {themePreset?.id === "crunch" && (
                 <span className="font-display text-[20px] font-bold leading-none text-ink">
-                  Harbor
+                  Havoc Cine
                 </span>
               )}
             </button>
@@ -433,7 +433,7 @@ export function MidnightTopNav() {
             {/* Action Cluster: menus and their blank/scrollable areas must not drag the window. */}
             <div data-tauri-drag-region="false" className="ms-1 flex shrink-0 items-center gap-1">
               <RecordingPill />
-              {/* The panel, without Harbor's bell: on this theme notifications are reached from the
+              {/* The panel, without Havoc Cine's bell: on this theme notifications are reached from the
                   account menu, and the unread mark rides that trigger. Mounted here because the panel
                   and the feed polling live inside the component. */}
               <NotificationCenter trigger={false} />
@@ -526,7 +526,7 @@ export function MidnightTopNav() {
             {customMark ? (
               <img src={customMark} alt="" draggable={false} className="h-6 w-6 object-contain" />
             ) : (
-              <HarborMark className="h-6 w-6" />
+              <HavocMark className="h-6 w-6" />
             )}
             {current && (
               <>

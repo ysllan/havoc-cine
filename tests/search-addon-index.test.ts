@@ -16,7 +16,7 @@ test("global addon search respects the adult-content setting for installed addon
 
   try {
     values.set(
-      "harbor.installed-addons",
+      "havoc.installed-addons",
       JSON.stringify([
         {
           id: "fixture.flagged",
@@ -48,7 +48,7 @@ test("global addon search respects the adult-content setting for installed addon
       ["fixture.normal"],
     );
 
-    values.set("harbor.settings", JSON.stringify({ hideContent: { adult: false } }));
+    values.set("havoc.settings", JSON.stringify({ hideContent: { adult: false } }));
     assert.deepEqual(
       searchAddonIndex("fixture").map((hit) => hit.id),
       ["fixture.flagged", "fixture.xxx", "fixture.normal"],

@@ -1,8 +1,8 @@
 import { safeFetch } from "@/lib/safe-fetch";
 import { authToken } from "@/lib/theme-auth";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 
-const BASE = `${HARBOR_API_BASE}/themes/api/social`;
+const BASE = `${HAVOC_API_BASE}/themes/api/social`;
 
 export type ListLike = { likeCount: number; liked: boolean };
 

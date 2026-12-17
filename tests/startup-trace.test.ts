@@ -102,7 +102,7 @@ test("structured startup events keep their detail and reset", () => {
 });
 
 test("an enabled trace is persisted", async () => {
-  const data = new Map<string, string>([["harbor.startupTrace", "1"]]);
+  const data = new Map<string, string>([["havoc.startupTrace", "1"]]);
   Object.defineProperty(globalThis, "localStorage", {
     configurable: true,
     value: {

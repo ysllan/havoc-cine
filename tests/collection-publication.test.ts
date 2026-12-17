@@ -38,7 +38,7 @@ let failStorage = false;
 let failNetwork = false;
 let beforeReply = () => {};
 let requests = 0;
-const key = "harbor.collections.a";
+const key = "havoc.collections.a";
 const profile = { activeId: "a", settingsLinked: false };
 const mirrorResponse = () =>
   new Response(
@@ -59,7 +59,7 @@ beforeEach(() => {
   });
   values = new Map([
     [
-      "harbor.profiles.v1",
+      "havoc.profiles.v1",
       JSON.stringify({ activeId: "a", profiles: [{ id: "a", settingsLinked: false }] }),
     ],
     [
@@ -408,7 +408,7 @@ test("unverified or unavailable account mirrors require explicit local-only dele
   assert.equal(requests, beforeLocalOnly);
 });
 
-test("refreshing the token keeps full-array writes serialized for the same Harbor account", async () => {
+test("refreshing the token keeps full-array writes serialized for the same Havoc Cine account", async () => {
   let release!: () => void;
   const gate = new Promise<void>((resolve) => {
     release = resolve;

@@ -208,7 +208,7 @@ export function BugReportPanel() {
           <SettingRow
             wide
             label={t("Severity")}
-            desc={t("How much does this affect your use of Harbor?")}
+            desc={t("How much does this affect your use of Havoc Cine?")}
           >
             <SeverityPicker value={severity} onChange={setSeverity} />
           </SettingRow>
@@ -216,7 +216,7 @@ export function BugReportPanel() {
           <SettingRow
             wide
             label={<label htmlFor="bug-report-steps">{t("Steps to reproduce")}</label>}
-            desc={t("List the steps that lead to the problem, starting from when you open Harbor.")}
+            desc={t("List the steps that lead to the problem, starting from when you open Havoc Cine.")}
           >
             <textarea
               id="bug-report-steps"
@@ -249,7 +249,7 @@ export function BugReportPanel() {
             <SettingRow
               wide
               label={<label htmlFor="bug-report-actual">{t("What actually happened")}</label>}
-              desc={t("Describe what Harbor did instead, including any message on screen.")}
+              desc={t("Describe what Havoc Cine did instead, including any message on screen.")}
             >
               <textarea
                 id="bug-report-actual"
@@ -358,7 +358,7 @@ function ExportLogButton() {
     try {
       await invoke<string>("mpv_export_log");
       setState("done");
-      setDetail(t("Saved to Downloads as harbor-mpv-log.txt. Attach it above."));
+      setDetail(t("Saved to Downloads as havoc-mpv-log.txt. Attach it above."));
     } catch (e) {
       setState("error");
       setDetail(e instanceof Error ? e.message : String(e));

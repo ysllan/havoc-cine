@@ -1005,7 +1005,7 @@ async function fetchPage4(): Promise<string> {
     rawList.push(...bindingList);
   }
 
-  // Display only real active bindings reported by mpv (input-default-bindings=no in Harbor)
+  // Display only real active bindings reported by mpv (input-default-bindings=no in Havoc Cine)
   const keyMap = new Map<string, BindingEntry>();
   for (const b of rawList) {
     if (b.key && b.cmd) keyMap.set(b.key, b);
@@ -1502,9 +1502,9 @@ export const KeybindStatsOverlay = memo(function KeybindStatsOverlay({
       onClose?.();
     };
 
-    window.addEventListener("harbor:stats-hide", handleHide);
+    window.addEventListener("havoc:stats-hide", handleHide);
     return () => {
-      window.removeEventListener("harbor:stats-hide", handleHide);
+      window.removeEventListener("havoc:stats-hide", handleHide);
     };
   }, [onClose]);
 

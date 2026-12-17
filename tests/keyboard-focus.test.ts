@@ -150,7 +150,7 @@ test("vertical theme nav zones participate in sidebar edge navigation", () => {
   )?.[0];
 
   assert.ok(sidebarHelper, "sidebar classification helper must exist");
-  assert.match(sidebarHelper, /data-harbor-sidebar/);
+  assert.match(sidebarHelper, /data-havoc-sidebar/);
   assert.match(sidebarHelper, /data-tv-nav-zone/);
   assert.match(sidebarHelper, /data-tv-top-chrome/);
   assert.match(themeSource, /<aside class="fsh-rail" data-tv-nav-zone/);
@@ -216,7 +216,7 @@ test("every global search listener uses the shared keyboard eligibility guard", 
 
 test("settings sidebar account row and text fields use spatial cell containers for navigation alignment", () => {
   assert.match(settingsSidebarSource, /<div data-tv-nav-cell className="hset-rail-me">/);
-  assert.match(settingsSidebarSource, /data-harbor-sidebar[\s\S]*?data-tv-nav-zone/);
+  assert.match(settingsSidebarSource, /data-havoc-sidebar[\s\S]*?data-tv-nav-zone/);
   assert.match(navigationSource, /\[data-tv-nav-cell\].*?\[data-tv-text-field\]/);
 });
 

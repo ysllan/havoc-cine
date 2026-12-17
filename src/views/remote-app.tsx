@@ -25,8 +25,8 @@ import {
   type RefObject,
 } from "react";
 import { CastIcon } from "@/components/player/cast-icon";
-import { HarborLoader } from "@/components/harbor-loader";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HavocLoader } from "@/components/havoc-loader";
+import { HavocMark } from "@/components/icons/havoc-mark";
 import type { CastDeviceInfo } from "@/lib/cast";
 import { useKeyboardNavigation } from "@/lib/keyboard-navigation";
 import { useRemoteClient } from "@/lib/remote/use-remote-client";
@@ -399,7 +399,7 @@ function RendererSheet({
               <span className="flex flex-1 flex-col">
                 <span className="text-[16px] font-medium">{t("This PC")}</span>
                 <span className="text-[12px] text-ink-muted">
-                  {t("Harbor on the server display")}
+                  {t("Havoc Cine on the server display")}
                 </span>
               </span>
             </button>
@@ -585,7 +585,7 @@ function RemoteBody({
           className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-white/[0.08] px-3 text-ink shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] active:bg-white/[0.14]"
         >
           <ChevronLeft size={18} strokeWidth={1.8} />
-          <HarborMark className="h-5 w-5" />
+          <HavocMark className="h-5 w-5" />
         </button>
 
         <button
@@ -850,7 +850,7 @@ export function RemoteApp() {
     <div className="flex h-full min-h-[100dvh] flex-col bg-canvas text-ink">
       {showDisconnected ? (
         <div className="flex min-h-0 flex-1 flex-col items-center justify-center bg-black">
-          <HarborLoader size="md" caption={t("Connecting")} />
+          <HavocLoader size="md" caption={t("Connecting")} />
         </div>
       ) : (
         <>

@@ -57,12 +57,12 @@ test("manga browse poster tries HTTPS directly and switches to native proxy afte
         }),
       ),
     );
-    assert.equal(document.querySelector(".harbor-poster-img").getAttribute("src"), url);
+    assert.equal(document.querySelector(".havoc-poster-img").getAttribute("src"), url);
     await React.act(() =>
-      document.querySelector(".harbor-poster-img").dispatchEvent(new dom.window.Event("error")),
+      document.querySelector(".havoc-poster-img").dispatchEvent(new dom.window.Event("error")),
     );
     assert.equal(
-      document.querySelector(".harbor-poster-img").getAttribute("src"),
+      document.querySelector(".havoc-poster-img").getAttribute("src"),
       "blob:cached-atsumaru",
     );
     assert.ok(requests.some((call) => call.url === url && !call.proxy));

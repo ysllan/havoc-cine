@@ -9,13 +9,13 @@ const appFill: Record<string, string> = {
     "1 Titel muss überprüft werden: Hilf uns, ihn zu identifizieren.",
   "24/7": "24/7",
   "4 digits": "4 Ziffern",
-  "A browser tab opened on AniList. Approve Harbor there, then copy the text it shows and paste it below.":
+  "A browser tab opened on AniList. Approve Havoc Cine there, then copy the text it shows and paste it below.":
     "Ein Browser-Tab mit AniList wurde geöffnet. Autorisiere dort HAVOC CINE, kopiere dann den angezeigten Text und füge ihn unten ein.",
-  "A browser tab opened on MyAnimeList. Approve Harbor there, then copy the code or the page URL and paste it below.":
+  "A browser tab opened on MyAnimeList. Approve Havoc Cine there, then copy the code or the page URL and paste it below.":
     "Ein Browser-Tab mit MyAnimeList wurde geöffnet. Genehmige dort den Zugriff für HAVOC CINE, kopiere dann den Code oder die Seiten-URL und füge ihn unten ein.",
   "A grown-up can enter the parent PIN to keep watching.":
     "Ein Erwachsener kann die Eltern-PIN eingeben, um weiterzuschauen.",
-  "A name people can find you by across Harbor.":
+  "A name people can find you by across Havoc Cine.":
     "Ein Name, unter dem andere dich überall in HAVOC CINE finden können.",
   "A public profile with your stats, lists, badges, and custom styling.":
     "Ein öffentliches Profil mit deinen Statistiken, Listen, Abzeichen und individuellen Designs.",
@@ -97,10 +97,10 @@ const appFill: Record<string, string> = {
   "Ask a grown-up before you close.": "Frag vor dem Schließen einen Erwachsenen.",
   "Ask a grown-up to enter the parent PIN.": "Bitte einen Erwachsenen, die Eltern-PIN einzugeben.",
   "Ask a grown-up to switch profiles.": "Bitte einen Erwachsenen, das Profil zu wechseln.",
-  "Authorize Harbor on AniList": "HAVOC CINE auf AniList autorisieren",
-  "Authorize Harbor on MyAnimeList": "HAVOC CINE auf MyAnimeList autorisieren",
-  "Authorize Harbor on Simkl": "HAVOC CINE bei Simkl autorisieren",
-  "Authorize Harbor on Trakt": "HAVOC CINE bei Trakt autorisieren",
+  "Authorize Havoc Cine on AniList": "HAVOC CINE auf AniList autorisieren",
+  "Authorize Havoc Cine on MyAnimeList": "HAVOC CINE auf MyAnimeList autorisieren",
+  "Authorize Havoc Cine on Simkl": "HAVOC CINE bei Simkl autorisieren",
+  "Authorize Havoc Cine on Trakt": "HAVOC CINE bei Trakt autorisieren",
   "Auto-download new episodes": "Neue Folgen automatisch herunterladen",
   "Auto-downloading new episodes": "Neue Folgen werden automatisch heruntergeladen",
   "Avatars display as squares, so square images fill the tile cleanly. Others are center-cropped.":
@@ -153,7 +153,7 @@ const appFill: Record<string, string> = {
   "Choose 1 of 3": "1 von 3 auswählen",
   "Choose another source": "Andere Quelle auswählen",
   "Choose subtitles": "Untertitel auswählen",
-  "Choose up to 5 movies or shows you already like. Harbor uses them to tune your featured picks and recommendations. Totally optional.":
+  "Choose up to 5 movies or shows you already like. Havoc Cine uses them to tune your featured picks and recommendations. Totally optional.":
     "Wähle bis zu 5 Filme oder Serien aus, die dir bereits gefallen. HAVOC CINE nutzt sie, um deine Top-Auswahl und Empfehlungen anzupassen. Völlig optional.",
   "Choose what shows, what stays hidden, and what sits up top.":
     "Wähle aus, was angezeigt wird, was verborgen bleibt und was ganz oben steht.",
@@ -162,7 +162,7 @@ const appFill: Record<string, string> = {
   "Claim your @handle": "Sichere dir deinen @Namen",
   "Clear drawings": "Zeichnungen löschen",
   "Clear history": "Verlauf löschen",
-  "Close Harbor?": "HAVOC CINE schließen?",
+  "Close Havoc Cine?": "HAVOC CINE schließen?",
   "Close image viewer": "Bildanzeige schließen",
   "Close match to host": "Gute Übereinstimmung mit dem Host",
   "Close overview": "Übersicht schließen",
@@ -312,11 +312,11 @@ const appFill: Record<string, string> = {
   "Finding peers": "Peers werden gesucht",
   "Finding subtitles…": "Untertitel werden gesucht…",
   "Finding the one": "Die große Liebe finden",
-  "Finish updating Harbor": "Harbor-Update abschließen",
+  "Finish updating Havoc Cine": "Havoc Cine-Update abschließen",
   "Fix a section": "Einen Bereich korrigieren",
   "Fix match": "Zuordnung korrigieren",
   "Fix one section": "Einen Abschnitt korrigieren",
-  "Folders Harbor imported your movies and shows from. Rescan to pick up new files.":
+  "Folders Havoc Cine imported your movies and shows from. Rescan to pick up new files.":
     "Ordner, aus denen HAVOC CINE deine Filme und Serien importiert hat. Erneut durchsuchen, um neue Dateien zu erfassen.",
   "Font name can only use letters, numbers, and spaces.":
     "Der Schriftname darf nur Buchstaben, Zahlen und Leerzeichen enthalten.",
@@ -349,23 +349,23 @@ const appFill: Record<string, string> = {
   "Grown-ups only": "Nur für Erwachsene",
   "HDR to SDR: Off": "HDR zu SDR: Aus",
   "HDR to SDR: On": "HDR zu SDR: Ein",
-  "Harbor Shipyard did not finish updating Harbor. Nothing was changed.":
-    "HAVOC CINE Shipyard konnte die Aktualisierung von HAVOC CINE nicht abschließen. Es wurde nichts geändert.",
-  "Harbor Voyages": "Harbor-Reisen",
-  "Harbor account": "Harbor-Konto",
-  "Harbor checks a few times a day while it's open and lets you know here.":
+  "Havoc Cine Installer did not finish updating Havoc Cine. Nothing was changed.":
+    "HAVOC CINE Installer konnte die Aktualisierung von HAVOC CINE nicht abschließen. Es wurde nichts geändert.",
+  "Havoc Cine Voyages": "Havoc Cine-Reisen",
+  "Havoc Cine account": "Havoc Cine-Konto",
+  "Havoc Cine checks a few times a day while it's open and lets you know here.":
     "HAVOC CINE prüft mehrmals täglich, solange es geöffnet ist, und benachrichtigt dich hier.",
-  "Harbor couldn't analyze the audio for this source. Try again or adjust it manually.":
+  "Havoc Cine couldn't analyze the audio for this source. Try again or adjust it manually.":
     "HAVOC CINE konnte den Ton dieser Quelle nicht analysieren. Versuche es erneut oder passe ihn manuell an.",
-  "Harbor couldn't find a reliable timing correction for this subtitle.":
+  "Havoc Cine couldn't find a reliable timing correction for this subtitle.":
     "HAVOC CINE konnte keine zuverlässige Zeitkorrektur für diesen Untertitel finden.",
-  "Harbor does not host any manga or any sources. Connect a self-hosted server you run, install a source plugin from a repository you trust, or open a folder you already have.":
+  "Havoc Cine does not host any manga or any sources. Connect a self-hosted server you run, install a source plugin from a repository you trust, or open a folder you already have.":
     "HAVOC CINE hostet weder Manga noch Quellen. Verbinde einen selbst gehosteten Server, den du betreibst, installiere ein Quellen-Plug-in aus einem vertrauenswürdigen Repository oder öffne einen bereits vorhandenen Ordner.",
-  "Harbor does not host any manga. Add a source plugin from a repository you trust, connect your own server, or open a local folder. You can turn this off anytime in Settings.":
+  "Havoc Cine does not host any manga. Add a source plugin from a repository you trust, connect your own server, or open a local folder. You can turn this off anytime in Settings.":
     "HAVOC CINE hostet keine Manga. Füge ein Quellen-Plug-in aus einem vertrauenswürdigen Repository hinzu, verbinde deinen eigenen Server oder öffne einen lokalen Ordner. Du kannst dies jederzeit in den Einstellungen deaktivieren.",
-  "Harbor is closing. Harbor Shipyard will finish and reopen it.":
-    "HAVOC CINE wird geschlossen. HAVOC CINE Shipyard schließt den Vorgang ab und öffnet HAVOC CINE erneut.",
-  "Harbor {version} downloaded but did not install on its own.":
+  "Havoc Cine is closing. Havoc Cine Installer will finish and reopen it.":
+    "HAVOC CINE wird geschlossen. HAVOC CINE Installer schließt den Vorgang ab und öffnet HAVOC CINE erneut.",
+  "Havoc Cine {version} downloaded but did not install on its own.":
     "HAVOC CINE {version} wurde heruntergeladen, aber nicht automatisch installiert.",
   "Heads up: most IPTV providers cap how many streams an account can run at the same time. If other devices or players are using these credentials, close them and try again.":
     "Hinweis: Die meisten IPTV-Anbieter begrenzen, wie viele Streams über ein Konto gleichzeitig laufen können. Wenn diese Zugangsdaten auf anderen Geräten oder in anderen Playern verwendet werden, beende dort die Wiedergabe und versuche es erneut.",
@@ -423,7 +423,7 @@ const appFill: Record<string, string> = {
   "Just for kids": "Nur für Kinder",
   "Keep Watching": "Weiterschauen",
   "Keep anyway": "Trotzdem behalten",
-  "Keep controlling Harbor in the background": "HAVOC CINE im Hintergrund weiter steuern",
+  "Keep controlling Havoc Cine in the background": "HAVOC CINE im Hintergrund weiter steuern",
   "Keep going in the manga behind the anime you've been watching":
     "Im Manga über den Stand des Animes hinaus weiterlesen, den du gerade ansiehst",
   "Keep it": "Behalten",
@@ -487,7 +487,7 @@ const appFill: Record<string, string> = {
     "1 Add-on wurde in dein Stremio-Konto verschoben. Es wird jetzt überall synchronisiert, wo du dich anmeldest.",
   "Moved {n} addons to your Stremio account. They now sync everywhere you sign in.":
     "{n} Add-ons wurden in dein Stremio-Konto verschoben. Sie werden jetzt überall synchronisiert, wo du dich anmeldest.",
-  "Moved, but Harbor couldn't confirm the result. Reload to see the current state.":
+  "Moved, but Havoc Cine couldn't confirm the result. Reload to see the current state.":
     "Verschoben, aber HAVOC CINE konnte das Ergebnis nicht bestätigen. Lade die Seite neu, um den aktuellen Stand zu sehen.",
   "Movies & Specials": "Filme & Specials",
   "Movies on {name}": "Filme auf {name}",
@@ -530,7 +530,7 @@ const appFill: Record<string, string> = {
   "No local episodes in this season.": "Keine lokalen Episoden in dieser Staffel.",
   "No matches. Try a different search.": "Keine Treffer. Versuche eine andere Suche.",
   "No matches. Try another title.": "Keine Treffer. Versuche einen anderen Titel.",
-  "No metadata addon detected. Harbor is falling back to Cinemeta so titles still load, but turn this back on unless you are installing one.":
+  "No metadata addon detected. Havoc Cine is falling back to Cinemeta so titles still load, but turn this back on unless you are installing one.":
     "Kein Metadaten-Add-on erkannt. HAVOC CINE verwendet ersatzweise Cinemeta, damit Titel weiterhin geladen werden. Aktiviere das Add-on wieder, sofern du nicht gerade ein anderes installierst.",
   "No more films to add. Start with what you picked.":
     "Keine weiteren Filme zum Hinzufügen. Beginne mit deiner Auswahl.",
@@ -552,7 +552,7 @@ const appFill: Record<string, string> = {
   "No sources match your filter": "Keine Quellen entsprechen deinem Filter",
   "No streams match": "Keine passenden Streams",
   "No subtitles": "Keine Untertitel",
-  "No subtitles found. Start anyway, Harbor keeps looking while you watch.":
+  "No subtitles found. Start anyway, Havoc Cine keeps looking while you watch.":
     "Keine Untertitel gefunden. Starte trotzdem. HAVOC CINE sucht während der Wiedergabe weiter.",
   "No subtitles found. Try another title above, or adjust the season and episode.":
     "Keine Untertitel gefunden. Probiere oben einen anderen Titel aus oder passe Staffel und Folge an.",
@@ -569,14 +569,14 @@ const appFill: Record<string, string> = {
   "Not the one? Search every source again": "Nicht das Richtige? Alle Quellen erneut durchsuchen",
   "Nothing found here": "Hier wurde nichts gefunden",
   "Nothing here yet!": "Hier ist noch nichts!",
-  "Nothing is uploaded and nothing ships with Harbor. Everything stays on this device and you are responsible for the images you add.":
+  "Nothing is uploaded and nothing ships with Havoc Cine. Everything stays on this device and you are responsible for the images you add.":
     "Es wird nichts hochgeladen und HAVOC CINE enthält keine Bilder. Alles bleibt auf diesem Gerät und du bist für die hinzugefügten Bilder verantwortlich.",
   "Nothing matched this filter. Try another category or change your region in Settings.":
     "Für diesen Filter wurden keine Treffer gefunden. Probiere eine andere Kategorie aus oder ändere deine Region in den Einstellungen.",
   "Nothing posted yet": "Noch nichts veröffentlicht",
   "Nothing to show yet": "Noch nichts anzuzeigen",
   "Nothing yet": "Noch nichts",
-  "Off by default, so your controller only drives Harbor while it is the focused window. Leave it off if you play games with the same controller.":
+  "Off by default, so your controller only drives Havoc Cine while it is the focused window. Leave it off if you play games with the same controller.":
     "Standardmäßig deaktiviert, damit dein Controller HAVOC CINE nur steuert, wenn das Fenster im Fokus ist. Lass dies deaktiviert, wenn du mit demselben Controller spielst.",
   "Off keeps your font, background, and canvas as a private preview.":
     "Bei „Aus“ sind deine Schriftart, dein Hintergrund und deine Arbeitsfläche nur in deiner privaten Vorschau zu sehen.",
@@ -631,7 +631,7 @@ const appFill: Record<string, string> = {
   "Playback pauses when the timer runs out. Works for movies too: one movie counts as one episode.":
     "Die Wiedergabe pausiert, wenn der Timer abläuft. Funktioniert auch bei Filmen: Ein Film zählt als eine Folge.",
   "Playing now": "Wird gerade abgespielt",
-  "Point Harbor at your self-hosted library to browse and install sources":
+  "Point Havoc Cine at your self-hosted library to browse and install sources":
     "Verbinde HAVOC CINE mit deiner selbst gehosteten Mediathek, um Quellen zu durchsuchen und zu installieren",
   "Popular on": "Beliebt auf",
   "Poster reset to default": "Poster auf Standard zurückgesetzt",
@@ -647,13 +647,13 @@ const appFill: Record<string, string> = {
   "Public group": "Öffentliche Gruppe",
   "Public groups": "Öffentliche Gruppen",
   "Pulling posters and ratings": "Poster und Bewertungen werden abgerufen",
-  "Quit Harbor": "HAVOC CINE beenden",
+  "Quit Havoc Cine": "HAVOC CINE beenden",
   "Ranking the best matches": "Beste Treffer werden ermittelt",
   "Rate on SIMKL": "Auf SIMKL bewerten",
   "Rate this film": "Diesen Film bewerten",
   "Read from your phone": "Auf deinem Smartphone lesen",
   "Read full": "Vollständig lesen",
-  "Read manga in Harbor": "Manga in HAVOC CINE lesen",
+  "Read manga in Havoc Cine": "Manga in HAVOC CINE lesen",
   "Read more": "Weiterlesen",
   "Read the Manga": "Manga lesen",
   "Read titles, ids, and any poster/logo/backdrop already saved next to your files. Missing images are filled from TMDB.":
@@ -802,7 +802,7 @@ const appFill: Record<string, string> = {
   "Sign in with Stremio": "Mit Stremio anmelden",
   "Sign in with email": "Mit E-Mail anmelden",
   "Skip injected ad?": "Eingefügte Werbung überspringen?",
-  "Skip, let Harbor choose": "Überspringen, HAVOC CINE auswählen lassen",
+  "Skip, let Havoc Cine choose": "Überspringen, HAVOC CINE auswählen lassen",
   "Sleep at end": "Am Ende in den Ruhemodus wechseln",
   "Some copies of new releases have ads spliced into the video itself. This is experimental: the community marks where those ads are so others can skip them.":
     "Bei manchen Kopien neuer Veröffentlichungen sind Werbeclips direkt in das Video geschnitten. Diese Funktion ist experimentell: Die Community markiert die Stellen mit Werbung, damit andere sie überspringen können.",
@@ -883,9 +883,9 @@ const appFill: Record<string, string> = {
   "The primary manages profiles and can't be deleted. Transfer it here to delete the old one.":
     "Das primäre Profil verwaltet Profile und kann nicht gelöscht werden. Übertrage den Primärstatus hierher, um das alte zu löschen.",
   "The server could not load that repository": "Der Server konnte dieses Repository nicht laden",
-  "The ship is sailing away. Thanks for watching with Harbor, it's time to listen to your grown-ups.":
+  "The ship is sailing away. Thanks for watching with Havoc Cine, it's time to listen to your grown-ups.":
     "Das Schiff segelt davon. Danke, dass du mit HAVOC CINE zugesehen hast. Jetzt ist es Zeit, auf die Erwachsenen zu hören.",
-  "The timing checks disagreed, so Harbor left the subtitle unchanged.":
+  "The timing checks disagreed, so Havoc Cine left the subtitle unchanged.":
     "Die Timing-Prüfungen kamen zu unterschiedlichen Ergebnissen, daher ließ HAVOC CINE den Untertitel unverändert.",
   "The timing difference was too large to correct safely. Try another subtitle.":
     "Der Zeitunterschied war zu groß, um ihn sicher zu korrigieren. Probiere einen anderen Untertitel aus.",
@@ -893,33 +893,33 @@ const appFill: Record<string, string> = {
     "Dieser Untertitel enthält nicht genügend lesbare Dialogzeilen, um sein Timing zu messen.",
   "There wasn't enough matching dialogue to make a safe correction.":
     "Es gab nicht genügend übereinstimmende Dialogstellen für eine zuverlässige Korrektur.",
-  "These avatars are Harbor originals. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.":
-    "Diese Avatare sind Originale von Harbor. Importierte Pakete werden nur auf diesem Gerät gespeichert: Du entscheidest, was sie enthalten, und bist für diese Inhalte verantwortlich.",
+  "These avatars are Havoc Cine originals. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.":
+    "Diese Avatare sind Originale von Havoc Cine. Importierte Pakete werden nur auf diesem Gerät gespeichert: Du entscheidest, was sie enthalten, und bist für diese Inhalte verantwortlich.",
   "This channel isn't responding": "Dieser Kanal reagiert nicht",
-  "This doesn't look like a Harbor plugin repo. Harbor expects a JSON file shaped { name, plugins: [ ... ] }.":
-    "Dies scheint kein Harbor-Plugin-Repository zu sein. HAVOC CINE erwartet eine JSON-Datei im Format { name, plugins: [ ... ] }.",
+  "This doesn't look like a Havoc Cine plugin repo. Havoc Cine expects a JSON file shaped { name, plugins: [ ... ] }.":
+    "Dies scheint kein Havoc Cine-Plugin-Repository zu sein. HAVOC CINE erwartet eine JSON-Datei im Format { name, plugins: [ ... ] }.",
   "This group has not written a description yet.":
     "Diese Gruppe hat noch keine Beschreibung verfasst.",
   "This group's feed could not be loaded. Try again in a moment.":
     "Der Feed dieser Gruppe konnte nicht geladen werden. Versuche es gleich noch einmal.",
-  "This is a Mangayomi repo, but its sources use Dart or are not manga, so Harbor can't import them.":
+  "This is a Mangayomi repo, but its sources use Dart or are not manga, so Havoc Cine can't import them.":
     "Dies ist ein Mangayomi-Repository, aber seine Quellen verwenden Dart oder sind keine Manga-Quellen, daher kann HAVOC CINE sie nicht importieren.",
-  "This is a Mangayomi repo. Harbor runs its JavaScript sources natively. Import them to add these sources to your manga library.":
+  "This is a Mangayomi repo. Havoc Cine runs its JavaScript sources natively. Import them to add these sources to your manga library.":
     "Dies ist ein Mangayomi-Repository. HAVOC CINE führt dessen JavaScript-Quellen nativ aus. Importiere sie, um diese Quellen zu deiner Manga-Mediathek hinzuzufügen.",
-  "This is a Mangayomi repo. Native import isn't supported yet. For the largest catalog today, run a Suwayomi server and connect Harbor to it from the Servers section.":
+  "This is a Mangayomi repo. Native import isn't supported yet. For the largest catalog today, run a Suwayomi server and connect Havoc Cine to it from the Servers section.":
     "Dies ist ein Mangayomi-Repository. Der native Import wird noch nicht unterstützt. Für den derzeit größten Katalog kannst du einen Suwayomi-Server betreiben und HAVOC CINE im Bereich „Server“ damit verbinden.",
-  "This is a Paperback (iOS) repo, which Harbor can't use. For desktop sources, connect a Suwayomi server from the Servers section.":
+  "This is a Paperback (iOS) repo, which Havoc Cine can't use. For desktop sources, connect a Suwayomi server from the Servers section.":
     "Dies ist ein Paperback-Repository (iOS), das HAVOC CINE nicht verwenden kann. Verbinde für Desktop-Quellen im Bereich „Server“ einen Suwayomi-Server.",
-  "This is a Tachiyomi / Mihon repo. Those are Android (APK) extensions, so Harbor can't run them directly. To use these sources on desktop, run a Suwayomi server and connect Harbor to it from the Servers section.":
+  "This is a Tachiyomi / Mihon repo. Those are Android (APK) extensions, so Havoc Cine can't run them directly. To use these sources on desktop, run a Suwayomi server and connect Havoc Cine to it from the Servers section.":
     "Dies ist ein Tachiyomi-/Mihon-Repository. Es enthält Android-Erweiterungen (APK), die HAVOC CINE nicht direkt ausführen kann. Um diese Quellen auf dem Desktop zu verwenden, starte einen Suwayomi-Server und verbinde HAVOC CINE im Bereich „Server“ damit.",
   "This is in your local library": "Dies befindet sich in deiner lokalen Mediathek",
   "This is the primary profile": "Dies ist das Hauptprofil",
   "This list is full ({max} items)": "Diese Liste ist voll ({max} Elemente)",
-  "This one also replaces Harbor's bundled players and tools, so it installs through Harbor Shipyard. Harbor closes, the installer finishes, then Harbor reopens.":
-    "Diese Aktualisierung ersetzt auch die in HAVOC CINE enthaltenen Player und Werkzeuge und wird daher über HAVOC CINE Shipyard installiert. HAVOC CINE wird geschlossen, das Installationsprogramm schließt die Installation ab und HAVOC CINE wird anschließend wieder geöffnet.",
-  "This one installs through Harbor Shipyard, but the update manifest carries no signature for it. Harbor will not run an installer it cannot verify. Download it and run it yourself.":
-    "Diese Version wird über HAVOC CINE Shipyard installiert, aber das Update-Manifest enthält keine Signatur dafür. HAVOC CINE führt kein Installationsprogramm aus, das nicht verifiziert werden kann. Lade es herunter und führe es selbst aus.",
-  "This server is too old to add repos from Harbor":
+  "This one also replaces Havoc Cine's bundled players and tools, so it installs through Havoc Cine Installer. Havoc Cine closes, the installer finishes, then Havoc Cine reopens.":
+    "Diese Aktualisierung ersetzt auch die in HAVOC CINE enthaltenen Player und Werkzeuge und wird daher über HAVOC CINE Installer installiert. HAVOC CINE wird geschlossen, das Installationsprogramm schließt die Installation ab und HAVOC CINE wird anschließend wieder geöffnet.",
+  "This one installs through Havoc Cine Installer, but the update manifest carries no signature for it. Havoc Cine will not run an installer it cannot verify. Download it and run it yourself.":
+    "Diese Version wird über HAVOC CINE Installer installiert, aber das Update-Manifest enthält keine Signatur dafür. HAVOC CINE führt kein Installationsprogramm aus, das nicht verifiziert werden kann. Lade es herunter und führe es selbst aus.",
+  "This server is too old to add repos from Havoc Cine":
     "Dieser Server ist zu alt, um Repositories über HAVOC CINE hinzuzufügen.",
   "This server lists no extensions": "Dieser Server listet keine Add-ons auf",
   "This server needs a username and password":
@@ -973,7 +973,7 @@ const appFill: Record<string, string> = {
   "Use Cinemeta for title metadata": "Cinemeta für Titelmetadaten verwenden",
   "Use a better match": "Bessere Übereinstimmung verwenden",
   "Use it": "Verwenden",
-  "Use your Harbor color": "Deine Harbor-Farbe verwenden",
+  "Use your Havoc Cine color": "Deine Havoc Cine-Farbe verwenden",
   "Variable timing corrected": "Variable Zeitsteuerung korrigiert",
   "Video {n}": "Video {n}",
   "View my profile": "Mein Profil anzeigen",
@@ -1034,7 +1034,7 @@ const appFill: Record<string, string> = {
   "Your friends have not shared anything yet. Activity sharing is off by default.":
     "Deine Freunde haben noch nichts geteilt. Das Teilen von Aktivitäten ist standardmäßig deaktiviert.",
   "Your groups": "Deine Gruppen",
-  "Your handle across Harbor, and your verified status.":
+  "Your handle across Havoc Cine, and your verified status.":
     "Dein Benutzername in HAVOC CINE und dein Verifizierungsstatus.",
   "Your queue": "Deine Warteschlange",
   "Your queue is empty. Add movies or shows and they'll play back-to-back here.":
@@ -1114,8 +1114,8 @@ const appFill: Record<string, string> = {
   "{time} left": "Noch {time}",
   "{title} image viewer": "Bildanzeige für {title}",
   "{title} overview": "Übersicht zu {title}",
-  "“Cached” just means your addon thinks that file is already saved on your debrid, ready to play instantly. That flag isn’t always right: sometimes the file isn’t actually there yet. When that happens the source won’t start, or it plays a short broken clip. It’s not a Harbor problem: pick another source, or give it a minute to finish caching and try again.":
-    "„Zwischengespeichert“ bedeutet lediglich, dass dein Add-on davon ausgeht, dass die Datei bereits bei deinem Debrid-Dienst gespeichert ist und sofort abgespielt werden kann. Diese Kennzeichnung stimmt nicht immer: Manchmal ist die Datei tatsächlich noch nicht vorhanden. Dann startet die Quelle nicht oder spielt nur einen kurzen, fehlerhaften Clip ab. Das ist kein Problem von Harbor: Wähle eine andere Quelle oder warte eine Minute, bis die Zwischenspeicherung abgeschlossen ist, und versuche es erneut.",
+  "“Cached” just means your addon thinks that file is already saved on your debrid, ready to play instantly. That flag isn’t always right: sometimes the file isn’t actually there yet. When that happens the source won’t start, or it plays a short broken clip. It’s not a Havoc Cine problem: pick another source, or give it a minute to finish caching and try again.":
+    "„Zwischengespeichert“ bedeutet lediglich, dass dein Add-on davon ausgeht, dass die Datei bereits bei deinem Debrid-Dienst gespeichert ist und sofort abgespielt werden kann. Diese Kennzeichnung stimmt nicht immer: Manchmal ist die Datei tatsächlich noch nicht vorhanden. Dann startet die Quelle nicht oder spielt nur einen kurzen, fehlerhaften Clip ab. Das ist kein Problem von Havoc Cine: Wähle eine andere Quelle oder warte eine Minute, bis die Zwischenspeicherung abgeschlossen ist, und versuche es erneut.",
   "○ Mark watched": "○ Als gesehen markieren",
   "★ Rate": "★ Bewerten",
   "★ {rating} — Change": "★ {rating} - Ändern",

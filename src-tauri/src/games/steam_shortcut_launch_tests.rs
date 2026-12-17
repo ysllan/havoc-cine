@@ -57,7 +57,7 @@ fn argument_parsing_preserves_empty_unicode_quotes_and_literal_shell_characters(
 struct Fixture(std::path::PathBuf);
 impl Fixture {
     fn new() -> Self {
-        let base = std::env::var_os("HARBOR_GAME_TEST_ROOT")
+        let base = std::env::var_os("HAVOC_GAME_TEST_ROOT")
             .map(std::path::PathBuf::from)
             .unwrap_or_else(std::env::temp_dir);
         let root = base.join(format!("shortcut-launch-{}", uuid::Uuid::new_v4()));
@@ -149,7 +149,7 @@ fn preparation_rechecks_reviewed_values_and_validates_real_executable_and_direct
 #[ignore = "requires an explicitly built harmless argv capture executable"]
 fn actual_direct_launch_preserves_arguments_working_folder_and_exit_scope() {
     let fixture = Fixture::new();
-    let exe = std::env::var("HARBOR_LAUNCH_TEST_EXE").unwrap();
+    let exe = std::env::var("HAVOC_LAUNCH_TEST_EXE").unwrap();
     let output = fixture.0.join("received.json");
     let review = Review {
         executable: format!("\"{exe}\""),
@@ -226,7 +226,7 @@ fn actual_legacy_launch_tracks_its_local_identity_after_the_shortcut_file_change
     let fixture = Fixture::new();
     let output = fixture.0.join("legacy-received.json");
     let review = Review {
-        executable: format!("\"{}\"", std::env::var("HARBOR_LAUNCH_TEST_EXE").unwrap()),
+        executable: format!("\"{}\"", std::env::var("HAVOC_LAUNCH_TEST_EXE").unwrap()),
         start_directory: format!("\"{}\"", fixture.0.display()),
         launch_options: format!("\"{}\" --hold-proof", output.display()),
     };

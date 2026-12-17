@@ -211,7 +211,7 @@ fn spawn_events(
                         "music://event",
                         json!({
                             "event": "player-failure",
-                            "reason": "Spotify could not load audio for this track. Try a different song; check Harbor logs for audio-key or network errors.",
+                            "reason": "Spotify could not load audio for this track. Try a different song; check Havoc Cine logs for audio-key or network errors.",
                             "trackId": context.track.id,
                             "connectorId": "spotify"
                         }),
@@ -331,7 +331,7 @@ fn carries(context: &PlaybackContext, track_id: &SpotifyUri) -> bool {
         .is_ok_and(|uri| context.track.source_id.as_deref() == Some(uri.as_str()))
 }
 
-/// Attach Harbor's track identity to player events so a late load cannot complete a newer song.
+/// Attach Havoc Cine's track identity to player events so a late load cannot complete a newer song.
 fn current_event_id(
     current: &Arc<RwLock<Option<PlaybackContext>>>,
     request_id: u64,

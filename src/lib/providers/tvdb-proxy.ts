@@ -1,12 +1,12 @@
 import { addonOnlyMetadata } from "@/lib/metadata-policy";
 import { safeFetch } from "@/lib/safe-fetch";
 import { kitsuToTvdb } from "./anime-mapping";
-import { HARBOR_TVDB_BASE } from "@/lib/config/endpoints";
+import { HAVOC_TVDB_BASE } from "@/lib/config/endpoints";
 import { lruSet } from "@/lib/cache";
 import type { AnimeArtworkKind } from "./anime-format";
 
-const PROXY = `${HARBOR_TVDB_BASE}/api/tvdb/images`;
-const ART_PROXY = `${HARBOR_TVDB_BASE}/api/tvdb/artwork`;
+const PROXY = `${HAVOC_TVDB_BASE}/api/tvdb/images`;
+const ART_PROXY = `${HAVOC_TVDB_BASE}/api/tvdb/artwork`;
 const cache = new Map<string, { at: number; value: unknown }>();
 const inflight = new Map<string, Promise<unknown>>();
 const TTL = 30 * 60_000;

@@ -93,7 +93,7 @@ export function BundleDetail({ bundle, onClose }: { bundle: StoreBundle; onClose
       <div
         role="dialog"
         aria-modal="true"
-        className={`modal-panel ${closing ? "animate-dialog-out" : "animate-dialog-in"} relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-md bg-elevated ring-1 ring-edge-soft harbor-float`}
+        className={`modal-panel ${closing ? "animate-dialog-out" : "animate-dialog-in"} relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-md bg-elevated ring-1 ring-edge-soft havoc-float`}
       >
         <button
           onClick={close}

@@ -10,8 +10,8 @@ import {
 import type { IptvChannel } from "./types";
 import { durableSetItem } from "@/lib/durable-store";
 
-const STORAGE_KEY = "harbor.iptv.favorites.v2";
-const LEGACY_KEY = "harbor.iptv.favorites.v1";
+const STORAGE_KEY = "havoc.iptv.favorites.v2";
+const LEGACY_KEY = "havoc.iptv.favorites.v1";
 export const FAVORITES_GROUP_KEY = "__FAVORITES__";
 
 export type StoredFavorite = {

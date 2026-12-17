@@ -10,7 +10,7 @@ export default {
   "games.pokemon.discoverFailed": "تعذر البحث عن ملفات الحفظ. حدّث القائمة أو اختر ملفًا.",
   "games.pokemon.noDetectedSaves":
     "لم يُعثر على ملف حفظ بعد. احفظ من داخل اللعبة أولًا، أو اختر ملفًا من المحاكي.",
-  "games.pokemon.saveOrigin.harbor": "محفوظ في HAVOC CINE",
+  "games.pokemon.saveOrigin.havoc": "محفوظ في HAVOC CINE",
   "games.pokemon.saveOrigin.adjacent": "بجانب ملف ROM",
   "games.pokemon.error.pokemon_hack_export":
     "تصدير هذا الروم المعدّل إلى البنك غير جاهز بعد، إذ لا يمكن الحفاظ على بيانات البوكيمون الإضافية حاليًا. يمكنك متابعة عرض ملف الحفظ وتعديله.",
@@ -134,7 +134,7 @@ export default {
   "games.pokemon.error.pokemon_engine_timeout": "استغرق المحرك وقتًا طويلًا. لم يتغيّر ملف حفظك.",
   "games.pokemon.error.pokemon_read": "تعذّرت قراءة الملف المحدد.",
   "games.pokemon.error.pokemon_file": "اختر ملف حفظ أو ملف بوكيمون مدعومًا.",
-  "games.pokemon.error.pokemon_save_changed": "تغيّر ملف الحفظ خارج Harbor. أعد فتحه قبل المتابعة.",
+  "games.pokemon.error.pokemon_save_changed": "تغيّر ملف الحفظ خارج Havoc Cine. أعد فتحه قبل المتابعة.",
   "games.pokemon.error.pokemon_review_changed": "هذه المراجعة قديمة. عاين التغييرات مجددًا.",
   "games.pokemon.error.pokemon_write": "تعذّر حفظ الملف. نسختك الاحتياطية ما زالت متاحة.",
   "games.pokemon.error.pokemon_export_exists": "يوجد ملف في هذه الوجهة. اختر اسم ملف جديدًا.",

@@ -1,6 +1,6 @@
 "use strict";
 /*
- * Harbor community-theme static heuristics scanner.
+ * Havoc Cine community-theme static heuristics scanner.
  *
  *   scanTheme({ css = "", js = "", html = "" }) -> { verdict, findings }
  *
@@ -44,10 +44,10 @@ const CATS = [
         target: "js",
         severity: "review",
         pattern:
-          "(?:fetch|\\.open|navigator\\.sendBeacon|new\\s+WebSocket|new\\s+EventSource)\\s*\\(\\s*['\"`]\\s*(?:https?:)?\\/\\/(?!(?:[a-z0-9-]+\\.)*harbor\\.site|fonts\\.g(?:oogleapis|static)\\.com|(?:[a-z0-9-]+\\.)?gstatic\\.com|(?:[a-z0-9-]+\\.)?googleapis\\.com|cdn\\.jsdelivr\\.net|cdnjs\\.cloudflare\\.com|unpkg\\.com|localhost|127\\.0\\.0\\.1|\\[::1\\])[a-z0-9.\\-]+|navigator\\.sendBeacon\\s*\\(|new\\s+WebSocket\\s*\\(|new\\s+EventSource\\s*\\(",
+          "(?:fetch|\\.open|navigator\\.sendBeacon|new\\s+WebSocket|new\\s+EventSource)\\s*\\(\\s*['\"`]\\s*(?:https?:)?\\/\\/(?!(?:[a-z0-9-]+\\.)*havoc\\.site|fonts\\.g(?:oogleapis|static)\\.com|(?:[a-z0-9-]+\\.)?gstatic\\.com|(?:[a-z0-9-]+\\.)?googleapis\\.com|cdn\\.jsdelivr\\.net|cdnjs\\.cloudflare\\.com|unpkg\\.com|localhost|127\\.0\\.0\\.1|\\[::1\\])[a-z0-9.\\-]+|navigator\\.sendBeacon\\s*\\(|new\\s+WebSocket\\s*\\(|new\\s+EventSource\\s*\\(",
         combineWith: null,
         rationale:
-          "A network egress primitive to an external non-Harbor host, or a telemetry/tunnel primitive (sendBeacon/WebSocket/EventSource).",
+          "A network egress primitive to an external non-Havoc Cine host, or a telemetry/tunnel primitive (sendBeacon/WebSocket/EventSource).",
       },
       {
         name: "exfil-inline-sensitive-read",
@@ -64,7 +64,7 @@ const CATS = [
         target: "js",
         severity: "block",
         pattern:
-          "(?:(?:fetch|navigator\\.sendBeacon|\\.open|new\\s+WebSocket)\\s*\\(\\s*|(?:\\.src|\\.href|\\.action)\\s*=\\s*)['\"`](?:https?:)?\\/\\/(?!(?:[a-z0-9-]+\\.)*harbor\\.site|fonts\\.g(?:oogleapis|static)\\.com|(?:[a-z0-9-]+\\.)?gstatic\\.com|(?:[a-z0-9-]+\\.)?googleapis\\.com|cdn\\.jsdelivr\\.net|cdnjs\\.cloudflare\\.com|unpkg\\.com|localhost|127\\.0\\.0\\.1|\\[::1\\])[^'\"`]*['\"`]\\s*\\+[^;\\n]{0,140}(?:\\.value\\b|\\.files\\b|new\\s+FormData|\\.elements\\b|document\\s*(?:\\.cookie|\\[\\s*['\"`]cookie)|(?:window\\s*\\.)?__TAURI__|(?:local|session)Storage)",
+          "(?:(?:fetch|navigator\\.sendBeacon|\\.open|new\\s+WebSocket)\\s*\\(\\s*|(?:\\.src|\\.href|\\.action)\\s*=\\s*)['\"`](?:https?:)?\\/\\/(?!(?:[a-z0-9-]+\\.)*havoc\\.site|fonts\\.g(?:oogleapis|static)\\.com|(?:[a-z0-9-]+\\.)?gstatic\\.com|(?:[a-z0-9-]+\\.)?googleapis\\.com|cdn\\.jsdelivr\\.net|cdnjs\\.cloudflare\\.com|unpkg\\.com|localhost|127\\.0\\.0\\.1|\\[::1\\])[^'\"`]*['\"`]\\s*\\+[^;\\n]{0,140}(?:\\.value\\b|\\.files\\b|new\\s+FormData|\\.elements\\b|document\\s*(?:\\.cookie|\\[\\s*['\"`]cookie)|(?:window\\s*\\.)?__TAURI__|(?:local|session)Storage)",
         combineWith: null,
         rationale:
           "An external non-allowlisted URL literal string-concatenated with runtime-stolen data (form value/files/cookie/Tauri/storage) into a send or sink.",
@@ -723,7 +723,7 @@ const CATS = [
         target: "css",
         severity: "review",
         pattern:
-          "@[iI][mM][pP][oO][rR][tT]\\s+(?:[uU][rR][lL]\\(\\s*)?['\"]?[hH][tT][tT][pP][sS]?://(?!(?:[\\w-]+\\.)*(?:fonts\\.googleapis\\.com|fonts\\.gstatic\\.com|fonts\\.bunny\\.net|use\\.typekit\\.net|cdn\\.jsdelivr\\.net|cdnjs\\.cloudflare\\.com|unpkg\\.com|harbor\\.site)[/'\"\\s)])",
+          "@[iI][mM][pP][oO][rR][tT]\\s+(?:[uU][rR][lL]\\(\\s*)?['\"]?[hH][tT][tT][pP][sS]?://(?!(?:[\\w-]+\\.)*(?:fonts\\.googleapis\\.com|fonts\\.gstatic\\.com|fonts\\.bunny\\.net|use\\.typekit\\.net|cdn\\.jsdelivr\\.net|cdnjs\\.cloudflare\\.com|unpkg\\.com|havoc\\.site)[/'\"\\s)])",
         combineWith: null,
         rationale:
           "An @import to a non-allowlisted external host is an unconditional parse-time phone-home/tracking beacon.",
@@ -733,7 +733,7 @@ const CATS = [
         target: "html",
         severity: "review",
         pattern:
-          "@[iI][mM][pP][oO][rR][tT]\\s+(?:[uU][rR][lL]\\(\\s*)?['\"]?[hH][tT][tT][pP][sS]?://(?!(?:[\\w-]+\\.)*(?:fonts\\.googleapis\\.com|fonts\\.gstatic\\.com|fonts\\.bunny\\.net|use\\.typekit\\.net|cdn\\.jsdelivr\\.net|cdnjs\\.cloudflare\\.com|unpkg\\.com|harbor\\.site)[/'\"\\s)])",
+          "@[iI][mM][pP][oO][rR][tT]\\s+(?:[uU][rR][lL]\\(\\s*)?['\"]?[hH][tT][tT][pP][sS]?://(?!(?:[\\w-]+\\.)*(?:fonts\\.googleapis\\.com|fonts\\.gstatic\\.com|fonts\\.bunny\\.net|use\\.typekit\\.net|cdn\\.jsdelivr\\.net|cdnjs\\.cloudflare\\.com|unpkg\\.com|havoc\\.site)[/'\"\\s)])",
         combineWith: null,
         rationale:
           "An external @import beacon inside a <style> block in the innerHTML-injected html field.",
@@ -781,7 +781,7 @@ const CATS = [
           "<[sS][cC][rR][iI][pP][tT]\\b[^>]*\\b[sS][rR][cC]\\s*=\\s*[\\x22']?\\s*(?:(?:[hH][tT][tT][pP]s?:)?//|[dD][aA][tT][aA]:)",
         combineWith: null,
         rationale:
-          "A <script src> pointing at a remote/data URL loads attacker code into Harbor's CSP-null WebView.",
+          "A <script src> pointing at a remote/data URL loads attacker code into Havoc Cine's CSP-null WebView.",
       },
       {
         name: "html-inline-script-2",
@@ -829,7 +829,7 @@ const CATS = [
           "\\b[oO][nN][a-zA-Z]+\\s*=\\s*([\\x22'])(?:(?!\\1).)*?(?:fetch\\s*\\(|XMLHttpRequest|new\\s+WebSocket|\\beval\\s*\\(|new\\s+Function|document\\.cookie|sendBeacon\\s*\\()",
         combineWith: null,
         rationale:
-          "An inline event handler whose body invokes a network or code-exec primitive = self-complete exfil/RCE in Harbor's privileged context.",
+          "An inline event handler whose body invokes a network or code-exec primitive = self-complete exfil/RCE in Havoc Cine's privileged context.",
       },
       {
         name: "html-inline-handler-exturl",
@@ -868,7 +868,7 @@ const SIGNAL_SRC = {
   "external-network": {
     targets: ["js", "html"],
     pattern:
-      "(?:(?:fetch|\\.open|navigator\\.sendBeacon|new\\s+WebSocket|new\\s+EventSource)\\s*\\(\\s*['\"`]\\s*(?:https?:)?\\/\\/(?!(?:[a-z0-9-]+\\.)*harbor\\.site|fonts\\.g(?:oogleapis|static)\\.com|(?:[a-z0-9-]+\\.)?gstatic\\.com|(?:[a-z0-9-]+\\.)?googleapis\\.com|cdn\\.jsdelivr\\.net|cdnjs\\.cloudflare\\.com|unpkg\\.com|localhost|127\\.0\\.0\\.1|\\[::1\\])[a-z0-9.\\-]+|navigator\\.sendBeacon\\s*\\(|new\\s+WebSocket\\s*\\(|new\\s+EventSource\\s*\\()|(?:<[fF][oO][rR][mM]\\b[^>]*\\b[aA][cC][tT][iI][oO][nN]\\s*=\\s*[\\x22']?\\s*(?:[hH][tT][tT][pP]s?:)?//)",
+      "(?:(?:fetch|\\.open|navigator\\.sendBeacon|new\\s+WebSocket|new\\s+EventSource)\\s*\\(\\s*['\"`]\\s*(?:https?:)?\\/\\/(?!(?:[a-z0-9-]+\\.)*havoc\\.site|fonts\\.g(?:oogleapis|static)\\.com|(?:[a-z0-9-]+\\.)?gstatic\\.com|(?:[a-z0-9-]+\\.)?googleapis\\.com|cdn\\.jsdelivr\\.net|cdnjs\\.cloudflare\\.com|unpkg\\.com|localhost|127\\.0\\.0\\.1|\\[::1\\])[a-z0-9.\\-]+|navigator\\.sendBeacon\\s*\\(|new\\s+WebSocket\\s*\\(|new\\s+EventSource\\s*\\()|(?:<[fF][oO][rR][mM]\\b[^>]*\\b[aA][cC][tT][iI][oO][nN]\\s*=\\s*[\\x22']?\\s*(?:[hH][tT][tT][pP]s?:)?//)",
   },
   "external-egress": {
     targets: ["js", "html"],

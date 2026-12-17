@@ -2,17 +2,17 @@
 // are picked by translate.ts from the count; the bare key is the "many" form.
 // Generated - see the i18n plural pass.
 const plurals: Record<string, string> = {
-  "Add {n} titles from your Harbor watchlist to Trakt? Trakt skips any it already has.":
+  "Add {n} titles from your Havoc Cine watchlist to Trakt? Trakt skips any it already has.":
     "Добавить {n} названий из списка к просмотру HAVOC CINE в Trakt? Trakt пропустит те, что уже есть.",
-  "Add {n} titles from your Harbor watchlist to Trakt? Trakt skips any it already has.#one":
+  "Add {n} titles from your Havoc Cine watchlist to Trakt? Trakt skips any it already has.#one":
     "Добавить {n} название из списка к просмотру HAVOC CINE в Trakt? Trakt пропустит те, что уже есть.",
-  "Add {n} titles from your Harbor watchlist to Trakt? Trakt skips any it already has.#few":
+  "Add {n} titles from your Havoc Cine watchlist to Trakt? Trakt skips any it already has.#few":
     "Добавить {n} названия из списка к просмотру HAVOC CINE в Trakt? Trakt пропустит те, что уже есть.",
-  "Add {n} titles from your Trakt watchlist to Harbor?":
+  "Add {n} titles from your Trakt watchlist to Havoc Cine?":
     "Добавить {n} названий из списка к просмотру Trakt в HAVOC CINE?",
-  "Add {n} titles from your Trakt watchlist to Harbor?#one":
+  "Add {n} titles from your Trakt watchlist to Havoc Cine?#one":
     "Добавить {n} название из списка к просмотру Trakt в HAVOC CINE?",
-  "Add {n} titles from your Trakt watchlist to Harbor?#few":
+  "Add {n} titles from your Trakt watchlist to Havoc Cine?#few":
     "Добавить {n} названия из списка к просмотру Trakt в HAVOC CINE?",
   "After {n} episodes": "После {n} серий",
   "After {n} episodes#one": "После {n} серии",
@@ -74,12 +74,12 @@ const plurals: Record<string, string> = {
   "Rising · +{n} stars in 24h": "Растёт · +{n} звёзд за 24 ч",
   "Rising · +{n} stars in 24h#one": "Растёт · +{n} звезда за 24 ч",
   "Rising · +{n} stars in 24h#few": "Растёт · +{n} звезды за 24 ч",
-  "Saved harbor-anime-diagnostics.txt ({n} entries). Send us that file.":
-    "Сохранён harbor-anime-diagnostics.txt ({n} записей). Отправьте нам этот файл.",
-  "Saved harbor-anime-diagnostics.txt ({n} entries). Send us that file.#one":
-    "Сохранён harbor-anime-diagnostics.txt ({n} запись). Отправьте нам этот файл.",
-  "Saved harbor-anime-diagnostics.txt ({n} entries). Send us that file.#few":
-    "Сохранён harbor-anime-diagnostics.txt ({n} записи). Отправьте нам этот файл.",
+  "Saved havoc-anime-diagnostics.txt ({n} entries). Send us that file.":
+    "Сохранён havoc-anime-diagnostics.txt ({n} записей). Отправьте нам этот файл.",
+  "Saved havoc-anime-diagnostics.txt ({n} entries). Send us that file.#one":
+    "Сохранён havoc-anime-diagnostics.txt ({n} запись). Отправьте нам этот файл.",
+  "Saved havoc-anime-diagnostics.txt ({n} entries). Send us that file.#few":
+    "Сохранён havoc-anime-diagnostics.txt ({n} записи). Отправьте нам этот файл.",
   "Saved {n} entries to {path}. Send us that file.":
     "Сохранено {n} записей в {path}. Отправьте нам этот файл.",
   "Saved {n} entries to {path}. Send us that file.#one":
@@ -304,11 +304,11 @@ const plurals: Record<string, string> = {
     "{n} названия требуют проверки – помогите их определить.",
   "{n} titles together#one": "{n} проект вместе",
   "{n} titles together#few": "{n} проекта вместе",
-  "{n} tracker request blocked this session. Harbor itself sends zero telemetry.":
+  "{n} tracker request blocked this session. Havoc Cine itself sends zero telemetry.":
     "За сессию заблокировано {n} запросов трекеров. Сам HAVOC CINE не отправляет телеметрию.",
-  "{n} tracker request blocked this session. Harbor itself sends zero telemetry.#one":
+  "{n} tracker request blocked this session. Havoc Cine itself sends zero telemetry.#one":
     "За сессию заблокирован {n} запрос трекеров. Сам HAVOC CINE не отправляет телеметрию.",
-  "{n} tracker request blocked this session. Harbor itself sends zero telemetry.#few":
+  "{n} tracker request blocked this session. Havoc Cine itself sends zero telemetry.#few":
     "За сессию заблокировано {n} запроса трекеров. Сам HAVOC CINE не отправляет телеметрию.",
   "{n} votes": "{n} голосов",
   "{n} votes#one": "{n} голос",

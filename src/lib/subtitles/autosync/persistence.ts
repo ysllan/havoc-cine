@@ -3,7 +3,7 @@ import type { SyncTransform } from "./fp-gate";
 
 // Only timing transformations and compact fingerprints are stored. Never store
 // subtitles, signed media URLs, headers, or generated temporary file paths.
-const STORAGE_KEY = "harbor.subtitle.autosync.v1";
+const STORAGE_KEY = "havoc.subtitle.autosync.v1";
 const MAX_ENTRIES = 200;
 const EMBEDDED_TIMING_VERSION = 2;
 export type AutoSyncCorrectionScope = "episode" | "scene";

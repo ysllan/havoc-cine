@@ -90,7 +90,7 @@ mod tests {
         for target in ["../../outside", "/etc/passwd", "C:/file"] { assert!(link_target("runtime/bin/java",target,false).is_err()); }
     }
     #[test] fn minecraft_java_archives_extract_bytes_and_materialize_internal_links() {
-        let base = PathBuf::from(std::env::var_os("HARBOR_GAME_TEST_ROOT").unwrap_or_else(|| std::env::temp_dir().into_os_string())); fs::create_dir_all(&base).unwrap();
+        let base = PathBuf::from(std::env::var_os("HAVOC_GAME_TEST_ROOT").unwrap_or_else(|| std::env::temp_dir().into_os_string())); fs::create_dir_all(&base).unwrap();
         let root = base.join(format!("java-archive-qa-{}",uuid::Uuid::new_v4())); fs::create_dir(&root).unwrap();
         let binary = if cfg!(windows) { "runtime/bin/java.exe" } else if cfg!(target_os="macos") { "runtime/Contents/Home/bin/java" } else { "runtime/bin/java" };
         let archive = root.join("runtime.zip"); let mut zip = zip::ZipWriter::new(fs::File::create(&archive).unwrap()); let opts = zip::write::SimpleFileOptions::default();

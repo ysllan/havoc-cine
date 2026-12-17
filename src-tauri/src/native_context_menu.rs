@@ -144,7 +144,7 @@ unsafe fn offer_frame_context(
     });
     let payload = serde_json::json!({ "requestId": request_id, "clientX": location.x, "clientY": location.y, "imageSrc": image_src, "linkUrl": link_url, "linkText": link_text, "selection": selection });
     if app
-        .emit_to("main", "harbor:frame-context-menu", payload)
+        .emit_to("main", "havoc:frame-context-menu", payload)
         .is_err()
     {
         complete_frame_request(request_id, false);
@@ -224,7 +224,7 @@ pub fn install(app: &tauri::AppHandle) -> Result<(), tauri::Error> {
                     match offer_frame_context(&app, &args) {
                         Ok(true) => return Ok(()),
                         Err(error) => {
-                            eprintln!("[harbor::context-menu] frame metadata unavailable: {error}");
+                            eprintln!("[havoc::context-menu] frame metadata unavailable: {error}");
                             return Ok(());
                         }
                         Ok(false) => {}
@@ -250,7 +250,7 @@ pub fn install(app: &tauri::AppHandle) -> Result<(), tauri::Error> {
             Ok(())
         };
         if let Err(error) = configure() {
-            eprintln!("[harbor::context-menu] native editing filter unavailable: {error}");
+            eprintln!("[havoc::context-menu] native editing filter unavailable: {error}");
         }
     })
 }

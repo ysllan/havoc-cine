@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import ts from "typescript";
 import { requestOpenProfile, subscribeOpenProfile } from "../src/lib/social/open-profile.ts";
-import { WINDOW_HARBOR } from "../src/views/settings/theme-panel/theme-studio/cheat-sheet-data.ts";
+import { WINDOW_HAVOC } from "../src/views/settings/theme-panel/theme-studio/cheat-sheet-data.ts";
 import { createThemeDom } from "./helpers/elegantfin-dom.ts";
 
 const appText = readFileSync(new URL("../src/App.tsx", import.meta.url), "utf8");
@@ -51,13 +51,13 @@ function propertyInitializer(name: string): string {
   return initializer;
 }
 
-function harborExposesShorthandProperty(name: string): boolean {
+function havocExposesShorthandProperty(name: string): boolean {
   let exposed = false;
   const visit = (node: ts.Node): void => {
     if (
       ts.isBinaryExpression(node) &&
       node.operatorToken.kind === ts.SyntaxKind.EqualsToken &&
-      node.left.getText(appSource) === "w.harbor" &&
+      node.left.getText(appSource) === "w.havoc" &&
       ts.isObjectLiteralExpression(node.right)
     ) {
       exposed = node.right.properties.some(
@@ -116,8 +116,8 @@ test("tryViewMyProfile requests the normalized current handle once", () => {
   }
 });
 
-test("Harbor bridge exposes the immediate profile helper", () => {
-  assert.equal(harborExposesShorthandProperty("tryViewMyProfile"), true);
+test("Havoc Cine bridge exposes the immediate profile helper", () => {
+  assert.equal(havocExposesShorthandProperty("tryViewMyProfile"), true);
 });
 
 test("viewMyProfile skips fetch when immediate navigation succeeds", async () => {
@@ -176,10 +176,10 @@ test("viewMyProfile preserves the swallowed fetch-failure contract", async () =>
 
 test("Theme Studio documents the immediate boolean profile API", () => {
   assert.deepEqual(
-    WINDOW_HARBOR.find((entry) => entry.call === "window.harbor.tryViewMyProfile()"),
+    WINDOW_HAVOC.find((entry) => entry.call === "window.havoc.tryViewMyProfile()"),
     {
-      call: "window.harbor.tryViewMyProfile()",
-      desc: "Open the signed-in user's own Harbor profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.",
+      call: "window.havoc.tryViewMyProfile()",
+      desc: "Open the signed-in user's own Havoc Cine profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.",
     },
   );
 });
@@ -219,14 +219,14 @@ function elegantFinScript(): string {
 function mountElegantFin(api?: ImmediateApi, collapsed = false) {
   const dom = createThemeDom(`
     <header class="fixed inset-x-0 top-0"><div>
-      <div data-harbor-topbar-leading><button id="native-back" class="rounded-lg">Back</button></div>
-      <div><button data-harbor-search class="harbor-search-pill">Search</button></div>
-      <div data-harbor-topbar-actions><div class="ms-1"></div></div>
+      <div data-havoc-topbar-leading><button id="native-back" class="rounded-lg">Back</button></div>
+      <div><button data-havoc-search class="havoc-search-pill">Search</button></div>
+      <div data-havoc-topbar-actions><div class="ms-1"></div></div>
     </div></header>
-    <div data-harbor-shell>
-      <aside data-harbor-sidebar data-collapsed="${collapsed}" aria-hidden="false">
-        <div>Harbor</div><nav><button data-harbor-nav="home">Home</button></nav>
-        <div><div><button data-harbor-sidebar-toggle><svg><path></path></svg></button></div>
+    <div data-havoc-shell>
+      <aside data-havoc-sidebar data-collapsed="${collapsed}" aria-hidden="false">
+        <div>Havoc Cine</div><nav><button data-havoc-nav="home">Home</button></nav>
+        <div><div><button data-havoc-sidebar-toggle><svg><path></path></svg></button></div>
           <div class="relative"><div class="h-12 w-12 rounded-full"><img src="/avatar.png"></div></div>
         </div>
       </aside>
@@ -234,11 +234,11 @@ function mountElegantFin(api?: ImmediateApi, collapsed = false) {
     <div id="ef-topleft"><button id="ef-menu">Menu</button></div><div id="ef-scrim"></div>
   `);
   const themeWindow = dom.window as typeof dom.window & {
-    harbor?: ImmediateApi;
+    havoc?: ImmediateApi;
     __efChromeCleanup?: () => void;
-    __harborThemeCleanup?: () => void;
+    __havocThemeCleanup?: () => void;
   };
-  themeWindow.harbor = api;
+  themeWindow.havoc = api;
   new Function("window", "document", "MutationObserver", "Element", elegantFinScript())(
     themeWindow,
     dom.document,
@@ -247,7 +247,7 @@ function mountElegantFin(api?: ImmediateApi, collapsed = false) {
   );
   dom.flush();
   const root = dom.document.documentElement;
-  const sidebar = dom.document.querySelector("[data-harbor-sidebar]")!;
+  const sidebar = dom.document.querySelector("[data-havoc-sidebar]")!;
   return {
     ...dom,
     sidebar,
@@ -264,7 +264,7 @@ function mountElegantFin(api?: ImmediateApi, collapsed = false) {
       };
       return () => count;
     },
-    cleanup: () => themeWindow.__harborThemeCleanup?.(),
+    cleanup: () => themeWindow.__havocThemeCleanup?.(),
     clickListenerCount: () => dom.listeners("click"),
     keyListenerCount: () => dom.listeners("keydown"),
     intervalWasCleared: () => dom.pendingIntervals() === 0,
@@ -299,7 +299,7 @@ test("ElegantFin Collapse reaches the native settings handler and dismisses the 
   const harness = mountElegantFin({});
   harness.click("#ef-menu");
   let nativeCalls = 0;
-  const event = harness.click("[data-harbor-sidebar-toggle] path", () => {
+  const event = harness.click("[data-havoc-sidebar-toggle] path", () => {
     nativeCalls += 1;
     harness.sidebar.setAttribute("data-collapsed", "true");
   });
@@ -314,7 +314,7 @@ test("ElegantFin Collapse reaches the native settings handler and dismisses the 
 test("ElegantFin Expand reaches the native settings handler and opens the full drawer", () => {
   const harness = mountElegantFin({}, true);
   let nativeCalls = 0;
-  harness.click("[data-harbor-sidebar-toggle] path", () => {
+  harness.click("[data-havoc-sidebar-toggle] path", () => {
     nativeCalls += 1;
     harness.sidebar.setAttribute("data-collapsed", "false");
   });
@@ -333,12 +333,12 @@ test("ElegantFin observes a collapse setting change while the drawer is open", (
   harness.cleanup();
 });
 
-test("ElegantFin Games list collapse and expand never open the Harbor drawer", () => {
+test("ElegantFin Games list collapse and expand never open the Havoc Cine drawer", () => {
   const harness = mountElegantFin({});
-  const shell = harness.document.querySelector("[data-harbor-shell]")!;
+  const shell = harness.document.querySelector("[data-havoc-shell]")!;
   shell.setAttribute("data-games-library", "");
 
-  // The Games list and Harbor sidebar share the saved collapsed preference.
+  // The Games list and Havoc Cine sidebar share the saved collapsed preference.
   harness.sidebar.setAttribute("data-collapsed", "true");
   harness.flush();
   assert.equal(harness.drawerOpen(), false);
@@ -356,7 +356,7 @@ test("ElegantFin reserves its pinned rail only outside the Games workspace", () 
     /\[data-sidebar-rail\]:not\(\[data-games-library\]\) \{\s*--ef-rail-space: var\(--ef-rail-width\);/,
   );
   const harness = mountElegantFin({}, true);
-  const shell = harness.document.querySelector("[data-harbor-shell]")!;
+  const shell = harness.document.querySelector("[data-havoc-shell]")!;
   assert.deepEqual(harness.facts(["ef-games"]), []);
   shell.setAttribute("data-games-library", "");
   harness.flush();
@@ -413,9 +413,9 @@ test("ElegantFin picks up a sidebar that mounts elsewhere in the page", () => {
   // Settings brings its own sidebar, deeper in the page than the shell's one.
   const page = harness.document.createElement("section");
   const settingsSidebar = harness.document.createElement("aside");
-  settingsSidebar.setAttribute("data-harbor-sidebar", "");
+  settingsSidebar.setAttribute("data-havoc-sidebar", "");
   page.appendChild(settingsSidebar);
-  harness.document.querySelector("[data-harbor-shell]")!.appendChild(page);
+  harness.document.querySelector("[data-havoc-shell]")!.appendChild(page);
   harness.flush();
   assert.deepEqual(harness.facts(["ef-sidebar", "ef-sidebar-shown"]), [
     "ef-sidebar",
@@ -427,7 +427,7 @@ test("ElegantFin picks up a sidebar that mounts elsewhere in the page", () => {
 test("ElegantFin leaves the document alone while unrelated nodes come and go", () => {
   const harness = mountElegantFin({});
   const page = harness.document.createElement("main");
-  harness.document.querySelector("[data-harbor-shell]")!.appendChild(page);
+  harness.document.querySelector("[data-havoc-shell]")!.appendChild(page);
   harness.flush();
   const searches = harness.countDocumentSearches();
 
@@ -435,7 +435,7 @@ test("ElegantFin leaves the document alone while unrelated nodes come and go", (
   const card = harness.document.createElement("div");
   card.appendChild(harness.document.createElement("button"));
   page.appendChild(card);
-  card.setAttribute("class", "harbor-poster");
+  card.setAttribute("class", "havoc-poster");
   card.setAttribute("aria-hidden", "true");
   card.remove();
   harness.flush();
@@ -527,7 +527,7 @@ test("ElegantFin keeps collapsed navigation focusable without an open drawer", (
 
 test("ElegantFin hands the revealed Games navigation back to the shell", () => {
   const harness = mountElegantFin({});
-  const shell = harness.document.querySelector("[data-harbor-shell]")!;
+  const shell = harness.document.querySelector("[data-havoc-shell]")!;
   assert.equal(harness.sidebar.inert, true);
   shell.setAttribute("data-games-navigation", "");
   harness.flush();
@@ -543,24 +543,24 @@ test("ElegantFin yields its corner menu and drawer to the Games workspace", () =
   const themeSource = readFileSync(new URL("../src/lib/theme.ts", import.meta.url), "utf8");
   assert.match(themeSource, /html\.ef-games #ef-topleft \{\s*display: none !important;/);
   const harness = mountElegantFin({});
-  harness.document.querySelector("[data-harbor-shell]")!.setAttribute("data-games-library", "");
+  harness.document.querySelector("[data-havoc-shell]")!.setAttribute("data-games-library", "");
   harness.flush();
   assert.deepEqual(harness.facts(["ef-games"]), ["ef-games"]);
   harness.cleanup();
   assert.match(
     themeSource,
-    /\[data-games-library\]\[data-games-navigation\][\s\S]{0,200}aside\[data-harbor-sidebar\] \{\s*transform: translateX\(0\) !important;[\s\S]{0,200}visibility: visible !important;/,
+    /\[data-games-library\]\[data-games-navigation\][\s\S]{0,200}aside\[data-havoc-sidebar\] \{\s*transform: translateX\(0\) !important;[\s\S]{0,200}visibility: visible !important;/,
   );
   assert.match(
     themeSource,
-    /html\.ef-drawer-open \[data-games-library\]:not\(\[data-games-navigation\]\)[\s\S]{0,160}aside\[data-harbor-sidebar\] \{\s*translate: 0 !important;[\s\S]{0,200}visibility: visible !important;/,
+    /html\.ef-drawer-open \[data-games-library\]:not\(\[data-games-navigation\]\)[\s\S]{0,160}aside\[data-havoc-sidebar\] \{\s*translate: 0 !important;[\s\S]{0,200}visibility: visible !important;/,
   );
 });
 
 test("ElegantFin Escape returns focus from the closed drawer to its menu button", () => {
   const harness = mountElegantFin({});
   harness.click("#ef-menu");
-  harness.document.querySelector("[data-harbor-sidebar-toggle]")!.focus();
+  harness.document.querySelector("[data-havoc-sidebar-toggle]")!.focus();
   harness.key("Escape");
   assert.equal(harness.drawerOpen(), false);
   assert.equal(harness.document.activeElement.id, "ef-menu");
@@ -569,7 +569,7 @@ test("ElegantFin Escape returns focus from the closed drawer to its menu button"
 
 test("ElegantFin Escape preserves focus inside the pinned rail", () => {
   const harness = mountElegantFin({}, true);
-  const toggle = harness.document.querySelector("[data-harbor-sidebar-toggle]")!;
+  const toggle = harness.document.querySelector("[data-havoc-sidebar-toggle]")!;
   toggle.focus();
   harness.key("Escape");
   assert.equal(harness.document.activeElement === toggle, true);
@@ -581,7 +581,7 @@ test("ElegantFin Escape preserves focus inside the pinned rail", () => {
 test("ElegantFin keeps the collapsed rail setting when Escape or navigation dismisses a drawer", () => {
   const harness = mountElegantFin({}, true);
   harness.key("Escape");
-  harness.click("[data-harbor-nav]");
+  harness.click("[data-havoc-nav]");
   assert.equal(harness.sidebar.getAttribute("data-collapsed"), "true");
   assert.equal(harness.drawerOpen(), false);
   harness.cleanup();
@@ -589,7 +589,7 @@ test("ElegantFin keeps the collapsed rail setting when Escape or navigation dism
 
 test("ElegantFin synchronizes one profile action when the native header is remounted", () => {
   const harness = mountElegantFin({});
-  harness.document.querySelector("[data-harbor-topbar-actions]")!.innerHTML =
+  harness.document.querySelector("[data-havoc-topbar-actions]")!.innerHTML =
     '<div class="ms-1"></div>';
   harness.tick();
   assert.equal(harness.document.querySelectorAll("#ef-profile").length, 1);
@@ -633,7 +633,7 @@ test("ElegantFin avatar opens the drawer when no loaded profile is available", (
 test("ElegantFin avatar expands the pinned rail through the native handler when profile navigation fails", () => {
   const harness = mountElegantFin({ tryViewMyProfile: () => false }, true);
   let nativeCalls = 0;
-  harness.bindClick("[data-harbor-sidebar-toggle]", () => {
+  harness.bindClick("[data-havoc-sidebar-toggle]", () => {
     nativeCalls += 1;
     harness.sidebar.setAttribute("data-collapsed", "false");
   });

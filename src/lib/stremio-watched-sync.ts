@@ -8,9 +8,9 @@ import { isNuvioProviderActive } from "./active-profile-id";
 
 const ANIME_ID = /^(kitsu|mal|anilist|anidb):/;
 
-const FRESH_KEY_PREFIX = "harbor.stremio.freshwatched.v1.";
-const LEGACY_FRESH_KEY = "harbor.stremio.freshwatched.v1";
-const PROFILES_KEY = "harbor.profiles.v1";
+const FRESH_KEY_PREFIX = "havoc.stremio.freshwatched.v1.";
+const LEGACY_FRESH_KEY = "havoc.stremio.freshwatched.v1";
+const PROFILES_KEY = "havoc.profiles.v1";
 const FRESH_CAP = 300;
 const freshWatched = new Map<string, { watched: string | null; mtime: number }>();
 let freshLoaded = false;

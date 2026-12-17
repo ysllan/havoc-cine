@@ -1,12 +1,12 @@
-package harbor.capstan.test
+package havoc.capstan.test
 
-import com.harbor.capstan.CallTrace
-import com.harbor.capstan.CatalogueRow
-import com.harbor.capstan.ExtensionLoader
-import com.harbor.capstan.HttpCall
-import com.harbor.capstan.LoaderConfig
-import com.harbor.capstan.Provider
-import harbor.compat.host.PlatformHost
+import com.havoc.capstan.CallTrace
+import com.havoc.capstan.CatalogueRow
+import com.havoc.capstan.ExtensionLoader
+import com.havoc.capstan.HttpCall
+import com.havoc.capstan.LoaderConfig
+import com.havoc.capstan.Provider
+import havoc.compat.host.PlatformHost
 import java.io.File
 
 private val TIMEOUT_MS: Long = (System.getenv("CATALOGUE_TIMEOUT_MS") ?: "").toLongOrNull() ?: 45_000L
@@ -206,7 +206,7 @@ object CatalogueReport {
     private fun onlyCatalogue(runs: List<CatalogueRun>): String {
         val out = StringBuilder("## The two archives with no search\n\n")
         out.append("`DoraBash` and `PublicSportsIPTV` declare no `search`, so before this surface existed\n")
-        out.append("nothing in Harbor could reach either one.\n\n")
+        out.append("nothing in Havoc Cine could reach either one.\n\n")
         out.append("| archive | provider | rows | own rows | titles | verdict |\n|---|---|---|---|---|---|\n")
         for (name in ONLY_CATALOGUE) {
             val found = runs.filter { it.file.removeSuffix(".cs3") == name }

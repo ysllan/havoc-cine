@@ -304,7 +304,7 @@ export function EditorOverlay({
             type="button"
             onClick={onSave}
             disabled={!dirty && !justSaved}
-            className={`harbor-press-pop flex h-11 items-center gap-2 rounded-md px-4 text-[15px] font-semibold transition-opacity ${
+            className={`havoc-press-pop flex h-11 items-center gap-2 rounded-md px-4 text-[15px] font-semibold transition-opacity ${
               justSaved
                 ? "bg-accent text-black"
                 : dirty

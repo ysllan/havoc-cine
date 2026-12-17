@@ -39,7 +39,7 @@ test("disk recovery preserves newer browser edits and isolates unlinked profiles
   assert.equal(recoverSettingsFile(disk, "bob", false), null);
   assert.equal(recoverSettingsFile(disk, "bob", true), null);
   const newer = { ...JSON.parse(disk), _savedAt: Date.now() + 10000 };
-  localStorage.setItem("harbor.settings.alice", JSON.stringify(newer));
+  localStorage.setItem("havoc.settings.alice", JSON.stringify(newer));
   assert.equal(recoverSettingsFile(disk, "alice", false), null);
   localStorage.clear();
 });

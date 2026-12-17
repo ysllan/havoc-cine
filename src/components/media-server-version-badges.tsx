@@ -33,7 +33,7 @@ export function MediaServerVersionBadges({
   const parsed = parseStream({
     name: descriptor,
     title: descriptor,
-    addonId: "harbor-home-server",
+    addonId: "havoc-home-server",
     addonName: "Home server",
     behaviorHints: { filename, videoSize: version.sizeBytes },
   });

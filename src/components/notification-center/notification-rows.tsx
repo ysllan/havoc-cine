@@ -82,7 +82,7 @@ const TITLE_BY_KIND: Record<string, string> = {
   downloads: "Downloads milestone",
   stars: "Ratings milestone",
   "diagnostics-request": "Diagnostics requested",
-  system: "Message from Harbor",
+  system: "Message from Havoc Cine",
 };
 
 export function notifTitle(notif: CenterNotif, t: Translate): string {
@@ -176,7 +176,7 @@ export function RequestRow({
           type="button"
           onClick={onAccept}
           disabled={busy}
-          className="harbor-press-pop flex h-8 items-center gap-1 rounded-full bg-ink px-3 text-[12px] font-semibold text-canvas transition-opacity hover:opacity-90 disabled:opacity-40"
+          className="havoc-press-pop flex h-8 items-center gap-1 rounded-full bg-ink px-3 text-[12px] font-semibold text-canvas transition-opacity hover:opacity-90 disabled:opacity-40"
         >
           <Check size={13} strokeWidth={2.6} /> {t("Accept")}
         </button>
@@ -342,7 +342,7 @@ export function NotificationDetail({
         <button
           type="button"
           onClick={action.run}
-          className="harbor-press-pop mt-auto flex h-11 items-center justify-center rounded-xl bg-ink text-[14px] font-semibold text-canvas transition-opacity hover:opacity-90"
+          className="havoc-press-pop mt-auto flex h-11 items-center justify-center rounded-xl bg-ink text-[14px] font-semibold text-canvas transition-opacity hover:opacity-90"
         >
           {action.label}
         </button>

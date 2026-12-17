@@ -7,7 +7,7 @@ export type SportsArtwork = {
   away?: string;
 };
 type Entry = { at: number; complete: boolean; art: SportsArtwork };
-const STORE_KEY = "harbor.sports.featured-artwork.v1";
+const STORE_KEY = "havoc.sports.featured-artwork.v1";
 const MAX_ENTRIES = 40,
   RETAIN_MS = 7 * 86400000;
 const DB = "https://www.thesportsdb.com/api/v1/json/123";

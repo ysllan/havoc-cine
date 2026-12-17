@@ -5,7 +5,7 @@ import { JSDOM } from "jsdom";
 import * as React from "react";
 import * as jsxRuntime from "react/jsx-runtime";
 import ts from "typescript";
-import { HarborMark } from "../src/components/icons/harbor-mark.tsx";
+import { HavocMark } from "../src/components/icons/havoc-mark.tsx";
 
 test("root branding uses the real mark, preserves custom assets, and adds no command", async () => {
   const dom = new JSDOM("<div id='root'></div><div id='other'></div>");
@@ -38,8 +38,8 @@ test("root branding uses the real mark, preserves custom assets, and adds no com
   const dependencies = {
     react: React,
     "react/jsx-runtime": jsxRuntime,
-    "@/components/icons/harbor-mark": { HarborMark },
-    "@/lib/harbor-logo": { useHarborLogo: () => logo },
+    "@/components/icons/havoc-mark": { HavocMark },
+    "@/lib/havoc-logo": { useHavocLogo: () => logo },
     "./menu-brand-footer.css": {},
   };
   const module = { exports: {} as { MenuBrandFooter: React.ComponentType } };
@@ -59,7 +59,7 @@ test("root branding uses the real mark, preserves custom assets, and adds no com
   try {
     await render();
     const footer = document.querySelector("[data-context-brand-footer]")!;
-    await React.act(() => otherRoot.render(React.createElement(HarborMark)));
+    await React.act(() => otherRoot.render(React.createElement(HavocMark)));
     for (const layout of ["classic", "dracula", "rail", "stremio"]) {
       document.documentElement.setAttribute("data-theme-layout", layout);
       assert.equal(
@@ -71,7 +71,7 @@ test("root branding uses the real mark, preserves custom assets, and adds no com
     assert.notEqual(
       dom.window.getComputedStyle(document.querySelector("#other svg")!).color,
       "rgb(235, 160, 24)",
-      "the shared Harbor mark outside a menu is not recolored",
+      "the shared Havoc Cine mark outside a menu is not recolored",
     );
     assert.equal(footer.getAttribute("aria-hidden"), "true");
     assert.equal(footer.querySelector("svg")?.getAttribute("viewBox"), "0 0 700 642.88");

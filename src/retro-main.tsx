@@ -6,11 +6,11 @@ import { applyTheme } from "@/lib/theme";
 import { loadStoredSettings } from "@/lib/settings/load";
 import { getUiLanguage } from "@/lib/i18n/store";
 import { ensureUiLocale } from "@/lib/i18n/load-locale";
-import { observeStoredHarborCursor } from "@/lib/harbor-cursor";
+import { observeStoredHavocCursor } from "@/lib/havoc-cursor";
 import "@/index.css";
 
 function RetroRoot() {
-  useEffect(() => observeStoredHarborCursor(window), []);
+  useEffect(() => observeStoredHavocCursor(window), []);
   return <GameRetroPopout />;
 }
 

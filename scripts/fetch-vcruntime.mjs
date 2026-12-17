@@ -1,4 +1,4 @@
-// Copies the VC++ runtime DLLs harbor.exe imports into src-tauri/vcruntime/, so the installer ships them app-locally.
+// Copies the VC++ runtime DLLs havoc.exe imports into src-tauri/vcruntime/, so the installer ships them app-locally.
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -9,7 +9,7 @@ if (process.platform !== "win32") {
   process.exit(0);
 }
 
-// harbor.exe imports MSVCP140.dll, which in turn imports both VCRUNTIME140 DLLs.
+// havoc.exe imports MSVCP140.dll, which in turn imports both VCRUNTIME140 DLLs.
 const VC_RUNTIME_DLLS = ["msvcp140.dll", "vcruntime140.dll", "vcruntime140_1.dll"];
 const ARCH = { x64: "x64", arm64: "arm64" }[process.arch];
 if (!ARCH) throw new Error(`[vcruntime] unsupported Windows architecture: ${process.arch}`);

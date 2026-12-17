@@ -108,7 +108,7 @@ export function TrackActions({
           role="status"
           title={tr("Saved to Downloads")}
           aria-label={tr("Saved to Downloads")}
-          className="flex h-8 w-8 items-center justify-center text-success animate-[harbor-fade-in_180ms_ease-out]"
+          className="flex h-8 w-8 items-center justify-center text-success animate-[havoc-fade-in_180ms_ease-out]"
         >
           <CircleCheck size={16} strokeWidth={2.2} />
         </span>
@@ -181,7 +181,7 @@ function AddAudioGlyph() {
   );
 }
 
-/** The entry point under the track list: pick a file, Harbor does the rest. The note under the
+/** The entry point under the track list: pick a file, Havoc Cine does the rest. The note under the
  * menu's title already says the audio is synced, so the button only names the action. */
 export function AddAudioButton({ job, onAction }: { job: ExternalAudioJob; onAction: OnAction }) {
   const tr = useT();
@@ -249,7 +249,7 @@ function Frame({
   return (
     <div
       role={role}
-      className={`flex flex-col gap-2.5 border-t border-edge-soft px-4 py-3 text-[12px] animate-[harbor-fade-in_180ms_ease-out] ${tint}`}
+      className={`flex flex-col gap-2.5 border-t border-edge-soft px-4 py-3 text-[12px] animate-[havoc-fade-in_180ms_ease-out] ${tint}`}
     >
       {children}
     </div>

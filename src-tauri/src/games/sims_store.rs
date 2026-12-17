@@ -10,7 +10,7 @@ use std::{
     fs::{self, File, OpenOptions},
     path::{Path, PathBuf},
 };
-pub(super) const STORE: &str = "HarborSimsMods";
+pub(super) const STORE: &str = "HavocSimsMods";
 #[path = "sims_adopt.rs"]
 pub mod adopt;
 #[path = "sims_preparation.rs"]
@@ -376,7 +376,7 @@ fn area_path(root: &Path, base: &Path, area: &Area) -> Result<PathBuf> {
             uuid(id)?;
             (
                 files::directory(&root.join("Mods"))?,
-                format!("Harbor-{id}"),
+                format!("Havoc Cine-{id}"),
             )
         }
         Area::Disabled(id) => (files::directory(&base.join("disabled"))?, id.clone()),
@@ -585,7 +585,7 @@ impl Plan {
             .filter(|f| matches!(package::kind(&f.name), "package" | "script"))
             .map(|f| f.name.to_ascii_lowercase())
             .collect();
-        let own = format!("harbor-{}/", self.target_id);
+        let own = format!("havoc-{}/", self.target_id);
         for file in files::inventory(&self.before.root)?.files {
             let path = file.path.to_ascii_lowercase();
             if !path.starts_with(&own) && names.contains(path.rsplit('/').next().unwrap_or("")) {

@@ -1,4 +1,4 @@
-// The Harbor Modern picker look.
+// The Havoc Cine Modern picker look.
 const pickerModern: Record<string, string> = {
   "Single episode": "Tập lẻ",
   Batch: "Trọn bộ",
@@ -13,13 +13,13 @@ const pickerModern: Record<string, string> = {
   "No source matches these filters.": "Không có nguồn nào khớp với các bộ lọc này.",
   "None of the {n} sources match these filters.":
     "Không có nguồn nào trong số {n} nguồn khớp với các bộ lọc này.",
-  "Harbor's pick is {name} in {resolution}, {size}.":
+  "Havoc Cine's pick is {name} in {resolution}, {size}.":
     "Lựa chọn của HAVOC CINE là {name}, {resolution}, {size}.",
-  "With these filters, Harbor's pick is {name} in {resolution}, {size}.":
+  "With these filters, Havoc Cine's pick is {name} in {resolution}, {size}.":
     "Với các bộ lọc này, lựa chọn của HAVOC CINE là {name}, {resolution}, {size}.",
-  "Harbor's pick comes from {addon}, in {resolution}, {size}.":
+  "Havoc Cine's pick comes from {addon}, in {resolution}, {size}.":
     "Lựa chọn của HAVOC CINE đến từ {addon}, {resolution}, {size}.",
-  "With these filters, Harbor's pick comes from {addon}, in {resolution}, {size}.":
+  "With these filters, Havoc Cine's pick comes from {addon}, in {resolution}, {size}.":
     "Với các bộ lọc này, lựa chọn của HAVOC CINE đến từ {addon}, {resolution}, {size}.",
   "unknown quality": "chất lượng không xác định",
   "size unknown": "kích thước không xác định",
@@ -37,7 +37,7 @@ const pickerModern: Record<string, string> = {
   "A batch.": "Bản trọn bộ.",
   "With {first} and {second}.": "Có {first} và {second}.",
   "With {format}.": "Có {format}.",
-  "In Harbor ranking order.": "Theo thứ tự xếp hạng của Harbor.",
+  "In Havoc Cine ranking order.": "Theo thứ tự xếp hạng của Havoc Cine.",
   "In addon order.": "Theo thứ tự tiện ích bổ sung.",
   "In Watch Together order, the host's source first.":
     "Theo thứ tự Xem cùng nhau, nguồn của chủ phòng đứng đầu.",
@@ -50,19 +50,19 @@ const pickerModern: Record<string, string> = {
   "Sorted by seeders, fewest first.": "Sắp xếp theo seeder, ít nhất trước.",
   "Sorted by size, largest first.": "Sắp xếp theo kích thước, lớn nhất trước.",
   "Sorted by size, smallest first.": "Sắp xếp theo kích thước, nhỏ nhất trước.",
-  "Back to Harbor ranking": "Quay lại xếp hạng của HAVOC CINE",
+  "Back to Havoc Cine ranking": "Quay lại xếp hạng của HAVOC CINE",
   "Back to addon order": "Quay lại thứ tự tiện ích bổ sung",
   "Back to Watch Together order": "Quay lại thứ tự Xem cùng nhau",
   "The list has changed.": "Danh sách đã thay đổi.",
   Seeders: "Seeder",
-  "Harbor's pick": "Lựa chọn của HAVOC CINE",
-  "Harbor Modern": "HAVOC CINE Modern",
-  "Harbor Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
+  "Havoc Cine's pick": "Lựa chọn của HAVOC CINE",
+  "Havoc Cine Modern": "HAVOC CINE Modern",
+  "Havoc Cine Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
     "HAVOC CINE Modern đặt hình ảnh và bộ lọc ở bên cạnh, còn mọi nguồn nằm trong một danh sách mà bạn sắp xếp bằng tiêu đề cột.",
-  "In Harbor Modern it shows file names in full, and the addon's whole description where there is no file name.":
+  "In Havoc Cine Modern it shows file names in full, and the addon's whole description where there is no file name.":
     "Trong HAVOC CINE Modern, tùy chọn này hiển thị đầy đủ tên tệp, và toàn bộ mô tả của tiện ích ở nơi không có tên tệp.",
   "Artwork behind the picker": "Hình nền phía sau trình chọn",
-  "Fades the title's artwork in behind the whole picker. Harbor Modern only.":
+  "Fades the title's artwork in behind the whole picker. Havoc Cine Modern only.":
     "Làm hình ảnh của tựa phim hiện dần phía sau toàn bộ trình chọn. Chỉ áp dụng cho HAVOC CINE Modern.",
 };
 

@@ -53,11 +53,11 @@ export const LEGACY_TRAKT_KEYS = [
   "traktRefreshToken",
   "traktExpiresAt",
 ] as const;
-export const TRAKT_LEGACY_MIGRATED_KEY = "harbor.trakt.legacy-migrated.v1";
+export const TRAKT_LEGACY_MIGRATED_KEY = "havoc.trakt.legacy-migrated.v1";
 
-export const SETTINGS_SECRETS_PREFIX = "harbor.settings-secrets.v1";
-const SETTINGS_BLOB_PREFIX = "harbor.settings.";
-const SETTINGS_MIRROR_KEY = "harbor.settings";
+export const SETTINGS_SECRETS_PREFIX = "havoc.settings-secrets.v1";
+const SETTINGS_BLOB_PREFIX = "havoc.settings.";
+const SETTINGS_MIRROR_KEY = "havoc.settings";
 const SHARED_SCOPE = "shared";
 
 export function isSettingsSecretsKey(key: string): boolean {

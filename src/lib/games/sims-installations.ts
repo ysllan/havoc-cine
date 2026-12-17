@@ -39,7 +39,7 @@ function windowsFolder(value: string): string | undefined {
 
 export const simsInstallationKey = (path: string) => windowsFolder(path)?.toLowerCase();
 
-/** Reuse Harbor's existing scans; never scan drives or join games by title. */
+/** Reuse Havoc Cine's existing scans; never scan drives or join games by title. */
 export function simsInstallations(
   steam: SteamInstall[],
   launchers: LauncherGame[],

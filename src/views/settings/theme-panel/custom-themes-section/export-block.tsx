@@ -18,7 +18,7 @@ export function ExportBlock({ text, onClose }: { text: string; onClose: () => vo
   return (
     <div className="flex flex-col gap-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <span className="harbor-settings-label">{t("Theme code")}</span>
+        <span className="havoc-settings-label">{t("Theme code")}</span>
         <div className="flex items-center gap-2.5">
           <button type="button" onClick={copy} className={ROW_ACTION_PRIMARY}>
             {copied ? <Check size={18} strokeWidth={2.6} /> : <Copy size={18} strokeWidth={2.2} />}

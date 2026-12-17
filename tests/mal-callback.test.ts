@@ -6,7 +6,7 @@ import ts from "typescript";
 import { isMalCallback, onMalCallback, receiveMalCallback } from "../src/lib/mal/callback";
 
 test("MAL callbacks queue before subscription and reject malformed targets", () => {
-  const url = "harbor://mal?code=fixture&state=nonce";
+  const url = "havoc://mal?code=fixture&state=nonce";
   assert.equal(receiveMalCallback(url), true);
   const received: string[] = [];
   const stop = onMalCallback((value) => received.push(value));
@@ -14,9 +14,9 @@ test("MAL callbacks queue before subscription and reject malformed targets", () 
   stop();
   for (const invalid of [
     "https://mal?code=x&state=y",
-    "harbor://mal/other?code=x&state=y",
-    "harbor://mal?code=x",
-    "harbor://mal?code=x&code=y&state=z",
+    "havoc://mal/other?code=x&state=y",
+    "havoc://mal?code=x",
+    "havoc://mal?code=x&code=y&state=z",
   ]) {
     assert.equal(isMalCallback(invalid), false);
   }
@@ -85,15 +85,15 @@ test("MAL automatic completion validates state and exchanges the matching verifi
   const state = request.searchParams.get("state");
   assert.match(state!, /^[A-Za-z0-9._~-]{64}$/);
   await assert.rejects(
-    f.api.completeAuthorization("harbor://mal?code=fixture&state=wrong", true),
+    f.api.completeAuthorization("havoc://mal?code=fixture&state=wrong", true),
     /another attempt/,
   );
   assert.equal(f.calls(), 0);
-  await f.api.completeAuthorization(`harbor://mal?code=fixture&state=${state}`, true);
+  await f.api.completeAuthorization(`havoc://mal?code=fixture&state=${state}`, true);
   assert.equal(f.calls(), 2);
   assert.ok(f.saved());
   await assert.rejects(
-    f.api.completeAuthorization(`harbor://mal?code=fixture&state=${state}`, true),
+    f.api.completeAuthorization(`havoc://mal?code=fixture&state=${state}`, true),
     /expired/,
   );
 });

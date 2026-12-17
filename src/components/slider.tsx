@@ -74,7 +74,7 @@ export function Slider({
         aria-label={ariaLabel}
         onChange={(e) => onChange(Number(e.target.value))}
         style={trackStyle(value, min, max, step)}
-        className={`harbor-slider ${disabled ? "opacity-40" : ""} ${className}`}
+        className={`havoc-slider ${disabled ? "opacity-40" : ""} ${className}`}
       />
       {resetTo !== undefined && (
         <SliderReset

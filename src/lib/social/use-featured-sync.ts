@@ -10,7 +10,7 @@ import {
   type FeaturedList,
 } from "./featured-lists";
 
-const MIGRATED_KEY = "harbor.featured.postermigrated.v1";
+const MIGRATED_KEY = "havoc.featured.postermigrated.v1";
 
 function sig(items: FeaturedItem[]): string {
   return items.map((i) => `${i.id}\u0000${i.name}`).join("|");

@@ -2,7 +2,7 @@ import { addonOnlyMetadata } from "@/lib/metadata-policy";
 import { safeFetch as fetch } from "@/lib/safe-fetch";
 
 const TVMAZE = "https://api.tvmaze.com";
-const ID_KEY = "harbor.tvmaze.ids.v1";
+const ID_KEY = "havoc.tvmaze.ids.v1";
 const EP_TTL_MS = 6 * 60 * 60 * 1000;
 
 export type TvmazeShow = {

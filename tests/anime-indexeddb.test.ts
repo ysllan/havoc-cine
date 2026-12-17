@@ -75,9 +75,9 @@ const db = {
   },
 };
 
-old.set("harbor.anime-cw-ids.v1", JSON.stringify({ tt12345: "kitsu:17" }));
-old.set("harbor.anime-cw-ids.v2", JSON.stringify({ "mal:62922": "kitsu:50993" }));
-old.set("harbor.anime-play-ids.v1", JSON.stringify({ tt12345: "kitsu:18" }));
+old.set("havoc.anime-cw-ids.v1", JSON.stringify({ tt12345: "kitsu:17" }));
+old.set("havoc.anime-cw-ids.v2", JSON.stringify({ "mal:62922": "kitsu:50993" }));
+old.set("havoc.anime-play-ids.v1", JSON.stringify({ tt12345: "kitsu:18" }));
 
 const ids = await import("../src/lib/anime-cw-ids.ts");
 const storage = await import("../src/lib/anime-identity-db.ts");
@@ -89,8 +89,8 @@ test("old canonical and played identities migrate atomically into IndexedDB", as
   assert.equal(rows?.find((r) => r.key === "canonical:tt12345")?.value, "kitsu:17");
   assert.equal(rows?.find((r) => r.key === "played:tt12345")?.value, "kitsu:18");
   assert.equal(rows?.find((r) => r.key === "canonical:mal:62922")?.value, "kitsu:50993");
-  assert.equal(old.has("harbor.anime-cw-ids.v2"), false);
-  assert.equal(old.has("harbor.anime-play-ids.v1"), false);
+  assert.equal(old.has("havoc.anime-cw-ids.v2"), false);
+  assert.equal(old.has("havoc.anime-play-ids.v1"), false);
 });
 
 test("new mapping writes are persisted, not capped at the old 400-entry limit", async () => {
@@ -140,7 +140,7 @@ test("separate provider, entry and episode stores accept indexed records", async
 
 test("provider mapping cache migrates without losing values or introducing a new lookup", async () => {
   const { mappingStore } = await import("../src/lib/providers/mapping-store.ts");
-  const legacyKey = "harbor.mapping-test.v1";
+  const legacyKey = "havoc.mapping-test.v1";
   old.set(legacyKey, JSON.stringify({ initial: { kitsu: 50024, t: 1 } }));
   const store = mappingStore<{ kitsu: number; t: number }>(legacyKey);
   assert.equal(store.get("initial")?.kitsu, 50024);
@@ -160,7 +160,7 @@ test("a failed IndexedDB flush leaves a recoverable fallback snapshot", async ()
   ids.recordAnimeCwId("tt7777778", "kitsu:12346");
   let fallback = "";
   for (let attempt = 0; attempt < 80; attempt++) {
-    fallback = old.get("harbor.anime-cw-ids.fallback.v1") ?? "";
+    fallback = old.get("havoc.anime-cw-ids.fallback.v1") ?? "";
     if (fallback.includes("kitsu:12346")) break;
     await new Promise((resolve) => setTimeout(resolve, 5));
   }
@@ -173,7 +173,7 @@ test("a failed IndexedDB flush leaves a recoverable fallback snapshot", async ()
 
 test("a failed mapping-store save keeps a pending fallback", async () => {
   const { mappingStore } = await import("../src/lib/providers/mapping-store.ts");
-  const storageKey = "harbor.mapping-failure.v1";
+  const storageKey = "havoc.mapping-failure.v1";
   const store = mappingStore<{ kitsu: number; t: number }>(storageKey);
   await store.ready;
   failWrites = true;

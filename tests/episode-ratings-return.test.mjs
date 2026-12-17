@@ -85,7 +85,7 @@ function ratingsHarness() {
   const { useEpisodeImdbRatings } = load("src/views/detail/use-episode-imdb-ratings.ts", {
     react,
     "@/lib/omdb-season-queue": { createOmdbSeasonQueue },
-    "@/lib/providers/harbor-imdb": { harborImdbEpisodes: () => new Promise(() => {}) },
+    "@/lib/providers/havoc-imdb": { havocImdbEpisodes: () => new Promise(() => {}) },
     "@/lib/providers/omdb": {
       omdbSeasonRatings: (key, id, season) =>
         new Promise((resolve) => requests.push({ id, season, resolve })),
@@ -100,7 +100,7 @@ function ratingsHarness() {
   };
 }
 
-test("OMDb ratings arrive independently of an unavailable Harbor endpoint", async () => {
+test("OMDb ratings arrive independently of an unavailable Havoc Cine endpoint", async () => {
   const h = ratingsHarness();
   h.render("tt5071412", 3);
   h.requests[0].resolve(

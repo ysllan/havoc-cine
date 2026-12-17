@@ -17,7 +17,7 @@ export default {
     "Conservez vos fichiers installés. HAVOC CINE vérifie le paquet de l’auteur et sauvegarde la version précédente avant toute mise à jour ou suppression future.",
   "games.wow.manager.keepVersion": "Conserver la version installée {version}",
   "games.wow.manager.keep": "Conserver",
-  "games.wow.manager.importSuccess": "Cet addon est désormais géré par Harbor.",
+  "games.wow.manager.importSuccess": "Cet addon est désormais géré par Havoc Cine.",
 
   "games.wow.manager.browse": "Trouver des addons",
   "games.wow.manager.managed": "Gérés par HAVOC CINE",

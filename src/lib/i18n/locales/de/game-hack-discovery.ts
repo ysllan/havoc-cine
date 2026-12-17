@@ -25,7 +25,7 @@ export default {
   "games.patch.fingerprints": "Dateiprüfsummen · SHA-256",
   "games.patch.localNote": "Auf deinem Gerät · BPS · IPS · UPS · Bis zu 256 MB",
   "games.patch.desktop":
-    "Wende Patches in der Harbor-Desktop-App unter Windows, macOS oder Linux an. Deine Dateien bleiben auf deinem Gerät, das Originalspiel bleibt erhalten.",
+    "Wende Patches in der Havoc Cine-Desktop-App unter Windows, macOS oder Linux an. Deine Dateien bleiben auf deinem Gerät, das Originalspiel bleibt erhalten.",
   "games.patch.done": "Bereit für ein neues Abenteuer",
   "games.patch.preserved":
     "Deine gepatchte Kopie wurde gespeichert. Originalspiel und Patch bleiben unverändert.",

@@ -1,9 +1,9 @@
 use std::path::{Path, PathBuf};
 
-pub(super) const DRIVER_BUNDLE: &str = "HarborVirtualMic.driver";
+pub(super) const DRIVER_BUNDLE: &str = "HavocVirtualMic.driver";
 pub(super) const HAL_DIR: &str = "/Library/Audio/Plug-Ins/HAL";
 const VERSION_KEY: &str = "<key>CFBundleShortVersionString</key>";
-const DRIVER_ENV: &str = "HARBOR_VIRTUAL_MIC_DRIVER";
+const DRIVER_ENV: &str = "HAVOC_VIRTUAL_MIC_DRIVER";
 
 pub(super) fn installed_path() -> PathBuf {
     PathBuf::from(format!("{HAL_DIR}/{DRIVER_BUNDLE}"))
@@ -41,7 +41,7 @@ fn candidates() -> Vec<PathBuf> {
     for ancestor in dir.ancestors().take(6) {
         found.push(
             ancestor
-                .join("harbor-audio-plugin")
+                .join("havoc-cine-audio-plugin")
                 .join("build")
                 .join(DRIVER_BUNDLE),
         );
@@ -120,7 +120,7 @@ pub(super) async fn install() -> Result<(), String> {
     let command = install_command(&source)?;
     run_privileged(
         &command,
-        "Harbor needs administrator access to install its virtual microphone into /Library/Audio/Plug-Ins/HAL and restart Core Audio.",
+        "Havoc Cine needs administrator access to install its virtual microphone into /Library/Audio/Plug-Ins/HAL and restart Core Audio.",
     )
     .await
 }
@@ -129,7 +129,7 @@ pub(super) async fn uninstall() -> Result<(), String> {
     let command = uninstall_command()?;
     run_privileged(
         &command,
-        "Harbor needs administrator access to remove its virtual microphone from /Library/Audio/Plug-Ins/HAL and restart Core Audio.",
+        "Havoc Cine needs administrator access to remove its virtual microphone from /Library/Audio/Plug-Ins/HAL and restart Core Audio.",
     )
     .await
 }
@@ -141,12 +141,12 @@ mod tests {
     #[test]
     fn install_command_quotes_the_source_and_restarts_core_audio() {
         let command = install_command(Path::new(
-            "/Applications/Harbor.app/Contents/Resources/HarborVirtualMic.driver",
+            "/Applications/Havoc Cine.app/Contents/Resources/HavocVirtualMic.driver",
         ))
         .expect("quotable path");
         assert!(command
-            .contains("'/Applications/Harbor.app/Contents/Resources/HarborVirtualMic.driver'"));
-        assert!(command.contains("'/Library/Audio/Plug-Ins/HAL/HarborVirtualMic.driver'"));
+            .contains("'/Applications/Havoc Cine.app/Contents/Resources/HavocVirtualMic.driver'"));
+        assert!(command.contains("'/Library/Audio/Plug-Ins/HAL/HavocVirtualMic.driver'"));
         assert!(command.contains("killall coreaudiod"));
     }
 

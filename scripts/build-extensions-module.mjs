@@ -17,7 +17,7 @@ const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const crate = join(repo, "src-tauri/extensions-module");
 const dest = join(repo, "src-tauri/resources/capstan");
 export const extensionsModuleName = (target) =>
-  target.includes("windows") ? "harbor-extensions-module.exe" : "harbor-extensions-module";
+  target.includes("windows") ? "havoc-extensions-module.exe" : "havoc-extensions-module";
 
 export function extensionsModuleProblems(directory, target) {
   try {
@@ -26,7 +26,7 @@ export function extensionsModuleProblems(directory, target) {
       readFileSync(join(repo, "src-tauri/tauri.conf.json"), "utf8"),
     ).version;
     if (
-      manifest.kind !== "harbor-extensions" ||
+      manifest.kind !== "havoc-extensions" ||
       manifest.abi !== 2 ||
       manifest.version !== version ||
       manifest.target !== target
@@ -48,7 +48,7 @@ export function buildExtensionsModule(target = hostTriple()) {
   const crateVersion = /^version = "([^"]+)"/m.exec(
     readFileSync(join(crate, "Cargo.toml"), "utf8"),
   )?.[1];
-  if (crateVersion !== version) throw new Error("Extensions module and Harbor versions must match");
+  if (crateVersion !== version) throw new Error("Extensions module and Havoc Cine versions must match");
   const targetDir = join(crate, "target");
   execFileSync(
     "cargo",
@@ -72,7 +72,7 @@ export function buildExtensionsModule(target = hostTriple()) {
   const sha256 = createHash("sha256").update(readFileSync(executable)).digest("hex");
   writeFileSync(
     join(dest, "extensions-module.json"),
-    JSON.stringify({ kind: "harbor-extensions", abi: 2, version, target, sha256 }, null, 2) + "\n",
+    JSON.stringify({ kind: "havoc-extensions", abi: 2, version, target, sha256 }, null, 2) + "\n",
   );
   // Keep the existing Capstan inventory accurate when updating just the native module.
   if (existsSync(join(dest, "STAGE.json"))) {

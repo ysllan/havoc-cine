@@ -12,7 +12,7 @@ export const BP_ADDON_MOSAIC_MIN = 14;
 const MAX_POSTERS = 24;
 const MAX_BASES = 24;
 const RETRY_MS = 60_000;
-const STORE_KEY = "harbor.bp.addon-posters.v1";
+const STORE_KEY = "havoc.bp.addon-posters.v1";
 const FRESH_MS = 6 * 60 * 60 * 1000;
 const WRITE_DEBOUNCE_MS = 2000;
 

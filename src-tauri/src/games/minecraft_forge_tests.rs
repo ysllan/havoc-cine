@@ -23,7 +23,7 @@ fn minecraft_forge_coordinates_and_processor_variables_are_bounded(){
     for value in ["../outside","..",".","1.2.3-","one.2.3"]{assert!(installer_url("forge","1.20.1",value).is_err());}assert!(installer_url("quilt","1.21.1","0.30.1").is_err());
 }
 fn fixture(kind:&str)->(Vec<u8>,File,String){
-    let root=PathBuf::from(std::env::var_os("HARBOR_MINECRAFT_FORGE_FIXTURES").expect("Set the verified installer fixture directory"));
+    let root=PathBuf::from(std::env::var_os("HAVOC_MINECRAFT_FORGE_FIXTURES").expect("Set the verified installer fixture directory"));
     let record:Value=serde_json::from_slice(&fs::read(root.join(format!("{kind}-receipt.json"))).unwrap()).unwrap();
     let version=record["version"].as_str().unwrap();let version=if kind=="forge"{version.strip_prefix("1.20.1-").unwrap()}else{version};
     let game=if kind=="forge"{"1.20.1"}else{"1.21.1"};
@@ -58,10 +58,10 @@ async fn minecraft_forge_live_metadata_and_installers_match(){
 async fn minecraft_forge_fixture_processors_produce_verified_client_outputs(){
     use super::super::{minecraft_forge_process as process,minecraft_java,minecraft_runtime_data};
     use std::{io::Write,sync::Arc};
-    let root=PathBuf::from(std::env::var_os("HARBOR_MINECRAFT_FORGE_FIXTURES").unwrap());
-    let kind=std::env::var("HARBOR_MINECRAFT_FORGE_KIND").unwrap_or_else(|_|"forge".into());
+    let root=PathBuf::from(std::env::var_os("HAVOC_MINECRAFT_FORGE_FIXTURES").unwrap());
+    let kind=std::env::var("HAVOC_MINECRAFT_FORGE_KIND").unwrap_or_else(|_|"forge".into());
     let game=match kind.as_str(){"forge"=>"1.20.1","neoforge"=>"1.21.1",_=>panic!("Unknown fixture")};
-    let java_path=PathBuf::from(std::env::var_os("HARBOR_MINECRAFT_FORGE_JAVA").expect("Compatible Java path required"));
+    let java_path=PathBuf::from(std::env::var_os("HAVOC_MINECRAFT_FORGE_JAVA").expect("Compatible Java path required"));
     let cancel=Arc::new(AtomicBool::new(false));
     let java=minecraft_java::probe(&java_path,false,&cancel).await.unwrap();
     assert_eq!(java.major,if kind=="forge"{17}else{21});

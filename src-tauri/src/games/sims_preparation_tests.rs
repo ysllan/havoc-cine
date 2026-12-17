@@ -68,8 +68,8 @@ fn prepared(mode: &str) -> (Fixture, Action) {
 #[test]
 #[ignore = "Owned worker for preparation and recovery crash boundaries"]
 fn interruption_worker() {
-    let root = std::env::var("HARBOR_PREPARATION_ROOT").unwrap();
-    let action = std::env::var("HARBOR_PREPARATION_ACTION").unwrap();
+    let root = std::env::var("HAVOC_PREPARATION_ROOT").unwrap();
+    let action = std::env::var("HAVOC_PREPARATION_ACTION").unwrap();
     if action == "recover" {
         Store::connect(&root).unwrap().recover().unwrap();
     } else {
@@ -124,10 +124,10 @@ fn interrupt(f: &Fixture, phase: &str, action: &str) {
     );
     let mut cmd = Command::new(std::env::current_exe().unwrap());
     cmd.args(["--exact", &worker, "--ignored", "--nocapture"])
-        .env("HARBOR_PREPARATION_ROOT", f.path())
-        .env("HARBOR_PREPARATION_ACTION", action)
-        .env("HARBOR_SAVE_INTERRUPT_PHASE", phase)
-        .env("HARBOR_SAVE_INTERRUPT_MARKER", &marker)
+        .env("HAVOC_PREPARATION_ROOT", f.path())
+        .env("HAVOC_PREPARATION_ACTION", action)
+        .env("HAVOC_SAVE_INTERRUPT_PHASE", phase)
+        .env("HAVOC_SAVE_INTERRUPT_MARKER", &marker)
         .stdout(Stdio::null())
         .stderr(Stdio::inherit());
     #[cfg(windows)]

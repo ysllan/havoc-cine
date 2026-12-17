@@ -673,30 +673,30 @@ if (typeof window !== "undefined") {
   subscribeSimklSession(onSessionChange);
   subscribeTraktSession(onSessionChange);
   subscribePmdbSession(onSessionChange);
-  window.addEventListener("harbor:active-profile-changed", onProfileChange);
-  window.addEventListener("harbor:profiles-updated", onProfileChange);
-  window.addEventListener("harbor:nuvio-state-changed", () => {
+  window.addEventListener("havoc:active-profile-changed", onProfileChange);
+  window.addEventListener("havoc:profiles-updated", onProfileChange);
+  window.addEventListener("havoc:nuvio-state-changed", () => {
     clearNuvioCwMemoryCache();
     onSessionChange();
     void refreshExternalCw(true, "owner");
   });
-  window.addEventListener("harbor:account-provider-changed", () => {
+  window.addEventListener("havoc:account-provider-changed", () => {
     clearNuvioCwMemoryCache();
     onSessionChange();
     void refreshExternalCw(true);
   });
-  window.addEventListener("harbor:nuvio-profile-changed", onProfileChange);
-  window.addEventListener("harbor:nuvio-profiles-updated", () => {
+  window.addEventListener("havoc:nuvio-profile-changed", onProfileChange);
+  window.addEventListener("havoc:nuvio-profiles-updated", () => {
     void refreshExternalCw(false);
   });
-  window.addEventListener("harbor:account-provider-changed", onProfileChange);
-  window.addEventListener("harbor:playback-session-ended", () => {
+  window.addEventListener("havoc:account-provider-changed", onProfileChange);
+  window.addEventListener("havoc:playback-session-ended", () => {
     if (!isNuvioProviderActive()) return;
     // Progress changed upstream under the same account: fetch again even if a
     // request is already running.
     void refreshExternalCw(true, "data");
   });
-  window.addEventListener("harbor:nuvio-progress-pushed", (e) => {
+  window.addEventListener("havoc:nuvio-progress-pushed", (e) => {
     if (isNuvioSignedIn() && sourceMask.nuvio && isNuvioProviderActive()) {
       const detail = (e as CustomEvent)?.detail;
       const slot =
@@ -713,7 +713,7 @@ if (typeof window !== "undefined") {
     }
     void refreshExternalCw(false);
   });
-  window.addEventListener("harbor:nuvio-progress-deleted", (e) => {
+  window.addEventListener("havoc:nuvio-progress-deleted", (e) => {
     if (isNuvioSignedIn() && sourceMask.nuvio && isNuvioProviderActive()) {
       const detail = (e as CustomEvent)?.detail;
       if (detail?.episodeOnly) return;
@@ -742,7 +742,7 @@ if (typeof window !== "undefined") {
       }
     }
   });
-  window.addEventListener("harbor:nuvio-progress-reconciled", (e) => {
+  window.addEventListener("havoc:nuvio-progress-reconciled", (e) => {
     if (isNuvioSignedIn() && sourceMask.nuvio && isNuvioProviderActive()) {
       const detail = (e as CustomEvent)?.detail;
       const slot =
@@ -756,7 +756,7 @@ if (typeof window !== "undefined") {
       }
     }
   });
-  window.addEventListener("harbor:continue-watching-updated", () => {
+  window.addEventListener("havoc:continue-watching-updated", () => {
     if (isNuvioSignedIn() && sourceMask.nuvio && isNuvioProviderActive()) {
       const slot = resolveNuvioProfileIndex();
       const fresh = readCachedNuvioPlaybackItems(slot);

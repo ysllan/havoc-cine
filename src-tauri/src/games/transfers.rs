@@ -249,7 +249,7 @@ impl Transfers {
             }
         }
         let client = reqwest::Client::builder()
-            .user_agent("Harbor/0.9 Games")
+            .user_agent("Havoc Cine/0.9 Games")
             .connect_timeout(Duration::from_secs(15))
             .no_gzip()
             .no_brotli()
@@ -973,7 +973,7 @@ mod tests {
     struct Fixture(PathBuf);
     impl Fixture {
         fn new() -> Self {
-            let root = std::env::var_os("HARBOR_GAME_TEST_ROOT")
+            let root = std::env::var_os("HAVOC_GAME_TEST_ROOT")
                 .map(PathBuf::from)
                 .unwrap_or_else(std::env::temp_dir)
                 .join(format!("transfer-{}", uuid::Uuid::new_v4()));

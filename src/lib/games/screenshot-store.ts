@@ -1,6 +1,6 @@
 import { SCREENSHOT_MAX_BYTES, type ScreenshotStore } from "./screenshot-cache";
 
-const DATABASE = "harbor-game-screenshots-v1";
+const DATABASE = "havoc-game-screenshots-v1";
 type IndexEntry = { key: string; used: number; bytes: number };
 
 /** A separate bounded public-image store; metadata snapshots never contain blobs. */

@@ -20,29 +20,29 @@ export type EpisodeIdentity = {
 
 /**
  * Known TMDb anime series where all broadcast episodes are cataloged under
- * Season 1 with continuous absolute numbering, while TVDB/Harbor divides them
+ * Season 1 with continuous absolute numbering, while TVDB/Havoc Cine divides them
  * into multiple seasons.
  */
 export const KNOWN_TMDB_SINGLE_SEASON_ANIME = new Set<number>([
-  65942, // Re:ZERO -Starting Life in Another World- (85 episodes in S1 on TMDb, 4 seasons in TVDB/Harbor)
-  37854, // One Piece (1100+ episodes in S1 on TMDb, 21+ seasons in TVDB/Harbor)
-  46260, // Naruto (220 episodes in S1 on TMDb, 5 seasons in TVDB/Harbor)
-  31910, // Naruto Shippuden (500 episodes in S1 on TMDb, 21 seasons in TVDB/Harbor)
-  30984, // Bleach (366 episodes in S1 on TMDb, 16 seasons in TVDB/Harbor)
-  73223, // Black Clover (170 episodes in S1 on TMDb, 4 seasons in TVDB/Harbor)
-  12971, // Dragon Ball Z (291 episodes in S1 on TMDb, 9 seasons in TVDB/Harbor)
-  12609, // Dragon Ball (153 episodes in S1 on TMDb, 9 seasons in TVDB/Harbor)
-  46298, // Hunter x Hunter (2011) (148 episodes in S1 on TMDb, 6 seasons in TVDB/Harbor)
-  57243, // Gintama (201 episodes in S1 on TMDb, 8 seasons in TVDB/Harbor)
-  46261, // Fairy Tail (175 episodes in S1 on TMDb, 9 seasons in TVDB/Harbor)
+  65942, // Re:ZERO -Starting Life in Another World- (85 episodes in S1 on TMDb, 4 seasons in TVDB/Havoc Cine)
+  37854, // One Piece (1100+ episodes in S1 on TMDb, 21+ seasons in TVDB/Havoc Cine)
+  46260, // Naruto (220 episodes in S1 on TMDb, 5 seasons in TVDB/Havoc Cine)
+  31910, // Naruto Shippuden (500 episodes in S1 on TMDb, 21 seasons in TVDB/Havoc Cine)
+  30984, // Bleach (366 episodes in S1 on TMDb, 16 seasons in TVDB/Havoc Cine)
+  73223, // Black Clover (170 episodes in S1 on TMDb, 4 seasons in TVDB/Havoc Cine)
+  12971, // Dragon Ball Z (291 episodes in S1 on TMDb, 9 seasons in TVDB/Havoc Cine)
+  12609, // Dragon Ball (153 episodes in S1 on TMDb, 9 seasons in TVDB/Havoc Cine)
+  46298, // Hunter x Hunter (2011) (148 episodes in S1 on TMDb, 6 seasons in TVDB/Havoc Cine)
+  57243, // Gintama (201 episodes in S1 on TMDb, 8 seasons in TVDB/Havoc Cine)
+  46261, // Fairy Tail (175 episodes in S1 on TMDb, 9 seasons in TVDB/Havoc Cine)
   2362, // Detective Conan (1000+ episodes in S1 on TMDb)
-  70881, // Boruto: Naruto Next Generations (293 episodes in S1 on TMDb, 6 seasons in TVDB/Harbor)
-  1434, // Yu-Gi-Oh! (224 episodes in S1 on TMDb, 5 seasons in TVDB/Harbor)
-  46262, // Inuyasha (167 episodes in S1 on TMDb, 7 seasons in TVDB/Harbor)
-  1433, // Sailor Moon (200 episodes in S1 on TMDb, 5 seasons in TVDB/Harbor)
-  45790, // JoJo's Bizarre Adventure (152 episodes in S1 on TMDb, 5 seasons in TVDB/Harbor)
-  60572, // Haikyu!! (85 episodes in S1 on TMDb, 4 seasons in TVDB/Harbor)
-  67075, // Food Wars! Shokugeki no Soma (86 episodes in S1 on TMDb, 5 seasons in TVDB/Harbor)
+  70881, // Boruto: Naruto Next Generations (293 episodes in S1 on TMDb, 6 seasons in TVDB/Havoc Cine)
+  1434, // Yu-Gi-Oh! (224 episodes in S1 on TMDb, 5 seasons in TVDB/Havoc Cine)
+  46262, // Inuyasha (167 episodes in S1 on TMDb, 7 seasons in TVDB/Havoc Cine)
+  1433, // Sailor Moon (200 episodes in S1 on TMDb, 5 seasons in TVDB/Havoc Cine)
+  45790, // JoJo's Bizarre Adventure (152 episodes in S1 on TMDb, 5 seasons in TVDB/Havoc Cine)
+  60572, // Haikyu!! (85 episodes in S1 on TMDb, 4 seasons in TVDB/Havoc Cine)
+  67075, // Food Wars! Shokugeki no Soma (86 episodes in S1 on TMDb, 5 seasons in TVDB/Havoc Cine)
 ]);
 
 const singleSeasonCache = new Map<number, boolean>();
@@ -89,18 +89,18 @@ export async function isTmdbSingleSeasonShow(tmdbId: number, tmdbKey?: string): 
   return false;
 }
 
-async function animeIdToMal(harborId: string): Promise<number | null> {
-  const n = Number(harborId.split(":")[1]);
+async function animeIdToMal(havocId: string): Promise<number | null> {
+  const n = Number(havocId.split(":")[1]);
   if (!Number.isFinite(n)) return null;
-  if (harborId.startsWith("mal:")) return n;
-  if (harborId.startsWith("kitsu:")) return kitsuToMal(n).catch(() => null);
-  if (harborId.startsWith("anilist:")) return anilistToMal(n).catch(() => null);
-  if (harborId.startsWith("anidb:")) return anidbToMal(n).catch(() => null);
+  if (havocId.startsWith("mal:")) return n;
+  if (havocId.startsWith("kitsu:")) return kitsuToMal(n).catch(() => null);
+  if (havocId.startsWith("anilist:")) return anilistToMal(n).catch(() => null);
+  if (havocId.startsWith("anidb:")) return anidbToMal(n).catch(() => null);
   return null;
 }
 
-async function animeAniZip(harborId: string, fallbackImdb?: string) {
-  const match = /^(kitsu|mal|anilist|anidb):(\d+)/.exec(harborId);
+async function animeAniZip(havocId: string, fallbackImdb?: string) {
+  const match = /^(kitsu|mal|anilist|anidb):(\d+)/.exec(havocId);
   if (match) {
     const kind = match[1];
     const id = Number(match[2]);
@@ -111,8 +111,8 @@ async function animeAniZip(harborId: string, fallbackImdb?: string) {
       if (kind === "anidb") return aniZipByAnidb(id).catch(() => null);
     }
   }
-  if (harborId.startsWith("tt") && /^tt\d+$/.test(harborId)) {
-    return aniZipByImdb(harborId).catch(() => null);
+  if (havocId.startsWith("tt") && /^tt\d+$/.test(havocId)) {
+    return aniZipByImdb(havocId).catch(() => null);
   }
   if (fallbackImdb && /^tt\d+$/.test(fallbackImdb)) {
     return aniZipByImdb(fallbackImdb).catch(() => null);
@@ -222,11 +222,11 @@ export function stremioIdToPmdbTarget(
 }
 
 export async function resolvePmdbEpisodeTarget(
-  harborId: string,
+  havocId: string,
   episode: EpisodeIdentity,
   fallbackImdb?: string,
 ): Promise<PmdbTarget | null> {
-  const isAnime = /^(kitsu|mal|anilist|anidb):/.test(harborId);
+  const isAnime = /^(kitsu|mal|anilist|anidb):/.test(havocId);
   const hasAbsNumber =
     episode.absoluteNumber != null &&
     Number.isFinite(episode.absoluteNumber) &&
@@ -234,7 +234,7 @@ export async function resolvePmdbEpisodeTarget(
 
   if (!isAnime && !hasAbsNumber) {
     const direct = stremioIdToPmdbTarget(
-      harborId,
+      havocId,
       {
         season: episode.imdbSeason ?? episode.season,
         episode: episode.imdbEpisode ?? episode.episode,
@@ -246,15 +246,15 @@ export async function resolvePmdbEpisodeTarget(
     }
   }
 
-  const az = await animeAniZip(harborId, fallbackImdb);
+  const az = await animeAniZip(havocId, fallbackImdb);
   const tmdbId = az?.mappings?.themoviedb_id
     ? Number(az.mappings.themoviedb_id)
-    : harborId.startsWith("tmdb:tv:")
-      ? Number(harborId.split(":")[2])
+    : havocId.startsWith("tmdb:tv:")
+      ? Number(havocId.split(":")[2])
       : undefined;
   const imdbId =
     az?.mappings?.imdb_id ||
-    (/^tt\d+$/.test(harborId) ? harborId : undefined) ||
+    (/^tt\d+$/.test(havocId) ? havocId : undefined) ||
     (fallbackImdb && /^tt\d+$/.test(fallbackImdb) ? fallbackImdb : undefined);
 
   // Anime entry lookups use cour-relative numbers. A whole-show lookup must
@@ -299,12 +299,12 @@ export async function resolvePmdbEpisodeTarget(
     };
   }
 
-  const direct = stremioIdToPmdbTarget(harborId, episode, "series");
+  const direct = stremioIdToPmdbTarget(havocId, episode, "series");
   if (direct && (direct.season != null || direct.episode != null)) {
     return direct;
   }
 
-  const mal = await animeIdToMal(harborId);
+  const mal = await animeIdToMal(havocId);
   if (mal != null) {
     return {
       id_type: "mal",
@@ -318,16 +318,16 @@ export async function resolvePmdbEpisodeTarget(
 }
 
 export async function resolvePmdbTarget(
-  harborId: string,
+  havocId: string,
   type?: "movie" | "series" | "tv" | string,
 ): Promise<PmdbTarget | null> {
-  const isAnime = /^(kitsu|mal|anilist|anidb):/.test(harborId);
+  const isAnime = /^(kitsu|mal|anilist|anidb):/.test(havocId);
   if (!isAnime) {
-    const direct = stremioIdToPmdbTarget(harborId, undefined, type);
+    const direct = stremioIdToPmdbTarget(havocId, undefined, type);
     if (direct) return direct;
   }
 
-  const az = await animeAniZip(harborId);
+  const az = await animeAniZip(havocId);
   const tmdbId = az?.mappings?.themoviedb_id ? Number(az.mappings.themoviedb_id) : undefined;
   const imdbId = az?.mappings?.imdb_id;
   const azType =
@@ -352,10 +352,10 @@ export async function resolvePmdbTarget(
     };
   }
 
-  const direct = stremioIdToPmdbTarget(harborId, undefined, type);
+  const direct = stremioIdToPmdbTarget(havocId, undefined, type);
   if (direct) return direct;
 
-  const mal = await animeIdToMal(harborId);
+  const mal = await animeIdToMal(havocId);
   if (mal != null) {
     return {
       id_type: "mal",

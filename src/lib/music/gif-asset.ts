@@ -6,7 +6,7 @@ const cache = new Map<string, Promise<MusicGifFrames>>();
 function database(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     try {
-      const request = indexedDB.open("harbor-music-gifs", 1);
+      const request = indexedDB.open("havoc-music-gifs", 1);
       let failed = false;
       request.onupgradeneeded = () => request.result.createObjectStore("gifs", { keyPath: "id" });
       request.onsuccess = () => {

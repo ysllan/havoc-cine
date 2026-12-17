@@ -8,7 +8,7 @@ const catalog: Record<string, string> = {
   Inspector: "Inspektur",
   Install: "Instal",
   "Install Media Assistant": "Instal Asisten Media",
-  "Install SVP once (the free tier is enough). It bundles VapourSynth + svpflow; Harbor reuses them, no extra setup.":
+  "Install SVP once (the free tier is enough). It bundles VapourSynth + svpflow; Havoc Cine reuses them, no extra setup.":
     "Instal SVP satu kali (versi gratis sudah cukup). SVP menyertakan VapourSynth + svpflow; HAVOC CINE akan menggunakannya kembali, tanpa penyiapan tambahan.",
   "Install a Stremio addon and its catalogs show up here as poster rails, ready to browse.":
     "Instal addon Stremio dan katalognya akan muncul di sini sebagai deretan poster yang siap dijelajahi.",
@@ -33,9 +33,9 @@ const catalog: Record<string, string> = {
   "Install wrangler and authenticate:": "Instal wrangler dan lakukan autentikasi:",
   Installed: "Terinstal",
   "Installed addons": "Addon terinstal",
-  "Installed and detected. Harbor found its interpolation engine and will drive it directly.":
+  "Installed and detected. Havoc Cine found its interpolation engine and will drive it directly.":
     "Terinstal dan terdeteksi. HAVOC CINE menemukan mesin interpolasinya dan akan mengendalikannya secara langsung.",
-  "Installed and detected. Harbor found the native svpflow plugins and VapourSynth script library.":
+  "Installed and detected. Havoc Cine found the native svpflow plugins and VapourSynth script library.":
     "Terinstal dan terdeteksi. HAVOC CINE menemukan plugin svpflow native dan perpustakaan skrip VapourSynth.",
   "Installed locally": "Terinstal secara lokal",
   "Installed packs": "Paket terinstal",
@@ -49,7 +49,7 @@ const catalog: Record<string, string> = {
     "Menginstal dan mengurutkan addon di TV. Daftar addon sudah ikut tersinkron dengan akun Anda, jadi instal di sini dan TV akan menerapkannya.",
   "Installing {name}": "Menginstal {name}",
   "Installing {title}": "Menginstal {title}",
-  "Installing. Harbor will restart.": "Sedang menginstal. HAVOC CINE akan dimulai ulang.",
+  "Installing. Havoc Cine will restart.": "Sedang menginstal. HAVOC CINE akan dimulai ulang.",
   "Installing...": "Menginstal...",
   "Installing…": "Menginstal…",
   Instant: "Instan",
@@ -146,7 +146,7 @@ const catalog: Record<string, string> = {
   "Jina API key (optional)": "Kunci API Jina (opsional)",
   "Jina Reader": "Jina Reader",
   Join: "Bergabung",
-  "Join Harbor": "Bergabung dengan HAVOC CINE",
+  "Join Havoc Cine": "Bergabung dengan HAVOC CINE",
   "Join group": "Bergabung dengan grup",
   "Join the same network your TV is on, not the guest one.":
     "Sambungkan ke jaringan yang sama dengan TV Anda, bukan jaringan tamu.",
@@ -192,14 +192,14 @@ const catalog: Record<string, string> = {
   "Keep Continue Watching private to each profile":
     "Jaga privasi Lanjutkan Menonton untuk setiap profil",
   "Keep Dolby Vision, HDR10, HLG. Drop SDR.": "Pertahankan Dolby Vision, HDR10, HLG. Hapus SDR.",
-  "Keep Harbor a click away. Close it to the system tray instead of quitting, and control it from the tray menu. These also mirror into the tray menu live.":
+  "Keep Havoc Cine a click away. Close it to the system tray instead of quitting, and control it from the tray menu. These also mirror into the tray menu live.":
     "Agar HAVOC CINE selalu mudah diakses, tutup ke baki sistem alih-alih keluar, lalu kontrol dari menu baki. Pengaturan ini juga langsung dicerminkan di menu baki.",
   "Keep Watching": "Lanjutkan Menonton",
   "Keep anime in the Anime room only": "Batasi anime hanya di ruang Anime",
   "Keep anyway": "Tetap pertahankan",
   "Keep at most": "Simpan paling banyak",
   "Keep cached files for": "Simpan file cache selama",
-  "Keep controlling Harbor in the background": "Tetap kontrol HAVOC CINE di latar belakang",
+  "Keep controlling Havoc Cine in the background": "Tetap kontrol HAVOC CINE di latar belakang",
   "Keep downloading after you leave": "Lanjutkan mengunduh setelah Anda keluar",
   "Keep editing": "Lanjutkan mengedit",
   "Keep frames for": "Simpan frame selama",
@@ -213,7 +213,7 @@ const catalog: Record<string, string> = {
   "Keep picking": "Lanjutkan memilih",
   "Keep same source on next episode": "Gunakan sumber yang sama pada episode berikutnya",
   "Keep setting up": "Lanjutkan penyiapan",
-  "Keep the Harbor window above other windows.":
+  "Keep the Havoc Cine window above other windows.":
     "Jaga agar jendela HAVOC CINE tetap di atas jendela lain.",
   "Keep the Library Watchlist tab limited to titles you added in Stremio. Turn this off to also include anything Stremio auto-added when you pressed play.":
     "Batasi tab Daftar Tontonan di Perpustakaan hanya untuk judul yang Anda tambahkan di Stremio. Nonaktifkan ini agar judul yang otomatis ditambahkan Stremio saat Anda menekan putar juga disertakan.",
@@ -231,17 +231,17 @@ const catalog: Record<string, string> = {
   "Keep watching": "Lanjutkan menonton",
   "Keep your local time visible during fullscreen playback and choose how it looks.":
     "Tetap tampilkan waktu lokal Anda selama pemutaran layar penuh dan pilih tampilannya.",
-  "Keeping Harbor's backend online costs real money, and ElfHosted covers it so the community does not have to. Becoming a subscriber is the best way to keep that going, and it is not a donation. You get proper infrastructure for your own setup, and Harbor stays funded at the same time.":
+  "Keeping Havoc Cine's backend online costs real money, and ElfHosted covers it so the community does not have to. Becoming a subscriber is the best way to keep that going, and it is not a donation. You get proper infrastructure for your own setup, and Havoc Cine stays funded at the same time.":
     "Menjaga backend HAVOC CINE tetap online membutuhkan biaya nyata, dan ElfHosted menanggungnya agar komunitas tidak perlu membayar. Menjadi pelanggan adalah cara terbaik untuk mendukung keberlanjutannya, dan ini bukan donasi. Anda mendapatkan infrastruktur yang layak untuk penyiapan sendiri, sekaligus membantu HAVOC CINE tetap didanai.",
-  "Keeps HDR inside Harbor with the controls floating above the video. Subtitles render on the video. If the control bar does not appear, press Esc or use separate window.":
+  "Keeps HDR inside Havoc Cine with the controls floating above the video. Subtitles render on the video. If the control bar does not appear, press Esc or use separate window.":
     "Mempertahankan HDR di dalam HAVOC CINE dengan kontrol mengambang di atas video. Subtitle dirender pada video. Jika bilah kontrol tidak muncul, tekan Esc atau gunakan jendela terpisah.",
-  "Keeps Harbor embedded but lifts the HDR video onto its own opaque plane with the controls floating above, so Windows shows true HDR without the brightness slider dimming it. Needs HDR-to-SDR tonemapping off.":
+  "Keeps Havoc Cine embedded but lifts the HDR video onto its own opaque plane with the controls floating above, so Windows shows true HDR without the brightness slider dimming it. Needs HDR-to-SDR tonemapping off.":
     "Mempertahankan HAVOC CINE tetap tersemat, tetapi menempatkan video HDR pada bidang buram tersendiri dengan kontrol mengambang di atasnya, sehingga Windows menampilkan HDR asli tanpa diredupkan oleh penggeser kecerahan. Tonemapping HDR-ke-SDR harus dinonaktifkan.",
   "Keeps fetching the full torrent in the background, even when paused, so you can pre-buffer big remuxes and scrub a finished file with no re-downloading. Uses more bandwidth and disk; cleaned up when you switch or close like normal.":
     "Terus mengambil torrent lengkap di latar belakang, bahkan saat dijeda, sehingga Anda dapat melakukan pra-buffer pada remux besar dan menelusuri file yang sudah selesai tanpa mengunduh ulang. Menggunakan lebih banyak bandwidth dan ruang disk; dibersihkan seperti biasa saat Anda beralih atau menutup.",
   "Keeps the malware/year/episode-mismatch checks but allows season packs and oversized files. Same as hitting Search wider in the picker.":
     "Tetap menjalankan pemeriksaan malware/tahun/ketidakcocokan episode, tetapi mengizinkan paket musim dan file berukuran sangat besar. Sama seperti menekan Cari lebih luas di pemilih.",
-  "Keeps the web's memory alive. Harbor would be poorer without it.":
+  "Keeps the web's memory alive. Havoc Cine would be poorer without it.":
     "Menjaga ingatan web tetap hidup. HAVOC CINE akan lebih miskin tanpanya.",
   "Keeps watching through playback and gently re-nudges the timing if the subtitle slips out of sync partway through.":
     "Terus memantau selama pemutaran dan menyesuaikan ulang waktu secara perlahan jika subtitle tidak sinkron di tengah jalan.",
@@ -313,9 +313,9 @@ const catalog: Record<string, string> = {
   "Latest chapter": "Bab terbaru",
   "Latest chapters": "Bab terbaru",
   "Laugh Out Loud": "Tertawa Terbahak-bahak",
-  "Launch straight into Big Picture when Harbor starts":
+  "Launch straight into Big Picture when Havoc Cine starts":
     "Langsung buka Big Picture saat HAVOC CINE dimulai",
-  "Launch straight into Big Picture when Harbor starts. Press Esc at any time to leave.":
+  "Launch straight into Big Picture when Havoc Cine starts. Press Esc at any time to leave.":
     "Langsung buka Big Picture saat HAVOC CINE dimulai. Tekan Esc kapan saja untuk keluar.",
   Layout: "Tata letak",
   "Layout editor": "Editor tata letak",
@@ -336,8 +336,8 @@ const catalog: Record<string, string> = {
   "Leave Big Picture": "Keluar dari Big Picture",
   "Leave Big Picture and open settings": "Keluar dari Big Picture dan buka Pengaturan",
   "Leave a comment. No links.": "Tulis komentar. Tanpa tautan.",
-  "Leave blank to use Harbor's own community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.":
-    "Kosongkan untuk menggunakan server komunitas Harbor. Masukkan URL untuk menggunakan server Anda sendiri. Mode privat di bawah akan menghentikan semua koneksi dalam kedua kasus.",
+  "Leave blank to use Havoc Cine's own community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.":
+    "Kosongkan untuk menggunakan server komunitas Havoc Cine. Masukkan URL untuk menggunakan server Anda sendiri. Mode privat di bawah akan menghentikan semua koneksi dalam kedua kasus.",
   "Leave empty to use your RPDB key above. Or paste":
     "Kosongkan untuk menggunakan kunci RPDB Anda di atas. Atau tempel",
   "Leave everything below it alone. Scroll down, click {b1}, then {b2}. Copy the long string it shows you (you only see it once) and bring it back here.":
@@ -350,14 +350,14 @@ const catalog: Record<string, string> = {
     "Biarkan episode yang sedang Anda tonton tetap jelas dan buramkan hanya episode setelahnya.",
   "Leave the show?": "Keluar dari acara?",
   "Leave the video": "Keluar dari video",
-  "Leave this blank to use Harbor's own community server, or enter the address of a server you run yourself.":
+  "Leave this blank to use Havoc Cine's own community server, or enter the address of a server you run yourself.":
     "Kosongkan untuk menggunakan server komunitas HAVOC CINE, atau masukkan alamat server yang Anda jalankan sendiri.",
   "Leave what you're watching?": "Berhenti menonton?",
   "Leave without saving?": "Keluar tanpa menyimpan?",
   Left: "Kiri",
   "Left edge": "Tepi kiri",
   "Left to right": "Kiri ke kanan",
-  "Leftover installers from past updates, cached trailers, and casting scratch files. Harbor clears old ones on launch, keeping only the most recent installer.":
+  "Leftover installers from past updates, cached trailers, and casting scratch files. Havoc Cine clears old ones on launch, keeping only the most recent installer.":
     "Penginstal sisa pembaruan sebelumnya, trailer yang tersimpan di cache, dan file sementara casting. HAVOC CINE menghapus file lama saat dimulai dan hanya menyimpan penginstal terbaru.",
   Legal: "Hukum",
   "Legally enforce it": "Tegakkan secara hukum",
@@ -369,7 +369,7 @@ const catalog: Record<string, string> = {
   "Let the TV keep its own theme": "Biarkan TV menggunakan temanya sendiri",
   "Let your Discord friends see what you are watching, with the show poster and a live progress bar.":
     "Biarkan teman Discord Anda melihat apa yang sedang Anda tonton, lengkap dengan poster tayangan dan bilah progres langsung.",
-  "Let your Discord friends see what you are watching, with the show poster and a live progress bar. Desktop only, and only your own Discord client is involved (nothing touches a Harbor server).":
+  "Let your Discord friends see what you are watching, with the show poster and a live progress bar. Desktop only, and only your own Discord client is involved (nothing touches a Havoc Cine server).":
     "Biarkan teman Discord Anda melihat apa yang sedang Anda tonton, lengkap dengan poster tayangan dan bilah progres langsung. Khusus desktop, dan hanya melibatkan klien Discord Anda sendiri (tidak ada yang terhubung ke server HAVOC CINE).",
   "Let your full page background show without the top cover.":
     "Tampilkan latar belakang halaman penuh tanpa sampul atas.",
@@ -431,7 +431,7 @@ const catalog: Record<string, string> = {
   "Link copied": "Tautan disalin",
   "Linked as {username}": "Ditautkan sebagai {username}",
   "Linked to a real Stremio account.": "Ditautkan ke akun Stremio asli.",
-  "Linked to your Harbor account.": "Ditautkan ke akun HAVOC CINE Anda.",
+  "Linked to your Havoc Cine account.": "Ditautkan ke akun HAVOC CINE Anda.",
   "Links are not allowed in comments": "Tautan tidak diizinkan dalam komentar",
   "Links open in a new tab automatically.": "Tautan otomatis dibuka di tab baru.",
   "Liquid Glass": "Kaca Cair",
@@ -448,7 +448,7 @@ const catalog: Record<string, string> = {
     "Koleksi yang dicantumkan akan muncul di penelusuran komunitas saat fitur tersebut diluncurkan.",
   Listen: "Dengarkan",
   Listening: "Sedang mendengarkan",
-  "Listening for Harbors": "Mencari HAVOC CINE",
+  "Listening for Havoc Cines": "Mencari HAVOC CINE",
   "Listening…": "Mendengarkan…",
   Lists: "Daftar",
   Literary: "Sastra",
@@ -468,13 +468,13 @@ const catalog: Record<string, string> = {
   "Live action": "Aksi langsung",
   "Live channel": "Saluran langsung",
   "Live controller preview": "Pratinjau pengontrol langsung",
-  "Live face scanning loads on-device AI models and can significantly increase RAM, CPU, and GPU usage while playback is active. Turn it off if Harbor slows down or your device gets hot.":
+  "Live face scanning loads on-device AI models and can significantly increase RAM, CPU, and GPU usage while playback is active. Turn it off if Havoc Cine slows down or your device gets hot.":
     "Pemindaian wajah langsung memuat model AI di perangkat dan dapat meningkatkan penggunaan RAM, CPU, dan GPU secara signifikan selama pemutaran aktif. Nonaktifkan jika HAVOC CINE melambat atau perangkat Anda menjadi panas.",
   "Live for everyone": "Tayang untuk semua orang",
   "Live preview": "Pratinjau langsung",
   "Live preview is on. Done and Save both keep what you've picked as your Custom theme. Reset reverts the editor to the saved palette.":
     "Pratinjau langsung aktif. Selesai dan Simpan sama-sama mempertahankan pilihan Anda sebagai tema Kustom. Atur ulang mengembalikan editor ke palet tersimpan.",
-  "Live state of Harbor's own P2P engine on this machine.":
+  "Live state of Havoc Cine's own P2P engine on this machine.":
     "Status langsung mesin P2P milik HAVOC CINE di perangkat ini.",
   "Live streams that actually work.": "Stream langsung yang benar-benar berfungsi.",
   "Live sync": "Sinkronisasi langsung",
@@ -609,7 +609,7 @@ const catalog: Record<string, string> = {
     "Lihat TV Anda. Kode baru sudah ditampilkan. Pindai kode tersebut.",
   "Look offline to others": "Tampil offline bagi orang lain",
   'Looking for "{q}"': 'Mencari "{q}"',
-  "Looking for Harbor in your browser, the phone remote, or the manga reader remote? They moved to the Remotes page.":
+  "Looking for Havoc Cine in your browser, the phone remote, or the manga reader remote? They moved to the Remotes page.":
     "Mencari HAVOC CINE di browser, remote ponsel, atau remote pembaca manga? Semuanya dipindahkan ke halaman Remote.",
   "Looking for peers…": "Mencari peer…",
   "Looking for sources": "Mencari sumber",
@@ -667,10 +667,10 @@ const catalog: Record<string, string> = {
   "Main Char": "Karakter utama",
   "Main subtitle line": "Baris subtitle utama",
   Maintenance: "Pemeliharaan",
-  "Make Harbor yours: swap the sidebar logo and the window/taskbar icon.":
+  "Make Havoc Cine yours: swap the sidebar logo and the window/taskbar icon.":
     "Jadikan HAVOC CINE milik Anda: ganti logo bilah samping serta ikon jendela/bilah tugas.",
-  "Make Harbor's interface larger.": "Perbesar antarmuka Harbor.",
-  "Make Harbor's interface smaller.": "Perkecil antarmuka Harbor.",
+  "Make Havoc Cine's interface larger.": "Perbesar antarmuka Havoc Cine.",
+  "Make Havoc Cine's interface smaller.": "Perkecil antarmuka Havoc Cine.",
   "Make an award pack": "Buat paket penghargaan",
   "Make decisions on their behalf": "Ambil keputusan atas nama mereka",
   "Make everything bigger and easier to read: sidebar, menus, popups, every page.":
@@ -696,7 +696,7 @@ const catalog: Record<string, string> = {
   "Manage addon": "Kelola addon",
   "Manage connection": "Kelola koneksi",
   "Manage eBook sources": "Kelola sumber eBook",
-  "Manage every place Harbor can read from, whether it lives on disk or across the web.":
+  "Manage every place Havoc Cine can read from, whether it lives on disk or across the web.":
     "Kelola semua lokasi yang dapat dibaca HAVOC CINE, baik di disk maupun di web.",
   "Manage members and posts": "Kelola anggota dan postingan",
   "Manage profiles": "Kelola profil",
@@ -709,7 +709,7 @@ const catalog: Record<string, string> = {
   Manga: "Manga",
   "Manga adaptation": "Adaptasi manga",
   "Manga browse cache": "Cache penelusuran manga",
-  "Manga cannot be matched to a Harbor title yet, so {n} were left out.":
+  "Manga cannot be matched to a Havoc Cine title yet, so {n} were left out.":
     "Manga belum dapat dicocokkan dengan judul HAVOC CINE, jadi {n} tidak disertakan.",
   "Manga reader remote": "Remote pembaca manga",
   "Manga sources": "Sumber manga",
@@ -758,7 +758,7 @@ const catalog: Record<string, string> = {
   Matched: "Cocok",
   "Matching moments": "Momen yang cocok",
   "Matching the details": "Mencocokkan detail",
-  "Matching titles to Harbor": "Mencocokkan judul dengan HAVOC CINE",
+  "Matching titles to Havoc Cine": "Mencocokkan judul dengan HAVOC CINE",
   Max: "Maks",
   "Max badges per card": "Maks badge per kartu",
   "Max scores per card": "Maks skor per kartu",
@@ -895,7 +895,7 @@ const catalog: Record<string, string> = {
   "Motion smoothing": "Penghalusan gerakan",
   "Mouse tracker": "Pelacak mouse",
   Move: "Pindahkan",
-  "Move Harbor by dragging any empty space on a page, not just the top bar. Leave this off to keep clicks inside pages from nudging the window.":
+  "Move Havoc Cine by dragging any empty space on a page, not just the top bar. Leave this off to keep clicks inside pages from nudging the window.":
     "Pindahkan HAVOC CINE dengan menyeret area kosong mana pun di halaman, bukan hanya bilah atas. Nonaktifkan ini agar klik di dalam halaman tidak menggeser jendela.",
   "Move Refresh next to Back": "Pindahkan Segarkan ke sebelah Kembali",
   "Move all to account": "Pindahkan semua ke akun",
@@ -916,7 +916,7 @@ const catalog: Record<string, string> = {
   "Moved {name} to position {n} of {total}": "{name} dipindahkan ke posisi {n} dari {total}",
   "Moved {n} addons to your Stremio account. They now sync everywhere you sign in.":
     "{n} addon dipindahkan ke akun Stremio Anda. Sekarang addon tersebut disinkronkan di semua tempat Anda masuk.",
-  "Moved, but Harbor couldn't confirm the result. Reload to see the current state.":
+  "Moved, but Havoc Cine couldn't confirm the result. Reload to see the current state.":
     "Berhasil dipindahkan, tetapi HAVOC CINE tidak dapat mengonfirmasi hasilnya. Muat ulang untuk melihat status saat ini.",
   "Moves: {moves}": "Langkah: {moves}",
   Movie: "Film",

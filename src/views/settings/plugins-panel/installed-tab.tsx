@@ -49,7 +49,7 @@ export function InstalledTab({ onAddRepository }: { onAddRepository: () => void 
   const groups = groupByRepo();
   const waitSeconds = Math.max(8, Math.min(120, settings.addonTimeoutSec ?? 30));
   const [refreshing, setRefreshing] = useState(false);
-  // Only a plugin Harbor stood down has anything to gain from a run: one that answers comes back,
+  // Only a plugin Havoc Cine stood down has anything to gain from a run: one that answers comes back,
   // and the rest are already asked when Play is pressed. Nothing is offered while every plugin is
   // paused, because then there is nothing to try.
   const stoodDown = groups.flatMap((g) =>
@@ -77,7 +77,7 @@ export function InstalledTab({ onAddRepository }: { onAddRepository: () => void 
       <Section
         title={t("Use plugins")}
         subtitle={t(
-          "Plugins look for streams on sites Harbor does not know about. Everything here was installed by you, from repositories you chose.",
+          "Plugins look for streams on sites Havoc Cine does not know about. Everything here was installed by you, from repositories you chose.",
         )}
         newId="plugins:use-plugins"
       >
@@ -118,7 +118,7 @@ export function InstalledTab({ onAddRepository }: { onAddRepository: () => void 
         <ToggleRow
           label={t("Show languages on plugin posters")}
           sub={t(
-            "Some plugins name a listing after everything it carries, so its languages are in the title. Harbor reads them back out and badges the poster. Shown only when the plugin provides it.",
+            "Some plugins name a listing after everything it carries, so its languages are in the title. Havoc Cine reads them back out and badges the poster. Shown only when the plugin provides it.",
           )}
           value={settings.pluginsPosterLanguages}
           onChange={(v) => update({ pluginsPosterLanguages: v })}
@@ -155,7 +155,7 @@ export function InstalledTab({ onAddRepository }: { onAddRepository: () => void 
             icon={<RefreshCw size={18} strokeWidth={2} />}
             label={t("Refresh all")}
             desc={t(
-              "Runs every plugin Harbor stood down. One that answers comes back; the others stay paused.",
+              "Runs every plugin Havoc Cine stood down. One that answers comes back; the others stay paused.",
             )}
           >
             <SButton disabled={refreshing} onClick={() => void refreshAll()}>
@@ -180,8 +180,8 @@ export function InstalledTab({ onAddRepository }: { onAddRepository: () => void 
           </SettingRow>
         ) : (
           groups.map((g) => (
-            <section key={g.key} className="harbor-settings-section flex flex-col gap-[11px]">
-              <h2 className="harbor-settings-label">{`${g.repoName} · ${kindLabel(t, g.kind)}`}</h2>
+            <section key={g.key} className="havoc-settings-section flex flex-col gap-[11px]">
+              <h2 className="havoc-settings-label">{`${g.repoName} · ${kindLabel(t, g.kind)}`}</h2>
               <SettingGroup>
                 {g.plugins.map((p) => (
                   <PluginRow

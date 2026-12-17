@@ -357,7 +357,7 @@ mod source_verification_policy;
 mod source_http;
 mod source_http_requests;
 #[tauri::command]
-pub async fn games_source_http_fetch(app: tauri::AppHandle, window: tauri::WebviewWindow, profile: Option<String>, session: String, url: String, max_bytes: usize) -> Result<crate::http_fetch::HarborFetchResponse, String> {
+pub async fn games_source_http_fetch(app: tauri::AppHandle, window: tauri::WebviewWindow, profile: Option<String>, session: String, url: String, max_bytes: usize) -> Result<crate::http_fetch::HavocFetchResponse, String> {
     if window.label() != "main" { return Err("source_network".into()); }
     source_http::fetch(app, profile, session, url, max_bytes).await
 }
@@ -375,7 +375,7 @@ pub fn games_source_verify_cancel(app: tauri::AppHandle, window: tauri::WebviewW
     if window.label() == "main" { source_verification::cancel(&app, &profile, &session); }
 }
 #[tauri::command]
-pub async fn games_source_verified_fetch(window: tauri::WebviewWindow, profile: String, url: String, max_bytes: usize) -> Result<Option<crate::http_fetch::HarborFetchResponse>, String> {
+pub async fn games_source_verified_fetch(window: tauri::WebviewWindow, profile: String, url: String, max_bytes: usize) -> Result<Option<crate::http_fetch::HavocFetchResponse>, String> {
     if window.label() != "main" { return Err("source_verify_failed".into()); }
     source_verification::fetch(profile, url, max_bytes).await.map_err(String::from)
 }

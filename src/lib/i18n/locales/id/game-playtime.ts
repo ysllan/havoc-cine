@@ -21,7 +21,7 @@ export default {
   "games.playtime.invalid":
     "Masukkan jumlah jam bulat dari 0 hingga 999.999 dan menit dari 0 hingga 59.",
   "games.playtime.saved": "Waktu bermain disimpan.",
-  "games.playtime.resetDone": "Menggunakan waktu yang dicatat oleh Harbor.",
+  "games.playtime.resetDone": "Menggunakan waktu yang dicatat oleh Havoc Cine.",
   "games.custom.launch_playtime":
     "Waktu bermain ini tidak dapat disimpan. Periksa jam dan menitnya, lalu coba lagi.",
 } satisfies Record<string, string>;

@@ -27,7 +27,7 @@ function harness(responses) {
       TRAKT_API_BASE: "https://api.trakt.tv",
       TRAKT_API_VERSION: "2",
       TRAKT_CLIENT_ID: "test-client",
-      TRAKT_TOKEN_PROXY: "https://harbor.test/api/trakt/token",
+      TRAKT_TOKEN_PROXY: "https://havoc.test/api/trakt/token",
       TRAKT_VERIFY_URL: "https://trakt.tv/activate",
       REFRESH_THRESHOLD_SEC: 14 * 24 * 60 * 60,
       WRITE_MIN_INTERVAL_MS: 1000,
@@ -86,7 +86,7 @@ test("a transport failure during refresh keeps the session", async () => {
     await assert.rejects(h.load("client.ts").traktRequest("/sync/watchlist"), { status: 401 });
     assert.equal(h.state.clears, 0);
     assert.equal(h.state.session.refreshToken, "refresh-1");
-    assert.equal(h.calls[1].url, "https://harbor.test/api/trakt/token");
+    assert.equal(h.calls[1].url, "https://havoc.test/api/trakt/token");
   } finally {
     h.restore();
   }
@@ -161,7 +161,7 @@ test("the token proxy is called without Trakt API headers its preflight refuses"
   try {
     assert.deepEqual(await h.load("client.ts").traktRequest("/sync/watchlist"), { ok: true });
     const proxy = h.calls[1];
-    assert.equal(proxy.url, "https://harbor.test/api/trakt/token");
+    assert.equal(proxy.url, "https://havoc.test/api/trakt/token");
     assert.deepEqual(Object.keys(proxy.init.headers).sort(), ["Content-Type"]);
     const api = h.calls[2];
     assert.equal(api.init.headers["trakt-api-key"], "test-client");

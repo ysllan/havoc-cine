@@ -175,7 +175,7 @@ pub struct AudioInfo {
 
 impl AudioInfo {
     /// The rate this track can reach when it is copied: its reported rate, or else the highest
-    /// its codec allows in the streams Harbor copies (AC-3 640k, E-AC-3 6144k, MP3 320k).
+    /// its codec allows in the streams Havoc Cine copies (AC-3 640k, E-AC-3 6144k, MP3 320k).
     fn copied_bitrate(&self) -> u64 {
         if self.bitrate > 0 {
             return self.bitrate;
@@ -239,7 +239,7 @@ pub fn http_input_args(url: &str, headers: &HashMap<String, String>, reconnect: 
         .iter()
         .find(|(k, v)| k.eq_ignore_ascii_case("user-agent") && !v.contains(['\r', '\n']))
         .map(|(_, v)| v.clone())
-        .unwrap_or_else(|| "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Harbor/1.0".into());
+        .unwrap_or_else(|| "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Havoc Cine/1.0".into());
     args.push("-user_agent".into());
     args.push(ua);
     let blob: String = headers
@@ -646,7 +646,7 @@ pub async fn caps() -> FfmpegCaps {
         )
         .await;
         let caps = FfmpegCaps { available: true, nvenc, qsv, amf, videotoolbox, libplacebo, zscale_tonemap, readrate };
-        eprintln!("[harbor::cast] ffmpeg capabilities: {caps:?}");
+        eprintln!("[havoc::cast] ffmpeg capabilities: {caps:?}");
         caps
     })
     .await
@@ -706,7 +706,7 @@ pub struct PlanInput<'a> {
 pub struct DeviceLimits {
     /// The tallest picture the receiver decodes; a taller one is converted.
     pub max_height: Option<u32>,
-    /// The most Harbor encodes for this receiver, peak included. It is the profile's budget for a
+    /// The most Havoc Cine encodes for this receiver, peak included. It is the profile's budget for a
     /// conversion (8000 kbit/s at 1080p), not a decoder limit: a picture the receiver plays as it
     /// is, is copied whatever its rate.
     pub max_video_kbps: Option<u32>,
@@ -916,7 +916,7 @@ fn copied_hevc_codec_string(video: &VideoInfo, level_idc: u32) -> String {
 }
 
 /// The CODECS name for copied AAC: its audio object type, which receivers check before loading
-/// (HE-AAC is 5, HE-AACv2 29; LC, 2, is also what Harbor's own encoder writes).
+/// (HE-AAC is 5, HE-AACv2 29; LC, 2, is also what Havoc Cine's own encoder writes).
 fn aac_codec_string(profile: Option<&str>) -> &'static str {
     match profile.unwrap_or("") {
         "HE-AACv2" => "mp4a.40.29",
@@ -1012,7 +1012,7 @@ pub fn build_plan(input: &PlanInput, caps: &FfmpegCaps) -> CastPlan {
             reasons.push(format!("{} px wide above {} px", v.width, max_width));
             encode_video = true;
         }
-        // The bit rate budget does not decide between copying and encoding: it caps what Harbor
+        // The bit rate budget does not decide between copying and encoding: it caps what Havoc Cine
         // encodes. Most files (every MKV) declare no peak rate, so holding a copy to it re-encoded
         // nearly every film the receiver plays as it is, at a cost in quality and GPU or CPU time.
         if v.hdr && !native_hevc {
@@ -1907,7 +1907,7 @@ mod tests {
             assert_eq!(p.summary.audio, "AAC (original)", "{profile}");
             assert!(p.hls_codecs.ends_with(&format!(",{codec}")), "{profile}: {}", p.hls_codecs);
         }
-        // Re-encoded, it is Harbor's own AAC-LC whatever the source was.
+        // Re-encoded, it is Havoc Cine's own AAC-LC whatever the source was.
         let boosted = CastOptions { volume_boost: 25, ..Default::default() };
         let p = plan_with(&probe_with("HE-AAC"), &boosted, DeviceLimits::default());
         assert!(p.hls_codecs.ends_with(",mp4a.40.2"), "{}", p.hls_codecs);

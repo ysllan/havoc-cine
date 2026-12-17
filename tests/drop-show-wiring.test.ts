@@ -31,7 +31,7 @@ test("Drop show is exposed from details and the right-click menu", () => {
   assert.doesNotMatch(overflow, /Drop show/);
   assert.doesNotMatch(overflow, /canDrop/);
   assert.match(confirm, /<ModalShell/);
-  assert.match(confirm, /harbor-press-pop/);
+  assert.match(confirm, /havoc-press-pop/);
   assert.match(confirm, /PublicMetaDB will mark this show as Dropped/);
   assert.match(confirm, /pmdbSession\?\.apiKey &&/);
   assert.match(confirm, /PMDB watchlist if present/);

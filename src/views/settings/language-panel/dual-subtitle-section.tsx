@@ -53,7 +53,7 @@ export function DualSubtitleSection() {
         label={t("Second subtitle language")}
         desc={t("Shown at the same time as your main subtitle.")}
         tip={t(
-          "Harbor loads it automatically when a track in that language exists. You can also set or clear the second track for one video from the subtitle menu in the player.",
+          "Havoc Cine loads it automatically when a track in that language exists. You can also set or clear the second track for one video from the subtitle menu in the player.",
         )}
       >
         <div className="flex w-full flex-wrap items-center gap-2.5">
@@ -114,7 +114,7 @@ export function DualSubtitleSection() {
                     update({ subSecondaryScale: Math.max(0.4, Math.min(1.4, v)) });
                   }
                 }}
-                className="harbor-slider min-w-0 flex-1"
+                className="havoc-slider min-w-0 flex-1"
                 style={{
                   ...fillStyle(settings.subSecondaryScale, 0.4, 1.4, 0.05),
                   blockSize: "44px",

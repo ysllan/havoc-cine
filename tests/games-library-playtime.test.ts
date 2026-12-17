@@ -79,8 +79,8 @@ test("zero, unknown and exact local copies retain separate duration provenance",
   });
   assert.equal(libraryPlaytime(games.find((x) => x.id === "steam:43")!), undefined);
   assert.deepEqual(games.filter((x) => x.source === "custom").map(libraryPlaytime), [
-    { seconds: 0, source: "harbor" },
-    { seconds: 3600, source: "harbor" },
+    { seconds: 0, source: "havoc" },
+    { seconds: 3600, source: "havoc" },
   ]);
   assert.deepEqual(data, before);
   data.account!.libraryVisible = false;

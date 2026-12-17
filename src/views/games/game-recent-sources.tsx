@@ -44,7 +44,7 @@ function RecentRailTail({
       (events) => {
         if (events.some((event) => event.isIntersecting)) next.current();
       },
-      { root: node.closest(".harbor-row-track"), rootMargin: "0px 800px" },
+      { root: node.closest(".havoc-row-track"), rootMargin: "0px 800px" },
     );
     observer.observe(node);
     return () => observer.disconnect();

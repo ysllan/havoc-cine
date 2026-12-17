@@ -10,7 +10,7 @@ struct Fixture {
 impl Fixture {
     fn new() -> Self {
         let base = PathBuf::from(
-            std::env::var("HARBOR_GAME_TEST_ROOT").expect("Use an isolated native test directory"),
+            std::env::var("HAVOC_GAME_TEST_ROOT").expect("Use an isolated native test directory"),
         );
         fs::create_dir_all(&base).unwrap();
         let base = fs::canonicalize(base).unwrap();
@@ -47,7 +47,7 @@ impl Fixture {
         .unwrap()
     }
     fn stages(&self) -> usize {
-        fs::read_dir(self.root.join("Interface/.harbor-wow-addons/stage"))
+        fs::read_dir(self.root.join("Interface/.havoc-wow-addons/stage"))
             .unwrap()
             .count()
     }
@@ -276,7 +276,7 @@ fn removed_or_changed_pinned_stage_cannot_be_applied_after_review() {
     let prepared = fixture.review("alice", false);
     let stage = fixture
         .root
-        .join("Interface/.harbor-wow-addons/stage")
+        .join("Interface/.havoc-wow-addons/stage")
         .join(&prepared.review.token);
     fs::write(stage.join("Main/Main.toc"), b"changed after review").unwrap();
     assert_eq!(
@@ -331,7 +331,7 @@ async fn actual_workspace_reads_do_not_create_or_recover_game_files() {
     for id in ["battlenet:wow", "battlenet:wow_classic_anniversary"] {
         let (root, version) =
             wow_addons::target(id).expect("This machine must have this edition installed");
-        let records = root.join("Interface/.harbor-wow-addons");
+        let records = root.join("Interface/.havoc-wow-addons");
         let existed = records.exists();
         let before = ["state.json", "journal.json"].map(|name| fs::read(records.join(name)).ok());
         let result = workspace(id.into()).await.unwrap();

@@ -108,7 +108,7 @@ export default {
   "games.sims.mtsCatMisc": "Verschiedenes",
   "games.sims.mtsCatTools": "Werkzeuge",
   "games.sims.mtsIntro":
-    "Importiere Mods oder benutzerdefinierte Inhalte in Harbor. Füge die Sims-4-Downloadseite ein und wähle die gewünschte Datei.",
+    "Importiere Mods oder benutzerdefinierte Inhalte in Havoc Cine. Füge die Sims-4-Downloadseite ein und wähle die gewünschte Datei.",
   "games.sims.mtsPage": "Downloadseite",
   "games.sims.mtsLoad": "Dateien suchen",
   "games.sims.mtsBrowse": "Mod The Sims durchsuchen",
@@ -181,7 +181,7 @@ export default {
   "games.sims.creatorExisting": "Vorhandene Installation",
   "games.sims.creatorManage": "Vorhandene Dateien prüfen",
   "games.sims.creatorAdoptNote":
-    "Übernimm diese Dateien zuerst in Harbor. Wähle danach eine Version des Erstellers zum Aktualisieren.",
+    "Übernimm diese Dateien zuerst in Havoc Cine. Wähle danach eine Version des Erstellers zum Aktualisieren.",
   "games.sims.creatorLinkNote":
     "Prüfe ein Update für diese Gruppe. HAVOC CINE bewahrt die bisherigen Dateien und deine Einstellungen auf.",
   "games.sims.creatorTarget":
@@ -280,7 +280,7 @@ export default {
 
   "games.sims.adopt": "Vorhandene Mods verwalten",
   "games.sims.adoptNote":
-    "Schließe Die Sims 4. Wähle einen Mod oder zusammengehörige CC samt Einstellungen aus demselben Ordner. Die aufgeführten Dateien werden in eine Harbor-Gruppe verschoben; andere Dateien bleiben unverändert.",
+    "Schließe Die Sims 4. Wähle einen Mod oder zusammengehörige CC samt Einstellungen aus demselben Ordner. Die aufgeführten Dateien werden in eine Havoc Cine-Gruppe verschoben; andere Dateien bleiben unverändert.",
   "games.sims.adoptFrom": "Aktueller Ordner",
   "games.sims.adoptTo": "Verschieben nach",
   "games.sims.adoptFolder": "Wähle zusammengehörige Dateien aus einem Ordner innerhalb von Mods.",
@@ -383,7 +383,7 @@ export default {
     "Nach einer Aktualisierung oder Entfernung erscheinen hier vorherige Versionen.",
   "games.sims.emptyFiles": "Keine unterstützten Dateien in Mods gefunden.",
   "games.sims.desktop":
-    "Die Mod-Verwaltung benötigt die aktuelle Harbor-Desktop-App unter Windows.",
+    "Die Mod-Verwaltung benötigt die aktuelle Havoc Cine-Desktop-App unter Windows.",
   "games.sims.folderError":
     "Wähle den echten Sims-4-Benutzerdatenordner ohne Verknüpfung. Mods, saves, GameVersion.txt und Options.ini müssen vorhanden sein.",
   "games.sims.readError":

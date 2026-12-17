@@ -151,7 +151,7 @@ export function PostCompose({
           placeholder={t("Share something with {group}. Type # to quote a rating.", {
             group: groupName,
           })}
-          className={`harbor-scroll min-h-[38px] w-full resize-none bg-transparent py-1.5 text-[14px] leading-relaxed text-ink outline-none placeholder:text-ink-subtle ${preview ? "hidden" : ""}`}
+          className={`havoc-scroll min-h-[38px] w-full resize-none bg-transparent py-1.5 text-[14px] leading-relaxed text-ink outline-none placeholder:text-ink-subtle ${preview ? "hidden" : ""}`}
         />
         {preview && (
           <div className="min-h-[38px] py-1.5">

@@ -17,8 +17,8 @@ export type EBookListGroup = {
   entries: Array<{ ebook: EBook; tracking: EBookTracking }>;
 };
 
-const KEY = "harbor.ebook.tracking.v1";
-const LEGACY_KEY = "harbor.novel.tracking.v1";
+const KEY = "havoc.ebook.tracking.v1";
+const LEGACY_KEY = "havoc.novel.tracking.v1";
 const DEFAULT: EBookTracking = {
   status: "PLANNING",
   progress: 0,
@@ -69,7 +69,7 @@ function all(): Record<string, EBookTracking> {
 
 function persist(id: string, value: EBookTracking): EBookTracking {
   localStorage.setItem(KEY, JSON.stringify({ ...all(), [id]: value }));
-  window.dispatchEvent(new CustomEvent("harbor:ebook-tracking", { detail: id }));
+  window.dispatchEvent(new CustomEvent("havoc:ebook-tracking", { detail: id }));
   return value;
 }
 

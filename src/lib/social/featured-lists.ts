@@ -2,12 +2,12 @@ import { safeFetch } from "@/lib/safe-fetch";
 import { authToken, currentAuthor } from "@/lib/theme-auth";
 import { readLists, type CustomList } from "@/lib/custom-lists";
 import { bakeDefaultPosters } from "./featured-posters";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 
 export { likeList, unlikeList } from "./list-likes";
 export type { ListLike } from "./list-likes";
 
-const BASE = `${HARBOR_API_BASE}/themes/api/social`;
+const BASE = `${HAVOC_API_BASE}/themes/api/social`;
 
 export const MAX_FEATURED_LISTS = 6;
 export const MAX_FEATURED_ITEMS = 24;
@@ -156,9 +156,9 @@ export async function unfeatureListByName(name: string): Promise<void> {
 }
 
 export function listShareUrl(handle: string, listId: string): string {
-  return `${HARBOR_API_BASE}/list/${encodeURIComponent(handle)}/${encodeURIComponent(listId)}`;
+  return `${HAVOC_API_BASE}/list/${encodeURIComponent(handle)}/${encodeURIComponent(listId)}`;
 }
 
 export function listDeepLink(handle: string, listId: string): string {
-  return `harbor://list/${encodeURIComponent(handle)}/${encodeURIComponent(listId)}`;
+  return `havoc://list/${encodeURIComponent(handle)}/${encodeURIComponent(listId)}`;
 }

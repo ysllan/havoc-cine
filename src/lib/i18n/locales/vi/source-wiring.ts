@@ -102,11 +102,11 @@ const sourceWiring: Record<string, string> = {
     "Tạo kiểu cho {selector} và các áp phích bên phải sẽ cập nhật trực tiếp. Nhấn Chèn mẫu khởi đầu để bắt đầu nhanh.",
   "Click to copy": "Nhấp để sao chép",
   "Copy {text}": "Sao chép {text}",
-  "Harbor snippet": "Đoạn mã HAVOC CINE",
+  "Havoc Cine snippet": "Đoạn mã HAVOC CINE",
   example: "ví dụ",
   "Cheat sheet": "Bảng tra nhanh",
   Contents: "Nội dung",
-  "Every surface in Harbor maps to one of these 12 variables.":
+  "Every surface in Havoc Cine maps to one of these 12 variables.":
     "Mọi bề mặt trong HAVOC CINE đều ánh xạ tới một trong 12 biến này.",
   "Font tokens": "Token phông chữ",
   "Set on the root. Override any to swap typography.":
@@ -114,8 +114,8 @@ const sourceWiring: Record<string, string> = {
   "Easing tokens": "Token easing",
   "Shared transition curves. Use anywhere you transition.":
     "Các đường cong chuyển tiếp dùng chung. Dùng ở bất kỳ đâu có hiệu ứng chuyển tiếp.",
-  "window.harbor API": "API window.harbor",
-  "Call these from onclick handlers or your theme JS. They are stable and safe: each one drives the real Harbor feature, so your chrome never goes stale when Harbor adds menu items.":
+  "window.havoc API": "API window.havoc",
+  "Call these from onclick handlers or your theme JS. They are stable and safe: each one drives the real Havoc Cine feature, so your chrome never goes stale when Havoc Cine adds menu items.":
     "Gọi các hàm này từ trình xử lý onclick hoặc JS của giao diện. Chúng ổn định và an toàn: mỗi hàm điều khiển trực tiếp một tính năng thực của HAVOC CINE, nên giao diện tùy chỉnh của bạn luôn được cập nhật khi HAVOC CINE thêm mục menu.",
   "Root data attributes": "Thuộc tính dữ liệu gốc",
   "Set on <html>. Use them to scope styles to a specific layout/card/button choice.":
@@ -129,18 +129,18 @@ const sourceWiring: Record<string, string> = {
   "Pick a z-index for your overlays that sits where you want it.":
     "Chọn z-index cho lớp phủ để đặt nó ở vị trí bạn muốn.",
   "Window events": "Sự kiện window",
-  "Dispatched on window. Listen from your theme JS to react to Harbor's lifecycle.":
-    "Được phát trên window. Lắng nghe từ JS của giao diện để phản hồi vòng đời của Harbor.",
+  "Dispatched on window. Listen from your theme JS to react to Havoc Cine's lifecycle.":
+    "Được phát trên window. Lắng nghe từ JS của giao diện để phản hồi vòng đời của Havoc Cine.",
   "View identifiers": "Mã định danh chế độ xem",
   "Use these strings if you wire a custom navbar that needs to navigate.":
     "Dùng các chuỗi này nếu bạn thiết lập thanh điều hướng tùy chỉnh cần chuyển trang.",
   Recipes: "Công thức",
   "Copy-paste starters for common customizations.": "Mẫu sao chép-dán cho các tùy chỉnh phổ biến.",
-  "Harbor theme": "Giao diện HAVOC CINE",
+  "Havoc Cine theme": "Giao diện HAVOC CINE",
   "Undo (Ctrl/Cmd + Z)": "Hoàn tác (Ctrl/Cmd + Z)",
   "Redo (Ctrl/Cmd + Shift + Z)": "Làm lại (Ctrl/Cmd + Shift + Z)",
-  "{file} is empty. Start typing to restyle Harbor.":
-    "{file} đang trống. Bắt đầu nhập để thay đổi giao diện Harbor.",
+  "{file} is empty. Start typing to restyle Havoc Cine.":
+    "{file} đang trống. Bắt đầu nhập để thay đổi giao diện Havoc Cine.",
   "Open code editor": "Mở trình chỉnh sửa mã",
   "CSS {css} · HTML {html} · JS {js}": "CSS {css} · HTML {html} · JS {js}",
   "No custom code yet.": "Chưa có mã tùy chỉnh.",
@@ -300,22 +300,22 @@ const sourceWiring: Record<string, string> = {
   "Theme author. Your published themes are tied to this account.":
     "Tác giả giao diện. Các giao diện đã đăng của bạn được liên kết với tài khoản này.",
   "Change password": "Đổi mật khẩu",
-  "Set a Harbor profile picture first": "Trước tiên, hãy đặt ảnh hồ sơ HAVOC CINE",
-  "Re-sync from your Harbor profile picture": "Đồng bộ lại từ ảnh hồ sơ HAVOC CINE",
+  "Set a Havoc Cine profile picture first": "Trước tiên, hãy đặt ảnh hồ sơ HAVOC CINE",
+  "Re-sync from your Havoc Cine profile picture": "Đồng bộ lại từ ảnh hồ sơ HAVOC CINE",
   "Update photo": "Cập nhật ảnh",
   "Remove community photo": "Xóa ảnh cộng đồng",
   "Remove your community photo": "Xóa ảnh cộng đồng của bạn",
-  "Show your Harbor profile picture on the community":
+  "Show your Havoc Cine profile picture on the community":
     "Hiển thị ảnh hồ sơ HAVOC CINE của bạn trong cộng đồng",
   "Use my photo": "Dùng ảnh của tôi",
   "Current password": "Mật khẩu hiện tại",
   "Password updated": "Đã cập nhật mật khẩu",
   "Update password": "Cập nhật mật khẩu",
-  "GPU shaders that sharpen lines and clean up gradients on anime as it plays. Pick a mode, Harbor handles the shaders.":
+  "GPU shaders that sharpen lines and clean up gradients on anime as it plays. Pick a mode, Havoc Cine handles the shaders.":
     "Shader GPU giúp làm sắc nét đường nét và làm mượt dải chuyển màu của anime khi phát. Chọn một chế độ, HAVOC CINE sẽ xử lý shader.",
-  "Harbor, from a public domain frame": "HAVOC CINE, từ một khung hình thuộc phạm vi công cộng",
-  "One-time setup downloads the shader pack (about 1 MB) into Harbor. No files to hunt down.":
-    "Trong lần thiết lập đầu tiên, gói shader (khoảng 1 MB) sẽ được tải xuống Harbor. Không cần tự tìm tệp.",
+  "Havoc Cine, from a public domain frame": "HAVOC CINE, từ một khung hình thuộc phạm vi công cộng",
+  "One-time setup downloads the shader pack (about 1 MB) into Havoc Cine. No files to hunt down.":
+    "Trong lần thiết lập đầu tiên, gói shader (khoảng 1 MB) sẽ được tải xuống Havoc Cine. Không cần tự tìm tệp.",
   "Downloading shaders…": "Đang tải shader xuống…",
   Performance: "Hiệu năng",
   "Shaders installed": "Đã cài đặt shader",
@@ -397,8 +397,8 @@ const sourceWiring: Record<string, string> = {
   "Custom profile": "Hồ sơ tùy chỉnh",
   "Hidden from visitors": "Ẩn với khách truy cập",
   "How the canvas works": "Cách hoạt động của khung tùy chỉnh",
-  "Your HTML and CSS render inside a sandboxed frame, fully isolated from the rest of Harbor. Write it like a tiny self-contained page. Font and page background are separate controls above, applied to the whole profile.":
-    "HTML và CSS của bạn được hiển thị trong một khung cách ly, hoàn toàn tách biệt với phần còn lại của Harbor. Hãy viết như một trang nhỏ độc lập. Phông chữ và nền trang là các tùy chọn riêng ở phía trên, được áp dụng cho toàn bộ hồ sơ.",
+  "Your HTML and CSS render inside a sandboxed frame, fully isolated from the rest of Havoc Cine. Write it like a tiny self-contained page. Font and page background are separate controls above, applied to the whole profile.":
+    "HTML và CSS của bạn được hiển thị trong một khung cách ly, hoàn toàn tách biệt với phần còn lại của Havoc Cine. Hãy viết như một trang nhỏ độc lập. Phông chữ và nền trang là các tùy chọn riêng ở phía trên, được áp dụng cho toàn bộ hồ sơ.",
   Allowed: "Được phép",
   "Not allowed": "Không được phép",
   "HTML and CSS are each capped at 16,384 characters.":
@@ -436,14 +436,14 @@ const sourceWiring: Record<string, string> = {
   "AC-3 audio unsupported": "Không hỗ trợ âm thanh AC-3",
   "MKV container unsupported": "Không hỗ trợ định dạng chứa MKV",
   "audio must be re-encoded": "âm thanh phải được mã hóa lại",
-  "{deviceName} is an audio-only device. Harbor can't transcode video to audio yet, so this device can only stream audio files. Pick a TV, Chromecast, or display-equipped device to stream video.":
+  "{deviceName} is an audio-only device. Havoc Cine can't transcode video to audio yet, so this device can only stream audio files. Pick a TV, Chromecast, or display-equipped device to stream video.":
     "{deviceName} là thiết bị chỉ phát âm thanh. HAVOC CINE chưa thể chuyển mã video thành âm thanh, nên thiết bị này chỉ có thể truyền phát tệp âm thanh. Hãy chọn TV, Chromecast hoặc thiết bị có màn hình để truyền phát video.",
   "{deviceLabel} can't play this stream ({reasons}) and none of the {count} available alternatives match its capabilities.":
     "{deviceLabel} không thể phát luồng này ({reasons}) và không có lựa chọn nào trong số {count} lựa chọn thay thế phù hợp với khả năng của thiết bị.",
   "Install ffmpeg": "Cài đặt ffmpeg",
-  "{deviceLabel} can't decode this stream natively ({reasons}). Harbor uses ffmpeg to convert it into a format your TV understands.":
+  "{deviceLabel} can't decode this stream natively ({reasons}). Havoc Cine uses ffmpeg to convert it into a format your TV understands.":
     "{deviceLabel} không thể giải mã trực tiếp luồng này ({reasons}). HAVOC CINE dùng ffmpeg để chuyển đổi luồng sang định dạng mà TV của bạn hỗ trợ.",
-  "Restart Harbor after the install completes.": "Khởi động lại HAVOC CINE sau khi cài đặt xong.",
+  "Restart Havoc Cine after the install completes.": "Khởi động lại HAVOC CINE sau khi cài đặt xong.",
   "Open the cast menu and try this device again.": "Mở menu truyền và thử lại thiết bị này.",
   '{deviceLabel} can\'t play this stream ({reasons}). Click "Pick another" first to load alternatives, then try casting again.':
     '{deviceLabel} không thể phát luồng này ({reasons}). Trước tiên, hãy nhấp vào "Chọn nội dung khác" để tải các lựa chọn thay thế, sau đó thử truyền lại.',
@@ -453,14 +453,14 @@ const sourceWiring: Record<string, string> = {
   "Open a terminal and run: winget install Gyan.FFmpeg":
     "Mở terminal và chạy: winget install Gyan.FFmpeg",
   "Enable Roku Network Access": "Bật quyền truy cập mạng trên Roku",
-  "Your Roku is set to block control requests from apps on your network, so Harbor can't reach it. This is a one-time setting on the Roku.":
+  "Your Roku is set to block control requests from apps on your network, so Havoc Cine can't reach it. This is a one-time setting on the Roku.":
     "Roku của bạn đang chặn yêu cầu điều khiển từ các ứng dụng trong mạng, nên HAVOC CINE không thể kết nối với thiết bị. Đây là cài đặt chỉ cần thực hiện một lần trên Roku.",
   "On your Roku remote, press Home.": "Trên điều khiển Roku, nhấn Home.",
   "Open Settings, then System, then Advanced system settings.":
     "Mở Cài đặt, rồi chọn Hệ thống, sau đó chọn Cài đặt hệ thống nâng cao.",
-  "Come back to Harbor and try casting again.": "Quay lại HAVOC CINE và thử truyền lại.",
+  "Come back to Havoc Cine and try casting again.": "Quay lại HAVOC CINE và thử truyền lại.",
   "Couldn't reach this Roku": "Không thể kết nối với Roku này",
-  "Harbor found something at this address that looked like a Roku, but it didn't respond like one. The device may be offline or another product picked up the same broadcast.":
+  "Havoc Cine found something at this address that looked like a Roku, but it didn't respond like one. The device may be offline or another product picked up the same broadcast.":
     "HAVOC CINE tìm thấy một thiết bị tại địa chỉ này có vẻ là Roku, nhưng thiết bị không phản hồi như Roku. Thiết bị có thể đang ngoại tuyến hoặc một sản phẩm khác đã nhận cùng tín hiệu quảng bá.",
   "Make sure the Roku is powered on and on the same Wi-Fi as your computer.":
     "Đảm bảo Roku đã bật và kết nối cùng mạng Wi-Fi với máy tính của bạn.",
@@ -474,7 +474,7 @@ const sourceWiring: Record<string, string> = {
   "On your Roku, open Streaming Channels from the home screen.":
     "Trên Roku, mở Kênh truyền phát từ màn hình chính.",
   "Install it.": "Cài đặt ứng dụng.",
-  "Harbor uses ffmpeg to convert streams into formats TVs can play. It's a one-time install and Harbor will pick it up automatically.":
+  "Havoc Cine uses ffmpeg to convert streams into formats TVs can play. It's a one-time install and Havoc Cine will pick it up automatically.":
     "HAVOC CINE dùng ffmpeg để chuyển đổi luồng sang định dạng TV có thể phát. Chỉ cần cài đặt một lần và HAVOC CINE sẽ tự động nhận diện.",
   "Could not cast to {deviceName}.": "Không thể truyền tới {deviceName}.",
   'Select "Control by mobile apps" and set Network access to "Default".':
@@ -524,7 +524,7 @@ const sourceWiring: Record<string, string> = {
   "End of manga": "Cuối manga",
   "Reconnecting to your computer": "Đang kết nối lại với máy tính",
   "Reader closed on your computer": "Trình đọc đã đóng trên máy tính",
-  "Open a manga on Harbor to control the reader from here.":
+  "Open a manga on Havoc Cine to control the reader from here.":
     "Mở manga trên HAVOC CINE để điều khiển trình đọc từ đây.",
   Reconnecting: "Đang kết nối lại",
   "Read on this device": "Đọc trên thiết bị này",
@@ -553,18 +553,18 @@ const sourceWiring: Record<string, string> = {
   "Read EPUB, text, Markdown, and HTML books already on this device.":
     "Đọc sách EPUB, văn bản, Markdown và HTML có sẵn trên thiết bị này.",
   "Install an extension": "Cài đặt tiện ích mở rộng",
-  "Add trusted eBook sources from a Harbor-compatible repository.":
-    "Thêm nguồn eBook đáng tin cậy từ kho tương thích với Harbor.",
+  "Add trusted eBook sources from a Havoc Cine-compatible repository.":
+    "Thêm nguồn eBook đáng tin cậy từ kho tương thích với Havoc Cine.",
   "Connect a source": "Kết nối nguồn",
   "Bring a server-rendered library aboard with your own source configuration.":
     "Thêm thư viện được kết xuất từ máy chủ bằng cấu hình nguồn riêng.",
-  "Harbor reading room": "Phòng đọc HAVOC CINE",
+  "Havoc Cine reading room": "Phòng đọc HAVOC CINE",
   "Your shelf is": "Kệ sách của bạn đã",
   "ready for a story.": "sẵn sàng đón một câu chuyện.",
-  "Set up at least one readable eBook source to begin. Metadata can describe a book, but a folder, extension, or custom source is what lets Harbor open it.":
+  "Set up at least one readable eBook source to begin. Metadata can describe a book, but a folder, extension, or custom source is what lets Havoc Cine open it.":
     "Hãy thiết lập ít nhất một nguồn eBook có thể đọc để bắt đầu. Siêu dữ liệu có thể mô tả sách, nhưng HAVOC CINE cần thư mục, tiện ích mở rộng hoặc nguồn tùy chỉnh để mở sách.",
   "Set up eBooks": "Thiết lập eBook",
-  "Harbor never hosts your books or source files.":
+  "Havoc Cine never hosts your books or source files.":
     "HAVOC CINE không bao giờ lưu trữ sách hoặc tệp nguồn của bạn.",
   "Reserved for your next book": "Dành cho cuốn sách tiếp theo của bạn",
   "Ways to add an eBook source": "Các cách thêm nguồn eBook",
@@ -573,7 +573,7 @@ const sourceWiring: Record<string, string> = {
     "Thêm khóa API Google Books để lấy tên sách, ảnh bìa, tác giả và mô tả. Wikidata tự động hoạt động như nguồn siêu dữ liệu dự phòng cuối cùng.",
   "Google Books API key": "Khóa API Google Books",
   "Loading models…": "Đang tải mô hình…",
-  "Storage is full. Clear Harbor cache storage, then try saving again.":
+  "Storage is full. Clear Havoc Cine cache storage, then try saving again.":
     "Bộ nhớ đã đầy. Hãy xóa bộ nhớ đệm của HAVOC CINE rồi thử lưu lại.",
   "DeepSeek model is working.": "Mô hình DeepSeek đang hoạt động.",
   "Translation test failed": "Kiểm tra bản dịch không thành công",
@@ -595,7 +595,7 @@ const sourceWiring: Record<string, string> = {
     "Chọn một thư mục thư viện. Mỗi thư mục con là một eBook. Đặt các chương bên trong dưới dạng tệp TXT, Markdown, HTML hoặc EPUB và có thể thêm ảnh bìa.",
   "My eBooks": "eBook của tôi",
   "Choose eBook folder": "Chọn thư mục eBook",
-  "Folder selection is available in the Harbor app":
+  "Folder selection is available in the Havoc Cine app":
     "Tính năng chọn thư mục có trong ứng dụng HAVOC CINE",
   "Read eBook files you already have": "Đọc các tệp eBook bạn đã có",
   "Enable {name}": "Bật {name}",
@@ -604,7 +604,7 @@ const sourceWiring: Record<string, string> = {
   "Loading extensions…": "Đang tải tiện ích mở rộng…",
   "This repository lists no eBook extensions.": "Kho này không có tiện ích mở rộng eBook nào.",
   "Could not load that eBook extension repository": "Không thể tải kho tiện ích mở rộng eBook đó",
-  "eBook extensions use Harbor’s isolated worker, HTTP bridge, and HTML parser—the same sandbox used by Manga extensions. Only add repositories you trust.":
+  "eBook extensions use Havoc Cine’s isolated worker, HTTP bridge, and HTML parser—the same sandbox used by Manga extensions. Only add repositories you trust.":
     "Tiện ích mở rộng eBook sử dụng worker biệt lập, cầu nối HTTP và trình phân tích HTML của HAVOC CINE, cùng một sandbox được tiện ích mở rộng Manga sử dụng. Chỉ thêm những kho bạn tin cậy.",
   "No repositories yet. Add one above to browse eBook extensions.":
     "Chưa có kho nào. Hãy thêm một kho ở trên để duyệt tiện ích mở rộng eBook.",
@@ -614,26 +614,26 @@ const sourceWiring: Record<string, string> = {
   "{count} repositories": "{count} kho lưu trữ",
   "Build your own": "Tự xây dựng",
   "living library.": "thư viện sống động.",
-  "Connect books you own, trusted reading sources, and metadata services. Harbor keeps the shelf coherent while every source stays under your control.":
+  "Connect books you own, trusted reading sources, and metadata services. Havoc Cine keeps the shelf coherent while every source stays under your control.":
     "Kết nối sách bạn sở hữu, các nguồn đọc đáng tin cậy và dịch vụ siêu dữ liệu. HAVOC CINE giữ giá sách nhất quán, đồng thời mọi nguồn vẫn do bạn kiểm soát.",
   "Source overview": "Tổng quan nguồn",
   Repositories: "Kho lưu trữ",
   "Private reading collection": "Bộ sưu tập đọc riêng tư",
   "eBook source settings": "Cài đặt nguồn eBook",
   "Your shelf, your rules.": "Giá sách của bạn, quy tắc của bạn.",
-  "Harbor never hosts your books.": "HAVOC CINE không bao giờ lưu trữ sách của bạn.",
+  "Havoc Cine never hosts your books.": "HAVOC CINE không bao giờ lưu trữ sách của bạn.",
   "01 · Collection": "01 · Bộ sưu tập",
   "Library sources": "Nguồn thư viện",
-  "Manage every place Harbor can read from, whether it lives on disk or across the web.":
+  "Manage every place Havoc Cine can read from, whether it lives on disk or across the web.":
     "Quản lý mọi nơi HAVOC CINE có thể đọc dữ liệu, dù nằm trên ổ đĩa hay trên web.",
   "02 · Enrichment": "02 · Bổ sung",
   "Library intelligence": "Trí tuệ thư viện",
-  "Shape the metadata and reading language Harbor uses without changing your original files.":
+  "Shape the metadata and reading language Havoc Cine uses without changing your original files.":
     "Tùy chỉnh siêu dữ liệu và ngôn ngữ đọc mà HAVOC CINE sử dụng mà không thay đổi tệp gốc.",
   "03 · Expand": "03 · Mở rộng",
   "Extension dock": "Khu tiện ích mở rộng",
-  "Bring trusted source packages aboard through Harbor’s isolated extension worker.":
-    "Thêm các gói nguồn đáng tin cậy thông qua trình xử lý tiện ích mở rộng biệt lập của Harbor.",
+  "Bring trusted source packages aboard through Havoc Cine’s isolated extension worker.":
+    "Thêm các gói nguồn đáng tin cậy thông qua trình xử lý tiện ích mở rộng biệt lập của Havoc Cine.",
   "Saved locally; AniList sync is pending": "Đã lưu cục bộ; đang chờ đồng bộ AniList",
   "{format} added to Downloads": "Đã thêm {format} vào Tải xuống",
   "This eBook could not be exported": "Không thể xuất eBook này",
@@ -697,7 +697,7 @@ const sourceWiring: Record<string, string> = {
   "Auto-download": "Tự động tải xuống",
   "Episodes that air after you add a series grab themselves":
     "Các tập phát sóng sau khi bạn thêm phim bộ sẽ tự động được tải xuống",
-  "Add a series above and Harbor will grab each new episode as it airs, on your terms.":
+  "Add a series above and Havoc Cine will grab each new episode as it airs, on your terms.":
     "Thêm phim bộ ở trên và HAVOC CINE sẽ tải từng tập mới ngay khi phát sóng theo tùy chọn của bạn.",
   "Checking...": "Đang kiểm tra...",
   "Check now": "Kiểm tra ngay",
@@ -730,8 +730,8 @@ const sourceWiring: Record<string, string> = {
   "Save failed for an unknown reason.": "Lưu không thành công vì lý do không xác định.",
   "My layout": "Bố cục của tôi",
   "Not valid JSON. The file may be corrupted.": "JSON không hợp lệ. Tệp có thể đã bị hỏng.",
-  "File is not a Harbor layout profile.": "Tệp này không phải là hồ sơ bố cục Harbor.",
-  "Unsupported profile version ({version}). Update Harbor or use an older profile.":
+  "File is not a Havoc Cine layout profile.": "Tệp này không phải là hồ sơ bố cục Havoc Cine.",
+  "Unsupported profile version ({version}). Update Havoc Cine or use an older profile.":
     "Phiên bản hồ sơ ({version}) không được hỗ trợ. Hãy cập nhật HAVOC CINE hoặc dùng hồ sơ phiên bản cũ hơn.",
   "Profile file has no chrome config.": "Tệp hồ sơ không có cấu hình chrome.",
   "Your theme": "Giao diện của bạn",
@@ -741,11 +741,11 @@ const sourceWiring: Record<string, string> = {
   "New badge unlocked": "Đã mở khóa huy hiệu mới",
   "Congrats! Tap to view your badges.": "Chúc mừng! Nhấn để xem huy hiệu của bạn.",
   "{staff} requested your diagnostics": "{staff} đã yêu cầu dữ liệu chẩn đoán của bạn",
-  "Harbor Staff": "Nhân viên HAVOC CINE",
+  "Havoc Cine Staff": "Nhân viên HAVOC CINE",
   "New profile comment": "Bình luận hồ sơ mới",
   "Mute / Unmute": "Tắt tiếng / Bật tiếng",
   "The eBook download was canceled.": "Đã hủy tải eBook xuống.",
-  "Harbor eBook": "eBook HAVOC CINE",
+  "Havoc Cine eBook": "eBook HAVOC CINE",
   "This eBook is not connected to an installed source.":
     "eBook này không được liên kết với nguồn đã cài đặt.",
   "Loading chapter list…": "Đang tải danh sách chương…",
@@ -767,8 +767,8 @@ const sourceWiring: Record<string, string> = {
   "Hide episode": "Ẩn tập",
   "Loading {hostname}": "Đang tải {hostname}",
   "Still loading?": "Vẫn đang tải?",
-  "This site may not support Harbor's temporary viewer. Retry the original link or open it in your browser.":
-    "Trang web này có thể không hỗ trợ trình xem tạm thời của Harbor. Hãy thử lại liên kết gốc hoặc mở trong trình duyệt.",
+  "This site may not support Havoc Cine's temporary viewer. Retry the original link or open it in your browser.":
+    "Trang web này có thể không hỗ trợ trình xem tạm thời của Havoc Cine. Hãy thử lại liên kết gốc hoặc mở trong trình duyệt.",
   "External site: {hostname}": "Trang ngoài: {hostname}",
   "External | {hostname}": "Bên ngoài | {hostname}",
   "Reload original link": "Tải lại liên kết gốc",
@@ -784,7 +784,7 @@ const sourceWiring: Record<string, string> = {
     "Quyền truy cập bảng nhớ tạm đã bị chặn. Hãy dán liên kết theo cách thủ công.",
   "Setup · {title}": "Thiết lập · {title}",
   "Loading {title}": "Đang tải {title}",
-  "{title} won't load inside Harbor.": "Không thể tải {title} trong Harbor.",
+  "{title} won't load inside Havoc Cine.": "Không thể tải {title} trong Havoc Cine.",
   "Open it in a regular browser, set it up there, then come back and paste the install link below.":
     "Hãy mở trong trình duyệt thông thường, thiết lập tại đó, rồi quay lại và dán liên kết cài đặt bên dưới.",
   "Configure the addon above, then copy its manifest URL and paste it here. The web app can't catch the Install button automatically the way the desktop app does.":
@@ -886,8 +886,8 @@ const sourceWiring: Record<string, string> = {
   "Award pack": "Gói giải thưởng",
   "Reskin the quality chips (4K, HDR, Dolby Vision, Atmos and more) that ride each stream in the play picker. Click any slot to drop in your own PNG or animated GIF, or import a whole set at once. You do not have to fill every slot.":
     "Thay đổi giao diện các nhãn chất lượng (4K, HDR, Dolby Vision, Atmos và nhiều loại khác) đi kèm từng luồng phát trong trình chọn nguồn phát. Nhấp vào ô bất kỳ để thêm PNG hoặc GIF động của riêng bạn, hoặc nhập cả bộ cùng lúc. Bạn không cần điền mọi ô.",
-  "Reskin the award trophies shown across Harbor. Click any award to add a PNG or animated GIF, add your own custom award types, or import a whole set at once.":
-    "Thay đổi giao diện các cúp giải thưởng hiển thị trên Harbor. Nhấp vào giải thưởng bất kỳ để thêm PNG hoặc GIF động, thêm loại giải thưởng tùy chỉnh của riêng bạn hoặc nhập cả bộ cùng lúc.",
+  "Reskin the award trophies shown across Havoc Cine. Click any award to add a PNG or animated GIF, add your own custom award types, or import a whole set at once.":
+    "Thay đổi giao diện các cúp giải thưởng hiển thị trên Havoc Cine. Nhấp vào giải thưởng bất kỳ để thêm PNG hoặc GIF động, thêm loại giải thưởng tùy chỉnh của riêng bạn hoặc nhập cả bộ cùng lúc.",
   "Import a set": "Nhập một bộ",
   "Drop many images, GIFs, or a .zip at once. Name each file after its slot ({example}) and we match them. Any size is fine, we resize big images and keep animated GIFs light.":
     "Thả nhiều hình ảnh, GIF hoặc một tệp .zip cùng lúc. Đặt tên từng tệp theo ô tương ứng ({example}) để chúng tôi tự ghép. Kích thước nào cũng được, chúng tôi sẽ thu nhỏ hình ảnh lớn và tối ưu GIF động.",
@@ -916,10 +916,10 @@ const sourceWiring: Record<string, string> = {
   "That is the whole trick. A file called {example} drops straight into the matching slot. The name before .png is all that matters, capitals and spaces are ignored.":
     "Chỉ cần vậy thôi. Tệp có tên {example} sẽ được đưa thẳng vào ô tương ứng. Chỉ phần tên trước .png là quan trọng, không phân biệt chữ hoa hay khoảng trắng.",
   "Any size works, we optimize it": "Kích thước nào cũng được, chúng tôi sẽ tối ưu hóa",
-  "Drop in art at any resolution. Harbor resizes and compresses anything oversized for you, so nothing gets skipped for being too big. Square PNGs with a transparent background look best.":
+  "Drop in art at any resolution. Havoc Cine resizes and compresses anything oversized for you, so nothing gets skipped for being too big. Square PNGs with a transparent background look best.":
     "Thêm hình ở bất kỳ độ phân giải nào. HAVOC CINE sẽ đổi kích thước và nén mọi hình quá lớn, nên không có hình nào bị bỏ qua vì kích thước. PNG vuông có nền trong suốt sẽ đẹp nhất.",
   "Animated GIFs are welcome": "Hỗ trợ GIF động",
-  "Want a badge that moves? Drop in a GIF up to 8 MB. Harbor shrinks it down and converts it to a lightweight animated format so it stays crisp and loads fast. Keep it small and looping.":
+  "Want a badge that moves? Drop in a GIF up to 8 MB. Havoc Cine shrinks it down and converts it to a lightweight animated format so it stays crisp and loads fast. Keep it small and looping.":
     "Muốn huy hiệu chuyển động? Hãy thêm GIF tối đa 8 MB. HAVOC CINE sẽ thu nhỏ và chuyển đổi sang định dạng động nhẹ để hình ảnh luôn sắc nét và tải nhanh. Nên dùng GIF nhỏ và lặp liên tục.",
   "Three ways to add art": "Ba cách để thêm hình",
   "Click any single slot to pick one file, select many PNGs at once, or drop a whole .zip of them. Named files land in their slots automatically, the rest you can place by hand.":
@@ -966,7 +966,7 @@ const sourceWiring: Record<string, string> = {
   "Syncs to your {services}": "Đồng bộ với {services} của bạn",
   "Play trailer": "Phát trailer",
   "Open on computer": "Mở trên máy tính",
-  "Send this title to your Harbor app": "Gửi phim này đến ứng dụng HAVOC CINE của bạn",
+  "Send this title to your Havoc Cine app": "Gửi phim này đến ứng dụng HAVOC CINE của bạn",
   "Saved to your favorites": "Đã lưu vào mục yêu thích",
   "Save to your favorites": "Lưu vào mục yêu thích",
   "Add to your watchlist": "Thêm vào danh sách xem",
@@ -1011,7 +1011,7 @@ const sourceWiring: Record<string, string> = {
   "Preparing book…": "Đang chuẩn bị sách…",
   "{title} cover": "Bìa {title}",
   "{title} internal cover": "Bìa trong của {title}",
-  "Harbor Reader": "Trình đọc HAVOC CINE",
+  "Havoc Cine Reader": "Trình đọc HAVOC CINE",
   "Bookmark current passage": "Đánh dấu đoạn hiện tại",
   "Show translation": "Hiện bản dịch",
   "Show original language": "Hiện ngôn ngữ gốc",

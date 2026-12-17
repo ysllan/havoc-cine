@@ -175,7 +175,7 @@ mod tests {
     }
 
     fn temporary_root(name: &str) -> PathBuf {
-        let root = std::env::temp_dir().join(format!("harbor-local-scan-{name}"));
+        let root = std::env::temp_dir().join(format!("havoc-local-scan-{name}"));
         let _ = std::fs::remove_dir_all(&root);
         std::fs::create_dir_all(&root).expect("create root");
         root

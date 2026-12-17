@@ -33,7 +33,7 @@ fn filename_valid(value: &str) -> bool {
     let stem = value.split('.').next().unwrap_or("").to_ascii_lowercase();
     !value.is_empty() && value.encode_utf16().count() <= 255 && value.len() <= 255
         && !value.chars().any(|ch| ch.is_control() || "<>:\"/\\|?*".contains(ch))
-        && value.trim() == value && !value.ends_with('.') && !value.starts_with(".harbor-")
+        && value.trim() == value && !value.ends_with('.') && !value.starts_with(".havoc-")
         && !matches!(stem.as_str(), "con" | "prn" | "aux" | "nul")
         && !(stem.len() == 4 && (stem.starts_with("com") || stem.starts_with("lpt"))
             && matches!(stem.as_bytes()[3], b'1'..=b'9'))

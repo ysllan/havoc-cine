@@ -150,7 +150,7 @@ test("a TV show TMDB ID must not be treated as a movie", async () => {
   }
 });
 
-test("nonprimary Harbor profiles never upload another profile's history", async () => {
+test("nonprimary Havoc Cine profiles never upload another profile's history", async () => {
   const h = harness();
   try {
     h.setPrimary(false);
@@ -170,7 +170,7 @@ test("offline queue persists and retries without losing the viewing time", async
     h.sync.enqueueRefractWatch(episodeEvent());
     await tick();
     assert.equal(h.sync.refractStatus().pending, 1);
-    const raw = JSON.parse(h.db.get("harbor.refract.sync.v1"));
+    const raw = JSON.parse(h.db.get("havoc.refract.sync.v1"));
     assert.equal(raw.pending[0].watchedAt, Date.parse("2026-11-12T21:15:00Z"));
     h.setOffline(false);
     h.sync.retryRefractSync();
@@ -266,7 +266,7 @@ test("an in-flight lookup for the previous Refract account cannot write to its r
 test("a bulk history action exceeding remaining capacity is rejected without partial writes", async () => {
   const h = harness();
   try {
-    const storeKey = "harbor.refract.sync.v1";
+    const storeKey = "havoc.refract.sync.v1";
     const now = Date.now();
     const pending = Array.from({ length: 2499 }, (_, i) => ({
       id: `existing-${i}`,
@@ -355,7 +355,7 @@ test("a same-key queue reset ignores late write completion without suppressing a
     h.sync.resetRefractSync();
     finish();
     await tick();
-    const stored = JSON.parse(h.db.get("harbor.refract.sync.v1"));
+    const stored = JSON.parse(h.db.get("havoc.refract.sync.v1"));
     assert.equal(stored.synced, 0);
     assert.deepEqual(stored.recent, {});
     assert.equal(stored.pending.length, 0);
@@ -413,7 +413,7 @@ test("account replacement during an in-flight write cannot mark the new queue as
 test("queue-full warning returns after a failed attempt is successfully retried", async () => {
   const h = harness();
   try {
-    const storeKey = "harbor.refract.sync.v1";
+    const storeKey = "havoc.refract.sync.v1";
     const now = Date.now();
     const pending = Array.from({ length: 2499 }, (_, i) => ({
       id: `existing-${i}`,
@@ -493,13 +493,13 @@ test("HTTP 409 remains retryable while 404 and 422 are terminal", async () => {
       assert.equal(h.sync.refractStatus().pending, status === 409 ? 1 : 0);
       assert.equal(h.sync.refractStatus().failed, status === 409 ? 0 : 1);
       if (status === 409) {
-        const storeKey = "harbor.refract.sync.v1";
+        const storeKey = "havoc.refract.sync.v1";
         const stored = JSON.parse(h.db.get(storeKey));
         stored.pending[0].nextAt = 0;
         h.db.set(storeKey, JSON.stringify(stored));
       }
       if (status === 409) {
-        const storeKey = "harbor.refract.sync.v1";
+        const storeKey = "havoc.refract.sync.v1";
         const stored = JSON.parse(h.db.get(storeKey));
         stored.pending[0].nextAt = 0;
         h.db.set(storeKey, JSON.stringify(stored));

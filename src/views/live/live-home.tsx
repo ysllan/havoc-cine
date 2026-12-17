@@ -69,7 +69,7 @@ export function LiveHome({
 
   const [sportsLeague, setSportsLeague] = useState<string>(() => {
     try {
-      return localStorage.getItem("harbor.sports.league") || "all";
+      return localStorage.getItem("havoc.sports.league") || "all";
     } catch {
       return "all";
     }
@@ -77,7 +77,7 @@ export function LiveHome({
   const pickLeague = (k: string) => {
     setSportsLeague(k);
     try {
-      localStorage.setItem("harbor.sports.league", k);
+      localStorage.setItem("havoc.sports.league", k);
     } catch {}
   };
   const sportsLeagues = useMemo(

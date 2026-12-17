@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 
 export type MobileRemoteStyle = "minimal" | "dpad";
 
-const KEY = "harbor.mobile.remotestyle";
+const KEY = "havoc.mobile.remotestyle";
 const subs = new Set<() => void>();
 
 function read(): MobileRemoteStyle {

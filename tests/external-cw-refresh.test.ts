@@ -75,7 +75,7 @@ function fixture() {
     },
     "@/lib/stremio": { episodeFromVideoId: () => null },
     "@/lib/tracker-progress-events": {
-      TRACKER_PROGRESS_EVENT: "harbor:tracker-progress-updated",
+      TRACKER_PROGRESS_EVENT: "havoc:tracker-progress-updated",
       notifyTrackerProgress: () => {},
     },
     "@/lib/anime-detect": {
@@ -219,7 +219,7 @@ test("a tracker completion event forces an external CW refresh", async () => {
   await h.api.refreshExternalCw(true);
   const before = simklCalls;
 
-  h.listeners["harbor:tracker-progress-updated"]?.();
+  h.listeners["havoc:tracker-progress-updated"]?.();
   await settle();
   await settle();
 
@@ -526,11 +526,11 @@ test("switching Nuvio accounts on the same slot discards an in-flight response",
   h.api.setExternalCwSources({ simkl: false, trakt: false, publicmetadb: false, nuvio: true });
   assert.equal(h.nuvio.fetches, 1);
   // Establish account A as the last observed session while its fetch is running.
-  h.listeners["harbor:nuvio-state-changed"]();
+  h.listeners["havoc:nuvio-state-changed"]();
   assert.equal(h.nuvio.fetches, 1);
 
   h.nuvio.accountId = "account-b";
-  h.listeners["harbor:nuvio-state-changed"]();
+  h.listeners["havoc:nuvio-state-changed"]();
   assert.deepEqual(h.api.listExternalCw(), []);
   pending[0]([{ ...item("simkl", "old-account"), external: "nuvio" }]);
   await settle();
@@ -563,7 +563,7 @@ test("switching Nuvio accounts clears visible cards even when the replacement is
   h.api.setExternalCwSources({ simkl: false, trakt: false, publicmetadb: false, nuvio: true });
   await settle();
   await settle();
-  h.listeners["harbor:nuvio-state-changed"]();
+  h.listeners["havoc:nuvio-state-changed"]();
   await settle();
   await settle();
   assert.deepEqual(
@@ -575,7 +575,7 @@ test("switching Nuvio accounts clears visible cards even when the replacement is
   h.nuvio.fetch = async () => {
     throw new Error("account B is offline");
   };
-  h.listeners["harbor:nuvio-state-changed"]();
+  h.listeners["havoc:nuvio-state-changed"]();
   assert.deepEqual(h.api.listExternalCw(), [], "old account cards must disappear synchronously");
   await settle();
   await settle();
@@ -601,7 +601,7 @@ test("a profile-change event does not restore previous Nuvio account's slot cach
   h.nuvio.fetch = async () => {
     throw new Error("account B is offline");
   };
-  h.listeners["harbor:active-profile-changed"]();
+  h.listeners["havoc:active-profile-changed"]();
   assert.deepEqual(h.api.getCachedNuvioItemsForSlot(1), []);
   assert.deepEqual(h.api.listExternalCw(), []);
   await settle();

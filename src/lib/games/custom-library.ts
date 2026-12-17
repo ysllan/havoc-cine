@@ -92,7 +92,7 @@ export function matchingCustomGames(games: CustomGame[], game: GameSummary) {
   );
 }
 export const customLibraryKey = (profile: string) =>
-  `harbor.games.custom.v1:${encodeURIComponent(profile)}`;
+  `havoc.games.custom.v1:${encodeURIComponent(profile)}`;
 const uuid = (value: unknown): value is string =>
   typeof value === "string" && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(value);
 const path = (value: unknown): value is string =>

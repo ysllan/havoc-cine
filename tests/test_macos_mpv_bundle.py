@@ -37,7 +37,7 @@ def write_binary(path, **values):
 
 class MacMpvBundleTests(unittest.TestCase):
     def setUp(self):
-        self.base = Path(os.environ.get("HARBOR_TEST_TMPDIR", tempfile.gettempdir())).resolve()
+        self.base = Path(os.environ.get("HAVOC_TEST_TMPDIR", tempfile.gettempdir())).resolve()
         self.temp = tempfile.TemporaryDirectory(prefix="macos-mpv-", dir=self.base)
         self.root = Path(self.temp.name).resolve()
         self.assertTrue(self.root.is_relative_to(self.base))
@@ -119,10 +119,10 @@ class MacMpvBundleTests(unittest.TestCase):
 
     def app(self):
         staged = self.prepare()
-        app = self.root / "Harbor.app"
+        app = self.root / "Havoc Cine.app"
         frameworks = app / "Contents/Frameworks"
         shutil.copytree(self.frameworks, frameworks)
-        executable = write_binary(app / "Contents/MacOS/harbor", loads=["@rpath/libmpv.2.dylib"],
+        executable = write_binary(app / "Contents/MacOS/havoc", loads=["@rpath/libmpv.2.dylib"],
                                   rpaths=["@executable_path/../Frameworks"])
         mpv = executable.parent / "mpv"
         shutil.copy2(staged, mpv)
@@ -210,9 +210,9 @@ class MacMpvBundleTests(unittest.TestCase):
 
     def test_finalized_bundle_keeps_the_cli_minimum_os(self):
         staged = self.prepare()
-        executable = write_binary(self.root / "release/harbor", loads=[str(self.library)])
+        executable = write_binary(self.root / "release/havoc", loads=[str(self.library)])
         with patch.object(bundle.sys, "platform", "darwin"), patch.object(bundle, "release_binary", return_value=executable), \
-             patch.dict(os.environ, {"HARBOR_MACOS_FRAMEWORKS_DIR": str(self.frameworks)}):
+             patch.dict(os.environ, {"HAVOC_MACOS_FRAMEWORKS_DIR": str(self.frameworks)}):
             bundle.finalize(argparse.Namespace(target=TRIPLE))
         self.assertEqual(read_binary(staged)["minos"], "14.0")
         self.assertEqual(read_binary(executable)["loads"], ["@rpath/libmpv.2.dylib"])
@@ -257,18 +257,18 @@ class MacMpvBundleTests(unittest.TestCase):
                     bundle.verify_app(argparse.Namespace(app=app, target=TRIPLE))
 
     def test_release_selection_never_uses_another_target(self):
-        other = write_binary(self.root / "src-tauri/target/x86_64-apple-darwin/release/harbor")
+        other = write_binary(self.root / "src-tauri/target/x86_64-apple-darwin/release/havoc")
         with patch.dict(os.environ, {"CARGO_TARGET_DIR": str(self.root / "src-tauri/target")}):
             with self.assertRaisesRegex(RuntimeError, "Could not locate"):
                 bundle.release_binary(self.root, TRIPLE)
-            native = write_binary(self.root / "src-tauri/target/release/harbor")
+            native = write_binary(self.root / "src-tauri/target/release/havoc")
             self.assertEqual(bundle.release_binary(self.root, TRIPLE), native)
-            target = write_binary(self.root / f"src-tauri/target/{TRIPLE}/release/harbor")
+            target = write_binary(self.root / f"src-tauri/target/{TRIPLE}/release/havoc")
             self.assertEqual(bundle.release_binary(self.root, TRIPLE), target)
 
     def test_verification_rejects_wrong_architecture_in_final_app(self):
         app, _ = self.app()
-        binary = app / "Contents/MacOS/harbor"
+        binary = app / "Contents/MacOS/havoc"
         write_binary(binary, **{**read_binary(binary), "arch": "x86_64"})
         with self.assertRaises(subprocess.CalledProcessError):
             bundle.verify_app(argparse.Namespace(app=app, target=TRIPLE))
@@ -281,7 +281,7 @@ class MacMpvBundleTests(unittest.TestCase):
 
     def test_relative_dependencies_must_exist_inside_frameworks(self):
         app, _ = self.app()
-        executable = app / "Contents/MacOS/harbor"
+        executable = app / "Contents/MacOS/havoc"
         frameworks = app / "Contents/Frameworks"
         for load, error in (("@loader_path/../Frameworks/missing.dylib", "unbundled"),
                             ("@rpath/subdir/libmpv.2.dylib", "unbundled"),

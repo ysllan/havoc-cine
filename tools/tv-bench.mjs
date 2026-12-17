@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Harbor television benchmark.
+ * Havoc Cine television benchmark.
  *
  * Drives the running Android build over the Chrome DevTools Protocol and prints
  * the numbers that decide whether Big Picture feels fast: how long a cold start
@@ -22,7 +22,7 @@ import http from "node:http";
 import net from "node:net";
 import crypto from "node:crypto";
 
-const PKG = "app.harbor";
+const PKG = "gg.havoc.cine";
 const ACTIVITY = `${PKG}/.MainActivity`;
 const PORT = 9333;
 const JSON_OUT = process.argv.includes("--json");
@@ -40,7 +40,7 @@ function pct(xs, p) {
 
 function forward() {
   const pid = adb("shell", "pidof", PKG).trim();
-  if (!pid) throw new Error("Harbor is not running");
+  if (!pid) throw new Error("Havoc Cine is not running");
   try {
     adb("forward", "--remove-all");
   } catch {}

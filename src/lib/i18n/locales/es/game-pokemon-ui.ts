@@ -30,7 +30,7 @@ export default {
   "games.pokemon.saveStep1": "Abre el juego y elige Guardar en su menú.",
   "games.pokemon.saveStep2":
     "Cierra el juego y busca o exporta el guardado de batería (.sav, .srm o .dsv).",
-  "games.pokemon.saveStep3": "Elige Abrir partida arriba para editarla en Harbor.",
+  "games.pokemon.saveStep3": "Elige Abrir partida arriba para editarla en Havoc Cine.",
   "games.pokemon.findSave": "¿Dónde está mi partida?",
   "games.pokemon.saveLocations":
     "Busca junto a la ROM o en la carpeta de guardados del emulador. Si solo tienes un estado guardado, cárgalo en el emulador y luego guarda desde el menú del juego.",

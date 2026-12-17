@@ -30,9 +30,9 @@ export function BootRecovery({
     <div className="flex min-h-screen items-center justify-center bg-[#070709] px-6 text-[#f4f4f6]">
       <div
         role="alert"
-        className="w-full max-w-md rounded-2xl border border-white/10 bg-[#0f1014] p-6 shadow-[0_32px_80px_-20px_rgba(0,0,0,0.85),0_0_40px_-22px_rgba(225,29,46,0.28)]"
+        className="w-full max-w-md rounded-2xl border border-white/10 bg-[#0f1014] p-6 shadow-[0_32px_80px_-20px_rgba(0,0,0,0.85),0_0_40px_-22px_rgba(0,255,135,0.28)]"
       >
-        <div className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#e11d2e]">
+        <div className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#00ff87]">
           HAVOC CINE
         </div>
         <h1 className="text-lg font-semibold">HAVOC CINE could not finish starting</h1>
@@ -42,7 +42,7 @@ export function BootRecovery({
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="mt-5 rounded-lg bg-[#e11d2e] px-4 py-2 text-sm font-semibold text-white transition-all hover:brightness-110"
+          className="mt-5 rounded-lg bg-[#00ff87] px-4 py-2 text-sm font-semibold text-white transition-all hover:brightness-110"
         >
           Retry
         </button>

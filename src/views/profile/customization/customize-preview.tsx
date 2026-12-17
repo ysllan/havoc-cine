@@ -41,7 +41,7 @@ export function CustomizePreview({
   const ownerAvatar = isNuvio
     ? activeProfile?.avatar || undefined
     : activeProfile?.avatar ||
-      settings.harborAvatar ||
+      settings.havocAvatar ||
       user?.avatar ||
       currentAuthor()?.avatar ||
       undefined;

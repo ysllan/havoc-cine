@@ -170,7 +170,7 @@ function BpAmbientLayersBody(v: BpAmbientView) {
   // hero pair has a number: they fire on a band crossing, not on a press.
   // The cost is graphics memory: two 1459x1080 layers is about 12MB
   // against an 18MB steady state, so read GL mtrack out of
-  // `dumpsys meminfo app.harbor` after touching this, not just framestats.
+  // `dumpsys meminfo gg.havoc.cine` after touching this, not just framestats.
   // TV only. Desktop composites these fine and was never measured here.
   const xfadeLayer = isAndroidTv() ? "opacity" : undefined;
 

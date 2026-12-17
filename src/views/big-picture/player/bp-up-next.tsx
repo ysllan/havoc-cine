@@ -26,7 +26,7 @@ const STILL_BOX: BpArtBox = { min: 148, vw: 15, max: 300 };
 // One emitter, imported by every surface that needs it. There were briefly two
 // hand-copied ones and the reason they had to stay byte-identical is that the
 // id is the only guard against a second sheet. Import, never re-copy.
-const STYLE_ID = "harbor-bp-player-surface-tokens";
+const STYLE_ID = "havoc-bp-player-surface-tokens";
 
 const ACTION =
   "inline-flex h-[clamp(48px,5.6vh,68px)] shrink-0 items-center gap-[clamp(7px,0.7vw,13px)] rounded-[var(--bp-r-xs)] px-[clamp(16px,1.5vw,30px)] text-[clamp(14px,1.95vh,23px)] font-bold";
@@ -275,7 +275,7 @@ function CountdownRing({
           strokeWidth="3.5"
         />
         {/* stroke-dashoffset, not a conic-gradient. Gradient interpolation is
-            still uneven across the WebViews Harbor ships on, and a countdown
+            still uneven across the WebViews Havoc Cine ships on, and a countdown
             that steps in whole seconds on one platform reads as a stutter. */}
         <circle
           cx="22"

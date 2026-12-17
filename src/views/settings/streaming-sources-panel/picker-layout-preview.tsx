@@ -24,7 +24,7 @@ export function PickerLayoutPreview({ layout }: { layout: Settings["pickerLayout
   const modernState = useModernPickerState();
   const sampleStreams: ScoredStream[] = QUALITIES.map((quality, index) => ({
     ...parseStream({
-      addonId: "harbor-settings-preview",
+      addonId: "havoc-settings-preview",
       addonName: "",
       name: sample.name,
       title: `${sample.name.replace(/\s+/g, ".")}.${sample.releaseInfo || ""}.${quality}.WEB-DL.AVC.mp4`,
@@ -100,7 +100,7 @@ export function PickerLayoutPreview({ layout }: { layout: Settings["pickerLayout
                 addons={null}
                 getAddonLogo={() => null}
                 pipelineDone
-                orderName="harbor"
+                orderName="havoc"
                 isAnime={false}
                 onPlay={NOOP}
                 onCache={NOOP}

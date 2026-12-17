@@ -1,6 +1,6 @@
 export type HeroArtPayload = { v?: number; art: Record<string, unknown> };
 
-const DB_NAME = "harbor-hero-art";
+const DB_NAME = "havoc-hero-art";
 const STORE = "payload";
 const KEY = "anime-hero-art";
 const DB_VERSION = 1;

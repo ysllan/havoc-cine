@@ -103,7 +103,7 @@ impl HlsState {
     /// Starts converting `job` into an HLS event playlist and returns the session id.
     pub async fn register_job(&self, job: CastJob) -> Result<String, String> {
         let id = Uuid::new_v4().to_string();
-        let temp_dir = std::env::temp_dir().join(format!("harbor-hls-{}", id));
+        let temp_dir = std::env::temp_dir().join(format!("havoc-hls-{}", id));
         std::fs::create_dir_all(&temp_dir).map_err(|e| format!("mkdir: {}", e))?;
         let child = match spawn_continuous_ffmpeg(&job, &temp_dir).await {
             Ok(child) => child,
@@ -871,7 +871,7 @@ mod live_hls_tests {
     #[ignore]
     async fn live_hls_serves_what_it_announces() {
         let ffmpeg = crate::transcode::locate_ffmpeg().expect("ffmpeg");
-        let dir = std::env::temp_dir().join(format!("harbor-live-hls-{}", Uuid::new_v4()));
+        let dir = std::env::temp_dir().join(format!("havoc-live-hls-{}", Uuid::new_v4()));
         std::fs::create_dir_all(&dir).unwrap();
         let tone = ["-f", "lavfi", "-i", "sine=f=440:d=85"];
         // Constrained Baseline in MPEG-TS, a keyframe every 40 s (segments longer than 30 s).
@@ -1049,7 +1049,7 @@ mod tests {
 
     #[tokio::test]
     async fn segments_stream_from_disk_whole_or_by_range() {
-        let dir = std::env::temp_dir().join(format!("harbor-hls-range-{}", Uuid::new_v4()));
+        let dir = std::env::temp_dir().join(format!("havoc-hls-range-{}", Uuid::new_v4()));
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("seg00003.ts");
         let mut data = vec![0x47u8; 4096];
@@ -1221,7 +1221,7 @@ mod tests {
     async fn a_session_kept_alive_is_not_evicted_as_idle() {
         let state = HlsState::new();
         let id = Uuid::new_v4().to_string();
-        let temp_dir = std::env::temp_dir().join(format!("harbor-hls-test-{id}"));
+        let temp_dir = std::env::temp_dir().join(format!("havoc-hls-test-{id}"));
         std::fs::create_dir_all(&temp_dir).expect("create test HLS directory");
         let s = session(temp_dir.clone());
         state.sessions.write().await.insert(id.clone(), s.clone());
@@ -1253,7 +1253,7 @@ mod tests {
     async fn stop_session_removes_the_session_and_its_temp_dir() {
         let state = HlsState::new();
         let id = Uuid::new_v4().to_string();
-        let temp_dir = std::env::temp_dir().join(format!("harbor-hls-test-{id}"));
+        let temp_dir = std::env::temp_dir().join(format!("havoc-hls-test-{id}"));
         std::fs::create_dir_all(&temp_dir).expect("create test HLS directory");
         std::fs::write(temp_dir.join("segment.ts"), b"segment").expect("write test segment");
         state.sessions.write().await.insert(id.clone(), session(temp_dir.clone()));
@@ -1269,7 +1269,7 @@ mod tests {
         let mut temp_dirs = Vec::new();
         for _ in 0..2 {
             let id = Uuid::new_v4().to_string();
-            let temp_dir = std::env::temp_dir().join(format!("harbor-hls-test-{id}"));
+            let temp_dir = std::env::temp_dir().join(format!("havoc-hls-test-{id}"));
             std::fs::create_dir_all(&temp_dir).expect("create test HLS directory");
             state.sessions.write().await.insert(id, session(temp_dir.clone()));
             temp_dirs.push(temp_dir);

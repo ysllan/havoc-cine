@@ -54,7 +54,7 @@ function FavCell({
         ref={ref}
         className="relative aspect-[2/3] w-full overflow-hidden rounded-xl bg-elevated/60"
       >
-        {!loaded && <span aria-hidden className="harbor-shimmer absolute inset-0" />}
+        {!loaded && <span aria-hidden className="havoc-shimmer absolute inset-0" />}
         {near && src && (
           <img
             src={src}

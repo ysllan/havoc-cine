@@ -41,7 +41,7 @@
   margin-right: calc(var(--hb-track) * -1);
 }
 .btn-a .hb-pill::before {
-  content: "Launch Harbor" / "";
+  content: "Launch Havoc Cine" / "";
   grid-area: label;
   height: 0;
   visibility: hidden;
@@ -179,7 +179,7 @@ html:not([data-input-modality="pointer"]) .btn-a .hb-pill-ghost:focus-visible {
   margin-right: calc(var(--hb-track) * -1);
 }
 .btn-b .hb-pill::before {
-  content: "Launch Harbor" / "";
+  content: "Launch Havoc Cine" / "";
   grid-area: label;
   height: 0;
   visibility: hidden;
@@ -305,7 +305,7 @@ html:not([data-input-modality="pointer"]) .btn-b .hb-pill-ghost:focus-visible {
   margin-right: calc(var(--hb-track) * -1);
 }
 .btn-c .hb-pill::before {
-  content: "Launch Harbor" / "";
+  content: "Launch Havoc Cine" / "";
   grid-area: label;
   height: 0;
   visibility: hidden;

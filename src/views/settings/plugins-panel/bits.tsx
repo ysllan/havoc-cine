@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { useKnobAnim } from "@/lib/knob-anim";
 
 export const BARE_ICON =
-  "harbor-press-pop grid h-11 w-11 shrink-0 place-items-center rounded-[8px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-default disabled:opacity-45";
+  "havoc-press-pop grid h-11 w-11 shrink-0 place-items-center rounded-[8px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-default disabled:opacity-45";
 
 export function Chip({ accent, children }: { accent?: boolean; children: ReactNode }) {
   return (

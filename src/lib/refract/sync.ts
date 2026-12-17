@@ -37,8 +37,8 @@ type Store = {
   message: string;
 };
 
-const STORE_KEY = "harbor.refract.sync.v1";
-const EVENT = "harbor:refract-sync-changed";
+const STORE_KEY = "havoc.refract.sync.v1";
+const EVENT = "havoc:refract-sync-changed";
 const DEDUP_MS = 15 * 60 * 1000;
 const MAX_PENDING = 2500;
 const QUEUE_FULL = "Refract queue full; unable to save another watch";
@@ -128,7 +128,7 @@ function appendBatch(s: Store, jobs: Job[]): void {
   s.pending.push(...fresh);
 }
 export function enqueueRefractWatch(event: WatchEvent, hint: RefractHint = {}): void {
-  // A single personal key must never accidentally receive another Harbor profile's watches.
+  // A single personal key must never accidentally receive another Havoc Cine profile's watches.
   if (!refractEnabled() || !activeProfileIsPrimary()) return;
   const sourceId = parseRefractHistoryId(
     hint.externalId || "",

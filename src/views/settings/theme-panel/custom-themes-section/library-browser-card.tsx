@@ -47,7 +47,7 @@ export function BrowserCard({
   };
   return (
     <div
-      className={`group/card relative flex flex-col overflow-hidden rounded-md bg-surface transition-colors duration-200 ease-out hover:harbor-float motion-reduce:transform-none motion-reduce:transition-none ${
+      className={`group/card relative flex flex-col overflow-hidden rounded-md bg-surface transition-colors duration-200 ease-out hover:havoc-float motion-reduce:transform-none motion-reduce:transition-none ${
         active ? "ring-2 ring-accent" : ""
       }`}
     >

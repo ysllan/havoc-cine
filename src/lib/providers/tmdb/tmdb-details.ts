@@ -161,7 +161,7 @@ const WRITER_JOBS = new Set([
 ]);
 const PRODUCER_JOBS = new Set(["Producer", "Executive Producer"]);
 
-const FIND_KEY = "harbor.tmdb.find.v1";
+const FIND_KEY = "havoc.tmdb.find.v1";
 const FIND_MAX = 600;
 let findMap: Record<string, string> | null = null;
 let findTimer: ReturnType<typeof setTimeout> | null = null;

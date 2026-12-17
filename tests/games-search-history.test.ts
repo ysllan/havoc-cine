@@ -32,7 +32,7 @@ test("recent search persistence is profile scoped and tolerates unavailable or m
   saveGameSearchHistory("one", [{ query: "Hades", ai: false }]);
   assert.equal(readGameSearchHistory("one").length, 1);
   assert.deepEqual(readGameSearchHistory("two"), []);
-  values.set("harbor.games.search-history.v1:two", "not json");
+  values.set("havoc.games.search-history.v1:two", "not json");
   assert.deepEqual(readGameSearchHistory("two"), []);
   Object.defineProperty(globalThis, "localStorage", {
     configurable: true,

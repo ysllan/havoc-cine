@@ -3,7 +3,7 @@ struct Fixture(PathBuf);
 impl Fixture {
     fn new() -> Self {
         let root = PathBuf::from(
-            std::env::var_os("HARBOR_TEST_ROOT")
+            std::env::var_os("HAVOC_TEST_ROOT")
                 .unwrap_or_else(|| std::env::temp_dir().into_os_string()),
         )
         .join(format!("sims-launch-{}", uuid::Uuid::new_v4()));

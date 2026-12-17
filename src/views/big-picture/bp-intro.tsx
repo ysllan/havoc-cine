@@ -161,7 +161,7 @@ function BpIntroMark({ settled }: { settled: boolean }) {
       try {
         const [{ default: lottie }, { default: data }] = await Promise.all([
           import("lottie-web"),
-          import("@/assets/harbor-lottie.json"),
+          import("@/assets/havoc-lottie.json"),
         ]);
         if (dead) return;
         const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;

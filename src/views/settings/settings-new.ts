@@ -24,7 +24,7 @@ const NEW_SETTINGS = new Set([
   "mal:count-rewatches",
 ]);
 
-const LS = "harbor.settingsNew.v1";
+const LS = "havoc.settingsNew.v1";
 
 type SeenStore = { gen: number; sections: string[]; items: string[] };
 

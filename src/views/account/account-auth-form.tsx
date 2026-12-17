@@ -53,7 +53,7 @@ function Shell({
         <div
           className={
             dismissible
-              ? "[&_.hset-section-title]:pe-14 [&_.harbor-settings-section>p]:pe-14"
+              ? "[&_.hset-section-title]:pe-14 [&_.havoc-settings-section>p]:pe-14"
               : undefined
           }
         >
@@ -197,7 +197,7 @@ export function AccountAuthForm({
     );
   }
 
-  const heading = mode === "register" ? t("Create your Harbor account") : t("Sign in to Harbor");
+  const heading = mode === "register" ? t("Create your Havoc Cine account") : t("Sign in to Havoc Cine");
   const subtitle =
     mode === "register"
       ? t("One free account for your handle, themes, and sync.")
@@ -349,7 +349,7 @@ export function AccountAuthForm({
               className={
                 inline
                   ? ROW_ACTION_PRIMARY
-                  : "harbor-press-pop flex min-h-11 items-center justify-center gap-2 rounded-md bg-ink px-4 py-2 text-[15px] font-semibold text-canvas transition-opacity duration-150 hover:opacity-90 disabled:opacity-40"
+                  : "havoc-press-pop flex min-h-11 items-center justify-center gap-2 rounded-md bg-ink px-4 py-2 text-[15px] font-semibold text-canvas transition-opacity duration-150 hover:opacity-90 disabled:opacity-40"
               }
             >
               {busy && <Loader2 size={16} className="animate-spin" />}

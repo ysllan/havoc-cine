@@ -424,7 +424,7 @@ fn migrate_plugin_state(app: &tauri::AppHandle) -> Option<Geometry> {
 fn persist(path: &PathBuf, value: Geometry) {
     let Some(parent) = path.parent() else { return };
     if let Err(err) = std::fs::create_dir_all(parent) {
-        eprintln!("[harbor::window] cannot create window state directory: {err}");
+        eprintln!("[havoc::window] cannot create window state directory: {err}");
         return;
     }
     let temp = path.with_extension("json.tmp");
@@ -433,7 +433,7 @@ fn persist(path: &PathBuf, value: Geometry) {
         Err(_) => return,
     };
     if let Err(err) = std::fs::write(&temp, bytes).and_then(|_| std::fs::rename(&temp, path)) {
-        eprintln!("[harbor::window] cannot persist main-window placement: {err}");
+        eprintln!("[havoc::window] cannot persist main-window placement: {err}");
     }
 }
 

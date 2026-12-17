@@ -151,7 +151,7 @@ export function RegionPicker({
       >
         <FlagChip code={currentCode} size={36} />
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="harbor-settings-label">{t("Region")}</span>
+          <span className="havoc-settings-label">{t("Region")}</span>
           <span className="truncate text-[16.5px] font-medium leading-[24px] text-ink">
             {current ? t(current.label) : value}
           </span>
@@ -171,8 +171,8 @@ export function RegionPicker({
           ref={enterMenu}
           role="listbox"
           onKeyDown={onMenuKeyDown}
-          className="flex max-h-[420px] flex-col overflow-hidden rounded-md bg-surface harbor-float"
-          style={{ animation: "harbor-fade-in 140ms ease-out both" }}
+          className="flex max-h-[420px] flex-col overflow-hidden rounded-md bg-surface havoc-float"
+          style={{ animation: "havoc-fade-in 140ms ease-out both" }}
         >
           <div className="p-2">
             <div className="flex items-center gap-2 rounded-md bg-canvas px-3">

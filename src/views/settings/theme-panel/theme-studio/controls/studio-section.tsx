@@ -33,7 +33,7 @@ export function StudioSection({
           onClick={() => setOpen((o) => !o)}
           className="flex h-11 w-full items-center gap-2 rounded-md text-start outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
-          <span className="harbor-settings-label min-w-0 flex-1 truncate">{title}</span>
+          <span className="havoc-settings-label min-w-0 flex-1 truncate">{title}</span>
           {action}
           <ChevronDown
             size={18}
@@ -49,7 +49,7 @@ export function StudioSection({
   return (
     <section className="pb-6">
       <div className="flex h-11 items-center gap-2">
-        <span className="harbor-settings-label min-w-0 flex-1 truncate">{title}</span>
+        <span className="havoc-settings-label min-w-0 flex-1 truncate">{title}</span>
         {action}
       </div>
       {body}

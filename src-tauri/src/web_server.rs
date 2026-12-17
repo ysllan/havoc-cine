@@ -88,7 +88,7 @@ impl ClientRegistry {
         slot.update_required = true;
         // Pre-scope clients only render the existing pairing alert. Re-scanning
         // the QR opens the current bundle; the pairing token itself is unchanged.
-        slot.tx.send(r#"{"t":"error","code":"unauthorized","message":"Reopen the Harbor remote using the QR code to update the reader controls."}"#.to_string()).is_ok()
+        slot.tx.send(r#"{"t":"error","code":"unauthorized","message":"Reopen the Havoc Cine remote using the QR code to update the reader controls."}"#.to_string()).is_ok()
     }
 
     fn update_required(&self, client_id: u64) -> bool {
@@ -145,7 +145,7 @@ fn serve_bundled_asset(app: &AppHandle, raw_path: &str) -> Response<Body> {
             .status(StatusCode::NOT_FOUND)
             .header(header::CONTENT_TYPE, "text/plain")
             .body(Body::from(
-                "Harbor web assets are not available in this build.",
+                "Havoc Cine web assets are not available in this build.",
             ))
             .unwrap(),
     }
@@ -292,7 +292,7 @@ async fn manga_img_proxy(uri: axum::http::Uri) -> Response<Body> {
     manga_img_response(status, &ctype, bytes)
 }
 
-// The caller needs no pairing key, so it must not make Harbor buffer a body of any size.
+// The caller needs no pairing key, so it must not make Havoc Cine buffer a body of any size.
 async fn read_capped(mut response: reqwest::Response, max: u64) -> Option<Vec<u8>> {
     if response.content_length().is_some_and(|size| size > max) {
         return None;
@@ -422,10 +422,10 @@ async fn serve_http(State(state): State<ServeState>, uri: axum::http::Uri) -> Re
 const TOKEN_FILE: &str = "web-remote-token.txt";
 const TOKEN_HEX_LEN: usize = 64;
 // Broadcast frames a socket without the pairing key may still receive: probes and the TV hand-off.
-const UNAUTHED_OUTBOUND: [&str; 4] = ["hello", "pong", "error", "harborSetup"];
+const UNAUTHED_OUTBOUND: [&str; 4] = ["hello", "pong", "error", "havocSetup"];
 // Frames remote_ws_send may address to one unauthed socket: the broadcast set plus its own acks.
-const UNAUTHED_DIRECT: [&str; 5] = ["hello", "pong", "error", "ack", "harborSetup"];
-const UNAUTHORIZED_FRAME: &str = r#"{"t":"error","code":"unauthorized","message":"Scan the QR code in Harbor again to pair this remote."}"#;
+const UNAUTHED_DIRECT: [&str; 5] = ["hello", "pong", "error", "ack", "havocSetup"];
+const UNAUTHORIZED_FRAME: &str = r#"{"t":"error","code":"unauthorized","message":"Scan the QR code in Havoc Cine again to pair this remote."}"#;
 
 fn token_slot() -> &'static Mutex<Option<String>> {
     static S: OnceLock<Mutex<Option<String>>> = OnceLock::new();
@@ -662,12 +662,12 @@ pub async fn web_serve_start(app: AppHandle) -> Result<u16, String> {
     });
     if is_tauri_dev() {
         eprintln!(
-            "[web-serve] Harbor remote WS on 0.0.0.0:{} (UI proxied from {})",
+            "[web-serve] Havoc Cine remote WS on 0.0.0.0:{} (UI proxied from {})",
             WEB_PORT, DEV_FRONTEND
         );
     } else {
         eprintln!(
-            "[web-serve] Harbor web UI + remote WS listening on 0.0.0.0:{}",
+            "[web-serve] Havoc Cine web UI + remote WS listening on 0.0.0.0:{}",
             WEB_PORT
         );
     }
@@ -880,9 +880,9 @@ mod tests {
     #[test]
     fn unauthed_sockets_get_no_snapshots() {
         assert!(!outbound_allowed_unauthed(r#"{"t":"snapshot","snapshot":{"tmdbKey":"x"}}"#));
-        assert!(outbound_allowed_unauthed(r#"{"t":"hello","proto":1,"server":"harbor-remote"}"#));
+        assert!(outbound_allowed_unauthed(r#"{"t":"hello","proto":1,"server":"havoc-remote"}"#));
         assert!(outbound_allowed_unauthed(r#"{"t":"pong","at":1}"#));
-        assert!(outbound_allowed_unauthed(r#"{"t":"harborSetup","proto":1,"offer":null}"#));
+        assert!(outbound_allowed_unauthed(r#"{"t":"havocSetup","proto":1,"offer":null}"#));
         assert!(!outbound_allowed_unauthed("not json"));
     }
 

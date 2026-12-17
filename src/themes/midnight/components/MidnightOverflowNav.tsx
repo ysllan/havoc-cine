@@ -590,7 +590,7 @@ function MidnightNavItemButton({
           })
         }
         data-midnight-item={entry.item.id}
-        data-harbor-nav={entry.item.id}
+        data-havoc-nav={entry.item.id}
         data-active={active ? "true" : undefined}
         aria-current={active ? "page" : undefined}
         aria-label={entry.label}
@@ -724,7 +724,7 @@ function MidnightMoreMenu({
           role="menu"
           aria-label={t("common.more")}
           data-tauri-drag-region="false"
-          data-harbor-context-layer="true"
+          data-havoc-context-layer="true"
           className="midnight-more-popover absolute start-0 top-[calc(100%+8px)] z-[70] flex min-w-[200px] flex-col overflow-hidden rounded-2xl p-1.5"
         >
           {entries.map((entry) => (
@@ -732,7 +732,7 @@ function MidnightMoreMenu({
               key={entry.item.id}
               type="button"
               role="menuitem"
-              data-harbor-nav={entry.item.id}
+              data-havoc-nav={entry.item.id}
               aria-current={entry.active ? "page" : undefined}
               onClick={() => {
                 onSelect(entry);

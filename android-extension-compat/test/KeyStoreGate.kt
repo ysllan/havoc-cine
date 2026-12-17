@@ -1,11 +1,11 @@
-package harbor.capstan.test
+package havoc.capstan.test
 
 import android.security.keystore.KeyGenParameterSpec
 import com.lagradost.cloudstream3.CloudStreamApp
 import com.lagradost.cloudstream3.json
 import com.lagradost.cloudstream3.utils.DataStore
-import harbor.compat.host.AndroidKeyStoreProvider
-import harbor.compat.host.PlatformHost
+import havoc.compat.host.AndroidKeyStoreProvider
+import havoc.compat.host.PlatformHost
 import java.io.File
 import java.security.KeyPairGenerator
 import java.security.KeyStore

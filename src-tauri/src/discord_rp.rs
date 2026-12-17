@@ -10,10 +10,10 @@ use serde::Deserialize;
 use tauri::{AppHandle, Manager};
 
 const APP_ID: &str = "1510339683215736892";
-/// The Harbor mark is uploaded to the Discord application, so it renders even when no
+/// The Havoc Cine mark is uploaded to the Discord application, so it renders even when no
 /// external artwork is available. It is the large image when nothing else fills that spot,
 /// and the small badge over a real poster otherwise.
-const LOGO_ASSET: &str = "harbor_logo";
+const LOGO_ASSET: &str = "havoc_logo";
 /// Discord rate-limits activity updates; a short gap merges a burst of changes without
 /// making a normal change feel delayed.
 const MIN_SEND_GAP: Duration = Duration::from_millis(400);
@@ -141,7 +141,7 @@ mod asset_validation_tests {
 
     #[test]
     fn long_percent_encoded_album_link_is_omitted() {
-        let long_url = format!("https://harborcommunity.site/?harbor-music=album/{}", "%E3%83%87".repeat(40));
+        let long_url = format!("https://harborcommunity.site/?havoc-music=album/{}", "%E3%83%87".repeat(40));
         assert_eq!(safe_asset_url(Some(long_url)), None);
         assert_eq!(safe_asset_url(Some("https://harborcommunity.site".to_string())), Some("https://harborcommunity.site".to_string()));
     }
@@ -211,7 +211,7 @@ pub fn shutdown(app: &AppHandle) {
 
 pub fn run_loop(app: AppHandle) {
     if APP_ID.starts_with("REPLACE_WITH") {
-        eprintln!("[harbor::discord] APP_ID not configured, rich presence disabled");
+        eprintln!("[havoc::discord] APP_ID not configured, rich presence disabled");
         return;
     }
     let mut client: Option<DiscordIpcClient> = None;
@@ -269,11 +269,11 @@ pub fn run_loop(app: AppHandle) {
                 Some(s) => {
                     assets = assets
                         .small_image(s)
-                        .small_text(desired.small_text.as_deref().unwrap_or("Harbor"));
+                        .small_text(desired.small_text.as_deref().unwrap_or("Havoc Cine"));
                 }
                 // A badge over the logo itself would duplicate the mark.
                 None if desired.large_image.is_some() => {
-                    assets = assets.small_image(LOGO_ASSET).small_text("Harbor");
+                    assets = assets.small_image(LOGO_ASSET).small_text("Havoc Cine");
                 }
                 None => {}
             }

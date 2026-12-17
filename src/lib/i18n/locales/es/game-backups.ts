@@ -16,7 +16,7 @@ export default {
   "games.backups.intro":
     "Guarda un momento al que volver. Elige la carpeta de partidas de este juego y otra distinta para las copias. Cierra el juego antes de crear una copia o restaurar.",
   "games.backups.desktop":
-    "Las copias de partidas están disponibles en la aplicación de escritorio de Harbor. Usan las carpetas que elijas en tu ordenador.",
+    "Las copias de partidas están disponibles en la aplicación de escritorio de Havoc Cine. Usan las carpetas que elijas en tu ordenador.",
   "games.backups.folder.source": "Partidas guardadas",
   "games.backups.folder.vault": "Carpeta de copias",
   "games.backups.choose.source": "Elegir la carpeta de partidas del juego",
@@ -54,7 +54,7 @@ export default {
   "games.backups.recoveryNote":
     "HAVOC CINE conserva una instantánea de recuperación y la carpeta original antes de reemplazar las partidas.",
   "games.backups.localNote":
-    "Se guardan en la carpeta elegida, por separado para cada perfil de Harbor.",
+    "Se guardan en la carpeta elegida, por separado para cada perfil de Havoc Cine.",
   "games.backups.openRecovery": "Mostrar carpeta original",
   "games.backups.reviewUndo": "Revisar deshacer",
   "games.backups.result.restored": "Tu instantánea se ha restaurado",

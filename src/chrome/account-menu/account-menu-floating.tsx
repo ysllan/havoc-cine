@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { HarborAccountDialog } from "@/views/account/harbor-account-dialog";
+import { HavocAccountDialog } from "@/views/account/havoc-account-dialog";
 import { ParentalPinModal } from "@/components/parental-pin-modal";
 import { verifyProfilePassword } from "@/lib/profile-password";
 import { subscribeAccountMenuOpen, type AccountMenuAnchor } from "@/lib/social/account-menu-open";
@@ -72,7 +72,7 @@ export function AccountMenuFloating() {
           document.body,
         )}
       {ctrl.authOpen && (
-        <HarborAccountDialog
+        <HavocAccountDialog
           onClose={() => ctrl.setAuthOpen(false)}
           returnFocus={authReturnFocus.current}
         />

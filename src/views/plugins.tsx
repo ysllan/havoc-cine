@@ -24,7 +24,7 @@ import { PluginArrange } from "./plugins/plugin-arrange";
 import { forFilter, readOrder, type SectionOrder } from "./plugins/section-order";
 
 /** The plugin the tab was last left on, kept the way the other views keep a small choice. */
-const PLUGIN_FILTER_KEY = "harbor.plugins.filter";
+const PLUGIN_FILTER_KEY = "havoc.plugins.filter";
 
 /** Only the rows a plugin stood up itself. A plugin also registers a stream addon, but that addon
  * declares no catalogs, so every browsable row arrives as an extension catalogue base. */

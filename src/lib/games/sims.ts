@@ -312,7 +312,7 @@ export const simsDisplayPath = (path: string) =>
     : path.startsWith("\\\\?\\")
       ? path.slice(4)
       : path;
-const folderKey = (profile: string) => `harbor.games.sims.folder:${profile}`;
+const folderKey = (profile: string) => `havoc.games.sims.folder:${profile}`;
 export function readSimsFolder(profile: string) {
   try {
     const value = localStorage.getItem(folderKey(profile));

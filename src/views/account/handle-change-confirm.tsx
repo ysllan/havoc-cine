@@ -77,7 +77,7 @@ export function HandleChangeConfirm({
           <button
             type="button"
             onClick={close}
-            className="harbor-press-pop h-9 rounded-md bg-elevated px-4 text-[12.5px] font-semibold text-ink-muted transition-colors hover:text-ink"
+            className="havoc-press-pop h-9 rounded-md bg-elevated px-4 text-[12.5px] font-semibold text-ink-muted transition-colors hover:text-ink"
           >
             {t("Keep")} @{current}
           </button>
@@ -86,7 +86,7 @@ export function HandleChangeConfirm({
             onClick={onConfirm}
             disabled={busy}
             autoFocus
-            className="harbor-press-pop flex h-9 items-center justify-center rounded-md bg-ink px-4 text-[12.5px] font-semibold text-canvas transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="havoc-press-pop flex h-9 items-center justify-center rounded-md bg-ink px-4 text-[12.5px] font-semibold text-canvas transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             {busy ? <Loader2 size={15} className="animate-spin" /> : t("Change handle")}
           </button>

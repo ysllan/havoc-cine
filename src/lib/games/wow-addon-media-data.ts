@@ -15,7 +15,7 @@ export type WowAddonMedia = {
 
 function authorText(value: unknown) {
   if (typeof value !== "string") return { text: "", truncated: false };
-  // Reuse Harbor's text-only BBCode handling; WoWInterface also uses these
+  // Reuse Havoc Cine's text-only BBCode handling; WoWInterface also uses these
   // presentation tags and numeric entities. Never turn author text into markup.
   const plain = communityText(
     value

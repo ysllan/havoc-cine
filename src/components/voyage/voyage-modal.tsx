@@ -72,7 +72,7 @@ export function VoyageModal() {
           type="button"
           onClick={requestClose}
           aria-label={t("Close")}
-          className="harbor-press-pop absolute end-4 top-4 z-30 flex h-9 w-9 items-center justify-center rounded-md bg-white/[0.06] text-ink-subtle transition-colors hover:bg-white/[0.10] hover:text-ink"
+          className="havoc-press-pop absolute end-4 top-4 z-30 flex h-9 w-9 items-center justify-center rounded-md bg-white/[0.06] text-ink-subtle transition-colors hover:bg-white/[0.10] hover:text-ink"
         >
           <X size={17} />
         </button>

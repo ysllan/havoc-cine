@@ -18,7 +18,7 @@ mod intake;
 
 fn root() -> PathBuf {
     let root = PathBuf::from(
-        std::env::var_os("HARBOR_GAME_TEST_ROOT").expect("fixture directory on a data drive"),
+        std::env::var_os("HAVOC_GAME_TEST_ROOT").expect("fixture directory on a data drive"),
     )
     .join(format!("preparation-engines-{}", uuid::Uuid::new_v4()));
     fs::create_dir_all(&root).unwrap();

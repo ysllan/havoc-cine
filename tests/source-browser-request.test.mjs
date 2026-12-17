@@ -60,7 +60,7 @@ async function browserRequest(request, allowNavigation, fetchResponse) {
   vm.runInNewContext(script, context);
   for (let attempt = 0; attempt < 10; attempt++) {
     await new Promise((resolve) => setImmediate(resolve));
-    const result = window.__harborCfBrowserResults?.fixture;
+    const result = window.__havocCfBrowserResults?.fixture;
     if (result) return { result, calls };
   }
   throw new Error("Browser request did not settle");

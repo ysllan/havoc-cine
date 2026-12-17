@@ -124,7 +124,7 @@ fn archive_names_cannot_escape_or_collide_on_windows() {
         "Main/CON.lua",
         "Main/file.",
         "Main//file",
-        "Main/.harbor-owned",
+        "Main/.havoc-owned",
         "Main/./file",
     ] {
         assert!(relative(name).is_err(), "{name}");

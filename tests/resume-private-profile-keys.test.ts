@@ -8,8 +8,8 @@ import ts from "typescript";
 
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
-const SHARED = "harbor.resume";
-const PRIVATE = (id: string) => `harbor.resume.private.v1.${id}`;
+const SHARED = "havoc.resume";
+const PRIVATE = (id: string) => `havoc.resume.private.v1.${id}`;
 
 // Run the real resume module with isolated storage and a chosen private-profile scope.
 function harness(privateProfileId: string | null) {

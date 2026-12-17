@@ -3,7 +3,7 @@ import { lruSet } from "../../cache";
 import { get } from "./tmdb-client";
 
 const IMDB_CACHE_MAX = 3000;
-const IMDB_CACHE_KEY = "harbor.tmdb.imdb.v1";
+const IMDB_CACHE_KEY = "havoc.tmdb.imdb.v1";
 const imdbCache = new Map<string, string | null>();
 const inflightImdb = new Map<string, Promise<string | null>>();
 const imdbSubs = new Map<string, Set<() => void>>();
@@ -94,7 +94,7 @@ export async function tmdbImdbId(key: string, metaId: string): Promise<string | 
 }
 
 const TMDB_CACHE_MAX = 3000;
-const TMDB_CACHE_KEY = "harbor.imdb.tmdb.v1";
+const TMDB_CACHE_KEY = "havoc.imdb.tmdb.v1";
 const tmdbCache = new Map<string, string | null>();
 const inflightTmdb = new Map<string, Promise<string | null>>();
 const tmdbSubs = new Map<string, Set<() => void>>();

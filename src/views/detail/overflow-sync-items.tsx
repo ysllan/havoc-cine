@@ -130,11 +130,11 @@ function StatusRow({
 }
 
 export function SimklMenuItems({
-  harborId,
+  havocId,
   type,
   onAction,
 }: {
-  harborId: string;
+  havocId: string;
   type: "movie" | "series";
   onAction: () => void;
 }) {
@@ -150,14 +150,14 @@ export function SimklMenuItems({
     if (!isConnected) return;
     let cancelled = false;
     void (async () => {
-      const t = await resolveSimklTarget(harborId, type);
+      const t = await resolveSimklTarget(havocId, type);
       if (cancelled || !t) return;
       setTarget(t);
       const malKey = "ids" in t && t.ids.mal != null ? `mal:${t.ids.mal}` : null;
       try {
         const m = await loadSimklStatusMap();
         if (cancelled) return;
-        setStatus(statusForId(m, harborId) ?? (malKey ? statusForId(m, malKey) : null));
+        setStatus(statusForId(m, havocId) ?? (malKey ? statusForId(m, malKey) : null));
         setReady(true);
       } catch {
         if (!cancelled) setReady(true);
@@ -166,7 +166,7 @@ export function SimklMenuItems({
     return () => {
       cancelled = true;
     };
-  }, [harborId, isConnected, type, trackerStatusVersion]);
+  }, [havocId, isConnected, type, trackerStatusVersion]);
 
   if (!isConnected || !target || !ready) return null;
   const order = target.kind === "movie" ? MOVIE_STATUS_ORDER : SHOW_STATUS_ORDER;
@@ -220,7 +220,7 @@ export function SimklMenuItems({
 }
 
 /** Keep the MyAnimeList actions reachable when the detail hero moves into overflow. */
-export function MalMenuItems({ harborId, onAction }: { harborId: string; onAction: () => void }) {
+export function MalMenuItems({ havocId, onAction }: { havocId: string; onAction: () => void }) {
   const t = useT();
   const { isConnected } = useMal();
   const trackerStatusVersion = useTrackerStatusVersion();
@@ -236,7 +236,7 @@ export function MalMenuItems({ harborId, onAction }: { harborId: string; onActio
     setMalId(null);
     setReady(false);
     setOpen(false);
-  }, [harborId]);
+  }, [havocId]);
 
   useEffect(() => {
     if (!isConnected) {
@@ -246,7 +246,7 @@ export function MalMenuItems({ harborId, onAction }: { harborId: string; onActio
     let cancelled = false;
     let timer: number | undefined;
     void (async () => {
-      const id = await resolveMalMediaId(harborId).catch(() => null);
+      const id = await resolveMalMediaId(havocId).catch(() => null);
       if (cancelled) return;
       if (id == null) {
         setMalId(null);
@@ -264,7 +264,7 @@ export function MalMenuItems({ harborId, onAction }: { harborId: string; onActio
       cancelled = true;
       if (timer != null) window.clearTimeout(timer);
     };
-  }, [harborId, isConnected, attempt, trackerStatusVersion]);
+  }, [havocId, isConnected, attempt, trackerStatusVersion]);
 
   if (!isConnected || !ready || malId == null) return null;
 
@@ -340,10 +340,10 @@ export function MalMenuItems({ harborId, onAction }: { harborId: string; onActio
 }
 
 export function AnilistMenuItems({
-  harborId,
+  havocId,
   onAction,
 }: {
-  harborId: string;
+  havocId: string;
   onAction: () => void;
 }) {
   const t = useT();
@@ -367,7 +367,7 @@ export function AnilistMenuItems({
     setOpen(false);
     setRetry(0);
     setUnmapped(false);
-  }, [harborId]);
+  }, [havocId]);
 
   useEffect(() => {
     if (!isConnected) return;
@@ -377,7 +377,7 @@ export function AnilistMenuItems({
     void (async () => {
       let id: number | null;
       try {
-        id = await resolveAnilistMediaIdStrict(harborId);
+        id = await resolveAnilistMediaIdStrict(havocId);
       } catch {
         if (!cancelled) setError("Unable to resolve AniList entry. Retry.");
         return;
@@ -404,7 +404,7 @@ export function AnilistMenuItems({
     return () => {
       cancelled = true;
     };
-  }, [harborId, isConnected, retry, trackerStatusVersion]);
+  }, [havocId, isConnected, retry, trackerStatusVersion]);
 
   if (!isConnected || unmapped) return null;
   if (!ready || mediaId == null) {
@@ -502,17 +502,17 @@ export function AnilistMenuItems({
 }
 
 export function PmdbMenuItems({
-  harborId,
+  havocId,
   type,
   onAction,
 }: {
-  harborId: string;
+  havocId: string;
   type: "movie" | "series";
   onAction: () => void;
 }) {
   const t = useT();
   const { isConnected, target, inList, ready, busy, toggle, listName, error } = usePmdbWatchlist(
-    harborId,
+    havocId,
     type,
   );
   if (!isConnected || !target || !ready) return null;
@@ -551,18 +551,18 @@ export function PmdbMenuItems({
 }
 
 export function TraktMenuItems({
-  harborId,
+  havocId,
   type,
   onAction,
 }: {
-  harborId: string;
+  havocId: string;
   type: "movie" | "series";
   onAction: () => void;
 }) {
   const t = useT();
   const { isConnected, resolveTarget } = useTrakt();
   if (!isConnected || type !== "movie") return null;
-  const target = resolveTarget(harborId);
+  const target = resolveTarget(havocId);
   if (!target || target.kind !== "movie") return null;
   return (
     <button

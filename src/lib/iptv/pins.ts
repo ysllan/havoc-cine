@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { durableSetItem } from "@/lib/durable-store";
 
-const KEY = "harbor.iptv.pins.v1";
+const KEY = "havoc.iptv.pins.v1";
 
 let cache: string[] | null = null;
 const listeners = new Set<() => void>();

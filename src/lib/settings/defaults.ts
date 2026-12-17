@@ -7,15 +7,15 @@ import { DEFAULT_FULLSCREEN_CLOCK_SIZE_PX } from "@/lib/local-time";
 import { AUTO_DISPLAY } from "@/lib/monitors";
 import type { Settings, SecondaryProfilePrivileges } from "./types";
 
-export const STORAGE_KEY = "harbor.settings";
+export const STORAGE_KEY = "havoc.settings";
 
-export const HARBOR_CURSOR_SCALE = { min: 0.75, max: 2, step: 0.05 };
+export const HAVOC_CURSOR_SCALE = { min: 0.75, max: 2, step: 0.05 };
 
 export const DEFAULT_SECONDARY_PRIVILEGES: SecondaryProfilePrivileges = {
   canAddProfiles: false,
   canManageStartup: false,
   canViewAccountProvider: false,
-  canViewHarborAccount: false,
+  canViewHavocAccount: false,
   canViewProviderAccount: false,
   canSignOutRoot: false,
 };
@@ -132,8 +132,8 @@ export const DEFAULT: Settings = {
   playerTitleSeriesFirst: false,
   playerTitleLogo: false,
   uiScale: 1,
-  harborCursor: false,
-  harborCursorScale: 1,
+  havocCursor: false,
+  havocCursorScale: 1,
   serveWebUi: false,
   remoteControlEnabled: false,
   controllerSupportEnabled: true,
@@ -204,8 +204,8 @@ export const DEFAULT: Settings = {
   tvdbOrderPanel: true,
   tvdbSeasonExplorer: true,
   tvdbPin: "",
-  harborAvatar: null,
-  harborColor: "#e11d2e",
+  havocAvatar: null,
+  havocColor: "#00ff87",
   anilistAutoSync: true,
   malAutoSync: true,
   anilistCountRewatches: true,
@@ -558,7 +558,7 @@ export const DEFAULT: Settings = {
   musicSeekThumb: true,
   musicSeekThumbHover: true,
   musicSpeedPresets: [],
-  homeMode: "harbor",
+  homeMode: "havoc",
   classicCatalogSource: "all",
   nuvioAddonMode: "separate",
   homeShowAllAddonRows: false,

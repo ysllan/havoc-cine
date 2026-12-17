@@ -7,7 +7,7 @@ export type PageRowCustomization = {
 };
 
 const EMPTY: PageRowCustomization = { order: [], hidden: [], renamed: {} };
-const keyFor = (page: string) => `harbor.pageRows.${page}`;
+const keyFor = (page: string) => `havoc.pageRows.${page}`;
 
 export function loadPageRows(page: string): PageRowCustomization {
   try {

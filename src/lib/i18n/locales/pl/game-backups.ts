@@ -16,7 +16,7 @@ export default {
   "games.backups.intro":
     "Zachowaj moment, do którego możesz wrócić. Wybierz folder zapisów tej gry i osobny folder kopii. Zamknij grę przed tworzeniem kopii lub przywracaniem.",
   "games.backups.desktop":
-    "Kopie zapisów są dostępne w aplikacji komputerowej Harbor. Korzystają z folderów wybranych na komputerze.",
+    "Kopie zapisów są dostępne w aplikacji komputerowej Havoc Cine. Korzystają z folderów wybranych na komputerze.",
   "games.backups.folder.source": "Zapisy gry",
   "games.backups.folder.vault": "Folder kopii",
   "games.backups.choose.source": "Wybierz folder zapisów gry",
@@ -53,7 +53,7 @@ export default {
   "games.backups.recoveryNote":
     "HAVOC CINE zachowuje migawkę odzyskiwania i oryginalny folder przed zastąpieniem zapisów.",
   "games.backups.localNote":
-    "Przechowywane w wybranym folderze, osobno dla każdego profilu Harbor.",
+    "Przechowywane w wybranym folderze, osobno dla każdego profilu Havoc Cine.",
   "games.backups.openRecovery": "Pokaż oryginalny folder",
   "games.backups.reviewUndo": "Sprawdź cofnięcie",
   "games.backups.result.restored": "Migawka została przywrócona",

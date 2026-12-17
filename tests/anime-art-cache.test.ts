@@ -27,12 +27,12 @@ test("unchanged anime art is not rewritten", () => {
 test("a failed anime art write is retried by the next save of unchanged art", () => {
   failWrites = true;
   cache.saveAnimeArt("retry", "tv", { logo: "https://img.example/retry.png" });
-  assert.equal(JSON.parse(store.get("harbor.anime.art.v2") ?? "{}").map?.retry, undefined);
+  assert.equal(JSON.parse(store.get("havoc.anime.art.v2") ?? "{}").map?.retry, undefined);
 
   failWrites = false;
   cache.saveAnimeArt("retry", "tv", { logo: "https://img.example/retry.png" });
   assert.equal(
-    JSON.parse(store.get("harbor.anime.art.v2") ?? "{}").map?.retry?.logo,
+    JSON.parse(store.get("havoc.anime.art.v2") ?? "{}").map?.retry?.logo,
     "https://img.example/retry.png",
   );
 
@@ -49,5 +49,5 @@ test("unchanged movie art is not rewritten, but a change of kind is", () => {
 
   cache.saveAnimeArt("film", "tv", { logo: "https://img.example/film.png" });
   assert.equal(writes, before + 1);
-  assert.equal(JSON.parse(store.get("harbor.anime.art.v2") ?? "{}").map?.film?.kind, "tv");
+  assert.equal(JSON.parse(store.get("havoc.anime.art.v2") ?? "{}").map?.film?.kind, "tv");
 });

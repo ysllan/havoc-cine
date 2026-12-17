@@ -10,7 +10,7 @@ if (!runtimeArg || !["native", "appimage"].includes(mode) || !outputArg) {
   throw new Error("usage: configure-linux-hdr-bundle.mjs RUNTIME_DIR native|appimage OUTPUT");
 }
 const runtime = path.resolve(runtimeArg);
-for (const name of ["libmpv.so.2", "libharbor-linux-hdr.so", "check-api", "sources.txt"]) {
+for (const name of ["libmpv.so.2", "libhavoc-linux-hdr.so", "check-api", "sources.txt"]) {
   if (!fs.statSync(path.join(runtime, name)).isFile()) throw new Error("Missing " + name);
 }
 const config =
@@ -28,7 +28,7 @@ for (const kind of mode === "native" ? ["deb", "rpm"] : ["appimage"]) {
   linux[kind].files ??= {};
   // Tauri's custom file map is destination -> source; use absolute source
   // paths so the overlay can be generated outside src-tauri.
-  linux[kind].files["/usr/lib/harbor-hdr"] = runtime;
+  linux[kind].files["/usr/lib/havoc-hdr"] = runtime;
 }
 if (mode === "native") {
   // Retain the original system media dependencies (including external mpv

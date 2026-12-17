@@ -7,7 +7,7 @@ export function setUnreadCount(count: number): void {
   unread = next;
   for (const l of listeners) l(next);
   if (typeof window !== "undefined") {
-    window.dispatchEvent(new CustomEvent("harbor:unread", { detail: { count: next } }));
+    window.dispatchEvent(new CustomEvent("havoc:unread", { detail: { count: next } }));
   }
 }
 

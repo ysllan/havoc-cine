@@ -6,7 +6,7 @@ export type ModCatalogView = "grid" | "list";
 export function useModCatalogView(key: string, fallback: ModCatalogView) {
   const [view, setView] = useState<ModCatalogView>(() => {
     try {
-      const saved = localStorage.getItem(`harbor:mods:view:${key}`);
+      const saved = localStorage.getItem(`havoc:mods:view:${key}`);
       return saved === "grid" || saved === "list" ? saved : fallback;
     } catch {
       return fallback;
@@ -17,7 +17,7 @@ export function useModCatalogView(key: string, fallback: ModCatalogView) {
     (next: ModCatalogView) => {
       setView(next);
       try {
-        localStorage.setItem(`harbor:mods:view:${key}`, next);
+        localStorage.setItem(`havoc:mods:view:${key}`, next);
       } catch {
         /* The view still works when storage is unavailable. */
       }

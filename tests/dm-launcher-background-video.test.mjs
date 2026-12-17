@@ -90,7 +90,7 @@ function mountLauncher() {
     "@/lib/social/dm-presence": { startDmPresence: noop },
     "@/lib/screensaver/state": { useScreensaverActive: () => false },
     "@/components/dm/dm-unread-badge": { DmUnreadBadge: () => null },
-    "@/assets/harbor-logo-test.svg": { default: "" },
+    "@/assets/havoc-logo-test.svg": { default: "" },
     "@/lib/i18n": { useT: () => (text) => text },
     "@/lib/theme-auth": auth.module,
     "@/lib/social/dm-store": {

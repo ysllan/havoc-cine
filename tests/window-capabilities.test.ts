@@ -19,7 +19,7 @@ const id = (permission: Permission) =>
   typeof permission === "string" ? permission : permission.identifier;
 
 test("windows that load third-party pages get no plugin permissions", () => {
-  for (const label of ["harbor-browser", "harbor-cf-solver", "source-verification-*"]) {
+  for (const label of ["havoc-browser", "havoc-cf-solver", "source-verification-*"]) {
     assert.deepEqual(grantsFor(label), [], label);
   }
 });
@@ -42,12 +42,12 @@ test("full file, network, shell, updater and process access stay with the main w
 
 test("app windows keep the plugin calls their own code makes", () => {
   const ids = (label: string) => grantsFor(label).map(id);
-  assert.ok(ids("harbor-pip").includes("opener:allow-open-url"));
-  assert.ok(ids("harbor-pip").includes("core:window:allow-set-size"));
+  assert.ok(ids("havoc-pip").includes("opener:allow-open-url"));
+  assert.ok(ids("havoc-pip").includes("core:window:allow-set-size"));
   for (const name of ["dialog:allow-open", "dialog:allow-save", "fs:allow-write-file"]) {
-    assert.ok(ids("harbor-modal-overlay").includes(name), name);
+    assert.ok(ids("havoc-modal-overlay").includes(name), name);
   }
   for (const name of ["fs:allow-read-text-file", "fs:allow-write-text-file", "fs:allow-mkdir"]) {
-    assert.ok(ids("harbor-dj").includes(name), name);
+    assert.ok(ids("havoc-dj").includes(name), name);
   }
 });

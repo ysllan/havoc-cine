@@ -12,7 +12,7 @@ import { GITHUB_RELEASES_API_URL } from "./release-links";
 
 const API_URL = `${GITHUB_RELEASES_API_URL}?per_page=30`;
 // Do not reuse release data cached from the previous GitHub repository.
-const CACHE_KEY = "harbor.github.releases.v2";
+const CACHE_KEY = "havoc.github.releases.v2";
 const FRESH_MS = 30 * 60 * 1000;
 
 type Cache = { etag: string | null; fetchedAt: number; releases: GithubRelease[] };

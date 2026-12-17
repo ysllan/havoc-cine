@@ -2,8 +2,8 @@
   "channel": "beta",
   "notes": {
     "1.0.3": {
-      "title": "Harbor v1.0.3 Beta",
-      "intro": "Harbor 1.0.3 adds reader background images, manga chapter upscaling, a More Like This option for still-airing series, keyboard-layout-aware shortcuts, simpler subtitle styling, more reliable trailers, and fixes across settings, library lists, streaming, Music, updates, and manga reading.",
+      "title": "Havoc Cine v1.0.3 Beta",
+      "intro": "Havoc Cine 1.0.3 adds reader background images, manga chapter upscaling, a More Like This option for still-airing series, keyboard-layout-aware shortcuts, simpler subtitle styling, more reliable trailers, and fixes across settings, library lists, streaming, Music, updates, and manga reading.",
       "sections": [
         {
           "heading": "🎬 Playback & Continue Watching",
@@ -81,7 +81,7 @@
           "heading": "🔄 Release & Maintenance",
           "items": [
             "Platform-Named macOS Releases: macOS release assets now carry explicit Apple Silicon and Intel names, and older app versions can still find them.",
-            "Version: Harbor 1.0.3."
+            "Version: Havoc Cine 1.0.3."
           ]
         }
       ]

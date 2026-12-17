@@ -1,10 +1,10 @@
-import { HARBOR_BUGS_BASE } from "@/lib/config/endpoints";
+import { HAVOC_BUGS_BASE } from "@/lib/config/endpoints";
 import { collectRedactionValues, scrubClient } from "@/lib/diagnostics/collect-runtime";
 
 declare const __APP_VERSION__: string;
 
 const ENDPOINT =
-  (import.meta.env.VITE_BUG_REPORT_ENDPOINT as string | undefined) || HARBOR_BUGS_BASE;
+  (import.meta.env.VITE_BUG_REPORT_ENDPOINT as string | undefined) || HAVOC_BUGS_BASE;
 
 export type Severity = "low" | "normal" | "high" | "critical";
 

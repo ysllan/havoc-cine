@@ -2,12 +2,12 @@ import { authToken } from "./theme-auth";
 import { clientId, type MyUpload } from "./theme-store";
 import { installAwardPack, type AwardPack } from "./award-icons";
 import { installStreamBadgePack } from "./community-badge-packs";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 import { safeFetch } from "@/lib/safe-fetch";
 
-const ORIGIN = HARBOR_API_BASE;
+const ORIGIN = HAVOC_API_BASE;
 const API = `${ORIGIN}/themes/api`;
-const UPLOADS_KEY = "harbor.bundle-uploads.v1";
+const UPLOADS_KEY = "havoc.bundle-uploads.v1";
 
 export type BundleKind = "badge" | "award";
 

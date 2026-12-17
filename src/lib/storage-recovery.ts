@@ -16,51 +16,51 @@ import { isDurableKey, syncDurableStore } from "@/lib/durable-store";
 const PRUNABLE_PREFIXES = [
   // Only OMDb's rating and negative-result caches are rebuildable. The daily
   // request budget and key-validity state must survive recovery.
-  "harbor.omdb.v",
-  "harbor.omdb.misses",
-  "harbor.iptv.hydration.v",
-  "harbor.dead-streams.v",
-  "harbor.discover.events.v",
-  "harbor.discover.awards.v",
-  "harbor.discover.rows.v",
-  "harbor.scroll.v",
-  "harbor.webhook.lastTick",
-  "harbor.anidbtvdbcache",
-  "harbor.armcache",
-  "harbor.armkitsucache",
-  "harbor.armsrcmalcache",
-  "harbor.extkitsucache",
-  "harbor.jikancatalog",
-  "harbor.imdb.tmdb.v",
-  "harbor.tmdb.imdb.v",
-  "harbor.tmdb.personName.v",
-  "harbor.awards.wikidata.v",
-  "harbor.graph.wikidata.",
-  "harbor.anime_awards.metas.",
-  "harbor.animefillercache.v",
-  "harbor.malscorecache",
-  "harbor.anime.recs_by_mal.v",
-  "harbor.anime.toppicks.cache.",
-  "harbor.anime.mal_id_by_franchise.v",
-  "harbor.anime.art.v",
-  "harbor.anime.hero.hosted.v",
-  "harbor.anilist.collection.v",
-  "harbor.shows.hero.pool.v",
-  "harbor.heroPool.v",
-  "harbor.mal.hero.v",
-  "harbor.mdblist.cards",
-  "harbor.manga.popular.v",
-  "harbor.manga.cache.v",
+  "havoc.omdb.v",
+  "havoc.omdb.misses",
+  "havoc.iptv.hydration.v",
+  "havoc.dead-streams.v",
+  "havoc.discover.events.v",
+  "havoc.discover.awards.v",
+  "havoc.discover.rows.v",
+  "havoc.scroll.v",
+  "havoc.webhook.lastTick",
+  "havoc.anidbtvdbcache",
+  "havoc.armcache",
+  "havoc.armkitsucache",
+  "havoc.armsrcmalcache",
+  "havoc.extkitsucache",
+  "havoc.jikancatalog",
+  "havoc.imdb.tmdb.v",
+  "havoc.tmdb.imdb.v",
+  "havoc.tmdb.personName.v",
+  "havoc.awards.wikidata.v",
+  "havoc.graph.wikidata.",
+  "havoc.anime_awards.metas.",
+  "havoc.animefillercache.v",
+  "havoc.malscorecache",
+  "havoc.anime.recs_by_mal.v",
+  "havoc.anime.toppicks.cache.",
+  "havoc.anime.mal_id_by_franchise.v",
+  "havoc.anime.art.v",
+  "havoc.anime.hero.hosted.v",
+  "havoc.anilist.collection.v",
+  "havoc.shows.hero.pool.v",
+  "havoc.heroPool.v",
+  "havoc.mal.hero.v",
+  "havoc.mdblist.cards",
+  "havoc.manga.popular.v",
+  "havoc.manga.cache.v",
   // Rebuildable manga discovery caches can be evicted, never user favorites or progress.
-  "harbor.manga.catalog.v1",
-  "harbor.manga.collections.v1",
-  "harbor.manga.mangaupdates.v1",
-  "harbor.manga.art.",
-  "harbor.ebook.metadata.v",
-  "harbor.ebook.nyt.v",
-  "harbor.ebook.openlibrary.v",
-  "harbor.sports.board.v",
-  "harbor.tvdbo.",
+  "havoc.manga.catalog.v1",
+  "havoc.manga.collections.v1",
+  "havoc.manga.mangaupdates.v1",
+  "havoc.manga.art.",
+  "havoc.ebook.metadata.v",
+  "havoc.ebook.nyt.v",
+  "havoc.ebook.openlibrary.v",
+  "havoc.sports.board.v",
+  "havoc.tvdbo.",
 ];
 
 // Quota recovery frees caches only, never durable user data, even if a cache prefix covers it.
@@ -105,8 +105,8 @@ function pruneOne(key: string): number {
   }
 }
 
-const SNAP_PREFIX = "harbor.snap.";
-const SNAP_KEEP = new Set(["harbor.snap.index", "harbor.snap.retention"]);
+const SNAP_PREFIX = "havoc.snap.";
+const SNAP_KEEP = new Set(["havoc.snap.index", "havoc.snap.retention"]);
 
 function snapshotFrames(): Array<{ key: string; size: number }> {
   const out: Array<{ key: string; size: number }> = [];
@@ -220,11 +220,11 @@ export function persistCritical(key: string, value: string): boolean {
 const PROACTIVE_PER_KEY_THRESHOLD = 256 * 1024;
 const PROACTIVE_TOTAL_THRESHOLD = 3.5 * 1024 * 1024;
 
-const DEAD_CACHE_PREFIXES = ["harbor.picker-cache."];
-const VERSIONED_CACHE_PREFIXES = ["harbor.awards.wikidata", "harbor.anime_awards.metas"];
+const DEAD_CACHE_PREFIXES = ["havoc.picker-cache."];
+const VERSIONED_CACHE_PREFIXES = ["havoc.awards.wikidata", "havoc.anime_awards.metas"];
 
 const LRU_PREFIX_CAPS: Array<{ prefix: string; keep: number }> = [
-  { prefix: "harbor.tvdbo.", keep: 24 },
+  { prefix: "havoc.tvdbo.", keep: 24 },
 ];
 
 function capLruPrefixes(): void {
@@ -268,7 +268,7 @@ function purgeOldCacheVersions(): void {
   }
 }
 
-const PROBE_KEY = "harbor.storage.probe";
+const PROBE_KEY = "havoc.storage.probe";
 /** Room for one more character proves nothing: the next boot write is a settings or profile
  *  blob, so ask for enough space to land one of those. */
 const PROBE_CHARS = 32 * 1024;

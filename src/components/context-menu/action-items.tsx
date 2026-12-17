@@ -339,7 +339,7 @@ function Submenu({
     if (!trigger.current || !panel.current) return;
     const button = trigger.current;
     const menu = panel.current;
-    const parent = button.closest<HTMLElement>("[data-harbor-menu-panel]");
+    const parent = button.closest<HTMLElement>("[data-havoc-menu-panel]");
     const previousParentItems = parent ? menuItems(parent) : [];
     const measure = () => {
       const visualRect = button.getBoundingClientRect();
@@ -472,8 +472,8 @@ function Submenu({
             role="menu"
             tabIndex={-1}
             aria-label={action.label}
-            data-harbor-context-layer
-            data-harbor-menu-panel
+            data-havoc-context-layer
+            data-havoc-menu-panel
             data-context-submenu
             data-menu-phase={visuallyClosing ? "closing" : "open"}
             data-menu-presentation={popout ? "popout" : undefined}

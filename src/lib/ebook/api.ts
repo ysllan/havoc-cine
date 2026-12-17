@@ -18,7 +18,7 @@ export type EBook = {
   seriesTitle?: string;
   /** Alternative titles explicitly supplied by the installed source. */
   sourceAliases?: string[];
-  /** Titles obtained from a metadata result that passed Harbor's verification checks. */
+  /** Titles obtained from a metadata result that passed Havoc Cine's verification checks. */
   verifiedAliases?: string[];
   /** Stable identifiers explicitly supplied by the installed source. */
   sourceIdentity?: {
@@ -315,7 +315,7 @@ function metadataRequestKey(ebook: EBook): string {
 
 type EBookMetadataCacheRecord = { at: number; metadata: EBook[] };
 
-const EBOOK_METADATA_CACHE_KEY = "harbor.ebook.metadata.v1";
+const EBOOK_METADATA_CACHE_KEY = "havoc.ebook.metadata.v1";
 const EBOOK_METADATA_FRESH_MS = 7 * 24 * 60 * 60 * 1000;
 const EBOOK_METADATA_NEGATIVE_MS = 30 * 60 * 1000;
 const EBOOK_METADATA_STALE_MS = 30 * 24 * 60 * 60 * 1000;
@@ -780,8 +780,8 @@ const jsonInflight = new Map<string, Promise<unknown>>();
 
 type CachedJsonValue<T> = { at: number; value: T };
 
-const OPEN_LIBRARY_PREFIX = "harbor.ebook.openlibrary.v2.";
-const OPEN_LIBRARY_LEGACY = "harbor.ebook.openlibrary.v1.";
+const OPEN_LIBRARY_PREFIX = "havoc.ebook.openlibrary.v2.";
+const OPEN_LIBRARY_LEGACY = "havoc.ebook.openlibrary.v1.";
 const OPEN_LIBRARY_BUDGET = 512 * 1024;
 
 /** Keys hold a digest, not the request: a search URL is longer than the answer is worth. */
@@ -873,7 +873,7 @@ async function cachedJson<T>(url: string, timeoutMs = 8_000): Promise<T> {
           cacheUrl.hostname === "query.wikidata.org"
             ? {
                 Accept: "application/sparql-results+json",
-                "User-Agent": "Harbor (eBook metadata)",
+                "User-Agent": "Havoc Cine (eBook metadata)",
               }
             : undefined,
       });
@@ -920,7 +920,7 @@ type GoogleBook = {
 
 const googleMetadata = new Map<string, EBook | null>();
 const googleSeriesIds = new Map<string, string>();
-const GOOGLE_BOOKS_KEY = "harbor.ebook.google-books-key";
+const GOOGLE_BOOKS_KEY = "havoc.ebook.google-books-key";
 let googleUnavailableUntil = 0;
 let googleQueue = Promise.resolve();
 
@@ -941,14 +941,14 @@ export function setGoogleBooksApiKey(value: string): void {
     if (key?.startsWith(OPEN_LIBRARY_PREFIX) && key.includes(".authenticated."))
       localStorage.removeItem(key);
   }
-  window.dispatchEvent(new Event("harbor:ebook-metadata"));
+  window.dispatchEvent(new Event("havoc:ebook-metadata"));
 }
 
 export async function validateGoogleBooksApiKey(value: string): Promise<void> {
   const key = value.trim();
   if (!key) return;
   const url = new URL("https://www.googleapis.com/books/v1/volumes");
-  url.searchParams.set("q", "intitle:Harbor");
+  url.searchParams.set("q", "intitle:Havoc Cine");
   url.searchParams.set("maxResults", "1");
   url.searchParams.set("key", key);
   const response = await safeFetch(url.toString(), { signal: AbortSignal.timeout(10_000) });

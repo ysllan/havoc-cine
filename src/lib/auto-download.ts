@@ -25,7 +25,7 @@ export type AutoDlSeries = {
   lastError: string | null;
 };
 
-const KEY = "harbor.auto-download.v1";
+const KEY = "havoc.auto-download.v1";
 
 let items: AutoDlSeries[] = load();
 const listeners = new Set<() => void>();

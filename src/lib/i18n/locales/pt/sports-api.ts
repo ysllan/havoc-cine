@@ -3,7 +3,7 @@ export default {
     "O API-Sports rejeitou esta chave. Confira-a no painel API-Sports.",
   "Your API-Sports request allowance is exhausted. Public feeds remain available.":
     "Sua cota de solicitações do API-Sports acabou. As fontes públicas continuam disponíveis.",
-  "API-Sports is limiting requests. Harbor will retry after the waiting period.":
+  "API-Sports is limiting requests. Havoc Cine will retry after the waiting period.":
     "O API-Sports está limitando solicitações. O HAVOC CINE tentará novamente após o período de espera.",
   "API-Sports is unavailable right now. Public feeds remain available.":
     "O API-Sports está indisponível no momento. As fontes públicas continuam disponíveis.",

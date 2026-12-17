@@ -30,7 +30,7 @@ const STATUS_ORDER: MalListStatus[] = [
   "dropped",
 ];
 
-export function AddToMalButton({ harborId, title }: { harborId: string; title: string }) {
+export function AddToMalButton({ havocId, title }: { havocId: string; title: string }) {
   const t = useT();
   const { isConnected } = useMal();
   const trackerStatusVersion = useTrackerStatusVersion();
@@ -43,14 +43,14 @@ export function AddToMalButton({ harborId, title }: { harborId: string; title: s
 
   useEffect(() => {
     setAttempt(0);
-  }, [harborId]);
+  }, [havocId]);
 
   useEffect(() => {
     if (!isConnected) return;
     let cancelled = false;
     let timer: number | undefined;
     (async () => {
-      const id = await resolveMalMediaId(harborId).catch(() => null);
+      const id = await resolveMalMediaId(havocId).catch(() => null);
       if (cancelled) return;
       if (id == null) {
         if (attempt < 2) timer = window.setTimeout(() => setAttempt((a) => a + 1), 15000);
@@ -65,7 +65,7 @@ export function AddToMalButton({ harborId, title }: { harborId: string; title: s
       cancelled = true;
       if (timer != null) window.clearTimeout(timer);
     };
-  }, [harborId, isConnected, attempt, trackerStatusVersion]);
+  }, [havocId, isConnected, attempt, trackerStatusVersion]);
 
   if (!isConnected || malId == null) return null;
 

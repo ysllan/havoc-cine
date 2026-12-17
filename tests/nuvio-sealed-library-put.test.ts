@@ -5,7 +5,7 @@ import { cloudLibraryPutDetailed } from "../src/lib/stremio-write-queue";
 
 test("cloudLibraryPutDetailed reports sealed Nuvio writes without touching the queue", async () => {
   localStorage.clear();
-  localStorage.setItem("harbor.account-provider", "nuvio");
+  localStorage.setItem("havoc.account-provider", "nuvio");
 
   let fetches = 0;
   const originalFetch = globalThis.fetch;
@@ -24,7 +24,7 @@ test("cloudLibraryPutDetailed reports sealed Nuvio writes without touching the q
     assert.deepEqual(result, { ok: true, sealed: true });
     assert.equal(fetches, 0, "a sealed write must not reach the network");
     assert.equal(
-      localStorage.getItem("harbor.stremio.write-queue.v1"),
+      localStorage.getItem("havoc.stremio.write-queue.v1"),
       null,
       "a sealed write must not queue a Stremio mutation",
     );

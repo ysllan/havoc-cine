@@ -2,7 +2,7 @@ import { safeFetch as fetch } from "@/lib/safe-fetch";
 import type { SkipSegment } from "./types";
 import { getLocalCache } from "@/lib/simkl/activities";
 
-const LOCAL_STORAGE_KEY = "harbor.kitsu-to-mal.cache.v1";
+const LOCAL_STORAGE_KEY = "havoc.kitsu-to-mal.cache.v1";
 let kitsuToMalCache: Record<number, number | null> = {};
 
 if (typeof window !== "undefined" && typeof localStorage !== "undefined") {

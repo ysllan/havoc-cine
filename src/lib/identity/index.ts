@@ -134,7 +134,7 @@ export async function ensureIdentityPack(force = false): Promise<IdentityStatus 
 export function installIdentityDebug(): void {
   if (typeof window === "undefined") return;
   const target = window as unknown as {
-    __harborIdentity?: {
+    __havocIdentity?: {
       flags: typeof identityFlags;
       status: typeof identityStatus;
       ensurePack: typeof ensureIdentityPack;
@@ -145,7 +145,7 @@ export function installIdentityDebug(): void {
       setInvoker: typeof setIdentityInvoker;
     };
   };
-  target.__harborIdentity = {
+  target.__havocIdentity = {
     flags: identityFlags,
     status: identityStatus,
     ensurePack: ensureIdentityPack,

@@ -22,7 +22,7 @@ Object.defineProperty(globalThis, "localStorage", {
 });
 function profile(id: string) {
   values.set(
-    "harbor.profiles.v1",
+    "havoc.profiles.v1",
     JSON.stringify({ activeId: id, profiles: [{ id: "one", isPrimary: true }, { id: "two" }] }),
   );
 }
@@ -105,7 +105,7 @@ test("legacy online history is usable if the standalone preference is missing", 
   values.clear();
   profile("one");
   savePlayback("tt-example", online, 1, 4);
-  values.delete("harbor.playback-online-source.v1.one");
+  values.delete("havoc.playback-online-source.v1.one");
   savePlayback("tt-example", { url: "C:\\Shows\\Episode05.mkv" }, 1, 5);
   assert.equal(readLastSeriesPlayback("tt-example")?.infoHash, online.infoHash);
 });
@@ -139,7 +139,7 @@ test("independent source preference stores release identity, not actual episode 
   values.clear();
   profile("one");
   savePlayback("tt-example", online, 1, 4);
-  const stored = JSON.parse(values.get("harbor.playback-online-source.v1.one")!)["tt-example"];
+  const stored = JSON.parse(values.get("havoc.playback-online-source.v1.one")!)["tt-example"];
   assert.equal(stored.infoHash, online.infoHash);
   assert.equal(stored.releaseGroup, online.releaseGroup);
   assert.equal(stored.audioLanguages[0], "English");

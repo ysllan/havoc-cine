@@ -9,10 +9,10 @@ import { pushActivityHint } from "@/lib/discord/activity-hint";
 import { clearPendingDeepLink } from "@/lib/deep-link";
 import { isLinuxDesktop, isWeb } from "@/lib/platform";
 import { openUrl } from "@/lib/window";
-import { HarborLoader } from "@/components/harbor-loader";
+import { HavocLoader } from "@/components/havoc-loader";
 import { InstallOverlay } from "./installer-viewport/install-overlay";
 
-const EVENT = "harbor:open-installer";
+const EVENT = "havoc:open-installer";
 
 type InstallerDetail = { url: string; title?: string; logo?: string | null; replaceUrl?: string };
 
@@ -24,14 +24,14 @@ export function openInstallerViewport(
 ): void {
   if (typeof window === "undefined") return;
   // Linux: the in-page iframe can't capture the addon's stremio:// install link
-  // (WebKitGTK refuses the scheme). Route through the Harbor Browser window, where
+  // (WebKitGTK refuses the scheme). Route through the Havoc Cine Browser window, where
   // browser.rs intercepts the link and feeds it into the deep-link install bridge.
   // That bridge has no replace context, so installFromUrl only falls back to the
   // manifest id when a single instance of it is installed.
   if (isLinuxDesktop()) {
     void import("@tauri-apps/api/core").then(({ invoke }) => {
       invoke("browser_open", { url }).catch(() => {
-        window.__harborInstallerOpen = true;
+        window.__havocInstallerOpen = true;
         window.dispatchEvent(
           new CustomEvent<InstallerDetail>(EVENT, { detail: { url, title, logo, replaceUrl } }),
         );
@@ -39,7 +39,7 @@ export function openInstallerViewport(
     });
     return;
   }
-  window.__harborInstallerOpen = true;
+  window.__havocInstallerOpen = true;
   window.dispatchEvent(
     new CustomEvent<InstallerDetail>(EVENT, { detail: { url, title, logo, replaceUrl } }),
   );
@@ -112,10 +112,10 @@ function InstallerViewport({
 
   useLayoutEffect(() => {
     document.body.style.overflow = "hidden";
-    window.__harborInstallerOpen = true;
+    window.__havocInstallerOpen = true;
     return () => {
       document.body.style.overflow = "";
-      window.__harborInstallerOpen = false;
+      window.__havocInstallerOpen = false;
     };
   }, []);
 
@@ -187,7 +187,7 @@ function InstallerViewport({
         const id = result.addon.manifest.id;
         setPhase({ kind: "success", name, logo });
         window.dispatchEvent(
-          new CustomEvent("harbor:addons-changed", { detail: { id, installed: true } }),
+          new CustomEvent("havoc:addons-changed", { detail: { id, installed: true } }),
         );
         successTimerRef.current = window.setTimeout(() => {
           onClose();
@@ -242,10 +242,10 @@ function InstallerViewport({
       void submitRef.current(raw);
     };
     window.addEventListener("message", onMessage);
-    window.addEventListener("harbor:deeplink-install", onDeeplink);
+    window.addEventListener("havoc:deeplink-install", onDeeplink);
     return () => {
       window.removeEventListener("message", onMessage);
-      window.removeEventListener("harbor:deeplink-install", onDeeplink);
+      window.removeEventListener("havoc:deeplink-install", onDeeplink);
     };
   }, []);
 
@@ -335,13 +335,13 @@ function InstallerViewport({
       <div className="relative flex-1 overflow-hidden bg-white">
         {!blocked && embed !== "blocked" && (embed === "checking" || !loaded) && (
           <div className="absolute inset-0 z-10 flex items-center justify-center bg-canvas">
-            <HarborLoader size="lg" caption={t("Loading {title}", { title })} />
+            <HavocLoader size="lg" caption={t("Loading {title}", { title })} />
           </div>
         )}
         {(blocked || embed === "blocked") && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 bg-canvas px-6 text-center">
             <p className="text-[14px] font-semibold text-ink">
-              {t("{title} won't load inside Harbor.", { title })}
+              {t("{title} won't load inside Havoc Cine.", { title })}
             </p>
             <p className="max-w-[44ch] text-[12.5px] text-ink-muted">
               {t(

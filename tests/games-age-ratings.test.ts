@@ -10,7 +10,7 @@ import { decodeIgdbRows } from "../src/lib/games/igdb-records.ts";
 import { parseAtlasGame } from "../src/lib/games/igdb-data.ts";
 import { GameMetadataCache } from "../src/lib/games/metadata-cache.ts";
 
-// Public IGDB response through Harbor's production proxy, October 3, 2026.
+// Public IGDB response through Havoc Cine's production proxy, October 3, 2026.
 const live = JSON.parse(
   readFileSync(new URL("./fixtures/igdb-age-ratings.json", import.meta.url), "utf8"),
 );

@@ -107,10 +107,10 @@ export function HeroActionOverflow({
   watchedMark?: boolean;
   showSync?: boolean;
   listItem?: ListItemInput | null;
-  simkl?: { harborId: string; type: "movie" | "series" } | null;
-  anilist?: { harborId: string } | null;
-  mal?: { harborId: string } | null;
-  pmdb?: { harborId: string; type: "movie" | "series" } | null;
+  simkl?: { havocId: string; type: "movie" | "series" } | null;
+  anilist?: { havocId: string } | null;
+  mal?: { havocId: string } | null;
+  pmdb?: { havocId: string; type: "movie" | "series" } | null;
 }) {
   const t = useT();
   const { openPicker } = useView();
@@ -179,36 +179,36 @@ export function HeroActionOverflow({
               <>
                 {simkl && (
                   <SimklMenuItems
-                    key={`simkl:${simkl.harborId}`}
-                    harborId={simkl.harborId}
+                    key={`simkl:${simkl.havocId}`}
+                    havocId={simkl.havocId}
                     type={simkl.type}
                     onAction={() => setMenu(null)}
                   />
                 )}
                 {anilist && (
                   <AnilistMenuItems
-                    key={`anilist:${anilist.harborId}`}
-                    harborId={anilist.harborId}
+                    key={`anilist:${anilist.havocId}`}
+                    havocId={anilist.havocId}
                     onAction={() => setMenu(null)}
                   />
                 )}
                 {mal && (
                   <MalMenuItems
-                    key={`mal:${mal.harborId}`}
-                    harborId={mal.harborId}
+                    key={`mal:${mal.havocId}`}
+                    havocId={mal.havocId}
                     onAction={() => setMenu(null)}
                   />
                 )}
                 {pmdb && (
                   <PmdbMenuItems
-                    key={`pmdb:${pmdb.harborId}`}
-                    harborId={pmdb.harborId}
+                    key={`pmdb:${pmdb.havocId}`}
+                    havocId={pmdb.havocId}
                     type={pmdb.type}
                     onAction={() => setMenu(null)}
                   />
                 )}
                 <TraktMenuItems
-                  harborId={meta.id}
+                  havocId={meta.id}
                   type={meta.type === "series" ? "series" : "movie"}
                   onAction={() => setMenu(null)}
                 />

@@ -3,7 +3,7 @@ const extra: Record<string, string> = {
   "{count} community ratings on stremio-addons.net":
     "{count} avaliações da comunidade no stremio-addons.net",
   "{count} selected": "{count} selecionados",
-  "{count} tracker request blocked this session. Harbor itself sends zero telemetry.":
+  "{count} tracker request blocked this session. Havoc Cine itself sends zero telemetry.":
     "{count} solicitação de rastreador bloqueada nesta sessão. O próprio HAVOC CINE não envia nenhuma telemetria.",
   "{d}d ago": "há {d}d",
   "{h}h ago": "há {h}h",
@@ -55,9 +55,9 @@ const extra: Record<string, string> = {
   "24/7": "24/7",
   "4 digits": "4 dígitos",
   "5s": "5s",
-  "A browser tab opened on AniList. Approve Harbor there, then copy the text it shows and paste it below.":
+  "A browser tab opened on AniList. Approve Havoc Cine there, then copy the text it shows and paste it below.":
     "Uma aba do navegador foi aberta no AniList. Aprove o HAVOC CINE lá, depois copie o texto exibido e cole abaixo.",
-  "A browser tab opened on MyAnimeList. Approve Harbor there, then copy the code or the page URL and paste it below.":
+  "A browser tab opened on MyAnimeList. Approve Havoc Cine there, then copy the code or the page URL and paste it below.":
     "Uma aba do navegador foi aberta no MyAnimeList. Aprove o HAVOC CINE lá, depois copie o código ou a URL da página e cole abaixo.",
   "A debrid service is connected. You'll get instant, high-quality streams.":
     "Um serviço debrid está conectado. Você terá streams instantâneos e de alta qualidade.",
@@ -72,9 +72,9 @@ const extra: Record<string, string> = {
   "Access denied": "Acesso negado",
   "Ad {n}": "Anúncio {n}",
   Add: "Adicionar",
-  "Add {n} titles from your Harbor watchlist to Trakt? Trakt skips any it already has.":
+  "Add {n} titles from your Havoc Cine watchlist to Trakt? Trakt skips any it already has.":
     "Adicionar {n} títulos da sua watchlist do HAVOC CINE ao Trakt? O Trakt ignora os que já tiver.",
-  "Add {n} titles from your Trakt watchlist to Harbor?":
+  "Add {n} titles from your Trakt watchlist to Havoc Cine?":
     "Adicionar {n} títulos da sua watchlist do Trakt ao HAVOC CINE?",
   "Add {title} to MyAnimeList": "Adicionar {title} ao MyAnimeList",
   "Add a profile for someone else and everyone keeps their own Continue Watching, watch history, and progress.":
@@ -90,7 +90,7 @@ const extra: Record<string, string> = {
   "Add to MAL": "Adicionar ao MAL",
   "Add to watchlist": "Adicionar à watchlist",
   added: "adicionado",
-  "Added {n} to your Harbor watchlist": "Adicionado {n} à sua watchlist do HAVOC CINE",
+  "Added {n} to your Havoc Cine watchlist": "Adicionado {n} à sua watchlist do HAVOC CINE",
   "Added to stremio-addons.net in the last 14 days":
     "Adicionado ao stremio-addons.net nos últimos 14 dias",
   "Adds a blurred glass effect behind the stream picker panel.":
@@ -98,8 +98,8 @@ const extra: Record<string, string> = {
   "Adds a Seasons/Arcs switch on shows that have a story-arc grouping (like One Piece), so you can browse by saga instead of scrolling seasons. Needs a TMDB key. Off by default.":
     "Adiciona uma alternância Temporadas/Arcos em séries com agrupamento por arco narrativo (como One Piece), permitindo navegar por saga em vez de rolar temporadas. Precisa de uma chave do TMDB. Desativado por padrão.",
   "Adjust interface scale with wheel": "Ajustar a escala da interface com a roda do mouse",
-  "Advanced. Target .harbor-custom-hover for the poster, .group:hover for the hover state. Shows live in the preview.":
-    "Avançado. Use .harbor-custom-hover para o pôster e .group:hover para o estado de hover. Aparece em tempo real na prévia.",
+  "Advanced. Target .havoc-custom-hover for the poster, .group:hover for the hover state. Shows live in the preview.":
+    "Avançado. Use .havoc-custom-hover para o pôster e .group:hover para o estado de hover. Aparece em tempo real na prévia.",
   "After you stop watching, a stream file stays cached for this long so reopening resumes instead of re-downloading. Older files are cleaned up automatically. Off deletes the file as soon as you leave the player.":
     "Depois que você para de assistir, um arquivo de stream fica em cache por esse período, para que reabrir retome em vez de baixar de novo. Arquivos antigos são limpos automaticamente. Desativado exclui o arquivo assim que você sai do player.",
   "Age level": "Faixa etária",
@@ -148,10 +148,10 @@ const extra: Record<string, string> = {
   "Gemini · in-player song ID": "Gemini · identificação de música no player",
   "Gemini API key": "Chave de API do Gemini",
   "AudD API token": "Token de API do AudD",
-  "Authorize Harbor on AniList": "Autorizar o HAVOC CINE no AniList",
-  "Authorize Harbor on MyAnimeList": "Autorizar o HAVOC CINE no MyAnimeList",
-  "Authorize Harbor on Simkl": "Autorizar o HAVOC CINE no Simkl",
-  "Authorize Harbor on Trakt": "Autorizar o HAVOC CINE no Trakt",
+  "Authorize Havoc Cine on AniList": "Autorizar o HAVOC CINE no AniList",
+  "Authorize Havoc Cine on MyAnimeList": "Autorizar o HAVOC CINE no MyAnimeList",
+  "Authorize Havoc Cine on Simkl": "Autorizar o HAVOC CINE no Simkl",
+  "Authorize Havoc Cine on Trakt": "Autorizar o HAVOC CINE no Trakt",
   "Authorized {when}": "Autorizado {when}",
   "Auto is best for most people. mpv handles the trickiest 4K, HDR, and audio formats.":
     "Automático é o ideal para a maioria das pessoas. O mpv lida bem com os formatos mais complicados de 4K, HDR e áudio.",
@@ -203,7 +203,7 @@ const extra: Record<string, string> = {
   "Cache location": "Local do cache",
   Calendar: "Calendário",
   Canceled: "Cancelado",
-  "Cap how much disk the cache can use. When it goes over, Harbor deletes the oldest files first. Enforced on launch and as streams close.":
+  "Cap how much disk the cache can use. When it goes over, Havoc Cine deletes the oldest files first. Enforced on launch and as streams close.":
     "Limite quanto disco o cache pode usar. Quando ultrapassar, o HAVOC CINE apaga primeiro os arquivos mais antigos. Aplicado na inicialização e quando os streams são encerrados.",
   Catalog: "Catálogo",
   categories: "categorias",
@@ -231,7 +231,7 @@ const extra: Record<string, string> = {
   "Click another": "Clique em outro",
   "Client ID": "ID do cliente",
   "Client secret": "Segredo do cliente",
-  "Close Harbor?": "Fechar o HAVOC CINE?",
+  "Close Havoc Cine?": "Fechar o HAVOC CINE?",
   "Close image viewer": "Fechar visualizador de imagens",
   "Close match to host": "Fechar correspondência para o anfitrião",
   "Close overview": "Fechar visão geral",
@@ -267,8 +267,8 @@ const extra: Record<string, string> = {
   "Copy diagnostics": "Copiar diagnóstico",
   "Copy diagnostics grabs the engine status and your P2P settings as JSON, handy to paste into a bug report. The engine folder holds the DHT cache (dht.json) and active transfer data.":
     "Copiar diagnóstico captura o status do mecanismo e suas configurações de P2P como JSON, útil para colar em um relatório de bug. A pasta do mecanismo guarda o cache do DHT (dht.json) e os dados de transferências ativas.",
-  "Copy your Harbor watchlist over to Trakt, or pull your Trakt watchlist into Harbor. Safe to run again, Trakt skips anything it already has.":
-    "Copie sua watchlist do HAVOC CINE para o Trakt, ou importe sua watchlist do Trakt para o Harbor. Pode executar novamente com segurança, o Trakt ignora o que já existe.",
+  "Copy your Havoc Cine watchlist over to Trakt, or pull your Trakt watchlist into Havoc Cine. Safe to run again, Trakt skips anything it already has.":
+    "Copie sua watchlist do HAVOC CINE para o Trakt, ou importe sua watchlist do Trakt para o Havoc Cine. Pode executar novamente com segurança, o Trakt ignora o que já existe.",
   "Corner radius": "Raio das bordas",
   "Could not identify this title on Trakt.": "Não foi possível identificar este título no Trakt.",
   "Could not send: {error}": "Não foi possível enviar: {error}",
@@ -362,7 +362,7 @@ const extra: Record<string, string> = {
   "Episode details": "Detalhes do episódio",
   "Episode ordering": "Ordenação de episódios",
   "Esc exits fullscreen first": "Esc sai da tela cheia primeiro",
-  "Everyone who uses this Harbor gets their own watch history, avatar, color, and optional PIN. Switch anytime.":
+  "Everyone who uses this Havoc Cine gets their own watch history, avatar, color, and optional PIN. Switch anytime.":
     "Cada pessoa que usa este HAVOC CINE tem seu próprio histórico de exibição, avatar, cor e PIN opcional. Troque quando quiser.",
   "Exit sync mode": "Sair do modo de sincronização",
   Experimental: "Experimental",
@@ -422,9 +422,9 @@ const extra: Record<string, string> = {
   "Group episodes by story arc": "Agrupar episódios por arco narrativo",
   Grouped: "Agrupado",
   "Grown-ups only": "Somente para adultos",
-  "Harbor keeps your MyAnimeList watch progress in sync.":
+  "Havoc Cine keeps your MyAnimeList watch progress in sync.":
     "O HAVOC CINE mantém seu progresso de visualização do MyAnimeList sincronizado.",
-  "Harbor ranking puts the best-scoring sources first. Addon order follows your addon priority (organize it in Addons, Installed tab, Reorder) and keeps each addon's results in the order it returned them, like the Stremio and Vidi apps.":
+  "Havoc Cine ranking puts the best-scoring sources first. Addon order follows your addon priority (organize it in Addons, Installed tab, Reorder) and keeps each addon's results in the order it returned them, like the Stremio and Vidi apps.":
     "A classificação do HAVOC CINE coloca as fontes com melhor pontuação primeiro. A ordem dos addons segue sua prioridade de addons (organize em Addons, aba Instalados, Reordenar) e mantém os resultados de cada addon na ordem em que foram retornados, como nos apps Stremio e Vidi.",
   HDR: "HDR",
   "HDR to SDR: Off": "HDR para SDR: Desativado",
@@ -440,7 +440,7 @@ const extra: Record<string, string> = {
   "Hides the button on its own after a few seconds so a wrong one doesn't sit there the whole episode.":
     "Oculta o botão automaticamente após alguns segundos para que um botão errado não fique ali o episódio inteiro.",
   "High-quality episode images": "Imagens de episódio em alta qualidade",
-  "Hold Ctrl or Cmd and scroll to resize Harbor's interface smoothly.":
+  "Hold Ctrl or Cmd and scroll to resize Havoc Cine's interface smoothly.":
     "Segure Ctrl ou Cmd e role para redimensionar a interface do HAVOC CINE suavemente.",
   "Home hero shadow": "Sombra do destaque da Início",
   "Home languages": "Idiomas da Início",
@@ -494,7 +494,7 @@ const extra: Record<string, string> = {
   "Keep Watching": "Continuar Assistindo",
   "Keeps fetching the full torrent in the background, even when paused, so you can pre-buffer big remuxes and scrub a finished file with no re-downloading. Uses more bandwidth and disk; cleaned up when you switch or close like normal.":
     "Continua baixando o torrent completo em segundo plano, mesmo pausado, para você pré-carregar remuxes grandes e navegar em um arquivo finalizado sem precisar baixar de novo. Usa mais banda e disco; é limpo normalmente ao trocar ou fechar.",
-  "Keeps HDR inside Harbor with the controls floating above the video. Subtitles render on the video. If the control bar does not appear, press Esc or use separate window.":
+  "Keeps HDR inside Havoc Cine with the controls floating above the video. Subtitles render on the video. If the control bar does not appear, press Esc or use separate window.":
     "Mantém o HDR dentro do HAVOC CINE com os controles flutuando sobre o vídeo. As legendas são renderizadas sobre o vídeo. Se a barra de controles não aparecer, pressione Esc ou use janela separada.",
   "Kids profile": "Perfil infantil",
   Language: "Idioma",
@@ -623,7 +623,7 @@ const extra: Record<string, string> = {
   "OpenRouter API key (sk-or-...)": "Chave de API do OpenRouter (sk-or-...)",
   "Opens Stremio in your browser. Works with email, Facebook, and Apple accounts.":
     "Abre o Stremio no seu navegador. Funciona com contas de e-mail, Facebook e Apple.",
-  "Options for the Library → Local tab: folders you scan from your own drive. When you export metadata, Harbor writes a Kodi-style .nfo and downloads artwork next to each file at the sizes below.":
+  "Options for the Library → Local tab: folders you scan from your own drive. When you export metadata, Havoc Cine writes a Kodi-style .nfo and downloads artwork next to each file at the sizes below.":
     "Opções para a aba Biblioteca → Local: pastas que você escaneia do seu próprio disco. Ao exportar metadados, o HAVOC CINE grava um .nfo estilo Kodi e baixa artes ao lado de cada arquivo nos tamanhos abaixo.",
   "or use email": "ou use e-mail",
   "out of 5": "de 5",
@@ -640,12 +640,12 @@ const extra: Record<string, string> = {
   peers: "peers",
   "Peers, speed and progress while a torrent streams. Sits clear of the exit button, top left.":
     "Peers, velocidade e progresso enquanto um torrent transmite. Fica afastado do botão de saída, no canto superior esquerdo.",
-  "Pick a display and body pairing, or upload your own font to use across Harbor.":
-    "Escolha uma combinação de fonte de título e corpo de texto, ou envie sua própria fonte para usar em todo o Harbor.",
+  "Pick a display and body pairing, or upload your own font to use across Havoc Cine.":
+    "Escolha uma combinação de fonte de título e corpo de texto, ou envie sua própria fonte para usar em todo o Havoc Cine.",
   "Pick a list to view it.": "Escolha uma lista para visualizá-la.",
   "Pick a look. Every color and surface updates instantly.":
     "Escolha uma aparência. Todas as cores e superfícies são atualizadas na hora.",
-  "Pick a source once and Harbor keeps playing the rest of that season from the same release, no re-picking. Works best with a debrid season pack. Skipped for anime.":
+  "Pick a source once and Havoc Cine keeps playing the rest of that season from the same release, no re-picking. Works best with a debrid season pack. Skipped for anime.":
     "Escolha uma fonte uma vez e o HAVOC CINE continua reproduzindo o restante da temporada a partir do mesmo lançamento, sem precisar escolher de novo. Funciona melhor com um pacote de temporada via debrid. Ignorado para animes.",
   "Pick a video": "Escolha um vídeo",
   "Pick a World": "Escolha um Mundo",
@@ -654,7 +654,7 @@ const extra: Record<string, string> = {
     "Escolha OLED para painéis com preto perfeito e revelar detalhes de sombra no HDR com tonemapping.",
   "Pick up partly-watched episodes and movies at your saved spot. Anything watched past 80% always restarts. Turn this off to always start from the beginning, handy if you rewatch shows.":
     "Retome episódios e filmes assistidos parcialmente do ponto salvo. Qualquer item assistido além de 80% sempre reinicia. Desative para sempre começar do início, útil se você reassiste séries.",
-  "Pick which audio and subtitle languages Harbor reaches for first.":
+  "Pick which audio and subtitle languages Havoc Cine reaches for first.":
     "Escolha quais idiomas de áudio e legenda o HAVOC CINE prioriza primeiro.",
   "Pick which score anime cards show. IMDb falls back to MAL when a title has no IMDb rating yet.":
     "Escolha qual nota os cards de anime mostram. O IMDb recorre ao MAL quando um título ainda não tem avaliação no IMDb.",
@@ -674,7 +674,7 @@ const extra: Record<string, string> = {
   "Player log": "Registro do player",
   "Playing now": "Reproduzindo agora",
   Playlist: "Playlist",
-  "Plays + ratings sync from Harbor to Trakt.tv.":
+  "Plays + ratings sync from Havoc Cine to Trakt.tv.":
     "Reproduções e avaliações são sincronizadas do HAVOC CINE para o Trakt.tv.",
   "Plays a muted trailer in the backdrop when you open a title. Click the speaker to unmute. Falls back to the image when no trailer is available.":
     "Reproduz um trailer sem som no fundo quando você abre um título. Clique no alto-falante para ativar o som. Volta para a imagem quando não há trailer disponível.",
@@ -784,10 +784,10 @@ const extra: Record<string, string> = {
   "Saved .nfo and artwork": "Arquivo .nfo e arte salvos",
   "Saved {n} entries to {path}. Send us that file.":
     "{n} entradas salvas em {path}. Envie esse arquivo para nós.",
-  "Saved harbor-anime-diagnostics.txt ({n} entries). Send us that file.":
-    "harbor-anime-diagnostics.txt salvo ({n} entradas). Envie esse arquivo para nós.",
+  "Saved havoc-anime-diagnostics.txt ({n} entries). Send us that file.":
+    "havoc-anime-diagnostics.txt salvo ({n} entradas). Envie esse arquivo para nós.",
   "Saved stream filters": "Filtros de stream salvos",
-  "Saved to Downloads as harbor-mpv-log.txt": "Salvo em Downloads como harbor-mpv-log.txt",
+  "Saved to Downloads as havoc-mpv-log.txt": "Salvo em Downloads como havoc-mpv-log.txt",
   "Saves a .txt of your watched anime + series entries so we can see the exact shape and finish the fix. Just titles, ids, and episode numbers.":
     "Salva um .txt dos seus animes e séries assistidos para vermos o formato exato e finalizarmos a correção. Apenas títulos, ids e números de episódios.",
   Saving: "Salvando",
@@ -825,8 +825,8 @@ const extra: Record<string, string> = {
   "Service-specific browsing needs a TMDB key. Pick All / Movies / Shows to browse via Cinemeta.":
     "A navegação específica do serviço precisa de uma chave TMDB. Escolha Tudo / Filmes / Séries para navegar via Cinemeta.",
   "Set to where the video is right now": "Definir para onde o vídeo está agora",
-  "Set your MyAnimeList profile picture as your Harbor avatar.":
-    "Use a foto de perfil do seu MyAnimeList como seu avatar do Harbor.",
+  "Set your MyAnimeList profile picture as your Havoc Cine avatar.":
+    "Use a foto de perfil do seu MyAnimeList como seu avatar do Havoc Cine.",
   Shadow: "Sombra",
   Show: "Mostrar",
   "Show {n} more reviews": "Mostrar mais {n} avaliações",
@@ -836,7 +836,7 @@ const extra: Record<string, string> = {
     "Mostra uma sobreposição rápida de volume quando você muda o volume com os controles do player ocultos, para que mudanças pelo teclado e pela roda do mouse fiquem sempre visíveis.",
   "Show a Skip button when a known injected ad plays, and a small report button on new releases so you can mark ads for review.":
     "Mostra um botão Pular quando um anúncio injetado conhecido é reproduzido, e um pequeno botão de denúncia em lançamentos novos para você marcar anúncios para revisão.",
-  "Show a Skip Intro / Skip Credits button when Harbor detects one. Turn this off to never show it. The button hides itself when the intro or credits end, or after the delay below.":
+  "Show a Skip Intro / Skip Credits button when Havoc Cine detects one. Turn this off to never show it. The button hides itself when the intro or credits end, or after the delay below.":
     "Mostra um botão Pular Abertura / Pular Créditos quando o HAVOC CINE detecta um. Desative para nunca mostrar. O botão se oculta sozinho quando a abertura ou os créditos terminam, ou após o atraso abaixo.",
   "Show an “on disk” badge on cards": "Mostrar um selo de “no disco” nos cartões",
   "Show audience score on cards": "Mostrar nota do público nos cartões",
@@ -876,8 +876,8 @@ const extra: Record<string, string> = {
   "Show Up Next on Simkl rail": "Mostrar carrossel A Seguir do Simkl",
   "Show what you're actually watching, under the title in the player.":
     "Mostra o que você está realmente assistindo, abaixo do título no player.",
-  "Show your operating system's own title bar with its minimize, maximize, and close buttons. They stay reachable everywhere, including while a video is playing. Turn this off to use Harbor's built-in window buttons.":
-    "Mostra a barra de título nativa do seu sistema operacional, com os botões de minimizar, maximizar e fechar. Eles ficam acessíveis em qualquer lugar, inclusive durante a reprodução de um vídeo. Desative para usar os botões de janela integrados do Harbor.",
+  "Show your operating system's own title bar with its minimize, maximize, and close buttons. They stay reachable everywhere, including while a video is playing. Turn this off to use Havoc Cine's built-in window buttons.":
+    "Mostra a barra de título nativa do seu sistema operacional, com os botões de minimizar, maximizar e fechar. Eles ficam acessíveis em qualquer lugar, inclusive durante a reprodução de um vídeo. Desative para usar os botões de janela integrados do Havoc Cine.",
   "Showing {shown} of {total}.": "Mostrando {shown} de {total}.",
   Shows: "Séries",
   "Shows each episode's rating. Add your free OMDb API key for real IMDb scores; without it, ratings fall back to TMDB.":
@@ -885,7 +885,7 @@ const extra: Record<string, string> = {
   "Shows the episode synopsis on the cards. Turn it off to hide it.":
     "Mostra a sinopse do episódio nos cartões. Desative para ocultá-la.",
   "Shows titles suitable up to age {age}.": "Mostra títulos adequados até {age} anos.",
-  "Sign in to Stremio first so Harbor knows which watchlist to sync.":
+  "Sign in to Stremio first so Havoc Cine knows which watchlist to sync.":
     "Entre no Stremio primeiro para o HAVOC CINE saber qual lista de interesse sincronizar.",
   "Sign in to Stremio first. This reads the active profile's library.":
     "Entre no Stremio primeiro. Isso lê a biblioteca do perfil ativo.",
@@ -899,7 +899,7 @@ const extra: Record<string, string> = {
   "Skip injected ad?": "Pular anúncio inserido?",
   "Skip injected ads automatically": "Pular anúncios inseridos automaticamente",
   "Skip intros & credits": "Pular introduções e créditos",
-  "Skip the 'stream over peer-to-peer?' prompt and start uncached torrents immediately. Harbor remembers your choice after the first confirmation anyway.":
+  "Skip the 'stream over peer-to-peer?' prompt and start uncached torrents immediately. Havoc Cine remembers your choice after the first confirmation anyway.":
     'Pular o aviso "transmitir via peer-to-peer?" e iniciar torrents não armazenados em cache imediatamente. De qualquer forma, o HAVOC CINE lembra sua escolha após a primeira confirmação.',
   "Skip Who's watching and always start as this profile. PIN-locked profiles can't be a default.":
     'Pular "Quem está assistindo" e sempre iniciar com este perfil. Perfis bloqueados por PIN não podem ser padrão.',
@@ -930,7 +930,7 @@ const extra: Record<string, string> = {
   "Stream cache": "Cache de stream",
   "Stream descriptions": "Descrições de stream",
   "Stream quality in player": "Qualidade do stream no player",
-  "Stream torrents straight from Harbor's built-in engine when you have no debrid set up, or a torrent isn't cached. This connects to peers over your own connection. Turn off to only ever play debrid and direct links.":
+  "Stream torrents straight from Havoc Cine's built-in engine when you have no debrid set up, or a torrent isn't cached. This connects to peers over your own connection. Turn off to only ever play debrid and direct links.":
     "Transmita torrents diretamente pelo mecanismo integrado do HAVOC CINE quando você não tiver debrid configurado, ou quando um torrent não estiver em cache. Isso conecta a peers pela sua própria conexão. Desative para reproduzir apenas debrid e links diretos.",
   "Streaming quality": "Qualidade de streaming",
   Streams: "Streams",
@@ -989,7 +989,7 @@ const extra: Record<string, string> = {
   "This list needs your {key} API key. Add it in Settings, then refresh.":
     "Esta lista precisa da sua chave de API do {key}. Adicione em Configurações e atualize.",
   "This trailer plays on YouTube.": "Este trailer é reproduzido no YouTube.",
-  "This usually means antivirus removed the server file (stremio-server.exe). Add Harbor's install folder to your antivirus exclusions, then reinstall.":
+  "This usually means antivirus removed the server file (stremio-server.exe). Add Havoc Cine's install folder to your antivirus exclusions, then reinstall.":
     "Isso geralmente significa que o antivírus removeu o arquivo do servidor (stremio-server.exe). Adicione a pasta de instalação do HAVOC CINE às exclusões do seu antivírus e reinstale.",
   "Time's up!": "O tempo acabou!",
   title: "título",
@@ -1009,8 +1009,8 @@ const extra: Record<string, string> = {
   "Top left": "Superior esquerdo",
   "Top right": "Superior direito",
   "Torrent name": "Nome do torrent",
-  "Track everything you watch, see your watchlist, and get personalized recommendations on Harbor's home page. Free at trakt.tv.":
-    "Acompanhe tudo o que você assiste, veja sua watchlist e receba recomendações personalizadas na home do Harbor. Gratuito em trakt.tv.",
+  "Track everything you watch, see your watchlist, and get personalized recommendations on Havoc Cine's home page. Free at trakt.tv.":
+    "Acompanhe tudo o que você assiste, veja sua watchlist e receba recomendações personalizadas na home do Havoc Cine. Gratuito em trakt.tv.",
   "Track people": "Acompanhar pessoas",
   Trakt: "Trakt",
   "Trakt account limit reached. Upgrade to Trakt VIP or trim your watchlist.":
@@ -1097,8 +1097,8 @@ const extra: Record<string, string> = {
   "When a movie or episode starts, briefly show its IMDb parental guide (violence, profanity, substances, frightening scenes and more) with severity. Fades on its own.":
     "Quando um filme ou episódio começa, exibir brevemente seu guia parental do IMDb (violência, palavrões, substâncias, cenas assustadoras e mais) com o nível de gravidade. Desaparece sozinho.",
   "When a title is in your local library": "Quando um título está na sua biblioteca local",
-  "When auto-playing the next episode, keep the same release/source you were just watching instead of Harbor's top-ranked stream. Falls back to the best stream if that source isn't available.":
-    "Ao reproduzir automaticamente o próximo episódio, manter o mesmo release/fonte que você estava assistindo em vez do stream mais bem classificado pelo Harbor. Recorre ao melhor stream se essa fonte não estiver disponível.",
+  "When auto-playing the next episode, keep the same release/source you were just watching instead of Havoc Cine's top-ranked stream. Falls back to the best stream if that source isn't available.":
+    "Ao reproduzir automaticamente o próximo episódio, manter o mesmo release/fonte que você estava assistindo em vez do stream mais bem classificado pelo Havoc Cine. Recorre ao melhor stream se essa fonte não estiver disponível.",
   "When in fullscreen, Esc leaves fullscreen instead of closing the player. Press Esc again to close. Turn off to make Esc always close.":
     "Em tela cheia, Esc sai da tela cheia em vez de fechar o player. Pressione Esc novamente para fechar. Desative para que Esc sempre feche.",
   "When time's up, the ship sails away until a parent unlocks it.":

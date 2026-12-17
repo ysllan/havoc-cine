@@ -9,7 +9,7 @@ import ts from "typescript";
 import * as favoritesCleanup from "../src/lib/manga/favorites-cleanup.ts";
 import type { MangaFavoritesStore } from "../src/lib/manga-favorites";
 
-const key = (profile: string) => `harbor.mangafav.v1.${profile}`;
+const key = (profile: string) => `havoc.mangafav.v1.${profile}`;
 const original = {
   id: "old",
   title: "Old title",

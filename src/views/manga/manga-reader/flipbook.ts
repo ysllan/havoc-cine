@@ -75,17 +75,17 @@ type FlipMainProto = {
     size: number,
     callback: FlipPageCallback,
   ) => unknown;
-  __harborPageImageLoadGuard?: boolean;
+  __havocPageImageLoadGuard?: boolean;
   fetchAndCacheImage?: (this: FlipMainInstance, url: string) => Promise<ImageBitmap>;
-  __harborChapterImageGuard?: boolean;
+  __havocChapterImageGuard?: boolean;
   pageLoaded?: (this: FlipMainInstance, ...args: Array<unknown>) => unknown;
   loadPageHTML?: (
     this: FlipMainInstance,
     page: number,
     callback: (this: FlipMainInstance, content: unknown, ...args: Array<unknown>) => unknown,
   ) => unknown;
-  __harborPageLoadedGuard?: boolean;
-  __harborPageHtmlContentGuard?: boolean;
+  __havocPageLoadedGuard?: boolean;
+  __havocPageHtmlContentGuard?: boolean;
 };
 
 type PageFinish = (this: FlipMainInstance, content: unknown, ...args: Array<unknown>) => unknown;
@@ -156,11 +156,11 @@ export function guardPageLoaded(): void {
   // The vendor uses the global fetch function when each texture loads.
   // A short-lived window.fetch override cannot reliably protect late
   // texture requests (page turns, prefetch, StrictMode remounts). Route the
-  // signed Batcave chapter images through Harbor directly at the call site.
+  // signed Batcave chapter images through Havoc Cine directly at the call site.
   if (
     mainProto &&
     typeof mainProto.fetchAndCacheImage === "function" &&
-    !mainProto.__harborChapterImageGuard
+    !mainProto.__havocChapterImageGuard
   ) {
     const originalImageFetch = mainProto.fetchAndCacheImage;
     mainProto.fetchAndCacheImage = function (
@@ -204,7 +204,7 @@ export function guardPageLoaded(): void {
       });
       return pending;
     };
-    mainProto.__harborChapterImageGuard = true;
+    mainProto.__havocChapterImageGuard = true;
   }
   // Vendor WebGL loadPage only handles success from fetchAndCacheImage. On a
   // dropped/invalid HTTP body it leaks a rejection and never settles its page
@@ -213,7 +213,7 @@ export function guardPageLoaded(): void {
   if (
     mainProto &&
     typeof mainProto.loadPage === "function" &&
-    !mainProto.__harborPageImageLoadGuard
+    !mainProto.__havocPageImageLoadGuard
   ) {
     const original = mainProto.loadPage;
     mainProto.loadPage = function (this: FlipMainInstance, index, size, callback) {
@@ -258,25 +258,25 @@ export function guardPageLoaded(): void {
           if (!isDisposed(this)) console.warn("[flipbook] Page texture callback", error);
         });
     };
-    mainProto.__harborPageImageLoadGuard = true;
+    mainProto.__havocPageImageLoadGuard = true;
   }
   if (
     mainProto &&
     typeof mainProto.pageLoaded === "function" &&
-    !mainProto.__harborPageLoadedGuard
+    !mainProto.__havocPageLoadedGuard
   ) {
     const original = mainProto.pageLoaded;
     mainProto.pageLoaded = function (this: FlipMainInstance, ...args: Array<unknown>): unknown {
       if (!this || this.options == null || isDisposed(this)) return undefined;
       return original.apply(this, args);
     };
-    mainProto.__harborPageLoadedGuard = true;
+    mainProto.__havocPageLoadedGuard = true;
   }
 
   if (
     !mainProto ||
     typeof mainProto.loadPageHTML !== "function" ||
-    mainProto.__harborPageHtmlContentGuard
+    mainProto.__havocPageHtmlContentGuard
   )
     return;
   const originalLoadPageHTML = mainProto.loadPageHTML;
@@ -317,7 +317,7 @@ export function guardPageLoaded(): void {
     }
     return result;
   };
-  mainProto.__harborPageHtmlContentGuard = true;
+  mainProto.__havocPageHtmlContentGuard = true;
 }
 
 export function hasNativeZoom(inst: FlipInstance | null): boolean {

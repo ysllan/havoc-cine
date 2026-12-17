@@ -186,8 +186,8 @@ export async function hasActiveSimklPlayback(
   return false;
 }
 
-const SIMKL_PLAYBACK_CACHE_PREFIX = "harbor.simkl.playback_items.v2.";
-const SIMKL_LEGACY_PLAYBACK_CACHE_KEY = "harbor.simkl.playback_items";
+const SIMKL_PLAYBACK_CACHE_PREFIX = "havoc.simkl.playback_items.v2.";
+const SIMKL_LEGACY_PLAYBACK_CACHE_KEY = "havoc.simkl.playback_items";
 const SIMKL_WATCHING_MAX_AGE_MS = 365 * 864e5;
 
 export type SimklPlaybackResult = { items: LibraryItem[]; fresh: boolean };

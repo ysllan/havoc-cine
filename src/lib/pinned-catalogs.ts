@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { durableSetItem } from "@/lib/durable-store";
 
-const KEY = "harbor.pinnedcatalogs.v1";
+const KEY = "havoc.pinnedcatalogs.v1";
 const CAP = 12;
 const subs = new Set<() => void>();
 

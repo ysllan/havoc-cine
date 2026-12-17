@@ -25,15 +25,15 @@ import {
 const INITIAL_PAGES = 2;
 
 const PAGE_MOTION_CSS = `
-.harbor-svc-page {
-  animation: harbor-svc-page 320ms var(--ease-out) both;
+.havoc-svc-page {
+  animation: havoc-svc-page 320ms var(--ease-out) both;
 }
-@keyframes harbor-svc-page {
+@keyframes havoc-svc-page {
   from { opacity: 0; transform: translate3d(0, 14px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .harbor-svc-page { animation: none; }
+  .havoc-svc-page { animation: none; }
 }
 `;
 
@@ -88,7 +88,7 @@ export function MobileServicePage({
 
   return (
     <div
-      className="harbor-svc-page flex flex-col gap-6 pb-[env(safe-area-inset-bottom,0px)]"
+      className="havoc-svc-page flex flex-col gap-6 pb-[env(safe-area-inset-bottom,0px)]"
       style={{ paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 40px)" }}
     >
       <style>{PAGE_MOTION_CSS}</style>

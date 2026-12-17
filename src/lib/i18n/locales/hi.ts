@@ -378,14 +378,14 @@ const hi: Record<string, string> = {
   ...liveWeb,
   ...seekSteps,
   "Refract sync": "Refract सिंक",
-  "Sync watched history and Harbor watchlist changes with Refract.":
+  "Sync watched history and Havoc Cine watchlist changes with Refract.":
     "देखने के इतिहास और HAVOC CINE की वॉचलिस्ट में किए गए बदलावों को Refract के साथ सिंक करें।",
   "Refract personal API key": "Refract की निजी API कुंजी",
   "Verifying...": "सत्यापित किया जा रहा है…",
   "Connect Refract": "Refract कनेक्ट करें",
-  "Refract key saved in Harbor's secret store": "Refract की कुंजी HAVOC CINE के सुरक्षित स्टोर में सहेजी गई है",
+  "Refract key saved in Havoc Cine's secret store": "Refract की कुंजी HAVOC CINE के सुरक्षित स्टोर में सहेजी गई है",
   "Sync watched history and watchlist": "देखने का इतिहास और वॉचलिस्ट सिंक करें",
-  "Send watched history and watchlist changes from Harbor to Refract. Only the primary Harbor profile is synced.":
+  "Send watched history and watchlist changes from Havoc Cine to Refract. Only the primary Havoc Cine profile is synced.":
     "HAVOC CINE से देखने का इतिहास और वॉचलिस्ट में किए गए बदलाव Refract पर भेजें। केवल HAVOC CINE की मुख्य प्रोफ़ाइल सिंक होती है।",
   "Retry pending watches": "लंबित देखने के रिकॉर्ड फिर से भेजें",
   "Disconnect Refract": "Refract डिस्कनेक्ट करें",
@@ -399,9 +399,9 @@ const hi: Record<string, string> = {
   "Automatic watch threshold": "स्वचालित देखने के रिकॉर्ड की सीमा",
   "After {count} minutes": "{count} मिनट बाद",
   "{count}% (default)": "{count}% (डिफ़ॉल्ट)",
-  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Harbor's own completion threshold is unchanged.":
+  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Havoc Cine's own completion threshold is unchanged.":
     "प्लेबैक चुने गए समय या प्रतिशत तक पहुँचने पर फ़िल्म या एपिसोड को Refract में दर्ज करें। सीमा से आगे स्किप करना भी मान्य है। जल्दी दर्ज करने पर सामग्री को देखा हुआ माना जाता है, आंशिक रूप से देखा हुआ नहीं। HAVOC CINE की अपनी देखने की पूर्णता सीमा नहीं बदलती।",
-  "Harbor → Refract Plan to Watch": "HAVOC CINE → Refract: देखने की योजना",
+  "Havoc Cine → Refract Plan to Watch": "HAVOC CINE → Refract: देखने की योजना",
   "New watchlist additions and removals are sent automatically while sync is enabled. Requires library:write; reconnect with an updated key if needed. Existing Refract history and other library statuses are preserved.":
     "सिंक चालू होने पर वॉचलिस्ट में जोड़ी और हटाई गई सामग्री अपने आप भेजी जाती है। library:write अनुमति आवश्यक है; ज़रूरत पड़ने पर अपडेट की गई कुंजी से फिर कनेक्ट करें। Refract का मौजूदा इतिहास और लाइब्रेरी की अन्य स्थितियाँ सुरक्षित रहती हैं।",
   "{sent} sent · {pending} pending · {failed} unmatched":

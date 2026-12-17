@@ -119,7 +119,7 @@ export function useProviderKeys({
       guide: guideButton(
         () => setTmdbGuide(true),
         t(
-          "TMDB asks for an app URL when you create the key. Put any URL at all, like https://harbor.app. The only thing you need back is the API key.",
+          "TMDB asks for an app URL when you create the key. Put any URL at all, like https://havoc.app. The only thing you need back is the API key.",
         ),
       ),
       field: (
@@ -135,7 +135,7 @@ export function useProviderKeys({
           help={
             <>
               {t(
-                "Highly recommended. This is what gives you the full Harbor experience: Popular, Trending, In Theaters, and per-service rails. Free at",
+                "Highly recommended. This is what gives you the full Havoc Cine experience: Popular, Trending, In Theaters, and per-service rails. Free at",
               )}{" "}
               <ExtLink href="https://www.themoviedb.org/settings/api">
                 themoviedb.org/settings/api

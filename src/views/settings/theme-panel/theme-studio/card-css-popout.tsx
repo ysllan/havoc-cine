@@ -24,7 +24,7 @@ const STARTER = `.your-card {
 const HOOKS = [
   { sel: ".your-card", note: "each poster" },
   { sel: ".group:hover .your-card", note: "on hover" },
-  { sel: ".harbor-poster", note: "poster image" },
+  { sel: ".havoc-poster", note: "poster image" },
 ];
 
 export function CardCssPopout({
@@ -107,7 +107,7 @@ export function CardCssPopout({
                   onChange({ css: css.trim() ? `${css.trimEnd()}\n\n${STARTER}` : STARTER })
                 }
                 disabled={hasStarter}
-                className="harbor-press-pop ms-auto flex h-11 items-center gap-1.5 rounded-md bg-elevated px-3 text-[15.5px] font-semibold text-ink-muted transition-colors hover:text-ink disabled:opacity-50 disabled:cursor-default"
+                className="havoc-press-pop ms-auto flex h-11 items-center gap-1.5 rounded-md bg-elevated px-3 text-[15.5px] font-semibold text-ink-muted transition-colors hover:text-ink disabled:opacity-50 disabled:cursor-default"
               >
                 <Sparkles size={16} strokeWidth={2.2} />
                 {hasStarter ? t("Starter added") : t("Insert starter")}
@@ -159,7 +159,7 @@ export function CardCssPopout({
                     className="group relative flex w-full min-w-0 cursor-default flex-col gap-2 text-start transition-[z-index] hover:z-10"
                   >
                     <div className="your-card relative aspect-[2/3] rounded-md bg-elevated">
-                      <div className="harbor-poster absolute inset-0 overflow-hidden rounded-[inherit]">
+                      <div className="havoc-poster absolute inset-0 overflow-hidden rounded-[inherit]">
                         <img
                           src={p.poster}
                           alt=""

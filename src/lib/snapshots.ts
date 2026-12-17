@@ -19,9 +19,9 @@ export function useSnapshotVersion(): number {
   );
 }
 
-const PREFIX = "harbor.snap.";
-const INDEX_KEY = "harbor.snap.index";
-const RETENTION_KEY = "harbor.snap.retention";
+const PREFIX = "havoc.snap.";
+const INDEX_KEY = "havoc.snap.index";
+const RETENTION_KEY = "havoc.snap.retention";
 const MAX_ENTRIES = 80;
 const MAX_TOTAL_BYTES = 2.5 * 1024 * 1024;
 const DEFAULT_RETENTION_DAYS = 30;

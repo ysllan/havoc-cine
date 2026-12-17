@@ -170,7 +170,7 @@ export const AnimeEpisodes = memo(function AnimeEpisodes({
   seasonPosters?: Record<number, string>;
   onSeasonArt?: (sel: SeasonArtSelection | null) => void;
   onCanonicalEntry?: (entryId: string | null, requiresSeasonOwner: boolean) => void;
-  /** Share already-resolved Harbor IMDb ratings with the detail heatmap. */
+  /** Share already-resolved Havoc Cine IMDb ratings with the detail heatmap. */
   onHeatmapRatings?: (ratings: ReadonlyMap<string, number>) => void;
   /** A request from the episode heatmap to bring one episode into view. */
   heatmapJump?: HeatmapJump | null;
@@ -1052,7 +1052,7 @@ export const AnimeEpisodes = memo(function AnimeEpisodes({
     const pending = pendingHeatmapScroll.current;
     if (!pending) return;
 
-    // IMDb tells us which rating cell was clicked, while Harbor's episode rows
+    // IMDb tells us which rating cell was clicked, while Havoc Cine's episode rows
     // tell us which franchise entry and provider season actually render it.
     // This is essential for long franchises whose display pages do not match
     // IMDb's season boundaries (for example One Piece and Naruto).
@@ -1064,7 +1064,7 @@ export const AnimeEpisodes = memo(function AnimeEpisodes({
     const owners = new Set(candidates.map((ep) => ep.sourceMetaId ?? currentId));
     const activeOwner = activeIsAnchor ? currentId : activeEntryId;
     if (owners.size > 1) {
-      // Several Harbor entries claim this coordinate; never guess a part.
+      // Several Havoc Cine entries claim this coordinate; never guess a part.
       pendingHeatmapScroll.current = null;
       if (pendingHeatmapScrollTimeout.current != null) {
         clearTimeout(pendingHeatmapScrollTimeout.current);
@@ -1080,7 +1080,7 @@ export const AnimeEpisodes = memo(function AnimeEpisodes({
       }
     }
 
-    // When Harbor has no franchise row yet (for example a standalone entry),
+    // When Havoc Cine has no franchise row yet (for example a standalone entry),
     // the visible season picker is still a safe fallback. Do not use it for an
     // ambiguous owner, handled above.
     // Never infer a season from the episode number: alternate anime orders can

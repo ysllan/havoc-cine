@@ -40,7 +40,7 @@ export async function createFaceDetector(): Promise<FaceDetector> {
   try {
     // In the ES module worker the classic MediaPipe loader relies on
     // importScripts(), which module workers reject; its fallback then imports
-    // the script without publishing ModuleFactory to the worker global. Harbor
+    // the script without publishing ModuleFactory to the worker global. Havoc Cine
     // ships MediaPipe's module-worker runtime locally, so select it explicitly
     // instead of relaxing CSP or loading executable code remotely. The main
     // thread loads the classic runtime through a <script> tag, which is fine.

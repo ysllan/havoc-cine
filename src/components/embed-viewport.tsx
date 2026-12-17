@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useT } from "@/lib/i18n";
 
-const EVENT = "harbor:open-embed-viewport";
+const EVENT = "havoc:open-embed-viewport";
 
 type EmbedDetail = { url: string; title?: string };
 

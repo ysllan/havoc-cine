@@ -25,8 +25,8 @@ export type BpWhoLayer = {
 
 /**
  * Open policy is not reinvented here. ProfilesProvider already resolves
- * profilePromptInterval, defaultProfileId, the harbor.pickerShown session flag
- * and harbor.profile.lastSelectAt into pickerOpen, and it never opens for a
+ * profilePromptInterval, defaultProfileId, the havoc.pickerShown session flag
+ * and havoc.profile.lastSelectAt into pickerOpen, and it never opens for a
  * single-profile household. A second policy is how a household gets prompted
  * twice, so this reads that one and adds only the manual open.
  */

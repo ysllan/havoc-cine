@@ -1,5 +1,5 @@
 /** Programmatic menu setup is not exploration; keyboard/remote movement is. */
-export const MENU_FOCUS_INTENT = "harbor:menu-focus-intent";
+export const MENU_FOCUS_INTENT = "havoc:menu-focus-intent";
 
 export function focusMenuCommand(element: HTMLElement) {
   element.focus({ preventScroll: true });

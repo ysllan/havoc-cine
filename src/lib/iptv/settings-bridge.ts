@@ -1,6 +1,6 @@
 import type { XtreamContainer } from "./xtream";
 
-const STORAGE_KEY = "harbor.settings";
+const STORAGE_KEY = "havoc.settings";
 
 function readSettings(): Record<string, unknown> {
   try {

@@ -1,7 +1,7 @@
 import { ATLAS_SUMMARY_FIELDS } from "./igdb-data";
 
 // A small, sourced editorial collection. Artwork and game details are hydrated from IGDB.
-// These are dated milestones, not a claim that Harbor tracks changing records live.
+// These are dated milestones, not a claim that Havoc Cine tracks changing records live.
 export const GAME_MILESTONES = [
   {
     id: 121,

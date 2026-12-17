@@ -1,4 +1,4 @@
-// Mirrors Harbor's Row/NavChevron controls for this standalone review surface.
+// Mirrors Havoc Cine's Row/NavChevron controls for this standalone review surface.
 const CHEVRON='M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z';
 const RAIL={dragThreshold:6,minDuration:280,maxDuration:620,baseDuration:260,distanceTime:.45,friction:.004};
 const states=new WeakMap();
@@ -34,11 +34,11 @@ function fitRail(row) {
 export function railMarkup(content,title,trackClass='media-row',extraClass='') {
  const label=title.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const edge=(dir,name)=>`<button class="rail-edge rail-${name}" data-direction="${dir}" aria-label="Scroll ${name}: ${label}" disabled tabindex="-1"><span><svg viewBox="0 0 320 512" aria-hidden="true"><path d="${CHEVRON}" fill="currentColor"/></svg></span></button>`;
- return `<div class="harbor-rail ${extraClass}"><div class="rail-track ${trackClass}" role="group" aria-label="${label}">${content}</div>${edge(-1,'left')}${edge(1,'right')}</div>`;
+ return `<div class="havoc-rail ${extraClass}"><div class="rail-track ${trackClass}" role="group" aria-label="${label}">${content}</div>${edge(-1,'left')}${edge(1,'right')}</div>`;
 }
 
 export function updateRail(row) {
- const rail=row.closest('.harbor-rail');if(!rail)return;
+ const rail=row.closest('.havoc-rail');if(!rail)return;
  const left=rail.querySelector('.rail-left'),right=rail.querySelector('.rail-right');
  const rtl=isRtl(row),position=Math.abs(row.scrollLeft);
  const previous=rtl?position<maxScroll(row)-3:position>3,next=rtl?position>3:position<maxScroll(row)-3;

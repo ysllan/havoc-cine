@@ -37,7 +37,7 @@ test("burning subtitles into a compatible stream keeps to the receiver's limits"
   );
   assert.equal(limits.force_h264, false);
   assert.equal(limits.force_aac, false);
-  // Subtitles start a conversion, and Harbor may remux a file on its own: either way the cast
+  // Subtitles start a conversion, and Havoc Cine may remux a file on its own: either way the cast
   // carries those limits instead of none, for the stream as it was and for one swapped in.
   for (const kind of ["compat", "swapped"] as const) {
     assert.deepEqual(castProfile({ kind, profile: limits }, false), limits, kind);

@@ -51,7 +51,7 @@ pub fn locate_ffmpeg() -> Option<std::path::PathBuf> {
     if cfg!(windows) {
         owned.push("ffmpeg.exe".into());
         owned.push("ffmpeg".into());
-        // Bundled / dev tree relative to harbor.exe
+        // Bundled / dev tree relative to havoc.exe
         if let Ok(exe) = std::env::current_exe() {
             if let Some(dir) = exe.parent() {
                 owned.push(dir.join("ffmpeg.exe").to_string_lossy().to_string());
@@ -195,7 +195,7 @@ pub fn locate_ffmpeg() -> Option<std::path::PathBuf> {
             use std::os::unix::fs::PermissionsExt;
             if let Ok(meta) = std::fs::metadata(&p) {
                 if meta.permissions().mode() & 0o111 != 0 {
-                    eprintln!("[harbor::transcode] ffmpeg execution probe failed but file exists at {p:?} — trusting it");
+                    eprintln!("[havoc::transcode] ffmpeg execution probe failed but file exists at {p:?} — trusting it");
                     return Some(p);
                 }
             }
@@ -249,7 +249,7 @@ pub struct ProbedCodecs {
 
 pub async fn probe_codecs(url: &str, headers: &HashMap<String, String>) -> ProbedCodecs {
     let Some(ffprobe) = locate_ffprobe() else {
-        eprintln!("[harbor::transcode] ffprobe not found, skipping codec probe");
+        eprintln!("[havoc::transcode] ffprobe not found, skipping codec probe");
         return ProbedCodecs::default();
     };
     let mut cmd = std::process::Command::new(&ffprobe);
@@ -300,14 +300,14 @@ pub async fn probe_codecs(url: &str, headers: &HashMap<String, String>) -> Probe
             match crate::process_output::output(cmd, std::time::Duration::from_secs(12)).await {
                 Ok(output) => output,
                 Err(error) => {
-                    eprintln!("[harbor::transcode] ffprobe failed: {}", error);
+                    eprintln!("[havoc::transcode] ffprobe failed: {}", error);
                     return None;
                 }
             };
         let stdout = String::from_utf8_lossy(&output.stdout);
         let stderr = String::from_utf8_lossy(&output.stderr);
         if !stderr.trim().is_empty() {
-            eprintln!("[harbor::transcode][ffprobe] {}", stderr.trim());
+            eprintln!("[havoc::transcode][ffprobe] {}", stderr.trim());
         }
         let mut result = ProbedCodecs::default();
         let mut cur_type: Option<String> = None;
@@ -435,7 +435,7 @@ pub async fn handle_transcode(
         probe_codecs(url, headers).await
     };
     eprintln!(
-        "[harbor::transcode] probed: video={:?} audio={:?}",
+        "[havoc::transcode] probed: video={:?} audio={:?}",
         probed.video, probed.audio
     );
 
@@ -444,7 +444,7 @@ pub async fn handle_transcode(
     let reencode_video = profile.force_h264 || !video_is_h264 || burn_sub.is_some();
     let reencode_audio = profile.fragmented_mp4 || profile.force_aac || !audio_is_aac;
     eprintln!(
-        "[harbor::transcode] plan: reencode_video={} reencode_audio={}",
+        "[havoc::transcode] plan: reencode_video={} reencode_audio={}",
         reencode_video, reencode_audio
     );
 
@@ -492,7 +492,7 @@ pub async fn handle_transcode(
         if let Some((path, force_style)) = burn_sub {
             vf.push(',');
             vf.push_str(&crate::cast_subs::burn_filter(path, force_style));
-            eprintln!("[harbor::transcode] subtitle burn-in filter: {}", vf);
+            eprintln!("[havoc::transcode] subtitle burn-in filter: {}", vf);
         }
         cmd.arg("-c:v")
             .arg("libx264")
@@ -567,7 +567,7 @@ pub async fn handle_transcode(
         .map(|a| a.to_string_lossy().to_string())
         .collect();
     eprintln!(
-        "[harbor::transcode] spawning: {:?} {}",
+        "[havoc::transcode] spawning: {:?} {}",
         ffmpeg,
         args_dbg.join(" ")
     );
@@ -576,7 +576,7 @@ pub async fn handle_transcode(
     let mut child = match cmd.spawn() {
         Ok(c) => c,
         Err(e) => {
-            eprintln!("[harbor::transcode] spawn failed: {e}");
+            eprintln!("[havoc::transcode] spawn failed: {e}");
             return (
                 StatusCode::INTERNAL_SERVER_ERROR,
                 format!("ffmpeg spawn failed: {}", e),
@@ -600,15 +600,15 @@ pub async fn handle_transcode(
             use tokio::io::AsyncBufReadExt;
             let mut reader = tokio::io::BufReader::new(stderr).lines();
             while let Ok(Some(line)) = reader.next_line().await {
-                eprintln!("[harbor::transcode][ffmpeg] {line}");
+                eprintln!("[havoc::transcode][ffmpeg] {line}");
             }
         });
     }
 
     tokio::spawn(async move {
         match child.wait().await {
-            Ok(status) => eprintln!("[harbor::transcode] ffmpeg exited: {status}"),
-            Err(e) => eprintln!("[harbor::transcode] ffmpeg wait err: {e}"),
+            Ok(status) => eprintln!("[havoc::transcode] ffmpeg exited: {status}"),
+            Err(e) => eprintln!("[havoc::transcode] ffmpeg wait err: {e}"),
         }
     });
 

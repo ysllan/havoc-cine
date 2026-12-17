@@ -11,7 +11,7 @@ import { ensureRelated, prefetchRelated, relatedResolved } from "./affinity";
 import { themeById } from "./themes";
 import type { StoredVoyage, Voyage, VoyageState, VoyageTheme } from "./types";
 
-const KEY = "harbor.voyage.v1";
+const KEY = "havoc.voyage.v1";
 
 function dayKey(offset = 0): string {
   const d = new Date();

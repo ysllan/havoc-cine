@@ -107,7 +107,7 @@ test("large Cinemeta episode lists persist whole across restart without localSto
 
 test("legacy Cinemeta data is removed only after a committed migration", async () => {
   const legacy = new Map([
-    ["harbor.cinemeta.meta.v1", JSON.stringify({ "series:tt1": { t: Date.now(), m: metadata() } })],
+    ["havoc.cinemeta.meta.v1", JSON.stringify({ "series:tt1": { t: Date.now(), m: metadata() } })],
   ]);
   const failed = fixture({ legacy, persist: false });
   const loader = async () => {
@@ -136,7 +136,7 @@ test("Cinemeta placeholder freshness and clearing cannot pin old episode data", 
   f.advance(2 * MEDIA_TTL.recent);
   await f.withMetaCache("series", "tt1", loader);
   assert.equal(calls, 2);
-  f.legacy.set("harbor.cinemeta.meta.v1", "{}");
+  f.legacy.set("havoc.cinemeta.meta.v1", "{}");
   await f.clear();
   assert.equal(f.records.size, 0);
   assert.equal(f.legacy.size, 0);

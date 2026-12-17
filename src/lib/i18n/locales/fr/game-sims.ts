@@ -108,7 +108,7 @@ export default {
   "games.sims.mtsCatMisc": "Divers",
   "games.sims.mtsCatTools": "Outils",
   "games.sims.mtsIntro":
-    "Importez un mod ou du contenu personnalisé dans Harbor. Collez sa page Les Sims 4, puis choisissez le fichier voulu.",
+    "Importez un mod ou du contenu personnalisé dans Havoc Cine. Collez sa page Les Sims 4, puis choisissez le fichier voulu.",
   "games.sims.mtsPage": "Page de téléchargement",
   "games.sims.mtsLoad": "Trouver les fichiers",
   "games.sims.mtsBrowse": "Parcourir Mod The Sims",

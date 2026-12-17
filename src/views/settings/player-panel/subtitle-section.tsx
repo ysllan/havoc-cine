@@ -168,8 +168,8 @@ export function SubtitleStylePanel() {
       },
     ],
     isDefault
-      ? "Subtitle style is at the Harbor default."
-      : "Puts every subtitle option back to the Harbor default.",
+      ? "Subtitle style is at the Havoc Cine default."
+      : "Puts every subtitle option back to the Havoc Cine default.",
   );
 
   return (
@@ -199,7 +199,7 @@ export function SubtitleStylePanel() {
                 value={settings.subBoxOpacity}
                 onChange={(e) => update({ subBoxOpacity: parseFloat(e.target.value) })}
                 aria-label={t("Background opacity")}
-                className="harbor-slider h-11 min-w-0 flex-1"
+                className="havoc-slider h-11 min-w-0 flex-1"
                 style={fillStyle(settings.subBoxOpacity, 0.2, 1, 0.05)}
               />
               <span className={SLIDER_VALUE}>{`${boxOpacityPct}%`}</span>
@@ -228,7 +228,7 @@ export function SubtitleStylePanel() {
                   if (Number.isFinite(v)) update({ subBorderSize: Math.min(6, Math.max(1, v)) });
                 }}
                 aria-label={t("Outline thickness")}
-                className="harbor-slider h-11 min-w-0 flex-1"
+                className="havoc-slider h-11 min-w-0 flex-1"
                 style={fillStyle(Math.max(1, settings.subBorderSize), 1, 6, 0.5)}
               />
               <span className={SLIDER_VALUE}>{`${Math.max(1, settings.subBorderSize)}px`}</span>
@@ -269,7 +269,7 @@ export function SubtitleStylePanel() {
               value={settings.subFontSize}
               onChange={(e) => update({ subFontSize: parseInt(e.target.value, 10) })}
               aria-label={t("Subtitle font size")}
-              className="harbor-slider h-11 min-w-0 flex-1"
+              className="havoc-slider h-11 min-w-0 flex-1"
               style={fillStyle(settings.subFontSize, 16, 120)}
             />
             <span className={SLIDER_VALUE}>{`${settings.subFontSize}px`}</span>
@@ -306,7 +306,7 @@ export function SubtitleStylePanel() {
                 if (Number.isFinite(v)) update({ subOpacity: Math.max(0.2, Math.min(1, v)) });
               }}
               aria-label={t("Opacity")}
-              className="harbor-slider h-11 min-w-0 flex-1"
+              className="havoc-slider h-11 min-w-0 flex-1"
               style={fillStyle(settings.subOpacity ?? 1, 0.2, 1, 0.05)}
             />
             <span className={SLIDER_VALUE}>{`${opacityPct}%`}</span>
@@ -331,7 +331,7 @@ export function SubtitleStylePanel() {
               value={settings.subMarginY}
               onChange={(e) => update({ subMarginY: parseInt(e.target.value, 10) })}
               aria-label={t("Distance from bottom")}
-              className="harbor-slider h-11 min-w-0 flex-1"
+              className="havoc-slider h-11 min-w-0 flex-1"
               style={fillStyle(settings.subMarginY, 0, 100)}
             />
             <span className={SLIDER_VALUE}>{`${settings.subMarginY}%`}</span>
@@ -671,7 +671,7 @@ function FontPicker() {
       const id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
       const bytes = await file.arrayBuffer();
       const family = sfntFamilyName(bytes) ?? undefined;
-      const face = new FontFace(`harbor-font-${id}`, bytes, { display: "swap" });
+      const face = new FontFace(`havoc-font-${id}`, bytes, { display: "swap" });
       await face.load();
       await saveFontData(id, dataUrl);
       const baseName = file.name.replace(/\.(ttf|otf|woff2?|ttc)$/i, "");
@@ -736,7 +736,7 @@ function FontPicker() {
       for (const f of customFonts) {
         let ok = false;
         document.fonts.forEach((face) => {
-          if (face.family === `harbor-font-${f.id}` && face.status === "loaded") ok = true;
+          if (face.family === `havoc-font-${f.id}` && face.status === "loaded") ok = true;
         });
         if (!ok) missing.add(f.id);
       }
@@ -894,7 +894,7 @@ function ConfirmDeleteFont({
       <div className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto p-6">
         <p className={`max-w-[66ch] ${ROW_DESC}`}>
           <span className="font-semibold text-ink">{name}</span>{" "}
-          {t("will be removed from Harbor. Anything you've set to use it will fall back to Inter.")}
+          {t("will be removed from Havoc Cine. Anything you've set to use it will fall back to Inter.")}
         </p>
       </div>
       <div className="flex items-center justify-end gap-2.5 px-6 pb-6">

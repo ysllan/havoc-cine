@@ -36,12 +36,12 @@ export default {
 
   "games.sources.site.title": "افتح موقعًا",
   "games.sources.site.note":
-    "الصق رابط صفحة تنزيل من أي موقع. يفتحه HAVOC CINE في نافذته الخاصة، تختار الملف هناك، ثم ينزل داخل Harbor.",
+    "الصق رابط صفحة تنزيل من أي موقع. يفتحه HAVOC CINE في نافذته الخاصة، تختار الملف هناك، ثم ينزل داخل Havoc Cine.",
   "games.sources.site.url": "رابط الصفحة",
   "games.sources.site.open": "افتح الموقع",
   "games.sources.site.invalid": "يجب أن يكون رابط https عام.",
   "games.sources.browser.intro":
-    "لا تحتاج إلى حساب Debrid. اختر ملفًا على {host}، ثم اختر مكان حفظه في Harbor.",
+    "لا تحتاج إلى حساب Debrid. اختر ملفًا على {host}، ثم اختر مكان حفظه في Havoc Cine.",
   "games.sources.browser.fallback":
     "إذا لم يبدأ التنزيل تلقائيًا، استخدم رابط {host} الاحتياطي في الصفحة. سيلتقط HAVOC CINE الملف على أي حال.",
 
@@ -54,7 +54,7 @@ export default {
   "games.sources.browser.another": "اختيار ملف آخر",
 
   "games.sources.browser.failed":
-    "تعذّر على {host} إرسال الملف إلى Harbor. حاول مجددًا أو افتحه على {host}.",
+    "تعذّر على {host} إرسال الملف إلى Havoc Cine. حاول مجددًا أو افتحه على {host}.",
 
   "games.sources.browser.timeout": "انتهت مهلة اختيار الملف. افتح {host} مجددًا لاختيار ملف.",
 
@@ -179,7 +179,7 @@ export default {
 
   "games.sources.discovery.change": "تغيير الرابط",
 
-  "games.sources.discovery.harbor": "كتالوج HAVOC CINE",
+  "games.sources.discovery.havoc": "كتالوج HAVOC CINE",
 
   "games.sources.discovery.community": "كتالوج متوافق مع Hydra",
 

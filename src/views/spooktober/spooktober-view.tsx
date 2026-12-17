@@ -194,7 +194,7 @@ function SpooktoberContent({ active, onBack, playlistRequest, entryToken }: Spoo
     const root = host.current?.shadowRoot;
     if (!ready || !root) return;
     const style = document.createElement("style");
-    style.dataset.harborTheme = "";
+    style.dataset.havocTheme = "";
     style.textContent = playingMarkStyles + nativeTheme;
     root.append(style);
     return () => style.remove();
@@ -204,7 +204,7 @@ function SpooktoberContent({ active, onBack, playlistRequest, entryToken }: Spoo
     <div className="spooktober-native-view">
       <div
         ref={host}
-        className="spooktober-world harbor-scroll"
+        className="spooktober-world havoc-scroll"
         hidden={!!playlist}
         tabIndex={-1}
         aria-label="Spooktober"

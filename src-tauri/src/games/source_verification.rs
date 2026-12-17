@@ -3,9 +3,9 @@
 //! the server demands Sec-CH-UA client hints (Critical-CH) that a native request does
 //! not send, so a reqwest retry carrying the cookie is challenged again and returns
 //! 403. The body is therefore read in the window that cleared the challenge. That page
-//! is read by native evaluation; remote pages do not need access to Harbor commands.
+//! is read by native evaluation; remote pages do not need access to Havoc Cine commands.
 use super::source_verification_policy as policy;
-use crate::http_fetch::{public_http_client, HarborFetchResponse};
+use crate::http_fetch::{public_http_client, HavocFetchResponse};
 use base64::Engine;
 use sha2::{Digest, Sha256};
 use std::{collections::HashMap, sync::{Arc, Mutex, OnceLock, atomic::{AtomicBool, Ordering}}, time::{Duration, Instant}};
@@ -108,19 +108,19 @@ fn create_window(app: &tauri::AppHandle, profile: &str, id: &str, url: &reqwest:
     if !matches(&state().lock().map_err(|_| "source_verify_failed")?.active, profile, id) { return Err("source_verify_canceled"); }
     let origin = url.clone(); let expected = url.clone(); let close_profile = profile.to_owned(); let close_id = id.to_owned();
     let builder = WebviewWindowBuilder::new(app, label(profile, id), WebviewUrl::External("about:blank".parse().unwrap()))
-        .title(format!("{} · Harbor", url.host_str().unwrap_or("Harbor")))
+        .title(format!("{} · Havoc Cine", url.host_str().unwrap_or("Havoc Cine")))
         .inner_size(900.0, 680.0).min_inner_size(460.0, 400.0)
         .visible(false).focused(false).incognito(true).user_agent(agent)
         .initialization_script(READ_SCRIPT
-            .replace("__HARBOR_SOURCE_MAX_BYTES__", &policy::MAX_BYTES.to_string())
-            .replace("__HARBOR_SOURCE_URL__", &serde_json::to_string(url.as_str()).unwrap()))
+            .replace("__HAVOC_SOURCE_MAX_BYTES__", &policy::MAX_BYTES.to_string())
+            .replace("__HAVOC_SOURCE_URL__", &serde_json::to_string(url.as_str()).unwrap()))
         .on_navigation(move |next| policy::navigable(&origin, next.as_str()))
         .on_new_window(|_, _| tauri::webview::NewWindowResponse::Deny)
         .on_download(move |_, event| {
             if let tauri::webview::DownloadEvent::Requested { url, .. } = event {
                 if url == expected { downloaded.store(true, Ordering::Release); }
             }
-            // The catalog always passes through Harbor's size/deadline checks.
+            // The catalog always passes through Havoc Cine's size/deadline checks.
             false
         });
     // InPrivate is a controller setting. WebView2 still shares the environment
@@ -186,7 +186,7 @@ async fn verify_inner(app: tauri::AppHandle, profile: String, id: String, url: r
 async fn read_browser(window: &WebviewWindow) -> Result<Option<BrowserRead>> {
     let (send, received) = tokio::sync::oneshot::channel();
     let send = Mutex::new(Some(send));
-    window.eval_with_callback("window.__harborSourceResult || null", move |value| {
+    window.eval_with_callback("window.__havocSourceResult || null", move |value| {
         if let Ok(mut send) = send.lock() {
             if let Some(send) = send.take() { let _ = send.send(value); }
         }
@@ -199,7 +199,7 @@ async fn read_browser(window: &WebviewWindow) -> Result<Option<BrowserRead>> {
     serde_json::from_str(&value).map_err(|_| "source_verify_failed")
 }
 
-pub async fn fetch(profile: String, url: String, max_bytes: usize) -> Result<Option<HarborFetchResponse>> {
+pub async fn fetch(profile: String, url: String, max_bytes: usize) -> Result<Option<HavocFetchResponse>> {
     if !policy::profile(&profile) || max_bytes == 0 || max_bytes > policy::MAX_BYTES { return Err("source_limit"); }
     let Ok(url) = policy::source(&url) else { return Ok(None); };
     {
@@ -208,7 +208,7 @@ pub async fn fetch(profile: String, url: String, max_bytes: usize) -> Result<Opt
         state.bodies.retain(|_, (_, stored)| now.duration_since(*stored) < BODY_TTL);
         if let Some((body, _)) = state.bodies.get(&(profile.clone(), url.to_string())) {
             if body.len() > max_bytes { return Err("source_limit"); }
-            return Ok(Some(HarborFetchResponse { status: 200, ok: true,
+            return Ok(Some(HavocFetchResponse { status: 200, ok: true,
                 body: base64::engine::general_purpose::STANDARD.encode(body.as_bytes()),
                 asset_path: None,
                 content_type: Some("application/json".into()),
@@ -236,7 +236,7 @@ pub async fn fetch(profile: String, url: String, max_bytes: usize) -> Result<Opt
     }).await.map_err(|_| "source_network")?
 }
 
-async fn read_response(mut response: reqwest::Response, max_bytes: usize, url: &reqwest::Url) -> Result<HarborFetchResponse> {
+async fn read_response(mut response: reqwest::Response, max_bytes: usize, url: &reqwest::Url) -> Result<HavocFetchResponse> {
         let status = response.status();
         if response.content_length().is_some_and(|bytes| bytes > max_bytes as u64) { return Err("source_limit"); }
         let headers: HashMap<String, String> = ["content-type", "content-length", "etag", "last-modified", "link", "x-wp-totalpages"].into_iter()
@@ -246,7 +246,7 @@ async fn read_response(mut response: reqwest::Response, max_bytes: usize, url: &
             if chunk.len() > max_bytes.saturating_sub(body.len()) { return Err("source_limit"); }
             body.extend_from_slice(&chunk);
         }
-        Ok(HarborFetchResponse { status: status.as_u16(), ok: status.is_success(),
+        Ok(HavocFetchResponse { status: status.as_u16(), ok: status.is_success(),
             body: base64::engine::general_purpose::STANDARD.encode(body), asset_path: None, content_type: headers.get("content-type").cloned(), headers, url: Some(url.to_string()) })
 }
 

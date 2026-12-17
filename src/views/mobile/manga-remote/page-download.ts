@@ -58,7 +58,7 @@ export function savePageDownload({
 }
 
 export type PageDownloadDestination = "pc" | "phone";
-const DESTINATION_KEY = "harbor.manga.remote.page-download-destination.v1";
+const DESTINATION_KEY = "havoc.manga.remote.page-download-destination.v1";
 
 export function readPageDownloadDestination(): PageDownloadDestination | null {
   try {

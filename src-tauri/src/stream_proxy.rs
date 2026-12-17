@@ -129,7 +129,7 @@ impl ProxyState {
                 .redirect(reqwest::redirect::Policy::none())
                 // Providers are frequently on the LAN (NzbDAV, media servers) while
                 // VPN and proxy tools export HTTP(S)_PROXY for the public internet.
-                // Every other Harbor HTTP client disables the environment proxy;
+                // Every other Havoc Cine HTTP client disables the environment proxy;
                 // without this the relay fails for exactly those sources.
                 .no_proxy()
                 .build()
@@ -399,7 +399,7 @@ impl ProxyState {
         if hls {
             let id = self.hls.register_job(job).await?;
             let url = format!("http://{}:{}/cast/hls/{}/master.m3u8", host, self.port, id);
-            eprintln!("[harbor::proxy] cast HLS session: {url}");
+            eprintln!("[havoc::proxy] cast HLS session: {url}");
             return Ok(RegisterResult { session_id: id, url });
         }
         let id = format!("ts-{}", Uuid::new_v4());
@@ -420,7 +420,7 @@ impl ProxyState {
         };
         self.sessions.write().await.insert(id.clone(), session);
         let url = format!("http://{}:{}/s/{}.ts", host, self.port, id);
-        eprintln!("[harbor::proxy] cast MPEG-TS session: {url}");
+        eprintln!("[havoc::proxy] cast MPEG-TS session: {url}");
         Ok(RegisterResult { session_id: id, url })
     }
 
@@ -826,14 +826,14 @@ fn start_prebuffer(
         let state = match fetch_prebuffer_prefix(client, &url, &headers, byte_limit).await {
             Ok(prefix) => {
                 eprintln!(
-                    "[harbor::proxy] playback prefix ready bytes={} total={}",
+                    "[havoc::proxy] playback prefix ready bytes={} total={}",
                     prefix.bytes.len(),
                     prefix.total_size
                 );
                 PrebufferState::Ready(Arc::new(prefix))
             }
             Err(reason) => {
-                eprintln!("[harbor::proxy] playback prefix unavailable reason={reason}");
+                eprintln!("[havoc::proxy] playback prefix unavailable reason={reason}");
                 PrebufferState::Failed
             }
         };
@@ -1078,7 +1078,7 @@ async fn serve_cast_ts(
     };
     crate::proc_guard::adopt(&child);
     eprintln!(
-        "[harbor::proxy] cast MPEG-TS started seek={:.1} video={} audio={}",
+        "[havoc::proxy] cast MPEG-TS started seek={:.1} video={} audio={}",
         job.seek_sec, job.plan.summary.video, job.plan.summary.audio
     );
     if let Some(stderr) = crate::child_pipe::take_stderr(&mut child) {
@@ -1113,7 +1113,7 @@ async fn handle_stream(
         .get("range")
         .and_then(|v| v.to_str().ok())
         .unwrap_or("(no-range)");
-    eprintln!("[harbor::proxy] req id={id} ua={ua} range={range}");
+    eprintln!("[havoc::proxy] req id={id} ua={ua} range={range}");
     let Some(session) = state.touch_session(&id).await else {
         return (StatusCode::NOT_FOUND, "session not found").into_response();
     };
@@ -1135,7 +1135,7 @@ async fn handle_stream(
     }
 
     if let Some(response) = prepared_prefix_response(&session, &headers) {
-        eprintln!("[harbor::proxy] served playback prefix id={id}");
+        eprintln!("[havoc::proxy] served playback prefix id={id}");
         return response;
     }
 
@@ -1158,7 +1158,7 @@ async fn handle_playlist(
         .get("range")
         .and_then(|v| v.to_str().ok())
         .unwrap_or("(no-range)");
-    eprintln!("[harbor::proxy] playlist req id={id} path={rest} ua={ua} range={range}");
+    eprintln!("[havoc::proxy] playlist req id={id} path={rest} ua={ua} range={range}");
     let Some(session) = state.touch_session(&id).await else {
         return (StatusCode::NOT_FOUND, "session not found").into_response();
     };
@@ -1238,7 +1238,7 @@ async fn forward_upstream(
         .unwrap_or("(none)")
         .to_string();
     eprintln!(
-        "[harbor::proxy] upstream status={} ct={} content-range={} content-length={}",
+        "[havoc::proxy] upstream status={} ct={} content-range={} content-length={}",
         status, upstream_ct, upstream_cr, upstream_cl
     );
     let mut response_headers = HeaderMap::new();
@@ -1272,7 +1272,7 @@ async fn forward_upstream(
         let ct = guess_ct_from_url(upstream_url);
         if let Ok(value) = HeaderValue::from_str(ct) {
             response_headers.insert(HeaderName::from_static("content-type"), value);
-            eprintln!("[harbor::proxy] forced content-type={ct} (upstream was {upstream_ct})");
+            eprintln!("[havoc::proxy] forced content-type={ct} (upstream was {upstream_ct})");
         }
     }
     if response_headers.get("accept-ranges").is_none() {
@@ -1582,11 +1582,11 @@ mod tests {
         assert_eq!(job.starting_later(0.0).plan.output, job.plan.output);
     }
 
-    /// End to end with FFmpeg: set `HARBOR_TEST_CAST_CLIP` to a local clip of at least 70 s, with `ffmpeg`/`ffprobe` on `PATH`.
+    /// End to end with FFmpeg: set `HAVOC_TEST_CAST_CLIP` to a local clip of at least 70 s, with `ffmpeg`/`ffprobe` on `PATH`.
     #[tokio::test(flavor = "multi_thread")]
     async fn a_tv_remote_seek_restarts_the_conversion_at_the_asked_time() {
-        let Ok(clip) = std::env::var("HARBOR_TEST_CAST_CLIP") else {
-            eprintln!("HARBOR_TEST_CAST_CLIP unset; skipping the FFmpeg time-seek check");
+        let Ok(clip) = std::env::var("HAVOC_TEST_CAST_CLIP") else {
+            eprintln!("HAVOC_TEST_CAST_CLIP unset; skipping the FFmpeg time-seek check");
             return;
         };
         let state = ProxyState::start().await.expect("cast server");

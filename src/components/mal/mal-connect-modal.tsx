@@ -40,7 +40,7 @@ export function MalConnectModal({ onClose }: { onClose: () => void }) {
       ? t("Connected")
       : connectState.kind === "verifying"
         ? t("Verifying")
-        : t("Authorize Harbor on MyAnimeList");
+        : t("Authorize Havoc Cine on MyAnimeList");
 
   return (
     <ModalShell closing={closing} onDismiss={onCancel}>
@@ -73,7 +73,7 @@ export function MalConnectModal({ onClose }: { onClose: () => void }) {
           <>
             <p className="text-[13px] leading-relaxed text-ink-muted">
               {t(
-                "Approve Harbor in your browser, then return here. If Harbor does not open automatically, use Open Harbor on the confirmation page or paste the code below.",
+                "Approve Havoc Cine in your browser, then return here. If Havoc Cine does not open automatically, use Open Havoc Cine on the confirmation page or paste the code below.",
               )}
             </p>
             <textarea
@@ -123,7 +123,7 @@ export function MalConnectModal({ onClose }: { onClose: () => void }) {
           <button
             type="button"
             onClick={beginConnect}
-            className="harbor-press-pop flex h-9 items-center gap-1.5 rounded-md bg-elevated px-4 text-[12.5px] font-semibold text-ink-muted transition-colors hover:text-ink"
+            className="havoc-press-pop flex h-9 items-center gap-1.5 rounded-md bg-elevated px-4 text-[12.5px] font-semibold text-ink-muted transition-colors hover:text-ink"
           >
             {t("Open MyAnimeList again")}
             <ExternalLink size={12} strokeWidth={2.2} />
@@ -132,7 +132,7 @@ export function MalConnectModal({ onClose }: { onClose: () => void }) {
             type="button"
             onClick={verify}
             disabled={!draftCode.trim()}
-            className="harbor-press-pop h-9 rounded-md bg-ink px-4 text-[12.5px] font-semibold text-canvas transition-colors hover:opacity-90 disabled:opacity-40"
+            className="havoc-press-pop h-9 rounded-md bg-ink px-4 text-[12.5px] font-semibold text-canvas transition-colors hover:opacity-90 disabled:opacity-40"
           >
             {t("Connect")}
           </button>
@@ -144,14 +144,14 @@ export function MalConnectModal({ onClose }: { onClose: () => void }) {
           <button
             type="button"
             onClick={onCancel}
-            className="harbor-press-pop h-9 rounded-md bg-elevated px-4 text-[12.5px] font-semibold text-ink-muted transition-colors hover:text-ink"
+            className="havoc-press-pop h-9 rounded-md bg-elevated px-4 text-[12.5px] font-semibold text-ink-muted transition-colors hover:text-ink"
           >
             {t("Cancel")}
           </button>
           <button
             type="button"
             onClick={beginConnect}
-            className="harbor-press-pop h-9 rounded-md bg-ink px-4 text-[12.5px] font-semibold text-canvas transition-colors hover:opacity-90"
+            className="havoc-press-pop h-9 rounded-md bg-ink px-4 text-[12.5px] font-semibold text-canvas transition-colors hover:opacity-90"
           >
             {t("Try again")}
           </button>

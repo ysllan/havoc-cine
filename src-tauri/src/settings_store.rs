@@ -150,10 +150,10 @@ mod tests {
     use super::{read_user_data_file, write_atomic};
 
     fn temp_dir(name: &str) -> std::path::PathBuf {
-        let base = std::env::var_os("HARBOR_TEST_ROOT")
+        let base = std::env::var_os("HAVOC_TEST_ROOT")
             .map(std::path::PathBuf::from)
             .unwrap_or_else(std::env::temp_dir);
-        let dir = base.join(format!("harbor-user-data-{name}-{}", std::process::id()));
+        let dir = base.join(format!("havoc-user-data-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         dir
@@ -170,7 +170,7 @@ mod tests {
     fn user_data_write_then_read_round_trips_and_leaves_no_temp_file() {
         let dir = temp_dir("roundtrip");
         let path = dir.join("user-data.json");
-        let content = r#"{"harbor.watchevents.v1.p1":"[{\"id\":\"tt0903747\"}]"}"#;
+        let content = r#"{"havoc.watchevents.v1.p1":"[{\"id\":\"tt0903747\"}]"}"#;
         write_atomic(&path, content).unwrap();
         write_atomic(&path, content).unwrap();
         assert_eq!(read_user_data_file(&path), Ok(Some(content.to_string())));
@@ -182,7 +182,7 @@ mod tests {
     fn user_data_corrupt_file_is_returned_unchanged_for_the_frontend_to_rebuild() {
         let dir = temp_dir("corrupt");
         let path = dir.join("user-data.json");
-        for corrupt in ["", "{\"harbor.watchevents.v1.p1\": \"[{\\\"id", "[1,2]"] {
+        for corrupt in ["", "{\"havoc.watchevents.v1.p1\": \"[{\\\"id", "[1,2]"] {
             std::fs::write(&path, corrupt).unwrap();
             assert_eq!(read_user_data_file(&path), Ok(Some(corrupt.to_string())));
         }

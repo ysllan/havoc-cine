@@ -18,7 +18,7 @@ export type SongIdToastMsg = {
   song?: { title: string; artist: string; album: string; artwork: string };
 };
 
-const TOAST_EVENT = "harbor:song-id-toast";
+const TOAST_EVENT = "havoc:song-id-toast";
 
 function toast(msg: SongIdToastMsg): void {
   window.dispatchEvent(new CustomEvent(TOAST_EVENT, { detail: msg }));

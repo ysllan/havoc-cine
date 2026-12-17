@@ -4,8 +4,8 @@ import { resolve } from "node:path";
 import test from "node:test";
 import ts from "typescript";
 
-const SHARED_PREFIX = "harbor.localcw.v1.";
-const PRIVATE_PREFIX = "harbor.localcw.private.v1.";
+const SHARED_PREFIX = "havoc.localcw.v1.";
+const PRIVATE_PREFIX = "havoc.localcw.private.v1.";
 
 function harness(opts: { privateId?: string | null; nuvio?: boolean; activeId?: string } = {}) {
   const data = new Map<string, string>();

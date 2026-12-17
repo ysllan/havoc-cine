@@ -2,7 +2,7 @@ import { readFile, readdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 
-const mainDir = resolve("android-native/app/src/main/java/com/harbor/tv");
+const mainDir = resolve("android-native/app/src/main/java/com/havoc/tv");
 const stringsPath = resolve("android-native/app/src/main/res/values/strings.xml");
 if (!existsSync(stringsPath)) {
   console.log("check-tv-resources: skipped, android-native/ is not in this checkout");
@@ -80,7 +80,7 @@ for (const [key, body] of bodies) if (/%\d+\$|%[sd]/.test(body)) takesArgs.add(k
 const advisory = [];
 for (const [name, source] of sources) {
   for (const key of takesArgs) {
-    const re = new RegExp("HarborText\\.get\\(\\s*R\\.string\\." + key + "\\s*\\)", "g");
+    const re = new RegExp("HavocText\\.get\\(\\s*R\\.string\\." + key + "\\s*\\)", "g");
     for (const match of source.matchAll(re)) {
       const before = source.slice(Math.max(0, match.index - 200), match.index);
       const after = source.slice(match.index + match[0].length, match.index + match[0].length + 40);
@@ -134,7 +134,7 @@ function slotsNeeded(body) {
 }
 
 for (const [name, source] of sources) {
-  for (const match of source.matchAll(/HarborText\.get\(\s*R\.string\.(\w+)\s*,/g)) {
+  for (const match of source.matchAll(/HavocText\.get\(\s*R\.string\.(\w+)\s*,/g)) {
     const key = match[1];
     let i = match.index + match[0].length;
     let depth = 1;
@@ -175,7 +175,7 @@ function pluralSlots(body) {
 const pluralCalls = new Map();
 for (const [name, source] of sources) {
   for (const match of source.matchAll(
-    /(?:HarborText\.plural|pluralStringResource)\(\s*R\.plurals\.(\w+)\s*,/g,
+    /(?:HavocText\.plural|pluralStringResource)\(\s*R\.plurals\.(\w+)\s*,/g,
   )) {
     let i = match.index + match[0].length;
     let depth = 1;

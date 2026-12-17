@@ -1,22 +1,22 @@
 import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
-import { fetchRankList, peekRankSnapshot, type HarborRankExplanation } from "@/lib/harbor-rank";
+import { fetchRankList, peekRankSnapshot, type HavocRankExplanation } from "@/lib/havoc-rank";
 import { useT } from "@/lib/i18n";
 import { useView } from "@/lib/view";
 
 export function TopPeopleCta({ title }: { title?: string }) {
   const { openPeople } = useView();
   const t = useT();
-  const [people, setPeople] = useState<HarborRankExplanation[]>([]);
+  const [people, setPeople] = useState<HavocRankExplanation[]>([]);
 
   useEffect(() => {
     let cancelled = false;
-    const snap = peekRankSnapshot("harbor", "Acting", null);
-    if (snap && snap.source === "harbor") {
+    const snap = peekRankSnapshot("havoc", "Acting", null);
+    if (snap && snap.source === "havoc") {
       setPeople(snap.list.filter((p) => p.profilePath).slice(0, 6));
     }
-    fetchRankList("harbor", "Acting", null).then((r) => {
-      if (cancelled || !r || r.source !== "harbor") return;
+    fetchRankList("havoc", "Acting", null).then((r) => {
+      if (cancelled || !r || r.source !== "havoc") return;
       setPeople(r.list.filter((p) => p.profilePath).slice(0, 6));
     });
     return () => {

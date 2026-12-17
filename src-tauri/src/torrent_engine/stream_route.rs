@@ -45,7 +45,7 @@ async fn health() -> &'static str {
 async fn h_settings() -> Response {
     let body = serde_json::json!({
         "values": {
-            "serverVersion": "harbor-engine",
+            "serverVersion": "havoc-engine",
             "appPath": "",
             "cacheRoot": "",
             "cacheSize": serde_json::Value::Null,
@@ -284,7 +284,7 @@ async fn stream_file_inner(
                 let mut response =
                     (StatusCode::SERVICE_UNAVAILABLE, "engine-no-useful-peers").into_response();
                 response.headers_mut().insert(
-                    "x-harbor-stream-error",
+                    "x-havoc-stream-error",
                     HeaderValue::from_static("no-useful-peers"),
                 );
                 return response;

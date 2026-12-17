@@ -5,7 +5,7 @@ export type AvatarPack = { id: string; name: string; createdAt: number; items: A
 
 export const UPLOADS_ID = "uploads";
 
-const DB_NAME = "harbor-avatar-packs";
+const DB_NAME = "havoc-avatar-packs";
 const STORE = "packs";
 const VERSION = 1;
 

@@ -127,10 +127,10 @@ test("embedded export uses the loaded media and its own headers after player rec
 test("a saved single long cue survives bounded local read and decoding without provider-candidate heuristics", async () => {
   const previousWindow = globalThis.window;
   Object.assign(globalThis, { window: { __TAURI_INTERNALS__: {} } });
-  const fixture = await mkdtemp(path.join(tmpdir(), "harbor-subtitle-read-test-"));
+  const fixture = await mkdtemp(path.join(tmpdir(), "havoc-subtitle-read-test-"));
   const savedPath = path.join(fixture, "synced.srt");
   // Same bytes as the controlled Live sync native save: +0.1 baked into a 357s cue.
-  const savedText = "1\n00:00:02,100 --> 00:05:59,100\nHarbor synthetic subtitle track\n";
+  const savedText = "1\n00:00:02,100 --> 00:05:59,100\nHavocCine synthetic subtitle track\n";
   const cues = parseSubtitle(savedText);
   let embeddedExtractions = 0;
   const checkPath = (value: string) => {
@@ -204,7 +204,7 @@ test("a saved single long cue survives bounded local read and decoding without p
     Object.assign(globalThis, { window: previousWindow });
     const resolved = path.resolve(fixture);
     assert.ok(resolved.startsWith(path.resolve(tmpdir()) + path.sep));
-    assert.ok(path.basename(resolved).startsWith("harbor-subtitle-read-test-"));
+    assert.ok(path.basename(resolved).startsWith("havoc-subtitle-read-test-"));
     await rm(resolved, { recursive: true, force: true });
   }
 });

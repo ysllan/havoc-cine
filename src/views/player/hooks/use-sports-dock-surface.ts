@@ -4,7 +4,7 @@ import { useLayoutEffect, type RefObject } from "react";
 export function useSportsDockSurface(active: boolean, mount: RefObject<HTMLDivElement | null>) {
   useLayoutEffect(() => {
     if (!active) return;
-    const backdrop = document.querySelector<HTMLElement>("[data-harbor-native-backdrop]");
+    const backdrop = document.querySelector<HTMLElement>("[data-havoc-native-backdrop]");
     const video = mount.current;
     if (!backdrop || !video) return;
     const previous = backdrop.style.clipPath;
@@ -30,11 +30,11 @@ export function useSportsDockSurface(active: boolean, mount: RefObject<HTMLDivEl
     observer.observe(backdrop);
     observer.observe(video);
     window.addEventListener("resize", update);
-    window.addEventListener("harbor:mpv-refresh-geom", update);
+    window.addEventListener("havoc:mpv-refresh-geom", update);
     return () => {
       observer.disconnect();
       window.removeEventListener("resize", update);
-      window.removeEventListener("harbor:mpv-refresh-geom", update);
+      window.removeEventListener("havoc:mpv-refresh-geom", update);
       backdrop.style.clipPath = previous;
       backdrop.style.backgroundColor = previousBackground;
     };

@@ -82,7 +82,7 @@ test("Nuvio mode records expunge targets without touching the Stremio cloud", as
   await api.expungeLeachedNuvioItemsFromStremio();
 
   assert.equal(state.requests.length, 0, "no Stremio request may run while Nuvio is active");
-  assert.deepEqual(JSON.parse(data.get("harbor.stremio.expunge-targets.v1")), ["tt111"]);
+  assert.deepEqual(JSON.parse(data.get("havoc.stremio.expunge-targets.v1")), ["tt111"]);
   assert.equal(state.sanitized, 1);
 });
 
@@ -121,7 +121,7 @@ test("Stremio activation drains deferred targets and removes the cloud items", a
   assert.equal(put.collection, "libraryItem");
   assert.equal(put.changes[0]._id, "tt111");
   assert.equal(put.changes[0].removed, true);
-  assert.equal(data.has("harbor.stremio.expunge-targets.v1"), false);
+  assert.equal(data.has("havoc.stremio.expunge-targets.v1"), false);
 });
 
 test("deferred targets survive when no Stremio auth key is available", async () => {
@@ -133,5 +133,5 @@ test("deferred targets survive when no Stremio auth key is available", async () 
   await api.expungeLeachedNuvioItemsFromStremio();
 
   assert.equal(state.requests.length, 0);
-  assert.deepEqual(JSON.parse(data.get("harbor.stremio.expunge-targets.v1")), ["tt222"]);
+  assert.deepEqual(JSON.parse(data.get("havoc.stremio.expunge-targets.v1")), ["tt222"]);
 });

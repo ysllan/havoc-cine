@@ -1,5 +1,5 @@
 #!/bin/sh
-# Harbor TV acceptance run. One command from a reconnected device to a verdict.
+# Havoc Cine TV acceptance run. One command from a reconnected device to a verdict.
 #
 #   ./verify-tv.sh debug     install and verify the debug apk
 #   ./verify-tv.sh release   install and verify the release apk
@@ -10,9 +10,9 @@
 # SKIP, never a pass.
 
 VARIANT=${1:-release}
-ROOT=D:/harbor-beta/android-native/app/build/outputs/apk
+ROOT=D:/havoc-beta/android-native/app/build/outputs/apk
 APK=$ROOT/$VARIANT/app-$VARIANT.apk
-PKG=com.harbor.tv
+PKG=com.havoc.tv
 ACT=$PKG/.MainActivity
 FAILED=0
 
@@ -23,7 +23,7 @@ fail() { say "$1" "FAIL  $2"; FAILED=1; }
 say "apk" "$(basename "$APK") $(stat -c '%s' "$APK") bytes"
 say "md5" "$(md5sum "$APK" | cut -d' ' -f1)"
 
-NEWER=$(find D:/harbor-beta/android-native/app/src -newer "$APK" -name '*.kt' | wc -l)
+NEWER=$(find D:/havoc-beta/android-native/app/src -newer "$APK" -name '*.kt' | wc -l)
 if [ "$NEWER" -eq 0 ]; then say "sources newer than apk" "PASS  0"; else fail "sources newer than apk" "$NEWER, apk is stale"; fi
 
 adb connect 192.168.1.29:5555 >/dev/null 2>&1
@@ -44,7 +44,7 @@ adb shell am start -n $ACT >/dev/null 2>&1
 
 n=0
 while [ $n -lt 30 ]; do
-  adb logcat -d -s HarborBoot:I 2>/dev/null | grep -q bootline && break
+  adb logcat -d -s HavocBoot:I 2>/dev/null | grep -q bootline && break
   adb logcat -d 2>/dev/null | grep -q "FATAL EXCEPTION" && break
   sleep 2; n=$((n+1))
 done
@@ -56,16 +56,16 @@ if [ "$F" -eq 0 ]; then say "FATAL EXCEPTION" "PASS  0"; else fail "FATAL EXCEPT
 S=$(adb logcat -d 2>/dev/null | grep -ci "Reading a state that was created")
 if [ "$S" -eq 0 ]; then say "snapshot crash class" "PASS  0"; else fail "snapshot crash class" "$S"; fi
 
-BL=$(adb logcat -d -s HarborBoot:I 2>/dev/null | grep bootline | tail -1)
+BL=$(adb logcat -d -s HavocBoot:I 2>/dev/null | grep bootline | tail -1)
 if [ -n "$BL" ]; then
   say "bootline" "$(echo "$BL" | grep -oE 'app=[0-9]+ .*preApp=[0-9]+' | cut -c1-90)"
 else
   fail "bootline" "never printed, app may not have painted"
 fi
 
-say "tier" "$(adb logcat -d -s HarborTier:I 2>/dev/null | tail -1 | sed 's/.*HarborTier: //' | cut -c1-88)"
+say "tier" "$(adb logcat -d -s HavocTier:I 2>/dev/null | tail -1 | sed 's/.*HavocTier: //' | cut -c1-88)"
 
-for T in HarborSimkl HarborAniList HarborDecode HarborSkip; do
+for T in HavocSimkl HavocAniList HavocDecode HavocSkip; do
   C=$(adb logcat -d -s $T:I 2>/dev/null | grep -c .)
   say "$T lines" "$C"
 done

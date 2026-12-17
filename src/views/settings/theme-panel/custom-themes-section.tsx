@@ -32,7 +32,7 @@ import {
 import { requestThemeEditor } from "./theme-editor-store";
 import type { StoreTab } from "./custom-themes-section/community-store/store-tabs";
 import { importForeignTheme } from "@/lib/theme-import";
-import { isHarborStyleName, parseHarborStyle, serializeHarborStyle } from "@/lib/harborstyle";
+import { isHavocStyleName, parseHavocStyle, serializeHavocStyle } from "@/lib/havocstyle";
 import { useSettings, type Settings } from "@/lib/settings";
 import { pushActivityHint } from "@/lib/discord/activity-hint";
 import {
@@ -75,8 +75,8 @@ export function CustomThemesSection({
     switch (message) {
       case "This file isn't a readable theme.":
         return t("This file isn't a readable theme.");
-      case "This file isn't a Harbor theme.":
-        return t("This file isn't a Harbor theme.");
+      case "This file isn't a Havoc Cine theme.":
+        return t("This file isn't a Havoc Cine theme.");
       case "Theme is missing a name.":
         return t("Theme is missing a name.");
       case "This theme's preview colors look invalid.":
@@ -114,8 +114,8 @@ export function CustomThemesSection({
       ).detail;
       openLibrary(detail?.tab ?? "library", detail?.storeTab);
     };
-    window.addEventListener("harbor:open-theme-library", onOpen);
-    return () => window.removeEventListener("harbor:open-theme-library", onOpen);
+    window.addEventListener("havoc:open-theme-library", onOpen);
+    return () => window.removeEventListener("havoc:open-theme-library", onOpen);
   }, [openLibrary]);
 
   useEffect(() => {
@@ -175,9 +175,9 @@ export function CustomThemesSection({
         return;
       }
       const text = await file.text();
-      let result = isHarborStyleName(file.name) ? parseHarborStyle(text) : parseThemeJson(text);
-      if (!result.ok && !isHarborStyleName(file.name) && /(^|\n)\s*@tokens\b/.test(text)) {
-        result = parseHarborStyle(text);
+      let result = isHavocStyleName(file.name) ? parseHavocStyle(text) : parseThemeJson(text);
+      if (!result.ok && !isHavocStyleName(file.name) && /(^|\n)\s*@tokens\b/.test(text)) {
+        result = parseHavocStyle(text);
       }
       if (!result.ok) {
         const foreign = importForeignTheme(text, file.name);
@@ -211,7 +211,7 @@ export function CustomThemesSection({
     const input = document.createElement("input");
     input.type = "file";
     input.accept =
-      ".harborstyle,.json,.txt,.harbortheme.json,.yaml,.yml,.ini,.xml,application/json,text/plain";
+      ".havocstyle,.json,.txt,.havoctheme.json,.yaml,.yml,.ini,.xml,application/json,text/plain";
     input.onchange = () => {
       const f = input.files?.[0];
       if (f) importFile(f);
@@ -240,15 +240,15 @@ export function CustomThemesSection({
   const showExport = (id: string) => {
     const preset = getThemeById(id);
     if (!preset) return;
-    setExportText(serializeHarborStyle(preset));
+    setExportText(serializeHavocStyle(preset));
   };
 
   const downloadThemeFile = async (id: string) => {
     const preset = getThemeById(id);
     if (!preset) return;
-    const text = serializeHarborStyle(preset);
+    const text = serializeHavocStyle(preset);
     const safeName = preset.name.replace(/[^a-z0-9-_]+/gi, "-").toLowerCase() || "theme";
-    await downloadText(`${safeName}.harborstyle`, text, ["harborstyle"]);
+    await downloadText(`${safeName}.havocstyle`, text, ["havocstyle"]);
   };
 
   if (studioOpen) {
@@ -342,7 +342,7 @@ function ThemeScriptConsent({ theme }: { theme: CustomTheme }) {
         </p>
         <p className="mt-0.5 text-ink-muted">
           {t(
-            "Theme scripts get full access to Harbor and your files. Only run a script from a theme you trust.",
+            "Theme scripts get full access to Havoc Cine and your files. Only run a script from a theme you trust.",
           )}
         </p>
       </div>
@@ -351,8 +351,8 @@ function ThemeScriptConsent({ theme }: { theme: CustomTheme }) {
         onClick={() => (pending ? grantThemeJsConsent(theme) : revokeThemeJsConsent(theme.id))}
         className={
           pending
-            ? "harbor-press-pop flex h-11 shrink-0 items-center rounded-[8px] bg-ink px-4 text-[15.5px] font-semibold text-canvas transition-opacity hover:opacity-90"
-            : "harbor-press-pop flex h-11 shrink-0 items-center rounded-[8px] bg-ink/[0.08] px-4 text-[15.5px] font-semibold text-ink transition-colors hover:bg-ink/[0.14]"
+            ? "havoc-press-pop flex h-11 shrink-0 items-center rounded-[8px] bg-ink px-4 text-[15.5px] font-semibold text-canvas transition-opacity hover:opacity-90"
+            : "havoc-press-pop flex h-11 shrink-0 items-center rounded-[8px] bg-ink/[0.08] px-4 text-[15.5px] font-semibold text-ink transition-colors hover:bg-ink/[0.14]"
         }
       >
         {pending ? t("Run this theme's script") : t("Turn off script")}

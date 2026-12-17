@@ -1,7 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { SkipBackIcon, SkipIcon } from "@/components/icons/harbor-glyphs";
+import { SkipBackIcon, SkipIcon } from "@/components/icons/havoc-glyphs";
 import { useT } from "@/lib/i18n";
 import { matchPlayerKey, storedHotkeyOverrides, type HotkeyId } from "@/lib/hotkeys";
 import { broadcastFromPipSession } from "@/lib/sports/broadcast-pip";

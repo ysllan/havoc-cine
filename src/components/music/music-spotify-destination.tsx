@@ -159,7 +159,7 @@ export function MusicSpotifyDestination({
             }
           : previous,
       );
-      window.dispatchEvent(new Event("harbor:spotify-library-changed"));
+      window.dispatchEvent(new Event("havoc:spotify-library-changed"));
     } catch (error) {
       if (generation.current === run) setError(spotifyLibraryErrorKey(error));
     } finally {

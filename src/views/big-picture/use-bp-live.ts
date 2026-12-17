@@ -24,7 +24,7 @@ import {
 
 export type { ChannelRail, NowItem };
 
-const ACTIVE_KEY = "harbor.iptv.active";
+const ACTIVE_KEY = "havoc.iptv.active";
 const EMPTY_CHANNELS: IptvChannel[] = [];
 const TICK_MS = 30_000;
 const MAX_STALE_MS = 5 * 60_000;

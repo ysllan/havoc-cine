@@ -7,10 +7,10 @@ use serde::{Deserialize, Serialize};
 use tauri::ipc::Channel;
 use tokio::io::AsyncWriteExt;
 
-const MARKER: &str = "harbor-install.json";
-const STAGE_PREFIX: &str = "harbor-update-";
-const SETUP_NAME: &str = "harbor-shipyard.exe";
-const LOG_NAME: &str = "harbor-shipyard.log";
+const MARKER: &str = "havoc-install.json";
+const STAGE_PREFIX: &str = "havoc-update-";
+const SETUP_NAME: &str = "havoc-cine-installer.exe";
+const LOG_NAME: &str = "havoc-cine-installer.log";
 const GRACE_MS: u64 = 2_000;
 const POLL_MS: u64 = 100;
 const FLUSH_STEPS: u32 = 16;
@@ -45,19 +45,19 @@ fn payload_version(version: &str) -> Result<u64, String> {
             .iter()
             .any(|part| part.is_empty() || !part.bytes().all(|c| c.is_ascii_digit()))
     {
-        return Err("the running Harbor version cannot be used for installer recovery".into());
+        return Err("the running Havoc Cine version cannot be used for installer recovery".into());
     }
     let major = parts[0].parse::<u64>().map_err(|e| e.to_string())?;
     let minor = parts[1].parse::<u64>().map_err(|e| e.to_string())?;
     let patch = parts[2].parse::<u64>().map_err(|e| e.to_string())?;
     if minor >= 1_000 || patch >= 1_000 {
-        return Err("the running Harbor version cannot be used for installer recovery".into());
+        return Err("the running Havoc Cine version cannot be used for installer recovery".into());
     }
     major
         .checked_mul(1_000_000)
         .and_then(|value| value.checked_add(minor * 1_000))
         .and_then(|value| value.checked_add(patch))
-        .ok_or_else(|| "the running Harbor version cannot be used for installer recovery".into())
+        .ok_or_else(|| "the running Havoc Cine version cannot be used for installer recovery".into())
 }
 
 fn ensure_recovery_marker(dest: &Path, version: &str) -> Result<bool, String> {
@@ -66,10 +66,10 @@ fn ensure_recovery_marker(dest: &Path, version: &str) -> Result<bool, String> {
         return read_install_marker(dest)
             .filter(|value| value.payload_version.unwrap_or(0) > 0)
             .map(|_| false)
-            .ok_or_else(|| "the existing Harbor install marker is invalid".into());
+            .ok_or_else(|| "the existing Havoc Cine install marker is invalid".into());
     }
-    if !dest.join("harbor.exe").is_file() {
-        return Err("the Harbor installation is missing harbor.exe".into());
+    if !dest.join("havoc.exe").is_file() {
+        return Err("the Havoc Cine installation is missing havoc.exe".into());
     }
     let installed_at = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
@@ -79,19 +79,19 @@ fn ensure_recovery_marker(dest: &Path, version: &str) -> Result<bool, String> {
         "payloadVersion": payload_version(version)?,
         "version": version,
         "installedAt": installed_at,
-        "installer": "harbor-bootstrap",
+        "installer": "havoc-bootstrap",
     });
     let mut file = std::fs::OpenOptions::new()
         .create_new(true)
         .write(true)
         .open(&marker)
-        .map_err(|e| format!("cannot create the Harbor install marker: {e}"))?;
+        .map_err(|e| format!("cannot create the Havoc Cine install marker: {e}"))?;
     serde_json::to_writer_pretty(&mut file, &body)
-        .map_err(|e| format!("cannot write the Harbor install marker: {e}"))?;
+        .map_err(|e| format!("cannot write the Havoc Cine install marker: {e}"))?;
     file.write_all(b"\n")
-        .map_err(|e| format!("cannot write the Harbor install marker: {e}"))?;
+        .map_err(|e| format!("cannot write the Havoc Cine install marker: {e}"))?;
     file.sync_all()
-        .map_err(|e| format!("cannot flush the Harbor install marker: {e}"))?;
+        .map_err(|e| format!("cannot flush the Havoc Cine install marker: {e}"))?;
     Ok(true)
 }
 
@@ -374,18 +374,18 @@ fn spawn_setup(
         .stdout(std::process::Stdio::null())
         .stderr(std::process::Stdio::null())
         .spawn()
-        .map_err(|e| format!("could not start Harbor Shipyard: {}", e))?;
+        .map_err(|e| format!("could not start Havoc Cine Installer: {}", e))?;
     let deadline = std::time::Instant::now() + std::time::Duration::from_millis(GRACE_MS);
     while std::time::Instant::now() < deadline {
         match child.try_wait() {
             Ok(Some(status)) => {
                 return Err(format!(
-                    "Harbor Shipyard stopped straight away with exit code {}",
+                    "Havoc Cine Installer stopped straight away with exit code {}",
                     status.code().unwrap_or(-1)
                 ))
             }
             Ok(None) => std::thread::sleep(std::time::Duration::from_millis(POLL_MS)),
-            Err(e) => return Err(format!("could not watch Harbor Shipyard: {}", e)),
+            Err(e) => return Err(format!("could not watch Havoc Cine Installer: {}", e)),
         }
     }
     Ok(())
@@ -410,7 +410,7 @@ fn spawn_setup(
  * Without a usable copy the app asks before downloading the full installer once more.
  */
 
-/// Parses "harbor-update-<version>-<uuid>" back to the version it was staged for. The uuid is a
+/// Parses "havoc-update-<version>-<uuid>" back to the version it was staged for. The uuid is a
 /// fixed 36 characters, so the version is everything before the last 37 characters.
 fn staged_version(name: &str) -> Option<String> {
     let rest = name.strip_prefix(STAGE_PREFIX)?;
@@ -575,7 +575,7 @@ fn verified_staged_setup(app: &tauri::AppHandle, requested: Option<&str>) -> Res
             let installed = app.package_info().version.to_string();
             if version != installed {
                 return Err(
-                    "That Harbor Setup is for a different version than the one installed.".into(),
+                    "That Havoc Cine Setup is for a different version than the one installed.".into(),
                 );
             }
             Ok((path, version))
@@ -583,7 +583,7 @@ fn verified_staged_setup(app: &tauri::AppHandle, requested: Option<&str>) -> Res
         _ => {
             let installed = app.package_info().version.to_string();
             find_staged_setup(app, Some(&installed))
-                .ok_or_else(|| "no verified Harbor Setup was found on this PC".to_string())
+                .ok_or_else(|| "no verified Havoc Cine Setup was found on this PC".to_string())
         }
     }
 }
@@ -601,7 +601,7 @@ fn spawn_interactive(setup: &Path) -> Result<(), String> {
         .stderr(std::process::Stdio::null())
         .spawn()
         .map(|_| ())
-        .map_err(|e| format!("could not start Harbor Setup: {e}"))
+        .map_err(|e| format!("could not start Havoc Cine Setup: {e}"))
 }
 
 #[cfg(not(windows))]
@@ -633,9 +633,9 @@ pub async fn modify_probe(app: tauri::AppHandle) -> Result<ModifyProbe, String> 
     })
 }
 
-/// Opens the staged Harbor Setup interactively so its Components screen can change which
+/// Opens the staged Havoc Cine Setup interactively so its Components screen can change which
 /// features are installed. Unlike an update handoff nothing is applied automatically: the user
-/// walks the normal installer and can cancel at any step. Harbor closes first with the same
+/// walks the normal installer and can cancel at any step. Havoc Cine closes first with the same
 /// graceful flush an update uses, so nothing is lost while the installer works.
 #[tauri::command]
 pub async fn modify_open(app: tauri::AppHandle, path: Option<String>) -> Result<(), String> {
@@ -658,7 +658,7 @@ fn quit_for_handoff(app: tauri::AppHandle) {
         use tauri::{Emitter, Manager};
         if let Some(window) = app.get_webview_window("main") {
             crate::CLOSE_FLUSH_DONE.store(false, std::sync::atomic::Ordering::SeqCst);
-            let _ = window.emit("harbor://app-closing", ());
+            let _ = window.emit("havoc://app-closing", ());
             for _ in 0..FLUSH_STEPS {
                 if crate::CLOSE_FLUSH_DONE.load(std::sync::atomic::Ordering::SeqCst) {
                     break;
@@ -699,7 +699,7 @@ pub async fn handoff_launch(app: tauri::AppHandle, version: Option<String>) -> R
         return Err("the staged installer is no longer on disk".to_string());
     }
     let target =
-        install_dir().ok_or_else(|| "cannot resolve the Harbor install folder".to_string())?;
+        install_dir().ok_or_else(|| "cannot resolve the Havoc Cine install folder".to_string())?;
     let log = setup.with_file_name(LOG_NAME);
     let from = app.package_info().version.to_string();
     let pid = std::process::id();
@@ -723,7 +723,7 @@ pub fn handoff_confirm(app: tauri::AppHandle, window: tauri::WebviewWindow) -> R
         return Ok(());
     }
     let dest = install_dir().ok_or("cannot resolve the install directory")?;
-    harbor_install_recovery::acknowledge(&dest, &app.package_info().version.to_string())
+    havoc_cine_install_recovery::acknowledge(&dest, &app.package_info().version.to_string())
         .map_err(|e| e.to_string())
 }
 
@@ -735,7 +735,7 @@ pub async fn handoff_save_backup(app: tauri::AppHandle, content: String) -> Resu
     }
     let backup: serde_json::Value =
         serde_json::from_str(&content).map_err(|_| "invalid recovery backup")?;
-    if backup.get("format").and_then(|v| v.as_str()) != Some("harbor-backup") {
+    if backup.get("format").and_then(|v| v.as_str()) != Some("havoc-backup") {
         return Err("invalid recovery backup format".into());
     }
     let dir = app
@@ -770,26 +770,26 @@ mod tests {
     use super::*;
 
     fn fixture() -> PathBuf {
-        std::env::temp_dir().join(format!("harbor-handoff-bootstrap-{}", uuid::Uuid::new_v4()))
+        std::env::temp_dir().join(format!("havoc-handoff-bootstrap-{}", uuid::Uuid::new_v4()))
     }
 
     #[test]
     fn bootstraps_a_recoverable_nsis_install() {
         let dest = fixture();
         std::fs::create_dir_all(&dest).unwrap();
-        std::fs::write(dest.join("harbor.exe"), b"test").unwrap();
+        std::fs::write(dest.join("havoc.exe"), b"test").unwrap();
 
-        assert!(harbor_install_recovery::Transaction::begin(&dest, "0.999.1").is_err());
+        assert!(havoc_cine_install_recovery::Transaction::begin(&dest, "0.999.1").is_err());
         assert!(ensure_recovery_marker(&dest, "0.9.124").unwrap());
 
         let marker: serde_json::Value =
             serde_json::from_str(&std::fs::read_to_string(dest.join(MARKER)).unwrap()).unwrap();
         assert_eq!(marker["payloadVersion"], 9_124);
         assert_eq!(marker["version"], "0.9.124");
-        assert_eq!(marker["installer"], "harbor-bootstrap");
+        assert_eq!(marker["installer"], "havoc-bootstrap");
         assert!(!ensure_recovery_marker(&dest, "0.9.124").unwrap());
 
-        let transaction = harbor_install_recovery::Transaction::begin(&dest, "0.999.1").unwrap();
+        let transaction = havoc_cine_install_recovery::Transaction::begin(&dest, "0.999.1").unwrap();
         let recovery = transaction.root().to_path_buf();
         drop(transaction);
         std::fs::remove_dir_all(recovery).unwrap();
@@ -800,7 +800,7 @@ mod tests {
     fn refuses_to_replace_an_invalid_marker() {
         let dest = fixture();
         std::fs::create_dir_all(&dest).unwrap();
-        std::fs::write(dest.join("harbor.exe"), b"test").unwrap();
+        std::fs::write(dest.join("havoc.exe"), b"test").unwrap();
         std::fs::write(dest.join(MARKER), b"not json").unwrap();
 
         assert!(ensure_recovery_marker(&dest, "0.9.124").is_err());

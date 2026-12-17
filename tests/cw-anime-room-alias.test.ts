@@ -96,7 +96,7 @@ test("the CW alias warmup discovers an exact TMDB external ID and persists the p
   assert.equal(h.api.isDetectedAnime("tmdb:tv:280042"), true);
   assert.deepEqual(h.calls.tmdbImdb, ["tmdb:tv:280042"]);
   h.flushTimers();
-  assert.ok(JSON.parse(h.stored.get("harbor.anime.detected.v2") ?? "[]").includes("tmdb:tv:280042"));
+  assert.ok(JSON.parse(h.stored.get("havoc.anime.detected.v2") ?? "[]").includes("tmdb:tv:280042"));
 });
 
 test("a public metadata external-ID lookup can classify the alias without a TMDB key", async () => {
@@ -141,7 +141,7 @@ test("a stale TMDB negative cannot override a verified IMDb anime and is replace
   const id = "tmdb:tv:280042";
   const imdb = "tt33258199";
   const h = fixture({
-    "harbor.anime.notanime.v2": JSON.stringify({ t: Date.now(), ids: [id] }),
+    "havoc.anime.notanime.v2": JSON.stringify({ t: Date.now(), ids: [id] }),
   });
   h.cachedImdb.set(id, imdb);
   h.metas.set(imdb, { genres: ["Animation"], country: "Japan" });
@@ -150,11 +150,11 @@ test("a stale TMDB negative cannot override a verified IMDb anime and is replace
   assert.equal(h.api.isDetectedAnime(imdb), true);
   assert.equal(h.api.isDetectedAnime(id), true);
   // The cached link alone is not yet a persisted TMDB positive.
-  assert.equal(JSON.parse(h.stored.get("harbor.anime.detected.v2") ?? "[]").includes(id), false);
+  assert.equal(JSON.parse(h.stored.get("havoc.anime.detected.v2") ?? "[]").includes(id), false);
   await h.api.warmCwAnimeRoomAliases([{ _id: id, type: "series" }], "tmdb-test-key");
   // Reconciliation persists its own positive mark after beta's batched write,
   // even if the cached external ID link is evicted on a future launch.
   h.flushTimers();
-  assert.ok(JSON.parse(h.stored.get("harbor.anime.detected.v2") ?? "[]").includes(id));
-  assert.ok(JSON.parse(h.stored.get("harbor.anime.detected.v2") ?? "[]").includes(imdb));
+  assert.ok(JSON.parse(h.stored.get("havoc.anime.detected.v2") ?? "[]").includes(id));
+  assert.ok(JSON.parse(h.stored.get("havoc.anime.detected.v2") ?? "[]").includes(imdb));
 });

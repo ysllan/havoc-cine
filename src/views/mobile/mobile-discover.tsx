@@ -133,7 +133,7 @@ export function MobileDiscover() {
           {t("Couldn't load Discover")}
         </h2>
         <p className="max-w-xs text-[13.5px] leading-relaxed text-ink-muted">
-          {t("Harbor couldn't reach the catalog servers. Check your connection and try again.")}
+          {t("Havoc Cine couldn't reach the catalog servers. Check your connection and try again.")}
         </p>
         <button
           type="button"
@@ -147,7 +147,7 @@ export function MobileDiscover() {
   }
 
   return (
-    <div className="flex flex-col gap-7 pt-3 motion-safe:[animation:harbor-step-in_420ms_var(--ease-out)_both]">
+    <div className="flex flex-col gap-7 pt-3 motion-safe:[animation:havoc-step-in_420ms_var(--ease-out)_both]">
       <MobileFeatured items={shownFeatured} onOpen={setDetailMeta} />
       {shownRows.map((r, i) =>
         i === 0 && r.id.split(":")[0] === ANCHOR_TRENDING && r.metas.length >= 6 ? (

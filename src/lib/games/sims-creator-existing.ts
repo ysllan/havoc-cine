@@ -30,7 +30,7 @@ export function simsCreatorExisting(data: SimsWorkspace | null) {
   }
   const folders = new Map<string, typeof data.folder.files>();
   for (const file of data.folder.files) {
-    if (file.path.split("/")[0].toLowerCase().startsWith("harbor-")) continue;
+    if (file.path.split("/")[0].toLowerCase().startsWith("havoc-")) continue;
     const parent = file.path.includes("/") ? file.path.slice(0, file.path.lastIndexOf("/")) : "";
     const siblings = folders.get(parent) ?? [];
     siblings.push(file);

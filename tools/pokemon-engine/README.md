@@ -1,8 +1,8 @@
-# Harbor Pokémon engine
+# Havoc Cine Pokémon engine
 
-This is the separately built, offline helper process used by Harbor's Pokémon
+This is the separately built, offline helper process used by Havoc Cine's Pokémon
 workspace. `Program.cs` provides the JSON stdin/stdout protocol around PKForge;
-Harbor owns file paths, backups and the explicit commit of save changes.
+Havoc Cine owns file paths, backups and the explicit commit of save changes.
 
 ## Source and license
 
@@ -23,11 +23,11 @@ by the application build workflows. The first build needs access to the pinned
 Git repositories and NuGet. The helper's offline runtime does not make its build
 offline.
 
-Run from the Harbor repository root, using an unused source directory and an
+Run from the Havoc Cine repository root, using an unused source directory and an
 artifacts directory outside the checkout:
 
 ```sh
-node tools/pokemon-engine/build.mjs --fetch-source ../harbor-pokemon-source --output src-tauri/resources/pokemon-engine --artifacts ../harbor-pokemon-build
+node tools/pokemon-engine/build.mjs --fetch-source ../havoc-pokemon-source --output src-tauri/resources/pokemon-engine --artifacts ../havoc-pokemon-build
 ```
 
 `--fetch-source` initializes a missing directory at the pinned PKForge revision
@@ -44,7 +44,7 @@ or `osx-arm64`. Use `--dotnet <SDK executable>` if the required SDK is not on PA
 ## Output and verification
 
 The output contains the self-contained .NET publish files, including
-`Harbor.PokemonEngine.exe` on Windows or `Harbor.PokemonEngine` elsewhere. Package
+`Havoc Cine.PokemonEngine.exe` on Windows or `Havoc Cine.PokemonEngine` elsewhere. Package
 the whole output directory, not just that executable. `sources/` contains:
 
 - `pkforge.zip`, `pkhex.zip` and `automod.zip` from the exact validated revisions.

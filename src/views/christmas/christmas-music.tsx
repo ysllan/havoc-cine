@@ -130,7 +130,7 @@ export function ChristmasPlaylistPage({
 
   return (
     <article
-      className="christmas-playlist harbor-scroll"
+      className="christmas-playlist havoc-scroll"
       aria-labelledby="christmas-playlist-title"
       inert={!active}
     >

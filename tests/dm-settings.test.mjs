@@ -25,7 +25,7 @@ test("chat settings preview saved appearance, reset it, and omit duplicate notif
   const dom = new JSDOM("<div id='root'></div>");
   const storage = new Map([
     [
-      "harbor.dm.appearance.v1",
+      "havoc.dm.appearance.v1",
       JSON.stringify({ width: 700, height: 800, textSize: 19, spacing: 18 }),
     ],
   ]);
@@ -69,7 +69,7 @@ test("chat settings preview saved appearance, reset it, and omit duplicate notif
     assert.match(document.body.textContent, /420 × 560/);
     assert.equal(document.querySelector('input[aria-label="Text size"]').value, "14");
     assert.deepEqual(
-      JSON.parse(storage.get("harbor.dm.appearance.v1")),
+      JSON.parse(storage.get("havoc.dm.appearance.v1")),
       appearance.defaultDmAppearance,
     );
   } finally {

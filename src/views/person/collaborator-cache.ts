@@ -1,7 +1,7 @@
 import { lruSet } from "@/lib/cache";
 import type { Collaborator } from "./collaborator-rank";
 
-const STORE_KEY = "harbor.person.collabs.v1";
+const STORE_KEY = "havoc.person.collabs.v1";
 const MAX_PEOPLE = 24;
 const SAVE_DELAY_MS = 5000;
 

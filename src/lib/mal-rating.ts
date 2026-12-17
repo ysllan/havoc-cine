@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { Meta } from "@/lib/cinemeta";
 import { kitsuToMal } from "@/lib/providers/anime-mapping";
 import { animeCatalogRequest } from "./providers/anime-catalog-client";
-const CACHE_KEY = "harbor.malscorecache";
+const CACHE_KEY = "havoc.malscorecache";
 const TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 type ScoreCache = Record<string, { score: string | null; t: number }>;

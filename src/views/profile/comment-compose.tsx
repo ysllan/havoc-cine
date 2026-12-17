@@ -152,7 +152,7 @@ export function CommentCompose({
         aria-autocomplete="list"
         aria-expanded={suggest.open}
         placeholder={placeholder ?? t("Leave a comment. No links. Type # to quote a rating.")}
-        className="harbor-scroll min-h-[52px] w-full resize-none bg-transparent px-2 py-1.5 text-[14px] leading-relaxed text-ink outline-none placeholder:text-ink-subtle"
+        className="havoc-scroll min-h-[52px] w-full resize-none bg-transparent px-2 py-1.5 text-[14px] leading-relaxed text-ink outline-none placeholder:text-ink-subtle"
       />
       <div className="flex items-center justify-between gap-3 px-2 pb-1">
         <span className="text-[12px] text-ink-subtle">

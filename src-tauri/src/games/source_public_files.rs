@@ -83,7 +83,7 @@ fn parse_file(value: &Value) -> Result<PublicFile> {
 impl Api {
     fn new() -> Result<Self> {
         let client = reqwest::Client::builder().timeout(Duration::from_secs(20)).redirect(reqwest::redirect::Policy::none())
-            .user_agent("Harbor/0.9 (public-file review)").build().map_err(|_| "public_network")?;
+            .user_agent("Havoc Cine/0.9 (public-file review)").build().map_err(|_| "public_network")?;
         Ok(Self { client, base: ROOT.into() })
     }
     async fn json(&self, path: &str) -> Result<Value> {

@@ -318,11 +318,11 @@ export function Home({
 
   useEffect(() => {
     const onAddonsChanged = () => setAddonsTick((t) => t + 1);
-    window.addEventListener("harbor:addons-changed", onAddonsChanged);
-    window.addEventListener("harbor:active-profile-changed", onAddonsChanged);
+    window.addEventListener("havoc:addons-changed", onAddonsChanged);
+    window.addEventListener("havoc:active-profile-changed", onAddonsChanged);
     return () => {
-      window.removeEventListener("harbor:addons-changed", onAddonsChanged);
-      window.removeEventListener("harbor:active-profile-changed", onAddonsChanged);
+      window.removeEventListener("havoc:addons-changed", onAddonsChanged);
+      window.removeEventListener("havoc:active-profile-changed", onAddonsChanged);
     };
   }, []);
 
@@ -639,7 +639,7 @@ export function Home({
           setItems(view);
           if (!hideSharedCw && !isNuvioProvider) absorbCloudAnimeCw(view);
           if (!isNuvioProvider) reconcileRemoteWatched(view);
-          const importKey = `harbor.discover.libImported.${user?._id ?? "anon"}`;
+          const importKey = `havoc.discover.libImported.${user?._id ?? "anon"}`;
           let importedSince = 0;
           try {
             importedSince = Number(localStorage.getItem(importKey) ?? 0) || 0;
@@ -730,12 +730,12 @@ export function Home({
       clearTimeout(timer);
       timer = setTimeout(() => setNuvioProfileSwitching(false), 300);
     };
-    window.addEventListener("harbor:nuvio-profile-changed", onProfile);
-    window.addEventListener("harbor:account-provider-changed", onProfile);
+    window.addEventListener("havoc:nuvio-profile-changed", onProfile);
+    window.addEventListener("havoc:account-provider-changed", onProfile);
     return () => {
       clearTimeout(timer);
-      window.removeEventListener("harbor:nuvio-profile-changed", onProfile);
-      window.removeEventListener("harbor:account-provider-changed", onProfile);
+      window.removeEventListener("havoc:nuvio-profile-changed", onProfile);
+      window.removeEventListener("havoc:account-provider-changed", onProfile);
     };
   }, []);
 
@@ -1206,7 +1206,7 @@ export function Home({
     const out: HomeRow[] = [];
     if (favItems.size > 0) {
       out.push({
-        key: "harbor-favorites",
+        key: "havoc-favorites",
         type: "movie",
         name: "Favorites",
         metas: toMetas(favItems),
@@ -1217,7 +1217,7 @@ export function Home({
     }
     if (localItems.size > 0) {
       out.push({
-        key: "harbor-watchlist",
+        key: "havoc-watchlist",
         type: "movie",
         name: "My Watchlist",
         metas: toMetas(localItems),
@@ -1698,7 +1698,7 @@ export function Home({
               <div
                 data-scroll-anchor="hero"
                 data-tv-hero-zone
-                className={`relative ${heroFull ? `${cwTop ? "" : "-mt-24 lg:-mt-28"} -mb-12 harbor-hero-full` : ""}`}
+                className={`relative ${heroFull ? `${cwTop ? "" : "-mt-24 lg:-mt-28"} -mb-12 havoc-hero-full` : ""}`}
               >
                 {editMode && (
                   <PinnedRowControls

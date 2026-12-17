@@ -18,7 +18,7 @@ async fn wait_for_native(condition: impl Fn() -> bool) {
 #[tokio::test]
 async fn native_meter_reads_real_stereo_preserves_processing_and_disables() {
     force_c_numeric_locale();
-    let path = std::env::temp_dir().join(format!("harbor-meter-{}.wav", uuid::Uuid::new_v4()));
+    let path = std::env::temp_dir().join(format!("havoc-meter-{}.wav", uuid::Uuid::new_v4()));
     let mut writer = hound::WavWriter::create(
         &path,
         hound::WavSpec {
@@ -131,7 +131,7 @@ async fn native_meter_reads_real_stereo_preserves_processing_and_disables() {
 async fn native_seek_to_end_can_resume_and_paused_seeks_keep_their_position() {
     force_c_numeric_locale();
     let path =
-        std::env::temp_dir().join(format!("harbor-seek-resume-{}.wav", uuid::Uuid::new_v4()));
+        std::env::temp_dir().join(format!("havoc-seek-resume-{}.wav", uuid::Uuid::new_v4()));
     let mut writer = hound::WavWriter::create(
         &path,
         hound::WavSpec {
@@ -320,7 +320,7 @@ fn native_stream_headers_preserve_commas_and_backslashes() {
 fn native_load_preserves_spaces_in_local_filenames() {
     force_c_numeric_locale();
     let directory =
-        std::env::temp_dir().join(format!("harbor music load {}", std::process::id()));
+        std::env::temp_dir().join(format!("havoc music load {}", std::process::id()));
     std::fs::create_dir_all(&directory).unwrap();
     let path = directory.join("01 - First Light.wav");
     // A short original silent PCM fixture; no audio device or remote source needed.

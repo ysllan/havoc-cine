@@ -280,7 +280,7 @@ test("a season 0 special matches the movie it is filed under on the tracker", ()
 });
 
 function clearQueue() {
-  localStorage.removeItem("harbor.trakt.pendingstops.v1.default");
+  localStorage.removeItem("havoc.trakt.pendingstops.v1.default");
 }
 
 test("a not-found episode is dropped from the queue instead of replaying forever", async () => {

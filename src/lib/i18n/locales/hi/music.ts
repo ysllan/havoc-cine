@@ -518,7 +518,7 @@ const music: Record<string, string> = {
   "music.transport.repeatAll": "सभी दोहराएँ",
   "music.transport.repeat": "दोहराएँ",
   "music.footer.connections": "कनेक्शन",
-  "music.footer.harbor": "HAVOC CINE",
+  "music.footer.havoc": "HAVOC CINE",
   "music.footer.setup": "सेटअप",
   "music.hero.resumeAt": "{source} पर {artist}, {time} पर रुका",
   "music.hero.pausedAt": "{time} पर रुका",

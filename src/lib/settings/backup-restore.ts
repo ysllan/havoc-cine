@@ -11,8 +11,8 @@ import { parseSecrets, settingsSecretsKeyForBlob } from "./secret-fields";
 import { writeSettingsFile } from "./file-store";
 import { setItemWithRecovery } from "@/lib/storage-recovery";
 
-const LEGACY_KEY = "harbor.settings.v1";
-const PROFILE_KEY = /^harbor\.settings\.(?:default|p_[a-z0-9]+_[a-z0-9]+)$/;
+const LEGACY_KEY = "havoc.settings.v1";
+const PROFILE_KEY = /^havoc\.settings\.(?:default|p_[a-z0-9]+_[a-z0-9]+)$/;
 
 export function isSettingsBackupBlob(key: string): boolean {
   return key === MIRROR_KEY || key === SHARED_KEY || key === LEGACY_KEY || PROFILE_KEY.test(key);

@@ -106,7 +106,7 @@ export default {
   "games.sims.mtsCatMisc": "Разное",
   "games.sims.mtsCatTools": "Инструменты",
   "games.sims.mtsIntro":
-    "Импортируйте мод или дополнительный контент в Harbor. Вставьте ссылку на его страницу для The Sims 4 и выберите файл.",
+    "Импортируйте мод или дополнительный контент в Havoc Cine. Вставьте ссылку на его страницу для The Sims 4 и выберите файл.",
   "games.sims.mtsPage": "Страница загрузки",
   "games.sims.mtsLoad": "Найти файлы",
   "games.sims.mtsBrowse": "Открыть Mod The Sims",
@@ -177,13 +177,13 @@ export default {
   "games.sims.creatorExisting": "Существующая установка",
   "games.sims.creatorManage": "Проверить существующие файлы",
   "games.sims.creatorAdoptNote":
-    "Сначала передайте эти файлы под управление Harbor. Затем выберите версию автора для обновления.",
+    "Сначала передайте эти файлы под управление Havoc Cine. Затем выберите версию автора для обновления.",
   "games.sims.creatorLinkNote":
     "Проверьте обновление этой группы. HAVOC CINE сохранит предыдущие файлы и ваши настройки.",
   "games.sims.creatorTarget":
     "В этой группе есть файлы модов, не входящие в выбранную версию. Перенесите их в отдельную группу перед обновлением MCCC.",
   "games.sims.creatorExistingError":
-    "Файлы MCCC уже существуют. Перед добавлением версии автора передайте их под управление Harbor.",
+    "Файлы MCCC уже существуют. Перед добавлением версии автора передайте их под управление Havoc Cine.",
   "games.sims.creatorRefresh": "Обновить список версий",
   "games.sims.creatorTitle": "От автора",
   "games.sims.creatorIntro": "Больше контроля над симами и соседями.",

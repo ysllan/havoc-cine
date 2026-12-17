@@ -4,7 +4,7 @@ fn settings_file() -> Option<std::path::PathBuf> {
     let base = std::env::var_os("APPDATA")?;
     Some(
         std::path::PathBuf::from(base)
-            .join("app.harbor")
+            .join("gg.havoc.cine")
             .join("settings.json"),
     )
 }
@@ -27,7 +27,7 @@ fn flags_for(backend: &str) -> Option<&'static str> {
 }
 
 pub fn configure_windows_graphics() {
-    let backend = match std::env::var("HARBOR_UI_GFX") {
+    let backend = match std::env::var("HAVOC_UI_GFX") {
         Ok(v) if !v.is_empty() => v,
         _ => match stored_backend() {
             Some(v) => v,
@@ -39,7 +39,7 @@ pub fn configure_windows_graphics() {
     };
     let existing = std::env::var(ENV).unwrap_or_default();
     if existing.contains("--use-angle") {
-        eprintln!("[harbor::win_gfx] {ENV} already selects a backend; leaving it alone");
+        eprintln!("[havoc::win_gfx] {ENV} already selects a backend; leaving it alone");
         return;
     }
     let merged = if existing.trim().is_empty() {
@@ -47,6 +47,6 @@ pub fn configure_windows_graphics() {
     } else {
         format!("{existing} {flags}")
     };
-    eprintln!("[harbor::win_gfx] graphics backend '{backend}' -> {flags}");
+    eprintln!("[havoc::win_gfx] graphics backend '{backend}' -> {flags}");
     std::env::set_var(ENV, merged);
 }

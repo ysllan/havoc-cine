@@ -14,7 +14,7 @@ import { useT } from "@/lib/i18n";
 import { MobileWhosWatching } from "./mobile-whos-watching";
 import { useMobileRemote } from "./mobile-remote";
 import { setMobileRemoteStyle, useMobileRemoteStyle, type MobileRemoteStyle } from "./remote-style";
-import { HARBOR_BUGS_BASE } from "@/lib/config/endpoints";
+import { HAVOC_BUGS_BASE } from "@/lib/config/endpoints";
 import { openUrl } from "@/lib/window";
 
 export function MobileProfile({ onOpenRemote }: { onOpenRemote: () => void }) {
@@ -76,7 +76,7 @@ export function MobileProfile({ onOpenRemote }: { onOpenRemote: () => void }) {
         <Row
           icon={<HelpCircle size={20} strokeWidth={2} />}
           label={t("Help & feedback")}
-          href={HARBOR_BUGS_BASE}
+          href={HAVOC_BUGS_BASE}
         />
         <Divider />
         <Row icon={<FileText size={20} strokeWidth={2} />} label={t("Legal")} onClick={() => {}} />
@@ -147,7 +147,7 @@ function TouchpadGlyph() {
 /* `href` renders a real anchor rather than a button calling window.open. This
    screen is where the setup flow lands people, and a programmatic open that a
    mobile browser does not credit as a user gesture can navigate the current
-   tab instead, which is how a viewer ends up outside Harbor with no way back. */
+   tab instead, which is how a viewer ends up outside Havoc Cine with no way back. */
 function Row({
   icon,
   label,

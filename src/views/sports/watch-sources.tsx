@@ -490,7 +490,7 @@ function ChannelRow({
       {on ? (
         <span
           key="on"
-          className="harbor-pop flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-accent text-canvas"
+          className="havoc-pop flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-accent text-canvas"
         >
           <Check size={9} strokeWidth={3} />
         </span>

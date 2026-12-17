@@ -3,7 +3,7 @@ package com.lagradost.cloudstream3
 import android.content.Context
 import android.content.SharedPreferences
 import com.lagradost.cloudstream3.utils.DataStore
-import harbor.compat.host.PlatformHost
+import havoc.compat.host.PlatformHost
 import java.util.concurrent.ConcurrentHashMap
 
 class CloudStreamApp {

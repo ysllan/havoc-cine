@@ -45,7 +45,7 @@ export function useLocalScan({
       setBusy(true);
       try {
         const { invoke } = await import("@tauri-apps/api/core");
-        const scanned = (await invoke("harbor_scan_folder", {
+        const scanned = (await invoke("havoc_scan_folder", {
           folder,
           minSizeMb: Math.max(0, Math.round(settings.localMinFileSizeMb ?? 50)),
         })) as ScannedFile[];
@@ -159,7 +159,7 @@ export function useLocalScan({
       for (const folder of targets) {
         let scanned: ScannedFile[] = [];
         try {
-          scanned = (await invoke("harbor_scan_folder", {
+          scanned = (await invoke("havoc_scan_folder", {
             folder: folder.path,
             minSizeMb: Math.max(0, Math.round(settings.localMinFileSizeMb ?? 50)),
           })) as ScannedFile[];

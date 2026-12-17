@@ -80,7 +80,7 @@ const live: Record<string, string> = {
   FT: "FT",
   "Grand Slam": "Grand Chelem",
   Grid: "Grille",
-  "Harbor caps playlists at 80 MB to stay responsive. Most providers offer a filtered URL with fewer channels.":
+  "Havoc Cine caps playlists at 80 MB to stay responsive. Most providers offer a filtered URL with fewer channels.":
     "HAVOC CINE limite les playlists à 80 MB pour rester réactif. La plupart des fournisseurs proposent une URL filtrée comportant moins de chaînes.",
   Height: "Hauteur",
   "HEVC, HDR, TrueHD, plus real subtitle and audio menus.":

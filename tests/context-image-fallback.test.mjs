@@ -6,13 +6,13 @@ import ts from "typescript";
 const png = Uint8Array.from([137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 0]);
 
 function setup(status) {
-  const calls = { plugin: 0, harbor: 0 };
+  const calls = { plugin: 0, havoc: 0 };
   const mocks = {
     "@tauri-apps/api/core": { isTauri: () => true, convertFileSrc: (path) => path },
     "./context-image-policy": requirePolicy(),
     "./safe-fetch": {
       safeFetchBytes: async (_url, _options, timeout, maxBytes) => {
-        calls.harbor++;
+        calls.havoc++;
         assert.equal(timeout, 20000);
         assert.equal(maxBytes, 32 * 1024 * 1024);
         return new Response(png, { headers: { "content-type": "image/png" } });
@@ -50,19 +50,19 @@ function requirePolicy() {
   };
 }
 
-test("View image recovers from plugin-http 400 through Harbor's bounded image fetch", async () => {
+test("View image recovers from plugin-http 400 through Havoc Cine's bounded image fetch", async () => {
   const fixture = setup(400);
   const result = await fixture.loadContextImage({ src: "https://cdn.atsu.moe/cover.jpg" });
   assert.deepEqual(result.bytes, png);
-  assert.deepEqual(fixture.calls, { plugin: 1, harbor: 1 });
+  assert.deepEqual(fixture.calls, { plugin: 1, havoc: 1 });
 });
 test("View image does not make redundant requests when plugin-http succeeds", async () => {
   const fixture = setup(200);
   await fixture.loadContextImage({ src: "https://cdn.atsu.moe/cover.jpg" });
-  assert.deepEqual(fixture.calls, { plugin: 1, harbor: 0 });
+  assert.deepEqual(fixture.calls, { plugin: 1, havoc: 0 });
 });
 test("View image preserves access restrictions on HTTP 403", async () => {
   const fixture = setup(403);
   await assert.rejects(fixture.loadContextImage({ src: "https://cdn.atsu.moe/cover.jpg" }), /403/);
-  assert.deepEqual(fixture.calls, { plugin: 1, harbor: 0 });
+  assert.deepEqual(fixture.calls, { plugin: 1, havoc: 0 });
 });

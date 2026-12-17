@@ -12,7 +12,7 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use tauri::AppHandle;
 use tokio::sync::Mutex;
 
-pub(super) const DECK_LABELS: [&str; 2] = ["Harbor Music", "Harbor Music B"];
+pub(super) const DECK_LABELS: [&str; 2] = ["Havoc Cine Music", "Havoc Cine Music B"];
 
 pub(super) struct MusicSession {
     pub(super) mpv: Arc<Mpv>,

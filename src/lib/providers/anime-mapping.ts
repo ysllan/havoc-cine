@@ -40,8 +40,8 @@ const ARM = "https://relations.yuna.moe/api/ids";
 const ANIME_LIST_URL =
   "https://raw.githubusercontent.com/Anime-Lists/anime-lists/master/anime-list-master.xml";
 
-const ARM_KITSU_KEY = "harbor.armkitsucache.v3";
-const ANIDB_TVDB_KEY = "harbor.anidbtvdbcache.v2";
+const ARM_KITSU_KEY = "havoc.armkitsucache.v3";
+const ANIDB_TVDB_KEY = "havoc.anidbtvdbcache.v2";
 const ARM_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 // A missing mapping is common right after a new cour is announced: the external
 // id graph catches up days later. Remembering "no Kitsu entry" for a month
@@ -103,7 +103,7 @@ async function armFromKitsu(kitsuId: number): Promise<ArmKitsuEntry | null> {
   return p;
 }
 
-const EXT_KITSU_KEY = "harbor.extkitsucache.v2";
+const EXT_KITSU_KEY = "havoc.extkitsucache.v2";
 const inflightExt = new Map<string, Promise<ExtLookup>>();
 const extKitsuCache = mappingStore<{ kitsu: number | null; t: number }>(EXT_KITSU_KEY);
 
@@ -489,7 +489,7 @@ export async function kitsuToMal(kitsuId: number, maxAge?: number): Promise<numb
   return anilistToMal(anilistId).catch(() => null);
 }
 
-const ARM_SRC_KEY = "harbor.armsrcmalcache.v2";
+const ARM_SRC_KEY = "havoc.armsrcmalcache.v2";
 const inflightArmSrc = new Map<string, Promise<number | null>>();
 const armSrcCache = mappingStore<{ mal: number | null; t: number }>(ARM_SRC_KEY);
 
@@ -520,7 +520,7 @@ async function armSourceToMal(source: "anilist" | "anidb", id: number): Promise<
   return p;
 }
 
-const ANILIST_MAL_KEY = "harbor.anilistmalcache.v1";
+const ANILIST_MAL_KEY = "havoc.anilistmalcache.v1";
 const inflightAnilistMal = new Map<number, Promise<number | null>>();
 const anilistMalCache = mappingStore<{ mal: number | null; t: number }>(ANILIST_MAL_KEY);
 

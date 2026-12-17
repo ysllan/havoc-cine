@@ -27,7 +27,7 @@ export function AdvancedPanel() {
   return (
     <>
       {!isTauri && tab === "about" && <WebBuildBanner />}
-      <div key={tab} className="harbor-cascade flex flex-col gap-10">
+      <div key={tab} className="havoc-cascade flex flex-col gap-10">
         {tab === "system" && <SystemTab />}
         {tab === "privacy" && <PrivacyTab />}
         {tab === "repair" && <RepairTab />}

@@ -44,12 +44,12 @@ test("the dock anchors to the visual viewport, not the layout viewport", () => {
   const dock = readFileSync("src/components/music/music-dock.tsx", "utf8");
   assert.ok(dock.includes("trackViewportBottom()"), "the tracker must be installed");
   assert.equal(
-    (dock.match(/bottom: "var\(--harbor-viewport-bottom, 0px\)"/g) ?? []).length,
+    (dock.match(/bottom: "var\(--havoc-viewport-bottom, 0px\)"/g) ?? []).length,
     3,
     "the dock, its collapsed tab and auto-hide reveal zone must anchor",
   );
   assert.ok(
-    dock.includes("--harbor-dock-gap"),
+    dock.includes("--havoc-dock-gap"),
     "the dock must publish a composite gap for everything else to clear",
   );
 });
@@ -67,7 +67,7 @@ test("every floating bottom surface clears the zoom gap as well as the dock", ()
   ];
   for (const file of files) {
     assert.ok(
-      readFileSync(file, "utf8").includes("--harbor-viewport-bottom"),
+      readFileSync(file, "utf8").includes("--havoc-viewport-bottom"),
       `${file} would float away when zoomed`,
     );
   }

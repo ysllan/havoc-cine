@@ -33,5 +33,5 @@ test("suggested folder preserves readable Unicode while removing path syntax and
   assert.equal(torrentFolder("Night garden 雨"), "Night garden 雨");
   assert.equal(torrentFolder("../outside"), ".._outside");
   assert.equal(torrentFolder("CON.txt"), "Game files");
-  assert.equal(torrentFolder(".harbor-torrent"), "Game files");
+  assert.equal(torrentFolder(".havoc-torrent"), "Game files");
 });

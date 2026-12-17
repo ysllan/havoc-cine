@@ -50,7 +50,7 @@ reviews:
         subtitle synchronization, buffering,
         source switching and resume behavior.
 
-    - path: "harbor-core/**"
+    - path: "havoc-cine-core/**"
       instructions: |
         Check stream parsing and ranking correctness,
         input validation, panic paths and ordering determinism.

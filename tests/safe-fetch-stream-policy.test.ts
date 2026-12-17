@@ -9,7 +9,7 @@ type PluginCall = { url: string; init: RequestInit & { maxRedirections?: number 
 function loadStream(plugin: (url: string, init: PluginCall["init"]) => Promise<Response>) {
   const source = readFileSync("src/lib/safe-fetch.ts", "utf8");
   const ast = ts.createSourceFile("safe-fetch.ts", source, ts.ScriptTarget.Latest, true);
-  const wanted = ["urlOf", "withDeadline", "HARBOR_FETCH_DEADLINE_MS", "safeFetchStream"];
+  const wanted = ["urlOf", "withDeadline", "HAVOC_FETCH_DEADLINE_MS", "safeFetchStream"];
   const picked = ast.statements.filter(
     (node) =>
       (ts.isFunctionDeclaration(node) && wanted.includes(node.name?.text ?? "")) ||

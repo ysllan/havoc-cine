@@ -88,7 +88,7 @@ function harness(desktop = true) {
   };
 }
 
-/** Pretends Harbor saved a subtitle file, the way fetch-into-player does before addSubtitle. */
+/** Pretends Havoc Cine saved a subtitle file, the way fetch-into-player does before addSubtitle. */
 function preparedFile(path: string, text = `1\n00:00:01,000 --> 00:00:02,000\n${path}\n`) {
   let deleted = 0;
   registry.registerPreparedSubtitle({
@@ -104,7 +104,7 @@ function preparedFile(path: string, text = `1\n00:00:01,000 --> 00:00:02,000\n${
 test("prepared subtitles reach mpv at the first frame with the provider in the title", async () => {
   const h = harness();
   await h.bridge.load({ url: "https://fixture.test/show.mkv" });
-  const file = preparedFile("C:\\Temp\\harbor-subs\\prepared\\a\\subtitle.srt");
+  const file = preparedFile("C:\\Temp\\havoc-subs\\prepared\\a\\subtitle.srt");
   const ok = await h.bridge.addSubtitle(file.path, "eng", "The.Show.S01E01.1080p.WEB", true, {
     provider: "SubMaker",
     prepared: true,
@@ -122,13 +122,13 @@ test("prepared subtitles reach mpv at the first frame with the provider in the t
 test("prepared files are deleted when the next episode starts or the player closes", async () => {
   const h = harness();
   await h.bridge.load({ url: "https://fixture.test/episode-1.mkv" });
-  const first = preparedFile("C:\\Temp\\harbor-subs\\prepared\\e1\\subtitle.srt");
+  const first = preparedFile("C:\\Temp\\havoc-subs\\prepared\\e1\\subtitle.srt");
   await h.bridge.addSubtitle(first.path, "eng", "Episode 1", false, { provider: "OpenSubtitles" });
   assert.equal(first.deleted(), 0);
 
   await h.bridge.load({ url: "https://fixture.test/episode-2.mkv" });
   assert.equal(first.deleted(), 1);
-  const second = preparedFile("C:\\Temp\\harbor-subs\\prepared\\e2\\subtitle.srt");
+  const second = preparedFile("C:\\Temp\\havoc-subs\\prepared\\e2\\subtitle.srt");
   await h.bridge.addSubtitle(second.path, "eng", "Episode 2", false, { provider: "OpenSubtitles" });
 
   h.bridge.destroy();
@@ -139,7 +139,7 @@ test("prepared files are deleted when the next episode starts or the player clos
 test("mpv only gets subtitles it can open, and provider links must be public", async () => {
   const h = harness();
   await h.bridge.load({ url: "https://fixture.test/show.mkv" });
-  assert.equal(await h.bridge.addSubtitle("blob:harbor/1", "eng", "Blob"), false);
+  assert.equal(await h.bridge.addSubtitle("blob:havoc/1", "eng", "Blob"), false);
   assert.equal(
     await h.bridge.addSubtitle("http://192.168.1.20/sub.srt", "eng", "LAN", false, {
       provider: "Some addon",
@@ -152,7 +152,7 @@ test("mpv only gets subtitles it can open, and provider links must be public", a
     }),
     true,
   );
-  // A file the viewer dropped on Harbor keeps its own name, and Harbor never deletes it.
+  // A file the viewer dropped on Havoc Cine keeps its own name, and Havoc Cine never deletes it.
   assert.equal(
     await h.bridge.addSubtitle("D:\\Subs\\My.Movie.srt", undefined, "My.Movie", true),
     true,
@@ -187,7 +187,7 @@ test("a prepared file that arrives after the player closed is deleted right away
   const h = harness();
   await h.bridge.load({ url: "https://fixture.test/show.mkv" });
   h.bridge.destroy();
-  const late = preparedFile("C:\\Temp\\harbor-subs\\prepared\\late\\subtitle.srt");
+  const late = preparedFile("C:\\Temp\\havoc-subs\\prepared\\late\\subtitle.srt");
   const ok = await h.bridge.addSubtitle(late.path, "eng", "Late", false, { provider: "SubDL" });
   assert.equal(ok, false);
   assert.equal(late.deleted(), 1);
@@ -197,9 +197,9 @@ test("mpv gets one copy when two sources serve the same subtitle file", async ()
   const h = harness();
   await h.bridge.load({ url: "https://fixture.test/show.mkv" });
   const text = "1\n00:00:01,000 --> 00:00:02,000\nHola\n";
-  const viaSubMaker = preparedFile("C:\\Temp\\harbor-subs\\prepared\\d1\\subtitle.srt", text);
+  const viaSubMaker = preparedFile("C:\\Temp\\havoc-subs\\prepared\\d1\\subtitle.srt", text);
   const viaOpenSubtitles = preparedFile(
-    "C:\\Temp\\harbor-subs\\prepared\\d2\\subtitle.srt",
+    "C:\\Temp\\havoc-subs\\prepared\\d2\\subtitle.srt",
     text.replace(/\n/g, "\r\n"),
   );
   const first = await h.bridge.addSubtitle(viaSubMaker.path, "spa", "Hola", false, {
@@ -229,7 +229,7 @@ test("mpv gets one copy when two sources serve the same subtitle file", async ()
 test("the same link, or a saved file's original link, is not added twice", async () => {
   const h = harness();
   await h.bridge.load({ url: "https://fixture.test/show.mkv" });
-  const file = preparedFile("C:\\Temp\\harbor-subs\\prepared\\o1\\subtitle.srt");
+  const file = preparedFile("C:\\Temp\\havoc-subs\\prepared\\o1\\subtitle.srt");
   const source = "https://subs.fixture.test/7835505.srt";
   const other = "https://subs.fixture.test/other.srt";
   await h.bridge.addSubtitle(file.path, "eng", "Show", false, {
@@ -263,7 +263,7 @@ test("each video starts with a fresh list, so its subtitles are not taken for co
   );
 });
 
-test("videos go to your own mpv only when it is turned on and Harbor runs on desktop", () => {
+test("videos go to your own mpv only when it is turned on and Havoc Cine runs on desktop", () => {
   assert.equal(harness().module.externalMpvEnabled({ playerExternalMpv: true }), true);
   assert.equal(harness().module.externalMpvEnabled({ playerExternalMpv: false }), false);
   assert.equal(harness(false).module.externalMpvEnabled({ playerExternalMpv: true }), false);

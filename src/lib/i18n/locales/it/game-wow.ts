@@ -17,7 +17,7 @@ export default {
     "Mantieni i file installati. HAVOC CINE verifica il pacchetto dell’autore e salva la versione precedente prima di futuri aggiornamenti o rimozioni.",
   "games.wow.manager.keepVersion": "Mantieni la versione installata {version}",
   "games.wow.manager.keep": "Mantieni",
-  "games.wow.manager.importSuccess": "Questo addon è ora gestito da Harbor.",
+  "games.wow.manager.importSuccess": "Questo addon è ora gestito da Havoc Cine.",
 
   "games.wow.manager.browse": "Trova addon",
   "games.wow.manager.managed": "Gestiti da HAVOC CINE",
@@ -25,7 +25,7 @@ export default {
   "games.wow.manager.catalogNote":
     "Esplora WoWInterface. La compatibilità con WoW installato viene verificata prima delle modifiche.",
   "games.wow.manager.managedNote":
-    "Qui puoi modificare solo gli addon installati tramite Harbor. Gli altri restano nell’elenco degli installati.",
+    "Qui puoi modificare solo gli addon installati tramite Havoc Cine. Gli altri restano nell’elenco degli installati.",
   "games.wow.manager.category": "Categoria",
   "games.wow.manager.allCategories": "Tutte le categorie",
   "games.wow.manager.popular": "Download mensili",
@@ -39,7 +39,7 @@ export default {
     "Categorie non disponibili. Puoi comunque cercare tutti gli addon.",
   "games.wow.manager.partial":
     "Mancano alcuni dati del fornitore. I risultati potrebbero essere incompleti.",
-  "games.wow.manager.emptyManaged": "Nessun addon gestito da Harbor.",
+  "games.wow.manager.emptyManaged": "Nessun addon gestito da Havoc Cine.",
   "games.wow.manager.emptyBackups": "Nessuna versione precedente salvata.",
   "games.wow.manager.reviewNote":
     "Controlla prima il pacchetto e le modifiche alle cartelle. Chiudi WoW prima di controllare o applicare modifiche.",

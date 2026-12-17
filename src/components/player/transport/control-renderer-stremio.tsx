@@ -72,7 +72,7 @@ const stremioExtraButton: ExtraButtonStyle = ({
 function qualityInfoOn(): boolean {
   try {
     return (
-      (JSON.parse(localStorage.getItem("harbor.settings") ?? "{}") as { showQualityInfo?: boolean })
+      (JSON.parse(localStorage.getItem("havoc.settings") ?? "{}") as { showQualityInfo?: boolean })
         .showQualityInfo === true
     );
   } catch {

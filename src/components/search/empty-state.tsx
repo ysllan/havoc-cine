@@ -377,7 +377,7 @@ export function EmptyState({
   }
 
   return (
-    <div className="harbor-search-cascade flex flex-col gap-10 pt-1">
+    <div className="havoc-search-cascade flex flex-col gap-10 pt-1">
       {recent.length > 0 && (
         <section>
           <div className="mb-3.5 flex items-center justify-between gap-3">

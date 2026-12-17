@@ -17,7 +17,7 @@ import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { useVirtualWindow } from "./use-virtual-window";
 import type { RemoteMangaChapter } from "@/lib/remote/protocol";
 
-const SORT_KEY = "harbor.manga.chaptersort.v1";
+const SORT_KEY = "havoc.manga.chaptersort.v1";
 const ROW_H = 68;
 
 const loadDesc = () => {
@@ -115,7 +115,7 @@ export function ChapterNavigator({
 
   return (
     <div
-      className={`fixed inset-0 z-[80] flex flex-col bg-canvas ${leaving ? "harbor-sheet-scrim-out" : reduce ? "" : "animate-fade-in"}`}
+      className={`fixed inset-0 z-[80] flex flex-col bg-canvas ${leaving ? "havoc-sheet-scrim-out" : reduce ? "" : "animate-fade-in"}`}
       style={{ paddingTop: "calc(env(safe-area-inset-top, 0px) + 10px)" }}
     >
       <style>{SHEET_EXIT_CSS}</style>

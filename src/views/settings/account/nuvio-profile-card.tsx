@@ -4,9 +4,9 @@ import { SettingRow } from "../kit";
 import { useT } from "@/lib/i18n";
 import { useProfiles } from "@/lib/profiles";
 import {
-  getNuvioProfileIndexForHarborProfile,
+  getNuvioProfileIndexForHavocProfile,
   loadNuvioState,
-  setNuvioProfileIndexForHarborProfile,
+  setNuvioProfileIndexForHavocProfile,
 } from "@/lib/nuvio/nuvio-client";
 import { resolveNuvioAvatar } from "@/lib/nuvio/nuvio-profiles";
 import type { NuvioProfile } from "@/lib/nuvio/nuvio-types";
@@ -18,22 +18,22 @@ export function NuvioProfileMappingCard() {
     () => loadNuvioState().profiles,
   );
   const [selectedSlot, setSelectedSlot] = useState<number>(() =>
-    getNuvioProfileIndexForHarborProfile(activeId || "primary"),
+    getNuvioProfileIndexForHavocProfile(activeId || "primary"),
   );
 
   useEffect(() => {
     const onStateChange = () => setNuvioProfiles(loadNuvioState().profiles);
-    window.addEventListener("harbor:nuvio-state-changed", onStateChange);
-    return () => window.removeEventListener("harbor:nuvio-state-changed", onStateChange);
+    window.addEventListener("havoc:nuvio-state-changed", onStateChange);
+    return () => window.removeEventListener("havoc:nuvio-state-changed", onStateChange);
   }, []);
 
   useEffect(() => {
-    setSelectedSlot(getNuvioProfileIndexForHarborProfile(activeId || "primary"));
+    setSelectedSlot(getNuvioProfileIndexForHavocProfile(activeId || "primary"));
   }, [activeId]);
 
   const onSelectSlot = (slot: number) => {
     setSelectedSlot(slot);
-    setNuvioProfileIndexForHarborProfile(activeId || "primary", slot);
+    setNuvioProfileIndexForHavocProfile(activeId || "primary", slot);
   };
 
   const state = loadNuvioState();
@@ -44,7 +44,7 @@ export function NuvioProfileMappingCard() {
       icon={<Users size={18} strokeWidth={2} />}
       label={t("Sync with Nuvio Profile")}
       desc={t(
-        "Link this Harbor profile ({name}) to a specific Nuvio cloud profile slot. Watch progress and Continue Watching will remain isolated to this profile.",
+        "Link this Havoc Cine profile ({name}) to a specific Nuvio cloud profile slot. Watch progress and Continue Watching will remain isolated to this profile.",
         { name: activeProfile?.name || "Primary" },
       )}
     >

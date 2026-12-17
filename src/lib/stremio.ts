@@ -189,7 +189,7 @@ export function resumeSourceForItem(i: LibraryItem): ExternalCwSource | undefine
   return readResumeSource(i._id, coords?.season, coords?.episode);
 }
 
-// True only when CW eligibility comes from the harbor.resume fallback (no cloud
+// True only when CW eligibility comes from the havoc.resume fallback (no cloud
 // progress of its own), so a disabled source's backfill cannot resurrect library cards.
 export function cwMemberViaResume(i: LibraryItem): boolean {
   if (i.removed && !i.temp) return false;
@@ -209,8 +209,8 @@ export function cwSortKey(i: LibraryItem): number {
   const lastWatched = Date.parse(i.state?.lastWatched ?? "");
   const m = i._mtime as unknown;
   const mtime = typeof m === "number" ? m : Date.parse(String(m ?? ""));
-  // Recency must agree with the dismiss check's itemActivity: Harbor and external
-  // playback imports record freshness in `harbor.resume` without touching the cloud
+  // Recency must agree with the dismiss check's itemActivity: Havoc Cine and external
+  // playback imports record freshness in `havoc.resume` without touching the cloud
   // _mtime/lastWatched. Otherwise an item un-dismissed by fresh resume keeps sorting
   // by its stale cloud timestamp and sinks to the end of Continue Watching.
   let best = resumeForItem(i)?.t ?? 0;
@@ -416,7 +416,7 @@ export async function libraryGetOneStrict(
 
 function readPrimaryStremioAuthKey(): string | null {
   try {
-    const raw = localStorage.getItem("harbor.profiles.v1");
+    const raw = localStorage.getItem("havoc.profiles.v1");
     if (raw) {
       const state = JSON.parse(raw) as { profiles?: any[]; activeId?: string | null };
       const profiles = Array.isArray(state.profiles) ? state.profiles : [];
@@ -427,21 +427,21 @@ function readPrimaryStremioAuthKey(): string | null {
         null;
       const sourceId = active?.shareStremioWith || active?.id || "default";
       const sessRaw =
-        localStorage.getItem(`harbor.auth.${sourceId}`) ||
-        localStorage.getItem("harbor.auth.default");
+        localStorage.getItem(`havoc.auth.${sourceId}`) ||
+        localStorage.getItem("havoc.auth.default");
       if (sessRaw) {
         const sess = JSON.parse(sessRaw);
         if (sess?.authKey) return sess.authKey;
       }
       for (const p of profiles) {
-        const pSessRaw = localStorage.getItem(`harbor.auth.${p.id}`);
+        const pSessRaw = localStorage.getItem(`havoc.auth.${p.id}`);
         if (pSessRaw) {
           const sess = JSON.parse(pSessRaw);
           if (sess?.authKey) return sess.authKey;
         }
       }
     }
-    const def = localStorage.getItem("harbor.auth.default");
+    const def = localStorage.getItem("havoc.auth.default");
     if (def) {
       const sess = JSON.parse(def);
       if (sess?.authKey) return sess.authKey;
@@ -498,7 +498,7 @@ export async function removeStremioLibraryItem(
   );
 }
 
-const EXPUNGE_TARGETS_KEY = "harbor.stremio.expunge-targets.v1";
+const EXPUNGE_TARGETS_KEY = "havoc.stremio.expunge-targets.v1";
 
 function readExpungeTargets(): Set<string> {
   try {
@@ -521,12 +521,12 @@ function writeExpungeTargets(ids: Set<string>): void {
 function purgeQueuedWritesFor(targetIds: Set<string>): void {
   if (targetIds.size === 0) return;
   try {
-    const rawQ = localStorage.getItem("harbor.stremio.write-queue.v1");
+    const rawQ = localStorage.getItem("havoc.stremio.write-queue.v1");
     if (!rawQ) return;
     const q = JSON.parse(rawQ);
     if (!Array.isArray(q)) return;
     const filtered = q.filter((entry: any) => !targetIds.has(entry?.item?._id));
-    localStorage.setItem("harbor.stremio.write-queue.v1", JSON.stringify(filtered));
+    localStorage.setItem("havoc.stremio.write-queue.v1", JSON.stringify(filtered));
   } catch {}
 }
 

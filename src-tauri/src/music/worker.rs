@@ -12,7 +12,7 @@ use std::time::Duration;
 use tauri::Manager;
 use tokio::io::AsyncWriteExt;
 
-const WORKER_FLAG: &str = "--harbor-music-connector-worker";
+const WORKER_FLAG: &str = "--havoc-music-connector-worker";
 const MAX_MANIFEST_BYTES: u64 = 64 * 1024;
 const MAX_ENTRY_BYTES: u64 = 256 * 1024;
 const MAX_RESPONSE_BYTES: usize = 2 * 1024 * 1024;

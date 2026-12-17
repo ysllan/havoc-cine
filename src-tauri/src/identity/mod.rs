@@ -47,7 +47,7 @@ mod live_tests {
             let download_ms = started.elapsed().as_millis();
 
             let path = std::env::temp_dir().join(format!(
-                "harbor-identity-live-{}.db",
+                "havoc-identity-live-{}.db",
                 std::process::id()
             ));
             let _ = std::fs::remove_file(&path);

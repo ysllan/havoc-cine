@@ -66,7 +66,7 @@ export default {
   "games.achievementManager.consentRules":
     "HAVOC CINE utilise l’interface de succès de Steam sans injection dans les jeux. Les règles et conditions de récompense de chaque jeu restent applicables.",
   "games.achievementManager.consentSam": "Inspiré de la gestion des succès de SAM",
-  "games.achievementManager.consentOnce": "Affiché une seule fois pour ce profil Harbor.",
+  "games.achievementManager.consentOnce": "Affiché une seule fois pour ce profil Havoc Cine.",
   "games.achievementManager.consentAccept": "J’ai compris",
   "games.achievementManager.desktopOnly":
     "Utilisez HAVOC CINE sous Windows avec Steam ouvert pour modifier les succès.",

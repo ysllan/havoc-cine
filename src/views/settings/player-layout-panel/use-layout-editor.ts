@@ -149,7 +149,7 @@ export function useLayoutEditor(theme: ThemeId, onThemeChange: (theme: ThemeId) 
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `harbor-${theme}-${safeName}.json`;
+    a.download = `havoc-${theme}-${safeName}.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

@@ -35,7 +35,7 @@ test("a fresh rewatch ignores the completed progress, a live one is forward-only
 test("finished titles bypass the per-episode sent fast-path", () => {
   assert.match(
     sync,
-    /rewatch\[harborId\] !== true &&\s+prevSent &&\s+Date\.now\(\) - prevSent\.t < SENT_TTL_MS &&\s+prevSent\.p >= ep/,
+    /rewatch\[havocId\] !== true &&\s+prevSent &&\s+Date\.now\(\) - prevSent\.t < SENT_TTL_MS &&\s+prevSent\.p >= ep/,
   );
 });
 

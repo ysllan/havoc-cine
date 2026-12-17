@@ -8,7 +8,7 @@ export type MusicSearchHistoryEntry = {
   scope?: string | null;
   item?: Extract<MusicCatalogItem, { kind: "artist" | "album" | "track" }>;
 };
-const KEY = "harbor.music.search-history.v1";
+const KEY = "havoc.music.search-history.v1";
 const LIMIT = 12;
 let entries: MusicSearchHistoryEntry[] | undefined;
 const listeners = new Set<() => void>();

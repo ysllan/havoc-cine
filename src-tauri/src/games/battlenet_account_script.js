@@ -3,19 +3,19 @@
   if (
     window !== window.top ||
     location.origin !== "https://account.battle.net" ||
-    window.__harborBattleRead
+    window.__havocBattleRead
   )
     return;
-  window.__harborBattleRead = true;
-  const request = __HARBOR_REQUEST__,
-    fresh = __HARBOR_FRESH__,
-    connection = __HARBOR_CONNECTION__;
+  window.__havocBattleRead = true;
+  const request = __HAVOC_REQUEST__,
+    fresh = __HAVOC_FRESH__,
+    connection = __HAVOC_CONNECTION__;
   let stopped = false;
   const report = (value) => {
     if (stopped) return;
     stopped = true;
     location.replace(
-      `harbor-battlenet://result/${request}?data=${encodeURIComponent(JSON.stringify(value))}`,
+      `havoc-battlenet://result/${request}?data=${encodeURIComponent(JSON.stringify(value))}`,
     );
   };
   const read = async (path) => {

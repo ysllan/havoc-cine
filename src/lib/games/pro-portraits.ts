@@ -8,7 +8,7 @@ import {
 } from "./pro-portrait-data";
 import type { ProPlayer } from "./pro-configs";
 
-const key = "harbor.games.pro-portraits.v2",
+const key = "havoc.games.pro-portraits.v2",
   cache = new Map<string, { image: string; until: number }>();
 let restored = false;
 function restore() {

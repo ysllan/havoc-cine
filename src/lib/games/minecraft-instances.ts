@@ -49,7 +49,7 @@ export type MinecraftPackProgress = {
 };
 export const minecraftInstanceFolder = (profile: string) => {
   try {
-    const path = localStorage.getItem(`harbor:minecraft-folder:${profile}`);
+    const path = localStorage.getItem(`havoc:minecraft-folder:${profile}`);
     return path && path.length <= 4096 ? path : "";
   } catch {
     return "";
@@ -57,7 +57,7 @@ export const minecraftInstanceFolder = (profile: string) => {
 };
 export function saveMinecraftInstanceFolder(profile: string, path: string) {
   if (!path || path.length > 4096) throw Error("instance_folder");
-  localStorage.setItem(`harbor:minecraft-folder:${profile}`, path);
+  localStorage.setItem(`havoc:minecraft-folder:${profile}`, path);
 }
 export function minecraftPackBytes(plan: MinecraftPackPlan, chosen: ReadonlySet<string>) {
   return (

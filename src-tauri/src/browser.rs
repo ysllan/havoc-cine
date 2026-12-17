@@ -2,19 +2,19 @@
 use tauri::Emitter;
 use tauri::{AppHandle, Manager, Url, WebviewUrl, WebviewWindowBuilder};
 
-const BROWSER_LABEL: &str = "harbor-browser";
-const CLOSE_SCHEME: &str = "harbor-close";
+const BROWSER_LABEL: &str = "havoc-browser";
+const CLOSE_SCHEME: &str = "havoc-close";
 
 // Remote pages get no IPC, so Escape navigates to a sentinel URL that on_navigation cancels and turns into a close.
 const CHROME_INIT_SCRIPT: &str = r#"
 (function () {
-  if (window.__harborBrowserBooted) return;
-  window.__harborBrowserBooted = true;
+  if (window.__havocBrowserBooted) return;
+  window.__havocBrowserBooted = true;
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       e.preventDefault();
-      try { window.location.href = 'harbor-close://now'; } catch (_) {}
+      try { window.location.href = 'havoc-close://now'; } catch (_) {}
     }
   }, true);
 })();
@@ -26,8 +26,8 @@ const CHROME_INIT_SCRIPT: &str = r#"
 #[cfg(target_os = "linux")]
 const STREMIO_CAPTURE_SCRIPT: &str = r#"
 (function () {
-  if (window.__harborCaptureBooted) return;
-  window.__harborCaptureBooted = true;
+  if (window.__havocCaptureBooted) return;
+  window.__havocCaptureBooted = true;
   const isInstall = (u) => {
     try {
       const s = String(u);
@@ -60,11 +60,11 @@ fn is_web_url(url: &Url) -> bool {
 }
 
 // Deny by default: any other scheme is handed to the OS, such as file:// shares that Windows signs in to
-// with the user's credentials, or search-ms: and ms-msdt:. stremio: and harbor: carry addon installs.
+// with the user's credentials, or search-ms: and ms-msdt:. stremio: and havoc: carry addon installs.
 fn is_allowed_navigation(url: &Url) -> bool {
     matches!(
         url.scheme(),
-        "http" | "https" | "about" | "blob" | "data" | "stremio" | "harbor"
+        "http" | "https" | "about" | "blob" | "data" | "stremio" | "havoc"
     )
 }
 
@@ -91,7 +91,7 @@ fn allow_navigation(app: &AppHandle, url: &Url) -> bool {
         let s = url.as_str();
         if url.scheme() == "stremio" || s.contains("/manifest.json") {
             eprintln!("[browser] captured install link: {}", s);
-            let _ = app.emit("harbor://browser-stremio-capture", s.to_string());
+            let _ = app.emit("havoc://browser-stremio-capture", s.to_string());
             return false;
         }
     }
@@ -137,7 +137,7 @@ pub async fn browser_open(app: AppHandle, url: String) -> Result<(), String> {
     let init_script = format!("{}\n{}", CHROME_INIT_SCRIPT, STREMIO_CAPTURE_SCRIPT);
     #[cfg(not(target_os = "linux"))]
     let init_script = CHROME_INIT_SCRIPT.to_string();
-    // Creating WebView2 inside the UI event loop can deadlock all Harbor windows.
+    // Creating WebView2 inside the UI event loop can deadlock all Havoc Cine windows.
     tauri::async_runtime::spawn_blocking(move || -> Result<(), String> {
         eprintln!(
             "[browser] building {} at ({:.0}, {:.0}) size {:.0}x{:.0}",
@@ -146,7 +146,7 @@ pub async fn browser_open(app: AppHandle, url: String) -> Result<(), String> {
         let nav_app = app_for_window.clone();
         let builder =
             WebviewWindowBuilder::new(&app_for_window, BROWSER_LABEL, WebviewUrl::External(parsed))
-                .title("Harbor Browser")
+                .title("Havoc Cine Browser")
                 .inner_size(target_w, target_h)
                 .position(target_x, target_y)
                 .resizable(true)
@@ -203,7 +203,7 @@ mod tests {
 
     #[test]
     fn browser_ordinary_navigation_is_not_a_close_request() {
-        for value in ["https://example.com/", "http://harbor-close.example/", "stremio://x/manifest.json"] {
+        for value in ["https://example.com/", "http://havoc-close.example/", "stremio://x/manifest.json"] {
             assert!(!is_close_request(&Url::parse(value).unwrap()), "{value}");
         }
     }
@@ -234,7 +234,7 @@ mod tests {
             "blob:https://example.com/id",
             "data:text/html,hi",
             "stremio://x/manifest.json",
-            "harbor://addon/install",
+            "havoc://addon/install",
         ] {
             assert!(
                 is_allowed_navigation(&Url::parse(value).unwrap()),

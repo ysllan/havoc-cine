@@ -51,7 +51,7 @@ function makeHarness({ responseStatuses = [200] } = {}) {
       if (name === "./book-leaf-images") {
         return {
           bookLeafLoader: (url) =>
-            url.startsWith("http://localhost:1420/__harbor_book_leaf/")
+            url.startsWith("http://localhost:1420/__havoc_book_leaf/")
               ? async () => {
                   leafCalls.push(url);
                   return { from: "book-leaf", url };
@@ -87,7 +87,7 @@ function makeHarness({ responseStatuses = [200] } = {}) {
       }
       if (name === "@/lib/ebook/pdf-flipbook-pages") {
         return {
-          isPdfFlipbookPageUrl: (value) => /^harbor-pdf-page:\d+\/\d+$/.test(value),
+          isPdfFlipbookPageUrl: (value) => /^havoc-pdf-page:\d+\/\d+$/.test(value),
           loadPdfFlipbookPageBitmap: async (url) => {
             pdfCalls.push(url);
             return { from: "pdf-page", url };
@@ -150,7 +150,7 @@ test("PDF flipbook resolves synthetic pages on demand and caches each texture", 
   const h = makeHarness();
   h.guard();
   const vendor = new h.VendorMain();
-  const url = "harbor-pdf-page:9/3";
+  const url = "havoc-pdf-page:9/3";
   const [a, b] = await Promise.all([
     vendor.fetchAndCacheImage(url),
     vendor.fetchAndCacheImage(url),
@@ -158,9 +158,9 @@ test("PDF flipbook resolves synthetic pages on demand and caches each texture", 
   assert.equal(a.from, "pdf-page");
   assert.equal(a, b);
   assert.deepEqual(h.pdfCalls, [url]);
-  const next = await vendor.fetchAndCacheImage("harbor-pdf-page:9/4");
+  const next = await vendor.fetchAndCacheImage("havoc-pdf-page:9/4");
   assert.equal(next.from, "pdf-page");
-  assert.deepEqual(h.pdfCalls, [url, "harbor-pdf-page:9/4"]);
+  assert.deepEqual(h.pdfCalls, [url, "havoc-pdf-page:9/4"]);
   assert.equal(h.originals, 0);
   assert.equal(h.calls.length, 0);
   assert.equal(h.bitmapCalls.length, 0);
@@ -170,7 +170,7 @@ test("mapped book leaves resolve lazily, coalesce requests and do not alter PDF 
   const h = makeHarness();
   h.guard();
   const vendor = new h.VendorMain();
-  const url = "http://localhost:1420/__harbor_book_leaf/1/2";
+  const url = "http://localhost:1420/__havoc_book_leaf/1/2";
   const [a, b] = await Promise.all([
     vendor.fetchAndCacheImage(url),
     vendor.fetchAndCacheImage(url),

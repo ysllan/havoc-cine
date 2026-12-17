@@ -6,7 +6,7 @@ import {
 } from "@/lib/collections";
 import { type MembershipProfile, type MembershipResult } from "@/lib/membership-operations";
 
-const KEY = "harbor.pagecollrows.v1";
+const KEY = "havoc.pagecollrows.v1";
 const CAP_PER_PAGE = 6;
 const subs = new Set<() => void>();
 

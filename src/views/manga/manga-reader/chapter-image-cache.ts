@@ -53,7 +53,7 @@ const cache = createChapterImageCache(
     }
     let response: NativeImage;
     try {
-      response = await invoke<NativeImage>("harbor_fetch", {
+      response = await invoke<NativeImage>("havoc_fetch", {
         args: {
           url,
           method: "GET",

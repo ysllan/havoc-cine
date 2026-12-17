@@ -21,7 +21,7 @@ const library: Record<string, string> = {
   "Press play on something. It'll show up here once you start watching.":
     "Dê play em algo. Vai aparecer aqui assim que você começar a assistir.",
   "Your watchlist is empty": "Sua watchlist está vazia",
-  'Right-click any title in Harbor or hit "Add to Watchlist" on its detail page to save it here.':
+  'Right-click any title in Havoc Cine or hit "Add to Watchlist" on its detail page to save it here.':
     'Clique com o botão direito em qualquer título no HAVOC CINE ou clique em "Add to Watchlist" na página de detalhes para salvá-lo aqui.',
   "Loading favorites…": "Carregando favoritos…",
   "Loading favorites from other providers…": "Carregando favoritos de outros provedores…",

@@ -194,7 +194,7 @@ export default {
 
   "games.sources.discovery.change": "リンクを変更",
 
-  "games.sources.discovery.harbor": "HAVOC CINEカタログ",
+  "games.sources.discovery.havoc": "HAVOC CINEカタログ",
 
   "games.sources.discovery.community": "Hydra互換カタログ",
 

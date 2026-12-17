@@ -2,8 +2,8 @@ import type { TraktEpisodeRef } from "./ids";
 import type { TraktTarget } from "./types";
 import { watchedThresholdForId } from "@/lib/watched-threshold";
 
-const KEY = "harbor.trakt.pendingstops.v1";
-// Tracker accounts belong to Harbor profiles; never replay an unowned legacy queue.
+const KEY = "havoc.trakt.pendingstops.v1";
+// Tracker accounts belong to Havoc Cine profiles; never replay an unowned legacy queue.
 import { activeProfileId } from "@/lib/active-profile-id";
 
 let generation = 0;

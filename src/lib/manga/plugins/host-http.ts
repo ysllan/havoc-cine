@@ -55,8 +55,8 @@ const ALLOW_RESPONSE_HEADERS = new Set([
   "grpc-message",
   "grpc-encoding",
   "grpc-accept-encoding",
-  "x-harbor-challenge",
-  "x-harbor-challenge-url",
+  "x-havoc-challenge",
+  "x-havoc-challenge-url",
 ]);
 
 function isPrivateV4(h: string): boolean {
@@ -153,7 +153,7 @@ function filterHeaders(
     if (raw == null) continue;
     const low = k.toLowerCase();
     const val = String(raw);
-    if (low === "accept-encoding" || low.startsWith("x-harbor")) continue;
+    if (low === "accept-encoding" || low.startsWith("x-havoc")) continue;
     if (low === "referer" || low === "origin") {
       if (open || keepReferer(val, gate)) out[k] = val;
       continue;

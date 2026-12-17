@@ -6,19 +6,19 @@ import test from "node:test";
 
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
-test("Windows Harbor builds enable Whisper without changing Linux build flags", () => {
-  const modules = read("scripts/build-shipyard-modules.ps1");
-  const modularMusic = read("scripts/build-shipyard-modular-music.ps1");
-  const shipyard = read("scripts/build-shipyard.ps1");
+test("Windows Havoc Cine builds enable Whisper without changing Linux build flags", () => {
+  const modules = read("scripts/build-installer-modules.ps1");
+  const modularMusic = read("scripts/build-installer-modular-music.ps1");
+  const installer = read("scripts/build-installer.ps1");
   const release = read("scripts/release-beta.ps1");
   const dev = read("scripts/dev-whisper.ps1");
   const helper = read("scripts/whisper-build-env.ps1");
   assert.match(modules, /music-sidecar,asr-whisper,tauri\/custom-protocol/);
   assert.match(modularMusic, /music-sidecar,asr-whisper,tauri\/custom-protocol/);
-  for (const script of [shipyard, release]) {
+  for (const script of [installer, release]) {
     assert.match(script, /'build', '--no-bundle', '--features', 'asr-whisper'/);
   }
-  for (const script of [modules, modularMusic, shipyard, release]) {
+  for (const script of [modules, modularMusic, installer, release]) {
     assert.match(script, /whisper-build-env\.ps1/);
   }
   assert.match(helper, /LIBCLANG_PATH/);

@@ -13,8 +13,8 @@ export const NUVIO_OFFICIAL_WEB_URL = "https://nuvio.tv";
 export const NUVIO_ANON_KEY =
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzgxNTIxMzQ2LCJleHAiOjE5MzkyMDEzNDZ9.tmQaj682pwzehpqlgCDMnySOqiUvpgRbrE43T4VJpDI";
 
-const NUVIO_STATE_KEY = "harbor.nuvio.state.v1";
-const NUVIO_PROFILE_MAP_KEY_PREFIX = "harbor.nuvio.profile-map.";
+const NUVIO_STATE_KEY = "havoc.nuvio.state.v1";
+const NUVIO_PROFILE_MAP_KEY_PREFIX = "havoc.nuvio.profile-map.";
 
 /**
  * Reads persisted Nuvio account state from localStorage
@@ -54,8 +54,8 @@ export function saveNuvioState(state: NuvioAccountState, options?: { silent?: bo
               const k = localStorage.key(i);
               if (
                 k &&
-                (k.startsWith("harbor.installed-addons.nuvio-") ||
-                  k.startsWith("harbor.cw.dismissed.private.v1.nuvio-"))
+                (k.startsWith("havoc.installed-addons.nuvio-") ||
+                  k.startsWith("havoc.cw.dismissed.private.v1.nuvio-"))
               ) {
                 keysToRemove.push(k);
               }
@@ -71,7 +71,7 @@ export function saveNuvioState(state: NuvioAccountState, options?: { silent?: bo
       localStorage.setItem(NUVIO_STATE_KEY, JSON.stringify(state));
     }
     if (!options?.silent && typeof window !== "undefined") {
-      window.dispatchEvent(new CustomEvent("harbor:nuvio-state-changed", { detail: state }));
+      window.dispatchEvent(new CustomEvent("havoc:nuvio-state-changed", { detail: state }));
     }
   } catch (e) {
     console.error("[nuvio] failed to save state", e);
@@ -79,11 +79,11 @@ export function saveNuvioState(state: NuvioAccountState, options?: { silent?: bo
 }
 
 /**
- * Maps a Harbor profile ID to a Nuvio profile index (1..6)
+ * Maps a Havoc Cine profile ID to a Nuvio profile index (1..6)
  */
-export function getNuvioProfileIndexForHarborProfile(harborProfileId: string): number {
+export function getNuvioProfileIndexForHavocProfile(havocProfileId: string): number {
   try {
-    const raw = localStorage.getItem(`${NUVIO_PROFILE_MAP_KEY_PREFIX}${harborProfileId}`);
+    const raw = localStorage.getItem(`${NUVIO_PROFILE_MAP_KEY_PREFIX}${havocProfileId}`);
     if (raw) {
       const idx = parseInt(raw, 10);
       if (idx >= 1 && idx <= 6) return idx;
@@ -95,13 +95,13 @@ export function getNuvioProfileIndexForHarborProfile(harborProfileId: string): n
 }
 
 /**
- * Saves mapping from Harbor profile ID to Nuvio profile index (1..6)
+ * Saves mapping from Havoc Cine profile ID to Nuvio profile index (1..6)
  */
-export function setNuvioProfileIndexForHarborProfile(harborProfileId: string, index: number): void {
+export function setNuvioProfileIndexForHavocProfile(havocProfileId: string, index: number): void {
   try {
     const bounded = Math.max(1, Math.min(6, index));
-    localStorage.setItem(`${NUVIO_PROFILE_MAP_KEY_PREFIX}${harborProfileId}`, String(bounded));
-    window.dispatchEvent(new CustomEvent("harbor:nuvio-profile-changed"));
+    localStorage.setItem(`${NUVIO_PROFILE_MAP_KEY_PREFIX}${havocProfileId}`, String(bounded));
+    window.dispatchEvent(new CustomEvent("havoc:nuvio-profile-changed"));
   } catch (e) {
     console.error("[nuvio] failed to save profile mapping", e);
   }
@@ -246,7 +246,7 @@ export async function nuvioFetch(
   return res;
 }
 
-const SYNC_CLIENT_ID_KEY = "harbor.nuvio.sync_client_id";
+const SYNC_CLIENT_ID_KEY = "havoc.nuvio.sync_client_id";
 
 /**
  * Returns a stable, validated sync client identifier for Nuvio RPCs (matches NuvioMobile length & format rules).
@@ -260,11 +260,11 @@ export function getOrCreateSyncClientId(): string {
     for (let i = 0; i < 32; i++) {
       randomPart += alphabet[Math.floor(Math.random() * alphabet.length)];
     }
-    const generated = `harbor-desktop-${randomPart}`;
+    const generated = `havoc-desktop-${randomPart}`;
     localStorage.setItem(SYNC_CLIENT_ID_KEY, generated);
     return generated;
   } catch {
-    return "harbor-desktop-sync-client-id-012345";
+    return "havoc-desktop-sync-client-id-012345";
   }
 }
 
@@ -282,13 +282,13 @@ export function collectAllNuvioItemIds(): Set<string> {
       if (!key) continue;
 
       if (
-        key.startsWith("harbor.nuvio.") ||
+        key.startsWith("havoc.nuvio.") ||
         key.includes(".nuvio.") ||
         key.includes("nuvio-") ||
         key.includes("nuvio_") ||
-        key.startsWith("harbor.watchedFlag.nuvio") ||
-        key.startsWith("harbor.moviewatched.nuvio") ||
-        key.startsWith("harbor.manualwatched.v1.nuvio")
+        key.startsWith("havoc.watchedFlag.nuvio") ||
+        key.startsWith("havoc.moviewatched.nuvio") ||
+        key.startsWith("havoc.manualwatched.v1.nuvio")
       ) {
         try {
           const raw = localStorage.getItem(key);

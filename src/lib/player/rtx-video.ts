@@ -7,7 +7,7 @@ import {
   rtxVsrScaleForSource,
 } from "./rtx-video-policy";
 
-const RTX_VF_LABEL = "@harbor-rtx";
+const RTX_VF_LABEL = "@havoc-rtx";
 const HINT_MODE_PROPERTY = "target-colorspace-hint-mode";
 
 export interface RtxVideoRequest {

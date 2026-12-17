@@ -1,4 +1,4 @@
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HavocMark } from "@/components/icons/havoc-mark";
 import { Row } from "@/components/row";
 import { useT } from "@/lib/i18n";
 import type { LibraryGroup } from "@/lib/library-groups";
@@ -16,9 +16,9 @@ export function HomeGroups({ title, groups }: { title?: string; groups: LibraryG
           type="button"
           aria-label={group.name}
           onClick={() => {
-            sessionStorage.setItem("harbor.library.open-group", group.id);
-            localStorage.setItem("harbor.library.tab", "groups");
-            window.dispatchEvent(new Event("harbor:open-library-group"));
+            sessionStorage.setItem("havoc.library.open-group", group.id);
+            localStorage.setItem("havoc.library.tab", "groups");
+            window.dispatchEvent(new Event("havoc:open-library-group"));
             setView("library");
           }}
           className="flex w-full flex-col gap-2 text-start"
@@ -27,7 +27,7 @@ export function HomeGroups({ title, groups }: { title?: string; groups: LibraryG
             {group.image ? (
               <img src={group.image} alt="" className="h-full w-full object-cover" />
             ) : (
-              <HarborMark className="h-20 w-20 text-ink" />
+              <HavocMark className="h-20 w-20 text-ink" />
             )}
           </span>
           {!group.hideHomeTitle && (

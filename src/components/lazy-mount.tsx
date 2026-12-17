@@ -60,11 +60,11 @@ export function LazyMount({
   return (
     <div
       ref={ref}
-      className="harbor-lazy-cull"
+      className="havoc-lazy-cull"
       style={
         {
           ...CULL_STYLE,
-          "--harbor-cull-min": `${minHeight}px`,
+          "--havoc-cull-min": `${minHeight}px`,
           ...(shown ? null : { minHeight: minHeight + CULL_PAD_Y * 2 }),
         } as CSSProperties
       }

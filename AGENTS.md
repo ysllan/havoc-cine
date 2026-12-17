@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Folder notes: `src/AGENTS.md`, `src/lib/i18n/AGENTS.md`, `src/views/settings/AGENTS.md`, `src/views/big-picture/AGENTS.md`, `src/views/player/AGENTS.md`, `src-tauri/AGENTS.md`, `harbor-core/AGENTS.md` and `tests/AGENTS.md`. Read the one for the folder you change.
+Folder notes: `src/AGENTS.md`, `src/lib/i18n/AGENTS.md`, `src/views/settings/AGENTS.md`, `src/views/big-picture/AGENTS.md`, `src/views/player/AGENTS.md`, `src-tauri/AGENTS.md`, `havoc-cine-core/AGENTS.md` and `tests/AGENTS.md`. Read the one for the folder you change.
 
 ## Commands
 
@@ -8,7 +8,7 @@ Folder notes: `src/AGENTS.md`, `src/lib/i18n/AGENTS.md`, `src/views/settings/AGE
 - `pnpm dev` runs Vite on `127.0.0.1:1420` with `strictPort`; `pnpm tauri dev` runs the desktop app. `src-tauri/` is outside the Vite watcher.
 - One test file: `node --import ./scripts/node-test-environment.mjs --experimental-loader ./scripts/node-test-loader.mjs --test tests/<name>.test.ts`. `pnpm test` runs every `tests/*.test.{ts,tsx,mjs}`.
 - `vp` (Vite+) is not a dependency. CI pins `vite-plus` 1.5.1 (`.github/workflows/ci.yml`), so run it as `pnpm dlx --package=vite-plus@1.5.1 vp fmt --check <files>` and `... vp check --no-fmt <files>`. The pre-commit hook (`.vite-hooks/pre-commit`) runs `vp staged`.
-- Code Quality (`ci.yml`) on every PR: format and lint on the changed files only, then `vp run typecheck` and `vp run test` on everything. Its Native job runs `cargo check` and `cargo test -- --test-threads=1` only when `src-tauri/`, `harbor-core/`, `src/lib/generated/` or `ci.yml` changed, so a green run on a frontend PR says nothing about Rust.
+- Code Quality (`ci.yml`) on every PR: format and lint on the changed files only, then `vp run typecheck` and `vp run test` on everything. Its Native job runs `cargo check` and `cargo test -- --test-threads=1` only when `src-tauri/`, `havoc-cine-core/`, `src/lib/generated/` or `ci.yml` changed, so a green run on a frontend PR says nothing about Rust.
 - `app-build.yml` (full builds without installers) runs only on pushes to `main` and by hand, never on PRs. To build a branch on all three platforms, run it with `gh workflow run app-build.yml --ref <branch>`.
 
 ## Task Completion Requirements
@@ -28,20 +28,20 @@ Folder notes: `src/AGENTS.md`, `src/lib/i18n/AGENTS.md`, `src/views/settings/AGE
 ## Updates
 
 - The app reads `https://github.com/HarborCommunity/Harbor/releases/latest/download/latest.json` (`plugins.updater.endpoints`, `LATEST_MANIFEST_URL` in `src/lib/updater/release-links.ts`), so only a published, non-draft, non-prerelease release marked latest reaches users. A latest release without `latest.json` reads as up to date: the plugin's `ReleaseNotFound` error is matched by `RELEASE_NOT_FOUND` in `src/lib/updater/use-update.ts`; every other check error is still shown.
-- macOS and the Linux AppImage install the Tauri update in place. A Shipyard-managed Windows install stages the installer from the manifest's `installer.windows-x86_64` block (`src/lib/updater/latest-release.ts`). On Linux only an AppImage (`APPIMAGE` set, `appImage` in `handoff_probe`) shows the updater; `.deb` and Flatpak installs update through their package manager.
+- macOS and the Linux AppImage install the Tauri update in place. A Installer-managed Windows install stages the installer from the manifest's `installer.windows-x86_64` block (`src/lib/updater/latest-release.ts`). On Linux only an AppImage (`APPIMAGE` set, `appImage` in `handoff_probe`) shows the updater; `.deb` and Flatpak installs update through their package manager.
 
 ## Releases
 
-- A maintainer's `v*` tag runs `.github/workflows/tauri-build.yml`: it builds the Windows Shipyard installer, both macOS dmgs with their updater archives, a `.deb` plus AppImage for Linux x86_64 (`ubuntu-24.04`) and arm64 (`ubuntu-24.04-arm`), then creates the GitHub release (or fills one written by hand) and uploads `latest.json`. Both Linux legs and macOS Intel are `continue-on-error`, so a failed one leaves its files out of the release instead of blocking it.
+- A maintainer's `v*` tag runs `.github/workflows/tauri-build.yml`: it builds the Windows Installer installer, both macOS dmgs with their updater archives, a `.deb` plus AppImage for Linux x86_64 (`ubuntu-24.04`) and arm64 (`ubuntu-24.04-arm`), then creates the GitHub release (or fills one written by hand) and uploads `latest.json`. Both Linux legs and macOS Intel are `continue-on-error`, so a failed one leaves its files out of the release instead of blocking it.
 - The `.deb` links whichever libmpv soname the runner's `libmpv-dev` provides, so the Linux builds run on Ubuntu 24.04 (`libmpv.so.2`) and depend on `libmpv2` and `libc6 (>= 2.39)` (`bundle.linux.deb.depends`); a 22.04 runner links `libmpv.so.1`, which 24.04 and later lack. Raise the `libc6` floor with the runner. Check a built package with `dpkg-deb -I` and `readelf -d`.
 - Every Linux job that runs `apt-get` first rewrites `azure.archive`/`azure.ports.ubuntu.com` to the main Ubuntu archive in the runner's sources and in `/etc/apt/apt-mirrors.txt`, since the Azure mirror can stop resolving for hours; add the same `sed` line to any new job that installs packages.
 - `latest.json` (`scripts/updater-manifest.mjs`) carries every updater signature inline plus an `installer` block for managed Windows installs. The tag's version must equal `src-tauri/tauri.conf.json`.
 - Updater artifacts are signed with the `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` secrets; their public half is `plugins.updater.pubkey`. A tag build without the key fails.
-- `scripts/release-beta.ps1` (`pnpm release:beta`/`release:stable`) only builds, verifies and signs a Shipyard installer locally for testing; nothing uploads to harborcommunity.site.
+- `scripts/release-beta.ps1` (`pnpm release:beta`/`release:stable`) only builds, verifies and signs a Installer installer locally for testing; nothing uploads to harborcommunity.site.
 
 ## Project Snapshot
 
-Harbor is a cross-platform Stremio client built with Tauri 2, React, TypeScript, Rust and libmpv.
+Havoc Cine is a cross-platform Stremio client built with Tauri 2, React, TypeScript, Rust and libmpv.
 
 The frontend owns the interface and user interactions. Rust owns native integrations, playback, operating-system behavior and performance-sensitive work.
 
@@ -72,13 +72,13 @@ src/                 React + TypeScript app (see src/AGENTS.md)
   components/        shared UI; components/player/ is the transport and menus
   chrome/            sidebars, top bars, window controls
 src-tauri/           Tauri shell, mpv, casting, games, music (see src-tauri/AGENTS.md)
-harbor-core/         Rust trust/score/rank, linked by src-tauri (see harbor-core/AGENTS.md)
-installer/           Harbor Shipyard, the Windows installer (`pnpm shipyard`)
+havoc-cine-core/         Rust trust/score/rank, linked by src-tauri (see havoc-cine-core/AGENTS.md)
+installer/           Havoc Cine Installer, the Windows installer (`pnpm installer`)
 android-extension-compat/  capstan extension runtime, staged by scripts/capstan-stage.mjs
 tests/               flat Node test suite (see tests/AGENTS.md)
 ```
 
-- Harbor's own backend (`src/lib/config/endpoints.ts`) receives account, social and sync data, update checks, metadata and OAuth proxy calls, bug and crash reports, staff-requested support bundles and crowd subtitle sync. The app uploads watch activity, stats and live watching status only while the profile's `shareActivity` is on and it is not private (`src/lib/social/watch-sharing.ts`, fed by every own-profile read through `own-profile-sink.ts`). Report and bundle text passes through `scrubText` (`src/lib/diagnostics/scrub.ts`), a port of `src-tauri/src/log_privacy.rs` whose Rust vectors run in `tests/backend-privacy.test.ts`. Keep the README Privacy section in step.
+- Havoc Cine's own backend (`src/lib/config/endpoints.ts`) receives account, social and sync data, update checks, metadata and OAuth proxy calls, bug and crash reports, staff-requested support bundles and crowd subtitle sync. The app uploads watch activity, stats and live watching status only while the profile's `shareActivity` is on and it is not private (`src/lib/social/watch-sharing.ts`, fed by every own-profile read through `own-profile-sink.ts`). Report and bundle text passes through `scrubText` (`src/lib/diagnostics/scrub.ts`), a port of `src-tauri/src/log_privacy.rs` whose Rust vectors run in `tests/backend-privacy.test.ts`. Keep the README Privacy section in step.
 - Navigation is a custom view stack in `src/lib/view.tsx` (`ViewProvider`, `useView`, `useViewActions`, `useScrollMemory`); there is no router and no React Query. Data comes through `safeFetch` (`src/lib/safe-fetch.ts`) and module stores in `src/lib/`.
 - Every HTML entry has its own boot file: `index.html` → `src/main.tsx` (desktop; also the PiP, modal, HDR overlay, DJ deck and captions windows, picked by query or window label), `index-tv.html` → `src/main-tv.tsx` (Android TV, Big Picture only), `tray.html` → `src/tray-main.tsx`, `retro-player.html` → `src/retro-main.tsx`. `main.tsx` must never import `main-tv.tsx`.
 

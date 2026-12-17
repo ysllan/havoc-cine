@@ -1,7 +1,7 @@
 import { createPluginStore } from "@/lib/manga/plugins/store-factory";
 import type { InstalledStreamPlugin, StreamRepoRecord } from "./types";
 
-const store = createPluginStore<InstalledStreamPlugin, StreamRepoRecord>("harbor-stream-plugins");
+const store = createPluginStore<InstalledStreamPlugin, StreamRepoRecord>("havoc-stream-plugins");
 
 export const subscribeStreamPluginStore = store.subscribe;
 export const installedStreamPluginsSync = store.pluginsSync;

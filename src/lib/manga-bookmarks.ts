@@ -17,7 +17,7 @@ export type MangaBookmark = {
   createdAt: number;
 };
 
-const PREFIX = "harbor.mangabookmarks.v1.";
+const PREFIX = "havoc.mangabookmarks.v1.";
 const keyFor = (pid: string) => PREFIX + pid;
 const MAX = 300;
 

@@ -58,12 +58,12 @@ function ReleaseTitle({ text }: { text: string }) {
       <span
         ref={line}
         dir="auto"
-        className="harbor-marquee-line"
+        className="havoc-marquee-line"
         data-marquee={shift !== 0 || undefined}
         style={
           shift
             ? ({
-                "--harbor-marquee": `${shift}px`,
+                "--havoc-marquee": `${shift}px`,
                 animationDuration: `${marqueeDurationMs(Math.abs(shift)) / 0.52}ms`,
               } as CSSProperties)
             : undefined

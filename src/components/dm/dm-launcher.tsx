@@ -4,7 +4,7 @@ import { DmUnreadBadge } from "@/components/dm/dm-unread-badge";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Minus, SquarePen, Settings2, X } from "lucide-react";
-import harborMarkUrl from "@/assets/harbor-logo-test.svg";
+import havocMarkUrl from "@/assets/havoc-logo-test.svg";
 import { useT } from "@/lib/i18n";
 import { captureSessionScope, subscribeAuthor } from "@/lib/theme-auth";
 import { isAmbientVideo } from "@/lib/ambient-video";
@@ -34,7 +34,7 @@ import { DmSettings } from "./dm-settings";
 import { useDmAppearance } from "@/lib/social/dm-appearance";
 
 const GLASS_CSS = `
-.harbor-dm-glass {
+.havoc-dm-glass {
   position: fixed;
   z-index: 200;
   right: 16px;
@@ -47,7 +47,7 @@ const GLASS_CSS = `
   border: 1px solid rgba(255, 255, 255, 0.22);
   opacity: 0.86;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-  animation: harbor-dm-bob 3.6s ease-in-out infinite;
+  animation: havoc-dm-bob 3.6s ease-in-out infinite;
   transition: opacity 0.22s, transform 0.22s, background 0.22s;
   display: flex;
   align-items: center;
@@ -55,7 +55,7 @@ const GLASS_CSS = `
   color: #f5f2ee;
   cursor: pointer;
 }
-.harbor-dm-glass .harbor-dm-label {
+.havoc-dm-glass .havoc-dm-label {
   max-width: 0;
   opacity: 0;
   overflow: hidden;
@@ -63,21 +63,21 @@ const GLASS_CSS = `
   transition: max-width 0.28s ease, opacity 0.2s ease;
   font: 600 13px/1 system-ui, sans-serif;
 }
-.harbor-dm-glass:hover .harbor-dm-label,
-.harbor-dm-glass:focus-visible .harbor-dm-label {
+.havoc-dm-glass:hover .havoc-dm-label,
+.havoc-dm-glass:focus-visible .havoc-dm-label {
   max-width: 140px;
   opacity: 1;
 }
-.harbor-dm-glass:hover,
-.harbor-dm-glass:focus-visible {
+.havoc-dm-glass:hover,
+.havoc-dm-glass:focus-visible {
   opacity: 1;
   transform: translateY(-3px);
   background: rgba(20, 18, 16, 0.92);
   animation-play-state: paused;
 }
-.harbor-dm-glass:active { transform: translateY(-1px) scale(0.97); }
-.harbor-dm-glass:focus-visible { outline: 3px solid var(--amber, #f59e0b); outline-offset: 2px; }
-.harbor-dm-badge {
+.havoc-dm-glass:active { transform: translateY(-1px) scale(0.97); }
+.havoc-dm-glass:focus-visible { outline: 3px solid var(--amber, #f59e0b); outline-offset: 2px; }
+.havoc-dm-badge {
   position: absolute;
   top: -6px;
   right: -6px;
@@ -94,16 +94,16 @@ const GLASS_CSS = `
   font: 800 11px/1 system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
-@keyframes harbor-dm-bob {
+@keyframes havoc-dm-bob {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-5px); }
 }
 @media (hover: none) {
-  .harbor-dm-glass { opacity: 0.85; }
-  .harbor-dm-glass:hover { transform: none; }
+  .havoc-dm-glass { opacity: 0.85; }
+  .havoc-dm-glass:hover { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .harbor-dm-glass { animation: none !important; transition: none !important; }
+  .havoc-dm-glass { animation: none !important; transition: none !important; }
 }
 `;
 
@@ -156,10 +156,10 @@ function createPreviewEvent(body: string): DmIncoming {
     conversation: {
       id: "dm-preview-conversation",
       other: {
-        id: "dm-preview-harbor",
-        handle: "harbor",
-        displayName: "Harbor",
-        avatarUrl: harborMarkUrl,
+        id: "dm-preview-havoc",
+        handle: "havoc",
+        displayName: "Havoc Cine",
+        avatarUrl: havocMarkUrl,
       },
       unread: 1,
       muted: false,
@@ -187,16 +187,16 @@ export function DmGlyph({ size = 21 }: { size?: number }) {
         strokeWidth="1.7"
         strokeLinejoin="round"
       />
-      <circle className="harbor-dm-dot" cx="8.6" cy="10.2" r="1.1" fill="currentColor" />
+      <circle className="havoc-dm-dot" cx="8.6" cy="10.2" r="1.1" fill="currentColor" />
       <circle
-        className="harbor-dm-dot harbor-dm-dot-2"
+        className="havoc-dm-dot havoc-dm-dot-2"
         cx="12"
         cy="10.2"
         r="1.1"
         fill="currentColor"
       />
       <circle
-        className="harbor-dm-dot harbor-dm-dot-3"
+        className="havoc-dm-dot havoc-dm-dot-3"
         cx="15.4"
         cy="10.2"
         r="1.1"
@@ -367,9 +367,9 @@ export function DmLauncher({ playing: playerPlaying = false }: { playing?: boole
 
   const unread = dm.unread;
 
-  const bottomBase = "var(--harbor-music-dock, 0px) + var(--harbor-viewport-bottom, 0px)";
+  const bottomBase = "var(--havoc-music-dock, 0px) + var(--havoc-viewport-bottom, 0px)";
   const panelBottom = playing
-    ? `calc(5.25rem + var(--harbor-viewport-bottom, 0px))`
+    ? `calc(5.25rem + var(--havoc-viewport-bottom, 0px))`
     : `calc(1.25rem + ${bottomBase})`;
 
   return (
@@ -389,7 +389,7 @@ export function DmLauncher({ playing: playerPlaying = false }: { playing?: boole
               bottom: panelBottom,
               width: `min(${appearance.width}px, calc(100vw - 1.5rem))`,
               height: playing
-                ? `min(${appearance.height}px, calc(100dvh - 7rem - var(--harbor-viewport-bottom, 0px)))`
+                ? `min(${appearance.height}px, calc(100dvh - 7rem - var(--havoc-viewport-bottom, 0px)))`
                 : `min(${appearance.height}px, calc(100dvh - 2rem - ${bottomBase}))`,
             }}
           >
@@ -486,7 +486,7 @@ export function DmLauncher({ playing: playerPlaying = false }: { playing?: boole
             key={toast.key}
             role="status"
             className="animate-panel-in fixed end-4 z-[230] w-[min(340px,calc(100vw-2rem))] rounded-xl bg-surface shadow-[0_12px_36px_-12px_rgba(0,0,0,0.6)] ring-1 ring-edge-soft"
-            style={{ top: "calc(5rem + var(--harbor-viewport-bottom, 0px))" }}
+            style={{ top: "calc(5rem + var(--havoc-viewport-bottom, 0px))" }}
           >
             {toast.previewOnly ? (
               <div className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 pe-9 text-start">

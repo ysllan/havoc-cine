@@ -38,7 +38,7 @@ export function pickDeviceOptions(options: Partial<CastOptions>): Partial<Device
 /**
  * What suits the device out of the box: its largest picture, H.265 and HDR sent untouched only
  * where it shows them itself, and Dolby Digital only where it is known to decode it. A DLNA
- * renderer Harbor does not recognise gets stereo AAC, the one sound every TV plays.
+ * renderer Havoc Cine does not recognise gets stereo AAC, the one sound every TV plays.
  */
 export function automaticDeviceOptions(device: RememberedDevice): DeviceOptions {
   const caps = getDeviceCaps(device);

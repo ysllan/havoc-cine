@@ -14,7 +14,7 @@ import { libraryIfChanged } from "@/lib/stremio";
 import { stremioMovieWatched } from "@/lib/stremio-watched";
 import { filterSurprisePool, reconcileSurpriseTiles } from "./surprise-me-filter";
 
-const EXCLUDE_WATCHED_KEY = "harbor.discover.surprise.hide-watched-movies.v1";
+const EXCLUDE_WATCHED_KEY = "havoc.discover.surprise.hide-watched-movies.v1";
 
 function storedExcludeWatched(): boolean {
   try {

@@ -46,7 +46,7 @@ test("source drawer keyboard guard ignores non-interactive overlay regions outsi
 test("addon filter identity distinguishes transport instances and plugin URLs", () => {
   const first = { addonId: "torrentio", addonUrl: "https://example.test/manifest?rd=one" };
   const second = { addonId: "torrentio", addonUrl: "https://example.test/manifest?rd=two" };
-  const plugin = { addonId: "custom-plugin-id", addonUrl: "harbor-plugin://custom-plugin-id" };
+  const plugin = { addonId: "custom-plugin-id", addonUrl: "havoc-plugin://custom-plugin-id" };
   const addonNamedPlugin = { addonId: "plugin.catalog", addonUrl: "https://other.test/manifest" };
 
   assert.notEqual(addonInstanceKey(first), addonInstanceKey(second));

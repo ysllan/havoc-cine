@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { LoaderCircle, RotateCcw, Upload } from "lucide-react";
 import { CustomArtwork, useCustomArtwork } from "@/components/custom-artwork";
-import { HarborLoader } from "@/components/harbor-loader";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HavocLoader } from "@/components/havoc-loader";
+import { HavocMark } from "@/components/icons/havoc-mark";
 import { ARTWORK_ACCEPT, type ArtworkRole } from "@/lib/custom-artwork-data";
 import { importArtwork } from "@/lib/custom-artwork-import";
 import { saveArtwork } from "@/lib/custom-artwork-store";
@@ -55,9 +55,9 @@ function ArtworkSetting({ role }: { role: ArtworkRole }) {
             className="h-24 w-24"
             fallback={
               role === "loading" ? (
-                <HarborLoader size="sm" original />
+                <HavocLoader size="sm" original />
               ) : (
-                <HarborMark className="h-16 w-16 text-ink" />
+                <HavocMark className="h-16 w-16 text-ink" />
               )
             }
           />

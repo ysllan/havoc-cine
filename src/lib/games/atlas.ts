@@ -1,5 +1,5 @@
 import { safeFetch } from "@/lib/safe-fetch";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 import { GameRequestPool } from "./request-pool";
 import {
   ATLAS_DETAIL_FIELDS,
@@ -61,7 +61,7 @@ export async function queryIgdb(
           signal?.addEventListener("abort", abort, { once: true });
           const timer = setTimeout(() => controller.abort(), 12_000);
           try {
-            const response = await safeFetch(`${HARBOR_API_BASE}/api/igdb/games`, {
+            const response = await safeFetch(`${HAVOC_API_BASE}/api/igdb/games`, {
               method: "POST",
               headers: { "content-type": "text/plain" },
               body,

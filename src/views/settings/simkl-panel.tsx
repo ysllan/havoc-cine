@@ -45,7 +45,7 @@ export function SimklPanel() {
   };
 
   useEffect(() => {
-    if (settings.useSimklAvatar && simklAvatar && settings.harborAvatar !== simklAvatar) {
+    if (settings.useSimklAvatar && simklAvatar && settings.havocAvatar !== simklAvatar) {
       pushAvatar(simklAvatar);
     }
   }, [settings.useSimklAvatar, simklAvatar]);
@@ -56,7 +56,7 @@ export function SimklPanel() {
       update({ useSimklAvatar: true });
     } else {
       update({ useSimklAvatar: false });
-      if (settings.harborAvatar === simklAvatar) pushAvatar(null);
+      if (settings.havocAvatar === simklAvatar) pushAvatar(null);
     }
   };
 
@@ -82,7 +82,7 @@ export function SimklPanel() {
           <Section
             title={t("Connected")}
             subtitle={t(
-              "Harbor will mark what you finish as watched on Simkl and sync your plan-to-watch list.",
+              "Havoc Cine will mark what you finish as watched on Simkl and sync your plan-to-watch list.",
             )}
           >
             <TrackerIdentity
@@ -98,8 +98,8 @@ export function SimklPanel() {
 
             {simklAvatar && (
               <ToggleRow
-                label={t("Use my Simkl avatar as my Harbor avatar")}
-                sub={t("Wear your Simkl profile picture across Harbor instead of the default.")}
+                label={t("Use my Simkl avatar as my Havoc Cine avatar")}
+                sub={t("Wear your Simkl profile picture across Havoc Cine instead of the default.")}
                 value={settings.useSimklAvatar}
                 onChange={toggleSimklAvatar}
                 leading={
@@ -261,7 +261,7 @@ export function SimklPanel() {
                 <SButton
                   variant="danger"
                   onClick={() => {
-                    if (settings.useSimklAvatar && settings.harborAvatar === simklAvatar) {
+                    if (settings.useSimklAvatar && settings.havocAvatar === simklAvatar) {
                       pushAvatar(null);
                     }
                     update({

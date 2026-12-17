@@ -416,8 +416,8 @@ const player: Record<string, string> = {
   default: "افتراضي",
   "loading more…": "جارٍ تحميل المزيد…",
   min: "دقيقة",
-  "mpv is required for recording. Install mpv and restart Harbor.":
-    "محرك mpv مطلوب للتسجيل. ثبّت mpv وأعد تشغيل Harbor.",
+  "mpv is required for recording. Install mpv and restart Havoc Cine.":
+    "محرك mpv مطلوب للتسجيل. ثبّت mpv وأعد تشغيل Havoc Cine.",
   "to close": "للإغلاق",
   "unsaved changes": "تغييرات غير محفوظة",
   "{count} dl": "{count} تنزيل",
@@ -505,7 +505,7 @@ const player: Record<string, string> = {
   "Reloading the stream…": "جارٍ إعادة تحميل البث…",
   "Couldn't reload the stream. Try picking another source.":
     "تعذّر إعادة تحميل البث. جرّب اختيار مصدر آخر.",
-  "Harbor's streaming server only runs in the desktop app.":
+  "Havoc Cine's streaming server only runs in the desktop app.":
     "لا يعمل خادم البث الخاص بـ HAVOC CINE إلا في تطبيق الكمبيوتر.",
   "Restarting the streaming server…": "جارٍ إعادة تشغيل خادم البث…",
   "Couldn't restart the streaming server.": "تعذّر إعادة تشغيل خادم البث.",

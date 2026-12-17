@@ -138,7 +138,7 @@ export function PartyInviteCenter() {
         aria-modal="true"
         aria-label={t("Watch party invitations")}
         onClick={(e) => e.stopPropagation()}
-        className="harbor-together-surface animate-panel-in absolute end-4 bottom-4 flex max-h-[70vh] w-[min(360px,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)]"
+        className="havoc-together-surface animate-panel-in absolute end-4 bottom-4 flex max-h-[70vh] w-[min(360px,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)]"
       >
         <div className="flex items-center justify-between px-4 py-3">
           <span className="text-[14px] font-semibold tracking-tight text-ink">

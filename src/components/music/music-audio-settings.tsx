@@ -426,7 +426,7 @@ export function MusicAudioSettings({
           </div>
           <input
             id="music-balance"
-            className="harbor-slider"
+            className="havoc-slider"
             type="range"
             min={-1}
             max={1}
@@ -570,7 +570,7 @@ function SpeedSlider({
     <label className="music-speed-slider">
       <span className="music-speed-slider-name">{label}</span>
       <input
-        className="harbor-slider"
+        className="havoc-slider"
         type="range"
         min={min}
         max={max}

@@ -68,7 +68,7 @@ export function CommunityDetail({ theme, onClose }: { theme: StoreTheme; onClose
         className="absolute inset-0 cursor-default bg-canvas/70 backdrop-blur-sm"
       />
       <div
-        className={`modal-panel ${closing ? "animate-dialog-out" : "animate-dialog-in"} relative flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-md bg-elevated harbor-float`}
+        className={`modal-panel ${closing ? "animate-dialog-out" : "animate-dialog-in"} relative flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-md bg-elevated havoc-float`}
       >
         <button
           aria-label={tr("Close")}
@@ -121,7 +121,7 @@ export function CommunityDetail({ theme, onClose }: { theme: StoreTheme; onClose
                 {downloading ? (
                   <Loader2 size={18} className="animate-spin" />
                 ) : done ? (
-                  <Check key="done" size={18} className="harbor-pop" />
+                  <Check key="done" size={18} className="havoc-pop" />
                 ) : (
                   <Download size={18} />
                 )}

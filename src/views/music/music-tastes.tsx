@@ -7,7 +7,7 @@ import { readMusicPreference, writeMusicPreference } from "@/lib/music/preferenc
 import type { MusicCatalogRow as CatalogRow } from "@/lib/music/types";
 import "./music-tastes.css";
 
-const TASTES_KEY = "harbor.music.tastes.v1";
+const TASTES_KEY = "havoc.music.tastes.v1";
 export function readMusicTastes(): number[] {
   try {
     const stored: unknown = JSON.parse(readMusicPreference(TASTES_KEY) ?? "[]");

@@ -346,11 +346,11 @@ mod tests {
     struct Fixture(PathBuf);
     impl Fixture {
         fn new() -> Self {
-            let parent = std::env::var_os("HARBOR_GAME_TEST_ROOT")
+            let parent = std::env::var_os("HAVOC_GAME_TEST_ROOT")
                 .map(PathBuf::from)
                 .unwrap_or_else(std::env::temp_dir);
             let root = parent.join(format!(
-                "harbor-steam-fixture-{}-{}",
+                "havoc-steam-fixture-{}-{}",
                 std::process::id(),
                 SystemTime::now()
                     .duration_since(UNIX_EPOCH)

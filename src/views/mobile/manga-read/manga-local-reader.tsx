@@ -49,14 +49,14 @@ export function MangaLocalReader({ onExit }: { onExit: () => void }) {
     m ? mapDesktopMode(m.mode) : loadLocalMode("strip"),
   );
   const [chromeHidden, setChromeHidden] = useState(false);
-  const night = useNightReading("harbor.localreader.nightReading.v1");
+  const night = useNightReading("havoc.localreader.nightReading.v1");
   const [nightOpen, setNightOpen] = useState(false);
   const { fullscreen, toggleFullscreen, exitFullscreen } = useReaderFullscreen(
     Boolean(m?.open),
     setChromeHidden,
   );
   useReaderWakeLock(Boolean(m?.open));
-  const autoScroll = useAutoScrollState("harbor.localreader.autoScroll.v1");
+  const autoScroll = useAutoScrollState("havoc.localreader.autoScroll.v1");
   const [showPreview, setShowPreview] = useState(loadStripPreview);
   const [localZoom, setLocalZoomState] = useState(() => (mode === "book" ? 1 : loadLocalZoom()));
   const [zoomFlash, setZoomFlash] = useState(false);
@@ -366,7 +366,7 @@ export function MangaLocalReader({ onExit }: { onExit: () => void }) {
       ref={rootRef}
       style={night.style}
       onPointerDownCapture={(e) => {
-        if (mode === "book" && (e.target as Element).closest(".harbor-flipbook")) {
+        if (mode === "book" && (e.target as Element).closest(".havoc-flipbook")) {
           bookIntent.current = true;
           bookFollow.current = null;
         }

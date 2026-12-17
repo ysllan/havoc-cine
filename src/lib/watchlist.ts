@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import {
-  activeScopedProfileId as currentHarborProfileId,
+  activeScopedProfileId as currentHavocProfileId,
   activeProfileIsPrimary,
 } from "@/lib/active-profile-id";
 import { getRefractKey, refractEnabled, syncRefractWatchlist } from "@/lib/refract/client";
@@ -35,11 +35,11 @@ import {
   isNuvioItemInLibrary,
 } from "@/lib/nuvio/nuvio-library";
 
-const KEY_PREFIX = "harbor.watchlist.v1.";
-const LEGACY_KEY = "harbor.watchlist.v1";
-const AGG_KEY_PREFIX = "harbor.watchlist.aggregate.v1.";
-const LEGACY_AGG_KEY = "harbor.watchlist.aggregate.v1";
-const PROFILES_KEY = "harbor.profiles.v1";
+const KEY_PREFIX = "havoc.watchlist.v1.";
+const LEGACY_KEY = "havoc.watchlist.v1";
+const AGG_KEY_PREFIX = "havoc.watchlist.aggregate.v1.";
+const LEGACY_AGG_KEY = "havoc.watchlist.aggregate.v1";
+const PROFILES_KEY = "havoc.profiles.v1";
 const subs = new Set<() => void>();
 
 export type LocalEntry = {
@@ -463,12 +463,12 @@ export function removeFromWatchlistEntry(input: string | WatchlistInput): void {
 export function prepareRefractLibraryRemoval(input: WatchlistInput): () => void {
   const key = getRefractKey();
   if (!key || !refractEnabled() || !activeProfileIsPrimary()) return () => {};
-  const profile = currentHarborProfileId();
+  const profile = currentHavocProfileId();
   const isCurrent = () =>
     getRefractKey() === key &&
     refractEnabled() &&
     activeProfileIsPrimary() &&
-    currentHarborProfileId() === profile;
+    currentHavocProfileId() === profile;
   return () => {
     if (!isCurrent()) return;
     void syncRefractWatchlist(key, input, false, () => {
@@ -521,14 +521,14 @@ export function toggleWatchlist(input: string | WatchlistInput): boolean {
   }
   const refractKey = getRefractKey();
   if (refractKey && refractEnabled() && activeProfileIsPrimary()) {
-    const profile = currentHarborProfileId();
+    const profile = currentHavocProfileId();
     const target = typeof input === "string" ? { id } : input;
     void syncRefractWatchlist(refractKey, target, !has, () => {
       if (
         getRefractKey() !== refractKey ||
         !refractEnabled() ||
         !activeProfileIsPrimary() ||
-        currentHarborProfileId() !== profile
+        currentHavocProfileId() !== profile
       )
         throw new Error("The Refract account or profile changed.");
     }).catch(() => {});
@@ -707,11 +707,11 @@ if (typeof window !== "undefined") {
     aggregateIds = readAggregateCache();
     for (const s of subs) s();
   };
-  window.addEventListener("harbor:active-profile-changed", onProfileChange);
-  window.addEventListener("harbor:profiles-updated", onProfileChange);
-  window.addEventListener("harbor:nuvio-profile-changed", onProfileChange);
-  window.addEventListener("harbor:nuvio-state-changed", onProfileChange);
-  window.addEventListener("harbor:nuvio-library-changed", () => {
+  window.addEventListener("havoc:active-profile-changed", onProfileChange);
+  window.addEventListener("havoc:profiles-updated", onProfileChange);
+  window.addEventListener("havoc:nuvio-profile-changed", onProfileChange);
+  window.addEventListener("havoc:nuvio-state-changed", onProfileChange);
+  window.addEventListener("havoc:nuvio-library-changed", () => {
     aggregateIds = readAggregateCache();
     for (const s of subs) s();
   });

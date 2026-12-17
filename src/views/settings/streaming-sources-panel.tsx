@@ -40,7 +40,7 @@ export function StreamingSourcesPanel({
 }) {
   const t = useT();
   const [tab, setTab] = useState<Tab>(() =>
-    sessionStorage.getItem("harbor.settings.streaming.home-servers") ? "home-servers" : "services",
+    sessionStorage.getItem("havoc.settings.streaming.home-servers") ? "home-servers" : "services",
   );
   const tabs = [
     { id: "services" as const, label: t("Services") },
@@ -50,10 +50,10 @@ export function StreamingSourcesPanel({
     { id: "picker" as const, label: t("Picker") },
   ];
   useSubTabs(tabs, tab, (id) => setTab(id as Tab));
-  if (tab === "home-servers") sessionStorage.removeItem("harbor.settings.streaming.home-servers");
+  if (tab === "home-servers") sessionStorage.removeItem("havoc.settings.streaming.home-servers");
   return (
     <>
-      <div key={tab} className="harbor-cascade flex flex-col gap-10">
+      <div key={tab} className="havoc-cascade flex flex-col gap-10">
         {tab === "services" && (
           <DebridTab
             rdDraft={rdDraft}

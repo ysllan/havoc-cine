@@ -4,14 +4,14 @@
 // press protocol, and record cost alongside what the row actually contains, so
 // the expensive rows can be diffed against the cheap ones.
 //
-// Usage from D:\harbor-beta, needs a DEBUG build (release exposes no CDP):
+// Usage from D:\havoc-beta, needs a DEBUG build (release exposes no CDP):
 //   node tools/tv-rowcost.mjs
 //   node tools/tv-rowcost.mjs --presses=20 --repeats=2
 
 import http from "node:http";
 import { execSync } from "node:child_process";
 
-const PKG = "app.harbor";
+const PKG = "gg.havoc.cine";
 const argv = Object.fromEntries(
   process.argv.slice(2).map((a) => {
     const m = a.match(/^--([^=]+)(?:=(.*))?$/);

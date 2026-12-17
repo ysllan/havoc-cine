@@ -8,14 +8,14 @@ const catalog: Record<string, string> = {
   "A local folder": "Folder lokal",
   "Advanced: build a plugin": "Lanjutan: buat plugin",
   "Also Known As": "Juga Dikenal Sebagai",
-  "Back in Harbor: Manga > Set up a source > Your server, and paste your server address (for example {localUrl}, or your LAN IP if it runs on another machine, e.g. {lanUrl}).":
-    "Kembali ke Harbor: Manga > Siapkan sumber > Server Anda, lalu tempel alamat server Anda (misalnya {localUrl}, atau IP LAN Anda jika dijalankan di perangkat lain, misalnya {lanUrl}).",
+  "Back in Havoc Cine: Manga > Set up a source > Your server, and paste your server address (for example {localUrl}, or your LAN IP if it runs on another machine, e.g. {lanUrl}).":
+    "Kembali ke Havoc Cine: Manga > Siapkan sumber > Server Anda, lalu tempel alamat server Anda (misalnya {localUrl}, atau IP LAN Anda jika dijalankan di perangkat lain, misalnya {lanUrl}).",
   "Controller preview": "Pratinjau pengontrol",
   "Couldn't save that font. It may be invalid, or storage is full.":
     "Font tersebut tidak dapat disimpan. Font mungkin tidak valid, atau penyimpanan penuh.",
   "Download and run Suwayomi Server:": "Unduh dan jalankan Suwayomi Server:",
-  "Every source you enable in Suwayomi then shows up in Harbor. Suwayomi keeps its extensions updated when a site changes, so they keep working.":
-    "Setiap sumber yang Anda aktifkan di Suwayomi kemudian akan muncul di Harbor. Suwayomi terus memperbarui ekstensinya saat situs berubah, sehingga tetap berfungsi.",
+  "Every source you enable in Suwayomi then shows up in Havoc Cine. Suwayomi keeps its extensions updated when a site changes, so they keep working.":
+    "Setiap sumber yang Anda aktifkan di Suwayomi kemudian akan muncul di Havoc Cine. Suwayomi terus memperbarui ekstensinya saat situs berubah, sehingga tetap berfungsi.",
   "Everything else, through your own server (Suwayomi)":
     "Semua yang lain, melalui server Anda sendiri (Suwayomi)",
   "Expand {title} image": "Perbesar gambar {title}",
@@ -46,7 +46,7 @@ const catalog: Record<string, string> = {
   "Frequent Collaborators": "Kolaborator yang Sering Bekerja Sama",
   "Fresh from the community": "Terbaru dari komunitas",
   "Fresh from the studio": "Terbaru dari studio",
-  "Fresh looks shared by the Harbor community":
+  "Fresh looks shared by the Havoc Cine community":
     "Tampilan baru yang dibagikan oleh komunitas HAVOC CINE",
   "Fresh on TV": "Terbaru di TV",
   "Fresh tomato for 60%+, splat for under.":
@@ -85,8 +85,8 @@ const catalog: Record<string, string> = {
   "Frontline Valor": "Keberanian Garis Depan",
   "Frost the top bar on scroll": "Buramkan bilah atas saat menggulir",
   "Frosted glass": "Kaca buram",
-  "Frosted, refractive surfaces on Harbor's floating controls.":
-    "Permukaan buram dan refraktif pada kontrol mengambang Harbor.",
+  "Frosted, refractive surfaces on Havoc Cine's floating controls.":
+    "Permukaan buram dan refraktif pada kontrol mengambang Havoc Cine.",
   Fubo: "Fubo",
   FuboTV: "FuboTV",
   Full: "Penuh",
@@ -96,7 +96,7 @@ const catalog: Record<string, string> = {
   "Full details": "Detail lengkap",
   "Full hero banner": "Banner hero penuh",
   "Full list": "Daftar lengkap",
-  "Full mode signs in with your Letterboxd password to also unlock your diary, friends activity and your personal ratings. Your password is sent only to Stremboxd to obtain a token — Harbor never stores it.":
+  "Full mode signs in with your Letterboxd password to also unlock your diary, friends activity and your personal ratings. Your password is sent only to Stremboxd to obtain a token — Havoc Cine never stores it.":
     "Mode penuh masuk dengan kata sandi Letterboxd Anda untuk turut membuka diari, aktivitas teman, dan peringkat pribadi Anda. Kata sandi Anda hanya dikirim ke Stremboxd untuk memperoleh token - HAVOC CINE tidak pernah menyimpannya.",
   "Full mode — diary, friends & ratings enabled":
     "Mode penuh - diari, teman & peringkat diaktifkan",
@@ -114,7 +114,7 @@ const catalog: Record<string, string> = {
   "GIF export failed": "Ekspor GIF gagal",
   "GIF saved to {path}": "GIF disimpan ke {path}",
   GL: "GL",
-  "GPU shaders that sharpen lines and clean up gradients on anime as it plays. Pick a mode, Harbor handles the shaders.":
+  "GPU shaders that sharpen lines and clean up gradients on anime as it plays. Pick a mode, Havoc Cine handles the shaders.":
     "Shader GPU yang mempertajam garis dan memperhalus gradasi pada anime saat diputar. Pilih mode, HAVOC CINE akan menangani shader.",
   Gallery: "Galeri",
   "Game search needs an API key before it can run.":
@@ -130,8 +130,8 @@ const catalog: Record<string, string> = {
   General: "Umum",
   "General Sans": "General Sans",
   "Generate a Cloudflare API token with": "Buat token API Cloudflare dengan",
-  "Generate a Cloudflare API token with {code1} and {code2} permissions at {code3}. Paste it into Harbor.":
-    "Buat token API Cloudflare dengan izin {code1} dan {code2} di {code3}. Tempelkan ke Harbor.",
+  "Generate a Cloudflare API token with {code1} and {code2} permissions at {code3}. Paste it into Havoc Cine.":
+    "Buat token API Cloudflare dengan izin {code1} dan {code2} di {code3}. Tempelkan ke Havoc Cine.",
   "Generates a frame on the fly as you scrub the seek bar. Works on debrid streams and local files.":
     "Membuat frame secara langsung saat Anda menggeser bilah pencarian. Berfungsi pada stream debrid dan file lokal.",
   Genre: "Genre",
@@ -148,14 +148,14 @@ const catalog: Record<string, string> = {
     "Perbesar perlahan poster di sekitar saat Anda bergerak di sepanjang baris poster, seperti dock. Dinonaktifkan secara default.",
   "Gently magnify nearby posters as you move across a poster row.":
     "Perbesar perlahan poster di sekitar saat Anda bergerak di sepanjang baris poster.",
-  "Genuine 48/60fps motion on anime, rendered right inside Harbor's player. SVP supplies the engine (VapourSynth + svpflow) and runs in your tray for licensing; Harbor's own player applies the interpolation, so it stays embedded and fully under your control. One-time install, then flip it on.":
-    "Gerakan 48/60 fps asli pada anime, dirender langsung di dalam pemutar Harbor. SVP menyediakan mesin (VapourSynth + svpflow) dan berjalan di baki sistem untuk lisensi; pemutar HAVOC CINE sendiri menerapkan interpolasi sehingga tetap tertanam dan sepenuhnya dalam kendali Anda. Cukup instal sekali, lalu aktifkan.",
+  "Genuine 48/60fps motion on anime, rendered right inside Havoc Cine's player. SVP supplies the engine (VapourSynth + svpflow) and runs in your tray for licensing; Havoc Cine's own player applies the interpolation, so it stays embedded and fully under your control. One-time install, then flip it on.":
+    "Gerakan 48/60 fps asli pada anime, dirender langsung di dalam pemutar Havoc Cine. SVP menyediakan mesin (VapourSynth + svpflow) dan berjalan di baki sistem untuk lisensi; pemutar HAVOC CINE sendiri menerapkan interpolasi sehingga tetap tertanam dan sepenuhnya dalam kendali Anda. Cukup instal sekali, lalu aktifkan.",
   German: "Jerman",
   "German Cinema": "Sinema Jerman",
   "German Films": "Film Jerman",
   Germany: "Jerman",
   Get: "Dapatkan",
-  "Get Harbor for desktop": "Dapatkan HAVOC CINE untuk desktop",
+  "Get Havoc Cine for desktop": "Dapatkan HAVOC CINE untuk desktop",
   "Get SVP (free)": "Dapatkan SVP (gratis)",
   "Get Started": "Mulai",
   "Get a discount for paying early": "Dapatkan diskon dengan membayar lebih awal",
@@ -180,7 +180,7 @@ const catalog: Record<string, string> = {
     "Dapatkan hosting untuk {name}, plus {n} addon lainnya.",
   "Getting a code ready…": "Menyiapkan kode…",
   "Getting around the TV": "Menjelajahi TV",
-  "Getting manga sources into Harbor": "Menambahkan sumber manga ke HAVOC CINE",
+  "Getting manga sources into Havoc Cine": "Menambahkan sumber manga ke HAVOC CINE",
   "Ghibli Magic": "Keajaiban Ghibli",
   "Gilded Trophies": "Trofi Bersepuh",
   Girl: "Gadis",
@@ -316,238 +316,238 @@ const catalog: Record<string, string> = {
     "Menangani pemutaran P2P dan transkode untuk perangkat ini.",
   "Hang tight, won't be a sec.": "Tunggu sebentar, tidak akan lama.",
   "Hangout Comedy": "Komedi Santai",
-  Harbor: "HAVOC CINE",
-  "Harbor Rank": "Peringkat HAVOC CINE",
-  "Harbor Rank scores a whole career, not a single hit. Four things move a rank: how good the work is on average, how much of it earned wide acclaim, the major awards it won, and how often the person carried the work as a lead. Each pillar is weighted, added up, then adjusted for the breadth and recency of the body of work. Every number that feeds a score is shown on the card, so you can always see why.":
+  "Havoc Cine": "HAVOC CINE",
+  "Havoc Cine Rank": "Peringkat HAVOC CINE",
+  "Havoc Cine Rank scores a whole career, not a single hit. Four things move a rank: how good the work is on average, how much of it earned wide acclaim, the major awards it won, and how often the person carried the work as a lead. Each pillar is weighted, added up, then adjusted for the breadth and recency of the body of work. Every number that feeds a score is shown on the card, so you can always see why.":
     "Peringkat HAVOC CINE menilai keseluruhan karier, bukan hanya satu karya populer. Empat hal memengaruhi peringkat: rata-rata kualitas karya, seberapa banyak karya yang mendapat pengakuan luas, penghargaan besar yang dimenangkan, dan seberapa sering orang tersebut menjadi pemeran utama. Setiap pilar diberi bobot, dijumlahkan, lalu disesuaikan berdasarkan keluasan dan kebaruan rangkaian karya. Setiap angka yang digunakan untuk menghitung skor ditampilkan di kartu, jadi Anda selalu dapat mengetahui alasannya.",
-  "Harbor Reader": "HAVOC CINE Reader",
-  "Harbor Relay": "HAVOC CINE Relay",
-  "Harbor Relay Documentation": "Dokumentasi HAVOC CINE Relay",
-  "Harbor Relay docs": "Dokumentasi HAVOC CINE Relay",
-  "Harbor Shipyard did not finish updating Harbor. Nothing was changed.":
-    "HAVOC CINE Shipyard tidak berhasil menyelesaikan pembaruan Harbor. Tidak ada yang diubah.",
-  "Harbor Staff": "Staf HAVOC CINE",
-  "Harbor Voyages": "Pelayaran HAVOC CINE",
-  "Harbor accepted that but returned no session. Try again.":
+  "Havoc Cine Reader": "HAVOC CINE Reader",
+  "Havoc Cine Relay": "HAVOC CINE Relay",
+  "Havoc Cine Relay Documentation": "Dokumentasi HAVOC CINE Relay",
+  "Havoc Cine Relay docs": "Dokumentasi HAVOC CINE Relay",
+  "Havoc Cine Installer did not finish updating Havoc Cine. Nothing was changed.":
+    "HAVOC CINE Installer tidak berhasil menyelesaikan pembaruan Havoc Cine. Tidak ada yang diubah.",
+  "Havoc Cine Staff": "Staf HAVOC CINE",
+  "Havoc Cine Voyages": "Pelayaran HAVOC CINE",
+  "Havoc Cine accepted that but returned no session. Try again.":
     "HAVOC CINE menerima permintaan tersebut, tetapi tidak mengembalikan sesi. Coba lagi.",
-  "Harbor account": "Akun HAVOC CINE",
-  "Harbor account linked as {name}": "Akun HAVOC CINE ditautkan sebagai {name}",
-  "Harbor account signed in": "Berhasil masuk ke akun HAVOC CINE",
-  "Harbor also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Harbor repository. Only install plugins from repositories you trust.":
-    "HAVOC CINE juga memiliki runtime plugin eksperimental. Jika ingin membuat plugin sumber, lihat {path} di repositori Harbor. Hanya instal plugin dari repositori yang Anda percayai.",
-  "Harbor asks your addons for titles and descriptions in this language. The TV menus stay in English.":
+  "Havoc Cine account": "Akun HAVOC CINE",
+  "Havoc Cine account linked as {name}": "Akun HAVOC CINE ditautkan sebagai {name}",
+  "Havoc Cine account signed in": "Berhasil masuk ke akun HAVOC CINE",
+  "Havoc Cine also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Havoc Cine repository. Only install plugins from repositories you trust.":
+    "HAVOC CINE juga memiliki runtime plugin eksperimental. Jika ingin membuat plugin sumber, lihat {path} di repositori Havoc Cine. Hanya instal plugin dari repositori yang Anda percayai.",
+  "Havoc Cine asks your addons for titles and descriptions in this language. The TV menus stay in English.":
     "HAVOC CINE meminta judul dan deskripsi dalam bahasa ini dari addon Anda. Menu TV tetap berbahasa Inggris.",
-  "Harbor blocks suspicious files and mismatched releases by default. For older shows and unusual titles this is sometimes too tight.":
+  "Havoc Cine blocks suspicious files and mismatched releases by default. For older shows and unusual titles this is sometimes too tight.":
     "Secara default, HAVOC CINE memblokir file mencurigakan dan rilis yang tidak cocok. Untuk acara lama dan judul yang tidak biasa, filter ini terkadang terlalu ketat.",
-  "Harbor can open only HTTP or HTTPS destinations.":
+  "Havoc Cine can open only HTTP or HTTPS destinations.":
     "HAVOC CINE hanya dapat membuka tujuan HTTP atau HTTPS.",
-  "Harbor cannot find this TV's network address, so the phone hand-off is unavailable here.":
+  "Havoc Cine cannot find this TV's network address, so the phone hand-off is unavailable here.":
     "HAVOC CINE tidak dapat menemukan alamat jaringan TV ini, jadi pengalihan ke ponsel tidak tersedia di sini.",
-  "Harbor cannot open links that include embedded credentials.":
+  "Havoc Cine cannot open links that include embedded credentials.":
     "HAVOC CINE tidak dapat membuka tautan yang menyertakan kredensial tertanam.",
-  "Harbor caps playlists at 80 MB to stay responsive. Most providers offer a filtered URL with fewer channels.":
+  "Havoc Cine caps playlists at 80 MB to stay responsive. Most providers offer a filtered URL with fewer channels.":
     "HAVOC CINE membatasi daftar putar hingga 80 MB agar tetap responsif. Sebagian besar penyedia menawarkan URL terfilter dengan lebih sedikit saluran.",
-  "Harbor catches stremio:// install links so the configure-and-install flow stays inside the app.":
+  "Havoc Cine catches stremio:// install links so the configure-and-install flow stays inside the app.":
     "HAVOC CINE menangkap tautan instalasi stremio:// agar alur konfigurasi dan instalasi tetap berlangsung di dalam aplikasi.",
-  "Harbor catches stremio:// install links so the configure-and-install flow stays inside the app. Every install also syncs to your Stremio account, so the official app remains the canonical home for your library.":
+  "Havoc Cine catches stremio:// install links so the configure-and-install flow stays inside the app. Every install also syncs to your Stremio account, so the official app remains the canonical home for your library.":
     "HAVOC CINE menangkap tautan instalasi stremio:// agar alur konfigurasi dan instalasi tetap berlangsung di dalam aplikasi. Setiap instalasi juga disinkronkan ke akun Stremio Anda, sehingga aplikasi resminya tetap menjadi pusat utama perpustakaan Anda.",
-  "Harbor checks a few times a day while it's open and lets you know here.":
+  "Havoc Cine checks a few times a day while it's open and lets you know here.":
     "Saat terbuka, HAVOC CINE memeriksa beberapa kali sehari dan memberi tahu Anda di sini.",
-  "Harbor checks automatically every few hours.":
+  "Havoc Cine checks automatically every few hours.":
     "HAVOC CINE memeriksa secara otomatis setiap beberapa jam.",
-  "Harbor checks harborcommunity.site for new versions and installs them in place.":
+  "Havoc Cine checks havoc.gg for new versions and installs them in place.":
     "HAVOC CINE memeriksa versi baru di harborcommunity.site dan menginstalnya langsung.",
-  "Harbor could not find these": "HAVOC CINE tidak dapat menemukan item berikut",
-  "Harbor could not open its web server. Try again, or set this up on the TV.":
+  "Havoc Cine could not find these": "HAVOC CINE tidak dapat menemukan item berikut",
+  "Havoc Cine could not open its web server. Try again, or set this up on the TV.":
     "HAVOC CINE tidak dapat membuka server webnya. Coba lagi, atau siapkan ini di TV.",
-  "Harbor could not verify this destination.": "HAVOC CINE tidak dapat memverifikasi tujuan ini.",
-  "Harbor couldn't analyze the audio for this source. Try again or adjust it manually.":
+  "Havoc Cine could not verify this destination.": "HAVOC CINE tidak dapat memverifikasi tujuan ini.",
+  "Havoc Cine couldn't analyze the audio for this source. Try again or adjust it manually.":
     "HAVOC CINE tidak dapat menganalisis audio untuk sumber ini. Coba lagi atau sesuaikan secara manual.",
-  "Harbor couldn't find a reliable timing correction for this subtitle.":
+  "Havoc Cine couldn't find a reliable timing correction for this subtitle.":
     "HAVOC CINE tidak dapat menemukan koreksi waktu yang andal untuk subtitle ini.",
-  "Harbor couldn't play this source": "HAVOC CINE tidak dapat memutar sumber ini",
-  "Harbor couldn't reach MyAnimeList or AniList. Check the connection and reopen Big Picture.":
+  "Havoc Cine couldn't play this source": "HAVOC CINE tidak dapat memutar sumber ini",
+  "Havoc Cine couldn't reach MyAnimeList or AniList. Check the connection and reopen Big Picture.":
     "HAVOC CINE tidak dapat menghubungi MyAnimeList atau AniList. Periksa koneksi lalu buka kembali Big Picture.",
-  "Harbor couldn't reach MyAnimeList or AniList. Check your connection and try again.":
+  "Havoc Cine couldn't reach MyAnimeList or AniList. Check your connection and try again.":
     "HAVOC CINE tidak dapat menjangkau MyAnimeList atau AniList. Periksa koneksi Anda lalu coba lagi.",
-  "Harbor couldn't reach the catalog servers.": "HAVOC CINE tidak dapat menjangkau server katalog.",
-  "Harbor couldn't reach the catalog servers. Check the connection and reopen Big Picture.":
+  "Havoc Cine couldn't reach the catalog servers.": "HAVOC CINE tidak dapat menjangkau server katalog.",
+  "Havoc Cine couldn't reach the catalog servers. Check the connection and reopen Big Picture.":
     "HAVOC CINE tidak dapat menjangkau server katalog. Periksa koneksi lalu buka kembali Big Picture.",
-  "Harbor couldn't reach the catalog servers. Check your connection and try again.":
+  "Havoc Cine couldn't reach the catalog servers. Check your connection and try again.":
     "HAVOC CINE tidak dapat menjangkau server katalog. Periksa koneksi Anda lalu coba lagi.",
-  "Harbor couldn't resolve a usable ID for this title. Add a TMDB key in Library settings or sign in to Stremio to broaden coverage.":
+  "Havoc Cine couldn't resolve a usable ID for this title. Add a TMDB key in Library settings or sign in to Stremio to broaden coverage.":
     "HAVOC CINE tidak dapat menemukan ID yang dapat digunakan untuk judul ini. Tambahkan kunci TMDB di Pengaturan Perpustakaan atau masuk ke Stremio untuk memperluas cakupan.",
-  "Harbor couldn't start any source": "HAVOC CINE tidak dapat memulai sumber apa pun",
-  "Harbor creates a Cloudflare Worker on your own free account and saves the URL.":
+  "Havoc Cine couldn't start any source": "HAVOC CINE tidak dapat memulai sumber apa pun",
+  "Havoc Cine creates a Cloudflare Worker on your own free account and saves the URL.":
     "HAVOC CINE membuat Cloudflare Worker di akun gratis Anda sendiri dan menyimpan URL-nya.",
-  "Harbor curated": "Pilihan kurasi HAVOC CINE",
-  "Harbor default": "Bawaan HAVOC CINE",
-  "Harbor does not host any manga or any sources. Connect a self-hosted server you run, install a source plugin from a repository you trust, or open a folder you already have.":
+  "Havoc Cine curated": "Pilihan kurasi HAVOC CINE",
+  "Havoc Cine default": "Bawaan HAVOC CINE",
+  "Havoc Cine does not host any manga or any sources. Connect a self-hosted server you run, install a source plugin from a repository you trust, or open a folder you already have.":
     "HAVOC CINE tidak menghosting manga atau sumber apa pun. Hubungkan server yang Anda hosting sendiri, instal plugin sumber dari repositori tepercaya, atau buka folder yang sudah Anda miliki.",
-  "Harbor does not host any manga or any sources. Connect your own server or open a folder you already have, and mix as many as you like.":
+  "Havoc Cine does not host any manga or any sources. Connect your own server or open a folder you already have, and mix as many as you like.":
     "HAVOC CINE tidak menghosting manga atau sumber apa pun. Hubungkan server Anda sendiri atau buka folder yang sudah Anda miliki, dan gabungkan sebanyak yang Anda suka.",
-  "Harbor does not host any manga. Add a source plugin from a repository you trust, connect your own server, or open a local folder. You can turn this off anytime in Settings.":
+  "Havoc Cine does not host any manga. Add a source plugin from a repository you trust, connect your own server, or open a local folder. You can turn this off anytime in Settings.":
     "HAVOC CINE tidak menghosting manga apa pun. Tambahkan plugin sumber dari repositori tepercaya, hubungkan server Anda sendiri, atau buka folder lokal. Anda dapat menonaktifkannya kapan saja di Pengaturan.",
-  "Harbor double-checks with Stremio after saving, so a half-written order can't slip through.":
+  "Havoc Cine double-checks with Stremio after saving, so a half-written order can't slip through.":
     "HAVOC CINE memeriksa ulang dengan Stremio setelah menyimpan, sehingga urutan yang baru tertulis sebagian tidak akan lolos.",
-  "Harbor dropped {n} suspicious or mismatched result.":
+  "Havoc Cine dropped {n} suspicious or mismatched result.":
     "HAVOC CINE menyingkirkan {n} hasil yang mencurigakan atau tidak cocok.",
-  "Harbor dropped {n} suspicious or mismatched results.":
+  "Havoc Cine dropped {n} suspicious or mismatched results.":
     "HAVOC CINE menyingkirkan {n} hasil yang mencurigakan atau tidak cocok.",
-  "Harbor eBook": "eBook HAVOC CINE",
-  "Harbor finds intro and credits timing from AniSkip, TheIntroDB, and the file's own chapters, then shows a Skip button at the right moment.":
+  "Havoc Cine eBook": "eBook HAVOC CINE",
+  "Havoc Cine finds intro and credits timing from AniSkip, TheIntroDB, and the file's own chapters, then shows a Skip button at the right moment.":
     "HAVOC CINE menemukan waktu intro dan kredit dari AniSkip, TheIntroDB, serta bab dalam file, lalu menampilkan tombol Lewati pada saat yang tepat.",
-  "Harbor found episode sources for {season}, but none of them is a single downloadable package. It can still fetch the episodes one at a time.":
+  "Havoc Cine found episode sources for {season}, but none of them is a single downloadable package. It can still fetch the episodes one at a time.":
     "HAVOC CINE menemukan sumber episode untuk {season}, tetapi tidak ada yang berupa satu paket yang dapat diunduh. Episode tetap dapat diambil satu per satu.",
-  "Harbor found episode sources, but none was a downloadable package for {season}. Try another addon or refresh the sources.":
+  "Havoc Cine found episode sources, but none was a downloadable package for {season}. Try another addon or refresh the sources.":
     "HAVOC CINE menemukan sumber episode, tetapi tidak ada paket yang dapat diunduh untuk {season}. Coba addon lain atau segarkan sumber.",
-  "Harbor found something at this address that looked like a Roku, but it didn't respond like one. The device may be offline or another product picked up the same broadcast.":
+  "Havoc Cine found something at this address that looked like a Roku, but it didn't respond like one. The device may be offline or another product picked up the same broadcast.":
     "HAVOC CINE menemukan sesuatu di alamat ini yang tampak seperti Roku, tetapi tidak merespons seperti Roku. Perangkat mungkin sedang offline atau produk lain menangkap siaran yang sama.",
-  "Harbor identity": "Identitas HAVOC CINE",
-  "Harbor identity (avatar / color)": "Identitas HAVOC CINE (avatar / warna)",
-  "Harbor in a browser": "HAVOC CINE di browser",
-  "Harbor in your browser": "HAVOC CINE di browser Anda",
-  "Harbor is an independent client. It is not affiliated with or endorsed by Stremio.":
+  "Havoc Cine identity": "Identitas HAVOC CINE",
+  "Havoc Cine identity (avatar / color)": "Identitas HAVOC CINE (avatar / warna)",
+  "Havoc Cine in a browser": "HAVOC CINE di browser",
+  "Havoc Cine in your browser": "HAVOC CINE di browser Anda",
+  "Havoc Cine is an independent client. It is not affiliated with or endorsed by Stremio.":
     "HAVOC CINE adalah klien independen. HAVOC CINE tidak berafiliasi dengan atau didukung oleh Stremio.",
-  "Harbor is closing. Harbor Shipyard will finish and reopen it.":
+  "Havoc Cine is closing. Havoc Cine Installer will finish and reopen it.":
     "HAVOC CINE sedang ditutup. Penyiapan HAVOC CINE akan menyelesaikan prosesnya lalu membukanya kembali.",
-  "Harbor is having trouble, try again in a moment":
+  "Havoc Cine is having trouble, try again in a moment":
     "HAVOC CINE mengalami masalah, coba lagi sebentar lagi",
-  "Harbor is open source. PRs that reference a bug get reviewed within 48h and ship with credit in the release notes.":
+  "Havoc Cine is open source. PRs that reference a bug get reviewed within 48h and ship with credit in the release notes.":
     "HAVOC CINE bersifat sumber terbuka. PR yang merujuk pada bug akan ditinjau dalam 48 jam dan dirilis dengan kredit di catatan rilis.",
-  "Harbor keeps your MyAnimeList watch progress in sync.":
+  "Havoc Cine keeps your MyAnimeList watch progress in sync.":
     "HAVOC CINE menjaga progres tontonan MyAnimeList Anda tetap tersinkron.",
-  "Harbor leads with one big title. Classic leads with rows.":
+  "Havoc Cine leads with one big title. Classic leads with rows.":
     "HAVOC CINE mengutamakan satu judul besar. Klasik mengutamakan deretan.",
-  "Harbor list": "Daftar HAVOC CINE",
-  "Harbor loads it automatically when a track in that language exists. You can also set or clear the second track for one video from the subtitle menu in the player.":
+  "Havoc Cine list": "Daftar HAVOC CINE",
+  "Havoc Cine loads it automatically when a track in that language exists. You can also set or clear the second track for one video from the subtitle menu in the player.":
     "HAVOC CINE memuatnya secara otomatis saat tersedia trek dalam bahasa tersebut. Anda juga dapat menetapkan atau menghapus trek kedua untuk satu video melalui menu subtitle di pemutar.",
-  "Harbor loads the native svpflow filter through VapourSynth and starts SVP Manager when available. Restart playback to apply.":
+  "Havoc Cine loads the native svpflow filter through VapourSynth and starts SVP Manager when available. Restart playback to apply.":
     "HAVOC CINE memuat filter svpflow native melalui VapourSynth dan memulai SVP Manager jika tersedia. Mulai ulang pemutaran untuk menerapkannya.",
-  "Harbor logs into nothing and bypasses no password, paywall, or access control, and must not be used to attempt it. Point it only at content you are legally allowed to read, and never at official or licensed publisher sites. You alone are responsible for what you connect and for following copyright and each site's terms. Harbor bundles and endorses no sites.":
+  "Havoc Cine logs into nothing and bypasses no password, paywall, or access control, and must not be used to attempt it. Point it only at content you are legally allowed to read, and never at official or licensed publisher sites. You alone are responsible for what you connect and for following copyright and each site's terms. Havoc Cine bundles and endorses no sites.":
     "HAVOC CINE tidak masuk ke layanan apa pun dan tidak melewati kata sandi, paywall, atau kontrol akses apa pun, serta tidak boleh digunakan untuk mencobanya. Arahkan hanya ke konten yang secara hukum boleh Anda baca, dan jangan pernah ke situs penerbit resmi atau berlisensi. Hanya Anda yang bertanggung jawab atas apa yang dihubungkan serta kepatuhan terhadap hak cipta dan ketentuan setiap situs. HAVOC CINE tidak menyertakan atau mendukung situs apa pun.",
-  "Harbor needs a TMDB key for artwork, rows and collections. It is free.":
+  "Havoc Cine needs a TMDB key for artwork, rows and collections. It is free.":
     "HAVOC CINE memerlukan kunci TMDB untuk gambar, deretan, dan koleksi. Kunci ini gratis.",
-  "Harbor needs at least one streaming source before it can play {title}. Install a stream addon or add a debrid key in settings.":
+  "Havoc Cine needs at least one streaming source before it can play {title}. Install a stream addon or add a debrid key in settings.":
     "HAVOC CINE memerlukan setidaknya satu sumber streaming sebelum dapat memutar {title}. Instal addon stream atau tambahkan kunci debrid di Pengaturan.",
-  "Harbor needs to be serving on your network before a phone can reach it.":
+  "Havoc Cine needs to be serving on your network before a phone can reach it.":
     "HAVOC CINE harus aktif melayani di jaringan Anda sebelum dapat diakses oleh ponsel.",
-  "Harbor never hosts your books or source files.":
+  "Havoc Cine never hosts your books or source files.":
     "HAVOC CINE tidak pernah menghosting buku atau file sumber Anda.",
-  "Harbor never hosts your books.": "HAVOC CINE tidak pernah menghosting buku Anda.",
-  "Harbor normally starts its P2P engine at launch so the first P2P stream connects faster. That keeps a DHT node running and talking to the network even when you are not watching anything. Turn this on if you are on a metered or limited connection: the engine then starts the first time you actually play a P2P stream. Takes effect next launch.":
+  "Havoc Cine never hosts your books.": "HAVOC CINE tidak pernah menghosting buku Anda.",
+  "Havoc Cine normally starts its P2P engine at launch so the first P2P stream connects faster. That keeps a DHT node running and talking to the network even when you are not watching anything. Turn this on if you are on a metered or limited connection: the engine then starts the first time you actually play a P2P stream. Takes effect next launch.":
     "HAVOC CINE biasanya memulai mesin P2P saat diluncurkan agar stream P2P pertama tersambung lebih cepat. Ini membuat node DHT terus berjalan dan berkomunikasi dengan jaringan meski Anda tidak menonton apa pun. Aktifkan opsi ini jika koneksi Anda berkuota atau terbatas: mesin baru akan dimulai saat Anda benar-benar memutar stream P2P untuk pertama kalinya. Berlaku pada peluncuran berikutnya.",
-  "Harbor on other devices": "HAVOC CINE di perangkat lain",
-  "Harbor on other devices (web app)": "HAVOC CINE di perangkat lain (aplikasi web)",
-  "Harbor on the server display": "HAVOC CINE di layar server",
-  "Harbor opens 4 parallel requests to": "HAVOC CINE membuka 4 permintaan paralel ke",
-  "Harbor pick": "Pilihan HAVOC CINE",
-  "Harbor plays IPTV from your own provider. Add a playlist and the guide fills in.":
+  "Havoc Cine on other devices": "HAVOC CINE di perangkat lain",
+  "Havoc Cine on other devices (web app)": "HAVOC CINE di perangkat lain (aplikasi web)",
+  "Havoc Cine on the server display": "HAVOC CINE di layar server",
+  "Havoc Cine opens 4 parallel requests to": "HAVOC CINE membuka 4 permintaan paralel ke",
+  "Havoc Cine pick": "Pilihan HAVOC CINE",
+  "Havoc Cine plays IPTV from your own provider. Add a playlist and the guide fills in.":
     "HAVOC CINE memutar IPTV dari penyedia Anda sendiri. Tambahkan daftar putar dan panduan akan terisi.",
-  "Harbor pulls the most popular titles each service has right now. Toggle off anything you don't subscribe to.":
+  "Havoc Cine pulls the most popular titles each service has right now. Toggle off anything you don't subscribe to.":
     "HAVOC CINE mengambil judul terpopuler yang tersedia di setiap layanan saat ini. Nonaktifkan layanan yang tidak Anda langgani.",
-  "Harbor pulls your addon collection from Stremio. Manage individual addons in Streaming sources.":
+  "Havoc Cine pulls your addon collection from Stremio. Manage individual addons in Streaming sources.":
     "HAVOC CINE mengambil koleksi addon Anda dari Stremio. Kelola setiap addon di Sumber streaming.",
-  "Harbor queried 1 addon and got nothing back":
+  "Havoc Cine queried 1 addon and got nothing back":
     "HAVOC CINE meminta data dari 1 addon, tetapi tidak mendapat hasil",
-  "Harbor queried {n} addons and got nothing back":
+  "Havoc Cine queried {n} addons and got nothing back":
     "HAVOC CINE meminta data dari {n} addon, tetapi tidak mendapat hasil",
-  "Harbor ranking": "Peringkat HAVOC CINE",
-  "Harbor ranking puts the best-scoring sources first. Addon order follows your addon priority (organize it in Addons, Installed tab, Reorder) and keeps each addon's results in the order it returned them, like the Stremio and Vidi apps.":
+  "Havoc Cine ranking": "Peringkat HAVOC CINE",
+  "Havoc Cine ranking puts the best-scoring sources first. Addon order follows your addon priority (organize it in Addons, Installed tab, Reorder) and keeps each addon's results in the order it returned them, like the Stremio and Vidi apps.":
     "Peringkat HAVOC CINE menempatkan sumber dengan skor terbaik di awal. Urutan addon mengikuti prioritas addon Anda (atur di Addon, tab Terinstal, Susun ulang) dan mempertahankan urutan hasil yang dikembalikan setiap addon, seperti aplikasi Stremio dan Vidi.",
-  "Harbor ranking puts the best-scoring sources first. Addon order keeps each addon's results in the order it returned them, like the Stremio and Vidi apps. Stream priority below decides which addon leads, in both modes.":
+  "Havoc Cine ranking puts the best-scoring sources first. Addon order keeps each addon's results in the order it returned them, like the Stremio and Vidi apps. Stream priority below decides which addon leads, in both modes.":
     "Peringkat HAVOC CINE menempatkan sumber dengan skor terbaik di awal. Urutan addon mempertahankan urutan hasil yang dikembalikan setiap addon, seperti aplikasi Stremio dan Vidi. Prioritas stream di bawah menentukan addon yang didahulukan dalam kedua mode.",
-  "Harbor reading room": "Ruang baca HAVOC CINE",
-  "Harbor reads the speech in the audio, then slides the subtitle track until the two line up.":
+  "Havoc Cine reading room": "Ruang baca HAVOC CINE",
+  "Havoc Cine reads the speech in the audio, then slides the subtitle track until the two line up.":
     "HAVOC CINE membaca ucapan dalam audio, lalu menggeser trek subtitle hingga keduanya selaras.",
-  "Harbor runs a small streaming server right on this computer. This is where it lives. To stream from this machine on another device, copy the Wi-Fi address and paste it into Remote streaming server in Harbor over there.":
+  "Havoc Cine runs a small streaming server right on this computer. This is where it lives. To stream from this machine on another device, copy the Wi-Fi address and paste it into Remote streaming server in Havoc Cine over there.":
     "HAVOC CINE menjalankan server streaming kecil langsung di komputer ini. Server berada di sini. Untuk melakukan streaming dari komputer ini di perangkat lain, salin alamat Wi-Fi lalu tempelkan ke Server streaming jarak jauh di HAVOC CINE pada perangkat tersebut.",
-  "Harbor scans your IPTV playlists' EPG every 30 min for programs about to start.":
+  "Havoc Cine scans your IPTV playlists' EPG every 30 min for programs about to start.":
     "HAVOC CINE memindai EPG daftar putar IPTV Anda setiap 30 menit untuk mencari program yang akan segera dimulai.",
-  "Harbor searches every source you enable at the same time, then merges and de-duplicates the results into one clean list. Turn a source off to stop pulling from it.":
+  "Havoc Cine searches every source you enable at the same time, then merges and de-duplicates the results into one clean list. Turn a source off to stop pulling from it.":
     "HAVOC CINE mencari di semua sumber yang Anda aktifkan secara bersamaan, lalu menggabungkan dan menghapus hasil duplikat menjadi satu daftar yang rapi. Nonaktifkan sumber agar HAVOC CINE berhenti mengambil hasil darinya.",
-  "Harbor sends no telemetry. This also drops outbound ad, analytics, and tracker requests that addons or metadata providers try to make, before they leave your machine.":
+  "Havoc Cine sends no telemetry. This also drops outbound ad, analytics, and tracker requests that addons or metadata providers try to make, before they leave your machine.":
     "HAVOC CINE tidak mengirim telemetri. Opsi ini juga memblokir permintaan iklan, analitik, dan pelacak keluar yang coba dibuat oleh addon atau penyedia metadata sebelum meninggalkan komputer Anda.",
-  "Harbor ships a neutral trophy for every award. Install an icon pack or upload your own image per award to make them yours. Packs are hosted by whoever makes them, so the artwork is theirs, not bundled with Harbor.":
-    "HAVOC CINE menyediakan trofi netral untuk setiap penghargaan. Instal paket ikon atau unggah gambar Anda sendiri untuk setiap penghargaan agar sesuai selera Anda. Paket dihosting oleh pembuatnya, jadi gambar tersebut milik mereka dan tidak disertakan dalam Harbor.",
-  "Harbor ships no manga and no scrapers. It is a reader. You bring the sources, and what those sources contain belongs to whoever runs them, not to Harbor. There are two ways to add sources.":
-    "HAVOC CINE tidak menyertakan manga maupun scraper. HAVOC CINE adalah pembaca. Anda menyediakan sumbernya, dan isi sumber tersebut adalah milik pengelolanya, bukan Harbor. Ada dua cara untuk menambahkan sumber.",
-  "Harbor ships no manga sources and hosts nothing. Extensions come from repositories other people maintain. Paste a repository URL below to browse its plugins, then install the ones you want. Every plugin runs sandboxed in an isolated worker with no access to your files, accounts, or the rest of the app.":
+  "Havoc Cine ships a neutral trophy for every award. Install an icon pack or upload your own image per award to make them yours. Packs are hosted by whoever makes them, so the artwork is theirs, not bundled with Havoc Cine.":
+    "HAVOC CINE menyediakan trofi netral untuk setiap penghargaan. Instal paket ikon atau unggah gambar Anda sendiri untuk setiap penghargaan agar sesuai selera Anda. Paket dihosting oleh pembuatnya, jadi gambar tersebut milik mereka dan tidak disertakan dalam Havoc Cine.",
+  "Havoc Cine ships no manga and no scrapers. It is a reader. You bring the sources, and what those sources contain belongs to whoever runs them, not to Havoc Cine. There are two ways to add sources.":
+    "HAVOC CINE tidak menyertakan manga maupun scraper. HAVOC CINE adalah pembaca. Anda menyediakan sumbernya, dan isi sumber tersebut adalah milik pengelolanya, bukan Havoc Cine. Ada dua cara untuk menambahkan sumber.",
+  "Havoc Cine ships no manga sources and hosts nothing. Extensions come from repositories other people maintain. Paste a repository URL below to browse its plugins, then install the ones you want. Every plugin runs sandboxed in an isolated worker with no access to your files, accounts, or the rest of the app.":
     "HAVOC CINE tidak menyertakan sumber manga dan tidak menghosting apa pun. Ekstensi berasal dari repositori yang dikelola pihak lain. Tempel URL repositori di bawah untuk menelusuri pluginnya, lalu instal yang Anda inginkan. Setiap plugin berjalan dalam sandbox di worker terisolasi tanpa akses ke file, akun, atau bagian lain aplikasi Anda.",
-  "Harbor ships the engine, not the sites. You write a short JSON config that describes a site with CSS selectors, and Harbor reads the site with them. Nothing is bundled: point it only at sites you have the right to read.":
+  "Havoc Cine ships the engine, not the sites. You write a short JSON config that describes a site with CSS selectors, and Havoc Cine reads the site with them. Nothing is bundled: point it only at sites you have the right to read.":
     "HAVOC CINE menyediakan mesinnya, bukan situsnya. Anda menulis konfigurasi JSON singkat yang menjelaskan situs dengan pemilih CSS, lalu HAVOC CINE membaca situs menggunakannya. Tidak ada yang disertakan: arahkan hanya ke situs yang berhak Anda baca.",
-  "Harbor shows your AniList lists on the Anime page and keeps your progress in sync.":
+  "Havoc Cine shows your AniList lists on the Anime page and keeps your progress in sync.":
     "HAVOC CINE menampilkan daftar AniList Anda di halaman Anime dan menjaga progres Anda tetap tersinkron.",
-  "Harbor signed you up but returned no session. Try signing in instead.":
+  "Havoc Cine signed you up but returned no session. Try signing in instead.":
     "HAVOC CINE berhasil mendaftarkan Anda, tetapi tidak mengembalikan sesi. Coba masuk saja.",
-  "Harbor sizes the head start for each title and grows it once playback settles. Right for almost everyone.":
+  "Havoc Cine sizes the head start for each title and grows it once playback settles. Right for almost everyone.":
     "HAVOC CINE menentukan besar muatan awal untuk setiap judul dan menambahnya setelah pemutaran stabil. Tepat untuk hampir semua orang.",
-  "Harbor snippet": "Cuplikan HAVOC CINE",
-  "Harbor speaks Stremio's addon protocol, and the whole ecosystem of addons grows out of their work. Stremio is funded by its community, and supporters who chip in get early access to experimental features. If you have it to spare, send some their way too.":
+  "Havoc Cine snippet": "Cuplikan HAVOC CINE",
+  "Havoc Cine speaks Stremio's addon protocol, and the whole ecosystem of addons grows out of their work. Stremio is funded by its community, and supporters who chip in get early access to experimental features. If you have it to spare, send some their way too.":
     "HAVOC CINE menggunakan protokol addon Stremio, dan seluruh ekosistem addon tumbuh dari karya mereka. Stremio didanai oleh komunitasnya, dan para pendukung yang turut menyumbang mendapat akses awal ke fitur eksperimental. Jika ada dana lebih, pertimbangkan juga untuk mendukung mereka.",
-  "Harbor speaks this everywhere. You can change it later in Settings.":
+  "Havoc Cine speaks this everywhere. You can change it later in Settings.":
     "HAVOC CINE menggunakan bahasa ini di semua bagian. Anda dapat mengubahnya nanti di Pengaturan.",
-  "Harbor still finds and loads subtitles so they're one click away in the player, it just won't turn them on automatically.":
+  "Havoc Cine still finds and loads subtitles so they're one click away in the player, it just won't turn them on automatically.":
     "HAVOC CINE tetap mencari dan memuat subtitle agar dapat diakses dengan sekali klik di pemutar, tetapi tidak akan mengaktifkannya secara otomatis.",
-  "Harbor test message (Discord). If you can read this, your webhook is wired up.":
+  "Havoc Cine test message (Discord). If you can read this, your webhook is wired up.":
     "Pesan uji HAVOC CINE (Discord). Jika Anda dapat membaca ini, webhook Anda sudah terhubung.",
-  "Harbor test message (Telegram). If you can read this, your webhook is wired up.":
+  "Havoc Cine test message (Telegram). If you can read this, your webhook is wired up.":
     "Pesan uji HAVOC CINE (Telegram). Jika Anda dapat membaca ini, webhook Anda sudah terhubung.",
-  "Harbor test message ({service}). If you can read this, your webhook is wired up.":
+  "Havoc Cine test message ({service}). If you can read this, your webhook is wired up.":
     "Pesan uji HAVOC CINE ({service}). Jika Anda dapat membaca ini, webhook Anda sudah terhubung.",
-  "Harbor theme": "Tema HAVOC CINE",
-  "Harbor times out-of-sync subtitles to the audio for you, on any external subtitle. It works on the mpv player and leaves embedded tracks alone, since those are already in sync.":
+  "Havoc Cine theme": "Tema HAVOC CINE",
+  "Havoc Cine times out-of-sync subtitles to the audio for you, on any external subtitle. It works on the mpv player and leaves embedded tracks alone, since those are already in sync.":
     "HAVOC CINE menyelaraskan waktu subtitle yang tidak sinkron dengan audio untuk setiap subtitle eksternal. Fitur ini berfungsi di pemutar mpv dan tidak mengubah trek tersemat karena trek tersebut sudah sinkron.",
-  "Harbor tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.":
+  "Havoc Cine tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.":
     "HAVOC CINE mencoba {n} sumber untuk {title}, tetapi tidak ada yang dapat diputar. Biasanya ini berarti kunci debrid telah kedaluwarsa, addon stream belum terinstal, atau judul ini belum tersedia di cache mana pun.",
-  "Harbor uses ffmpeg to convert streams into formats TVs can play. It's a one-time install and Harbor will pick it up automatically.":
+  "Havoc Cine uses ffmpeg to convert streams into formats TVs can play. It's a one-time install and Havoc Cine will pick it up automatically.":
     "HAVOC CINE menggunakan ffmpeg untuk mengonversi stream ke format yang dapat diputar TV. Ini hanya perlu diinstal sekali dan HAVOC CINE akan mendeteksinya secara otomatis.",
-  "Harbor uses the graphics card when it's safe and falls back to the CPU when it isn't. The right call for almost everyone.":
+  "Havoc Cine uses the graphics card when it's safe and falls back to the CPU when it isn't. The right call for almost everyone.":
     "HAVOC CINE menggunakan kartu grafis jika aman dan beralih ke CPU jika tidak. Pilihan tepat bagi hampir semua orang.",
-  "Harbor was built in English. Multi-language support is partial, so your addons usually catch what Harbor's own filters miss. If you speak another language and want to help, the source is open.":
+  "Havoc Cine was built in English. Multi-language support is partial, so your addons usually catch what Havoc Cine's own filters miss. If you speak another language and want to help, the source is open.":
     "HAVOC CINE dibuat dalam bahasa Inggris. Dukungan multibahasa masih terbatas, jadi addon Anda biasanya menemukan hal yang terlewat oleh filter HAVOC CINE sendiri. Jika Anda menggunakan bahasa lain dan ingin membantu, kode sumbernya terbuka.",
-  "Harbor will mark what you finish as watched on Simkl and sync your plan-to-watch list.":
+  "Havoc Cine will mark what you finish as watched on Simkl and sync your plan-to-watch list.":
     "HAVOC CINE akan menandai tontonan yang Anda selesaikan sebagai sudah ditonton di Simkl dan menyinkronkan daftar rencana tontonan Anda.",
-  "Harbor will not start the P2P engine, contact trackers, or run DHT. Use this if you only want debrid and direct links. Turn off to re-enable P2P streaming.":
+  "Havoc Cine will not start the P2P engine, contact trackers, or run DHT. Use this if you only want debrid and direct links. Turn off to re-enable P2P streaming.":
     "HAVOC CINE tidak akan memulai mesin P2P, menghubungi pelacak, atau menjalankan DHT. Gunakan ini jika Anda hanya menginginkan debrid dan tautan langsung. Nonaktifkan untuk mengaktifkan kembali streaming P2P.",
-  "Harbor will scrobble your playback to Trakt and sync your watchlist.":
+  "Havoc Cine will scrobble your playback to Trakt and sync your watchlist.":
     "HAVOC CINE akan mencatat pemutaran Anda ke Trakt dan menyinkronkan daftar tontonan Anda.",
-  "Harbor would not be possible without Stremio. It is the foundation everything here is built on.":
+  "Havoc Cine would not be possible without Stremio. It is the foundation everything here is built on.":
     "HAVOC CINE tidak akan terwujud tanpa Stremio. Stremio adalah fondasi tempat semua yang ada di sini dibangun.",
-  "Harbor {version} available": "HAVOC CINE {version} tersedia",
-  "Harbor {version} downloaded but did not install on its own.":
+  "Havoc Cine {version} available": "HAVOC CINE {version} tersedia",
+  "Havoc Cine {version} downloaded but did not install on its own.":
     "HAVOC CINE {version} telah diunduh, tetapi tidak terinstal secara otomatis.",
-  "Harbor's backend runs on ElfHosted. They run our servers at no cost to the community.":
+  "Havoc Cine's backend runs on ElfHosted. They run our servers at no cost to the community.":
     "Backend HAVOC CINE berjalan di ElfHosted. Mereka menjalankan server kami tanpa biaya bagi komunitas.",
-  "Harbor's backend runs on ElfHosted. They took it on without being asked, and Harbor has never charged for anything.":
+  "Havoc Cine's backend runs on ElfHosted. They took it on without being asked, and Havoc Cine has never charged for anything.":
     "Backend HAVOC CINE berjalan di ElfHosted. Mereka menanganinya tanpa diminta, dan HAVOC CINE tidak pernah memungut biaya apa pun.",
-  "Harbor's built-in HDR to SDR conversion is on. Turn it off in Video tuning to use this instead. Running both double-processes the picture.":
+  "Havoc Cine's built-in HDR to SDR conversion is on. Turn it off in Video tuning to use this instead. Running both double-processes the picture.":
     "Konversi HDR ke SDR bawaan HAVOC CINE aktif. Nonaktifkan di Penyesuaian video untuk menggunakan opsi ini. Menjalankan keduanya akan memproses gambar dua kali.",
-  "Harbor's built-in OpenSubtitles search, on by default. If you install an OpenSubtitles addon, this steps aside automatically so your results are never duplicated.":
+  "Havoc Cine's built-in OpenSubtitles search, on by default. If you install an OpenSubtitles addon, this steps aside automatically so your results are never duplicated.":
     "Pencarian OpenSubtitles bawaan HAVOC CINE, aktif secara default. Jika Anda menginstal addon OpenSubtitles, fitur ini otomatis menyingkir agar hasil tidak pernah terduplikasi.",
-  "Harbor's built-in frame interpolation. Smooths panning, best on anime. Needs a display refresh rate above the video's frame rate, and can stutter on weak GPUs. Lighter than SVP.":
-    "Interpolasi frame bawaan Harbor. Memperhalus gerakan kamera, paling cocok untuk anime. Memerlukan refresh rate layar yang lebih tinggi daripada frame rate video dan dapat tersendat pada GPU lemah. Lebih ringan daripada SVP.",
-  "Harbor's full video engine. Plays anything you throw at it.":
-    "Mesin video lengkap Harbor. Memutar apa pun yang Anda berikan.",
-  "Harbor's in-app installer animates the manifest install and keeps you in context. Anything Harbor installs is also synced to your Stremio account, so the official app stays the canonical library. Turn this off and Stremio becomes the only handler for stremio:// links; Harbor still installs anything you trigger from inside the app (Configure & install, paste, drag-and-drop).":
+  "Havoc Cine's built-in frame interpolation. Smooths panning, best on anime. Needs a display refresh rate above the video's frame rate, and can stutter on weak GPUs. Lighter than SVP.":
+    "Interpolasi frame bawaan Havoc Cine. Memperhalus gerakan kamera, paling cocok untuk anime. Memerlukan refresh rate layar yang lebih tinggi daripada frame rate video dan dapat tersendat pada GPU lemah. Lebih ringan daripada SVP.",
+  "Havoc Cine's full video engine. Plays anything you throw at it.":
+    "Mesin video lengkap Havoc Cine. Memutar apa pun yang Anda berikan.",
+  "Havoc Cine's in-app installer animates the manifest install and keeps you in context. Anything Havoc Cine installs is also synced to your Stremio account, so the official app stays the canonical library. Turn this off and Stremio becomes the only handler for stremio:// links; Havoc Cine still installs anything you trigger from inside the app (Configure & install, paste, drag-and-drop).":
     "Penginstal dalam aplikasi HAVOC CINE menganimasikan pemasangan manifes dan membuat Anda tetap dalam konteks. Apa pun yang diinstal HAVOC CINE juga disinkronkan ke akun Stremio Anda, sehingga aplikasi resmi tetap menjadi perpustakaan utama. Nonaktifkan opsi ini agar Stremio menjadi satu-satunya penangan tautan stremio://; HAVOC CINE tetap menginstal apa pun yang Anda picu dari dalam aplikasi (Konfigurasikan & instal, tempel, seret dan lepas).",
-  "Harbor's native player chrome.": "Kontrol pemutar native Harbor.",
-  "Harbor's own bar": "Bilah HAVOC CINE sendiri",
-  "Harbor's own community server": "Server komunitas HAVOC CINE sendiri",
-  "Harbor's own menus and labels. Subtitle languages come later, and you can change both in Settings.":
+  "Havoc Cine's native player chrome.": "Kontrol pemutar native Havoc Cine.",
+  "Havoc Cine's own bar": "Bilah HAVOC CINE sendiri",
+  "Havoc Cine's own community server": "Server komunitas HAVOC CINE sendiri",
+  "Havoc Cine's own menus and labels. Subtitle languages come later, and you can change both in Settings.":
     "Menu dan label HAVOC CINE sendiri. Bahasa subtitle akan tersedia nanti, dan keduanya dapat Anda ubah di Pengaturan.",
-  "Harbor's player applies the interpolation itself, embedded like normal playback, and starts SVP Manager in the tray for licensing. Restart playback to apply. If video goes black or won't start, turn this off.":
+  "Havoc Cine's player applies the interpolation itself, embedded like normal playback, and starts SVP Manager in the tray for licensing. Restart playback to apply. If video goes black or won't start, turn this off.":
     "Pemutar HAVOC CINE menerapkan interpolasi secara langsung, tersemat seperti pemutaran biasa, dan memulai SVP Manager di tray untuk pelisensian. Mulai ulang pemutaran untuk menerapkannya. Jika video menjadi hitam atau tidak dapat dimulai, nonaktifkan opsi ini.",
-  "Harbor's public relay": "Relay publik HAVOC CINE",
-  "Harbor's public relay has not rolled out the latest protocol yet.":
+  "Havoc Cine's public relay": "Relay publik HAVOC CINE",
+  "Havoc Cine's public relay has not rolled out the latest protocol yet.":
     "Relay publik HAVOC CINE belum menerapkan protokol terbaru.",
-  "Harbor's public relay updates automatically; nothing to do.":
+  "Havoc Cine's public relay updates automatically; nothing to do.":
     "Relay publik HAVOC CINE diperbarui secara otomatis; Anda tidak perlu melakukan apa pun.",
-  "Harbor's streaming server only runs in the desktop app.":
+  "Havoc Cine's streaming server only runs in the desktop app.":
     "Server streaming HAVOC CINE hanya berjalan di aplikasi desktop.",
-  "Harbor's temporary viewer requires HTTPS.": "Penampil sementara HAVOC CINE memerlukan HTTPS.",
-  "Harbor, from a public domain frame": "HAVOC CINE, dari frame domain publik",
-  "Harbors on your network": "HAVOC CINE di jaringan Anda",
+  "Havoc Cine's temporary viewer requires HTTPS.": "Penampil sementara HAVOC CINE memerlukan HTTPS.",
+  "Havoc Cine, from a public domain frame": "HAVOC CINE, dari frame domain publik",
+  "Havoc Cines on your network": "HAVOC CINE di jaringan Anda",
   "Hard Boiled": "Hard Boiled",
   "Hard outline": "Garis luar tegas",
   "Hard stroke around each letter. High contrast.":
@@ -565,9 +565,9 @@ const catalog: Record<string, string> = {
   "Headings above every row on Home.": "Judul di atas setiap baris di Beranda.",
   "Headphone series": "Seri headphone",
   "Heads up": "Perhatian",
-  "Heads up: Harbor was built in English. Multi-language support is partial, so your addons usually catch what Harbor's own filters miss. If you speak another language and want to help fill the gaps, the source is open.":
-    "Perhatian: HAVOC CINE dibuat dalam bahasa Inggris. Dukungan multibahasa masih terbatas, jadi addon Anda biasanya dapat menemukan konten yang tidak terjangkau oleh filter Harbor. Jika Anda menguasai bahasa lain dan ingin membantu melengkapinya, kode sumbernya terbuka.",
-  "Heads up: if Stremio is also installed, Windows may ask which app to use the first time a stremio:// link fires. Pick Harbor to make it stick.":
+  "Heads up: Havoc Cine was built in English. Multi-language support is partial, so your addons usually catch what Havoc Cine's own filters miss. If you speak another language and want to help fill the gaps, the source is open.":
+    "Perhatian: HAVOC CINE dibuat dalam bahasa Inggris. Dukungan multibahasa masih terbatas, jadi addon Anda biasanya dapat menemukan konten yang tidak terjangkau oleh filter Havoc Cine. Jika Anda menguasai bahasa lain dan ingin membantu melengkapinya, kode sumbernya terbuka.",
+  "Heads up: if Stremio is also installed, Windows may ask which app to use the first time a stremio:// link fires. Pick Havoc Cine to make it stick.":
     "Perhatian: jika Stremio juga terinstal, Windows mungkin menanyakan aplikasi mana yang akan digunakan saat tautan stremio:// dibuka untuk pertama kalinya. Pilih HAVOC CINE agar menjadi pilihan tetap.",
   "Heads up: most IPTV providers cap how many streams an account can run at the same time. If other devices or players are using these credentials, close them and try again.":
     "Perhatian: sebagian besar penyedia IPTV membatasi jumlah stream yang dapat dijalankan satu akun secara bersamaan. Jika perangkat atau pemutar lain menggunakan kredensial ini, tutup lalu coba lagi.",
@@ -600,7 +600,7 @@ const catalog: Record<string, string> = {
   Help: "Bantuan",
   "Help & feedback": "Bantuan & masukan",
   "Help & support": "Bantuan & dukungan",
-  "Help translate Harbor": "Bantu menerjemahkan HAVOC CINE",
+  "Help translate Havoc Cine": "Bantu menerjemahkan HAVOC CINE",
   "Here for the late-night sci-fi": "Datang demi fiksi ilmiah larut malam",
   Hero: "Sorotan utama",
   "Hero carousel, Top 10, Trending, In Theaters, per-service rails.":
@@ -715,7 +715,7 @@ const catalog: Record<string, string> = {
   Highlights: "Sorotan",
   "Highly Rated, Quietly Loved": "Berperingkat Tinggi, Diam-diam Dicintai",
   "Highly rated by the community": "Berperingkat tinggi oleh komunitas",
-  "Highly recommended. This is what gives you the full Harbor experience: Popular, Trending, In Theaters, and per-service rails. Free at":
+  "Highly recommended. This is what gives you the full Havoc Cine experience: Popular, Trending, In Theaters, and per-service rails. Free at":
     "Sangat direkomendasikan. Inilah yang memberi Anda pengalaman HAVOC CINE sepenuhnya: Populer, Sedang Tren, Sedang Tayang di Bioskop, dan deretan per layanan. Gratis di",
   Hindi: "Hindi",
   "His Best": "Karya Terbaiknya",
@@ -724,14 +724,14 @@ const catalog: Record<string, string> = {
   History: "Sejarah",
   "History Buff": "Penggemar Sejarah",
   Hit: "Populer",
-  "Hit your daily quota? Use Harbor's public relay, or host your own.":
+  "Hit your daily quota? Use Havoc Cine's public relay, or host your own.":
     "Kuota harian habis? Gunakan relay publik HAVOC CINE, atau host sendiri.",
   Hits: "Film Populer",
-  "Hitting Play jumps straight into playback with the best stream Harbor finds.":
-    "Menekan Putar akan langsung memulai pemutaran dengan stream terbaik yang ditemukan Harbor.",
+  "Hitting Play jumps straight into playback with the best stream Havoc Cine finds.":
+    "Menekan Putar akan langsung memulai pemutaran dengan stream terbaik yang ditemukan Havoc Cine.",
   "Hitting Play opens the source list so you can choose quality, debrid, and audio yourself.":
     "Menekan Putar akan membuka daftar sumber agar Anda dapat memilih sendiri kualitas, debrid, dan audio.",
-  "Hold Ctrl or Cmd and scroll to resize Harbor's interface smoothly.":
+  "Hold Ctrl or Cmd and scroll to resize Havoc Cine's interface smoothly.":
     "Tahan Ctrl atau Cmd lalu gulir untuk mengubah ukuran antarmuka HAVOC CINE dengan mulus.",
   "Hold for more options": "Tahan untuk opsi lainnya",
   "Hold or right-click for models": "Tahan atau klik kanan untuk model",
@@ -757,7 +757,7 @@ const catalog: Record<string, string> = {
   "Home layout on the TV": "Tata letak Beranda di TV",
   "Home rail categories (Movies, TV, Anime)": "Kategori deretan Beranda (Film, TV, Anime)",
   "Home style": "Gaya Beranda",
-  "Home style (Harbor curated / Classic Stremio)": "Gaya Beranda (kurasi HAVOC CINE / Stremio Klasik)",
+  "Home style (Havoc Cine curated / Classic Stremio)": "Gaya Beranda (kurasi HAVOC CINE / Stremio Klasik)",
   "Home · Continue Watching": "Beranda · Lanjutkan Menonton",
   "Honored writers": "Penulis ternama",
   Hoopla: "Hoopla",
@@ -780,17 +780,17 @@ const catalog: Record<string, string> = {
   "Hover the speaker to reveal a horizontal slider.":
     "Arahkan kursor ke speaker untuk menampilkan penggeser horizontal.",
   "Hover to peek": "Arahkan kursor untuk melihat sekilas",
-  "How Harbor Rank works": "Cara kerja Peringkat HAVOC CINE",
-  "How Harbor finds and resolves playable streams. Debrid keys and addon installs live here.":
+  "How Havoc Cine Rank works": "Cara kerja Peringkat HAVOC CINE",
+  "How Havoc Cine finds and resolves playable streams. Debrid keys and addon installs live here.":
     "Cara HAVOC CINE menemukan dan menyiapkan stream yang dapat diputar. Kunci debrid dan instalasi addon ada di sini.",
-  "How Harbor squeezes HDR movies onto a normal screen. Auto is right for almost everyone; the curves below just change the look (punchy vs soft). Only matters on HDR sources.":
+  "How Havoc Cine squeezes HDR movies onto a normal screen. Auto is right for almost everyone; the curves below just change the look (punchy vs soft). Only matters on HDR sources.":
     "Cara HAVOC CINE menyesuaikan film HDR agar tampil di layar biasa. Otomatis cocok untuk hampir semua orang; kurva di bawah hanya mengubah tampilannya (tajam atau lembut). Hanya berpengaruh pada sumber HDR.",
   "How Play works": "Cara kerja Putar",
   "How Watch Together and the window buttons are drawn.":
     "Cara Watch Together dan tombol jendela ditampilkan.",
   "How a show or movie detail page behaves when you open it.":
     "Perilaku halaman detail acara atau film saat Anda membukanya.",
-  "How aggressively Harbor rejects shady or mismatched streams before showing them in the picker.":
+  "How aggressively Havoc Cine rejects shady or mismatched streams before showing them in the picker.":
     "Seberapa ketat HAVOC CINE menolak stream mencurigakan atau tidak cocok sebelum menampilkannya di pemilih.",
   "How award packs work": "Cara kerja paket penghargaan",
   "How badge packs work": "Cara kerja paket lencana",
@@ -804,7 +804,7 @@ const catalog: Record<string, string> = {
     "Cara episode dikelompokkan untuk acara dan anime. TVDB adalah pilihan default: menyediakan urutan alur, DVD, dan absolut yang diharapkan penggemar anime, tanpa memerlukan kunci. TMDB mempertahankan urutan tayang biasa. Apa pun pilihannya, setiap episode tetap diputar dan ditandai sudah ditonton dengan cara yang sama.",
   "How far you can boost past 100 percent on the volume bar. Higher settings can get very loud.":
     "Seberapa jauh volume dapat dinaikkan melampaui 100 persen pada bilah volume. Pengaturan yang lebih tinggi bisa menjadi sangat keras.",
-  "How far you push the stick before Harbor reacts. Raise it if the focus drifts on its own.":
+  "How far you push the stick before Havoc Cine reacts. Raise it if the focus drifts on its own.":
     "Seberapa jauh stik perlu digerakkan sebelum HAVOC CINE merespons. Naikkan jika fokus bergeser sendiri.",
   "How fast a held direction keeps moving the focus.":
     "Seberapa cepat fokus terus bergerak saat arah ditahan.",
@@ -814,9 +814,9 @@ const catalog: Record<string, string> = {
   "How keys behave during playback.": "Perilaku tombol keyboard selama pemutaran.",
   "How large a backdrop image the TV fetches. It does not change video quality. Balanced is the safe choice on older hardware.":
     "Ukuran gambar latar yang diambil TV. Ini tidak mengubah kualitas video. Seimbang adalah pilihan aman untuk perangkat lama.",
-  "How long Harbor waits before drifting off.":
+  "How long Havoc Cine waits before drifting off.":
     "Berapa lama HAVOC CINE menunggu sebelum beralih ke mode diam.",
-  "How long Harbor waits for each addon to return streams. Aggregators that search many sources can need 45s or more. Results appear as each addon answers, so a longer wait never delays the fast ones.":
+  "How long Havoc Cine waits for each addon to return streams. Aggregators that search many sources can need 45s or more. Results appear as each addon answers, so a longer wait never delays the fast ones.":
     "Berapa lama HAVOC CINE menunggu setiap addon mengembalikan stream. Agregator yang mencari banyak sumber mungkin memerlukan 45 dtk atau lebih. Hasil muncul saat setiap addon merespons, jadi waktu tunggu yang lebih lama tidak pernah memperlambat hasil yang cepat.",
   "How long a saved frame sticks around before the oldest roll off.":
     "Berapa lama frame yang disimpan bertahan sebelum yang terlama dihapus.",
@@ -836,10 +836,10 @@ const catalog: Record<string, string> = {
   "How often the profile screen appears when you have more than one profile.":
     "Seberapa sering layar profil muncul jika Anda memiliki lebih dari satu profil.",
   "How packs work": "Cara kerja paket",
-  "How people find you across Harbor.": "Cara orang menemukan Anda di Harbor.",
+  "How people find you across Havoc Cine.": "Cara orang menemukan Anda di Havoc Cine.",
   "How posters appear as they load. Blur up looks smoothest; Fade is lighter on older or low-power devices; Instant turns it off.":
     "Tampilan poster saat dimuat. Buram bertahap terlihat paling mulus; Pudar lebih ringan untuk perangkat lama atau berdaya rendah; Instan menonaktifkan efek ini.",
-  "How quickly the Harbor cursor moves with the right stick.":
+  "How quickly the Havoc Cine cursor moves with the right stick.":
     "Seberapa cepat kursor HAVOC CINE bergerak dengan stik kanan.",
   "How sharp the trailer is when you hit the preview button. Auto picks from your connection speed. 1080p and Best merge separate video and audio with the bundled ffmpeg, so they take a beat longer to start.":
     "Seberapa tajam trailer saat Anda menekan tombol pratinjau. Otomatis memilih berdasarkan kecepatan koneksi Anda. 1080p dan Terbaik menggabungkan video dan audio terpisah dengan ffmpeg bawaan, sehingga perlu sedikit lebih lama untuk mulai.",
@@ -936,7 +936,7 @@ const catalog: Record<string, string> = {
     "Jika server tidak dapat dijangkau, pemutaran akan gagal dan tidak melakukan streaming secara lokal. Gunakan ini jika VPN berjalan di mesin server dan lalu lintas torrent tidak boleh keluar dari mesin ini.",
   "If this account has Discord linked, we'll DM you a code to reset your password without the recovery key.":
     "Jika akun ini terhubung ke Discord, kami akan mengirimkan kode melalui DM untuk mereset kata sandi Anda tanpa kunci pemulihan.",
-  "If video keeps pausing to buffer, or you're on spotty Wi-Fi or a far-away server, this gives Harbor a bigger head start so playback rides through the rough patches.":
+  "If video keeps pausing to buffer, or you're on spotty Wi-Fi or a far-away server, this gives Havoc Cine a bigger head start so playback rides through the rough patches.":
     "Jika video terus dijeda untuk buffering, atau Wi-Fi Anda tidak stabil maupun servernya jauh, opsi ini memberi HAVOC CINE lebih banyak waktu untuk memuat di awal agar pemutaran tetap lancar saat koneksi bermasalah.",
   "If you already rated a title, the imported score replaces it.":
     "Jika Anda sudah memberi rating pada suatu judul, skor yang diimpor akan menggantikannya.",
@@ -944,7 +944,7 @@ const catalog: Record<string, string> = {
     "Jika Anda melampaui paket gratis, paket Workers Paid seharga $5 per bulan dan menaikkan batas permintaan menjadi 10 juta per hari.",
   "If you left a {service} username, you'll be tagged in the release notes when this lands.":
     "Jika Anda mencantumkan nama pengguna {service}, Anda akan ditandai dalam catatan rilis saat fitur ini tersedia.",
-  "If you want to put money somewhere and you use Harbor, an ElfHosted subscription is the most useful place for it. You get a managed instance, and the servers Harbor depends on stay paid for.":
+  "If you want to put money somewhere and you use Havoc Cine, an ElfHosted subscription is the most useful place for it. You get a managed instance, and the servers Havoc Cine depends on stay paid for.":
     "Jika ingin menyumbangkan uang dan Anda menggunakan HAVOC CINE, langganan ElfHosted adalah pilihan paling bermanfaat. Anda mendapatkan instans terkelola, dan biaya server yang dibutuhkan HAVOC CINE tetap terbayar.",
   "If you were going to send something, send it to ElfHosted above so the servers stay paid for, or to one of the charities below. Both do more good with it.":
     "Jika Anda berniat mengirimkan sesuatu, kirimkan ke ElfHosted di atas agar biaya server tetap terbayar, atau ke salah satu badan amal di bawah. Keduanya dapat memanfaatkannya dengan lebih baik.",
@@ -1009,9 +1009,9 @@ const catalog: Record<string, string> = {
   "Importing {done} / {total}": "Mengimpor {done} / {total}",
   "Importing {done} of {total}": "Mengimpor {done} dari {total}",
   "In Cinema": "Di Bioskop",
-  "In Harbor: Settings, Harbor Relay, then": "Di Harbor: Pengaturan, HAVOC CINE Relay, lalu",
-  "In Harbor: Settings, Harbor Relay, then {kbd}. Paste the URL with {code1} as the scheme instead of {code2}.":
-    "Di Harbor: Pengaturan, HAVOC CINE Relay, lalu {kbd}. Tempel URL dengan {code1} sebagai skema, bukan {code2}.",
+  "In Havoc Cine: Settings, Havoc Cine Relay, then": "Di Havoc Cine: Pengaturan, HAVOC CINE Relay, lalu",
+  "In Havoc Cine: Settings, Havoc Cine Relay, then {kbd}. Paste the URL with {code1} as the scheme instead of {code2}.":
+    "Di Havoc Cine: Pengaturan, HAVOC CINE Relay, lalu {kbd}. Tempel URL dengan {code1} sebagai skema, bukan {code2}.",
   "In My List": "Di Daftar Saya",
   "In Theaters": "Di Bioskop",
   "In Theaters Now": "Sedang Tayang di Bioskop",

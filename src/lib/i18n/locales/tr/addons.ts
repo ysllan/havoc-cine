@@ -1,11 +1,11 @@
 const addons: Record<string, string> = {
-  "A safety copy of your addon order. One is saved automatically before Harbor writes any change, and you can save one yourself any time. The five most recent are kept.":
+  "A safety copy of your addon order. One is saved automatically before Havoc Cine writes any change, and you can save one yourself any time. The five most recent are kept.":
     "Eklenti sıralamanızın güvenlik kopyasıdır. HAVOC CINE herhangi bir değişiklik yapmadan önce otomatik olarak bir kopya kaydedilir. Ayrıca istediğiniz zaman kendiniz de kaydedebilirsiniz. En son beş kopya saklanır.",
   "Add from URL": "URL'den ekle",
   "Addon order saved on this device": "Eklenti sırası bu cihaza kaydedildi",
   "Addon order synced to your Stremio account": "Eklenti sırası Stremio hesabınızla eşitlendi",
   "Anime done right": "Anime için doğru tercih",
-  "Anything you install in Harbor pushes back to your Stremio account so it shows up on mobile too. Sign in via the avatar in the bottom-left of the sidebar.":
+  "Anything you install in Havoc Cine pushes back to your Stremio account so it shows up on mobile too. Sign in via the avatar in the bottom-left of the sidebar.":
     "HAVOC CINE'da yüklediğiniz her şey Stremio hesabınıza da aktarılır ve mobilde de görünür. Kenar çubuğunun sol alt köşesindeki avatarı kullanarak oturum açın.",
   "Back to addons": "Eklentilere dön",
   "Back up current order": "Mevcut sıralamayı yedekle",
@@ -24,11 +24,11 @@ const addons: Record<string, string> = {
   "Change the order addons are tried in": "Eklentilerin denenme sırasını değiştirin",
   "Clear the search to see all {n} installed.":
     "Yüklü {n} eklentinin tümünü görmek için aramayı temizleyin.",
-  "Click below to open {name}'s setup page in Harbor's built-in browser. Pick your options. When you click Install on their page, Harbor catches the link automatically and updates the addon.":
+  "Click below to open {name}'s setup page in Havoc Cine's built-in browser. Pick your options. When you click Install on their page, Havoc Cine catches the link automatically and updates the addon.":
     "{name} kurulum sayfasını HAVOC CINE'ın yerleşik tarayıcısında açmak için aşağıya tıklayın. Seçeneklerinizi belirleyin. Sayfalarındaki Yükle düğmesine tıkladığınızda HAVOC CINE bağlantıyı otomatik olarak yakalayıp eklentiyi günceller.",
   "Click below to open {name}'s setup page. Pick your options, then copy the install link it gives you and paste it below to update the addon.":
     "{name} kurulum sayfasını açmak için aşağıya tıklayın. Seçeneklerinizi belirleyin, ardından verilen yükleme bağlantısını kopyalayıp eklentiyi güncellemek için aşağıya yapıştırın.",
-  "Click to open {name}'s setup page in Harbor's built-in browser. Pick your options. When you click Install on their page, Harbor catches the link automatically and updates the addon.":
+  "Click to open {name}'s setup page in Havoc Cine's built-in browser. Pick your options. When you click Install on their page, Havoc Cine catches the link automatically and updates the addon.":
     "{name} kurulum sayfasını HAVOC CINE'ın yerleşik tarayıcısında açmak için tıklayın. Seçeneklerinizi belirleyin. Sayfalarındaki Yükle düğmesine tıkladığınızda HAVOC CINE bağlantıyı otomatik olarak yakalayıp eklentiyi günceller.",
   "Click to open {name}'s setup page. Pick your options, then copy the install link it gives you and paste it below to update the addon.":
     "{name} kurulum sayfasını açmak için tıklayın. Seçeneklerinizi belirleyin, ardından verilen yükleme bağlantısını kopyalayıp eklentiyi güncellemek için aşağıya yapıştırın.",
@@ -57,7 +57,7 @@ const addons: Record<string, string> = {
   "Go back": "Geri dön",
   "Good to know": "Bilmenizde fayda var",
   "Hang tight, won't be a sec.": "Biraz bekleyin, hemen hazır.",
-  "Harbor double-checks with Stremio after saving, so a half-written order can't slip through.":
+  "Havoc Cine double-checks with Stremio after saving, so a half-written order can't slip through.":
     "HAVOC CINE, kaydettikten sonra Stremio ile tekrar kontrol eder; böylece eksik kaydedilmiş bir sıralama gözden kaçmaz.",
   "Head to Discover. Cinemeta and OpenSubtitles cover the basics; Torrentio + a debrid key cover almost everything else.":
     "Keşfet'e gidin. Cinemeta ve OpenSubtitles temel ihtiyaçları, Torrentio + debrid anahtarı ise neredeyse geri kalan her şeyi karşılar.",
@@ -133,7 +133,7 @@ const addons: Record<string, string> = {
   "Rising · +{n} star in 24h": "Yükselişte · 24 saatte +{n} yıldız",
   "Rising · +{n} stars in 24h": "Yükselişte · 24 saatte +{n} yıldız",
   "Save order": "Sıralamayı kaydet",
-  "Saved, but Harbor couldn't confirm the new order. Retry to re-check.":
+  "Saved, but Havoc Cine couldn't confirm the new order. Retry to re-check.":
     "Kaydedildi ancak HAVOC CINE yeni sıralamayı doğrulayamadı. Yeniden kontrol etmek için tekrar deneyin.",
   "Saving to library": "Kütüphaneye kaydediliyor",
   "Search addons": "Eklenti ara",
@@ -152,7 +152,7 @@ const addons: Record<string, string> = {
   "Sports & live TV": "Spor ve canlı TV",
   "Start here. The ones almost everyone has.":
     "Buradan başlayın. Neredeyse herkesin kullandığı eklentiler.",
-  "Stremio addon, packaged into Harbor's catalog.": "HAVOC CINE kataloğuna eklenmiş Stremio eklentisi.",
+  "Stremio addon, packaged into Havoc Cine's catalog.": "HAVOC CINE kataloğuna eklenmiş Stremio eklentisi.",
   "Stremio didn't confirm the save. Your collection may be unchanged. Retry will re-check before writing again.":
     "Stremio kaydı doğrulamadı. Koleksiyonunuz değişmemiş olabilir. Tekrar denerseniz yeniden yazmadan önce kontrol edilir.",
   "Stremio link copied": "Stremio bağlantısı kopyalandı",
@@ -164,7 +164,7 @@ const addons: Record<string, string> = {
     "Üstteki Yedekler düğmesi son beş sıralamanızı saklar. Herhangi birini tek tıklamayla geri yükleyebilirsiniz.",
   "The order also decides which addon's rows win on your Home screen.":
     "Sıralama, Ana Sayfa'da hangi eklentinin satırlarının öncelikli olacağını da belirler.",
-  "These live in Harbor on this computer and never touch your account.":
+  "These live in Havoc Cine on this computer and never touch your account.":
     "Bunlar bu bilgisayardaki HAVOC CINE'da tutulur ve hesabınıza hiçbir zaman aktarılmaz.",
   "This order drives your catalog rows and the default stream order. A stream priority set in Settings overrides it for streams.":
     "Bu sıralama, katalog satırlarınızı ve varsayılan yayın sırasını belirler. Ayarlar'da belirlenen yayın önceliği, yayınlar için bu sıralamayı geçersiz kılar.",
@@ -172,7 +172,7 @@ const addons: Record<string, string> = {
     "Bu sıralama, bu hesapla oturum açılmış tüm Stremio uygulamalarında eşitlenir.",
   "Top rated": "En yüksek puanlı",
   "Top rising": "En hızlı yükselenler",
-  "Trending tracks star growth across your Harbor visits. Open the addons page again tomorrow and the top risers will appear here.":
+  "Trending tracks star growth across your Havoc Cine visits. Open the addons page again tomorrow and the top risers will appear here.":
     "Trendler, HAVOC CINE ziyaretleriniz boyunca yıldız sayısındaki artışı takip eder. Eklentiler sayfasını yarın yeniden açtığınızda en hızlı yükselenler burada görünür.",
   "Turn {name} off": "{name} eklentisini kapat",
   "Turn {name} on": "{name} eklentisini aç",

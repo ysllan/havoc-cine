@@ -15,7 +15,7 @@ function loadThemeStore() {
     "@/lib/safe-fetch": {},
     "./theme-auth": { authToken: () => null },
     "@/lib/theme-updates": {},
-    "@/lib/config/endpoints": { HARBOR_API_BASE: "https://api.test.invalid" },
+    "@/lib/config/endpoints": { HAVOC_API_BASE: "https://api.test.invalid" },
   };
   const exports: Record<string, any> = {};
   new Function("require", "exports", compiled)((id: string) => {

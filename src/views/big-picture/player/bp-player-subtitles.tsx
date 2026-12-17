@@ -59,7 +59,7 @@ export function BpPlayerSubtitles(props: BpPlayerSubtitlesProps) {
   const t = useBpT();
   const { onClose, tracks, selectedId, onSelect, onDelay, onAddSubtitle, delaySec } = props;
   const { settings } = useSettings();
-  // Harbor can't see which subtitles the user's own mpv has, so this list stays empty then.
+  // Havoc Cine can't see which subtitles the user's own mpv has, so this list stays empty then.
   const externalMpv = externalMpvEnabled(settings);
   const rootRef = useRef<HTMLDivElement | null>(null);
   const [lane, setLane] = useState<Lane>("tracks");
@@ -214,7 +214,7 @@ export function BpPlayerSubtitles(props: BpPlayerSubtitlesProps) {
               {externalMpv && (
                 <p className={NOTE}>
                   {t(
-                    "Harbor sends its subtitles to your mpv. Pick one in mpv's own subtitle menu.",
+                    "Havoc Cine sends its subtitles to your mpv. Pick one in mpv's own subtitle menu.",
                   )}
                 </p>
               )}

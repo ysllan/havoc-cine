@@ -332,7 +332,7 @@ test("a cached miss is retried after the short negative TTL", async () => {
     "./mapping-store": {
       mappingStore: (key: string) => ({
         ready: Promise.resolve(),
-        get: () => (key === "harbor.extkitsucache.v2" ? stored : undefined),
+        get: () => (key === "havoc.extkitsucache.v2" ? stored : undefined),
         set: (_key: string, value: { kitsu: number | null; t: number }) => {
           stored = value;
         },

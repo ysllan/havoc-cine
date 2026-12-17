@@ -1,4 +1,4 @@
-const DB_NAME = "harbor-dj";
+const DB_NAME = "havoc-dj";
 const VERSION = 1;
 const CUES = "cues";
 const SAMPLES = "samples";

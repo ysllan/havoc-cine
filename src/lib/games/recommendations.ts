@@ -96,7 +96,7 @@ export function recommendationExclusions(
   ];
 }
 const preferenceKey = (profile: string) =>
-  `harbor.games.recommendations.v1:${encodeURIComponent(profile)}`;
+  `havoc.games.recommendations.v1:${encodeURIComponent(profile)}`;
 const validIdentity = (id: unknown): id is string =>
   typeof id === "string" && /^(steam|igdb):[1-9]\d{0,12}$/.test(id);
 const identities = (value: unknown): string[] =>

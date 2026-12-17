@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useT } from "@/lib/i18n";
 import type { PeopleRankStatus } from "@/lib/people-rankings";
-import type { HarborRankExplanation, PersonRankEntry, RankSource } from "@/lib/harbor-rank";
+import type { HavocRankExplanation, PersonRankEntry, RankSource } from "@/lib/havoc-rank";
 import type { Meta } from "@/lib/cinemeta";
 import { PersonRankRow } from "./person-rank-row";
 import { bandFor, PeopleTierBand } from "./people-tier-band";
@@ -13,7 +13,7 @@ import {
   OfflinePill,
 } from "./people-states";
 
-type Person = HarborRankExplanation | PersonRankEntry;
+type Person = HavocRankExplanation | PersonRankEntry;
 
 const BATCH = 40;
 const STAGGER_STEP = 30;
@@ -50,7 +50,7 @@ export function PeopleRankList({
 }) {
   const t = useT();
 
-  const explained = source === "harbor" ? (people as HarborRankExplanation[]) : null;
+  const explained = source === "havoc" ? (people as HavocRankExplanation[]) : null;
   const rankedAll: Person[] = explained ? explained.filter((p) => p.score !== null) : people;
   const unranked = explained ? explained.filter((p) => p.score === null) : [];
   const body = heroId !== null ? rankedAll.filter((p) => p.id !== heroId) : rankedAll;

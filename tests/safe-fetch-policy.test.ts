@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   hasSensitiveRequestHeaders,
-  isHarborFetchPolicyError,
+  isHavocFetchPolicyError,
   shouldFallbackToPluginHttp,
 } from "../src/lib/fetch-fallback-policy.ts";
 
@@ -15,8 +15,8 @@ test("plugin HTTP fallback never retries a request carrying credentials", () => 
     "X-API-Key",
     "Api-Key",
     "X-Auth-Token",
-    "X-Harbor-Auth",
-    "X-Harbor-Subtitle-Credential",
+    "X-Havoc Cine-Auth",
+    "X-Havoc Cine-Subtitle-Credential",
     "Cookie",
   ]) {
     assert.equal(hasSensitiveRequestHeaders({ [name]: "secret" }), true, name);
@@ -39,7 +39,7 @@ test("plugin HTTP fallback preserves native fetch policy failures", () => {
     "response size limit exceeded",
     "subtitle credential origin is not allowed",
   ]) {
-    assert.equal(isHarborFetchPolicyError(message), true, message);
+    assert.equal(isHavocFetchPolicyError(message), true, message);
     assert.equal(shouldFallbackToPluginHttp(message), false, message);
   }
   assert.equal(shouldFallbackToPluginHttp(new Error("send: offline")), true);

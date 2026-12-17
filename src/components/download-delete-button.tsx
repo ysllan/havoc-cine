@@ -134,7 +134,7 @@ function DeleteDialog({
             onClick={() => {
               if (!inFlight.current) close();
             }}
-            className="harbor-press-pop h-9 rounded-md bg-elevated px-4 text-[12.5px] font-semibold text-ink-muted"
+            className="havoc-press-pop h-9 rounded-md bg-elevated px-4 text-[12.5px] font-semibold text-ink-muted"
           >
             {t("Cancel")}
           </button>
@@ -144,7 +144,7 @@ function DeleteDialog({
             disabled={busy || closing}
             aria-busy={busy}
             onClick={() => void submit()}
-            className="harbor-press-pop h-9 rounded-md bg-danger px-4 text-[12.5px] font-semibold text-white disabled:opacity-50"
+            className="havoc-press-pop h-9 rounded-md bg-danger px-4 text-[12.5px] font-semibold text-white disabled:opacity-50"
           >
             {busy ? (confirmation.pendingLabel ?? t("Working…")) : confirmation.confirmLabel}
           </button>

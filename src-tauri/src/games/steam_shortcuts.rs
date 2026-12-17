@@ -34,7 +34,7 @@ impl Shortcut {
                 // Row order, artwork and activity are mutable. The reviewed launch definition
                 // distinguishes variants; an edited definition becomes a new local identity.
                 let mut hash = Sha256::new();
-                hash.update(b"harbor-steam-shortcut-local-v1");
+                hash.update(b"havoc-steam-shortcut-local-v1");
                 for field in [
                     &self.name,
                     &self.executable,

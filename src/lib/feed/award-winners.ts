@@ -3,10 +3,10 @@ import type { AwardCategory } from "@/lib/awards-catalog";
 import { bundledAwardsVersion, readAwardHistory } from "@/lib/awards-history";
 import { tmdbSearchMovie } from "@/lib/providers/tmdb";
 import type { AwardType } from "@/lib/providers/wikidata";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 import { safeFetch } from "@/lib/safe-fetch";
 
-const CACHE_KEY = "harbor.discover.awards.v1";
+const CACHE_KEY = "havoc.discover.awards.v1";
 const MAX_TITLES = 150;
 const PER_PAGE = 24;
 const BATCH = 12;
@@ -105,7 +105,7 @@ async function resolveAll(tmdbKey: string): Promise<Meta[]> {
   }
 }
 
-const HOSTED_URL = `${HARBOR_API_BASE}/feed/award-winners.json`;
+const HOSTED_URL = `${HAVOC_API_BASE}/feed/award-winners.json`;
 let hostedMemo: Meta[] | null = null;
 let hostedTried = false;
 

@@ -439,10 +439,10 @@ impl Drop for OwnedChild {
 #[test]
 #[ignore]
 fn cleanup_recovery_child() {
-    let root = PathBuf::from(std::env::var_os("HARBOR_CLEANUP_ROOT").unwrap());
-    let id = std::env::var("HARBOR_CLEANUP_ID").unwrap();
-    let point = std::env::var("HARBOR_CLEANUP_POINT").unwrap();
-    let restore = std::env::var("HARBOR_CLEANUP_RESTORE").ok().as_deref() == Some("1");
+    let root = PathBuf::from(std::env::var_os("HAVOC_CLEANUP_ROOT").unwrap());
+    let id = std::env::var("HAVOC_CLEANUP_ID").unwrap();
+    let point = std::env::var("HAVOC_CLEANUP_POINT").unwrap();
+    let restore = std::env::var("HAVOC_CLEANUP_RESTORE").ok().as_deref() == Some("1");
     let archives = Archives::load(root.join("state"), |_| {}).unwrap();
     let mut store = Store::load(&archives).unwrap();
     let record = store.get(PROFILE, &id).unwrap();
@@ -478,10 +478,10 @@ fn kill_at(f: &Fixture, id: &str, point: &str, restore: bool) {
             "--ignored".into(),
             "--nocapture".into(),
         ])
-        .env("HARBOR_CLEANUP_ROOT", &f.root)
-        .env("HARBOR_CLEANUP_ID", id)
-        .env("HARBOR_CLEANUP_POINT", point)
-        .env("HARBOR_CLEANUP_RESTORE", if restore { "1" } else { "0" })
+        .env("HAVOC_CLEANUP_ROOT", &f.root)
+        .env("HAVOC_CLEANUP_ID", id)
+        .env("HAVOC_CLEANUP_POINT", point)
+        .env("HAVOC_CLEANUP_RESTORE", if restore { "1" } else { "0" })
         .stdout(Stdio::null())
         .stderr(Stdio::null());
     let mut child = OwnedChild(command.spawn().unwrap());

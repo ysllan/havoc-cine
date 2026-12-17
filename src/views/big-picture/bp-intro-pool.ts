@@ -1,4 +1,4 @@
-const KEY = "harbor.bp.intro.posters";
+const KEY = "havoc.bp.intro.posters";
 const CAP = 96;
 
 /**

@@ -7,7 +7,7 @@ import {
 
 export type SeasonLockEntry = PlaybackEntry & { seriesWide?: boolean };
 
-const STORAGE_KEY = "harbor.season-lock.v1";
+const STORAGE_KEY = "havoc.season-lock.v1";
 const TTL_MS = 120 * 24 * 60 * 60 * 1000;
 const MAX_ENTRIES = 300;
 

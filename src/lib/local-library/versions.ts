@@ -6,7 +6,7 @@ import { episodeSpanContains, parseEpisodeSpan } from "@/lib/episode-span";
 
 export { localGroupKey, localTitleKey } from "./group-key";
 
-export const LOCAL_ADDON_ID = "harbor-local-files";
+export const LOCAL_ADDON_ID = "havoc-local-files";
 export const LOCAL_ADDON_NAME = "Local files";
 
 /**

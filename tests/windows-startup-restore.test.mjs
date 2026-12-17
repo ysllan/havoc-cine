@@ -27,8 +27,8 @@ test("taskbar-gap paint is restricted to the one-pixel nonclient strip", () => {
 
 test("the generic state plugin no longer restores or saves Windows main", () => {
   assert.match(source, /#\[cfg\(any\(target_os = "macos", windows\)\)\]\s*"main"/);
-  assert.match(source, /"harbor-hdr-overlay"/);
-  assert.match(source, /"harbor-cf-solver"/);
+  assert.match(source, /"havoc-hdr-overlay"/);
+  assert.match(source, /"havoc-cf-solver"/);
 });
 
 test("native placement is installed after the work-area maximize guard", () => {

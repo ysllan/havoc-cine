@@ -7,7 +7,7 @@ use tauri::{
 };
 use tokio::sync::Mutex;
 
-const OVERLAY_LABEL: &str = "harbor-modal-overlay";
+const OVERLAY_LABEL: &str = "havoc-modal-overlay";
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -72,9 +72,9 @@ pub async fn modal_overlay_open(
     let (tx, rx) = std::sync::mpsc::channel::<Result<(), String>>();
     let popup_size = (size.width, size.height);
     app.run_on_main_thread(move || {
-        let url = WebviewUrl::App("index.html?harbor-modal=1".into());
+        let url = WebviewUrl::App("index.html?havoc-modal=1".into());
         let builder = WebviewWindowBuilder::new(&app_clone, OVERLAY_LABEL, url)
-            .title("Harbor Modal")
+            .title("Havoc Cine Modal")
             .inner_size(popup_size.0, popup_size.1)
             .position(pos.x, pos.y)
             .resizable(false)

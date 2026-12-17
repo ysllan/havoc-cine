@@ -119,17 +119,17 @@ pub struct RectArgs {
 }
 
 fn slot_title(slot: u32) -> String {
-    format!("HARBOR_MV_SLOT_{slot}")
+    format!("HAVOC_MV_SLOT_{slot}")
 }
 
 fn pipe_path(slot: u32) -> String {
     #[cfg(windows)]
     {
-        format!("\\\\.\\pipe\\harbor-mv-{}-{}", slot, std::process::id())
+        format!("\\\\.\\pipe\\havoc-mv-{}-{}", slot, std::process::id())
     }
     #[cfg(not(windows))]
     {
-        format!("/tmp/harbor-mv-{}-{}.sock", slot, std::process::id())
+        format!("/tmp/havoc-mv-{}-{}.sock", slot, std::process::id())
     }
 }
 
@@ -457,7 +457,7 @@ async fn connect_ipc(
                             })
                             .unwrap_or(true)
                     {
-                        eprintln!("[harbor::multiview] discarding oversized IPC message");
+                        eprintln!("[havoc::multiview] discarding oversized IPC message");
                         last_oversized_log = Some(std::time::Instant::now());
                     }
                     for event in events {

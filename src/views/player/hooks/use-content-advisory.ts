@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { isAdvisoryIgnored } from "@/lib/player/content-advisory-ignore";
 import {
-  harborImdbMpaRating,
-  harborImdbParental,
+  havocImdbMpaRating,
+  havocImdbParental,
   type ParentalCategory,
-} from "@/lib/providers/harbor-imdb";
+} from "@/lib/providers/havoc-imdb";
 
 export function useContentAdvisory(
   enabled: boolean,
@@ -32,11 +32,11 @@ export function useContentAdvisory(
     setMpaRating(null);
     if (!enabled || !imdbId || isAdvisoryIgnored(imdbId)) return;
     let cancelled = false;
-    harborImdbParental(imdbId)
+    havocImdbParental(imdbId)
       .then((c) => {
         if (!cancelled) {
           setCategories(c);
-          setMpaRating(harborImdbMpaRating(imdbId));
+          setMpaRating(havocImdbMpaRating(imdbId));
         }
       })
       .catch(() => {});

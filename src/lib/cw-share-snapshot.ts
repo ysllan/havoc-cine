@@ -69,7 +69,7 @@ export function buildCwShareSnapshot({
   sources, eligible, displayed, flags,
 }: CwShareOptions) {
   return {
-    format: "harbor-cw-snapshot",
+    format: "havoc-cw-snapshot",
     version: 1,
     build: BUILD_ID,
     capturedAt: new Date().toISOString(),

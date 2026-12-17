@@ -12,7 +12,7 @@ export default {
   "games.cleanup.uncertainNote":
     "تعذّر على HAVOC CINE تأكيد النتيجة. افحص المجلد الأصلي وسلة المحذوفات قبل المتابعة.",
   "games.cleanup.recoveryNote":
-    "قد تكون بعض الأجزاء في مجلد الحفظ المؤقت في Harbor. تابع التنظيف أو استعد الملفات دون استبدال الملفات الموجودة.",
+    "قد تكون بعض الأجزاء في مجلد الحفظ المؤقت في Havoc Cine. تابع التنظيف أو استعد الملفات دون استبدال الملفات الموجودة.",
   "games.cleanup.working": "جارٍ فحص ملفات الأرشيف",
   "games.cleanup.restore": "استعادة الملفات المحفوظة",
   "games.cleanup.resume": "متابعة التنظيف",
@@ -114,7 +114,7 @@ export default {
   "games.archive.archive_read": "تعذرت قراءة الأرشيف. تحقق من أن الملف ما زال متاحًا وأعد المحاولة.",
   "games.archive.archive_links":
     "يحتوي هذا الأرشيف على روابط أو ملفات خاصة. اتبع تعليمات تثبيت المشروع بدلًا من ذلك.",
-  "games.archive.archive_limit": "يتجاوز هذا الأرشيف حدود الاستخراج الحالية في Harbor.",
+  "games.archive.archive_limit": "يتجاوز هذا الأرشيف حدود الاستخراج الحالية في Havoc Cine.",
   "games.archive.archive_changed": "تغيّر الأرشيف بعد مراجعته. راجعه مجددًا قبل الاستخراج.",
   "games.archive.archive_path":
     "يحتوي الأرشيف على مسار لا يستطيع HAVOC CINE استخراجه بأمان. لم تُستبدل أي ملفات لعبة.",
@@ -174,7 +174,7 @@ export default {
   "games.archive.continueSetup": "إعداد اللعبة",
   "games.archive.dismissRecord": "إزالة السجل · الاحتفاظ بالملفات",
   "games.archive.archive_multipart":
-    "صيغة الأرشيف المقسّم هذه غير مدعومة بعد. فك ضغطه بتطبيق أرشيف، ثم افتح المجلد الناتج في Harbor.",
+    "صيغة الأرشيف المقسّم هذه غير مدعومة بعد. فك ضغطه بتطبيق أرشيف، ثم افتح المجلد الناتج في Havoc Cine.",
   "games.archive.partsCount": "{count} أجزاء للأرشيف",
   "games.archive.partsNote": "احتفظ بجميع الأجزاء في المجلد نفسه. يفك HAVOC CINE ضغطها معًا.",
   "games.archive.partsMore": "عرض المزيد من الأجزاء",

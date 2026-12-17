@@ -558,7 +558,7 @@ mod integration_tests {
         let engine = PathBuf::from(std::env::var("POKEMON_ENGINE").expect("set POKEMON_ENGINE"));
         let fixture = PathBuf::from(std::env::var("POKEMON_FIXTURE").expect("set POKEMON_FIXTURE"));
         let temp = tokio::fs::canonicalize(std::env::temp_dir()).await.unwrap();
-        let root = temp.join(format!("harbor-pokemon-test-{}", uuid::Uuid::new_v4()));
+        let root = temp.join(format!("havoc-pokemon-test-{}", uuid::Uuid::new_v4()));
         for folder in ["bank", "backups", "trash", "drafts"] {
             tokio::fs::create_dir_all(root.join(folder)).await.unwrap();
         }
@@ -579,7 +579,7 @@ mod integration_tests {
             .unwrap();
         let id = opened["session"].as_str().unwrap();
         let edited =
-            call(json!({"op":"edit","session":id,"box":0,"slot":0,"edit":{"nickname":"Harbor"}}))
+            call(json!({"op":"edit","session":id,"box":0,"slot":0,"edit":{"nickname":"Havoc Cine"}}))
                 .await
                 .unwrap();
         assert_eq!(edited["changes"].as_array().unwrap().len(), 1);
@@ -681,7 +681,7 @@ mod integration_tests {
             .file_name()
             .unwrap()
             .to_string_lossy()
-            .starts_with("harbor-pokemon-test-"));
+            .starts_with("havoc-pokemon-test-"));
         tokio::fs::remove_dir_all(resolved).await.unwrap();
     }
 }

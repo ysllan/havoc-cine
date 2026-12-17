@@ -34,11 +34,11 @@ function errMsg(t: Translator, e: unknown): string {
 }
 
 export function AddToSimklButton({
-  harborId,
+  havocId,
   title,
   type,
 }: {
-  harborId: string;
+  havocId: string;
   title: string;
   type: "movie" | "series";
 }) {
@@ -62,7 +62,7 @@ export function AddToSimklButton({
     let cancelled = false;
     setReady(false);
     void (async () => {
-      const tgt = await resolveSimklTarget(harborId, type);
+      const tgt = await resolveSimklTarget(havocId, type);
       if (cancelled) return;
       if (!tgt) {
         setTarget(null);
@@ -78,7 +78,7 @@ export function AddToSimklButton({
       try {
         const map = await loadSimklStatusMap();
         if (cancelled) return;
-        setStatus(statusForId(map, harborId) ?? (malKey ? statusForId(map, malKey) : null));
+        setStatus(statusForId(map, havocId) ?? (malKey ? statusForId(map, malKey) : null));
         setReady(true);
       } catch {
         if (!cancelled) setReady(true);
@@ -87,7 +87,7 @@ export function AddToSimklButton({
     return () => {
       cancelled = true;
     };
-  }, [harborId, isConnected, type, trackerStatusVersion]);
+  }, [havocId, isConnected, type, trackerStatusVersion]);
 
   if (!isConnected || !target || !ready) return null;
 
@@ -200,7 +200,7 @@ export function AddToSimklButton({
                       {t("Your rating")}
                     </div>
                     <SimklRatingPicker
-                      harborId={harborId}
+                      havocId={havocId}
                       type={type}
                       simklConnected={isConnected}
                     />

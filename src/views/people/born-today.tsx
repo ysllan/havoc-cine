@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useT } from "@/lib/i18n";
-import { fetchFeaturedPeople, type FeaturedPerson, type RankManifest } from "@/lib/harbor-rank";
+import { fetchFeaturedPeople, type FeaturedPerson, type RankManifest } from "@/lib/havoc-rank";
 
 const MAX_NAMES = 4;
 

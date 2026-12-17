@@ -17,7 +17,7 @@ export default {
     "Zachowaj zainstalowane pliki. HAVOC CINE sprawdza pakiet autora i zapisuje poprzednią wersję przed przyszłą aktualizacją lub usunięciem.",
   "games.wow.manager.keepVersion": "Zachowaj zainstalowaną wersję {version}",
   "games.wow.manager.keep": "Zachowaj",
-  "games.wow.manager.importSuccess": "Ten dodatek jest teraz zarządzany przez Harbor.",
+  "games.wow.manager.importSuccess": "Ten dodatek jest teraz zarządzany przez Havoc Cine.",
 
   "games.wow.manager.browse": "Znajdź dodatki",
   "games.wow.manager.managed": "Zarządzane przez HAVOC CINE",
@@ -25,7 +25,7 @@ export default {
   "games.wow.manager.catalogNote":
     "Przeglądaj WoWInterface. Zgodność z zainstalowanym WoW jest sprawdzana przed wprowadzeniem zmian.",
   "games.wow.manager.managedNote":
-    "Tutaj zmienisz tylko dodatki zainstalowane przez Harbor. Pozostałe są nadal na liście zainstalowanych.",
+    "Tutaj zmienisz tylko dodatki zainstalowane przez Havoc Cine. Pozostałe są nadal na liście zainstalowanych.",
   "games.wow.manager.category": "Kategoria",
   "games.wow.manager.allCategories": "Wszystkie kategorie",
   "games.wow.manager.popular": "Pobrania miesięczne",
@@ -38,7 +38,7 @@ export default {
   "games.wow.manager.categoriesError":
     "Kategorie są niedostępne. Nadal możesz wyszukiwać wszystkie dodatki.",
   "games.wow.manager.partial": "Brakuje części danych dostawcy. Wyniki mogą być niepełne.",
-  "games.wow.manager.emptyManaged": "Brak dodatków zarządzanych przez Harbor.",
+  "games.wow.manager.emptyManaged": "Brak dodatków zarządzanych przez Havoc Cine.",
   "games.wow.manager.emptyBackups": "Nie zapisano wcześniejszych wersji.",
   "games.wow.manager.reviewNote":
     "Najpierw sprawdź pakiet i zmiany folderów. Zamknij WoW przed sprawdzeniem lub zastosowaniem zmian.",
@@ -60,7 +60,7 @@ export default {
   "games.wow.manager.errorCompatibility":
     "Pakiet nie pasuje do zainstalowanej edycji lub wersji WoW.",
   "games.wow.manager.errorUnmanaged":
-    "Te foldery zainstalowano poza Harbor. Nie można ich tutaj nadpisać.",
+    "Te foldery zainstalowano poza Havoc Cine. Nie można ich tutaj nadpisać.",
   "games.wow.manager.errorChanged": "Pliki się zmieniły lub wymagają uwagi. Przeskanuj ponownie.",
   "games.wow.manager.errorDependency":
     "Brakuje wymaganych zależności lub inny dodatek potrzebuje tych plików.",

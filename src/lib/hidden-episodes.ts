@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { persistCritical } from "@/lib/storage-recovery";
 
-const KEY = "harbor.hiddenepisodes.v1";
+const KEY = "havoc.hiddenepisodes.v1";
 
 const subs = new Set<() => void>();
 let version = 0;

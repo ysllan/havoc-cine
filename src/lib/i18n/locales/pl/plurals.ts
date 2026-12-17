@@ -1,16 +1,16 @@
 // Polish uses singular (#one), paucal (#few), and the bare many form.
 const plurals: Record<string, string> = {
-  "Add {n} titles from your Harbor watchlist to Trakt? Trakt skips any it already has.":
+  "Add {n} titles from your Havoc Cine watchlist to Trakt? Trakt skips any it already has.":
     "Dodać {n} tytułów z listy do obejrzenia HAVOC CINE do Trakt? Trakt pominie tytuły, które już ma.",
-  "Add {n} titles from your Harbor watchlist to Trakt? Trakt skips any it already has.#one":
+  "Add {n} titles from your Havoc Cine watchlist to Trakt? Trakt skips any it already has.#one":
     "Dodać {n} tytuł z listy do obejrzenia HAVOC CINE do Trakt? Trakt pominie tytuł, który już ma.",
-  "Add {n} titles from your Harbor watchlist to Trakt? Trakt skips any it already has.#few":
+  "Add {n} titles from your Havoc Cine watchlist to Trakt? Trakt skips any it already has.#few":
     "Dodać {n} tytuły z listy do obejrzenia HAVOC CINE do Trakt? Trakt pominie tytuły, które już ma.",
-  "Add {n} titles from your Trakt watchlist to Harbor?":
+  "Add {n} titles from your Trakt watchlist to Havoc Cine?":
     "Dodać {n} tytułów z listy do obejrzenia Trakt do HAVOC CINE?",
-  "Add {n} titles from your Trakt watchlist to Harbor?#one":
+  "Add {n} titles from your Trakt watchlist to Havoc Cine?#one":
     "Dodać {n} tytuł z listy do obejrzenia Trakt do HAVOC CINE?",
-  "Add {n} titles from your Trakt watchlist to Harbor?#few":
+  "Add {n} titles from your Trakt watchlist to Havoc Cine?#few":
     "Dodać {n} tytuły z listy do obejrzenia Trakt do HAVOC CINE?",
   "After {n} episodes": "Po {n} odcinkach",
   "After {n} episodes#one": "Gdy minie {n} odcinek",
@@ -72,12 +72,12 @@ const plurals: Record<string, string> = {
   "Rising · +{n} stars in 24h": "Rosnące · +{n} gwiazdek w ciągu 24 godz.",
   "Rising · +{n} stars in 24h#one": "Rosnące · +{n} gwiazdka w ciągu 24 godz.",
   "Rising · +{n} stars in 24h#few": "Rosnące · +{n} gwiazdki w ciągu 24 godz.",
-  "Saved harbor-anime-diagnostics.txt ({n} entries). Send us that file.":
-    "Zapisano harbor-anime-diagnostics.txt ({n} wpisów). Prześlij nam ten plik.",
-  "Saved harbor-anime-diagnostics.txt ({n} entries). Send us that file.#one":
-    "Zapisano harbor-anime-diagnostics.txt ({n} wpis). Prześlij nam ten plik.",
-  "Saved harbor-anime-diagnostics.txt ({n} entries). Send us that file.#few":
-    "Zapisano harbor-anime-diagnostics.txt ({n} wpisy). Prześlij nam ten plik.",
+  "Saved havoc-anime-diagnostics.txt ({n} entries). Send us that file.":
+    "Zapisano havoc-anime-diagnostics.txt ({n} wpisów). Prześlij nam ten plik.",
+  "Saved havoc-anime-diagnostics.txt ({n} entries). Send us that file.#one":
+    "Zapisano havoc-anime-diagnostics.txt ({n} wpis). Prześlij nam ten plik.",
+  "Saved havoc-anime-diagnostics.txt ({n} entries). Send us that file.#few":
+    "Zapisano havoc-anime-diagnostics.txt ({n} wpisy). Prześlij nam ten plik.",
   "Saved {n} entries to {path}. Send us that file.":
     "Zapisano {n} wpisów w lokalizacji {path}. Prześlij nam ten plik.",
   "Saved {n} entries to {path}. Send us that file.#one":
@@ -296,11 +296,11 @@ const plurals: Record<string, string> = {
     "{n} tytuły wymagają przeglądu - pomóż nam je zidentyfikować.",
   "{n} titles together#one": "Łącznie {n} tytuł",
   "{n} titles together#few": "Łącznie {n} tytuły",
-  "{n} tracker request blocked this session. Harbor itself sends zero telemetry.":
+  "{n} tracker request blocked this session. Havoc Cine itself sends zero telemetry.":
     "W tej sesji zablokowano {n} żądań modułu śledzącego. Sam HAVOC CINE nie wysyła żadnych danych telemetrycznych.",
-  "{n} tracker request blocked this session. Harbor itself sends zero telemetry.#one":
+  "{n} tracker request blocked this session. Havoc Cine itself sends zero telemetry.#one":
     "W tej sesji zablokowano {n} żądanie modułu śledzącego. Sam HAVOC CINE nie wysyła żadnych danych telemetrycznych.",
-  "{n} tracker request blocked this session. Harbor itself sends zero telemetry.#few":
+  "{n} tracker request blocked this session. Havoc Cine itself sends zero telemetry.#few":
     "W tej sesji zablokowano {n} żądania modułu śledzącego. Sam HAVOC CINE nie wysyła żadnych danych telemetrycznych.",
   "{n} votes": "{n} głosów",
   "{n} votes#one": "{n} głos",

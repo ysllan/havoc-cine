@@ -1,29 +1,29 @@
 import { Check, Laptop, Monitor, Smartphone, Tv } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useT } from "@/lib/i18n";
-import { usePairedHarbors } from "@/lib/lan-trust";
+import { usePairedHavocCines } from "@/lib/lan-trust";
 import {
   themeSwatch,
-  type HarborDeviceState,
-  type HarborInstance,
-  type HarborTrust,
+  type HavocDeviceState,
+  type HavocInstance,
+  type HavocTrust,
 } from "./play-on-lan";
 
 export function usePairedIds(): ReadonlySet<string> {
-  const rows = usePairedHarbors();
+  const rows = usePairedHavocCines();
   return useMemo(() => new Set(rows.map((row) => row.peerId)), [rows]);
 }
 
-export function lanTrustOf(peerId: string, paired: ReadonlySet<string>): HarborTrust {
+export function lanTrustOf(peerId: string, paired: ReadonlySet<string>): HavocTrust {
   return paired.has(peerId) ? "paired" : "pairable";
 }
 
 const LEAVE_MS = 260;
 const STAGGER_MS = 65;
 
-export type RosterEntry = { instance: HarborInstance; leaving: boolean; stagger: number };
+export type RosterEntry = { instance: HavocInstance; leaving: boolean; stagger: number };
 
-function reconcile(prev: RosterEntry[], peers: HarborInstance[], settled: boolean): RosterEntry[] {
+function reconcile(prev: RosterEntry[], peers: HavocInstance[], settled: boolean): RosterEntry[] {
   const live = new Map(peers.map((p) => [p.id, p]));
   const kept = new Set<string>();
   const out: RosterEntry[] = [];
@@ -61,7 +61,7 @@ function sameRoster(a: RosterEntry[], b: RosterEntry[]): boolean {
   });
 }
 
-export function useDeviceRoster(peers: HarborInstance[], settled: boolean): RosterEntry[] {
+export function useDeviceRoster(peers: HavocInstance[], settled: boolean): RosterEntry[] {
   const [entries, setEntries] = useState<RosterEntry[]>([]);
 
   useEffect(() => {
@@ -156,7 +156,7 @@ function ThemeTile({
   );
 }
 
-const DOT: Record<HarborDeviceState, string> = {
+const DOT: Record<HavocDeviceState, string> = {
   self: "bg-accent",
   paired: "bg-success",
   ready: "bg-success",
@@ -194,12 +194,12 @@ export type CardStatus =
   | { kind: "done"; text: string }
   | { kind: "failed"; text: string };
 
-export type HarborDeviceCardProps = {
+export type HavocDeviceCardProps = {
   name: string;
   platform: string;
   detail: string;
   theme?: string | null;
-  state: HarborDeviceState;
+  state: HavocDeviceState;
   note?: string;
   status?: CardStatus;
   stagger?: number;
@@ -224,7 +224,7 @@ function useEntered(delayMs: number): boolean {
   return entered;
 }
 
-export function HarborDeviceCard({
+export function HavocDeviceCard({
   name,
   platform,
   detail,
@@ -237,12 +237,12 @@ export function HarborDeviceCard({
   onActivate,
   activateLabel,
   actions,
-}: HarborDeviceCardProps) {
+}: HavocDeviceCardProps) {
   const t = useT();
   const entered = useEntered(leaving ? 0 : Math.min(stagger, 5) * STAGGER_MS);
   const open = entered && !leaving;
 
-  const pill: Record<HarborDeviceState, string> = {
+  const pill: Record<HavocDeviceState, string> = {
     self: t("This device"),
     paired: t("Paired"),
     ready: t("Ready"),
@@ -252,10 +252,10 @@ export function HarborDeviceCard({
     unreachable: t("Unreachable"),
   };
 
-  const reason: Partial<Record<HarborDeviceState, string>> = {
-    pairable: t("Pair once from here and this Harbor will take commands."),
-    "remote-off": t("Remote control is off on that Harbor, so it cannot be driven from here."),
-    unreachable: t("That Harbor is on the network but is not answering, so it cannot be driven."),
+  const reason: Partial<Record<HavocDeviceState, string>> = {
+    pairable: t("Pair once from here and this Havoc Cine will take commands."),
+    "remote-off": t("Remote control is off on that Havoc Cine, so it cannot be driven from here."),
+    unreachable: t("That Havoc Cine is on the network but is not answering, so it cannot be driven."),
   };
 
   const blocked = state === "remote-off" || state === "unreachable";

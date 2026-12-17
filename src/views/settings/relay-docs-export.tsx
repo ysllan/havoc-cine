@@ -56,7 +56,7 @@ export function DownloadMenu({
     close(true);
     const root = docsRef.current;
     if (!root) return;
-    const documentTitle = t("Harbor Relay Documentation");
+    const documentTitle = t("Havoc Cine Relay Documentation");
     if (kind === "pdf") {
       printDocs(root, documentTitle);
       return;
@@ -68,10 +68,10 @@ export function DownloadMenu({
     setBusy(true);
     try {
       const { path } = await saveTextFileWithPath(
-        isTxt ? "harbor-relay-docs.txt" : "harbor-relay-docs.json",
+        isTxt ? "havoc-relay-docs.txt" : "havoc-relay-docs.json",
         content,
         [isTxt ? "txt" : "json"],
-        t("Harbor Relay docs"),
+        t("Havoc Cine Relay docs"),
       );
       if (path) onSaved(path);
     } finally {
@@ -105,7 +105,7 @@ export function DownloadMenu({
           ref={enterMenu}
           role="menu"
           onKeyDown={onMenuKeyDown}
-          className="flex flex-col gap-0.5 overflow-hidden rounded-md bg-raised p-1 harbor-float animate-in fade-in slide-in-from-top-1 duration-150"
+          className="flex flex-col gap-0.5 overflow-hidden rounded-md bg-raised p-1 havoc-float animate-in fade-in slide-in-from-top-1 duration-150"
         >
           <DownloadOption label={t("Plain text (.txt)")} onClick={() => void exportAs("txt")} />
           <DownloadOption label={t("JSON (.json)")} onClick={() => void exportAs("json")} />
@@ -157,7 +157,7 @@ export function SavePill({ path, onDismiss }: { path: string; onDismiss: () => v
   const dir = path.slice(0, Math.max(0, path.length - name.length)).replace(/[\\/]+$/, "");
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-6 z-[120] flex justify-center px-4">
-      <div className="pointer-events-auto flex max-w-[min(560px,90vw)] items-center gap-3 rounded-md bg-elevated p-2 ps-3 harbor-float animate-in fade-in slide-in-from-bottom-2 duration-200">
+      <div className="pointer-events-auto flex max-w-[min(560px,90vw)] items-center gap-3 rounded-md bg-elevated p-2 ps-3 havoc-float animate-in fade-in slide-in-from-bottom-2 duration-200">
         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-success/15 text-success">
           <Check size={16} strokeWidth={2.8} />
         </span>

@@ -109,7 +109,7 @@ export function useSubtitleChoices(src: PlayerSrc) {
               resolution: src.streamRef?.resolution ?? null,
             },
             extra: {
-              userAgent: "Harbor",
+              userAgent: "Havoc Cine",
               netAllowed: true,
               subdlApiKey: settings.subdlApiKey || null,
               subsourceApiKey: settings.subsourceApiKey || null,

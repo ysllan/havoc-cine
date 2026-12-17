@@ -64,7 +64,7 @@ test("completed requests remove listeners; no-profile requests stay anonymous an
   assert.equal(calls[0].args.profile, null);
   assert.equal(calls[0].args.maxBytes, 100);
   assert.equal(await response!.text(), '{"name":"日本語"}');
-  assert.equal(response!.headers.get("x-harbor-final-url"), document.url);
+  assert.equal(response!.headers.get("x-havoc-final-url"), document.url);
   c.abort();
   assert.equal(calls.length, 1);
 });

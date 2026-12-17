@@ -117,7 +117,7 @@ async fn download_inner(root: &Path, input: String) -> Result<DownloadReview> {
         let result=super::source_public_files::prepare(super::source_public_files::Request {url:input,file}).await.map_err(|_|"patch_download_failed")?;
         target=url(&result.url)?;
     }
-    let client=reqwest::Client::builder().timeout(Duration::from_secs(90)).redirect(Policy::none()).user_agent("Harbor/0.9 (ROM patch download)").build().map_err(|_|"patch_download_failed")?;
+    let client=reqwest::Client::builder().timeout(Duration::from_secs(90)).redirect(Policy::none()).user_agent("Havoc Cine/0.9 (ROM patch download)").build().map_err(|_|"patch_download_failed")?;
     for _ in 0..6 {
         crate::http_fetch::validate_target(&target,false).await.map_err(|_|"patch_download_url")?;
         let mut response=client.get(target.clone()).send().await.map_err(|_|"patch_download_failed")?;
@@ -143,7 +143,7 @@ mod tests {
     #[test] fn resolves_creator_links(){let result=links(&url("https://example.com/hack/").unwrap(),br#"<a href="../files/new.zip">New <b>version</b></a><a href="https://bad/a.exe">Bad</a><a href="../files/new.zip">Duplicate</a>"#);assert_eq!(result.links.len(),1);assert_eq!(result.links[0].name,"New version");assert_eq!(result.links[0].url,"https://example.com/files/new.zip");}
     #[test] fn zip_keeps_only_verified_patch_data_and_bounded_notes(){
         use std::io::Write;
-        let root=std::env::temp_dir().join(format!("harbor-patch-download-{}",uuid::Uuid::new_v4()));
+        let root=std::env::temp_dir().join(format!("havoc-patch-download-{}",uuid::Uuid::new_v4()));
         let mut archive=zip::ZipWriter::new(Cursor::new(vec![]));
         for (name,data) in [("../../patch.ips",b"PATCH\0\0\x01\0\x02XYEOF".as_slice()),("setup.exe",b"MZ"),("readme.txt",b"Use the required original game")]{archive.start_file(name,zip::write::SimpleFileOptions::default()).unwrap();archive.write_all(data).unwrap();}
         let bytes=archive.finish().unwrap().into_inner();
@@ -157,7 +157,7 @@ mod tests {
     }
     #[test] fn archive_without_patches_is_not_an_installable_hack(){
         use std::io::Write;
-        let root=std::env::temp_dir().join(format!("harbor-patch-download-{}",uuid::Uuid::new_v4()));
+        let root=std::env::temp_dir().join(format!("havoc-patch-download-{}",uuid::Uuid::new_v4()));
         let mut archive=zip::ZipWriter::new(Cursor::new(vec![]));archive.start_file("game.gba",zip::write::SimpleFileOptions::default()).unwrap();archive.write_all(b"game data").unwrap();
         assert!(matches!(inspect(&root,"game.zip",&archive.finish().unwrap().into_inner()),Err("patch_download_empty")));
         fs::remove_dir_all(root).unwrap();

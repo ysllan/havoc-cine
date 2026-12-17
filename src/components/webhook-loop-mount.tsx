@@ -4,7 +4,7 @@ import { useSettings } from "@/lib/settings";
 
 const TICK_INTERVAL_MS = 30 * 60 * 1000;
 const INITIAL_DELAY_MS = 90 * 1000;
-const STATUS_KEY = "harbor.webhook.lastTick";
+const STATUS_KEY = "havoc.webhook.lastTick";
 
 export function WebhookLoopMount() {
   const { settings } = useSettings();

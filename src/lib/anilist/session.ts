@@ -2,7 +2,7 @@ import { activeProfileId, activeProfileIsPrimary } from "@/lib/active-profile-id
 import { getSecret, setSecret, subscribeSecretsReady } from "@/lib/secret-store";
 import type { AnilistSession } from "./types";
 
-const BASE_KEY = "harbor.anilist.session.v1";
+const BASE_KEY = "havoc.anilist.session.v1";
 
 function keyFor(): string {
   return `${BASE_KEY}.${activeProfileId()}`;

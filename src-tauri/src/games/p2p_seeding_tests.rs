@@ -18,8 +18,8 @@ async fn cleanup_review_tracks_actual_seed_start_and_explicit_stop(){
 }
 
 fn root() -> PathBuf {
-    let base = std::env::var_os("HARBOR_GAME_TEST_ROOT").map(PathBuf::from).unwrap_or_else(std::env::temp_dir);
-    let path = base.join(format!("harbor-seeding-{}", uuid::Uuid::new_v4())); fs::create_dir_all(&path).unwrap(); path
+    let base = std::env::var_os("HAVOC_GAME_TEST_ROOT").map(PathBuf::from).unwrap_or_else(std::env::temp_dir);
+    let path = base.join(format!("havoc-seeding-{}", uuid::Uuid::new_v4())); fs::create_dir_all(&path).unwrap(); path
 }
 fn policy() -> SeedPolicy { SeedPolicy { ratio_milli: 1000, seconds: 60, upload_bps: 64*1024 } }
 async fn completed() -> (PathBuf, Arc<Torrents>, TorrentRecord, Vec<u8>, Vec<u8>) {
@@ -98,7 +98,7 @@ async fn time_stop_pause_resume_and_restart_preserve_consent_and_counters() {
     assert_eq!(manager.list("one").unwrap()[0].sharing.as_ref().unwrap().status,SeedStatus::Stopped);
     manager.action("one".into(),row.id.clone(),"resume".into()).await.unwrap();
     manager.action("one".into(),row.id.clone(),"pause".into()).await.unwrap();
-    // Persist an interrupted active checkpoint; opening Harbor never resumes sharing.
+    // Persist an interrupted active checkpoint; opening Havoc Cine never resumes sharing.
     manager.update_seed(&row.id,true,|r|r.sharing.as_mut().unwrap().status=SeedStatus::Seeding).unwrap();
     let reloaded=Torrents::new(root.join("state"),Arc::new(|_|{})).unwrap();
     assert!(reloaded.jobs.lock().unwrap().is_empty());

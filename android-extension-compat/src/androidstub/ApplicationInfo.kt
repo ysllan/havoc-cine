@@ -1,6 +1,6 @@
 package android.content.pm
 
-import harbor.compat.host.PlatformHost
+import havoc.compat.host.PlatformHost
 
 class ApplicationInfo {
 

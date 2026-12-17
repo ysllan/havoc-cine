@@ -59,7 +59,7 @@ export type SecondaryProfilePrivileges = {
   canAddProfiles: boolean;
   canManageStartup: boolean;
   canViewAccountProvider: boolean;
-  canViewHarborAccount: boolean;
+  canViewHavocAccount: boolean;
   canViewProviderAccount: boolean;
   canSignOutRoot: boolean;
 };
@@ -229,8 +229,8 @@ export type Settings = {
   playerTitleSeriesFirst: boolean;
   playerTitleLogo: boolean;
   uiScale: number;
-  harborCursor: boolean;
-  harborCursorScale: number;
+  havocCursor: boolean;
+  havocCursorScale: number;
   serveWebUi: boolean;
   remoteControlEnabled: boolean;
   controllerSupportEnabled: boolean;
@@ -309,8 +309,8 @@ export type Settings = {
   tvdbOrderPanel: boolean;
   tvdbSeasonExplorer: boolean;
   tvdbPin: string;
-  harborAvatar: string | null;
-  harborColor: string;
+  havocAvatar: string | null;
+  havocColor: string;
   anilistAutoSync: boolean;
   malAutoSync: boolean;
   anilistCountRewatches: boolean;
@@ -361,7 +361,7 @@ export type Settings = {
   playerExternalMpvPath: string;
   /** Extra command line options for mpv. */
   playerExternalMpvArgs: string;
-  /** resize shrinks the Harbor window; native floats the video in its own window. */
+  /** resize shrinks the Havoc Cine window; native floats the video in its own window. */
   pipBehavior: "resize" | "native";
   playerShellId: string;
   playerChromeTheme: "auto" | "default" | "stremio";
@@ -427,7 +427,7 @@ export type Settings = {
   playerAnime4kFolder: string;
   playerAnime4kOverride: string;
   playerShaders: Record<string, { enabled: boolean; variant?: string; dir?: string }>;
-  /** Harbor picks the shader chain per video; the manual Anime4K and shader choices rest. */
+  /** Havoc Cine picks the shader chain per video; the manual Anime4K and shader choices rest. */
   playerSmartPicture: boolean;
   playerSmartLook: "faithful" | "stylized";
   playerSmartStrength: "light" | "balanced" | "max";
@@ -710,7 +710,7 @@ export type Settings = {
   musicSeekThumb: boolean;
   musicSeekThumbHover: boolean;
   musicSpeedPresets: MusicSpeedPreset[];
-  homeMode: "harbor" | "classic";
+  homeMode: "havoc" | "classic";
   classicCatalogSource: "all" | "stremio" | "nuvio";
   nuvioAddonMode: "separate" | "combined";
   homeShowAllAddonRows: boolean;
@@ -830,7 +830,7 @@ export type Settings = {
   /** Read it through readModernSort: the stored value is not checked. */
   pickerModernSort: ModernSort | null;
   pickerModernBackdrop: boolean;
-  streamSort: "harbor" | "addon";
+  streamSort: "havoc" | "addon";
   sourceSort: SourceSort;
   streamPriority: StreamPriorityEntry[];
   fullStreamDescription: boolean;
@@ -911,7 +911,7 @@ export type Settings = {
   downloadCreateFolders: boolean;
   ebookDownloadDir: string;
   ebookDownloadCreateFolders: boolean;
-  /** Player capture folders; empty means Pictures/Harbor. */
+  /** Player capture folders; empty means Pictures/Havoc Cine. */
   screenshotDir: string;
   gifDir: string;
   clipDir: string;

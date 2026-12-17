@@ -112,7 +112,7 @@ pub(super) fn ensure_started() {
     let token = Arc::clone(&cancel);
     manager.retry_at = Instant::now() + Duration::from_secs(2);
     if let Ok(task) = thread::Builder::new()
-        .name("harbor-soloist-meter".into())
+        .name("havoc-soloist-meter".into())
         .spawn(move || {
             if let Err(reason) = run(pid, &token, &source, &error) {
                 if !token.load(Ordering::Acquire) {
@@ -134,7 +134,7 @@ fn run(
     meter: &Mutex<Signal>,
     last_error: &Mutex<Option<String>>,
 ) -> Result<(), String> {
-    // wasapi already ships with Harbor and implements the Windows activation
+    // wasapi already ships with Havoc Cine and implements the Windows activation
     // callback, PROCESS_LOOPBACK BLOB and WAVEFORMATEXTENSIBLE correctly.
     wasapi::initialize_mta()
         .ok()

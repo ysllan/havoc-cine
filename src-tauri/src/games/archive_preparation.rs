@@ -68,7 +68,7 @@ impl Archives {
     pub(super) fn launch(self: &Arc<Self>,job:ArchiveJob,work:archives::Work,token:Option<String>,parent:String,name:String)->Result<ArchiveJob> {
         (self.emit)(job.clone());
         let manager=self.clone();let thread_job=job.clone();
-        let started=std::thread::Builder::new().name("harbor-extract".into()).spawn(move|| {
+        let started=std::thread::Builder::new().name("havoc-extract".into()).spawn(move|| {
             let id=thread_job.id.clone();let profile=thread_job.profile.clone();
             let persisted=Mutex::new(Instant::now());let fault=std::sync::atomic::AtomicBool::new(false);
             let progress=|progress| {

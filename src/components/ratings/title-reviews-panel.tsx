@@ -169,7 +169,7 @@ export function TitleReviewsPanel({
                   <span className="font-semibold text-ink-muted">
                     {tab === "friends"
                       ? t("Friends average score")
-                      : t("Harbor users average score")}
+                      : t("Havoc Cine users average score")}
                     {" · "}
                     {average}/10
                   </span>
@@ -213,7 +213,7 @@ export function TitleReviewsPanel({
         <WithReviewButton pressed={withReview} onToggle={() => setWithReview((v) => !v)} />
       </div>
 
-      <div className="harbor-scroll min-h-[220px] flex-1 overflow-y-auto p-4">
+      <div className="havoc-scroll min-h-[220px] flex-1 overflow-y-auto p-4">
         {(active.state === "loading" || active.state === "idle") && (
           <div className="space-y-3" aria-busy="true">
             {[0, 1, 2].map((i) => (

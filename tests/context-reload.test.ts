@@ -80,7 +80,7 @@ test("root Refresh and the original File menu reload the same window without nav
     "react-dom": ReactDOM,
     "lucide-react": icons,
     "@/components/ui-icon": { UiIcon: empty },
-    "@/components/icons/harbor-mark": { HarborMark: empty },
+    "@/components/icons/havoc-mark": { HavocMark: empty },
     "@/components/parental-pin-modal": { ParentalPinModal: empty },
     "@/lib/i18n": { useT: () => identity },
     "@/lib/settings": { useSettings: () => ({ settings, update: empty }) },
@@ -123,7 +123,7 @@ test("root Refresh and the original File menu reload the same window without nav
     "@/lib/window": { close: empty, openUrl: empty },
     "@/lib/fullscreen-state": { toggleWindowFullscreen: empty },
     "@/lib/updater/use-update": { checkForUpdate: empty },
-    "@/lib/config/endpoints": { HARBOR_BUGS_BASE: "https://fixture.invalid" },
+    "@/lib/config/endpoints": { HAVOC_BUGS_BASE: "https://fixture.invalid" },
   };
   const page = load("src/chrome/context-page-navigation.tsx", dependencies);
   const { HybridMenuBar } = load("src/chrome/hybrid-menu-bar.tsx", dependencies);
@@ -215,7 +215,7 @@ test("person and eBook page sharing follows the captured page and preserves navi
     "@/components/lists/list-toast": { emitListToast: (value: string) => toasts.push(value) },
     "@/lib/deep-link": {
       shareDeepLink: (type: string, id: string) =>
-        `harbor://detail/${encodeURIComponent(type)}/${encodeURIComponent(id)}`,
+        `havoc://detail/${encodeURIComponent(type)}/${encodeURIComponent(id)}`,
     },
     "@/lib/i18n": { useT: () => (value: string) => value },
     "@/lib/settings": { useSettings: () => ({ settings }) },
@@ -266,7 +266,7 @@ test("person and eBook page sharing follows the captured page and preserves navi
     const personTarget = target;
     const personAction = share().id;
     await executeContextAction(target, personAction);
-    assert.deepEqual(copies, ["harbor://detail/person/12"]);
+    assert.deepEqual(copies, ["havoc://detail/person/12"]);
     view.personId = 34;
     await render();
     await assert.rejects(executeContextAction(personTarget, personAction), /no longer available/);
@@ -275,7 +275,7 @@ test("person and eBook page sharing follows the captured page and preserves navi
     view.ebookId = "book:a/b";
     await render();
     await executeContextAction(target, share().id);
-    assert.equal(copies.at(-1), "harbor://detail/ebook/book%3Aa%2Fb");
+    assert.equal(copies.at(-1), "havoc://detail/ebook/book%3Aa%2Fb");
     assert.deepEqual(toasts, ["Link copied", "Link copied"]);
     copySucceeds = false;
     await assert.rejects(executeContextAction(target, share().id), /Could not copy/);

@@ -78,8 +78,8 @@ test("persisted origins reject network URLs and credential-like suffixes on plug
   for (const base of [
     "https://user:password@addon.example/manifest.json",
     "https://addon.example/manifest.json?token=secret",
-    "harbor-plugin://plugin:example/provider?token=secret",
-    "harbor-plugin://user:password@host/provider",
+    "havoc-plugin://plugin:example/provider?token=secret",
+    "havoc-plugin://user:password@host/provider",
   ]) {
     assert.equal(persistableAddonOrigin({ id: "example", name: "Example", base })?.base, undefined);
   }
@@ -87,9 +87,9 @@ test("persisted origins reject network URLs and credential-like suffixes on plug
     persistableAddonOrigin({
       id: "example",
       name: "Example",
-      base: "harbor-plugin://plugin:example/provider",
+      base: "havoc-plugin://plugin:example/provider",
     })?.base,
-    "harbor-plugin://plugin:example/provider",
+    "havoc-plugin://plugin:example/provider",
   );
 });
 

@@ -14,7 +14,7 @@ import { watchlistAllIds } from "@/lib/watchlist";
 
 type TrendingItem = (RawMovie & { media_type: "movie" }) | (RawSeries & { media_type: "tv" });
 
-const RECENT_KEY = "harbor.surprise.recent.v1";
+const RECENT_KEY = "havoc.surprise.recent.v1";
 const RECENT_TTL_MS = 14 * 24 * 60 * 60 * 1000;
 const RECENT_CAP = 80;
 

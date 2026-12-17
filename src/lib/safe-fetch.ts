@@ -16,17 +16,17 @@ import {
   SUBTITLE_PUBLIC_NETWORK_HEADER,
 } from "./subtitles/provider-url";
 
-const SUBTITLE_CREDENTIAL_HEADER = "x-harbor-subtitle-credential";
+const SUBTITLE_CREDENTIAL_HEADER = "x-havoc-subtitle-credential";
 
 const isTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
 declare global {
   interface Window {
-    __harborFetchCounts?: BridgeCounts;
+    __havocFetchCounts?: BridgeCounts;
   }
 }
 
-type BridgeKind = "direct" | "directFail" | "harborFetch" | "pluginHttp";
+type BridgeKind = "direct" | "directFail" | "havocFetch" | "pluginHttp";
 
 type BridgeCounts = {
   total: Record<BridgeKind, number>;
@@ -34,10 +34,10 @@ type BridgeCounts = {
 };
 
 const bridgeCounts: BridgeCounts = {
-  total: { direct: 0, directFail: 0, harborFetch: 0, pluginHttp: 0 },
+  total: { direct: 0, directFail: 0, havocFetch: 0, pluginHttp: 0 },
   byHost: {},
 };
-if (typeof window !== "undefined") window.__harborFetchCounts = bridgeCounts;
+if (typeof window !== "undefined") window.__havocFetchCounts = bridgeCounts;
 
 function urlOf(input: RequestInfo | URL): string {
   if (typeof input === "string") return input;
@@ -153,7 +153,7 @@ let proxyOriginCache: boolean | null = null;
 function webProxyAvailable(): boolean {
   if (proxyOriginCache !== null) return proxyOriginCache;
   try {
-    proxyOriginCache = /(^|\.)harbor\.site$/i.test(window.location.hostname);
+    proxyOriginCache = /(^|\.)havoc\.site$/i.test(window.location.hostname);
   } catch {
     proxyOriginCache = false;
   }
@@ -173,13 +173,13 @@ function rewriteForWeb(url: string, init?: RequestInit): { url: string; init?: R
     PROXY_HOSTS.has(parsed.hostname) || PROXY_SUFFIXES.some((s) => parsed.hostname.endsWith(s));
   if (!proxiable) return { url, init };
   const localDev = /^(?:localhost|127\.0\.0\.1)$/i.test(window.location.hostname);
-  const isHarborStremio = /(^|\.)harborstremio\.com$/i.test(window.location.hostname);
+  const isHavocStremio = /(^|\.)havocstremio\.com$/i.test(window.location.hostname);
   const isImdbGraphql =
     parsed.hostname === "api.graphql.imdb.com" || parsed.hostname === "graphql.imdb.com";
   const proxyAllowed =
     webProxyAvailable() ||
     (localDev && DEV_PROXY_HOSTS.has(parsed.hostname)) ||
-    (isHarborStremio && isImdbGraphql);
+    (isHavocStremio && isImdbGraphql);
   if (!proxyAllowed) return { url, init };
 
   const proxied = `/api-proxy/${parsed.hostname}${parsed.pathname}${parsed.search}`;
@@ -188,12 +188,12 @@ function rewriteForWeb(url: string, init?: RequestInit): { url: string; init?: R
   const auth = out.get("authorization");
   if (auth && !localDev) {
     out.delete("authorization");
-    out.set("x-harbor-auth", auth);
+    out.set("x-havoc-auth", auth);
   }
   return { url: proxied, init: { ...init, headers: out } };
 }
 
-type HarborFetchResponse = {
+type HavocFetchResponse = {
   status: number;
   ok: boolean;
   body: string;
@@ -202,7 +202,7 @@ type HarborFetchResponse = {
   url?: string;
 };
 
-export const FINAL_URL_HEADER = "x-harbor-final-url";
+export const FINAL_URL_HEADER = "x-havoc-final-url";
 
 export { allowDirectHost };
 
@@ -225,7 +225,7 @@ function base64ToBytes(value: string): Uint8Array {
   return bytes;
 }
 
-async function invokeHarborFetch(
+async function invokeHavocFetch(
   input: string,
   init?: RequestInit,
   responseType?: "base64",
@@ -233,8 +233,8 @@ async function invokeHarborFetch(
   maxResponseBytes?: number,
   allowLocalNetwork = false,
   allowImageChallenge = false,
-): Promise<HarborFetchResponse> {
-  countCrossing("harborFetch", input);
+): Promise<HavocFetchResponse> {
+  countCrossing("havocFetch", input);
   const headers: Record<string, string> = {};
   let credentialHandle: string | undefined;
   let publicNetworkOnly = false;
@@ -280,7 +280,7 @@ async function invokeHarborFetch(
           ? JSON.stringify(init.body)
           : undefined;
   const started = Date.now();
-  const request = invoke<HarborFetchResponse>("harbor_fetch", {
+  const request = invoke<HavocFetchResponse>("havoc_fetch", {
     args: {
       url: input,
       method: init?.method ?? "GET",
@@ -301,17 +301,17 @@ async function invokeHarborFetch(
   });
   return request.then(
     (resp) => {
-      recordBridge("harborFetch", input, Date.now() - started, "ok");
+      recordBridge("havocFetch", input, Date.now() - started, "ok");
       return resp;
     },
     (error: unknown) => {
-      recordBridge("harborFetch", input, Date.now() - started, bridgeOutcome(error));
+      recordBridge("havocFetch", input, Date.now() - started, bridgeOutcome(error));
       throw error;
     },
   );
 }
 
-async function tauriHarborFetch(
+async function tauriHavocFetch(
   input: string,
   init?: RequestInit,
   responseType?: "base64",
@@ -320,7 +320,7 @@ async function tauriHarborFetch(
   allowLocalNetwork = false,
   allowImageChallenge = false,
 ): Promise<Response> {
-  const resp = await invokeHarborFetch(
+  const resp = await invokeHavocFetch(
     input,
     init,
     responseType,
@@ -367,7 +367,7 @@ export function safeFetchBase64(
     noteBlocked();
     return Promise.reject(new TrackerBlockedError(new URL(target).hostname));
   }
-  const raw = invokeHarborFetch(target, init, "base64", timeoutMs, maxResponseBytes).then(
+  const raw = invokeHavocFetch(target, init, "base64", timeoutMs, maxResponseBytes).then(
     (resp) => ({
       status: resp.status,
       ok: resp.ok,
@@ -438,12 +438,12 @@ async function materializeRequest(
   };
 }
 
-const HARBOR_FETCH_DEADLINE_MS = 35000;
+const HAVOC_FETCH_DEADLINE_MS = 35000;
 
 function withDeadline<T>(
   p: Promise<T>,
   signal?: AbortSignal | null,
-  deadlineMs = HARBOR_FETCH_DEADLINE_MS,
+  deadlineMs = HAVOC_FETCH_DEADLINE_MS,
 ): Promise<T> {
   if (signal?.aborted) return Promise.reject(new DOMException("Aborted", "AbortError"));
   return new Promise<T>((resolve, reject) => {
@@ -457,7 +457,7 @@ function withDeadline<T>(
     };
     const timer = setTimeout(
       () =>
-        finish(() => reject(new DOMException("harbor_fetch exceeded deadline", "TimeoutError"))),
+        finish(() => reject(new DOMException("havoc_fetch exceeded deadline", "TimeoutError"))),
       deadlineMs,
     );
     cleanups.push(() => clearTimeout(timer));
@@ -515,7 +515,7 @@ function directAttempt(host: string, input: string, init?: RequestInit): Promise
         throw new DOMException(`direct host ${host} exceeded its attempt budget`, "TimeoutError");
       }
       countCrossing("directFail", input);
-      return tauriHarborFetch(input, init);
+      return tauriHavocFetch(input, init);
     },
   );
 }
@@ -529,12 +529,12 @@ function tauriStringFetch(input: string, init?: RequestInit, timeoutMs = 30000):
     return withDeadline(directAttempt(directHost, input, init), init?.signal, deadlineMs);
   }
   const exec = isIdempotent(init?.method)
-    ? tauriHarborFetch(input, init, undefined, timeoutMs).catch((e: unknown) => {
+    ? tauriHavocFetch(input, init, undefined, timeoutMs).catch((e: unknown) => {
         if (init?.signal?.aborted || isCancellation(e)) throw e;
         if (!shouldFallbackToPluginHttp(e, init)) throw e;
         return pluginHttpFetch(input, init);
       })
-    : tauriHarborFetch(input, init, undefined, timeoutMs);
+    : tauriHavocFetch(input, init, undefined, timeoutMs);
   return withDeadline(exec, init?.signal, deadlineMs);
 }
 
@@ -601,11 +601,11 @@ export function safeFetchLocal(
     const local = isLocalNetworkUrl(target);
     const fetchPart =
       typeof input === "string"
-        ? tauriHarborFetch(input, init, undefined, timeoutMs, undefined, local)
+        ? tauriHavocFetch(input, init, undefined, timeoutMs, undefined, local)
         : input instanceof URL
-          ? tauriHarborFetch(input.href, init, undefined, timeoutMs, undefined, local)
+          ? tauriHavocFetch(input.href, init, undefined, timeoutMs, undefined, local)
           : materializeRequest(input, init).then((request) =>
-              tauriHarborFetch(request.url, request.init, undefined, timeoutMs, undefined, local),
+              tauriHavocFetch(request.url, request.init, undefined, timeoutMs, undefined, local),
             );
     return withDeadline(fetchPart, init?.signal, timeoutMs + 5_000);
   }
@@ -630,7 +630,7 @@ export const safeFetchStream: typeof fetch = (input, init) => {
     if (credentialed && !/^https:/i.test(url)) {
       return Promise.reject(new TypeError("credentialed stream requests must use HTTPS"));
     }
-    // harbor_fetch cannot stream, so credentials ride plugin-http with redirects off and never over plain HTTP.
+    // havoc_fetch cannot stream, so credentials ride plugin-http with redirects off and never over plain HTTP.
     const controller = new AbortController();
     const caller = init?.signal;
     const relay = () => controller.abort();
@@ -696,7 +696,7 @@ export function safeFetchBytes(
     return Promise.reject(new TrackerBlockedError(new URL(target).hostname));
   }
   return withDeadline(
-    tauriHarborFetch(
+    tauriHavocFetch(
       target,
       cleanInit,
       "base64",

@@ -1,6 +1,6 @@
 import { ChevronDown, ExternalLink } from "lucide-react";
 import { useEffect, useId, useRef, type RefObject } from "react";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HavocMark } from "@/components/icons/havoc-mark";
 import {
   dismissExternalLinkMenu,
   hasExternalLinkAlternateDestination,
@@ -19,8 +19,8 @@ export type ExternalLinkSplitButtonProps = {
 };
 
 function ActionIcon({ action }: { action: ExternalLinkDestinationPreference }) {
-  return action === "harbor" ? (
-    <HarborMark className="h-4 w-4 shrink-0" />
+  return action === "havoc" ? (
+    <HavocMark className="h-4 w-4 shrink-0" />
   ) : (
     <ExternalLink size={16} className="shrink-0" />
   );
@@ -68,7 +68,7 @@ export function ExternalLinkSplitButton({
           hasAlternate ? "rounded-s-[12px]" : "rounded-[12px]"
         }`}
       >
-        <span>{main === "harbor" ? t("Continue in Harbor") : t("Continue in browser")}</span>
+        <span>{main === "havoc" ? t("Continue in Havoc Cine") : t("Continue in browser")}</span>
         <ActionIcon action={main} />
       </button>
       {hasAlternate && (
@@ -119,7 +119,7 @@ export function ExternalLinkSplitButton({
           >
             <ActionIcon action={alternate} />
             <span>
-              {alternate === "harbor" ? t("Continue in Harbor") : t("Continue in browser")}
+              {alternate === "havoc" ? t("Continue in Havoc Cine") : t("Continue in browser")}
             </span>
           </button>
         </div>

@@ -90,7 +90,7 @@ export default {
   "games.unified.playtime.most": "Most recorded time",
   "games.unified.playtime.steam": "{time} on Steam",
   "games.unified.playtime.zeroSteam": "No playtime recorded on Steam",
-  "games.unified.playtime.zeroHarbor": "No playtime recorded in HAVOC CINE",
+  "games.unified.playtime.zeroHavoc Cine": "No playtime recorded in HAVOC CINE",
   "games.unified.playtime.unknownHint":
     "Steam account playtime is unavailable, or this source does not report playtime.",
   "games.unified.playtime.note":

@@ -31,7 +31,7 @@ function ProgressShell({
         role="dialog"
         aria-modal="true"
         aria-label={t("Sharing diagnostics")}
-        className="harbor-together-surface w-[min(440px,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-edge shadow-[0_40px_100px_-24px_rgba(0,0,0,0.85)]"
+        className="havoc-together-surface w-[min(440px,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-edge shadow-[0_40px_100px_-24px_rgba(0,0,0,0.85)]"
         style={{ animation: "diag-pop-in 220ms cubic-bezier(0.32,0.72,0.24,1) both" }}
       >
         <DiagnosticsProgress

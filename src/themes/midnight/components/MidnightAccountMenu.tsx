@@ -30,7 +30,7 @@ import { PRESENCE_META } from "@/lib/social/presence";
 import { ProfileAvatar, SubtitleText } from "@/chrome/account-menu/account-menu-parts";
 import { useAccountMenu } from "@/chrome/account-menu/use-account-menu";
 import { getUnreadCount, subscribeUnread } from "@/lib/social/unread-bridge";
-import { HarborAccountDialog } from "@/views/account/harbor-account-dialog";
+import { HavocAccountDialog } from "@/views/account/havoc-account-dialog";
 import { ParentalPinModal } from "@/components/parental-pin-modal";
 import { loadNuvioState } from "@/lib/nuvio/nuvio-client";
 import { signOutNuvio } from "@/lib/nuvio/nuvio-auth";
@@ -106,9 +106,9 @@ export function MidnightAccountMenu({
   } = ctrl;
 
   const kid = !!activeProfile?.kid;
-  const harborAvatar = settings.harborAvatar?.startsWith("/kids/avatars/")
+  const havocAvatar = settings.havocAvatar?.startsWith("/kids/avatars/")
     ? null
-    : settings.harborAvatar;
+    : settings.havocAvatar;
   const name =
     activeProfile?.name ?? user?.fullname ?? user?.email?.split("@")[0] ?? t("profile.fallback");
   const showStatus = !!author && !kid;
@@ -175,7 +175,7 @@ export function MidnightAccountMenu({
         <ProfileAvatar
           profile={activeProfile}
           user={user}
-          fallbackAvatar={harborAvatar}
+          fallbackAvatar={havocAvatar}
           size="md"
         />
       </button>
@@ -221,7 +221,7 @@ export function MidnightAccountMenu({
 
       {/* Reused Auth and PIN modals */}
       {ctrl.authOpen && (
-        <HarborAccountDialog
+        <HavocAccountDialog
           onClose={() => ctrl.setAuthOpen(false)}
           returnFocus={ctrl.authReturnFocus.current}
         />
@@ -247,11 +247,11 @@ export function MidnightAccountMenu({
 }
 
 /**
- * The unread count Harbor keeps in its chrome bridge.
+ * The unread count Havoc Cine keeps in its chrome bridge.
  *
  * The notification bell already polls the feed and publishes the number here, so the theme reads
  * the same figure instead of asking for it a second time: the trigger, the tile, and anywhere else
- * Harbor surfaces the count can never disagree. The bridge answers a new subscriber right away,
+ * Havoc Cine surfaces the count can never disagree. The bridge answers a new subscriber right away,
  * which is what lets a badge show up the moment the menu opens rather than on the next tick.
  */
 function useUnreadCount(): number {
@@ -286,7 +286,7 @@ function MidnightAccountPanel({
   const detailStyle = useDetailStyle();
   const [themeOpen, setThemeOpen] = useState(false);
   const lang: "ar" | "en" = settings.uiLanguage.startsWith("ar") ? "ar" : "en";
-  // The theme cannot reach Harbor's string catalogue, so its own controls carry both labels.
+  // The theme cannot reach Havoc Cine's string catalogue, so its own controls carry both labels.
   const copy =
     lang === "ar"
       ? {
@@ -342,8 +342,8 @@ function MidnightAccountPanel({
     requestSwitch,
     viewMyProfile,
     openNotifications,
-    openHarborAuth,
-    signOutHarbor,
+    openHavocAuth,
+    signOutHavocCine,
     manageOpen,
     setManageOpen,
     setMenuOpen,
@@ -362,13 +362,13 @@ function MidnightAccountPanel({
 
   useEffect(() => {
     const onNuvioChange = () => setNuvioState(loadNuvioState());
-    window.addEventListener("harbor:nuvio-state-changed", onNuvioChange);
-    window.addEventListener("harbor:nuvio-profile-changed", onNuvioChange);
-    window.addEventListener("harbor:nuvio-profiles-updated", onNuvioChange);
+    window.addEventListener("havoc:nuvio-state-changed", onNuvioChange);
+    window.addEventListener("havoc:nuvio-profile-changed", onNuvioChange);
+    window.addEventListener("havoc:nuvio-profiles-updated", onNuvioChange);
     return () => {
-      window.removeEventListener("harbor:nuvio-state-changed", onNuvioChange);
-      window.removeEventListener("harbor:nuvio-profile-changed", onNuvioChange);
-      window.removeEventListener("harbor:nuvio-profiles-updated", onNuvioChange);
+      window.removeEventListener("havoc:nuvio-state-changed", onNuvioChange);
+      window.removeEventListener("havoc:nuvio-profile-changed", onNuvioChange);
+      window.removeEventListener("havoc:nuvio-profiles-updated", onNuvioChange);
     };
   }, []);
 
@@ -408,7 +408,7 @@ function MidnightAccountPanel({
     <div
       role="menu"
       aria-label={t("Account")}
-      data-harbor-context-layer="true"
+      data-havoc-context-layer="true"
       className={`midnight-account-popover absolute end-0 top-[calc(100%+8px)] z-[140] w-80 flex flex-col overflow-hidden rounded-2xl p-2.5 transition-[opacity,translate] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:duration-120 motion-reduce:transition-opacity ${
         entered
           ? "opacity-100 [translate:none]"
@@ -420,7 +420,7 @@ function MidnightAccountPanel({
         <ProfileAvatar
           profile={activeProfile}
           user={user}
-          fallbackAvatar={settings.harborAvatar}
+          fallbackAvatar={settings.havocAvatar}
           size="md"
         />
         <div className="min-w-0 flex-1">
@@ -502,7 +502,7 @@ function MidnightAccountPanel({
             <span className="midnight-account-tile-icon">
               <Bell size={16} strokeWidth={2.2} />
               {/* The tile carries the count once the menu is open, which is where the trigger's mark hands
-                  it over. Keyed by the number so a fresh notification pops the way the rest of Harbor's
+                  it over. Keyed by the number so a fresh notification pops the way the rest of Havoc Cine's
                   badges do. */}
               {unreadCount > 0 && (
                 <span
@@ -535,7 +535,7 @@ function MidnightAccountPanel({
         </button>
       )}
 
-      {/* 3b. Theme settings. Harbor's settings store is outside the theme, so the theme offers its
+      {/* 3b. Theme settings. Havoc Cine's settings store is outside the theme, so the theme offers its
           own appearance controls here and remembers them locally: the shape the hover preview
           opens in, true black behind every surface, and the accent its glass is tinted with. They
           share one disclosure, so the menu stays the length of a menu. */}
@@ -954,22 +954,22 @@ function MidnightAccountPanel({
                 type="button"
                 tabIndex={0}
                 role="menuitem"
-                onClick={signOutHarbor}
+                onClick={signOutHavocCine}
                 className={`${ITEM} border-t border-white/10`}
               >
                 <LogOut size={14} strokeWidth={2.2} />
-                <span>{t("Sign out of Harbor")}</span>
+                <span>{t("Sign out of Havoc Cine")}</span>
               </button>
             ) : (
               <button
                 type="button"
                 tabIndex={0}
                 role="menuitem"
-                onClick={openHarborAuth}
+                onClick={openHavocAuth}
                 className={`${ITEM} border-t border-white/10`}
               >
                 <LogIn size={14} strokeWidth={2.2} />
-                <span>{t("Sign in to Harbor")}</span>
+                <span>{t("Sign in to Havoc Cine")}</span>
               </button>
             ))}
         </div>

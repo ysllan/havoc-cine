@@ -14,7 +14,7 @@ case "${1:-13}" in
 esac
 CP="$(cygpath -w "$R/libs/gson-2.11.0.jar");$(cygpath -w "$R/tools/dex-tools/lib/asm-9.5.jar")"
 "$JAVA_HOME/bin/javac" -nowarn -cp "$CP" -d "$(cygpath -w "$R/tools/usage")" \
-  "$(cygpath -w "$R/tools/usage/harbor/Usage.java")"
-"$JAVA_HOME/bin/java" -Xmx${CAPSTAN_XMX:-2g} -cp "$(cygpath -w "$R/tools/usage");$CP" harbor.Usage "$(cygpath -w "$R")" \
+  "$(cygpath -w "$R/tools/usage/havoc/Usage.java")"
+"$JAVA_HOME/bin/java" -Xmx${CAPSTAN_XMX:-2g} -cp "$(cygpath -w "$R/tools/usage");$CP" havoc.Usage "$(cygpath -w "$R")" \
   --spec "$SPEC" --jars "$JARS" --out "$OUT"
 python "$R/tools/spec.py" "$R" --spec "$SPEC" --usage "$OUT" --groups "$GRP"

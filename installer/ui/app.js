@@ -4,10 +4,10 @@ import {
   toggleMaximizeWindow,
   isMaximized,
   onWindowResized,
-  harborVersion,
+  havocVersion,
   isUninstallMode,
   isNative,
-  installedHarborLanguage,
+  installedHavocLanguage,
 } from "./bridge.js";
 import * as start from "./screens/start.js";
 import * as uninstall from "./screens/uninstall.js";
@@ -184,7 +184,7 @@ function mount(nextIndex) {
     try {
       cleanup();
     } catch (err) {
-      console.error("[harbor-shipyard] cleanup threw", err);
+      console.error("[havoc-cine-installer] cleanup threw", err);
     }
   }
   cleanup = null;
@@ -209,7 +209,7 @@ function mount(nextIndex) {
   try {
     result = screen.render(el.screen, ctx);
   } catch (err) {
-    console.error('[harbor-shipyard] render threw in screen "' + screen.id + '"', err);
+    console.error('[havoc-cine-installer] render threw in screen "' + screen.id + '"', err);
   } finally {
     rendering = false;
   }
@@ -246,12 +246,12 @@ SCREENS.forEach((screen, i) => {
     typeof screen.render !== "function"
   ) {
     console.error(
-      "[harbor-shipyard] screen at index " + i + " does not satisfy the module contract",
+      "[havoc-cine-installer] screen at index " + i + " does not satisfy the module contract",
     );
   }
 });
 
-window.HarborInstaller = {
+window.HavocInstaller = {
   state,
   screens: SCREENS.map((screen) => screen.id),
   goTo,
@@ -305,7 +305,7 @@ function dismissBoot() {
 }
 
 function startInstallFlow() {
-  harborVersion().then(function (v) {
+  havocVersion().then(function (v) {
     if (!v) return;
     if (versionEl) versionEl.textContent = v;
   });
@@ -319,9 +319,9 @@ function startInstallFlow() {
   bootLayer.addEventListener("click", dismissBoot);
 }
 
-// Apply Harbor's existing saved language before the first screen is mounted.
+// Apply Havoc Cine's existing saved language before the first screen is mounted.
 // No Windows locale detection: fresh installs stay in English.
-Promise.all([isUninstallMode(), installedHarborLanguage()]).then(function ([yes, language]) {
+Promise.all([isUninstallMode(), installedHavocLanguage()]).then(function ([yes, language]) {
   // Ignore unsupported or malformed settings values; English remains the default.
   if (language && language !== "en" && VARIANTS.some((option) => option.code === language)) {
     state.lang = language;
@@ -335,7 +335,7 @@ Promise.all([isUninstallMode(), installedHarborLanguage()]).then(function ([yes,
     return;
   }
   // Browser-only shortcut for reviewing the components layout without walking
-  // through the start, language and terms screens. Never active in native Shipyard.
+  // through the start, language and terms screens. Never active in native Installer.
   if (!isNative() && new URLSearchParams(window.location.search).get("preview") === "components") {
     if (bootLayer) bootLayer.remove();
     mount(INSTALL_SCREENS.findIndex((screen) => screen.id === "welcome"));

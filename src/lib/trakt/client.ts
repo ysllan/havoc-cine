@@ -31,7 +31,7 @@ function baseHeaders(): HeadersInit {
 }
 
 /**
- * The Harbor token proxy is not Trakt: it only accepts `Content-Type` (anything else
+ * The Havoc Cine token proxy is not Trakt: it only accepts `Content-Type` (anything else
  * fails its CORS preflight, which silently killed every refresh while the device-token
  * login, which sends just this header, kept working).
  */

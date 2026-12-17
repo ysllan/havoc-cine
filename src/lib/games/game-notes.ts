@@ -15,7 +15,7 @@ export const notebookDrafts = new Map<string, { raw: string | null; notes: GameN
 const generations = new Map<string, number>();
 /** Removing a profile clears only its notes, including drafts and queued writes. */
 export function purgeGameNotes(profile: string) {
-  const prefix = `harbor.games.notes.v1:${encodeURIComponent(profile)}:`;
+  const prefix = `havoc.games.notes.v1:${encodeURIComponent(profile)}:`;
   generations.set(profile, (generations.get(profile) ?? 0) + 1);
   for (const key of notebookDrafts.keys()) if (key.startsWith(prefix)) notebookDrafts.delete(key);
   for (let index = localStorage.length - 1; index >= 0; index--) {
@@ -32,7 +32,7 @@ export function notebookKey(profile: string, game: string) {
     /[\x00-\x1f]/.test(profile + game)
   )
     throw Error("games.notes.readError");
-  return `harbor.games.notes.v1:${encodeURIComponent(profile)}:${encodeURIComponent(game)}`;
+  return `havoc.games.notes.v1:${encodeURIComponent(profile)}:${encodeURIComponent(game)}`;
 }
 export function noteUrl(raw: string): string | undefined {
   try {

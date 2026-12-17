@@ -3,7 +3,7 @@ import { loadStripPreview, saveStripPreview } from "../manga-read/local-reader-t
 
 export type RemoteLayout = "swipe" | "strip" | "strip-h" | "tap";
 
-const KEY = "harbor.remote-reader.layout.v1";
+const KEY = "havoc.remote-reader.layout.v1";
 
 function read(): RemoteLayout {
   try {

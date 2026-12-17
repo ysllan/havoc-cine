@@ -62,7 +62,7 @@ test("tray colors preserve the user's palette and reject unresolved or inherited
   assert.equal(tokens["--color-edge-soft"], "#77777740");
 });
 
-test("invalid custom colors use Harbor's real defaults rather than an empty popup palette", async () => {
+test("invalid custom colors use Havoc Cine's real defaults rather than an empty popup palette", async () => {
   const { resolveTrayTokens } = await import("../src/lib/tray-menu-state.ts");
   const tokens = resolveTrayTokens(
     { ...DEFAULT_THEME, preset: "custom", customColors: null },
@@ -77,13 +77,13 @@ test("invalid custom colors use Harbor's real defaults rather than an empty popu
 test("long translated labels and user theme names expand menus within native width limits", async () => {
   const { trayMenuWidths } = await import("../src/lib/tray-menu-state.ts");
   const labels = {
-    show: "Show Harbor",
+    show: "Show Havoc Cine",
     theme: "Theme",
     alwaysOnTop: "Always on top",
     pauseMinimized: "Pause when minimized",
     pauseUnfocused: "Pause when unfocused",
     closeToTray: "Close to the system tray",
-    quit: "Quit Harbor",
+    quit: "Quit Havoc Cine",
     error: "Try again",
   };
   const short = trayMenuWidths(labels, [{ id: "short", name: "Short" }], (text) => text.length * 7);
@@ -143,7 +143,7 @@ test("main tray bridge publishes theme and CSS changes, syncs custom themes, and
   const { saveCustomTheme, removeCustomTheme } = await import("../src/lib/custom-themes.ts");
   const { resolveTokens } = await import("../src/lib/theme.ts");
   const dom = new JSDOM("<!doctype html><html dir='ltr'><head></head><body></body></html>", {
-    url: "https://harbor.test",
+    url: "https://havoc.test",
   });
   const snapshots: import("../src/lib/tray-menu-state.ts").TrayDisplay[] = [];
   const frames = new Map<number, FrameRequestCallback>();
@@ -266,7 +266,7 @@ test("main tray bridge publishes theme and CSS changes, syncs custom themes, and
     );
 
     const style = dom.window.document.createElement("style");
-    style.id = "harbor-custom-css";
+    style.id = "havoc-custom-css";
     style.textContent = ":root { --color-accent: #224466; }";
     dom.window.document.documentElement.style.removeProperty("--color-accent");
     dom.window.document.head.appendChild(style);

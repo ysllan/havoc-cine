@@ -48,7 +48,7 @@ export default {
   "games.backups.restore": "استعادة اللقطة",
   "games.backups.recoveryNote":
     "يحتفظ HAVOC CINE بلقطة استرجاع والمجلد الأصلي قبل استبدال أي ملفات حفظ.",
-  "games.backups.localNote": "تُحفظ في المجلد الذي اخترته، بشكل منفصل لكل ملف شخصي في Harbor.",
+  "games.backups.localNote": "تُحفظ في المجلد الذي اخترته، بشكل منفصل لكل ملف شخصي في Havoc Cine.",
   "games.backups.openRecovery": "عرض المجلد الأصلي",
   "games.backups.reviewUndo": "مراجعة التراجع",
   "games.backups.result.restored": "تمت استعادة لقطة الحفظ",

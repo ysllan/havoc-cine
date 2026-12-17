@@ -1,15 +1,15 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Harbor Shipyard",
+  "productName": "Havoc Cine Installer",
   "version": "1.0.4",
-  "identifier": "app.harbor.shipyard",
+  "identifier": "gg.havoc.cine.installer",
   "build": {
     "frontendDist": "../ui"
   },
   "app": {
     "windows": [
       {
-        "title": "Harbor Shipyard",
+        "title": "Havoc Cine Installer",
         "width": 1028,
         "height": 632,
         "resizable": true,

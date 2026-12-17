@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Meta } from "@/lib/cinemeta";
-import { harborImdbTitle } from "@/lib/providers/harbor-imdb";
+import { havocImdbTitle } from "@/lib/providers/havoc-imdb";
 import { tmdbImdbId } from "@/lib/providers/tmdb";
 import { useSettings } from "@/lib/settings";
 
@@ -25,7 +25,7 @@ async function resolveTt(id: string, tmdbKey: string): Promise<string | null> {
 
 async function resolveScore(tt: string): Promise<string | null> {
   if (scoreCache.has(tt)) return scoreCache.get(tt) ?? null;
-  const rating = await harborImdbTitle(tt);
+  const rating = await havocImdbTitle(tt);
   const score = rating != null ? rating.toFixed(1) : null;
   scoreCache.set(tt, score);
   return score;

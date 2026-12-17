@@ -28,8 +28,8 @@ function bundled(name: string): string | undefined {
     return undefined;
   }
 }
-const binary = process.env.HARBOR_MPV_TEST_BINARY ?? bundled("mpv");
-const ffmpeg = process.env.HARBOR_FFMPEG_TEST_BINARY ?? bundled("ffmpeg");
+const binary = process.env.HAVOC_MPV_TEST_BINARY ?? bundled("mpv");
+const ffmpeg = process.env.HAVOC_FFMPEG_TEST_BINARY ?? bundled("ffmpeg");
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 async function eventually(predicate: () => boolean, timeout = 5000) {
   const until = Date.now() + timeout;
@@ -44,9 +44,9 @@ test(
     timeout: 25000,
   },
   async () => {
-    const fixtureDir = mkdtempSync(join(tmpdir(), "harbor-subtitle-native-"));
+    const fixtureDir = mkdtempSync(join(tmpdir(), "havoc-subtitle-native-"));
     const fixture = join(fixtureDir, "fixture.mp4");
-    const pipe = `\\\\.\\pipe\\harbor-subtitle-test-${crypto.randomUUID()}`;
+    const pipe = `\\\\.\\pipe\\havoc-subtitle-test-${crypto.randomUUID()}`;
     const child = spawn(
       binary,
       [

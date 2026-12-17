@@ -73,12 +73,12 @@ function LinkOutJourneyInterstitial({
   const closingRef = useRef(false);
   const openingBrowserRef = useRef(false);
   const actionLayout = parsed.ok
-    ? resolveExternalLinkActionLayout(preference, parsed.link.canOpenInHarbor)
+    ? resolveExternalLinkActionLayout(preference, parsed.link.canOpenInHavocCine)
     : null;
   const browserErrorMessage =
     browserError?.detail ??
     (browserError?.code === "browser-open-failed"
-      ? t("Harbor could not open your browser.")
+      ? t("Havoc Cine could not open your browser.")
       : null);
 
   const setMenuOpenState = useCallback((open: boolean) => {
@@ -123,16 +123,16 @@ function LinkOutJourneyInterstitial({
     };
     const removeBackHandler = pushBackHandler(handleBack);
     window.addEventListener("keydown", onKey, true);
-    window.addEventListener("harbor:local-back", onLocalBack, true);
+    window.addEventListener("havoc:local-back", onLocalBack, true);
     return () => {
       removeBackHandler();
       window.removeEventListener("keydown", onKey, true);
-      window.removeEventListener("harbor:local-back", onLocalBack, true);
+      window.removeEventListener("havoc:local-back", onLocalBack, true);
     };
   }, [handleBack]);
 
-  const openInHarbor = () => {
-    if (!parsed.ok || !parsed.link.canOpenInHarbor) return;
+  const openInHavocCine = () => {
+    if (!parsed.ok || !parsed.link.canOpenInHavocCine) return;
     setBrowserError(null);
     setStage("viewer");
   };
@@ -158,7 +158,7 @@ function LinkOutJourneyInterstitial({
     chooseExternalLinkDestination(action, source, {
       setMenuOpen: setMenuOpenState,
       rememberPreference: onPreferenceChange,
-      openInHarbor,
+      openInHavocCine,
       openInBrowser,
     });
   };
@@ -203,11 +203,11 @@ function LinkOutJourneyInterstitial({
             id="link-out-title"
             className="mt-6 font-display text-[26px] font-medium tracking-tight text-ink"
           >
-            {t("You're leaving Harbor")}
+            {t("You're leaving Havoc Cine")}
           </h1>
           <p id="link-out-description" className="mt-2 text-[14px] leading-relaxed text-ink-muted">
             {t(
-              "This link goes to an external site that Harbor does not control or vouch for. Triple-check the address before you continue, and never enter your Harbor password anywhere but Harbor.",
+              "This link goes to an external site that Havoc Cine does not control or vouch for. Triple-check the address before you continue, and never enter your Havoc Cine password anywhere but Havoc Cine.",
             )}
           </p>
           <div className="mt-6 flex flex-col gap-1 rounded-lg border border-edge-soft bg-surface p-4 text-start">
@@ -226,15 +226,15 @@ function LinkOutJourneyInterstitial({
           {!parsed.ok && (
             <p role="alert" className="mt-4 text-[13px] leading-relaxed text-danger">
               {parsed.reason === "unsupported-protocol"
-                ? t("Harbor can open only HTTP or HTTPS destinations.")
+                ? t("Havoc Cine can open only HTTP or HTTPS destinations.")
                 : parsed.reason === "embedded-credentials"
-                  ? t("Harbor cannot open links that include embedded credentials.")
-                  : t("Harbor could not verify this destination.")}
+                  ? t("Havoc Cine cannot open links that include embedded credentials.")
+                  : t("Havoc Cine could not verify this destination.")}
             </p>
           )}
-          {parsed.ok && !parsed.link.canOpenInHarbor && (
+          {parsed.ok && !parsed.link.canOpenInHavocCine && (
             <p className="mt-4 text-[13px] leading-relaxed text-ink-muted">
-              {t("Harbor's temporary viewer requires HTTPS.")}
+              {t("Havoc Cine's temporary viewer requires HTTPS.")}
             </p>
           )}
           {browserErrorMessage && (

@@ -92,7 +92,7 @@ test("resume, bookmark and annotation offsets migrate without deleting legacy st
     chapterIndex: 7,
     totalChapters: 11,
   });
-  saveEBookProgress("profile", "book", `${legacy.chapter.id}:harbor`, 5);
+  saveEBookProgress("profile", "book", `${legacy.chapter.id}:havoc`, 5);
   addEBookBookmark("profile", {
     bookId: "book",
     chapterId: legacy.chapter.id,
@@ -116,17 +116,17 @@ test("resume, bookmark and annotation offsets migrate without deleting legacy st
   assert.equal(loadEBookResume("profile", "book")?.chapterId, sources[1].chapter.id);
   assert.equal(loadEBookResume("profile", "book")?.updatedAt, oldResume.updatedAt);
   assert.equal(loadEBookResume("profile", "book")?.chapterIndex, 1);
-  assert.equal(loadEBookProgress("profile", "book", `${sources[1].chapter.id}:harbor`), 2);
-  assert.equal(loadEBookProgress("profile", "book", `${legacy.chapter.id}:harbor`), 5);
+  assert.equal(loadEBookProgress("profile", "book", `${sources[1].chapter.id}:havoc`), 2);
+  assert.equal(loadEBookProgress("profile", "book", `${legacy.chapter.id}:havoc`), 5);
   assert.equal(loadEBookBookmarks("profile", "book")[0].chapterId, sources[0].chapter.id);
   assert.equal(loadEBookBookmarks("profile", "book")[0].line, 2);
   assert.equal(loadEBookAnnotations("profile", "book")[0].body, "Keep me");
   assert.equal(loadEBookAnnotations("profile", "book")[0].chapterId, sources[0].chapter.id);
-  assert.ok([...values.keys()].some((key) => key.startsWith("harbor.ebook.chapter-migration.v1.")));
+  assert.ok([...values.keys()].some((key) => key.startsWith("havoc.ebook.chapter-migration.v1.")));
   assert.equal(loadEBookResume("other-profile", "book"), null);
-  saveEBookProgress("profile", "book", `${sources[1].chapter.id}:harbor`, 1);
+  saveEBookProgress("profile", "book", `${sources[1].chapter.id}:havoc`, 1);
   migrate();
-  assert.equal(loadEBookProgress("profile", "book", `${sources[1].chapter.id}:harbor`), 1);
+  assert.equal(loadEBookProgress("profile", "book", `${sources[1].chapter.id}:havoc`), 1);
 });
 
 test("translated resume and annotations spanning new chapters keep readable legacy IDs", () => {
@@ -135,7 +135,7 @@ test("translated resume and annotations spanning new chapters keep readable lega
     chapterId: legacy.chapter.id,
     chapterTitle: "Original title",
   });
-  saveEBookProgress("profile", "book", `${legacy.chapter.id}:harbor`, 2);
+  saveEBookProgress("profile", "book", `${legacy.chapter.id}:havoc`, 2);
   const translated = { ...legacy, translated: true };
   const remaining = migrate([translated]);
   assert.equal(remaining[0].id, legacy.chapter.id);
@@ -168,7 +168,7 @@ test("a saved text identity prevents remapping a changed or translated resume", 
     chapterTitle: "Original title",
     textIdentity: ebookTextIdentity("Translated text"),
   });
-  saveEBookProgress("profile", "book", `${legacy.chapter.id}:harbor`, 2);
+  saveEBookProgress("profile", "book", `${legacy.chapter.id}:havoc`, 2);
   migrate();
   assert.equal(loadEBookResume("profile", "book")?.chapterId, legacy.chapter.id);
 });
@@ -179,7 +179,7 @@ test("unproven progress remains on a legacy chapter when saved translations may 
     chapterId: legacy.chapter.id,
     chapterTitle: "Original title",
   });
-  saveEBookProgress("profile", "book", `${legacy.chapter.id}:harbor`, 5);
+  saveEBookProgress("profile", "book", `${legacy.chapter.id}:havoc`, 5);
   const remaining = migrateEBookChapterLocations(
     "profile",
     "book",
@@ -189,7 +189,7 @@ test("unproven progress remains on a legacy chapter when saved translations may 
   );
   assert.equal(remaining[0].id, legacy.chapter.id);
   assert.equal(loadEBookResume("profile", "book")?.chapterId, legacy.chapter.id);
-  assert.equal(loadEBookProgress("profile", "book", `${sources[1].chapter.id}:harbor`), 0);
+  assert.equal(loadEBookProgress("profile", "book", `${sources[1].chapter.id}:havoc`), 0);
 });
 
 test("legacy Next continues inside a real chapter split across EPUB files", () => {

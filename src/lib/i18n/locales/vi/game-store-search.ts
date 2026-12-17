@@ -1,7 +1,7 @@
 export default {
   "Search shortcuts": "Lối tắt tìm kiếm",
   "Steam search shortcut": "Lối tắt tìm kiếm Steam",
-  "Type “st ” or “st:” to search the Steam store. Turn off to use normal Harbor search for these queries.":
+  "Type “st ” or “st:” to search the Steam store. Turn off to use normal Havoc Cine search for these queries.":
     "Nhập “st ” hoặc “st:” để tìm trong cửa hàng Steam. Tắt để dùng tìm kiếm HAVOC CINE thông thường cho các truy vấn này.",
   "games.storeSearch.title": "Cửa hàng Steam",
   "games.storeSearch.hint": "Dùng “st ” trong tìm kiếm HAVOC CINE để tìm trực tiếp trên Steam.",

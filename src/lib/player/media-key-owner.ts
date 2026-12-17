@@ -1,7 +1,7 @@
 let videoOwns = false;
 const ownershipListeners = new Set<(owns: boolean) => void>();
 
-/** The video player and Music both listen for harbor://media-key, so one has to yield. */
+/** The video player and Music both listen for havoc://media-key, so one has to yield. */
 export function setVideoOwnsMediaKeys(owns: boolean): void {
   if (videoOwns === owns) return;
   videoOwns = owns;

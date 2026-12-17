@@ -21,7 +21,7 @@ export function SubtitlesPanel() {
   ];
   useSubTabs(tabs, tab, (id) => setTab(id as Tab));
   return (
-    <div key={tab} className="harbor-cascade flex flex-col gap-10">
+    <div key={tab} className="havoc-cascade flex flex-col gap-10">
       {tab === "languages" && <SubtitlesLanguageTab />}
       {tab === "sources" && <SubSourcesPanel />}
       {tab === "sync" && <AutoSyncPanel />}

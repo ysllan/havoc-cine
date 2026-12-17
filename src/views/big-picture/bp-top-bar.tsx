@@ -17,8 +17,8 @@ import {
 import { BpStatus } from "./bp-status";
 import { BpProfileMenu } from "./bp-profile-menu";
 import { useBpT } from "./bp-i18n";
-import { HarborMark } from "@/components/icons/harbor-mark";
-import { useHarborLogo } from "@/lib/harbor-logo";
+import { HavocMark } from "@/components/icons/havoc-mark";
+import { useHavocLogo } from "@/lib/havoc-logo";
 import { goBigPictureTab, type BigPictureTabKind } from "@/lib/big-picture";
 import type { NavItemId } from "@/chrome/nav-items";
 
@@ -193,7 +193,7 @@ const ITEM_HEIGHT = "h-[clamp(44px,5vh,58px)]";
 const TAB_TRACK =
   "flex w-full min-w-0 items-center gap-[clamp(8px,0.9vw,16px)] overflow-x-auto py-[24px] -my-[24px] px-[8px] -mx-[8px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 
-// Harbor's nav icons are fixed 26px art with their own overflowing badges, so the
+// Havoc Cine's nav icons are fixed 26px art with their own overflowing badges, so the
 // box matches that size rather than restyling anything inside them.
 const ICON_BOX = "flex h-[26px] w-[26px] shrink-0 items-center justify-center";
 
@@ -295,7 +295,7 @@ function BpShoulderHint({ label }: { label: string }) {
 export function BpTopBar({ active }: { active: BigPictureTabKind }) {
   const t = useBpT();
   const clock = useClock();
-  const { mark: customMark, wordmark: customWordmark } = useHarborLogo();
+  const { mark: customMark, wordmark: customWordmark } = useHavocLogo();
   const usingPad = useGamepads().length > 0;
   const gate = useBpTabGate();
   const tabs = useMemo(() => visibleTabs(gate), [gate]);
@@ -364,7 +364,7 @@ export function BpTopBar({ active }: { active: BigPictureTabKind }) {
             className="h-[clamp(28px,3.4vh,44px)] w-auto shrink-0 object-contain"
           />
         ) : (
-          <HarborMark className="h-[clamp(28px,3.4vh,44px)] w-[clamp(28px,3.4vh,44px)] shrink-0" />
+          <HavocMark className="h-[clamp(28px,3.4vh,44px)] w-[clamp(28px,3.4vh,44px)] shrink-0" />
         )}
         {customWordmark ? (
           <img

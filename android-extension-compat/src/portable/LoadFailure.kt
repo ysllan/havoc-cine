@@ -1,4 +1,4 @@
-package com.harbor.capstan
+package com.havoc.capstan
 
 class ExtensionLoadException(message: String, cause: Throwable? = null) : RuntimeException(message, cause)
 

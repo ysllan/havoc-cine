@@ -31,7 +31,7 @@ export const PRESENCE_META: Record<
   },
 };
 
-const KEY = "harbor.presence.status";
+const KEY = "havoc.presence.status";
 const subs = new Set<() => void>();
 
 function load(): PresenceStatus {

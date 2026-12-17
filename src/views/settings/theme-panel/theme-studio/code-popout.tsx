@@ -79,7 +79,7 @@ export function CodePopout({
 
   const download = (id: CodeLang) => {
     const f = THEME_FILES.find((x) => x.id === id);
-    if (f) void downloadText(f.name, values[id], [f.id], t("Harbor theme"));
+    if (f) void downloadText(f.name, values[id], [f.id], t("Havoc Cine theme"));
   };
 
   const copy = () => {
@@ -185,7 +185,7 @@ export function CodePopout({
                   type="button"
                   onClick={onRunJs}
                   disabled={!value.trim()}
-                  className="harbor-press-pop flex h-11 items-center gap-1.5 rounded-md bg-success px-4 text-[15.5px] font-semibold text-canvas transition-opacity hover:opacity-90 disabled:opacity-30"
+                  className="havoc-press-pop flex h-11 items-center gap-1.5 rounded-md bg-success px-4 text-[15.5px] font-semibold text-canvas transition-opacity hover:opacity-90 disabled:opacity-30"
                 >
                   <Play size={16} strokeWidth={2.6} fill="currentColor" />
                   {t("Run")}
@@ -229,7 +229,7 @@ export function CodePopout({
             {!value && (
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
                 <span className="max-w-[66ch] text-[15.5px] leading-[22px] text-ink-subtle">
-                  {t("{file} is empty. Start typing to restyle Harbor.", { file: meta.name })}
+                  {t("{file} is empty. Start typing to restyle Havoc Cine.", { file: meta.name })}
                 </span>
               </div>
             )}

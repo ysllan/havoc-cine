@@ -90,7 +90,7 @@ export function MangaHero({
   return (
     <section
       ref={current ? context.ref : undefined}
-      className="group relative harbor-hero-bleed harbor-hero-bleed-top overflow-hidden"
+      className="group relative havoc-hero-bleed havoc-hero-bleed-top overflow-hidden"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >

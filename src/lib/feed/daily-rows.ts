@@ -21,7 +21,7 @@ export type RailDef = {
 };
 
 const RECENCY_WINDOW = 10;
-const RING_KEY = "harbor.discover.rows.v1";
+const RING_KEY = "havoc.discover.rows.v1";
 const ANCHOR_SALT = 90001;
 const ORDER_SALT = 90007;
 const STANDARD_ANCHORS = new Set([ANCHOR_TRENDING, ANCHOR_TOP_RATED, ANCHOR_AWARDS]);

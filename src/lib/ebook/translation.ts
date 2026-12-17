@@ -4,8 +4,8 @@ import { setItemWithRecovery } from "@/lib/storage-recovery";
 import { ebookTranslationCacheGet, ebookTranslationCachePut } from "./cache";
 import translationInstructions from "./translation-instructions.md?raw";
 
-const STORAGE_KEY = "harbor.ebook.translation.v1";
-const CACHE_PREFIX = "harbor.ebook.translation.cache.v1.";
+const STORAGE_KEY = "havoc.ebook.translation.v1";
+const CACHE_PREFIX = "havoc.ebook.translation.cache.v1.";
 const ENDPOINT = "https://api.deepseek.com/chat/completions";
 
 export type EBookTranslationSettings = {
@@ -123,7 +123,7 @@ export async function testEBookTranslationSettings(
   const model = settings.model.trim() || "deepseek-v4-flash";
   if (!apiKey) throw new Error("Add a DeepSeek API key first");
   return requestTranslation(
-    "A quiet harbor welcomes every reader.",
+    "A quiet havoc welcomes every reader.",
     "Translation test",
     settings,
     apiKey,

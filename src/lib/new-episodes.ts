@@ -71,12 +71,12 @@ export type NewEpisode = {
   released: number;
 };
 
-const DEFAULT_DISMISS_KEY = "harbor.newEpisodes.dismissed.v1";
+const DEFAULT_DISMISS_KEY = "havoc.newEpisodes.dismissed.v1";
 const listCache = new Map<string, { at: number; items: NewEpisode[] }>();
 const listInflight = new Map<string, Promise<NewEpisode[]>>();
 
 function resolveDismissKey(scopeKey?: string): string {
-  if (scopeKey) return `harbor.newEpisodes.dismissed.${scopeKey}`;
+  if (scopeKey) return `havoc.newEpisodes.dismissed.${scopeKey}`;
   return DEFAULT_DISMISS_KEY;
 }
 

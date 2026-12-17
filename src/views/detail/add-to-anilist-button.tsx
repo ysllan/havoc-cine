@@ -35,7 +35,7 @@ const STATUS_ORDER: MediaListStatus[] = [
   "DROPPED",
 ];
 
-export function AddToAnilistButton({ harborId, title }: { harborId: string; title: string }) {
+export function AddToAnilistButton({ havocId, title }: { havocId: string; title: string }) {
   const t = useT();
   const { isConnected } = useAnilist();
   const trackerStatusVersion = useTrackerStatusVersion();
@@ -62,7 +62,7 @@ export function AddToAnilistButton({ harborId, title }: { harborId: string; titl
     setReady(false);
     setLoadFailed(false);
     setUnmapped(false);
-  }, [harborId]);
+  }, [havocId]);
 
   useEffect(() => {
     if (!isConnected) {
@@ -76,7 +76,7 @@ export function AddToAnilistButton({ harborId, title }: { harborId: string; titl
     (async () => {
       let info: ListEntryInfo;
       try {
-        const id = await resolveAnilistMediaIdStrict(harborId);
+        const id = await resolveAnilistMediaIdStrict(havocId);
         if (cancelled) return;
         // No AniList id is known for this title, so there is nothing to retry.
         setUnmapped(id == null);
@@ -117,7 +117,7 @@ export function AddToAnilistButton({ harborId, title }: { harborId: string; titl
       cancelled = true;
       if (timer != null) window.clearTimeout(timer);
     };
-  }, [harborId, isConnected, attempt, trackerStatusVersion]);
+  }, [havocId, isConnected, attempt, trackerStatusVersion]);
 
   if (!isConnected || unmapped) return null;
   if (mediaId == null || !ready) {

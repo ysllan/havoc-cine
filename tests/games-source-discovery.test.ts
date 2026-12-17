@@ -114,7 +114,7 @@ test("website entity links belong to the exact published API root, including pla
   for (const url of [
     "https://elsewhere.example/wp-json/wp/v2/posts/42",
     "https://example.org/another/wp-json/wp/v2/posts/42",
-    "https://example.org/wp-json/harbor/catalog",
+    "https://example.org/wp-json/havoc/catalog",
     "https://example.org/catalog.json",
     "broken",
   ])

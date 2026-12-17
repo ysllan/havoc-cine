@@ -16,7 +16,7 @@ const bpSports: Record<string, string> = {
   "Following {name}": "Siguiendo a {name}",
   "Game finished": "Partido finalizado",
   "Grand Prix weekend": "Fin de semana de Gran Premio",
-  "Harbor couldn't reach the sports servers. Check the connection and open the event again.":
+  "Havoc Cine couldn't reach the sports servers. Check the connection and open the event again.":
     "HAVOC CINE no pudo conectarse con los servidores de deportes. Revisa la conexión y abre el evento de nuevo.",
   "Hide bench": "Ocultar suplentes",
   "Hot right now": "En tendencia ahora",
@@ -39,7 +39,7 @@ const bpSports: Record<string, string> = {
     "Todavía ningún complemento instalado ofrece un catálogo de deportes.",
   "No matching addon listing yet. Browse every addon channel to look for the broadcast.":
     "Aún no hay ningún canal de complemento que coincida. Explora todos los canales de complementos para buscar la transmisión.",
-  "No playlists yet. Add one in Live TV and Harbor will match its channels to fixtures.":
+  "No playlists yet. Add one in Live TV and Havoc Cine will match its channels to fixtures.":
     "Aún no tienes listas de reproducción. Agrega una en TV en vivo y HAVOC CINE asociará sus canales con los partidos.",
   "No venue page published": "No hay página del recinto publicada",
   "None of your channels match this fixture. Search your channels and pin the one that carries it.":

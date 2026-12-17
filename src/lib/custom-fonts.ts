@@ -34,7 +34,7 @@ export function useCustomFonts() {
     try {
       const dataUrl = await readDataUrl(file);
       const id = randomUuid().slice(0, 8);
-      const ff = new FontFace(`harbor-font-${id}`, `url(${dataUrl})`, { display: "swap" });
+      const ff = new FontFace(`havoc-font-${id}`, `url(${dataUrl})`, { display: "swap" });
       await ff.load();
       document.fonts.add(ff);
       await saveFontData(id, dataUrl);

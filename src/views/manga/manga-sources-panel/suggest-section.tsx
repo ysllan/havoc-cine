@@ -33,10 +33,10 @@ function fileToIcon(file: File): Promise<string> {
 function SuggestSuccess({ onAgain }: { onAgain: () => void }) {
   const t = useT();
   return (
-    <div className="harbor-rise flex flex-col items-center gap-4 py-8 text-center">
+    <div className="havoc-rise flex flex-col items-center gap-4 py-8 text-center">
       <span
         className="grid h-16 w-16 place-items-center rounded-full bg-accent/15"
-        style={{ animation: "harbor-pop 0.35s cubic-bezier(0.34,1.56,0.64,1) forwards" }}
+        style={{ animation: "havoc-pop 0.35s cubic-bezier(0.34,1.56,0.64,1) forwards" }}
       >
         <svg viewBox="0 0 24 24" className="h-9 w-9">
           <circle
@@ -50,7 +50,7 @@ function SuggestSuccess({ onAgain }: { onAgain: () => void }) {
             style={{
               strokeDasharray: 64,
               strokeDashoffset: 64,
-              animation: "harbor-check-ring 0.5s ease-out forwards",
+              animation: "havoc-check-ring 0.5s ease-out forwards",
             }}
           />
           <path
@@ -64,7 +64,7 @@ function SuggestSuccess({ onAgain }: { onAgain: () => void }) {
             style={{
               strokeDasharray: 22,
               strokeDashoffset: 22,
-              animation: "harbor-check-draw 0.4s 0.32s ease-out forwards",
+              animation: "havoc-check-draw 0.4s 0.32s ease-out forwards",
             }}
           />
         </svg>
@@ -144,7 +144,7 @@ export function SuggestSection() {
           {state === "done" ? (
             <SuggestSuccess onAgain={() => setState("idle")} />
           ) : (
-            <div className="harbor-rise flex flex-col gap-3">
+            <div className="havoc-rise flex flex-col gap-3">
               <p className="text-[13.5px] leading-relaxed text-ink-muted">
                 {t(
                   "Know a good one? Add a name, its API or site URL, and an icon if you have one. We review every suggestion before it goes live.",

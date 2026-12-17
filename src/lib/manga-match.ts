@@ -7,11 +7,11 @@ import type { MangaTracker } from "@/lib/manga/sync";
 // differently-titled tracker series) can be pinned once and reused on later
 // syncs. Stored per profile, per tracker, as a Record<normalizedTitle, entry>.
 function storageKeyFor(tracker: MangaTracker, pid: string): string {
-  return `harbor.manga.match.${tracker}.v2.${pid}`;
+  return `havoc.manga.match.${tracker}.v2.${pid}`;
 }
 
 function legacyStorageKeyFor(tracker: MangaTracker, pid: string): string {
-  return `harbor.manga.match.${tracker}.v1.${pid}`;
+  return `havoc.manga.match.${tracker}.v1.${pid}`;
 }
 
 // A mapping entry. `confirmed` is true only when the user picked the entry in

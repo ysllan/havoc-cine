@@ -78,14 +78,14 @@ const coverage: Record<string, string> = {
   "Checking availability": "جارٍ التحقق من التوفر",
   Chime: "رنين",
   Choose: "اختيار",
-  "Choose one season package. Harbor will match and download every available episode from it.":
+  "Choose one season package. Havoc Cine will match and download every available episode from it.":
     "اختر حزمة موسم واحدة. سيطابق HAVOC CINE وينزّل كل حلقة متاحة منها.",
   "Choose where subtitle timing feedback appears and how large it is.":
     "اختر مكان ظهور مؤشر توقيت الترجمة وحجمه.",
   "Choose who can see the friends on your profile": "اختر من يمكنه رؤية الأصدقاء في ملفك الشخصي",
   Cinematography: "التصوير السينمائي",
-  "Claim one so people can find you across Harbor.":
-    "احجز واحدًا ليتمكن الآخرون من إيجادك في Harbor.",
+  "Claim one so people can find you across Havoc Cine.":
+    "احجز واحدًا ليتمكن الآخرون من إيجادك في Havoc Cine.",
   Collapse: "طي",
   "Community collections are coming soon": "مجموعات المجتمع قادمة قريبًا",
   Completed: "مكتمل",
@@ -161,20 +161,20 @@ const coverage: Record<string, string> = {
   Guide: "الدليل",
   HI: "HI",
   Handle: "المعرّف",
-  "Harbor found episode sources, but none was a downloadable package for {season}. Try another addon or refresh the sources.":
+  "Havoc Cine found episode sources, but none was a downloadable package for {season}. Try another addon or refresh the sources.":
     "وجد HAVOC CINE مصادر للحلقات، لكن لا شيء منها حزمة قابلة للتنزيل لـ {season}. جرّب إضافة أخرى أو حدّث المصادر.",
   "Hide replies": "إخفاء الردود",
   Highlights: "أبرز اللحظات",
   Horizontal: "أفقي",
   Host: "المضيف",
-  "How people find you across Harbor.": "كيف يجدك الآخرون في Harbor.",
+  "How people find you across Havoc Cine.": "كيف يجدك الآخرون في Havoc Cine.",
   ID: "المعرّف",
   Imported: "مُستورد",
   "In this collection": "في هذه المجموعة",
   Information: "معلومات",
   Interrupted: "متوقف",
   Invert: "عكس",
-  "Join Harbor": "انضم إلى HAVOC CINE",
+  "Join Havoc Cine": "انضم إلى HAVOC CINE",
   Keep: "إبقاء",
   Language: "اللغة",
   Latest: "الأحدث",
@@ -224,9 +224,9 @@ const coverage: Record<string, string> = {
   Ongoing: "مستمر",
   Online: "متصل",
   "Only me": "أنا فقط",
-  "Open Harbor on desktop to verify ownership in your browser.":
+  "Open Havoc Cine on desktop to verify ownership in your browser.":
     "افتح HAVOC CINE على سطح المكتب للتحقق من الملكية في متصفحك.",
-  "Opens Stremio in your browser. Works with email, Facebook, and Apple. Harbor never sees your password.":
+  "Opens Stremio in your browser. Works with email, Facebook, and Apple. Havoc Cine never sees your password.":
     "يفتح Stremio في متصفحك. يعمل بالبريد وفيسبوك وآبل. لا يرى HAVOC CINE كلمة مرورك أبدًا.",
   "Ownership verified": "تم التحقق من الملكية",
   "Page background": "خلفية الصفحة",
@@ -255,7 +255,7 @@ const coverage: Record<string, string> = {
   Pulse: "نبض",
   Queue: "قائمة الانتظار",
   Queued: "في قائمة الانتظار",
-  "Queued {queued} of {total} episodes. Harbor could not match every episode in this package.":
+  "Queued {queued} of {total} episodes. Havoc Cine could not match every episode in this package.":
     "تمت إضافة {queued} من {total} حلقة إلى قائمة الانتظار. لم يستطع HAVOC CINE مطابقة كل حلقة في هذه الحزمة.",
   Quiet: "هادئ",
   REC: "REC",
@@ -307,8 +307,8 @@ const coverage: Record<string, string> = {
   Seasons: "المواسم",
   Servers: "الخوادم",
   Share: "مشاركة",
-  "Shared collections from across Harbor will show up here soon.":
-    "ستظهر هنا قريبًا المجموعات المشتركة من كل أنحاء Harbor.",
+  "Shared collections from across Havoc Cine will show up here soon.":
+    "ستظهر هنا قريبًا المجموعات المشتركة من كل أنحاء Havoc Cine.",
   "Show 1 reply": "عرض رد واحد",
   "Show More info button": 'عرض زر "مزيد من المعلومات"',
   "Show addon names": "إظهار أسماء الإضافات",
@@ -325,11 +325,11 @@ const coverage: Record<string, string> = {
   Shown: "ظاهر",
   "Shown on the card and at the top of the page.": "يظهر على البطاقة وأعلى الصفحة.",
   Shows: "المسلسلات",
-  "Sign in to Harbor to check availability.": "سجّل الدخول إلى HAVOC CINE للتحقق من التوفر.",
+  "Sign in to Havoc Cine to check availability.": "سجّل الدخول إلى HAVOC CINE للتحقق من التوفر.",
   "Sign in to pick up where you left off.": "سجّل الدخول لتكمل من حيث توقفت.",
   "Sign in to upload a custom image.": "سجّل الدخول لرفع صورة مخصصة.",
   "Signed in as {username}": "مسجّل الدخول باسم {username}",
-  "Signed in to your Harbor account": "مسجّل الدخول إلى حساب HAVOC CINE الخاص بك",
+  "Signed in to your Havoc Cine account": "مسجّل الدخول إلى حساب HAVOC CINE الخاص بك",
   Silent: "صامت",
   Size: "الحجم",
   Socials: "الشبكات الاجتماعية",
@@ -477,13 +477,13 @@ const coverage: Record<string, string> = {
   "· {n} noms": "· {n} ترشيحات",
   "Big Picture": "وضع الشاشة الكبيرة",
   "Leave Big Picture": "مغادرة وضع الشاشة الكبيرة",
-  "A full screen, couch friendly Harbor for TVs, handhelds and big monitors.":
+  "A full screen, couch friendly Havoc Cine for TVs, handhelds and big monitors.":
     "واجهة HAVOC CINE بملء الشاشة مصممة للمشاهدة من الأريكة: التلفزيونات والأجهزة المحمولة والشاشات الكبيرة.",
   "Show the Big Picture button": "إظهار زر وضع الشاشة الكبيرة",
-  "Adds a Big Picture button to Harbor's navigation. Turn this off to keep it out of the way.":
-    "يضيف زر وضع الشاشة الكبيرة إلى شريط التنقل في Harbor. أوقفه لإبقائه بعيدًا عن الطريق.",
+  "Adds a Big Picture button to Havoc Cine's navigation. Turn this off to keep it out of the way.":
+    "يضيف زر وضع الشاشة الكبيرة إلى شريط التنقل في Havoc Cine. أوقفه لإبقائه بعيدًا عن الطريق.",
   "Open in Big Picture": "الفتح في وضع الشاشة الكبيرة",
-  "Launch straight into Big Picture when Harbor starts. Press Esc at any time to leave.":
+  "Launch straight into Big Picture when Havoc Cine starts. Press Esc at any time to leave.":
     "يبدأ HAVOC CINE مباشرة في وضع الشاشة الكبيرة عند التشغيل. اضغط Esc في أي وقت للخروج.",
   "Almost done": "أوشك على الانتهاء",
   "Jump back in": "تابع ما بدأته",
@@ -495,7 +495,7 @@ const coverage: Record<string, string> = {
   "Box office": "إيرادات الشباك",
   Length: "المدة",
   "Couldn't load your catalogs": "تعذر تحميل الكتالوجات",
-  "Harbor couldn't reach the catalog servers. Check the connection and reopen Big Picture.":
+  "Havoc Cine couldn't reach the catalog servers. Check the connection and reopen Big Picture.":
     "تعذر على HAVOC CINE الوصول إلى خوادم الكتالوج. تحقق من الاتصال وأعد فتح وضع الشاشة الكبيرة.",
   Letters: "حروف",
   Symbols: "رموز",
@@ -505,7 +505,7 @@ const coverage: Record<string, string> = {
   "Nothing saved yet. Add a title from any details page.":
     "لا يوجد شيء محفوظ بعد. أضف عنوانًا من أي صفحة تفاصيل.",
   "Your watchlist is empty.": "قائمة المشاهدة فارغة.",
-  "Search Harbor": "البحث في HAVOC CINE",
+  "Search Havoc Cine": "البحث في HAVOC CINE",
   "{n} results": "{n} نتيجة",
   "Looking...": "جارٍ البحث...",
   "Start typing to search movies and series.": "ابدأ الكتابة للبحث عن الأفلام والمسلسلات.",
@@ -517,9 +517,9 @@ const coverage: Record<string, string> = {
   "Drifting poster wall behind the interface. Turn off on low power devices.":
     "جدار ملصقات متحرك خلف الواجهة. أوقفه على الأجهزة منخفضة الأداء.",
   "Controller navigation": "التنقل بذراع التحكم",
-  "Use a gamepad or remote to move around Harbor":
+  "Use a gamepad or remote to move around Havoc Cine":
     "استخدم ذراع تحكم أو جهاز تحكم عن بعد للتنقل في HAVOC CINE",
-  "Launch straight into Big Picture when Harbor starts":
+  "Launch straight into Big Picture when Havoc Cine starts":
     "البدء مباشرة في وضع الشاشة الكبيرة عند تشغيل HAVOC CINE",
   "Quick panel": "اللوحة السريعة",
   "No trailer available for {name}": "لا يوجد مقطع دعائي لـ {name}",
@@ -562,9 +562,9 @@ const coverage: Record<string, string> = {
   "Moved subtitles 0.25 seconds later.": "تم تأخير الترجمة 0.25 ثانية.",
   "Moved subtitles 0.25 seconds earlier.": "تم تقديم الترجمة 0.25 ثانية.",
   Synced: "متزامنة",
-  "When a subtitle runs early or late, Harbor measures the speech and corrects the timing on its own.":
+  "When a subtitle runs early or late, Havoc Cine measures the speech and corrects the timing on its own.":
     "عندما تظهر الترجمة مبكرًا أو متأخرًا، يقيس HAVOC CINE الكلام ويصحح التوقيت تلقائيًا.",
-  "Downloaded subtitles can arrive after playback starts. Harbor switches from a temporary track when a stronger release match becomes available.":
+  "Downloaded subtitles can arrive after playback starts. Havoc Cine switches from a temporary track when a stronger release match becomes available.":
     "قد تصل الترجمات المحمّلة بعد بدء التشغيل. يستبدل HAVOC CINE المسار المؤقت عند توفر تطابق أقوى مع الإصدار.",
   "Only embedded subtitles are available right now.": "لا تتوفر الآن سوى الترجمات المضمّنة.",
   "Search all sources again": "إعادة البحث في كل المصادر",
@@ -593,9 +593,9 @@ const coverage: Record<string, string> = {
     "لم يُعثر على أي مصدر لأي من هذه الحلقات. جرّب التحديث أو إضافة أخرى.",
   "Queued {queued} of {total} episodes.": "أُضيفت {queued} من أصل {total} حلقة إلى القائمة.",
   "Could not queue these episodes.": "تعذّرت إضافة هذه الحلقات إلى القائمة.",
-  "Harbor found episode sources for {season}, but none of them is a single downloadable package. It can still fetch the episodes one at a time.":
+  "Havoc Cine found episode sources for {season}, but none of them is a single downloadable package. It can still fetch the episodes one at a time.":
     "عثر HAVOC CINE على مصادر لحلقات {season}، لكن لا توجد بينها حزمة واحدة قابلة للتنزيل. لا يزال بإمكانه جلب الحلقات واحدة تلو الأخرى.",
-  "None of your addons returned a downloadable package for {season}. Harbor can still fetch the episodes one at a time, or you can refresh the sources.":
+  "None of your addons returned a downloadable package for {season}. Havoc Cine can still fetch the episodes one at a time, or you can refresh the sources.":
     "لم تُرجع أي من إضافاتك حزمة قابلة للتنزيل لـ {season}. لا يزال بإمكان HAVOC CINE جلب الحلقات واحدة تلو الأخرى، أو يمكنك تحديث المصادر.",
   "Download episode by episode": "التنزيل حلقة تلو الأخرى",
   "Test mode: your controller only moves this diagram. Press Esc to stop.":
@@ -606,10 +606,10 @@ const coverage: Record<string, string> = {
   Pointer: "مؤشر",
   Dot: "نقطة",
   "Controller cursor": "مؤشر ذراع التحكم",
-  "The pointer your right stick moves around Harbor. Pick a shape or use your own image.":
-    "المؤشر الذي تحرّكه بعصا التحكم اليمنى داخل Harbor. اختر شكلًا أو استخدم صورتك الخاصة.",
+  "The pointer your right stick moves around Havoc Cine. Pick a shape or use your own image.":
+    "المؤشر الذي تحرّكه بعصا التحكم اليمنى داخل Havoc Cine. اختر شكلًا أو استخدم صورتك الخاصة.",
   "Your own image": "صورتك الخاصة",
-  "PNG, WEBP, SVG or GIF. Harbor shrinks it to 128px so it stays small on disk.":
+  "PNG, WEBP, SVG or GIF. Havoc Cine shrinks it to 128px so it stays small on disk.":
     "PNG أو WEBP أو SVG أو GIF. يصغّرها HAVOC CINE إلى 128 بكسل لتبقى صغيرة على القرص.",
   "Remove image": "إزالة الصورة",
   "That image could not be used. Try a smaller PNG or WEBP.":
@@ -619,27 +619,27 @@ const coverage: Record<string, string> = {
     "كبّره لتلفاز في آخر الغرفة، وصغّره لشاشة مكتب.",
   "{n} px": "{n} بكسل",
   "Actual size on screen": "الحجم الفعلي على الشاشة",
-  "Harbor's full video engine. Plays anything you throw at it.":
-    "محرك الفيديو الكامل في Harbor. يشغّل كل ما تعطيه إياه.",
-  "libmpv did not load, so playback falls back to HTML5 and formats like MKV may refuse to play. On Linux, install your distribution's libmpv package, then restart Harbor.":
-    "لم تُحمّل libmpv، لذا يعود التشغيل إلى HTML5 وقد ترفض صيغ مثل MKV العمل. على لينكس، ثبّت حزمة libmpv الخاصة بتوزيعتك ثم أعد تشغيل Harbor.",
+  "Havoc Cine's full video engine. Plays anything you throw at it.":
+    "محرك الفيديو الكامل في Havoc Cine. يشغّل كل ما تعطيه إياه.",
+  "libmpv did not load, so playback falls back to HTML5 and formats like MKV may refuse to play. On Linux, install your distribution's libmpv package, then restart Havoc Cine.":
+    "لم تُحمّل libmpv، لذا يعود التشغيل إلى HTML5 وقد ترفض صيغ مثل MKV العمل. على لينكس، ثبّت حزمة libmpv الخاصة بتوزيعتك ثم أعد تشغيل Havoc Cine.",
   "{n} hours": "{n} ساعة",
   "{n} GB": "{n} غيغابايت",
-  "Another program already holds this port, usually a Stremio server that is running on this machine. Harbor tried its spare ports too. Stop that server, or leave it running and point Harbor at it in Remote streaming server below.":
+  "Another program already holds this port, usually a Stremio server that is running on this machine. Havoc Cine tried its spare ports too. Stop that server, or leave it running and point Havoc Cine at it in Remote streaming server below.":
     "برنامج آخر يشغل هذا المنفذ بالفعل، وغالبًا ما يكون خادم Stremio يعمل على هذا الجهاز. جرّب HAVOC CINE منافذه الاحتياطية أيضًا. أوقف ذلك الخادم، أو اتركه يعمل ووجّه HAVOC CINE إليه من خادم البث البعيد أدناه.",
   "Open here": "افتح هنا",
   "Scan with your phone camera, or type the address above.":
     "امسح بكاميرا هاتفك، أو اكتب العنوان أعلاه.",
   "No Wi-Fi address yet. Other devices cannot reach this computer.":
     "لا يوجد عنوان Wi-Fi بعد. لا تستطيع الأجهزة الأخرى الوصول إلى هذا الحاسوب.",
-  "Harbor in a browser": "HAVOC CINE في المتصفح",
+  "Havoc Cine in a browser": "HAVOC CINE في المتصفح",
   "This exact install, served as a web app. Open it on a phone, laptop or TV browser and it streams through this computer.":
     "هذا التثبيت نفسه، مقدَّمًا كتطبيق ويب. افتحه على هاتف أو حاسوب محمول أو متصفح تلفاز وسيبثّ عبر هذا الحاسوب.",
   "Play, pause, seek, volume and casting from the couch.":
     "التشغيل والإيقاف والتقديم ومستوى الصوت والبث من على الأريكة.",
   "Turn pages, zoom and switch modes while you read on the big screen.":
     "اقلب الصفحات وكبّر الصورة وبدّل الأوضاع وأنت تقرأ على الشاشة الكبيرة.",
-  "One switch serves Harbor on your network. Scan a code below with your phone, or open an address on any device on the same Wi-Fi.":
+  "One switch serves Havoc Cine on your network. Scan a code below with your phone, or open an address on any device on the same Wi-Fi.":
     "مفتاح واحد يقدّم HAVOC CINE على شبكتك. امسح رمزًا أدناه بهاتفك، أو افتح عنوانًا على أي جهاز على شبكة Wi-Fi نفسها.",
   "Powers everything on this page: the web app, the phone remote, and the manga reader remote.":
     "يشغّل كل شيء في هذه الصفحة: تطبيق الويب، وريموت الهاتف، وريموت قارئ المانغا.",
@@ -665,12 +665,12 @@ const coverage: Record<string, string> = {
   "Bestseller lists in the eBook section.": "قوائم الكتب الأكثر مبيعًا في قسم الكتب الإلكترونية.",
   "New York Times · bestseller lists": "New York Times · قوائم الكتب الأكثر مبيعًا",
   "NYT Books API key": "مفتاح API لخدمة NYT Books",
-  "Choose whether Harbor prefers direct and debrid sources, peer-to-peer torrents, or shows both.":
+  "Choose whether Havoc Cine prefers direct and debrid sources, peer-to-peer torrents, or shows both.":
     "اختر ما إذا كان HAVOC CINE يفضّل المصادر المباشرة وdebrid أو تورنت الند للند أو يعرض كليهما.",
   "Save to library": "Save to library",
   "In library": "In library",
   "In your library": "In your library",
-  'Right-click any title in Harbor or hit "Save to library" on its detail page to add it here.':
+  'Right-click any title in Havoc Cine or hit "Save to library" on its detail page to add it here.':
     'Right-click any title in HAVOC CINE or hit "Save to library" on its detail page to add it here.',
   "Add to all trackers": "Add to all trackers",
   "Remove from all trackers": "Remove from all trackers",

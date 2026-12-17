@@ -13,7 +13,7 @@ export const TEN_FOOT_OVERSCAN = 0.02;
 // Must stay equal to STORAGE_KEY in lib/settings/defaults. It is duplicated
 // instead of imported because that module drags the theme graph in behind it,
 // and this one resolves at import time underneath the focus core.
-const SETTINGS_KEY = "harbor.settings";
+const SETTINGS_KEY = "havoc.settings";
 
 // Set-top browsers declare their form factor in the user agent and nowhere
 // else. There is no API for "am I on a television". Fire TV stamps an

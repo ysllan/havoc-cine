@@ -15,7 +15,7 @@ export type AutoDlContext = {
 
 export function readAuthKey(): string | null {
   try {
-    const raw = localStorage.getItem("harbor.auth");
+    const raw = localStorage.getItem("havoc.auth");
     if (!raw) return null;
     return (JSON.parse(raw) as { authKey?: string }).authKey ?? null;
   } catch {
@@ -25,7 +25,7 @@ export function readAuthKey(): string | null {
 
 function readActiveSource(): { profileId: string; linked: boolean } {
   try {
-    const raw = localStorage.getItem("harbor.profiles.v1");
+    const raw = localStorage.getItem("havoc.profiles.v1");
     if (!raw) return { profileId: "default", linked: true };
     const s = JSON.parse(raw) as {
       profiles?: Array<{ id: string; settingsLinked?: boolean }>;

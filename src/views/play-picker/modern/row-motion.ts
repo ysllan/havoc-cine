@@ -1,4 +1,4 @@
-const GLIDE = "harbor-modern-glide";
+const GLIDE = "havoc-modern-glide";
 /** More rows than this moving at once would be a shake and no longer a glide. */
 const MOST_ROWS = 80;
 

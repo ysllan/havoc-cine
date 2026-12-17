@@ -4,7 +4,7 @@ struct TempTree(PathBuf);
 
 impl TempTree {
     fn new(name: &str) -> Self {
-        let dir = std::env::temp_dir().join(format!("harbor-fs-scope-{}-{name}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("havoc-fs-scope-{}-{name}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(dir.join("sub")).expect("create temp tree");
         std::fs::write(dir.join("cover.png"), b"png").expect("write temp file");

@@ -1,5 +1,5 @@
 import { safeFetchBytes } from "@/lib/safe-fetch";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 import { GameRequestPool } from "./request-pool";
 import {
   completionTimeQuery,
@@ -22,7 +22,7 @@ export async function loadCompletionTimes(
   return pool.run(async () => {
     if (Date.now() < unavailableUntil) return null;
     const response = await safeFetchBytes(
-      `${HARBOR_API_BASE}/api/igdb/game_time_to_beats`,
+      `${HAVOC_API_BASE}/api/igdb/game_time_to_beats`,
       {
         method: "POST",
         headers: { "content-type": "text/plain" },

@@ -5,34 +5,34 @@ export const title = "Terms of service";
 export const label = "Terms";
 
 const INTRO =
-  "Last updated 12 August 2026. These terms cover the Harbor application and the installer you are " +
+  "Last updated 12 August 2026. These terms cover the Havoc Cine application and the installer you are " +
   "running now. They are short on purpose. Read them before you continue.";
 
 const SECTIONS = [
   {
-    heading: "Harbor is a media client",
+    heading: "Havoc Cine is a media client",
     body: [
-      "Harbor is a media client that runs on your own computer. It plays video, remembers what you " +
+      "Havoc Cine is a media client that runs on your own computer. It plays video, remembers what you " +
         "have watched, and organizes the libraries you point it at.",
-      "Harbor is not a streaming service, not a subscription, and not a catalog. Freshly installed and " +
+      "Havoc Cine is not a streaming service, not a subscription, and not a catalog. Freshly installed and " +
         "left alone, it has nothing to play.",
     ],
   },
   {
     heading: "You supply the sources",
     body: [
-      "Every catalog, stream, subtitle and piece of artwork that Harbor shows you arrives from an " +
-        "addon. You choose which addons to install and you supply the address of each one. Harbor " +
+      "Every catalog, stream, subtitle and piece of artwork that Havoc Cine shows you arrives from an " +
+        "addon. You choose which addons to install and you supply the address of each one. Havoc Cine " +
         "ships with none of its own.",
-      "Harbor does not curate, rank, endorse or verify addons, and it has no relationship with the " +
-        "people who write them. An addon you install can answer any request Harbor makes on your " +
+      "Havoc Cine does not curate, rank, endorse or verify addons, and it has no relationship with the " +
+        "people who write them. An addon you install can answer any request Havoc Cine makes on your " +
         "behalf, so install only the ones you trust.",
     ],
   },
   {
     heading: "No content is hosted or provided",
     body: [
-      "Harbor hosts no media, stores no media and indexes no media. Harbor operates no source, no " +
+      "Havoc Cine hosts no media, stores no media and indexes no media. Havoc Cine operates no source, no " +
         "tracker, no index and no debrid service. Nothing you watch is served by us.",
       "When you press play, the request goes to a service you chose and configured, and the response " +
         "comes back from that service. What it makes available, and whether you are entitled to reach " +
@@ -43,7 +43,7 @@ const SECTIONS = [
     heading: "Your responsibility",
     body: [
       "You are responsible for the addons you install, the accounts you connect, and the material you " +
-        "reach through them. You agree to use Harbor only in ways that are lawful where you live, and " +
+        "reach through them. You agree to use Havoc Cine only in ways that are lawful where you live, and " +
         "to respect the rights of the people who made the work you are watching. If you cannot tell " +
         "whether a source is legitimate, do not use it.",
     ],
@@ -52,7 +52,7 @@ const SECTIONS = [
     heading: "Your data",
     body: [
       "Your settings, your library and your playback history stay on this computer. If you create a " +
-        "Harbor account and turn on sync, the data you choose to sync is also held on Harbor servers " +
+        "Havoc Cine account and turn on sync, the data you choose to sync is also held on Havoc Cine servers " +
         "so that your devices can share it. Credentials for the services you connect are kept on your " +
         "machine and are never sent to us.",
     ],
@@ -60,15 +60,15 @@ const SECTIONS = [
   {
     heading: "Updates",
     body: [
-      "Harbor checks for updates and can install them for you. A later release may carry revised " +
-        "terms, and the current text always travels with the application. If you keep using Harbor " +
+      "Havoc Cine checks for updates and can install them for you. A later release may carry revised " +
+        "terms, and the current text always travels with the application. If you keep using Havoc Cine " +
         "after an update, you accept the terms that came with it.",
     ],
   },
   {
     heading: "No warranty",
     body: [
-      "Harbor is provided as is and as available, without warranty of any kind, whether express or " +
+      "Havoc Cine is provided as is and as available, without warranty of any kind, whether express or " +
         "implied, including the implied warranties of merchantability, fitness for a particular " +
         "purpose, and noninfringement. We do not warrant that playback will be uninterrupted, that " +
         "any addon will keep working, or that the software is free of defects.",
@@ -77,7 +77,7 @@ const SECTIONS = [
   {
     heading: "Limitation of liability",
     body: [
-      "To the fullest extent permitted by law, the Harbor authors and contributors are not liable for " +
+      "To the fullest extent permitted by law, the Havoc Cine authors and contributors are not liable for " +
         "any claim, damage, loss of data, lost profit, or other liability arising out of the software " +
         "or the use of it, whether in an action of contract, tort or otherwise. Where a limitation of " +
         "this kind is not permitted, our liability is limited to the smallest amount the law allows.",
@@ -86,7 +86,7 @@ const SECTIONS = [
   {
     heading: "License",
     body: [
-      "Harbor is open source. The license file that ships with the application governs the source " +
+      "Havoc Cine is open source. The license file that ships with the application governs the source " +
         "code itself, and nothing written here reduces the rights that license grants you.",
     ],
   },
@@ -104,7 +104,7 @@ const CHECK_GLYPH =
   'stroke-linecap="round" stroke-linejoin="round">' +
   '<path d="M2 5.3 L4 7.4 L8 2.9" pathLength="1" /></svg>';
 
-const AGREE_LABEL = "I accept the Harbor Terms of Service";
+const AGREE_LABEL = "I accept the Havoc Cine Terms of Service";
 const HINT_OFF = "Accept the terms to continue.";
 const HINT_ON = "Continue to choose what gets installed.";
 
@@ -153,7 +153,7 @@ function buildCard() {
   scroll.className = "hb-fade hb-terms-scroll";
   scroll.tabIndex = 0;
   scroll.setAttribute("role", "region");
-  scroll.setAttribute("aria-label", "Harbor terms of service");
+  scroll.setAttribute("aria-label", "Havoc Cine terms of service");
   scroll.appendChild(buildProse());
   well.appendChild(scroll);
 

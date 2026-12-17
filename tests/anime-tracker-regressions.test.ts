@@ -81,21 +81,21 @@ test("season switching remounts only the correct provider buttons without duplic
     assert.match(
       DETAIL,
       new RegExp(
-        `<${component}\\s+key=\\{\\x60${provider}:\\$\\{${id}\\}\\x60\\}\\s+harborId=\\{${id}\\}`,
+        `<${component}\\s+key=\\{\\x60${provider}:\\$\\{${id}\\}\\x60\\}\\s+havocId=\\{${id}\\}`,
       ),
       `${component} must use a provider-scoped season key`,
     );
   }
   for (const provider of ["anilist", "simkl", "pmdb"]) {
     assert.ok(
-      overflow.includes("key={`" + provider + ":${" + provider + ".harborId}`}"),
+      overflow.includes("key={`" + provider + ":${" + provider + ".havocId}`}"),
       `${provider} compact menu must also use a provider-scoped key`,
     );
   }
-  assert.match(DETAIL, /simkl=\{\s*listTrackerId\s*\?\s*\{\s*harborId: listTrackerId/);
+  assert.match(DETAIL, /simkl=\{\s*listTrackerId\s*\?\s*\{\s*havocId: listTrackerId/);
   assert.match(
     DETAIL,
-    /anilist=\{isAnime && animeTrackerId \? \{ harborId: animeTrackerId \} : null\}/,
+    /anilist=\{isAnime && animeTrackerId \? \{ havocId: animeTrackerId \} : null\}/,
   );
   assert.doesNotMatch(
     episodes,

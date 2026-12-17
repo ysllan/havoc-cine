@@ -20,7 +20,7 @@ type OnboardingValue = {
   dismiss: (key: string) => void;
 };
 
-const STORAGE_KEY = "harbor.onboarding";
+const STORAGE_KEY = "havoc.onboarding";
 export const CONTENT_ADVISORY_NUDGE = "content-advisory";
 const DEFAULT: Flags = { onboarded: false, nudges: { [CONTENT_ADVISORY_NUDGE]: false } };
 

@@ -73,17 +73,17 @@ function manifest() {
     notes: "Test fixes",
     platforms: {
       "windows-x86_64": {
-        url: "https://example.test/0.9.123/Harbor.exe",
+        url: "https://example.test/0.9.123/Havoc Cine.exe",
         signature: "signed-test-artifact",
       },
       "darwin-aarch64": {
-        url: "https://example.test/0.9.123/Harbor.app.tar.gz",
+        url: "https://example.test/0.9.123/Havoc Cine.app.tar.gz",
         signature: "signed-mac-artifact",
       },
     },
     installer: {
       "windows-x86_64": {
-        url: "https://example.test/0.9.123/Harbor-installer.exe",
+        url: "https://example.test/0.9.123/Havoc Cine-installer.exe",
         signature: "signed-test-installer",
         payloadVersion: 9123,
         size: 2048,
@@ -99,7 +99,7 @@ function manifest() {
         recoveryProtocol: 1,
         payloadVersion: 9122,
         size: 1024,
-        url: "https://example.test/updates/Harbor_0.9.122_x64-installer.exe",
+        url: "https://example.test/updates/Havoc Cine_0.9.122_x64-installer.exe",
         signature: "beta-signature",
       },
     ],
@@ -110,15 +110,15 @@ const RELEASES = "https://github.com/HarborCommunity/Harbor/releases/download";
 
 // The latest.json scripts/updater-manifest.mjs writes for one release.
 function latestManifest(platform = "windows-x86_64", version = "0.9.123", tag = `v${version}`) {
-  const shipyard = `${RELEASES}/${tag}/harbor-shipyard-${tag}-windows.exe`;
+  const installer = `${RELEASES}/${tag}/havoc-cine-installer-${tag}-windows.exe`;
   const platforms: Record<string, { url: string; signature: string }> = {
-    "windows-x86_64": { url: shipyard, signature: "shipyard-signature" },
+    "windows-x86_64": { url: installer, signature: "installer-signature" },
     "darwin-aarch64": {
-      url: `${RELEASES}/${tag}/Harbor_${version}_macos-apple-silicon-aarch64.app.tar.gz`,
+      url: `${RELEASES}/${tag}/Havoc Cine_${version}_macos-apple-silicon-aarch64.app.tar.gz`,
       signature: "mac-signature",
     },
     "linux-x86_64": {
-      url: `${RELEASES}/${tag}/Harbor_${version}_amd64.AppImage`,
+      url: `${RELEASES}/${tag}/Havoc Cine_${version}_amd64.AppImage`,
       signature: "appimage-signature",
     },
   };
@@ -129,8 +129,8 @@ function latestManifest(platform = "windows-x86_64", version = "0.9.123", tag = 
     platforms: { [platform]: platforms[platform] ?? platforms["windows-x86_64"] },
     installer: {
       "windows-x86_64": {
-        url: shipyard,
-        signature: "shipyard-signature",
+        url: installer,
+        signature: "installer-signature",
         size: 2048,
         payloadVersion: installerPlan.payloadVersionFor(version),
       },
@@ -204,7 +204,7 @@ function harness(
   } = {},
 ) {
   const localStorage = storage();
-  localStorage.setItem("harbor.settings", JSON.stringify({ betaUpdates: !!options.beta }));
+  localStorage.setItem("havoc.settings", JSON.stringify({ betaUpdates: !!options.beta }));
   const calls = {
     headers: [] as unknown[],
     fetchHeaders: [] as unknown[],
@@ -353,7 +353,7 @@ function harness(
           };
         },
       },
-      "@/lib/config/endpoints": { HARBOR_API_BASE: "https://example.test" },
+      "@/lib/config/endpoints": { HAVOC_API_BASE: "https://example.test" },
       "@/lib/i18n": { t: (s: string) => s },
       "./latest-release": latestRelease,
       "./release-links": releaseLinks,
@@ -366,7 +366,7 @@ function harness(
       },
       "./beta-return": betaReturn,
       "./handoff": handoff,
-      "@/lib/backup": { buildBackup: async () => ({ format: "harbor-backup", data: {} }) },
+      "@/lib/backup": { buildBackup: async () => ({ format: "havoc-backup", data: {} }) },
       "@tauri-apps/api/app": {
         async getVersion() {
           return options.version ?? "0.9.121";
@@ -432,7 +432,7 @@ test("development builds leave installed-release update and recovery state untou
     const h = harness({ dev: true, beta: channel === "beta" });
     if (channel === "experimental") h.updater.setExperimentalUpdates(true);
     const pending = JSON.stringify({ version: "999.0.0", channel });
-    h.localStorage.setItem("harbor.update.pending", pending);
+    h.localStorage.setItem("havoc.update.pending", pending);
     h.updater.startUpdateWatcher();
     await h.updater.checkForUpdate(true);
     await h.updater.prepareBetaReturn("0.9.122");
@@ -447,7 +447,7 @@ test("development builds leave installed-release update and recovery state untou
       0,
     );
     assert.equal(h.updater.useUpdate().status, "idle");
-    assert.equal(h.localStorage.getItem("harbor.update.pending"), pending);
+    assert.equal(h.localStorage.getItem("havoc.update.pending"), pending);
   }
 });
 
@@ -464,7 +464,7 @@ test("account requests use native-aware transport and retry with the refreshed t
         return true;
       },
     },
-    "@/lib/config/endpoints": { HARBOR_API_BASE: "https://example.test" },
+    "@/lib/config/endpoints": { HAVOC_API_BASE: "https://example.test" },
     "@/lib/safe-fetch": {
       safeFetch: async (url: string, options: { headers: unknown; signal: unknown }) => {
         calls.push({
@@ -538,7 +538,7 @@ test("isolated context review never starts normal or experimental update request
   assert.equal(h.calls.install, 0);
 });
 
-test("experimental access recognizes only the approved Harbor account badges", () => {
+test("experimental access recognizes only the approved Havoc Cine account badges", () => {
   let author: { badges?: Array<{ name: string }> } | null = null;
   const access = load<ExperimentalAccess>(
     "src/lib/updater/experimental-access.ts",
@@ -624,7 +624,7 @@ test("consent is durable, restores the previous normal channel, and fails closed
   const h = harness({ beta: true });
   assert.equal(h.channel.selectedUpdateChannel(), "beta");
   assert.ok(h.updater.setExperimentalUpdates(true));
-  h.localStorage.setItem("harbor.settings", '{"betaUpdates":false}');
+  h.localStorage.setItem("havoc.settings", '{"betaUpdates":false}');
   assert.equal(h.channel.selectedUpdateChannel(), "experimental");
   assert.ok(h.updater.setExperimentalUpdates(false));
   assert.equal(h.channel.selectedUpdateChannel(), "beta");
@@ -861,7 +861,7 @@ test("switching after download or during native preparation prevents stale insta
   await h.updater.installUpdate();
   assert.equal(h.calls.install + h.calls.launch, 0);
   assert.equal(h.updater.useUpdate().status, "error");
-  assert.equal(h.localStorage.getItem("harbor.update.pending"), null);
+  assert.equal(h.localStorage.getItem("havoc.update.pending"), null);
   h.updater.setExperimentalUpdates(true);
   await h.updater.checkForUpdate();
   await h.updater.downloadUpdate();
@@ -893,7 +893,7 @@ test("explicit return verifies the exact approved target, backs up, and does not
   assert.equal(h.calls.backup, 1);
   assert.equal(h.calls.launch, 1);
   assert.equal(h.channel.selectedUpdateChannel(), "experimental");
-  assert.equal(JSON.parse(h.localStorage.getItem("harbor.update.pending")!).intent, "return-beta");
+  assert.equal(JSON.parse(h.localStorage.getItem("havoc.update.pending")!).intent, "return-beta");
 });
 
 test("failed approval, signature, backup or launch never silently switches to beta", async () => {
@@ -923,10 +923,10 @@ test("failed approval, signature, backup or launch never silently switches to be
 test("return preferences update all profile mirrors only at the exact beta version and can undo a failed launch", () => {
   const h = harness({ version: "0.9.123" });
   h.updater.setExperimentalUpdates(true);
-  h.localStorage.setItem("harbor.settings.shared", '{"betaUpdates":false,"volume":73}');
-  h.localStorage.setItem("harbor.settings.profile1", '{"betaUpdates":false,"volume":55}');
+  h.localStorage.setItem("havoc.settings.shared", '{"betaUpdates":false,"volume":73}');
+  h.localStorage.setItem("havoc.settings.profile1", '{"betaUpdates":false,"volume":55}');
   h.localStorage.setItem(
-    "harbor.update.pending",
+    "havoc.update.pending",
     '{"intent":"return-beta","version":"0.9.122","recoverable":true}',
   );
   h.betaReturn.completeBetaReturnPreferences("0.9.123");
@@ -934,14 +934,14 @@ test("return preferences update all profile mirrors only at the exact beta versi
   assert.equal(h.betaReturn.returnedToExactVersion("0.9.123", "0.9.122"), false);
   h.betaReturn.completeBetaReturnPreferences("0.9.122");
   assert.equal(h.channel.selectedUpdateChannel(), "beta");
-  assert.deepEqual(JSON.parse(h.localStorage.getItem("harbor.settings.shared")!), {
+  assert.deepEqual(JSON.parse(h.localStorage.getItem("havoc.settings.shared")!), {
     betaUpdates: true,
     volume: 73,
   });
-  h.localStorage.setItem("harbor.settings.shared", '{"betaUpdates":true,"volume":80}');
+  h.localStorage.setItem("havoc.settings.shared", '{"betaUpdates":true,"volume":80}');
   h.betaReturn.completeBetaReturnPreferences("0.9.123");
   assert.equal(h.channel.selectedUpdateChannel(), "experimental");
-  assert.deepEqual(JSON.parse(h.localStorage.getItem("harbor.settings.shared")!), {
+  assert.deepEqual(JSON.parse(h.localStorage.getItem("havoc.settings.shared")!), {
     betaUpdates: false,
     volume: 80,
   });
@@ -974,7 +974,7 @@ test("startup never reports a failed downgrade as success just because experimen
   const h = harness({ version: "0.9.123" });
   h.updater.setExperimentalUpdates(true);
   h.localStorage.setItem(
-    "harbor.update.pending",
+    "havoc.update.pending",
     JSON.stringify({
       intent: "return-beta",
       handoff: true,
@@ -995,7 +995,7 @@ test("startup never reports a failed downgrade as success just because experimen
 test("backups neither enroll another device nor erase this device's channel or staged state", async () => {
   const h = harness();
   h.updater.setExperimentalUpdates(true);
-  h.localStorage.setItem("harbor.update.pending", "local-pending");
+  h.localStorage.setItem("havoc.update.pending", "local-pending");
   const empty = {};
   const backup = load<BackupModule>(
     "src/lib/backup.ts",
@@ -1027,22 +1027,22 @@ test("backups neither enroll another device nor erase this device's channel or s
     { localStorage: h.localStorage },
   );
   const exported = await backup.buildBackup();
-  assert.ok(!Object.keys(exported.data).some((key) => key.startsWith("harbor.update.")));
+  assert.ok(!Object.keys(exported.data).some((key) => key.startsWith("havoc.update.")));
   const imported = {
     ...exported,
     sections: undefined,
     data: {
-      "harbor.example": "value",
-      "harbor.update.pending": "foreign-pending",
+      "havoc.example": "value",
+      "havoc.update.pending": "foreign-pending",
       [h.channel.UPDATE_CHANNEL_KEY]: '{"channel":"stable","normal":"stable"}',
     },
   };
   const parsed = backup.parseBackup(JSON.stringify(imported));
   assert.ok(parsed.ok);
-  if (parsed.ok) assert.deepEqual(parsed.backup.data, { "harbor.example": "value" });
+  if (parsed.ok) assert.deepEqual(parsed.backup.data, { "havoc.example": "value" });
   await backup.applyBackup(imported);
   assert.equal(h.channel.selectedUpdateChannel(), "experimental");
-  assert.equal(h.localStorage.getItem("harbor.update.pending"), "local-pending");
+  assert.equal(h.localStorage.getItem("havoc.update.pending"), "local-pending");
 });
 
 test("experimental copy has matching translation keys and interpolation tokens", () => {
@@ -1088,12 +1088,12 @@ test("a network failure during the latest.json check still reports an error", as
   assert.equal(h.updater.useUpdate().status, "error");
 });
 
-test("managed Windows installs stage the signed Shipyard installer from latest.json", async () => {
+test("managed Windows installs stage the signed Installer installer from latest.json", async () => {
   const h = harness({ managed: true });
   await h.updater.checkForUpdate();
   const handoff = h.updater.useUpdate().handoff;
-  assert.equal(handoff?.url, `${RELEASES}/v0.9.123/harbor-shipyard-v0.9.123-windows.exe`);
-  assert.equal(handoff?.signature, "shipyard-signature");
+  assert.equal(handoff?.url, `${RELEASES}/v0.9.123/havoc-cine-installer-v0.9.123-windows.exe`);
+  assert.equal(handoff?.signature, "installer-signature");
   assert.equal(handoff?.payloadVersion, 9123);
   assert.equal(handoff?.size, 2048);
   await h.updater.downloadUpdate();
@@ -1103,7 +1103,7 @@ test("managed Windows installs stage the signed Shipyard installer from latest.j
   assert.equal(h.calls.download + h.calls.install, 0);
 });
 
-test("the Shipyard block is refused when it is unsigned, off GitHub or for another version", () => {
+test("the Installer block is refused when it is unsigned, off GitHub or for another version", () => {
   const { readLatestRelease } = harness().latestRelease;
   const probe = {
     supported: true,
@@ -1116,7 +1116,7 @@ test("the Shipyard block is refused when it is unsigned, off GitHub or for anoth
   assert.ok(readLatestRelease(valid, "0.9.123", null, probe).handoff);
   for (const patch of [
     { signature: " " },
-    { url: "https://example.test/harbor-shipyard.exe" },
+    { url: "https://example.test/havoc-cine-installer.exe" },
     { payloadVersion: 9124 },
   ]) {
     const manifest = latestManifest();
@@ -1133,14 +1133,14 @@ test("the Shipyard block is refused when it is unsigned, off GitHub or for anoth
   );
 });
 
-test("unmanaged Windows opens the installer download instead of installing the Shipyard exe in place", async () => {
+test("unmanaged Windows opens the installer download instead of installing the Installer exe in place", async () => {
   const h = harness({ managed: false });
   await h.updater.checkForUpdate();
   assert.equal(h.updater.useUpdate().handoff, null);
   await h.updater.downloadUpdate();
   assert.equal(h.calls.download + h.calls.install, 0);
   assert.deepEqual(h.calls.manualUrls, [
-    `${RELEASES}/v0.9.123/harbor-shipyard-v0.9.123-windows.exe`,
+    `${RELEASES}/v0.9.123/havoc-cine-installer-v0.9.123-windows.exe`,
   ]);
 });
 
@@ -1194,7 +1194,7 @@ test("the GitHub installer signature is fetched only when staging", async () => 
           staged = args;
         },
       },
-      "@/lib/config/endpoints": { HARBOR_API_BASE: "https://example.test" },
+      "@/lib/config/endpoints": { HAVOC_API_BASE: "https://example.test" },
       "@/lib/safe-fetch": {
         safeFetch: async (url: string) => {
           requests.push(url);
@@ -1212,9 +1212,9 @@ test("the GitHub installer signature is fetched only when staging", async () => 
     {
       version: "1.0.1",
       notes: null,
-      url: "https://example.test/Harbor.exe",
+      url: "https://example.test/Havoc Cine.exe",
       signature: "",
-      signatureUrl: "https://example.test/Harbor.exe.sig",
+      signatureUrl: "https://example.test/Havoc Cine.exe.sig",
       size: 10,
       payloadVersion: 1000001,
       verifiable: true,
@@ -1222,6 +1222,6 @@ test("the GitHub installer signature is fetched only when staging", async () => 
     () => {},
   );
 
-  assert.deepEqual(requests, ["https://example.test/Harbor.exe.sig"]);
+  assert.deepEqual(requests, ["https://example.test/Havoc Cine.exe.sig"]);
   assert.equal(staged?.signature, "test-signature");
 });

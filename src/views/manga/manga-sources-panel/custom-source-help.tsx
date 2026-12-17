@@ -22,10 +22,10 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 export function CustomSourceHelp() {
   const t = useT();
   return (
-    <div className="harbor-rise flex flex-col gap-4 rounded-xl bg-canvas/60 p-4 text-[13px] leading-relaxed text-ink-muted ring-1 ring-edge-soft">
+    <div className="havoc-rise flex flex-col gap-4 rounded-xl bg-canvas/60 p-4 text-[13px] leading-relaxed text-ink-muted ring-1 ring-edge-soft">
       <p>
         {t(
-          "Harbor ships the engine, not the sites. You write a short JSON config that describes a site with CSS selectors, and Harbor reads the site with them. Nothing is bundled: point it only at sites you have the right to read.",
+          "Havoc Cine ships the engine, not the sites. You write a short JSON config that describes a site with CSS selectors, and Havoc Cine reads the site with them. Nothing is bundled: point it only at sites you have the right to read.",
         )}
       </p>
 
@@ -94,7 +94,7 @@ export function CustomSourceHelp() {
           <li>
             <C>{"{offset}"}</C>{" "}
             {t(
-              "is how many items to skip, starting at 0. Harbor auto-detects the site's page size and walks it for you, so you never set a page size. Use this when the URL counts items.",
+              "is how many items to skip, starting at 0. Havoc Cine auto-detects the site's page size and walks it for you, so you never set a page size. Use this when the URL counts items.",
             )}
           </li>
           <li>
@@ -165,7 +165,7 @@ export function CustomSourceHelp() {
           </li>
           <li>
             {t(
-              "You are solely responsible for what you connect and for complying with copyright and each site's terms. Harbor bundles and endorses no sites; it only runs the config you supply.",
+              "You are solely responsible for what you connect and for complying with copyright and each site's terms. Havoc Cine bundles and endorses no sites; it only runs the config you supply.",
             )}
           </li>
           <li>

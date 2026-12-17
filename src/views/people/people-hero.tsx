@@ -1,9 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 import { useT } from "@/lib/i18n";
 import { Poster } from "@/components/poster";
-import type { HarborRankExplanation, PersonRankEntry, RankSource } from "@/lib/harbor-rank";
+import type { HavocRankExplanation, PersonRankEntry, RankSource } from "@/lib/havoc-rank";
 import type { Meta } from "@/lib/cinemeta";
-import { isHarborExplanation } from "@/lib/people-rankings";
+import { isHavocExplanation } from "@/lib/people-rankings";
 import { RankNumeral } from "./rank-numeral";
 import { PersonScore } from "./person-score";
 import { PersonMedals } from "./person-medals";
@@ -11,10 +11,10 @@ import { PersonKnownStrip } from "./person-known-strip";
 import { PeopleHeroBackdrop } from "./people-hero-backdrop";
 import { bandImage, DEPT_LABEL, profilePhoto } from "./people-utils";
 
-type Person = HarborRankExplanation | PersonRankEntry;
+type Person = HavocRankExplanation | PersonRankEntry;
 
 const EYEBROW: Record<RankSource, string> = {
-  harbor: "Hall of Fame",
+  havoc: "Hall of Fame",
   trending: "Trending now",
   rising: "Rising star",
   contenders: "In contention",
@@ -45,23 +45,23 @@ export function PeopleHero({
   onExplain: () => void;
 }) {
   const t = useT();
-  const harbor = isHarborExplanation(person);
-  const ranked = harbor && person.score !== null;
+  const havoc = isHavocExplanation(person);
+  const ranked = havoc && person.score !== null;
   const bg = bandImage(person);
   const face = profilePhoto(person.profilePath, 342);
   const departmentKey = DEPT_LABEL[person.department];
   const departmentLabel = departmentKey ? t(departmentKey) : person.department;
   const meta = [
     departmentLabel,
-    harbor ? (person.country ?? undefined) : undefined,
+    havoc ? (person.country ?? undefined) : undefined,
     ranked && person.avgRating !== null
       ? t("{v} avg", { v: person.avgRating.toFixed(1) })
       : undefined,
   ].filter(Boolean);
-  const showSecondary = source === "harbor" || source === "consensus";
+  const showSecondary = source === "havoc" || source === "consensus";
 
   return (
-    <section className="harbor-people-hero relative isolate min-h-[360px] overflow-hidden sm:min-h-[440px] lg:min-h-[560px]">
+    <section className="havoc-people-hero relative isolate min-h-[360px] overflow-hidden sm:min-h-[440px] lg:min-h-[560px]">
       <PeopleHeroBackdrop stills={person.stills ?? []} fallback={bg} seed={String(person.id)} />
 
       <div className="hero-reveal relative max-w-[46rem] px-12 pb-10 pt-40">
@@ -151,7 +151,7 @@ export function PeopleHero({
             </div>
           )}
 
-          <HeroStrip person={person} harbor={harbor} onOpenMeta={onOpenMeta} delay={120} />
+          <HeroStrip person={person} havoc={havoc} onOpenMeta={onOpenMeta} delay={120} />
 
           <div className={`flex flex-wrap items-center gap-3 pt-2 ${REVEAL}`} style={revealAt(160)}>
             <button
@@ -179,7 +179,7 @@ export function PeopleHero({
 
 function TrendingLine({ person }: { person: Person }) {
   const t = useT();
-  if (isHarborExplanation(person)) return null;
+  if (isHavocExplanation(person)) return null;
   const delta = person.delta;
   if (delta === undefined) return null;
   const copy =
@@ -194,12 +194,12 @@ function TrendingLine({ person }: { person: Person }) {
 
 function HeroStrip({
   person,
-  harbor,
+  havoc,
   onOpenMeta,
   delay,
 }: {
   person: Person;
-  harbor: boolean;
+  havoc: boolean;
   onOpenMeta: (meta: Meta) => void;
   delay: number;
 }) {
@@ -208,13 +208,13 @@ function HeroStrip({
       {node}
     </div>
   );
-  if (harbor && isHarborExplanation(person)) {
+  if (havoc && isHavocExplanation(person)) {
     if (person.topTitles.length === 0) return null;
     return wrap(
       <PersonKnownStrip titles={person.topTitles} size="hero" count={6} onOpenMeta={onOpenMeta} />,
     );
   }
-  if (!isHarborExplanation(person) && person.knownFor && person.knownFor.length > 0) {
+  if (!isHavocExplanation(person) && person.knownFor && person.knownFor.length > 0) {
     return wrap(
       <PersonKnownStrip known={person.knownFor} size="hero" count={6} onOpenMeta={onOpenMeta} />,
     );

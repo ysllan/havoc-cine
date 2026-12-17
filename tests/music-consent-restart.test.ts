@@ -113,7 +113,7 @@ test("late native reads cannot overwrite a new source selection", async () => {
 
 test("legacy browser consent does not override a newer native revocation", async () => {
   const app = launch(
-    new Map([["harbor.music.source-consent.v1", saved]]),
+    new Map([["havoc.music.source-consent.v1", saved]]),
     new Map([[path, JSON.stringify({ version: 1, acceptedAt: null, sources: {} })]]),
   );
   await app.consent.hydrateMusicSourceConsent();

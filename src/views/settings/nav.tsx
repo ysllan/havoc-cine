@@ -563,7 +563,7 @@ const NAV_GROUPS: Array<{ heading: string | null; items: NavItem[] }> = [
     items: [
       {
         id: "relay",
-        label: "Harbor Relay",
+        label: "Havoc Cine Relay",
         Icon: IconRelay,
         keywords: ["together", "watch party", "p2p", "host", "share"],
       },
@@ -675,7 +675,7 @@ const NAV_GROUPS: Array<{ heading: string | null; items: NavItem[] }> = [
           "manga remote",
           "reader remote",
           "web ui",
-          "harbor in browser",
+          "havoc in browser",
           "web app",
           "11471",
           "wifi",
@@ -1061,7 +1061,7 @@ const NAV_GROUPS: Array<{ heading: string | null; items: NavItem[] }> = [
       },
       {
         id: "support",
-        label: "Support Harbor",
+        label: "Support Havoc Cine",
         Icon: IconSupport,
         keywords: [
           "donate",
@@ -1275,7 +1275,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
       "screensaver",
       "screen saver",
       "idle screen",
-      "when harbor sits idle",
+      "when havoc sits idle",
       "cat",
       "cat and boat",
       "boat",
@@ -1325,7 +1325,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
       "open big picture",
       "big picture button",
       "auto start",
-      "launch harbor",
+      "launch havoc",
       "interface sounds",
       "ui sounds",
       "overscan",
@@ -1336,19 +1336,19 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     ],
   },
   {
-    label: "Harbors on your network",
+    label: "Havoc Cines on your network",
     section: "tv",
     tab: "devices",
-    anchorTitle: "Harbors on your network",
+    anchorTitle: "Havoc Cines on your network",
     keywords: [
       "devices",
       "instances",
       "lan",
       "local network",
       "discover",
-      "harbors nearby",
+      "havocs nearby",
       "play on",
-      "other harbor",
+      "other havoc",
       "which tv",
     ],
   },
@@ -1380,7 +1380,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: [
       "tv home",
       "big picture home",
-      "harbor layout",
+      "havoc layout",
       "classic layout",
       "tv rows",
       "tv hero",
@@ -2305,11 +2305,11 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     ],
   },
   {
-    label: "Harbor on other devices (web app)",
+    label: "Havoc Cine on other devices (web app)",
     section: "remotes",
-    anchorTitle: "Harbor on other devices",
+    anchorTitle: "Havoc Cine on other devices",
     keywords: [
-      "harbor in browser",
+      "havoc in browser",
       "web ui",
       "web app",
       "web version",
@@ -2329,7 +2329,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
       "control from phone",
       "use my phone",
       "phone as remote",
-      "control harbor from my phone",
+      "control havoc from my phone",
       "phone remote",
       "remote control",
       "couch",
@@ -3085,7 +3085,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Watch Together relay",
     section: "relay",
-    anchorTitle: "Harbor Relay",
+    anchorTitle: "Havoc Cine Relay",
     keywords: [
       "friends",
       "with friends",
@@ -3344,7 +3344,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   },
 
   {
-    label: "Harbor identity (avatar / color)",
+    label: "Havoc Cine identity (avatar / color)",
     section: "account",
     tab: "you",
     anchorTitle: "Your profile",
@@ -3592,7 +3592,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: ["theme", "appearance", "recolor", "fonts", "poster size", "wallpaper", "customize"],
   },
   {
-    label: "Harbor identity",
+    label: "Havoc Cine identity",
     section: "account",
     tab: "you",
     anchorTitle: "Your profile",
@@ -4392,7 +4392,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: ["open profile", "trakt profile", "view profile", "my trakt", "profile page"],
   },
   {
-    label: "Use my Trakt avatar as my Harbor avatar",
+    label: "Use my Trakt avatar as my Havoc Cine avatar",
     section: "trackers",
     tab: "trakt",
     anchorTitle: "Your Trakt account",
@@ -4420,7 +4420,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: [
       "import watchlist",
       "pull watchlist",
-      "trakt to harbor",
+      "trakt to havoc",
       "download",
       "move watchlist",
     ],
@@ -4477,7 +4477,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: ["anilist sync", "episode progress", "auto update", "forward only", "tracking"],
   },
   {
-    label: "Use my AniList avatar as my Harbor avatar",
+    label: "Use my AniList avatar as my Havoc Cine avatar",
     section: "trackers",
     tab: "anilist",
     anchorTitle: "Tracking what you watch",
@@ -4586,7 +4586,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: ["open profile", "simkl profile", "view profile", "profile page", "my simkl"],
   },
   {
-    label: "Use my Simkl avatar as my Harbor avatar",
+    label: "Use my Simkl avatar as my Havoc Cine avatar",
     section: "trackers",
     tab: "simkl",
     anchorTitle: "Connected",
@@ -4697,9 +4697,9 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: ["logout", "disconnect", "sign out letterboxd", "unlink", "full mode"],
   },
   {
-    label: "Harbor Relay",
+    label: "Havoc Cine Relay",
     section: "relay",
-    anchorTitle: "Harbor Relay",
+    anchorTitle: "Havoc Cine Relay",
     keywords: [
       "relay",
       "watch together",
@@ -4729,7 +4729,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     ],
   },
   {
-    label: "Use Harbor's public relay",
+    label: "Use Havoc Cine's public relay",
     section: "relay",
     anchorTitle: "Get a relay",
     keywords: ["public relay", "hosted relay", "default relay", "quota", "pub relay"],
@@ -4737,13 +4737,13 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Enter an existing relay URL:",
     section: "relay",
-    anchorTitle: "Harbor Relay",
+    anchorTitle: "Havoc Cine Relay",
     keywords: ["relay url", "wss", "workers.dev", "custom relay", "paste url", "save"],
   },
   {
     label: "Test relay connection",
     section: "relay",
-    anchorTitle: "Harbor Relay",
+    anchorTitle: "Havoc Cine Relay",
     keywords: ["test connection", "run test", "ping", "health", "reachable", "verify relay"],
   },
   {
@@ -4785,7 +4785,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Documentation: run your own relay",
     section: "relay",
-    anchorTitle: "Harbor Relay",
+    anchorTitle: "Havoc Cine Relay",
     keywords: ["docs", "documentation", "guide", "run your own", "instructions"],
   },
   {
@@ -4810,7 +4810,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     tab: "picker",
     anchorTitle: "Picker layout",
     keywords: [
-      "harbor modern",
+      "havoc modern",
       "modern picker",
       "sortable list",
       "condensed",
@@ -4854,7 +4854,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
       "picker background",
       "picker backdrop",
       "source list background",
-      "harbor modern",
+      "havoc modern",
     ],
   },
   {
@@ -4884,7 +4884,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     tab: "sorting",
     anchorTitle: "Result order",
     keywords: [
-      "harbor ranking",
+      "havoc ranking",
       "addon order",
       "sort results",
       "priority",
@@ -5207,7 +5207,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     ],
   },
   {
-    label: "Harbor in your browser",
+    label: "Havoc Cine in your browser",
     section: "p2p",
     tab: "server",
     anchorTitle: "Your streaming server address",
@@ -5615,8 +5615,8 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     label: "Contribute on GitHub",
     section: "language",
     tab: "discovery",
-    anchorTitle: "Help translate Harbor",
-    keywords: ["github", "translate harbor", "contribute", "open source", "help translate", "i18n"],
+    anchorTitle: "Help translate Havoc Cine",
+    keywords: ["github", "translate havoc", "contribute", "open source", "help translate", "i18n"],
   },
   {
     label: "Instant",
@@ -5789,7 +5789,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     ],
   },
   {
-    label: "Embed mpv inside Harbor window",
+    label: "Embed mpv inside Havoc Cine window",
     section: "player",
     tab: "engine",
     anchorTitle: "mpv window",
@@ -5886,7 +5886,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     anchorTitle: "HDR",
     keywords: [
       "embedded hdr",
-      "hdr inside harbor",
+      "hdr inside havoc",
       "experimental hdr",
       "overlay controls",
       "floating controls",
@@ -6572,7 +6572,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
       "player theme",
       "chrome theme",
       "stremio layout",
-      "harbor layout",
+      "havoc layout",
       "button order",
       "layout tabs",
     ],
@@ -7363,7 +7363,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     section: "theme",
     tab: "library",
     anchorTitle: "Your themes",
-    keywords: ["import theme file", "harborstyle", "shared theme", "drop theme", "choose file"],
+    keywords: ["import theme file", "havocstyle", "shared theme", "drop theme", "choose file"],
   },
   {
     label: "Edit colors",
@@ -7489,17 +7489,17 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     ],
   },
   {
-    label: "Harbor cursor",
+    label: "Havoc Cine cursor",
     section: "theme",
     tab: "interface",
-    anchorTitle: "Harbor cursor",
+    anchorTitle: "Havoc Cine cursor",
     keywords: ["cursor", "mouse", "pointer", "anchor", "مؤشر", "ماوس", "مرساة"],
   },
   {
-    label: "Harbor cursor size",
+    label: "Havoc Cine cursor size",
     section: "theme",
     tab: "interface",
-    anchorTitle: "Harbor cursor",
+    anchorTitle: "Havoc Cine cursor",
     keywords: ["mouse cursor size", "pointer size", "anchor size", "حجم المؤشر", "حجم الماوس"],
   },
   {
@@ -7909,7 +7909,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: [
       "export log",
       "save log to downloads",
-      "harbor-mpv-log",
+      "havoc-mpv-log",
       "diagnostics file",
       "attach log",
     ],
@@ -7944,20 +7944,20 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: ["send bug report", "file bug", "submit issue", "report problem"],
   },
   {
-    label: "Donating to Harbor",
+    label: "Donating to Havoc Cine",
     section: "support",
-    anchorTitle: "Donating to Harbor",
+    anchorTitle: "Donating to Havoc Cine",
     keywords: [
       "donate",
       "donation",
-      "support harbor",
+      "support havoc",
       "give money",
       "patreon",
       "paypal",
-      "fund harbor",
+      "fund havoc",
       "contribute",
       "tip",
-      "pay for harbor",
+      "pay for havoc",
       "subscription",
     ],
   },
@@ -8152,7 +8152,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: ["pause on focus loss", "alt tab pause", "unfocused pause", "another window"],
   },
   {
-    label: "Catch stremio:// install links inside Harbor",
+    label: "Catch stremio:// install links inside Havoc Cine",
     section: "account",
     tab: "stremio",
     anchorTitle: "Stremio install links",
@@ -8194,7 +8194,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     section: "advanced",
     tab: "privacy",
     anchorTitle: "Discord Rich Presence",
-    keywords: ["browsing harbor status", "idle presence", "browsing activity"],
+    keywords: ["browsing havoc status", "idle presence", "browsing activity"],
   },
   {
     label: "Show poster",
@@ -8317,10 +8317,10 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: ["version", "build info", "bug email", "app version", "desktop or web"],
   },
   {
-    label: "Get Harbor for desktop",
+    label: "Get Havoc Cine for desktop",
     section: "advanced",
     tab: "about",
-    keywords: ["download desktop app", "desktop version", "web limitations", "install harbor"],
+    keywords: ["download desktop app", "desktop version", "web limitations", "install havoc"],
   },
   {
     label: "Source code",
@@ -8362,29 +8362,29 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     ],
   },
   {
-    label: "Sign in to Harbor",
+    label: "Sign in to Havoc Cine",
     section: "account",
-    tab: "harbor",
-    anchorTitle: "Harbor account",
+    tab: "havoc",
+    anchorTitle: "Havoc Cine account",
     keywords: [
       "sign in",
       "log in",
-      "harbor account",
+      "havoc account",
       "welcome back",
       "authenticate",
       "existing account",
     ],
   },
   {
-    label: "Create Harbor account",
+    label: "Create Havoc Cine account",
     section: "account",
-    tab: "harbor",
-    anchorTitle: "Harbor account",
+    tab: "havoc",
+    anchorTitle: "Havoc Cine account",
     keywords: [
       "create account",
       "register",
       "sign up",
-      "join harbor",
+      "join havoc",
       "new account",
       "free account",
     ],
@@ -8392,8 +8392,8 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Claim your handle",
     section: "account",
-    tab: "harbor",
-    anchorTitle: "Harbor account",
+    tab: "havoc",
+    anchorTitle: "Havoc Cine account",
     keywords: [
       "handle",
       "@handle",
@@ -8407,8 +8407,8 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Reset password (recovery key)",
     section: "account",
-    tab: "harbor",
-    anchorTitle: "Harbor account",
+    tab: "havoc",
+    anchorTitle: "Havoc Cine account",
     keywords: [
       "forgot password",
       "reset password",
@@ -8419,17 +8419,17 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     ],
   },
   {
-    label: "Sign out of Harbor account",
+    label: "Sign out of Havoc Cine account",
     section: "account",
-    tab: "harbor",
-    anchorTitle: "Harbor account",
-    keywords: ["sign out", "logout", "log off", "harbor account", "disconnect"],
+    tab: "havoc",
+    anchorTitle: "Havoc Cine account",
+    keywords: ["sign out", "logout", "log off", "havoc account", "disconnect"],
   },
   {
     label: "Verified status",
     section: "account",
-    tab: "harbor",
-    anchorTitle: "Harbor account",
+    tab: "havoc",
+    anchorTitle: "Havoc Cine account",
     keywords: ["verified", "verification", "verified badge", "checkmark", "ownership"],
   },
   {
@@ -8463,13 +8463,13 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     ],
   },
   {
-    label: "Home style (Harbor curated / Classic Stremio)",
+    label: "Home style (Havoc Cine curated / Classic Stremio)",
     section: "library",
     tab: "home",
     anchorTitle: "Home layout",
     keywords: [
       "home style",
-      "harbor curated",
+      "havoc curated",
       "classic stremio",
       "home mode",
       "hero carousel",
@@ -8917,7 +8917,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
       "myanimelist avatar",
       "profile picture",
       "avatar",
-      "harbor avatar",
+      "havoc avatar",
       "profile photo",
       "use avatar",
     ],
@@ -9050,7 +9050,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Relay version status",
     section: "relay",
-    anchorTitle: "Harbor Relay",
+    anchorTitle: "Havoc Cine Relay",
     keywords: [
       "relay version",
       "outdated",
@@ -9063,7 +9063,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Download relay documentation",
     section: "relay",
-    anchorTitle: "Harbor Relay",
+    anchorTitle: "Havoc Cine Relay",
     keywords: ["download docs", "export documentation", "pdf", "txt", "json", "save docs", "print"],
   },
   {
@@ -9706,7 +9706,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
       "controller cursor",
       "cursor image",
       "custom cursor",
-      "harbor logo cursor",
+      "havoc logo cursor",
       "boat cursor",
       "cursor size",
     ],
@@ -10230,7 +10230,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
       "window icon",
       "taskbar icon",
       "custom icon",
-      "harbor icons",
+      "havoc icons",
       "icon presets",
       "dock icon",
     ],
@@ -10631,7 +10631,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: ["big picture button", "tv mode button", "hide big picture", "ten foot"],
   },
   {
-    label: "Keep controlling Harbor in the background",
+    label: "Keep controlling Havoc Cine in the background",
     section: "controllers",
     tab: "setup",
     anchorTitle: "Controller support",
@@ -10721,15 +10721,15 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: ["scroll trailer", "trailer on scroll", "autoplay trailer", "hero trailer"],
   },
   {
-    label: "Serve Harbor on your network",
+    label: "Serve Havoc Cine on your network",
     section: "remotes",
-    anchorTitle: "Harbor on other devices",
+    anchorTitle: "Havoc Cine on other devices",
     keywords: [
       "lan",
       "network",
       "web app",
       "open on phone",
-      "serve harbor",
+      "serve havoc",
       "local server",
       "wifi access",
     ],
@@ -11299,8 +11299,8 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
       "css classes",
       "api reference",
       "custom css help",
-      "harborstyle format",
-      "window.harbor",
+      "havocstyle format",
+      "window.havoc",
     ],
   },
   {
@@ -11348,7 +11348,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
       "get rid of a theme",
       "save a theme to a file",
       "download theme file",
-      "harborstyle file",
+      "havocstyle file",
       "export a theme to disk",
       "back up my theme",
     ],
@@ -11572,10 +11572,10 @@ const NAV_FIELD_INPUT =
   "min-w-0 flex-1 bg-transparent text-[16.5px] text-ink outline-none placeholder:text-ink-subtle";
 
 const NAV_FIELD_CLEAR =
-  "animate-badge-pop harbor-press-pop ms-1.5 grid h-11 w-11 shrink-0 place-items-center rounded-lg text-ink-subtle transition-colors hover:bg-raised hover:text-ink";
+  "animate-badge-pop havoc-press-pop ms-1.5 grid h-11 w-11 shrink-0 place-items-center rounded-lg text-ink-subtle transition-colors hover:bg-raised hover:text-ink";
 
 const NAV_BACK =
-  "harbor-press-pop grid h-11 w-11 shrink-0 place-items-center rounded-[10px] text-ink-muted transition-colors hover:bg-elevated hover:text-ink";
+  "havoc-press-pop grid h-11 w-11 shrink-0 place-items-center rounded-[10px] text-ink-muted transition-colors hover:bg-elevated hover:text-ink";
 
 const NAV_OPTION_ROW =
   "group relative flex min-h-[64px] w-full items-center gap-[10px] ps-[14px] pe-[10px] py-[9px] text-start text-ink-muted transition-colors hover:bg-elevated hover:text-ink";
@@ -11927,7 +11927,7 @@ export function SettingsNav({
 
   return (
     <nav
-      data-harbor-sidebar
+      data-havoc-sidebar
       data-tv-nav-zone
       data-tv-scroll-focus
       className="hset-sidebar flex min-h-0 flex-col"
@@ -12066,7 +12066,7 @@ export function SettingsNav({
                 )}
               </button>
               {isOpen && (
-                <div className="harbor-nav-expand flex flex-col">
+                <div className="havoc-nav-expand flex flex-col">
                   {group.children.map((childId) => {
                     const child = NAV_ITEM_BY_ID.get(childId);
                     if (!child) return null;

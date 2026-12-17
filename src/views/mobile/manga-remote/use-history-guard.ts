@@ -3,7 +3,7 @@ import { useEffect } from "react";
 export function useHistoryBackGuard(active: boolean) {
   useEffect(() => {
     if (!active || typeof window === "undefined") return;
-    const sentinel = { harborMangaGuard: true };
+    const sentinel = { havocMangaGuard: true };
     let popping = false;
     try {
       window.history.pushState(sentinel, "");
@@ -22,8 +22,8 @@ export function useHistoryBackGuard(active: boolean) {
     return () => {
       window.removeEventListener("popstate", onPop);
       try {
-        const st = window.history.state as { harborMangaGuard?: boolean } | null;
-        if (st && st.harborMangaGuard) window.history.back();
+        const st = window.history.state as { havocMangaGuard?: boolean } | null;
+        if (st && st.havocMangaGuard) window.history.back();
       } catch {}
     };
   }, [active]);

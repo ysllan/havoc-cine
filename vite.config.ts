@@ -49,7 +49,7 @@ function servePublicMediapipe() {
 }
 
 export default defineConfig(({ mode }) => {
-  const android = mode === "android" || process.env.HARBOR_TARGET === "android";
+  const android = mode === "android" || process.env.HAVOC_TARGET === "android";
   const devHost = process.env.TAURI_DEV_HOST;
   return {
     staged: { "*": "vp check --fix" },
@@ -57,9 +57,9 @@ export default defineConfig(({ mode }) => {
     clearScreen: false,
     define: {
       __APP_VERSION__: JSON.stringify(pkg.version),
-      __IS_BETA_BUILD__: JSON.stringify(process.env.HARBOR_CHANNEL !== "stable"),
+      __IS_BETA_BUILD__: JSON.stringify(process.env.HAVOC_CHANNEL !== "stable"),
       __BUILD_ID__: JSON.stringify(
-        process.env.HARBOR_BUILD_ID ||
+        process.env.HAVOC_BUILD_ID ||
           (() => {
             try {
               return execSync("git rev-parse --short HEAD").toString().trim();
@@ -111,7 +111,7 @@ export default defineConfig(({ mode }) => {
           "**/.firecrawl/**",
           "**/.diag/**",
           "**/_private/**",
-          "**/harbor-install-recovery/**",
+          "**/havoc-cine-install-recovery/**",
           "**/*.tmpdir/**",
         ],
       },
@@ -147,7 +147,7 @@ export default defineConfig(({ mode }) => {
               ? {
                   configure(proxy: HttpProxy.ProxyServer) {
                     proxy.on("proxyReq", (request) => {
-                      // Public guide fetches are server-to-server, like native Harbor.
+                      // Public guide fetches are server-to-server, like native Havoc Cine.
                       // Local webview fetch metadata describes our proxy, not the source.
                       for (const name of [
                         "origin",

@@ -32,7 +32,7 @@ export default {
   "games.dock.client": "{launcher} içinde aç",
   "games.dock.openClient": "{name} oyununu {launcher} içinde aç",
   "games.sidebar.menu": "HAVOC CINE menüsü",
-  "games.sidebar.harbor": "HAVOC CINE’a dön",
+  "games.sidebar.havoc": "HAVOC CINE’a dön",
   "games.sidebar.shelf": "Kütüphane bölümü",
   "games.sidebar.allGames": "Tüm oyunlar",
   "games.sidebar.expand": "Oyun listesini genişlet",

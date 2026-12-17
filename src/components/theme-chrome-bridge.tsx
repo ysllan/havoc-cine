@@ -21,16 +21,16 @@ import {
 } from "@/lib/social/presence";
 import { getUnreadCount, subscribeUnread } from "@/lib/social/unread-bridge";
 import { activeLayout } from "@/lib/theme";
-import { runBlockedHarborCall } from "@/lib/theme-markup-calls";
+import { runBlockedHavocCall } from "@/lib/theme-markup-calls";
 import { useBigPictureEntry } from "@/chrome/use-big-picture-entry";
 import { useThemePreview } from "@/lib/theme-preview";
 
 const SCAN_MS = 1200;
-const STATUS_EVENT = "harbor:open-status-picker";
-const BIG_PICTURE_SLOT = "[data-harbor-bigpicture]";
-const BIG_PICTURE_SLOT_FLAG = "data-harbor-bigpicture-slot";
+const STATUS_EVENT = "havoc:open-status-picker";
+const BIG_PICTURE_SLOT = "[data-havoc-bigpicture]";
+const BIG_PICTURE_SLOT_FLAG = "data-havoc-bigpicture-slot";
 // The nodes theme markup lives in: the active theme's and the Theme Studio's draft.
-const MARKUP_IDS = ["harbor-custom-overlay", "harbor-studio-preview-html"];
+const MARKUP_IDS = ["havoc-custom-overlay", "havoc-studio-preview-html"];
 
 const STATUS_COLORS: Record<string, string> = {
   online: "var(--color-success, #22c55e)",
@@ -41,19 +41,19 @@ const STATUS_COLORS: Record<string, string> = {
 
 function syncStatusSlots(): void {
   const status = currentStatus();
-  const slots = document.querySelectorAll<HTMLElement>("[data-harbor-status]");
+  const slots = document.querySelectorAll<HTMLElement>("[data-havoc-status]");
   for (const el of Array.from(slots)) {
     if (el.getAttribute("data-status") !== status) el.setAttribute("data-status", status);
     const color = STATUS_COLORS[status] ?? STATUS_COLORS.offline;
     if (el.style.background !== color) el.style.background = color;
     if (el.style.pointerEvents !== "auto") el.style.pointerEvents = "auto";
-    const cursor = "var(--harbor-cursor-pointer, pointer)";
+    const cursor = "var(--havoc-cursor-pointer, pointer)";
     if (el.style.cursor !== cursor) el.style.cursor = cursor;
   }
 }
 
 function syncAvatarSlots(url: string | null): void {
-  const slots = document.querySelectorAll<HTMLElement>("[data-harbor-avatar]");
+  const slots = document.querySelectorAll<HTMLElement>("[data-havoc-avatar]");
   for (const el of Array.from(slots)) {
     if (el instanceof HTMLImageElement) {
       if (url) {
@@ -79,7 +79,7 @@ function syncAvatarSlots(url: string | null): void {
 
 function syncUnreadSlots(count: number): void {
   const label = count > 9 ? "9+" : String(count);
-  const slots = document.querySelectorAll<HTMLElement>("[data-harbor-unread]");
+  const slots = document.querySelectorAll<HTMLElement>("[data-havoc-unread]");
   for (const el of Array.from(slots)) {
     if (el.textContent !== label) el.textContent = label;
     el.setAttribute("data-count", String(count));
@@ -90,7 +90,7 @@ function syncUnreadSlots(count: number): void {
 
 function syncBigPictureSlots(offer: boolean): void {
   const slots = document.querySelectorAll<HTMLElement>(BIG_PICTURE_SLOT);
-  // index.css hides Harbor's own entry button while a theme supplies one.
+  // index.css hides Havoc Cine's own entry button while a theme supplies one.
   document.documentElement.toggleAttribute(BIG_PICTURE_SLOT_FLAG, slots.length > 0);
   for (const el of Array.from(slots)) {
     if (offer) el.removeAttribute("data-empty");
@@ -114,10 +114,10 @@ function changesBigPictureSlots(record: MutationRecord): boolean {
   );
 }
 
-type HarborApi = { search?: () => void; bigPicture?: () => void };
+type HavocApi = { search?: () => void; bigPicture?: () => void };
 
-function harborApi(): HarborApi | undefined {
-  return (window as unknown as { harbor?: HarborApi }).harbor;
+function havocApi(): HavocApi | undefined {
+  return (window as unknown as { havoc?: HavocApi }).havoc;
 }
 
 function StatusPickerFloating() {
@@ -181,14 +181,14 @@ export function ThemeChromeBridge() {
   const { activeProfile } = useProfiles();
   const { user } = useAuth();
   const isNuvio = settings.accountProvider === "nuvio" || isNuvioProviderActive();
-  const harborAvatar = isNuvio
+  const havocAvatar = isNuvio
     ? null
-    : settings.harborAvatar?.startsWith("/kids/avatars/")
+    : settings.havocAvatar?.startsWith("/kids/avatars/")
       ? null
-      : settings.harborAvatar;
+      : settings.havocAvatar;
   const avatarUrl = isNuvio
     ? (activeProfile?.avatar ?? null)
-    : (activeProfile?.avatar ?? harborAvatar ?? user?.avatar ?? null);
+    : (activeProfile?.avatar ?? havocAvatar ?? user?.avatar ?? null);
   const avatarRef = useRef(avatarUrl);
   avatarRef.current = avatarUrl;
   const bpOffer = useBigPictureEntry().offer;
@@ -217,7 +217,7 @@ export function ThemeChromeBridge() {
       observer.observe(markup, {
         subtree: true,
         childList: true,
-        attributeFilter: ["data-harbor-bigpicture"],
+        attributeFilter: ["data-havoc-bigpicture"],
       });
     }
     syncBigPictureSlots(bpOfferRef.current);
@@ -225,9 +225,9 @@ export function ThemeChromeBridge() {
   }, [previewing]);
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-harbor-bridge", "1");
+    document.documentElement.setAttribute("data-havoc-bridge", "1");
     return () => {
-      document.documentElement.removeAttribute("data-harbor-bridge");
+      document.documentElement.removeAttribute("data-havoc-bridge");
       document.documentElement.removeAttribute(BIG_PICTURE_SLOT_FLAG);
     };
   }, []);
@@ -236,7 +236,7 @@ export function ThemeChromeBridge() {
     const onClick = (e: MouseEvent) => {
       const t = e.target;
       if (!(t instanceof Element)) return;
-      const statusDot = t.closest("[data-harbor-status]");
+      const statusDot = t.closest("[data-havoc-status]");
       if (statusDot) {
         e.preventDefault();
         e.stopPropagation();
@@ -245,33 +245,33 @@ export function ThemeChromeBridge() {
         );
         return;
       }
-      const bell = t.closest("[data-harbor-notifications]");
+      const bell = t.closest("[data-havoc-notifications]");
       if (bell) {
         e.preventDefault();
         e.stopPropagation();
         openNotificationCenter();
         return;
       }
-      const account = t.closest("[data-harbor-account]");
+      const account = t.closest("[data-havoc-account]");
       if (account) {
-        if (account.getAttribute("data-harbor-account") === "own") return;
+        if (account.getAttribute("data-havoc-account") === "own") return;
         e.preventDefault();
         e.stopPropagation();
         openAccountMenu(anchorFromElement(account));
         return;
       }
-      const search = t.closest("[data-harbor-search]");
-      if (search && !search.closest(".harbor-search-pill")) {
+      const search = t.closest("[data-havoc-search]");
+      if (search && !search.closest(".havoc-search-pill")) {
         e.preventDefault();
         e.stopPropagation();
-        harborApi()?.search?.();
+        havocApi()?.search?.();
         return;
       }
-      const bigPicture = t.closest("[data-harbor-bigpicture]");
+      const bigPicture = t.closest("[data-havoc-bigpicture]");
       if (bigPicture) {
         e.preventDefault();
         e.stopPropagation();
-        harborApi()?.bigPicture?.();
+        havocApi()?.bigPicture?.();
       }
     };
     document.addEventListener("click", onClick, true);
@@ -282,10 +282,10 @@ export function ThemeChromeBridge() {
   // stopped on the way. A bubble listener on document keeps that order for the handlers the CSP blocks.
   useEffect(() => {
     // The node CustomCodeMount renders next to this component, not just any element with its id.
-    const markup = document.getElementById("harbor-custom-overlay");
+    const markup = document.getElementById("havoc-custom-overlay");
     if (!markup) return;
     const onClick = (e: MouseEvent) => {
-      if (e.target instanceof Element) runBlockedHarborCall(e.target, markup);
+      if (e.target instanceof Element) runBlockedHavocCall(e.target, markup);
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);

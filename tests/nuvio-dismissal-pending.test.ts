@@ -8,9 +8,9 @@ import {
 
 test("a failed dismissal push survives the next cloud pull", async () => {
   localStorage.clear();
-  localStorage.setItem("harbor.account-provider", "nuvio");
+  localStorage.setItem("havoc.account-provider", "nuvio");
   localStorage.setItem(
-    "harbor.nuvio.state.v1",
+    "havoc.nuvio.state.v1",
     JSON.stringify({
       session: { access_token: "token", user: { id: "acc-dismiss" } },
       profiles: [{ profile_index: 1, name: "Profile 1", pin_enabled: false }],
@@ -86,9 +86,9 @@ test("a failed dismissal push survives the next cloud pull", async () => {
 
 test("concurrent dismissal pulls share one request and return independent sets", async () => {
   localStorage.clear();
-  localStorage.setItem("harbor.account-provider", "nuvio");
+  localStorage.setItem("havoc.account-provider", "nuvio");
   localStorage.setItem(
-    "harbor.nuvio.state.v1",
+    "havoc.nuvio.state.v1",
     JSON.stringify({
       session: { access_token: "token", user: { id: "acc-dismiss" } },
       profiles: [{ profile_index: 1, name: "Profile 1", pin_enabled: false }],

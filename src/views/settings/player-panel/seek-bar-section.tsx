@@ -121,7 +121,7 @@ export function SeekBarPanel() {
               value={heightVal}
               onChange={(e) => update({ seekBarHeight: Number(e.target.value) })}
               aria-label={t("Bar height")}
-              className="harbor-slider h-11 min-w-0 flex-1"
+              className="havoc-slider h-11 min-w-0 flex-1"
               style={fillStyle(heightVal, 3, 14)}
             />
             <span className={SLIDER_VALUE}>{`${heightVal}px`}</span>
@@ -131,7 +131,7 @@ export function SeekBarPanel() {
         <SettingRow
           wide
           label={t("Bar color")}
-          desc={t("The filled part of the timeline. Default follows your Harbor accent.")}
+          desc={t("The filled part of the timeline. Default follows your Havoc Cine accent.")}
         >
           <div className="flex w-full flex-wrap items-center gap-2.5">
             {PRESET_COLORS.map((c) => {
@@ -233,7 +233,7 @@ export function SeekBarPanel() {
               onChange={(e) => update({ seekBarFillOpacity: Number(e.target.value) / 100 })}
               disabled={settings.seekBarFill === false}
               aria-label={t("Buffer fill brightness")}
-              className="harbor-slider h-11 min-w-0 flex-1"
+              className="havoc-slider h-11 min-w-0 flex-1"
               style={fillStyle(fillPct, 5, 100, 5)}
             />
             <span className={SLIDER_VALUE}>{`${fillPct}%`}</span>
@@ -276,7 +276,7 @@ export function SeekBarPanel() {
               onChange={(e) => update({ seekDotSize: Number(e.target.value) })}
               disabled={currentShape === "hidden"}
               aria-label={currentShape === "image" ? t("Image size") : t("Dot size")}
-              className="harbor-slider h-11 min-w-0 flex-1"
+              className="havoc-slider h-11 min-w-0 flex-1"
               style={fillStyle(dotVal, 8, currentShape === "image" ? 200 : 64)}
             />
             <span className={SLIDER_VALUE}>{`${dotVal}px`}</span>

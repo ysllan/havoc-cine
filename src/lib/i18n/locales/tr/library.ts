@@ -129,13 +129,13 @@ const library: Record<string, string> = {
   "From {source}": "Kaynak: {source}",
   Go: "Git",
   "Go to show": "Diziye git",
-  "Harbor does not host any manga or any sources. Connect your own server or open a folder you already have, and mix as many as you like.":
+  "Havoc Cine does not host any manga or any sources. Connect your own server or open a folder you already have, and mix as many as you like.":
     "HAVOC CINE hiçbir manga veya kaynak barındırmaz. Kendi sunucunuzu bağlayın ya da elinizdeki bir klasörü açın; istediğiniz kadarını birlikte kullanın.",
-  "Harbor logs into nothing and bypasses no password, paywall, or access control, and must not be used to attempt it. Point it only at content you are legally allowed to read, and never at official or licensed publisher sites. You alone are responsible for what you connect and for following copyright and each site's terms. Harbor bundles and endorses no sites.":
+  "Havoc Cine logs into nothing and bypasses no password, paywall, or access control, and must not be used to attempt it. Point it only at content you are legally allowed to read, and never at official or licensed publisher sites. You alone are responsible for what you connect and for following copyright and each site's terms. Havoc Cine bundles and endorses no sites.":
     "HAVOC CINE hiçbir yerde oturum açmaz; hiçbir parolayı, ödeme duvarını veya erişim denetimini aşmaz ve bunları aşmaya çalışmak için kullanılmamalıdır. Yalnızca yasal olarak okuma izniniz olan içeriklere yönlendirin; resmî veya lisanslı yayıncı sitelerine asla yönlendirmeyin. Bağladığınız içeriklerden, telif haklarına ve her sitenin koşullarına uymaktan yalnızca siz sorumlusunuz. HAVOC CINE hiçbir siteyi beraberinde sunmaz veya desteklemez.",
-  "Harbor ships no manga sources and hosts nothing. Extensions come from repositories other people maintain. Paste a repository URL below to browse its plugins, then install the ones you want. Every plugin runs sandboxed in an isolated worker with no access to your files, accounts, or the rest of the app.":
+  "Havoc Cine ships no manga sources and hosts nothing. Extensions come from repositories other people maintain. Paste a repository URL below to browse its plugins, then install the ones you want. Every plugin runs sandboxed in an isolated worker with no access to your files, accounts, or the rest of the app.":
     "HAVOC CINE hiçbir manga kaynağıyla birlikte gelmez ve hiçbir şey barındırmaz. Eklentiler, başkalarının yönettiği depolardan gelir. Eklentilerine göz atmak için aşağıya bir depo URL'si yapıştırın, ardından istediklerinizi yükleyin. Her eklenti; dosyalarınıza, hesaplarınıza veya uygulamanın geri kalanına erişimi olmayan, yalıtılmış bir işlemde korumalı alan içinde çalışır.",
-  "Harbor ships the engine, not the sites. You write a short JSON config that describes a site with CSS selectors, and Harbor reads the site with them. Nothing is bundled: point it only at sites you have the right to read.":
+  "Havoc Cine ships the engine, not the sites. You write a short JSON config that describes a site with CSS selectors, and Havoc Cine reads the site with them. Nothing is bundled: point it only at sites you have the right to read.":
     "HAVOC CINE siteleri değil, altyapıyı sunar. Bir siteyi CSS seçicileriyle tanımlayan kısa bir JSON yapılandırması yazarsınız; HAVOC CINE da siteyi bunlarla okur. Hiçbir şey uygulamayla birlikte sunulmaz: yalnızca okuma hakkınız olan sitelere yönlendirin.",
   "Hide help": "Yardımı gizle",
   "Hide the top and bottom bars while reading. Arrows, page number, and bookmark stay; the bars return when your cursor reaches the screen edge.":
@@ -223,7 +223,7 @@ const library: Record<string, string> = {
   "On Hold": "Beklemede",
   "One Piece, Naruto and more worlds": "One Piece, Naruto ve daha birçok dünya",
   Oneshot: "Tek bölümlük",
-  "Only add repositories you trust. Harbor cannot vouch for third-party plugins.":
+  "Only add repositories you trust. Havoc Cine cannot vouch for third-party plugins.":
     "Yalnızca güvendiğiniz depoları ekleyin. HAVOC CINE, üçüncü taraf eklentiler için güvence veremez.",
   "Only sites you have the right to read.": "Yalnızca okuma hakkınız olan siteleri kullanın.",
   "Open any movie or show, hover an episode, and click the download icon. Pick the exact source you want and it saves here for offline watching.":
@@ -242,7 +242,7 @@ const library: Record<string, string> = {
   "Page {page} of {count}, tap to jump": "Sayfa {page}/{count}, atlamak için dokunun",
   "Paste a Trakt, MDBList, TMDB, Letterboxd, IMDb, or MAL list URL":
     "Trakt, MDBList, TMDB, Letterboxd, IMDb veya MAL liste URL'si yapıştırın",
-  "Paste a public list from Trakt, MDBList, TMDB, Letterboxd, IMDb, or MyAnimeList. Harbor pulls the titles in and keeps the artwork sharp.":
+  "Paste a public list from Trakt, MDBList, TMDB, Letterboxd, IMDb, or MyAnimeList. Havoc Cine pulls the titles in and keeps the artwork sharp.":
     "Trakt, MDBList, TMDB, Letterboxd, IMDb veya MyAnimeList'ten herkese açık bir liste yapıştırın. HAVOC CINE listedeki yapımları içe aktarır ve görselleri yüksek kalitede tutar.",
   "Paste your repo.json URL into Extensions above, then install. That is how you bring any site's sources back.":
     "repo.json URL'nizi yukarıdaki Eklentiler bölümüne yapıştırıp yükleyin. Böylece istediğiniz sitenin kaynaklarını geri getirebilirsiniz.",
@@ -256,15 +256,15 @@ const library: Record<string, string> = {
   "Pick what you want in your calendar. Mix and match: tracked people, genres, streamers, countries, Trakt lists.":
     "Takviminizde görmek istediklerinizi seçin. Takip edilen kişiler, türler, yayın platformları, ülkeler ve Trakt listelerini dilediğiniz gibi birleştirin.",
   "Plan to Watch": "İzlenecekler",
-  "Plugins run sandboxed in an isolated worker with no access to your files, accounts, or the rest of Harbor. What a plugin scrapes is between you and the site it targets. Only install plugins from repositories you trust.":
+  "Plugins run sandboxed in an isolated worker with no access to your files, accounts, or the rest of Havoc Cine. What a plugin scrapes is between you and the site it targets. Only install plugins from repositories you trust.":
     "Eklentiler; dosyalarınıza, hesaplarınıza veya HAVOC CINE'ın geri kalanına erişimi olmayan, yalıtılmış bir worker'da korumalı olarak çalışır. Bir eklentinin taradığı içerik, sizinle hedeflediği site arasındadır. Yalnızca güvendiğiniz depolardaki eklentileri yükleyin.",
-  "Point Harbor at a folder. We scan it for movies and shows, parse titles from filenames, and enrich them with TMDB so they look the same as everything else here. We just remember the path; nothing is copied or moved.":
+  "Point Havoc Cine at a folder. We scan it for movies and shows, parse titles from filenames, and enrich them with TMDB so they look the same as everything else here. We just remember the path; nothing is copied or moved.":
     "HAVOC CINE'da bir klasör seçin. Klasördeki film ve dizileri tarar, dosya adlarından başlıkları ayrıştırır ve buradaki diğer içeriklerle aynı görünmeleri için TMDB verileriyle zenginleştirir. Yalnızca klasör yolunu hatırlar; hiçbir şey kopyalanmaz veya taşınmaz.",
-  "Point Harbor's built-in scraper at any HTML site with a config":
+  "Point Havoc Cine's built-in scraper at any HTML site with a config":
     "HAVOC CINE'ın yerleşik tarayıcısını bir yapılandırmayla istediğiniz HTML sitesine yönlendirin",
   "Point Local folder at CBZ files or folders of images you already own.":
     "Yerel klasörü, sahip olduğunuz CBZ dosyalarına veya görsel klasörlerine yönlendirin.",
-  "Prefer a server? Run every source through your own Suwayomi and point Harbor at it":
+  "Prefer a server? Run every source through your own Suwayomi and point Havoc Cine at it":
     "Sunucu mu tercih ediyorsunuz? Tüm kaynakları kendi Suwayomi sunucunuz üzerinden çalıştırıp HAVOC CINE'ı bu sunucuya yönlendirin",
   "Press play on something. It'll show up here once you start watching.":
     "Bir içerikte Oynat'a basın. İzlemeye başladığınızda burada görünür.",
@@ -277,8 +277,8 @@ const library: Record<string, string> = {
     "Eklenti dosyanızı ve repo.json manifest dosyasını istediğiniz statik HTTPS barındırıcısına koyun: GitHub Pages, ham gist, nesne depolama alanı veya kendi sunucunuz.",
   "Rank #{n} this year": "Bu yıl #{n}. sırada",
   "Rank on MangaUpdates": "MangaUpdates sıralaması",
-  "Reach the network with harbor.http(url, opts) and parse HTML with harbor.parseHtml(html). There is no fetch, DOM, or storage in the sandbox.":
-    "Ağa harbor.http(url, opts) ile erişin ve HTML'yi harbor.parseHtml(html) ile ayrıştırın. Yalıtılmış alanda fetch, DOM veya depolama yoktur.",
+  "Reach the network with havoc.http(url, opts) and parse HTML with havoc.parseHtml(html). There is no fetch, DOM, or storage in the sandbox.":
+    "Ağa havoc.http(url, opts) ile erişin ve HTML'yi havoc.parseHtml(html) ile ayrıştırın. Yalıtılmış alanda fetch, DOM veya depolama yoktur.",
   "Read Now": "Şimdi Oku",
   "Read latest": "Son bölümü oku",
   "Read now": "Şimdi oku",
@@ -301,7 +301,7 @@ const library: Record<string, string> = {
   "Retry download": "İndirmeyi yeniden dene",
   "Retry loading repository": "Depoyu yüklemeyi yeniden dene",
   "Right to left": "Sağdan sola",
-  'Right-click any title in Harbor or hit "Add to Watchlist" on its detail page to save it here.':
+  'Right-click any title in Havoc Cine or hit "Add to Watchlist" on its detail page to save it here.':
     'Buraya kaydetmek için HAVOC CINE\'da herhangi bir içeriğe sağ tıklayın veya ayrıntı sayfasındaki "İzleme Listesine ekle"ye basın.',
   "Rules + limits": "Kurallar ve sınırlar",
   Run: "Çalıştır",
@@ -396,7 +396,7 @@ const library: Record<string, string> = {
   "Use default": "Varsayılanı kullan",
   "Use the download arrow next to any chapter to save it for reading offline.":
     "Bir bölümü çevrimdışı okumak üzere kaydetmek için yanındaki indirme okunu kullanın.",
-  "Use the harbor bridge": "HAVOC CINE Bridge'i kullan",
+  "Use the havoc bridge": "HAVOC CINE Bridge'i kullan",
   "Watch the anime": "Animeyi izle",
   "Watched {ago}": "İzlendi: {ago}",
   "Watchlist is what you've saved for later. History is everything you've watched. Local is files on your computer.":
@@ -411,7 +411,7 @@ const library: Record<string, string> = {
   "Write a scraper for any site, host it, and install it like any other plugin":
     "Herhangi bir site için kazıyıcı yazın, barındırın ve diğer eklentiler gibi yükleyin",
   "Write one JavaScript file": "Tek bir JavaScript dosyası yazın",
-  "You are solely responsible for what you connect and for complying with copyright and each site's terms. Harbor bundles and endorses no sites; it only runs the config you supply.":
+  "You are solely responsible for what you connect and for complying with copyright and each site's terms. Havoc Cine bundles and endorses no sites; it only runs the config you supply.":
     "Bağladığınız kaynaklardan ve telif hakkı kurallarıyla her sitenin koşullarına uymaktan yalnızca siz sorumlusunuz. HAVOC CINE hiçbir siteyi paketine dahil etmez veya desteklemez; yalnızca sağladığınız yapılandırmayı çalıştırır.",
   "You have reached the latest chapter available.": "Mevcut en son bölüme ulaştınız.",
   "You're offline": "Çevrimdışısınız",
@@ -446,7 +446,7 @@ const library: Record<string, string> = {
   "is a page number. Add": "bir sayfa numarasıdır. Şunu ekleyin:",
   "is a regex for the part to change": "değiştirilecek kısmı belirleyen bir regex'tir",
   "is each chapter row": "her bir bölüm satırıdır",
-  "is how many items to skip, starting at 0. Harbor auto-detects the site's page size and walks it for you, so you never set a page size. Use this when the URL counts items.":
+  "is how many items to skip, starting at 0. Havoc Cine auto-detects the site's page size and walks it for you, so you never set a page size. Use this when the URL counts items.":
     "0'dan başlayarak atlanacak öğe sayısıdır. HAVOC CINE sitenin sayfa boyutunu otomatik olarak algılar ve sayfaları sizin için dolaşır; bu nedenle sayfa boyutu ayarlamanız gerekmez. URL öğeleri sayıyorsa bunu kullanın.",
   "is the box around one manga; inside it": "bir mangayı çevreleyen kutudur; bunun içinde",
   "is the manga URL": "manga URL'sidir",

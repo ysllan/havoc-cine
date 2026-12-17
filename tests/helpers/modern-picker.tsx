@@ -25,7 +25,7 @@ export type Rendered = {
   rerender: (props?: Partial<ModernListProps>, shell?: Partial<ModernShellProps>) => Promise<void>;
   /** The page shows something else for a while, as it does while a source is being connected. */
   away: (on: boolean) => Promise<void>;
-  /** Changes settings the way Harbor does. */
+  /** Changes settings the way Havoc Cine does. */
   update: (patch: Partial<Settings>) => Promise<void>;
   unmount: () => Promise<void>;
 };
@@ -33,7 +33,7 @@ export type Rendered = {
 export type LookProps = Partial<ModernListProps> &
   Partial<Pick<ModernShellProps, "meta">> & { streams: ScoredStream[] };
 
-/** Stores settings the way Harbor does, then draws the look inside Harbor's own settings. */
+/** Stores settings the way Havoc Cine does, then draws the look inside Havoc Cine's own settings. */
 export async function renderModern(
   { meta = FILM, ...props }: LookProps,
   options: {
@@ -77,7 +77,7 @@ export async function renderModern(
     addons: null,
     getAddonLogo: () => null,
     pipelineDone: true,
-    orderName: "harbor",
+    orderName: "havoc",
     isAnime: false,
     onPlay: () => {},
     onCache: () => {},

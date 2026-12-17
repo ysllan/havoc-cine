@@ -3,7 +3,7 @@ export default {
     "Das Battle.net-Konto hat sich geändert. Melde dich erneut an, um die Importe dieses Profils zu ersetzen.",
   "games.battlenet.connect": "Anmelden",
   "games.battlenet.intro":
-    "Melde dich bei Battle.net an, um deine Spiele zu importieren. Die Verbindung gehört zu deinem aktuellen Harbor-Profil.",
+    "Melde dich bei Battle.net an, um deine Spiele zu importieren. Die Verbindung gehört zu deinem aktuellen Havoc Cine-Profil.",
   "games.battlenet.installed": "Installierte Spiele anzeigen",
   "games.battlenet.uninstalled": "Nicht installierte Kontospiele anzeigen",
   "games.battlenet.partial":
@@ -15,7 +15,7 @@ export default {
   "games.battlenet.timeout": "Battle.net hat nicht rechtzeitig geantwortet. Versuche es erneut.",
   "games.battlenet.busy": "Eine Battle.net-Kontoaktion läuft bereits.",
   "games.battlenet.update":
-    "Starte die aktualisierte Harbor-Desktop-App neu, um Battle.net zu verbinden.",
+    "Starte die aktualisierte Havoc Cine-Desktop-App neu, um Battle.net zu verbinden.",
   "games.battlenet.error":
     "Battle.net konnte nicht aktualisiert werden. Deine zuletzt importierte Bibliothek bleibt erhalten.",
   "games.battlenet.disconnect": "Battle.net trennen",
@@ -40,7 +40,7 @@ export default {
   "games.steamImport.ignoreSaved": "Ignorierte IDs gespeichert.",
   "games.steamImport.title": "Steam-Spiele importieren",
   "games.steamImport.note":
-    "Speichere Spieleinträge in diesem Harbor-Profil. Besitz und Installation werden separat geprüft.",
+    "Speichere Spieleinträge in diesem Havoc Cine-Profil. Besitz und Installation werden separat geprüft.",
   "games.steamImport.input": "Steam-App-IDs oder Shop-URLs",
   "games.steamImport.profile": "Depressurizer-Profil auswählen",
   "games.steamImport.count": "{selected} ausgewählt · {total} Einträge",
@@ -82,7 +82,7 @@ export default {
   "games.libraryStatus.onHold": "Pausiert",
   "games.libraryStatus.stopped": "Abgebrochen",
   "games.libraryStatus.note":
-    "Deine Auswahl für diese Kopie wird in diesem Harbor-Profil gespeichert. Spielzeit und Erfolge ändern sie nicht.",
+    "Deine Auswahl für diese Kopie wird in diesem Havoc Cine-Profil gespeichert. Spielzeit und Erfolge ändern sie nicht.",
 
   "games.unified.playtime": "Spielzeit",
   "games.unified.playtime.all": "Beliebige Spielzeit",
@@ -94,7 +94,7 @@ export default {
   "games.unified.playtime.most": "Meiste erfasste Spielzeit",
   "games.unified.playtime.steam": "{time} auf Steam",
   "games.unified.playtime.zeroSteam": "Keine Spielzeit auf Steam erfasst",
-  "games.unified.playtime.zeroHarbor": "Keine Spielzeit in HAVOC CINE erfasst",
+  "games.unified.playtime.zeroHavoc Cine": "Keine Spielzeit in HAVOC CINE erfasst",
   "games.unified.playtime.unknownHint":
     "Die Spielzeit des Steam-Kontos ist nicht verfügbar oder diese Quelle meldet keine Spielzeit.",
   "games.unified.playtime.note":

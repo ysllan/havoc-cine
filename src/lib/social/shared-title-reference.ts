@@ -4,7 +4,7 @@ import { isPortableMangaId, portableMangaReference } from "@/lib/manga/portable-
 export type SharedTitle = { id: string; title?: string; poster?: string; mediaType?: string };
 
 export function readSharedTitle(title: SharedTitle): SharedTitle {
-  const match = /^harbor-title:(movie|series|anime|manga):([A-Za-z0-9_-]+)$/.exec(title.id);
+  const match = /^havoc-title:(movie|series|anime|manga):([A-Za-z0-9_-]+)$/.exec(title.id);
   if (!match) return title;
   try {
     const bytes = Uint8Array.from(atob(match[2].replace(/-/g, "+").replace(/_/g, "/")), (char) =>
@@ -49,7 +49,7 @@ export async function sharedTitleForTransport(share?: DmShare): Promise<DmShare 
     .replace(/\+/g, "-")
     .replace(/\//g, "_")
     .replace(/=+$/, "");
-  const id = `harbor-title:${kind}:${encoded}`;
+  const id = `havoc-title:${kind}:${encoded}`;
   if (id.length > 120) throw new Error("This title link is too long to share.");
   return { ...share, id };
 }

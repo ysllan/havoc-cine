@@ -1,6 +1,6 @@
 /**
- * Harbor's mark, taken apart so the setup flow can build it one confirmed step
- * at a time. The path data is copied from components/icons/harbor-mark.tsx
+ * Havoc Cine's mark, taken apart so the setup flow can build it one confirmed step
+ * at a time. The path data is copied from components/icons/havoc-mark.tsx
  * rather than imported: that component paints all three paths inside one
  * flipped matrix, and a transform on a child path would be applied in that
  * flipped, 0.1333-scaled user space. Each part gets its own upright <svg> so

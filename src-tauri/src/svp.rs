@@ -57,7 +57,7 @@ fn executable_in_path(name: &str) -> Option<PathBuf> {
 #[cfg(target_os = "linux")]
 fn svp_root() -> Option<PathBuf> {
     let mut candidates = Vec::new();
-    for env in ["HARBOR_SVP_ROOT", "SVP_HOME"] {
+    for env in ["HAVOC_SVP_ROOT", "SVP_HOME"] {
         if let Some(path) = std::env::var_os(env) {
             candidates.push(PathBuf::from(path));
         }
@@ -637,7 +637,7 @@ pub fn svp_apply(app: tauri::AppHandle, target_fps: String) -> Result<String, St
     }
     #[cfg(target_os = "linux")]
     if std::env::var_os("VSSCRIPT_PATH").is_none() {
-        return Err("Restart Harbor after installing SVP or VapourSynth".to_string());
+        return Err("Restart Havoc Cine after installing SVP or VapourSynth".to_string());
     }
 
     let output_dir = app

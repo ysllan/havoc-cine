@@ -38,12 +38,12 @@ export function MalPanel() {
   }, [isConnected]);
 
   const pushAvatar = (url: string | null) => {
-    update({ harborAvatar: url });
+    update({ havocAvatar: url });
     if (activeProfile) updateProfile(activeProfile.id, { avatar: url });
   };
 
   useEffect(() => {
-    if (settings.useMalAvatar && malAvatar && settings.harborAvatar !== malAvatar) {
+    if (settings.useMalAvatar && malAvatar && settings.havocAvatar !== malAvatar) {
       pushAvatar(malAvatar);
     }
   }, [settings.useMalAvatar, malAvatar]);
@@ -54,7 +54,7 @@ export function MalPanel() {
       update({ useMalAvatar: true });
     } else {
       update({ useMalAvatar: false });
-      if (settings.harborAvatar === malAvatar) pushAvatar(null);
+      if (settings.havocAvatar === malAvatar) pushAvatar(null);
     }
   };
 
@@ -66,7 +66,7 @@ export function MalPanel() {
             service="MyAnimeList"
             logo={malLogo}
             description={t(
-              "Bring your anime list into Harbor and update your episode count as you watch. Your existing progress is kept.",
+              "Bring your anime list into Havoc Cine and update your episode count as you watch. Your existing progress is kept.",
             )}
             onConnect={() => setModalOpen(true)}
             website="https://myanimelist.net"
@@ -75,7 +75,7 @@ export function MalPanel() {
       ) : (
         <Section
           title={t("Connected")}
-          subtitle={t("Harbor keeps your MyAnimeList watch progress in sync.")}
+          subtitle={t("Havoc Cine keeps your MyAnimeList watch progress in sync.")}
         >
           <TrackerIdentity
             service="MyAnimeList"
@@ -118,7 +118,7 @@ export function MalPanel() {
           {malAvatar && (
             <ToggleRow
               label={t("Use MyAnimeList avatar")}
-              sub={t("Set your MyAnimeList profile picture as your Harbor avatar.")}
+              sub={t("Set your MyAnimeList profile picture as your Havoc Cine avatar.")}
               value={settings.useMalAvatar}
               onChange={toggleMalAvatar}
               leading={
@@ -144,7 +144,7 @@ export function MalPanel() {
                 <SButton
                   variant="danger"
                   onClick={() => {
-                    if (settings.useMalAvatar && settings.harborAvatar === malAvatar) {
+                    if (settings.useMalAvatar && settings.havocAvatar === malAvatar) {
                       pushAvatar(null);
                     }
                     update({ useMalAvatar: false });

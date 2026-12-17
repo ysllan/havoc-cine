@@ -16,7 +16,7 @@ export default {
   "games.backups.intro":
     "Simpan momen yang bisa kamu kunjungi kembali. Pilih folder simpanan game ini dan folder terpisah untuk cadangan. Tutup game sebelum mencadangkan atau memulihkan.",
   "games.backups.desktop":
-    "Cadangan simpanan tersedia di aplikasi desktop Harbor. Fitur ini memakai folder yang kamu pilih di komputer.",
+    "Cadangan simpanan tersedia di aplikasi desktop Havoc Cine. Fitur ini memakai folder yang kamu pilih di komputer.",
   "games.backups.folder.source": "Simpanan game",
   "games.backups.folder.vault": "Folder cadangan",
   "games.backups.choose.source": "Pilih folder simpanan game",
@@ -52,7 +52,7 @@ export default {
   "games.backups.restore": "Pulihkan snapshot",
   "games.backups.recoveryNote":
     "HAVOC CINE menyimpan snapshot pemulihan dan folder asli sebelum mengganti simpanan.",
-  "games.backups.localNote": "Disimpan di folder pilihanmu, terpisah untuk setiap profil Harbor.",
+  "games.backups.localNote": "Disimpan di folder pilihanmu, terpisah untuk setiap profil Havoc Cine.",
   "games.backups.openRecovery": "Tampilkan folder asli",
   "games.backups.reviewUndo": "Tinjau pengembalian",
   "games.backups.result.restored": "Snapshot kamu telah dipulihkan",

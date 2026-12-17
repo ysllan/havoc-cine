@@ -19,7 +19,7 @@ import { emitListenAlongToast } from "@/components/lists/list-toast";
 import type { ListenJoin } from "@/lib/together/client";
 import { isTauri } from "@tauri-apps/api/core";
 import { buildInviteUrl, onListenInvite, type ParsedInvite } from "@/lib/together/invite";
-import { HARBOR_PUBLIC_RELAY } from "@/lib/together/relay-version";
+import { HAVOC_PUBLIC_RELAY } from "@/lib/together/relay-version";
 import { enqueueMusic, getMusicState, subscribeMusic } from "@/lib/music/player";
 import { useSyncExternalStore } from "react";
 import { setListenInvite } from "@/lib/discord/presence";
@@ -34,7 +34,7 @@ import { listenTrackFromState, type ListenTrackRef } from "./track-state";
 import { listenListenerCount, listenMembershipChanges } from "./session";
 import { useListenSession } from "./use-listen-session";
 
-const LISTEN_CLIENT_KEY = "harbor.listen-together.clientId";
+const LISTEN_CLIENT_KEY = "havoc.listen-together.clientId";
 
 function randomId(): string {
   const c = globalThis.crypto;
@@ -118,7 +118,7 @@ export function ListenTogetherProvider({ children }: { children: ReactNode }) {
   const identity = useSelfIdentity();
   const { displayName } = useTogether();
   const [invite, setInvite] = useState<ParsedInvite | null>(null);
-  const relayUrl = invite?.relayUrl || settings.togetherRelayUrl || HARBOR_PUBLIC_RELAY;
+  const relayUrl = invite?.relayUrl || settings.togetherRelayUrl || HAVOC_PUBLIC_RELAY;
   const autoRoom = useRef<string | null>(null);
   const suppressed = useRef(false);
   const musicPhase = useSyncExternalStore(subscribeMusic, () => {

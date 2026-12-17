@@ -133,11 +133,11 @@ impl Runtime {
         cmd.arg("-cp").arg(cp);
         if let Some(tools) = layout.dex_tools {
             cmd.arg(format!(
-                "-Dharbor.capstan.dexTools={}",
+                "-Dhavoc.capstan.dexTools={}",
                 dunce::simplified(&tools).display()
             ));
         }
-        cmd.arg("com.harbor.capstan.bridge.Bridge")
+        cmd.arg("com.havoc.capstan.bridge.Bridge")
             .arg("--data-dir")
             .arg(dunce::simplified(&self.data))
             .stdin(Stdio::piped())

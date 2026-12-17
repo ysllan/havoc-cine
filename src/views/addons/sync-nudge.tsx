@@ -5,7 +5,7 @@ import stremioWordmark from "@/assets/stremio-wordmark.png";
 import { AuthModal } from "@/components/auth-modal";
 import { useT } from "@/lib/i18n";
 
-const DISMISS_KEY = "harbor.addons.sync-nudge.dismissed.v1";
+const DISMISS_KEY = "havoc.addons.sync-nudge.dismissed.v1";
 
 function wasDismissed(): boolean {
   try {

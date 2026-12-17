@@ -20,7 +20,7 @@ export type MusicCheckpoint = {
   savedAt?: number;
 };
 
-const DB_NAME = "harbor-music-session";
+const DB_NAME = "havoc-music-session";
 const STORE_NAME = "checkpoint";
 const DB_VERSION = 1;
 const ROW_ID = "current";

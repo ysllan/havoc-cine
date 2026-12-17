@@ -20,7 +20,7 @@ export interface MediaCacheStore {
   removeExpired?(now: number): Promise<string[]>;
 }
 
-const DATABASE = "harbor-media-cache";
+const DATABASE = "havoc-media-cache";
 let opening: Promise<IDBDatabase | null> | undefined;
 let retryAt = 0;
 

@@ -101,7 +101,7 @@ export default {
 
   "games.sources.site.title": "Open a site",
   "games.sources.site.note":
-    "Paste a download page from any site. HAVOC CINE opens it in its own window, you pick the file there, and it downloads into Harbor.",
+    "Paste a download page from any site. HAVOC CINE opens it in its own window, you pick the file there, and it downloads into Havoc Cine.",
   "games.sources.site.url": "Page link",
   "games.sources.site.open": "Open site",
   "games.sources.site.invalid": "That needs to be a public https link.",
@@ -120,7 +120,7 @@ export default {
   "games.sources.browser.another": "Choose another file",
 
   "games.sources.browser.failed":
-    "{host} could not hand this file to Harbor. Try again, or open it on {host}.",
+    "{host} could not hand this file to Havoc Cine. Try again, or open it on {host}.",
 
   "games.sources.browser.timeout": "The file picker timed out. Open {host} again to choose a file.",
 
@@ -219,7 +219,7 @@ export default {
 
   "games.sources.discovery.change": "Change link",
 
-  "games.sources.discovery.harbor": "HAVOC CINE catalog",
+  "games.sources.discovery.havoc": "HAVOC CINE catalog",
 
   "games.sources.discovery.community": "Hydra-compatible catalog",
 

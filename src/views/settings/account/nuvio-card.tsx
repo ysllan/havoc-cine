@@ -19,8 +19,8 @@ export function NuvioCard() {
 
   useEffect(() => {
     const onStateChanged = () => setState(loadNuvioState());
-    window.addEventListener("harbor:nuvio-state-changed", onStateChanged);
-    return () => window.removeEventListener("harbor:nuvio-state-changed", onStateChanged);
+    window.addEventListener("havoc:nuvio-state-changed", onStateChanged);
+    return () => window.removeEventListener("havoc:nuvio-state-changed", onStateChanged);
   }, []);
 
   const session = state.session;

@@ -1,6 +1,6 @@
 use super::*;
 fn observed() -> Option<std::path::PathBuf> {
-    std::env::var_os("HARBOR_SIMS_LOT51_FIXTURES").map(std::path::PathBuf::from)
+    std::env::var_os("HAVOC_SIMS_LOT51_FIXTURES").map(std::path::PathBuf::from)
 }
 fn catalog_fixture(root: &std::path::Path) -> Catalog {
     let value: serde_json::Value =

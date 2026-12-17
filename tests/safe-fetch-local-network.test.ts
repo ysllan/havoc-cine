@@ -7,7 +7,7 @@ import { isLocalNetworkUrl } from "../src/lib/local-network.ts";
 function loadLocal(calls: Array<{ url: string; allowLocalNetwork: boolean | undefined }>) {
   const source = readFileSync("src/lib/safe-fetch.ts", "utf8");
   const ast = ts.createSourceFile("safe-fetch.ts", source, ts.ScriptTarget.Latest, true);
-  const wanted = ["urlOf", "withDeadline", "HARBOR_FETCH_DEADLINE_MS", "safeFetchLocal"];
+  const wanted = ["urlOf", "withDeadline", "HAVOC_FETCH_DEADLINE_MS", "safeFetchLocal"];
   const picked = ast.statements.filter(
     (node) =>
       (ts.isFunctionDeclaration(node) && wanted.includes(node.name?.text ?? "")) ||
@@ -28,7 +28,7 @@ function loadLocal(calls: Array<{ url: string; allowLocalNetwork: boolean | unde
     isLocalNetworkUrl,
     materializeRequest: async (input: Request) => ({ url: input.url, init: {} }),
     webStringFetch: () => Promise.reject(new Error("web path")),
-    tauriHarborFetch: async (
+    tauriHavocFetch: async (
       url: string,
       _init: unknown,
       _type: unknown,

@@ -32,7 +32,7 @@ function load(code: string, dependencies: Record<string, unknown>) {
 const layoutCode = compile("src/lib/music/dock-layout.ts");
 test("the single lyric shortcut is enabled on old and new profiles without overwriting stored choices", () => {
   const stored = new Map<string, string>([
-    ["harbor.music.docklayout.v1", JSON.stringify({ source: false, queue: false })],
+    ["havoc.music.docklayout.v1", JSON.stringify({ source: false, queue: false })],
   ]);
   const dependencies = {
     react: { useSyncExternalStore: (_: unknown, read: () => unknown) => read() },

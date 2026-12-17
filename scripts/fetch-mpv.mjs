@@ -58,7 +58,7 @@ function findFile(dir, name) {
 }
 
 const url = `https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/${RELEASE}/${spec.asset}`;
-const temp = mkdtempSync(join(tmpdir(), "harbor-mpv-"));
+const temp = mkdtempSync(join(tmpdir(), "havoc-mpv-"));
 
 try {
   console.log(`[mpv] fetching ${url}`);

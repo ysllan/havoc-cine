@@ -1,4 +1,4 @@
-package com.harbor.capstan
+package com.havoc.capstan
 
 fun providerSlug(raw: String): String {
     val builder = StringBuilder(raw.length)

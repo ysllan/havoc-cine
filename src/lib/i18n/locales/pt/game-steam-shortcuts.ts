@@ -7,7 +7,7 @@ export default {
   "games.shortcuts.activity.open": "Atividade",
   "games.shortcuts.activity.title": "Atividade dos atalhos",
   "games.shortcuts.activity.note":
-    "Verificações e inicializações recentes deste perfil do Harbor. Até 300 registros.",
+    "Verificações e inicializações recentes deste perfil do Havoc Cine. Até 300 registros.",
   "games.shortcuts.activity.remember": "Manter entre sessões",
   "games.shortcuts.activity.detailed": "Incluir detalhes da verificação",
   "games.shortcuts.activity.storageError":

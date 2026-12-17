@@ -16,7 +16,7 @@ pub struct File { pub path: String, pub bytes: u64, pub embedded: bool }
 pub fn local_relative(value: &str) -> Result<PathBuf> {
     if value.is_empty() || value.len() > 1024 || value.contains('\\') || value.starts_with('/') { return Err("instance_pack_path"); }
     for part in value.split('/') {
-        let checked = part.strip_prefix(".harbor-").map(|tail| format!("harbor-{tail}"));
+        let checked = part.strip_prefix(".havoc-").map(|tail| format!("havoc-{tail}"));
         p2p_files::component(checked.as_deref().unwrap_or(part)).map_err(|_| "instance_pack_path")?;
     }
     Ok(PathBuf::from(value))
@@ -30,7 +30,7 @@ pub fn scan(root: &Path, cancel: &AtomicBool) -> Result<Tree> {
             minecraft_pack::canceled(cancel)?;
             let entry = entry.map_err(|_| "instance_read")?;
             let name = entry.file_name().to_str().ok_or("instance_pack_path")?.to_owned();
-            // Inventory includes Harbor metadata; exports filter it before opening files.
+            // Inventory includes Havoc Cine metadata; exports filter it before opening files.
             local_relative(&name)?;
             let path = if prefix.is_empty() { name } else { format!("{prefix}/{name}") };
             local_relative(&path)?;
@@ -70,7 +70,7 @@ pub fn hashes(root: &Path, entry: &Entry, cancel: &AtomicBool) -> Result<(String
 }
 pub fn exportable(path: &str, worlds: bool, settings: bool) -> bool {
     let path = path.to_ascii_lowercase(); let parts: Vec<_> = path.split('/').collect();
-    if parts.iter().any(|part| part.starts_with(".harbor-") || matches!(*part, "session.lock" | "session.json" | "launcher_accounts.json" | "accounts.json" | "launcher_profiles.json" | "usercache.json")) { return false; }
+    if parts.iter().any(|part| part.starts_with(".havoc-") || matches!(*part, "session.lock" | "session.json" | "launcher_accounts.json" | "accounts.json" | "launcher_profiles.json" | "usercache.json")) { return false; }
     if ["logs", "crash-reports", "screenshots", ".runtime", ".fabric", ".cache", "natives", "libraries", "versions"].contains(&parts[0]) { return false; }
     if parts[0] == "saves" { return worlds; }
     if ["options.txt", "optionsof.txt", "servers.dat", "servers.dat_old"].contains(&path.as_str()) { return settings; }

@@ -3,7 +3,7 @@ export default {
     "A conta Battle.net mudou. Entre novamente para substituir as importações deste perfil.",
   "games.battlenet.connect": "Entrar",
   "games.battlenet.intro":
-    "Entre no Battle.net para importar seus jogos. Esta conexão pertence ao seu perfil atual do Harbor.",
+    "Entre no Battle.net para importar seus jogos. Esta conexão pertence ao seu perfil atual do Havoc Cine.",
   "games.battlenet.installed": "Mostrar jogos instalados",
   "games.battlenet.uninstalled": "Mostrar jogos da conta que não estão instalados",
   "games.battlenet.partial":
@@ -40,7 +40,7 @@ export default {
   "games.steamImport.ignoreSaved": "IDs ignorados guardados.",
   "games.steamImport.title": "Importar jogos Steam",
   "games.steamImport.note":
-    "Guarde registos de jogos neste perfil Harbor. A propriedade e a instalação são verificadas separadamente.",
+    "Guarde registos de jogos neste perfil Havoc Cine. A propriedade e a instalação são verificadas separadamente.",
   "games.steamImport.input": "IDs de aplicações Steam ou URLs da loja",
   "games.steamImport.profile": "Escolher perfil Depressurizer",
   "games.steamImport.count": "{selected} selecionados · {total} entradas",
@@ -82,7 +82,7 @@ export default {
   "games.libraryStatus.onHold": "Em pausa",
   "games.libraryStatus.stopped": "Parei de jogar",
   "games.libraryStatus.note":
-    "Sua escolha para esta cópia é salva neste perfil do Harbor. O tempo de jogo e as conquistas nunca a alteram.",
+    "Sua escolha para esta cópia é salva neste perfil do Havoc Cine. O tempo de jogo e as conquistas nunca a alteram.",
 
   "games.unified.playtime": "Tempo de jogo",
   "games.unified.playtime.all": "Qualquer tempo de jogo",
@@ -94,7 +94,7 @@ export default {
   "games.unified.playtime.most": "Maior tempo registrado",
   "games.unified.playtime.steam": "{time} no Steam",
   "games.unified.playtime.zeroSteam": "Sem tempo de jogo registrado no Steam",
-  "games.unified.playtime.zeroHarbor": "Sem tempo de jogo registrado no HAVOC CINE",
+  "games.unified.playtime.zeroHavoc Cine": "Sem tempo de jogo registrado no HAVOC CINE",
   "games.unified.playtime.unknownHint":
     "O tempo de jogo da conta Steam está indisponível ou esta fonte não o informa.",
   "games.unified.playtime.note":

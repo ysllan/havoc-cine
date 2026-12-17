@@ -19,7 +19,7 @@
 }
 .spooktober-surface {
   position: absolute;
-  inset: 0 0 var(--harbor-dock-gap, 0px);
+  inset: 0 0 var(--havoc-dock-gap, 0px);
   display: flex;
   flex-direction: column;
   min-width: 0;

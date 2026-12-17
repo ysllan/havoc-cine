@@ -111,10 +111,10 @@ test("the persisted local override survives a simulated reload", () => {
     description: "",
     genres: [],
   });
-  const saved = map.get("harbor.ebook.local-details.v1");
+  const saved = map.get("havoc.ebook.local-details.v1");
   assert.ok(saved);
   map.clear();
-  map.set("harbor.ebook.local-details.v1", saved);
+  map.set("havoc.ebook.local-details.v1", saved);
   assert.equal(applyLocalEBookDetails({ ...source }).title, "Library title");
   resetLocalEBookDetails(source);
 });

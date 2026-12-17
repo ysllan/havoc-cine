@@ -347,7 +347,7 @@ test("every genre has artwork and its own Illustrator-exported vector", () => {
       new URL(`../src/assets/music-genres/${genre.slug}.svg`, import.meta.url),
       "utf8",
     );
-    assert.match(svg, /Harbor original/);
+    assert.match(svg, /Havoc Cine original/);
     assert.match(svg, /viewBox="0 0 48 48"/);
     assert.match(svg, /currentColor/);
     assert.doesNotMatch(svg, /<text|<font|<script/);

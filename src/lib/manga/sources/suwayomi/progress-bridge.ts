@@ -22,18 +22,18 @@ export function setSuwayomiBaseResolver(fn: (sourceId: string) => string | null)
 
 const AGG_SEP = "::";
 
-function stripAggregate(chapterId: string): { harborId?: string; raw: string } {
+function stripAggregate(chapterId: string): { havocId?: string; raw: string } {
   const i = chapterId.indexOf(AGG_SEP);
   if (i === -1) return { raw: chapterId };
-  return { harborId: chapterId.slice(0, i), raw: chapterId.slice(i + AGG_SEP.length) };
+  return { havocId: chapterId.slice(0, i), raw: chapterId.slice(i + AGG_SEP.length) };
 }
 
-function baseForChapter(rawChapterId: string, harborId?: string): string | null {
-  // The owning Harbor provider is authoritative: extension IDs are reused
+function baseForChapter(rawChapterId: string, havocId?: string): string | null {
+  // The owning Havoc Cine provider is authoritative: extension IDs are reused
   // by every Suwayomi server that installs the same extension.
-  if (harborId && harborId !== "all" && resolver) {
-    const viaHarbor = resolver(harborId);
-    if (viaHarbor) return viaHarbor;
+  if (havocId && havocId !== "all" && resolver) {
+    const viaHavocCine = resolver(havocId);
+    if (viaHavocCine) return viaHavocCine;
     // A removed or non-Suwayomi provider must not write to another server.
     return null;
   }
@@ -67,9 +67,9 @@ export function queueSuwayomiProgress(entry: {
   completed?: boolean;
 }): void {
   if (!entry.chapterId) return;
-  const { harborId, raw } = stripAggregate(entry.chapterId);
+  const { havocId, raw } = stripAggregate(entry.chapterId);
   if (!decodeChapterId(raw)) return;
-  const baseUrl = baseForChapter(raw, harborId ?? entry.sourceId);
+  const baseUrl = baseForChapter(raw, havocId ?? entry.sourceId);
   if (!baseUrl) return;
   const queueKey = JSON.stringify([baseUrl, raw]);
   queue.set(queueKey, {

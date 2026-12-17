@@ -19,7 +19,7 @@ const requests = new CompanionRequests(async (url, signal) => {
   const host = new URL(url).hostname;
   if (Date.now() < (cooldown.get(host) ?? 0))
     throw Error("Rivals provider is rate limiting requests");
-  const headers = isTauri() ? { "User-Agent": "HarborGameCompanions/1.0" } : undefined;
+  const headers = isTauri() ? { "User-Agent": "HavocGameCompanions/1.0" } : undefined;
   const response = await safeFetchBytes(
     url,
     { signal, credentials: "omit", headers },

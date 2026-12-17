@@ -41,12 +41,12 @@ mod win {
         let created = SMTC.get_or_init(|| match build(app) {
             Ok(smtc) => Some(Holder(smtc)),
             Err(e) => {
-                eprintln!("[harbor::media] SMTC init failed: {e:?}");
+                eprintln!("[havoc::media] SMTC init failed: {e:?}");
                 None
             }
         });
         if created.is_some() {
-            eprintln!("[harbor::media] SMTC session registered");
+            eprintln!("[havoc::media] SMTC session registered");
         }
     }
 
@@ -83,7 +83,7 @@ mod win {
                         SystemMediaTransportControlsButton::Stop => "stop",
                         _ => return Ok(()),
                     };
-                    let _ = handle.emit("harbor://media-key", name);
+                    let _ = handle.emit("havoc://media-key", name);
                 }
                 Ok(())
             },
@@ -219,7 +219,7 @@ mod win {
             Ok(())
         })();
         if let Err(error) = &result {
-            eprintln!("[harbor::media] SMTC update failed: {error}");
+            eprintln!("[havoc::media] SMTC update failed: {error}");
         }
         // Failed pushes remain retryable.
         *guard = result.ok().map(|_| next);
@@ -334,7 +334,7 @@ mod linux {
 
         #[zbus(property)]
         fn identity(&self) -> &str {
-            "Harbor"
+            "Havoc Cine"
         }
 
         #[zbus(property)]
@@ -346,10 +346,10 @@ mod linux {
             }
 
             let candidates = [
-                "Harbor Beta.desktop",
-                "app.harbor.desktop",
-                "harbor.desktop",
-                "site.harbor.Harbor.desktop",
+                "Havoc Cine Beta.desktop",
+                "gg.havoc.cine.desktop",
+                "havoc.desktop",
+                "site.havoc.Havoc Cine.desktop",
             ];
 
             let mut search_dirs: Vec<std::path::PathBuf> = Vec::new();
@@ -375,7 +375,7 @@ mod linux {
                 }
             }
 
-            "app.harbor".to_string()
+            "gg.havoc.cine".to_string()
         }
 
         #[zbus(property)]
@@ -397,32 +397,32 @@ mod linux {
     #[interface(name = "org.mpris.MediaPlayer2.Player")]
     impl MprisPlayer {
         async fn next(&self) {
-            let _ = self.app.emit("harbor://media-key", "next");
+            let _ = self.app.emit("havoc://media-key", "next");
         }
 
         async fn previous(&self) {
-            let _ = self.app.emit("harbor://media-key", "previous");
+            let _ = self.app.emit("havoc://media-key", "previous");
         }
 
         async fn pause(&self) {
-            let _ = self.app.emit("harbor://media-key", "pause");
+            let _ = self.app.emit("havoc://media-key", "pause");
         }
 
         async fn play_pause(&self) {
-            let _ = self.app.emit("harbor://media-key", "playpause");
+            let _ = self.app.emit("havoc://media-key", "playpause");
         }
 
         async fn stop(&self) {
-            let _ = self.app.emit("harbor://media-key", "stop");
+            let _ = self.app.emit("havoc://media-key", "stop");
         }
 
         async fn play(&self) {
-            let _ = self.app.emit("harbor://media-key", "play");
+            let _ = self.app.emit("havoc://media-key", "play");
         }
 
         async fn seek(&self, offset_us: i64) {
             let offset_sec = offset_us as f64 / 1_000_000.0;
-            let _ = self.app.emit("harbor://media-seek-relative", offset_sec);
+            let _ = self.app.emit("havoc://media-seek-relative", offset_sec);
             let new_pos = {
                 let mut s = self.state.lock().await;
                 let current = if s.playing {
@@ -445,7 +445,7 @@ mod linux {
 
         async fn set_position(&self, _track_id: ObjectPath<'_>, position_us: i64) {
             let pos_sec = position_us as f64 / 1_000_000.0;
-            let _ = self.app.emit("harbor://media-seek-absolute", pos_sec);
+            let _ = self.app.emit("havoc://media-seek-absolute", pos_sec);
             let new_pos = {
                 let mut s = self.state.lock().await;
                 let p = position_us.max(0);
@@ -518,7 +518,7 @@ mod linux {
                 let mut s = self.state.lock().await;
                 s.volume = clamped;
             }
-            let _ = self.app.emit("harbor://media-set-volume", clamped);
+            let _ = self.app.emit("havoc://media-set-volume", clamped);
             if let Some(conn) = get_connection() {
                 if let Ok(iface) = conn.object_server().interface::<_, MprisPlayer>("/org/mpris/MediaPlayer2").await {
                     let player = iface.get().await;
@@ -622,8 +622,8 @@ mod linux {
                 state: state.clone(),
             };
 
-            let primary_name = "org.mpris.MediaPlayer2.harbor";
-            let fallback_name = format!("org.mpris.MediaPlayer2.harbor.instance{}", std::process::id());
+            let primary_name = "org.mpris.MediaPlayer2.havoc";
+            let fallback_name = format!("org.mpris.MediaPlayer2.havoc.instance{}", std::process::id());
 
             let build_result = match zbus::connection::Builder::session() {
                 Ok(builder) => builder
@@ -631,7 +631,7 @@ mod linux {
                     .and_then(|b| b.serve_at("/org/mpris/MediaPlayer2", root))
                     .and_then(|b| b.serve_at("/org/mpris/MediaPlayer2", player)),
                 Err(e) => {
-                    eprintln!("[harbor::mpris] Session bus unavailable: {e:?}");
+                    eprintln!("[havoc::mpris] Session bus unavailable: {e:?}");
                     return;
                 }
             };
@@ -640,7 +640,7 @@ mod linux {
                 Ok(builder) => match builder.build().await {
                     Ok(c) => c,
                     Err(e) => {
-                        eprintln!("[harbor::mpris] Primary bus name '{primary_name}' failed ({e:?}), retrying with '{fallback_name}'");
+                        eprintln!("[havoc::mpris] Primary bus name '{primary_name}' failed ({e:?}), retrying with '{fallback_name}'");
                         // If primary name failed, retry with fallback instance name
                         let root = MprisRoot {
                             app: app_handle.clone(),
@@ -657,19 +657,19 @@ mod linux {
                             Ok(builder) => match builder.build().await {
                                 Ok(c) => c,
                                 Err(e) => {
-                                    eprintln!("[harbor::mpris] Fallback bus name also failed: {e:?}");
+                                    eprintln!("[havoc::mpris] Fallback bus name also failed: {e:?}");
                                     return;
                                 }
                             },
                             Err(e) => {
-                                eprintln!("[harbor::mpris] Fallback builder error: {e:?}");
+                                eprintln!("[havoc::mpris] Fallback builder error: {e:?}");
                                 return;
                             }
                         }
                     }
                 },
                 Err(e) => {
-                    eprintln!("[harbor::mpris] Failed to configure MPRIS server: {e:?}");
+                    eprintln!("[havoc::mpris] Failed to configure MPRIS server: {e:?}");
                     return;
                 }
             };
@@ -678,7 +678,7 @@ mod linux {
                 connection: conn,
                 state,
             }));
-            eprintln!("[harbor::mpris] Registered D-Bus interface org.mpris.MediaPlayer2");
+            eprintln!("[havoc::mpris] Registered D-Bus interface org.mpris.MediaPlayer2");
         });
     }
 

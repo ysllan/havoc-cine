@@ -22,7 +22,7 @@ export type LearnTopic = {
   quiz: LearnQuizQ[];
 };
 
-const STORE_KEY = "harbor.kids.learn.v1";
+const STORE_KEY = "havoc.kids.learn.v1";
 
 type Progress = Record<string, number>;
 

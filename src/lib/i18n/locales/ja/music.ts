@@ -524,7 +524,7 @@ const music: Record<string, string> = {
   "music.transport.repeatAll": "全曲リピート",
   "music.transport.repeat": "リピート",
   "music.footer.connections": "接続",
-  "music.footer.harbor": "HAVOC CINE",
+  "music.footer.havoc": "HAVOC CINE",
   "music.footer.setup": "セットアップ",
   "music.hero.resumeAt": "{source} の {artist}、{time} で一時停止",
   "music.hero.pausedAt": "{time} で一時停止",

@@ -20,10 +20,10 @@ function fixture(transport: (url: string, init: RequestInit) => Promise<Response
   };
   const select = (activeId: string) => {
     values.set(
-      "harbor.profiles.v1",
+      "havoc.profiles.v1",
       JSON.stringify({ activeId, profiles: [{ id: "a", isPrimary: true }, { id: "b" }] }),
     );
-    view.dispatchEvent(new Event("harbor:profiles-updated"));
+    view.dispatchEvent(new Event("havoc:profiles-updated"));
   };
   select("a");
   const context = vm.createContext({
@@ -43,7 +43,7 @@ function fixture(transport: (url: string, init: RequestInit) => Promise<Response
     },
   });
   const dependencies: Record<string, unknown> = {
-    "@/lib/config/endpoints": { HARBOR_API_BASE: "https://fixture.invalid" },
+    "@/lib/config/endpoints": { HAVOC_API_BASE: "https://fixture.invalid" },
     "@/lib/safe-fetch": { safeFetch: fetch },
     "@/lib/storage-recovery": {
       persistCritical: (key: string, value: string) => {

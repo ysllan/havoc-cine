@@ -6,7 +6,7 @@ struct Fixture(PathBuf);
 impl Fixture {
     fn new() -> Self {
         let root =
-            std::env::temp_dir().join(format!("harbor-bnet-classic-{}", uuid::Uuid::new_v4()));
+            std::env::temp_dir().join(format!("havoc-bnet-classic-{}", uuid::Uuid::new_v4()));
         fs::create_dir_all(&root).unwrap();
         Self(root)
     }

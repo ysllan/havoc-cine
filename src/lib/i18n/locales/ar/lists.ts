@@ -11,7 +11,7 @@ const lists: Record<string, string> = {
   "Keep typing, or paste the full list URL.": "تابع الكتابة، أو الصق رابط القائمة الكامل.",
   "Paste a Trakt, MDBList, TMDB, Letterboxd, IMDb, or MAL list URL":
     "الصق رابط قائمة من Trakt أو MDBList أو TMDB أو Letterboxd أو IMDb أو MAL",
-  "Paste a public list from Trakt, MDBList, TMDB, Letterboxd, IMDb, or MyAnimeList. Harbor pulls the titles in and keeps the artwork sharp.":
+  "Paste a public list from Trakt, MDBList, TMDB, Letterboxd, IMDb, or MyAnimeList. Havoc Cine pulls the titles in and keeps the artwork sharp.":
     "الصق قائمة عامة من Trakt أو MDBList أو TMDB أو Letterboxd أو IMDb أو MyAnimeList. يجلب HAVOC CINE العناوين ويبقي الصور حادّة.",
 
   "Every collection": "كل المجموعات",

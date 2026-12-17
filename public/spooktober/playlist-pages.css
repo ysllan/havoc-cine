@@ -36,7 +36,7 @@
 .playlist-page .playlist-page__actions { display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:26px; }
 .playlist-page .playlist-page__actions .playlist-page__save { margin:0;background:var(--playlist-fill);color:var(--ink); }
 .playlist-page .playlist-page__actions .playlist-page__save:hover:enabled { background:var(--playlist-hover); }
-/* Geometry and interaction states match Harbor's music-collection-controls.css. */
+/* Geometry and interaction states match Havoc Cine's music-collection-controls.css. */
 .playlist-page .playlist-page__play { display:grid;place-items:center;inline-size:56px;block-size:56px;padding:0;border-radius:50%;color:var(--canvas);background:var(--ink);transition:transform 180ms cubic-bezier(.22,.61,.36,1),background-color 180ms ease-out; }
 .playlist-page .playlist-page__play:hover:enabled { transform:scale(1.055); }
 .playlist-page .playlist-page__play:active:enabled { transform:scale(.97); }

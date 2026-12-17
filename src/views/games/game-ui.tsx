@@ -23,7 +23,7 @@ export type GameMarkKind =
   | "soon"
   | "filter";
 
-/** Original Harbor collection stamps; no storefront icon assets. */
+/** Original Havoc Cine collection stamps; no storefront icon assets. */
 export function GameMark({ kind, size = 20 }: { kind: GameMarkKind; size?: number }) {
   return (
     <svg
@@ -202,7 +202,7 @@ export function GameCard({
   );
 }
 
-/** Use the same rail navigation and saved position as Harbor's media shelves. */
+/** Use the same rail navigation and saved position as Havoc Cine's media shelves. */
 export function PosterShelf({
   games,
   open,

@@ -2,80 +2,80 @@ import { invoke } from "@tauri-apps/api/core";
 
 // localStorage keys (and their `<key>.<profile>` or `<key>:<profile>` variants) also kept in user-data.json.
 export const DURABLE_PREFIXES = [
-  "harbor.watchevents.v1",
+  "havoc.watchevents.v1",
   // Playback history, the watchlist (not its Stremio aggregate cache) and the manual watched-mark stores.
-  "harbor.playback-history.v1",
-  "harbor.watchlist.v1",
-  "harbor.manualwatched.v1",
-  "harbor.manualunwatched.v1",
-  "harbor.manualwatched.meta.v1",
-  "harbor.manualwatched.dismissed.v1",
-  "harbor.manualunwatched.at.v1",
-  "harbor.manualwatched.at.v1",
-  "harbor.manualwatched.fromremote.v1",
-  // Custom and manga lists, collections (harbor.collections.<profile> for separate profiles) and favorites.
-  "harbor.customlists.v1",
-  "harbor.mangalists.v1",
-  "harbor.collections",
-  "harbor.favorites.v1",
-  "harbor.mangafav.v1",
-  "harbor.charfavorites.v1",
+  "havoc.playback-history.v1",
+  "havoc.watchlist.v1",
+  "havoc.manualwatched.v1",
+  "havoc.manualunwatched.v1",
+  "havoc.manualwatched.meta.v1",
+  "havoc.manualwatched.dismissed.v1",
+  "havoc.manualunwatched.at.v1",
+  "havoc.manualwatched.at.v1",
+  "havoc.manualwatched.fromremote.v1",
+  // Custom and manga lists, collections (havoc.collections.<profile> for separate profiles) and favorites.
+  "havoc.customlists.v1",
+  "havoc.mangalists.v1",
+  "havoc.collections",
+  "havoc.favorites.v1",
+  "havoc.mangafav.v1",
+  "havoc.charfavorites.v1",
   // Local Continue Watching, the local files removed from the library and episodes hidden from a show.
-  "harbor.localcw.v1",
-  "harbor.localcw.private.v1",
-  "harbor.library.local.removed.v1",
-  "harbor.hiddenepisodes.v1",
-  // Your ratings (harbor.ratings.v1, harbor.ratings.<profile> for separate profiles) and their import receipts.
-  "harbor.ratings",
+  "havoc.localcw.v1",
+  "havoc.localcw.private.v1",
+  "havoc.library.local.removed.v1",
+  "havoc.hiddenepisodes.v1",
+  // Your ratings (havoc.ratings.v1, havoc.ratings.<profile> for separate profiles) and their import receipts.
+  "havoc.ratings",
   // Manga reading position per title and the chapters marked read, one key per profile.
-  "harbor.mangaread.v1",
-  "harbor.mangaread.chapters.v1",
+  "havoc.mangaread.v1",
+  "havoc.mangaread.chapters.v1",
   // Bookmarks and annotations made in the manga and eBook readers (not eBook line positions or resume points).
-  "harbor.mangabookmarks.v1",
-  "harbor.ebook.bookmarks.v1",
-  "harbor.ebook.annotations.v1",
-  // Saved games, keyed harbor.games.saved.v1:<profile>.
-  "harbor.games.saved.v1",
+  "havoc.mangabookmarks.v1",
+  "havoc.ebook.bookmarks.v1",
+  "havoc.ebook.annotations.v1",
+  // Saved games, keyed havoc.games.saved.v1:<profile>.
+  "havoc.games.saved.v1",
   // Games library choices per profile: collections, Steam imports, pins and covers, custom games and notes.
-  "harbor.games.collections.v1",
-  "harbor.games.steam-imports.v1",
-  "harbor.games.presentation.v1",
-  "harbor.games.custom.v1",
-  "harbor.games.notes.v1",
+  "havoc.games.collections.v1",
+  "havoc.games.steam-imports.v1",
+  "havoc.games.presentation.v1",
+  "havoc.games.custom.v1",
+  "havoc.games.notes.v1",
   // Installed addons (manifests slimmed), the disabled set and the display order.
-  "harbor.installed-addons",
-  "harbor.addons.disabled",
-  "harbor.addonOrder",
+  "havoc.installed-addons",
+  "havoc.addons.disabled",
+  "havoc.addonOrder",
   // Live TV favorites, pinned channels and per-playlist group and country choices.
-  "harbor.iptv.favorites.v2",
-  "harbor.iptv.pins.v1",
-  "harbor.iptv.groupPrefs.v1",
-  "harbor.iptv.countryPrefs.v1",
+  "havoc.iptv.favorites.v2",
+  "havoc.iptv.pins.v1",
+  "havoc.iptv.groupPrefs.v1",
+  "havoc.iptv.countryPrefs.v1",
   // Sports reminders and streams attached to leagues or games.
-  "harbor.sports.reminders.v1",
-  "harbor.sports.sources.v1",
+  "havoc.sports.reminders.v1",
+  "havoc.sports.sources.v1",
   // Discovery queue saves and blocks (not the snoozes).
-  "harbor.feed.saved",
-  "harbor.feed.blocked",
+  "havoc.feed.saved",
+  "havoc.feed.blocked",
   // Layout and presets: pinned catalogs, detail sections, subtitle presets, hover styles, music EQ.
-  "harbor.pinnedcatalogs.v1",
-  "harbor.detailLayout",
+  "havoc.pinnedcatalogs.v1",
+  "havoc.detailLayout",
   // Episode heatmap preferences apply to every series and must survive app restarts.
-  "harbor.episodeHeatmap",
-  "harbor.sub.presets.v1",
-  "harbor.custom-hover.v1",
-  "harbor.music.listening-profiles.v1",
+  "havoc.episodeHeatmap",
+  "havoc.sub.presets.v1",
+  "havoc.custom-hover.v1",
+  "havoc.music.listening-profiles.v1",
   // Home-server connections (tokens stay in secrets.json), auto-download series and kids' quiz stars.
-  "harbor.media-server.connections.v1",
-  "harbor.auto-download.v1",
-  "harbor.kids.learn.v1",
+  "havoc.media-server.connections.v1",
+  "havoc.auto-download.v1",
+  "havoc.kids.learn.v1",
 ];
 
-// Exact keys, not prefixes: the profile roster the per-profile keys belong to and the onboarding flags (not harbor.onboarding.bp).
-const DURABLE_KEYS = ["harbor.profiles.v1", "harbor.onboarding"];
+// Exact keys, not prefixes: the profile roster the per-profile keys belong to and the onboarding flags (not havoc.onboarding.bp).
+const DURABLE_KEYS = ["havoc.profiles.v1", "havoc.onboarding"];
 
 // Set once this WebView profile has been reconciled with user-data.json; without it the file's keys are restored.
-const MARKER_KEY = "harbor.durable-store.v1";
+const MARKER_KEY = "havoc.durable-store.v1";
 const WRITE_DELAY_MS = 300;
 // Some durable keys change on every autosave tick, so scheduled writes are spaced out; pagehide still flushes at once.
 const MIN_WRITE_INTERVAL_MS = 10_000;

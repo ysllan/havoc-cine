@@ -107,8 +107,8 @@ export function MusicPlaylistPage({
 
   useEffect(() => {
     const changed = () => setRevision((value) => value + 1);
-    window.addEventListener("harbor:music-library-changed", changed);
-    return () => window.removeEventListener("harbor:music-library-changed", changed);
+    window.addEventListener("havoc:music-library-changed", changed);
+    return () => window.removeEventListener("havoc:music-library-changed", changed);
   }, []);
 
   const close = useCallback(() => onBack(), [onBack]);

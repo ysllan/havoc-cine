@@ -3,7 +3,7 @@ use super::*;
 struct Fixture(PathBuf);
 impl Fixture {
     fn new() -> Self {
-        let base = std::env::var_os("HARBOR_GAME_TEST_ROOT")
+        let base = std::env::var_os("HAVOC_GAME_TEST_ROOT")
             .map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir);
         let root = base.join(format!("setup-test-{}", uuid::Uuid::new_v4()));
@@ -91,12 +91,12 @@ fn shortcut_application_icon_reads_ico_and_invalidates_replaced_or_missing_files
 #[ignore = "requires an explicitly supplied installed executable; resource reads only"]
 fn shortcut_application_icon_reads_real_executable_without_launching_it() {
     use base64::Engine;
-    let path=PathBuf::from(std::env::var_os("HARBOR_SETUP_ICON_EXE").unwrap());
+    let path=PathBuf::from(std::env::var_os("HAVOC_SETUP_ICON_EXE").unwrap());
     let image=application_icon(&path,0).expect("original embedded application icon");
     let bytes=base64::engine::general_purpose::STANDARD.decode(image.strip_prefix("data:image/png;base64,").unwrap()).unwrap();
     let reader=png::Decoder::new(std::io::Cursor::new(&bytes)).read_info().unwrap();
     assert_eq!((reader.info().width,reader.info().height),(96,96));assert!(bytes.len()<=64*1024);
-    if let Some(output)=std::env::var_os("HARBOR_SETUP_ICON_PNG"){fs::write(output,bytes).unwrap();}
+    if let Some(output)=std::env::var_os("HAVOC_SETUP_ICON_PNG"){fs::write(output,bytes).unwrap();}
 }
 
 // A structurally valid PE container for read-only classification, never executed.
@@ -192,7 +192,7 @@ fn icons_require_current_profile_bound_prepared_game_files() {
 fn prepared_game_icon_reads_real_embedded_art() {
     let fixture = Fixture::new();
     let manager = fixture.manager();
-    let executable = PathBuf::from(std::env::var_os("HARBOR_SETUP_ICON_EXE").unwrap());
+    let executable = PathBuf::from(std::env::var_os("HAVOC_SETUP_ICON_EXE").unwrap());
     let plan = manager.inspect("one", &source(&executable)).unwrap();
     let image = manager.icon("one", &plan.token, &plan.entries[0].id).unwrap().expect("embedded icon");
     assert_eq!(manager.icon("one", &plan.token, &plan.entries[0].id).unwrap().as_ref(), Some(&image));
@@ -201,7 +201,7 @@ fn prepared_game_icon_reads_real_embedded_art() {
     let reader = png::Decoder::new(std::io::Cursor::new(&bytes)).read_info().unwrap();
     assert_eq!((reader.info().width, reader.info().height), (96,96));
     assert!(bytes.len() <= 64 * 1024);
-    if let Some(output) = std::env::var_os("HARBOR_SETUP_ICON_PNG") { fs::write(output, bytes).unwrap(); }
+    if let Some(output) = std::env::var_os("HAVOC_SETUP_ICON_PNG") { fs::write(output, bytes).unwrap(); }
 }
 
 #[test]
@@ -431,9 +431,9 @@ fn root_discovery_ignores_nested_games_and_reports_its_own_candidate_limit() {
 #[test]
 #[ignore = "requires an explicitly supplied existing setup store; writes only a fixture copy"]
 fn recovery_of_existing_install_uses_only_a_copied_job_store() {
-    let store_path = PathBuf::from(std::env::var_os("HARBOR_SETUP_RECOVERY_STORE").unwrap());
-    let job_id = std::env::var("HARBOR_SETUP_RECOVERY_JOB").unwrap();
-    let expected = PathBuf::from(std::env::var_os("HARBOR_SETUP_RECOVERY_EXE").unwrap());
+    let store_path = PathBuf::from(std::env::var_os("HAVOC_SETUP_RECOVERY_STORE").unwrap());
+    let job_id = std::env::var("HAVOC_SETUP_RECOVERY_JOB").unwrap();
+    let expected = PathBuf::from(std::env::var_os("HAVOC_SETUP_RECOVERY_EXE").unwrap());
     let fixture = Fixture::new();
     let copied_root = fixture.0.join("state");
     fs::create_dir(&copied_root).unwrap();
@@ -871,7 +871,7 @@ fn cached_plans_and_history_are_bounded() {
 #[test]
 fn controlled_setup_process_reports_exit_and_outlives_callers() {
     // Opt-in path is a locally compiled tiny fixture, never a downloaded installer.
-    let Some(executable) = std::env::var_os("HARBOR_SETUP_TEST_EXE") else {
+    let Some(executable) = std::env::var_os("HAVOC_SETUP_TEST_EXE") else {
         return;
     };
     let fixture = Fixture::new();
@@ -940,7 +940,7 @@ fn controlled_setup_process_reports_exit_and_outlives_callers() {
 #[cfg(windows)]
 #[test]
 fn controlled_managed_setup_tracks_files_and_returns_only_validated_games() {
-    let Some(executable) = std::env::var_os("HARBOR_SETUP_TEST_EXE") else {
+    let Some(executable) = std::env::var_os("HAVOC_SETUP_TEST_EXE") else {
         return;
     };
     let fixture = Fixture::new();

@@ -238,7 +238,7 @@ fn start_worker(service: &Arc<Service>) -> Result<()> {
     state.worker = true;
     let service = service.clone();
     if std::thread::Builder::new()
-        .name("harbor-game-observation".into())
+        .name("havoc-game-observation".into())
         .spawn(move || loop {
             let sample = processes::sample();
             let Ok(mut state) = service.state.lock() else {
@@ -335,7 +335,7 @@ pub fn launch(
         return Err("launcher_observation_limit");
     }
     let sample = processes::sample()?;
-    // Do not claim a game already started outside this profile as a new Harbor session.
+    // Do not claim a game already started outside this profile as a new Havoc Cine session.
     if sample
         .processes
         .iter()

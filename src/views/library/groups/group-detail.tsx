@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HavocMark } from "@/components/icons/havoc-mark";
 import { useT } from "@/lib/i18n";
 import { randomUuid } from "@/lib/uuid";
 import { moveGroupItem, parseGroupListUrl, type LibraryGroup } from "@/lib/library-groups";
@@ -47,7 +47,7 @@ export function GroupDetail({
         {group.image ? (
           <img src={group.image} alt="" className="h-20 w-32 rounded-xl bg-elevated object-cover" />
         ) : (
-          <HarborMark className="h-20 w-32 shrink-0 text-ink" />
+          <HavocMark className="h-20 w-32 shrink-0 text-ink" />
         )}
         <h2 className="min-w-0 flex-1 break-words text-3xl font-semibold text-ink">{group.name}</h2>
         <button type="button" className={groupButtonClass} onClick={() => setEditing(true)}>

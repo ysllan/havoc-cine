@@ -24,9 +24,9 @@ import {
   subscribeRenderedEpisodeRuntimes,
 } from "./episode-runtime-registry";
 
-const OPEN_MODE_KEY = "harbor.episodeHeatmap.openMode";
-const SCROLL_TO_EPISODE_KEY = "harbor.episodeHeatmap.scrollToEpisode";
-const SORT_KEY = "harbor.episodeHeatmap.sort";
+const OPEN_MODE_KEY = "havoc.episodeHeatmap.openMode";
+const SCROLL_TO_EPISODE_KEY = "havoc.episodeHeatmap.scrollToEpisode";
+const SORT_KEY = "havoc.episodeHeatmap.sort";
 const TMDB_RUNTIME_CONCURRENCY = 3;
 const NO_RUNTIMES: ReadonlyMap<string, number> = new Map();
 

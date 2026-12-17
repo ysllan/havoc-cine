@@ -91,7 +91,7 @@ export function OnboardingModal() {
       }`}
     >
       <div
-        className={`relative flex flex-col overflow-hidden rounded-2xl border border-edge bg-surface shadow-[0_40px_90px_-20px_rgba(0,0,0,0.85),0_0_50px_-24px_rgba(225,29,46,0.22)] ${
+        className={`relative flex flex-col overflow-hidden rounded-2xl border border-edge bg-surface shadow-[0_40px_90px_-20px_rgba(0,0,0,0.85),0_0_50px_-24px_rgba(0,255,135,0.22)] ${
           isTaste ? "w-[min(93vw,640px)]" : "w-[min(92vw,580px)]"
         } transition-[width] duration-300 ${closing ? "scale-[0.97] opacity-0 !transition-all !duration-300" : "animate-modal-in"}`}
       >
@@ -156,7 +156,7 @@ export function OnboardingModal() {
                 {stepIdx < STEPS.length - 1 ? (
                   <button
                     onClick={next}
-                    className="flex h-11 items-center gap-2 rounded-full bg-accent px-6 text-[14px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(225,29,46,0.55)] transition-all hover:brightness-110 hover:scale-[1.03] active:scale-[0.97]"
+                    className="flex h-11 items-center gap-2 rounded-full bg-accent px-6 text-[14px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(0,255,135,0.55)] transition-all hover:brightness-110 hover:scale-[1.03] active:scale-[0.97]"
                   >
                     {step === "welcome" ? t("Get Started") : t("Continue")}
                     <ArrowRight size={15} strokeWidth={2.4} className="dir-icon" />
@@ -164,9 +164,9 @@ export function OnboardingModal() {
                 ) : (
                   <button
                     onClick={finish}
-                    className="flex h-11 items-center gap-2 rounded-full bg-accent px-6 text-[14px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(225,29,46,0.55)] transition-all hover:brightness-110 hover:scale-[1.03] active:scale-[0.97]"
+                    className="flex h-11 items-center gap-2 rounded-full bg-accent px-6 text-[14px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(0,255,135,0.55)] transition-all hover:brightness-110 hover:scale-[1.03] active:scale-[0.97]"
                   >
-                    {t("Enter Harbor")}
+                    {t("Enter Havoc Cine")}
                     <ArrowRight size={15} strokeWidth={2.4} className="dir-icon" />
                   </button>
                 )}

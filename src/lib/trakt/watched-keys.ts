@@ -2,7 +2,7 @@ import { getSession } from "./session";
 import { activeProfileId } from "@/lib/active-profile-id";
 
 function storageKey(): string {
-  return `harbor.trakt.watched.v1.${activeProfileId()}`;
+  return `havoc.trakt.watched.v1.${activeProfileId()}`;
 }
 
 // Synchronous starting point for the first paint. The async pull still runs and replaces

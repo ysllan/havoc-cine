@@ -12,11 +12,11 @@ struct Fixture {
 }
 impl Fixture {
     fn new() -> Self {
-        let parent = std::env::var_os("HARBOR_GAMES_TEST_ROOT")
+        let parent = std::env::var_os("HAVOC_GAMES_TEST_ROOT")
             .map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir);
         fs::create_dir_all(&parent).unwrap();
-        let base = parent.join(format!("harbor-saves-test-{}", uuid::Uuid::new_v4()));
+        let base = parent.join(format!("havoc-saves-test-{}", uuid::Uuid::new_v4()));
         fs::create_dir(&base).unwrap();
         let source = base.join("Original saves 雨 & dusk");
         let vault = base.join("Backups");
@@ -359,10 +359,10 @@ fn unicode_labels_are_readable_and_directory_changes_invalidate_a_review() {
 // Only compiled into the test binary. The parent owns and terminates this
 // child after observing the marker, so Drop cannot hide an interruption bug.
 pub(super) fn interruption_checkpoint(phase: &str) {
-    if std::env::var("HARBOR_SAVE_INTERRUPT_PHASE").ok().as_deref() != Some(phase) {
+    if std::env::var("HAVOC_SAVE_INTERRUPT_PHASE").ok().as_deref() != Some(phase) {
         return;
     }
-    let Some(marker) = std::env::var_os("HARBOR_SAVE_INTERRUPT_MARKER") else {
+    let Some(marker) = std::env::var_os("HAVOC_SAVE_INTERRUPT_MARKER") else {
         return;
     };
     let marker = PathBuf::from(marker);

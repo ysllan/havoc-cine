@@ -68,7 +68,7 @@ export default {
     "Benötigte Abhängigkeiten fehlen oder ein anderes Addon benötigt diese Dateien.",
   "games.wow.manager.errorExpired": "Diese Prüfung ist abgelaufen. Prüfe die Änderungen erneut.",
   "games.wow.manager.errorDesktop":
-    "Addon-Verwaltung erfordert die aktuelle Harbor-Desktop-App unter Windows.",
+    "Addon-Verwaltung erfordert die aktuelle Havoc Cine-Desktop-App unter Windows.",
 
   "games.wow.addons.screenshots": "Screenshots des Entwicklers",
   "games.wow.addons.screenshotsUnavailable":

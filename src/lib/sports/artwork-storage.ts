@@ -1,17 +1,17 @@
 /** Small decoration metadata has its own quota, independent of large app/localStorage caches. */
-const DATABASE = "harbor-sports-artwork",
+const DATABASE = "havoc-sports-artwork",
   STORE = "metadata";
 const KEYS = new Set([
-  "harbor.sports.featured-artwork.v1",
-  "harbor.sports.athlete-portraits.v1",
-  "harbor.sports.board-snapshot.v1",
-  "harbor:sports:youtube-feeds:v1",
-  "harbor.manga-adaptations.v1",
+  "havoc.sports.featured-artwork.v1",
+  "havoc.sports.athlete-portraits.v1",
+  "havoc.sports.board-snapshot.v1",
+  "havoc:sports:youtube-feeds:v1",
+  "havoc.manga-adaptations.v1",
 ]);
 const limit = (key: string) =>
-  key === "harbor.sports.board-snapshot.v1"
+  key === "havoc.sports.board-snapshot.v1"
     ? 12000000
-    : key === "harbor:sports:youtube-feeds:v1"
+    : key === "havoc:sports:youtube-feeds:v1"
       ? 1000000
       : 400000;
 let connection: Promise<IDBDatabase | null> | undefined;

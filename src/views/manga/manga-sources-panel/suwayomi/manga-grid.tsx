@@ -65,7 +65,7 @@ function Cover({ item }: { item: MangaSummary }) {
     <div
       ref={rootRef}
       style={{ contentVisibility: "auto", containIntrinsicSize: "auto 174px" }}
-      className="relative aspect-[2/3] w-full overflow-hidden rounded-xl bg-elevated harbor-card-ring ring-1 ring-inset ring-black/10"
+      className="relative aspect-[2/3] w-full overflow-hidden rounded-xl bg-elevated havoc-card-ring ring-1 ring-inset ring-black/10"
     >
       {show ? (
         <CoverImg

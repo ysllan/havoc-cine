@@ -71,12 +71,12 @@ test("already loaded poster stays revealed without scheduling a redundant crossf
     );
     assert.equal(document.querySelector("[data-loaded]"), null);
     await React.act(() =>
-      document.querySelector(".harbor-poster-img").dispatchEvent(new dom.window.Event("error")),
+      document.querySelector(".havoc-poster-img").dispatchEvent(new dom.window.Event("error")),
     );
-    assert.equal(document.querySelector(".harbor-poster-img").getAttribute("src"), "fallback.jpg");
+    assert.equal(document.querySelector(".havoc-poster-img").getAttribute("src"), "fallback.jpg");
     loaded = true;
     await React.act(() =>
-      document.querySelector(".harbor-poster-img").dispatchEvent(new dom.window.Event("load")),
+      document.querySelector(".havoc-poster-img").dispatchEvent(new dom.window.Event("load")),
     );
     assert.ok(document.querySelector("[data-loaded]"));
     await React.act(() => new Promise((resolve) => setTimeout(resolve, 400)));

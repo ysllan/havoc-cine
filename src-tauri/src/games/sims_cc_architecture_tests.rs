@@ -133,7 +133,7 @@ fn cancellation_is_checked_before_and_during_resource_iteration() {
 #[ignore = "Requires four downloaded original lot exports and independent probe goldens"]
 fn all_original_lot_keys_match_the_independent_decoder_and_production_reader() {
     let root =
-        PathBuf::from(std::env::var("HARBOR_SIMS_CC_FIXTURES").unwrap()).join("architecture-proof");
+        PathBuf::from(std::env::var("HAVOC_SIMS_CC_FIXTURES").unwrap()).join("architecture-proof");
     for (name, id, count, nonzero_groups) in [
         ("starter", 0x0bb3161fc8b031f4, 37, 0),
         ("bedroom", 0x0e1404d56509006f, 14, 2),

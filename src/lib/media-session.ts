@@ -29,7 +29,7 @@ function withdrawSession(): void {
 export function mediaKeyGate(source: "video" | "music" = "video"): boolean {
   if (isPlayerInteractionLocked()) return false;
   // Windows chooses the current SMTC session, regardless of window focus.
-  // Only Harbor's published music/video owner should handle the command.
+  // Only Havoc Cine's published music/video owner should handle the command.
   if (isTauri() && isWindowsDesktop()) {
     if (!requestedSession || requestedSession[7] !== source) return false;
   }

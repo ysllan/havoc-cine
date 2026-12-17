@@ -41,8 +41,8 @@ import { reconcileNuvioWatchedEpisodes, manualEpisodeKeys } from "../src/lib/man
 test("reconcileNuvioWatchedEpisodes removes unflagged episodes and adds them to unwatched", () => {
   mockStorage.clear();
   const slot = 1;
-  const watchedKey = `harbor.manualwatched.v1.nuvio.${slot}`;
-  const unwatchedKey = `harbor.manualunwatched.v1.nuvio.${slot}`;
+  const watchedKey = `havoc.manualwatched.v1.nuvio.${slot}`;
+  const unwatchedKey = `havoc.manualunwatched.v1.nuvio.${slot}`;
 
   // Initially, user watched S1E1, S1E2, S1E3, S1E4, S1E5 of show tt100
   const initialWatched = ["tt100|1|1", "tt100|1|2", "tt100|1|3", "tt100|1|4", "tt100|1|5"];
@@ -67,9 +67,9 @@ test("reconcileNuvioWatchedEpisodes removes unflagged episodes and adds them to 
 test("manualEpisodeKeys accurately marks unflagged mobile episodes as unwatched", () => {
   mockStorage.clear();
   const slot = 1;
-  mockStorage.set("harbor.account-provider", "nuvio");
+  mockStorage.set("havoc.account-provider", "nuvio");
   mockStorage.set(
-    "harbor.nuvio.state.v1",
+    "havoc.nuvio.state.v1",
     JSON.stringify({
       session: { user: { id: "u1" } },
       profiles: [{ profile_index: 1 }],
@@ -77,8 +77,8 @@ test("manualEpisodeKeys accurately marks unflagged mobile episodes as unwatched"
     }),
   );
 
-  const watchedKey = `harbor.manualwatched.v1.nuvio.${slot}`;
-  const unwatchedKey = `harbor.manualunwatched.v1.nuvio.${slot}`;
+  const watchedKey = `havoc.manualwatched.v1.nuvio.${slot}`;
+  const unwatchedKey = `havoc.manualunwatched.v1.nuvio.${slot}`;
   mockStorage.set(watchedKey, JSON.stringify(["tt200|1|1", "tt200|1|2"]));
   mockStorage.set(unwatchedKey, JSON.stringify(["tt200|1|3", "tt200|1|4"]));
 
@@ -147,8 +147,8 @@ test("nuvio-sync uses resolveNextEpisodeForSeries to prevent synthetic S1E11 ove
 test("reconcileNuvioWatchedEpisodes unmarks all local episodes when mobile completely unmarks target series (e.g. Tulsa King)", () => {
   mockStorage.clear();
   const slot = 1;
-  const watchedKey = `harbor.manualwatched.v1.nuvio.${slot}`;
-  const unwatchedKey = `harbor.manualunwatched.v1.nuvio.${slot}`;
+  const watchedKey = `havoc.manualwatched.v1.nuvio.${slot}`;
+  const unwatchedKey = `havoc.manualunwatched.v1.nuvio.${slot}`;
 
   // Initially user watched Tulsa King (tt16358384) S1E1, S1E2, S2E1, S2E2
   mockStorage.set(

@@ -5,7 +5,7 @@ import { UiIcon } from "@/components/ui-icon";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { BackChrome } from "@/chrome/back-chrome";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HavocMark } from "@/components/icons/havoc-mark";
 import { TogetherPopover, TogetherModalShell } from "@/components/together-modal";
 import { DownloadsButton } from "@/components/downloads-popover";
 import { BookmarksButton } from "@/components/bookmarks-popover";
@@ -91,7 +91,7 @@ export function Topbar({ connecting = false }: { connecting?: boolean } = {}) {
     const blur = blurRef.current;
     if (!scrollBlur || !blur) return;
     let frame = 0;
-    let main: HTMLElement | null = document.querySelector(".harbor-layer-active main");
+    let main: HTMLElement | null = document.querySelector(".havoc-layer-active main");
     let scrolled = false;
     const update = () => {
       frame = 0;
@@ -104,7 +104,7 @@ export function Topbar({ connecting = false }: { connecting?: boolean } = {}) {
       const target = event.target;
       if (!(target instanceof HTMLElement) || target.tagName !== "MAIN") return;
       if (target !== main) {
-        if (!target.closest(".harbor-layer-active")) return;
+        if (!target.closest(".havoc-layer-active")) return;
         main = target;
       }
       if (!frame) frame = requestAnimationFrame(update);
@@ -163,14 +163,14 @@ export function Topbar({ connecting = false }: { connecting?: boolean } = {}) {
       )}
       <div
         {...dragProps}
-        data-harbor-topbar-content
+        data-havoc-topbar-content
         className={`relative z-10 grid h-full grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 sm:px-8 ${
           hybridBar ? "pt-11" : ""
         }`}
       >
         <div
           {...dragProps}
-          data-harbor-topbar-leading
+          data-havoc-topbar-leading
           className={
             sidebarHidden
               ? "pointer-events-auto flex h-full min-w-0 items-center justify-start gap-3"
@@ -189,7 +189,7 @@ export function Topbar({ connecting = false }: { connecting?: boolean } = {}) {
           )}
           {onLiveRoot && (
             <div className="flex items-center gap-1.5 text-ink">
-              <HarborMark className="h-7 w-7" />
+              <HavocMark className="h-7 w-7" />
               <span className="font-display text-[18px] font-semibold leading-none tracking-tight">
                 {t("Live")}
               </span>
@@ -205,7 +205,7 @@ export function Topbar({ connecting = false }: { connecting?: boolean } = {}) {
         </div>
         <div
           {...dragProps}
-          data-harbor-topbar-actions
+          data-havoc-topbar-actions
           className="pointer-events-auto flex h-full items-center justify-end gap-2"
         >
           {!inSettings && (
@@ -364,7 +364,7 @@ export function TogetherButton({
           : "bg-elevated/70 text-ink-muted hover:bg-elevated hover:text-ink"
   }`;
   const chrome = tabOpen
-    ? `z-[51] harbor-together-surface border border-edge text-ink ${
+    ? `z-[51] havoc-together-surface border border-edge text-ink ${
         above ? "rounded-t-none rounded-b-lg border-t-0" : "rounded-b-none rounded-t-lg border-b-0"
       }`
     : idleChrome;
@@ -377,7 +377,7 @@ export function TogetherButton({
       aria-haspopup="dialog"
       aria-expanded={ownsModal}
       onClick={() => (ownsModal ? closeModal() : openModal(modalId))}
-      className={`harbor-together-btn relative flex items-center transition-colors duration-150 ${tabOpen ? "harbor-wt-tab" : ""} ${sizing} ${glassControls ? "rounded-[inherit] bg-transparent outline-none hover:bg-white/[0.06]" : chrome}`}
+      className={`havoc-together-btn relative flex items-center transition-colors duration-150 ${tabOpen ? "havoc-wt-tab" : ""} ${sizing} ${glassControls ? "rounded-[inherit] bg-transparent outline-none hover:bg-white/[0.06]" : chrome}`}
     >
       {live ? (
         <>
@@ -425,7 +425,7 @@ export function TogetherButton({
           }
           shaderRadius={variant === "ghost" ? 1 : tabOpen ? 0.3 : 0.48}
           intensity={0.9}
-          className={`relative inline-flex transition-colors duration-150 ${chrome} ${tabOpen ? "harbor-wt-tab" : ""}`}
+          className={`relative inline-flex transition-colors duration-150 ${chrome} ${tabOpen ? "havoc-wt-tab" : ""}`}
           contentClassName="h-full w-full"
         >
           {trigger}
@@ -435,7 +435,7 @@ export function TogetherButton({
       )}
       {ownsModal && !cleanModal && (
         <div
-          className={`harbor-wt-modal absolute z-50 ${
+          className={`havoc-wt-modal absolute z-50 ${
             above ? "bottom-[calc(100%-1px)] start-0" : "end-0 top-[calc(100%-1px)]"
           }`}
         >
@@ -475,12 +475,12 @@ function SearchPill() {
     <button
       type="button"
       data-tauri-drag-region="false"
-      data-harbor-search
+      data-havoc-search
       onClick={() => setOpen(true)}
       className={
         settings.liquidGlass
           ? "flex h-full w-full items-center gap-3 rounded-full bg-transparent px-5 text-start outline-none"
-          : "harbor-search-pill flex h-11 w-full items-center gap-3 rounded-full border border-edge bg-surface/90 px-5 text-start outline-none transition-all duration-200 hover:border-accent/45 hover:bg-elevated focus-within:border-accent/60 focus-within:shadow-[0_0_0_3px_var(--color-accent-soft)]"
+          : "havoc-search-pill flex h-11 w-full items-center gap-3 rounded-full border border-edge bg-surface/90 px-5 text-start outline-none transition-all duration-200 hover:border-accent/45 hover:bg-elevated focus-within:border-accent/60 focus-within:shadow-[0_0_0_3px_var(--color-accent-soft)]"
       }
     >
       <Search size={16} strokeWidth={1.75} className="shrink-0 text-ink-subtle" />
@@ -507,7 +507,7 @@ function SearchPill() {
       style={{
         boxShadow: "inset 0 1px 0 rgba(255,255,255,0.10), inset 0 -1px 0 rgba(0,0,0,0.05)",
       }}
-      className="harbor-search-pill h-11 w-full border border-white/[0.08]"
+      className="havoc-search-pill h-11 w-full border border-white/[0.08]"
       contentClassName="flex h-full w-full"
     >
       {pill}

@@ -1,9 +1,9 @@
 import type { InstalledPlugin } from "@/lib/manga/plugins/types";
 import { getSecret } from "@/lib/secret-store";
-import { composeHarborSource, composeProviderSource } from "./provider-compat/prelude";
+import { composeHavocSource, composeProviderSource } from "./provider-compat/prelude";
 import type { InstalledStreamPlugin } from "./types";
 
-export const SECRET_PREFIX = "harbor.plugin.secret.v1";
+export const SECRET_PREFIX = "havoc.plugin.secret.v1";
 
 export function settingsValuesFor(plugin: InstalledStreamPlugin): Record<string, string | boolean> {
   const out: Record<string, string | boolean> = { ...plugin.settingsValues };
@@ -22,7 +22,7 @@ export function composedSource(plugin: InstalledStreamPlugin): string {
       settings: settingsValuesFor(plugin),
     });
   }
-  return composeHarborSource(plugin.code);
+  return composeHavocSource(plugin.code);
 }
 
 export function workerPluginFor(plugin: InstalledStreamPlugin): InstalledPlugin {

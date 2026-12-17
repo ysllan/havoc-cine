@@ -17,7 +17,7 @@ export type SidebarPreferences = {
   collapsedGroups: string[];
 };
 export const sidebarPreferenceKey = (profile: string) =>
-  `harbor.games.sidebar.v1:${encodeURIComponent(profile)}`;
+  `havoc.games.sidebar.v1:${encodeURIComponent(profile)}`;
 export const defaultSidebarPreferences = (): SidebarPreferences => ({
   filters: { group: "all", source: "all", ready: false, sort: "recent" },
   pinned: [],

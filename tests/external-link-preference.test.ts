@@ -31,14 +31,14 @@ test("defaults invalid or unavailable storage to browser", () => {
   );
 });
 
-test("round-trips browser and Harbor without throwing on write failure", () => {
-  for (const preference of ["browser", "harbor"] as const) {
+test("round-trips browser and Havoc Cine without throwing on write failure", () => {
+  for (const preference of ["browser", "havoc"] as const) {
     const storage = memoryStorage();
     writeExternalLinkDestinationPreference(preference, storage);
     assert.equal(readExternalLinkDestinationPreference(storage), preference);
   }
   assert.doesNotThrow(() =>
-    writeExternalLinkDestinationPreference("harbor", {
+    writeExternalLinkDestinationPreference("havoc", {
       getItem: () => null,
       setItem: () => {
         throw new Error("quota");
@@ -50,26 +50,26 @@ test("round-trips browser and Harbor without throwing on write failure", () => {
 test("resolves one direct action and one eligible alternate", () => {
   assert.deepEqual(resolveExternalLinkActionLayout("browser", true), {
     main: "browser",
-    alternate: "harbor",
+    alternate: "havoc",
   });
-  assert.deepEqual(resolveExternalLinkActionLayout("harbor", true), {
-    main: "harbor",
+  assert.deepEqual(resolveExternalLinkActionLayout("havoc", true), {
+    main: "havoc",
     alternate: "browser",
   });
-  assert.deepEqual(resolveExternalLinkActionLayout("harbor", false), {
+  assert.deepEqual(resolveExternalLinkActionLayout("havoc", false), {
     main: "browser",
     alternate: null,
   });
 });
 
-test("HTTP fallback does not overwrite a stored Harbor preference", () => {
-  const storage = memoryStorage("harbor");
+test("HTTP fallback does not overwrite a stored Havoc Cine preference", () => {
+  const storage = memoryStorage("havoc");
   const preference = readExternalLinkDestinationPreference(storage);
   assert.deepEqual(resolveExternalLinkActionLayout(preference, false), {
     main: "browser",
     alternate: null,
   });
-  assert.equal(readExternalLinkDestinationPreference(storage), "harbor");
+  assert.equal(readExternalLinkDestinationPreference(storage), "havoc");
 });
 
 test("alternate selections become the next main action in both directions", () => {
@@ -78,14 +78,14 @@ test("alternate selections become the next main action in both directions", () =
     resolveExternalLinkActionLayout(readExternalLinkDestinationPreference(storage), true),
     {
       main: "browser",
-      alternate: "harbor",
+      alternate: "havoc",
     },
   );
-  writeExternalLinkDestinationPreference("harbor", storage);
+  writeExternalLinkDestinationPreference("havoc", storage);
   assert.deepEqual(
     resolveExternalLinkActionLayout(readExternalLinkDestinationPreference(storage), true),
     {
-      main: "harbor",
+      main: "havoc",
       alternate: "browser",
     },
   );
@@ -94,7 +94,7 @@ test("alternate selections become the next main action in both directions", () =
     resolveExternalLinkActionLayout(readExternalLinkDestinationPreference(storage), true),
     {
       main: "browser",
-      alternate: "harbor",
+      alternate: "havoc",
     },
   );
 });

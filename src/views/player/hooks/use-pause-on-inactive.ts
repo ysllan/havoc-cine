@@ -24,12 +24,12 @@ export function usePauseOnInactive({
     let unlisten: (() => void) | undefined;
     let cancelled = false;
     void import("@tauri-apps/api/event").then(({ listen }) =>
-      listen<{ focused: boolean; minimized: boolean }>("harbor://window-activity", (e) => {
+      listen<{ focused: boolean; minimized: boolean }>("havoc://window-activity", (e) => {
         const prefs = pausePrefsRef.current;
         tracePlayback(
           `window-activity focused=${e.payload.focused} minimized=${e.payload.minimized} pauseMinimized=${prefs.pauseMinimized} pauseUnfocused=${prefs.pauseUnfocused}`,
         );
-        window.dispatchEvent(new Event("harbor:mpv-force-geom"));
+        window.dispatchEvent(new Event("havoc:mpv-force-geom"));
       }).then((u) => {
         if (cancelled) u();
         else unlisten = u;
@@ -47,7 +47,7 @@ export function usePauseOnInactive({
     let unlisten: (() => void) | undefined;
     let cancelled = false;
     void import("@tauri-apps/api/event").then(({ listen }) =>
-      listen<{ focused: boolean; minimized: boolean }>("harbor://window-activity", (e) => {
+      listen<{ focused: boolean; minimized: boolean }>("havoc://window-activity", (e) => {
         const bridge = bridgeRef.current;
         // Switching to the user's own external mpv window does not mean leaving, so don't pause the playback.
         if (!bridge || bridge.capabilities().external) return;

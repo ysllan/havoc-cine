@@ -46,8 +46,8 @@ const catalog12: Record<string, string> = {
   'Designing "{name}"': 'Progettazione di "{name}"',
   "Designing a theme": "Progettazione di un tema",
   Destination: "Destinazione",
-  "Direct torrent play needs the Harbor desktop app.":
-    "La riproduzione diretta dei torrent richiede l'app desktop Harbor.",
+  "Direct torrent play needs the Havoc Cine desktop app.":
+    "La riproduzione diretta dei torrent richiede l'app desktop Havoc Cine.",
   "Disc Source": "Sorgente disco",
   Discard: "Scarta",
   "Double-click to unlink rows": "Fai doppio clic per scollegare le righe",
@@ -66,23 +66,23 @@ const catalog12: Record<string, string> = {
   "Great job!": "Ottimo lavoro!",
   H: "H",
   "HTTP {status}: {body}": "HTTP {status}: {body}",
-  "Harbor Relay Documentation": "Documentazione di HAVOC CINE Relay",
-  "Harbor Relay docs": "Documentazione HAVOC CINE Relay",
-  "Harbor blocks suspicious files and mismatched releases by default. For older shows and unusual titles this is sometimes too tight.":
+  "Havoc Cine Relay Documentation": "Documentazione di HAVOC CINE Relay",
+  "Havoc Cine Relay docs": "Documentazione HAVOC CINE Relay",
+  "Havoc Cine blocks suspicious files and mismatched releases by default. For older shows and unusual titles this is sometimes too tight.":
     "Per impostazione predefinita, HAVOC CINE blocca i file sospetti e le release non corrispondenti. Per le Serie meno recenti e i titoli insoliti, a volte i filtri sono troppo rigidi.",
-  "Harbor can open only HTTP or HTTPS destinations.":
+  "Havoc Cine can open only HTTP or HTTPS destinations.":
     "HAVOC CINE può aprire solo destinazioni HTTP o HTTPS.",
-  "Harbor cannot open links that include embedded credentials.":
+  "Havoc Cine cannot open links that include embedded credentials.":
     "HAVOC CINE non può aprire link che contengono credenziali incorporate.",
-  "Harbor could not verify this destination.":
+  "Havoc Cine could not verify this destination.":
     "HAVOC CINE non ha potuto verificare questa destinazione.",
-  "Harbor queried 1 addon and got nothing back":
+  "Havoc Cine queried 1 addon and got nothing back":
     "HAVOC CINE ha interrogato 1 Add-on senza ottenere risposta",
-  "Harbor queried {n} addons and got nothing back":
+  "Havoc Cine queried {n} addons and got nothing back":
     "HAVOC CINE ha interrogato {n} Add-on senza ottenere risposta",
-  "Harbor test message ({service}). If you can read this, your webhook is wired up.":
+  "Havoc Cine test message ({service}). If you can read this, your webhook is wired up.":
     "Messaggio di prova di HAVOC CINE ({service}). Se riesci a leggerlo, il webhook è configurato correttamente.",
-  "Harbor's temporary viewer requires HTTPS.":
+  "Havoc Cine's temporary viewer requires HTTPS.":
     "Il visualizzatore temporaneo di HAVOC CINE richiede HTTPS.",
   "Hidden Gems from the {decade}": "Gemme nascoste degli anni {decade}",
   "Hide all sources": "Nascondi tutte le fonti",
@@ -116,7 +116,7 @@ const catalog12: Record<string, string> = {
   "New {genre} Series": "Nuove Serie di genere {genre}",
   "Nice try!": "Bel tentativo!",
   "No PiP session. Closing.": "Nessuna sessione PiP. Chiusura in corso.",
-  "No clean release has surfaced yet. This may be too new. Harbor's filters dropped everything that came back as wrong-movie noise.":
+  "No clean release has surfaced yet. This may be too new. Havoc Cine's filters dropped everything that came back as wrong-movie noise.":
     "Non è ancora emersa una release valida. Potrebbe essere troppo recente. I filtri di HAVOC CINE hanno scartato tutti i risultati relativi al Film sbagliato.",
   "No playable video file was found in this torrent.":
     "Nessun file video riproducibile trovato in questo torrent.",
@@ -140,8 +140,8 @@ const catalog12: Record<string, string> = {
   "Question {current} of {total}": "Domanda {current} di {total}",
   "Queued on {provider}": "In coda su {provider}",
   "Quietly great, {decade}": "Grandi senza clamore, anni {decade}",
-  "Reach HTTP sources with harbor.http(url, opts), binary gRPC sources with harbor.grpc(url, protobufBytes, opts), and parse HTML with harbor.parseHtml(html). There is no fetch, DOM, or storage in the sandbox.":
-    "Accedi alle sorgenti HTTP con harbor.http(url, opts), alle sorgenti gRPC binarie con harbor.grpc(url, protobufBytes, opts) e analizza l'HTML con harbor.parseHtml(html). Nella sandbox non sono disponibili fetch, DOM o storage.",
+  "Reach HTTP sources with havoc.http(url, opts), binary gRPC sources with havoc.grpc(url, protobufBytes, opts), and parse HTML with havoc.parseHtml(html). There is no fetch, DOM, or storage in the sandbox.":
+    "Accedi alle sorgenti HTTP con havoc.http(url, opts), alle sorgenti gRPC binarie con havoc.grpc(url, protobufBytes, opts) e analizza l'HTML con havoc.parseHtml(html). Nella sandbox non sono disponibili fetch, DOM o storage.",
   "Recovery key block {current} of {total}": "Blocco della chiave di recupero {current} di {total}",
   Remux: "Remux",
   "Resize columns": "Ridimensiona le colonne",
@@ -184,10 +184,10 @@ const catalog12: Record<string, string> = {
   "Theatrical Capture": "Ripresa in sala",
   "Theme Studio": "Studio dei temi",
   "Theme is missing a name.": "Manca il nome del tema.",
-  "This file isn't a Harbor theme.": "Questo file non è un tema Harbor.",
+  "This file isn't a Havoc Cine theme.": "Questo file non è un tema Havoc Cine.",
   "This file isn't a readable theme.": "Questo file non è un tema leggibile.",
-  "This link goes to an external site that Harbor does not control or vouch for. Triple-check the address before you continue, and never enter your Harbor password anywhere but Harbor.":
-    "Questo link porta a un sito esterno che HAVOC CINE non controlla né garantisce. Controlla tre volte l'indirizzo prima di continuare e non inserire mai la password di HAVOC CINE al di fuori di Harbor.",
+  "This link goes to an external site that Havoc Cine does not control or vouch for. Triple-check the address before you continue, and never enter your Havoc Cine password anywhere but Havoc Cine.":
+    "Questo link porta a un sito esterno che HAVOC CINE non controlla né garantisce. Controlla tre volte l'indirizzo prima di continuare e non inserire mai la password di HAVOC CINE al di fuori di Havoc Cine.",
   "This theme file is missing a name.": "In questo file del tema manca il nome.",
   "This theme file is missing its colors.": "In questo file del tema mancano i colori.",
   "This theme is missing a color ({color}).": "Nel tema manca un colore ({color}).",
@@ -212,7 +212,7 @@ const catalog12: Record<string, string> = {
   Won: "Vinto",
   Y: "Y",
   "You got {score} of {total} right!": "Hai risposto correttamente a {score} domande su {total}!",
-  "You're leaving Harbor": "Stai per uscire da HAVOC CINE",
+  "You're leaving Havoc Cine": "Stai per uscire da HAVOC CINE",
   "Your changes to this theme aren't saved yet. They'll be lost if you leave now.":
     "Le modifiche a questo tema non sono ancora state salvate. Se esci ora, andranno perse.",
   "Your remote streaming server is not reachable. Check its address in Settings.":

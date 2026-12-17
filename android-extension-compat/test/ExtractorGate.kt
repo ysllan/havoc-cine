@@ -1,10 +1,10 @@
-package harbor.capstan.test
+package havoc.capstan.test
 
-import com.harbor.capstan.CallTrace
-import com.harbor.capstan.ExtensionLoader
-import com.harbor.capstan.HttpCall
-import com.harbor.capstan.LoaderConfig
-import com.harbor.capstan.StreamLink
+import com.havoc.capstan.CallTrace
+import com.havoc.capstan.ExtensionLoader
+import com.havoc.capstan.HttpCall
+import com.havoc.capstan.LoaderConfig
+import com.havoc.capstan.StreamLink
 import com.lagradost.cloudstream3.SubtitleFile
 import com.lagradost.cloudstream3.utils.ExtractorApi
 import com.lagradost.cloudstream3.utils.ExtractorLink
@@ -12,8 +12,8 @@ import com.lagradost.cloudstream3.utils.extractorApis
 import com.lagradost.cloudstream3.utils.extractorsFor
 import com.lagradost.cloudstream3.utils.hostOf
 import com.lagradost.cloudstream3.utils.loadExtractor
-import harbor.compat.host.HostLink
-import harbor.compat.host.PlatformHost
+import havoc.compat.host.HostLink
+import havoc.compat.host.PlatformHost
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import java.io.File

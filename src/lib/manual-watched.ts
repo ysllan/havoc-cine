@@ -12,23 +12,23 @@ import { persistCritical } from "@/lib/storage-recovery";
 import { durableSetItem, syncDurableStore } from "@/lib/durable-store";
 
 const PREFIXES = {
-  watched: "harbor.manualwatched.v1.",
-  unwatched: "harbor.manualunwatched.v1.",
-  meta: "harbor.manualwatched.meta.v1.",
-  dismissed: "harbor.manualwatched.dismissed.v1.",
-  unwatchedAt: "harbor.manualunwatched.at.v1.",
-  watchedAt: "harbor.manualwatched.at.v1.",
-  remote: "harbor.manualwatched.fromremote.v1.",
+  watched: "havoc.manualwatched.v1.",
+  unwatched: "havoc.manualunwatched.v1.",
+  meta: "havoc.manualwatched.meta.v1.",
+  dismissed: "havoc.manualwatched.dismissed.v1.",
+  unwatchedAt: "havoc.manualunwatched.at.v1.",
+  watchedAt: "havoc.manualwatched.at.v1.",
+  remote: "havoc.manualwatched.fromremote.v1.",
 } as const;
 
 const LEGACY_KEYS: Record<keyof typeof PREFIXES, string> = {
-  watched: "harbor.manualwatched.v1",
-  unwatched: "harbor.manualunwatched.v1",
-  meta: "harbor.manualwatched.meta.v1",
-  dismissed: "harbor.manualwatched.dismissed.v1",
-  unwatchedAt: "harbor.manualunwatched.at.v1",
-  watchedAt: "harbor.manualwatched.at.v1",
-  remote: "harbor.manualwatched.fromremote.v1",
+  watched: "havoc.manualwatched.v1",
+  unwatched: "havoc.manualunwatched.v1",
+  meta: "havoc.manualwatched.meta.v1",
+  dismissed: "havoc.manualwatched.dismissed.v1",
+  unwatchedAt: "havoc.manualunwatched.at.v1",
+  watchedAt: "havoc.manualwatched.at.v1",
+  remote: "havoc.manualwatched.fromremote.v1",
 };
 
 export type ManualWatchedMeta = {
@@ -923,12 +923,12 @@ export function clearAllNuvioManualWatched(): void {
       const k = localStorage.key(i);
       if (
         k &&
-        (k.startsWith("harbor.manualwatched.v1.nuvio.") ||
-          k.startsWith("harbor.manualunwatched.v1.nuvio.") ||
-          k.startsWith("harbor.manualwatched.meta.v1.nuvio.") ||
-          k.startsWith("harbor.manualwatched.dismissed.v1.nuvio.") ||
-          k.startsWith("harbor.manualunwatched.at.v1.nuvio.") ||
-          k.startsWith("harbor.manualwatched.fromremote.v1.nuvio.") ||
+        (k.startsWith("havoc.manualwatched.v1.nuvio.") ||
+          k.startsWith("havoc.manualunwatched.v1.nuvio.") ||
+          k.startsWith("havoc.manualwatched.meta.v1.nuvio.") ||
+          k.startsWith("havoc.manualwatched.dismissed.v1.nuvio.") ||
+          k.startsWith("havoc.manualunwatched.at.v1.nuvio.") ||
+          k.startsWith("havoc.manualwatched.fromremote.v1.nuvio.") ||
           k.includes(".nuvio."))
       ) {
         toRemove.push(k);
@@ -952,10 +952,10 @@ if (typeof window !== "undefined") {
     version += 1;
     notifySubs();
   };
-  window.addEventListener("harbor:active-profile-changed", onReset);
-  window.addEventListener("harbor:profiles-updated", onReset);
-  window.addEventListener("harbor:account-provider-changed", onReset);
-  window.addEventListener("harbor:nuvio-profile-changed", onReset);
-  window.addEventListener("harbor:nuvio-state-changed", onReset);
-  window.addEventListener("harbor:watched-changed", onReset);
+  window.addEventListener("havoc:active-profile-changed", onReset);
+  window.addEventListener("havoc:profiles-updated", onReset);
+  window.addEventListener("havoc:account-provider-changed", onReset);
+  window.addEventListener("havoc:nuvio-profile-changed", onReset);
+  window.addEventListener("havoc:nuvio-state-changed", onReset);
+  window.addEventListener("havoc:watched-changed", onReset);
 }

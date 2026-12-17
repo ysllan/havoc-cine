@@ -4,11 +4,11 @@ const musicSpotifyLibrary: Record<string, string> = {
   "music.spotifyLibrary.connect": "Подключить Spotify",
   "music.spotifyLibrary.liked": "Любимые треки",
   "music.spotifyLibrary.playlists": "Плейлисты Spotify",
-  "music.spotifyLibrary.harbor": "Плейлисты HAVOC CINE",
+  "music.spotifyLibrary.havoc": "Плейлисты HAVOC CINE",
   "music.spotifyLibrary.back": "Назад к библиотеке Spotify",
   "music.spotifyLibrary.import": "Импортировать в HAVOC CINE",
   "music.spotifyLibrary.importBody":
-    "Сохраните копию этого списка в Harbor. Треки по-прежнему будут воспроизводиться из своего музыкального источника.",
+    "Сохраните копию этого списка в Havoc Cine. Треки по-прежнему будут воспроизводиться из своего музыкального источника.",
   "music.spotifyLibrary.importing": "Чтение треков: {count}…",
   "music.spotifyLibrary.imported": "В {name} импортировано треков: {count}.",
   "music.spotifyLibrary.skipped":

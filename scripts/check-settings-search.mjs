@@ -42,7 +42,7 @@ const QUERIES = [
   "report a bug",
   "keyboard shortcuts",
   "use a game controller",
-  "control harbor from my phone",
+  "control havoc from my phone",
   "cast to my tv",
   "watch together with friends",
   "clear the cache",
@@ -66,7 +66,7 @@ const TOP_RESULT = [
   ["theme", "Theme"],
   ["download", "Downloads"],
   ["language", "Languages"],
-  ["mouse cursor size", "Harbor cursor size"],
+  ["mouse cursor size", "Havoc Cine cursor size"],
   ["player", "Player"],
   ["spoilers", "Spoilers (blur)"],
   ["backup", "Backup & restore"],
@@ -116,7 +116,7 @@ try {
   }
 
   const checked = QUERIES.filter((q) => !NO_SETTING.has(q)).length;
-  console.log("Harbor settings search\n");
+  console.log("Havoc Cine settings search\n");
   console.log("  entries indexed: " + entries.length);
   console.log("  queries checked: " + checked);
   console.log("  mean results:    " + (total / checked).toFixed(1));

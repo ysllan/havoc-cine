@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-const STORAGE_KEY = "harbor:title-posters";
+const STORAGE_KEY = "havoc:title-posters";
 
 type Store = Record<string, string>;
 

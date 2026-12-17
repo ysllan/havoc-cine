@@ -5,9 +5,9 @@ import { BpLayoutPreview } from "../bp-layout-preview";
 import { advanceBpOnboardRing } from "../bp-onboard-ring";
 import { BP_ROW_FLUSH, BpDecisionScroll } from "../bp-step-parts";
 
-type Mode = "harbor" | "classic";
+type Mode = "havoc" | "classic";
 
-const MODES: Mode[] = ["harbor", "classic"];
+const MODES: Mode[] = ["havoc", "classic"];
 const ROW_SCOPE = { ...BP_ROW_FLUSH, containIntrinsicSize: "auto 300px" } as const;
 
 /**
@@ -23,8 +23,8 @@ export function BpStepLayout() {
   const ordered = at > 0 ? [MODES[at], ...MODES.filter((_, i) => i !== at)] : MODES;
 
   const copy: Record<Mode, { label: string; sub: string }> = {
-    harbor: {
-      label: t("Harbor"),
+    havoc: {
+      label: t("Havoc Cine"),
       sub: t("A hero up top, then Top 10, Trending, In Theaters and your service rows."),
     },
     classic: {
@@ -91,7 +91,7 @@ function Sketch({ mode }: { mode: Mode }) {
       aria-hidden
       className="flex h-[clamp(90px,14vh,180px)] w-full flex-col gap-[clamp(4px,0.6vh,9px)] overflow-hidden rounded-[var(--bp-r-sm)] bg-[var(--bp-void)] p-[clamp(7px,0.8vw,14px)]"
     >
-      {mode === "harbor" ? (
+      {mode === "havoc" ? (
         <>
           <span
             className="h-[44%] w-full rounded-[4px]"

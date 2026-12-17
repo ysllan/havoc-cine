@@ -12,7 +12,7 @@ import {
 import { Footer, Section } from "./shared";
 import { useT } from "@/lib/i18n";
 
-const LAST_DIR_KEY = "harbor.dvr.lastDir";
+const LAST_DIR_KEY = "havoc.dvr.lastDir";
 
 function readLastDir(): string {
   try {

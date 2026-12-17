@@ -33,7 +33,7 @@ function fixture() {
     document: dom.window.document,
     IS_REACT_ACT_ENVIRONMENT: true,
   });
-  const stored = new Map([["harbor.lyrics.translate-to.v1", "en"]]);
+  const stored = new Map([["havoc.lyrics.translate-to.v1", "en"]]);
   const settings = {};
   const requests: {
     lines: LyricLine[];
@@ -212,7 +212,7 @@ test("changing target invalidates old requests and persists the shared preferenc
     await f.toggle("compact");
     await f.setTarget("full", "es");
     assert.equal(f.state("compact").target, "es");
-    assert.equal(f.stored.get("harbor.lyrics.translate-to.v1"), "es");
+    assert.equal(f.stored.get("havoc.lyrics.translate-to.v1"), "es");
     assert.equal(f.state("compact").pending, false);
     await f.toggle("full");
     assert.equal(f.requests[1].target, "es");

@@ -35,12 +35,12 @@ const SEGMENTS: Array<{ dir: Dir; clip: string; fill: string }> = [
 ];
 
 const SVC_EXIT_CSS = `
-.harbor-svc-exit { animation: harbor-svc-exit 260ms var(--ease-out) both; pointer-events: none; }
-@keyframes harbor-svc-exit {
+.havoc-svc-exit { animation: havoc-svc-exit 260ms var(--ease-out) both; pointer-events: none; }
+@keyframes havoc-svc-exit {
   from { opacity: 1; transform: translateY(0); }
   to { opacity: 0; transform: translateY(18px); }
 }
-@media (prefers-reduced-motion: reduce) { .harbor-svc-exit { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .havoc-svc-exit { animation: none; } }
 `;
 
 const CHEVRONS: Array<{ dir: Dir; rotate: number; pos: string; nudge: string }> = [
@@ -437,7 +437,7 @@ export function DpadRemote() {
       <SpeedSleepSheet open={speedOpen} onClose={() => setSpeedOpen(false)} />
       {services.open && (
         <div
-          className={`fixed inset-0 z-[60] overflow-y-auto bg-canvas ${servicesExiting ? "harbor-svc-exit" : ""}`}
+          className={`fixed inset-0 z-[60] overflow-y-auto bg-canvas ${servicesExiting ? "havoc-svc-exit" : ""}`}
         >
           <style>{SVC_EXIT_CSS}</style>
           <MobileServices initialService={services.initial} onBack={closeServices} />
@@ -608,7 +608,7 @@ export function ConfirmLeave({
   return (
     <div
       className={`fixed inset-0 z-[75] flex flex-col justify-end bg-black/60 backdrop-blur-sm ${
-        reduced ? "" : leaving ? "harbor-sheet-scrim-out" : "animate-fade-in"
+        reduced ? "" : leaving ? "havoc-sheet-scrim-out" : "animate-fade-in"
       }`}
       onClick={onCancel}
     >
@@ -618,7 +618,7 @@ export function ConfirmLeave({
           reduced
             ? ""
             : leaving
-              ? "harbor-sheet-panel-out"
+              ? "havoc-sheet-panel-out"
               : "animate-in slide-in-from-bottom-4 duration-300"
         }`}
         style={{ paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 24px)" }}

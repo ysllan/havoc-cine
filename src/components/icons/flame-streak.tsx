@@ -14,10 +14,10 @@ export function FlameStreak({
   return (
     <span
       aria-hidden
-      className={`harbor-flame ${className ?? ""}`}
+      className={`havoc-flame ${className ?? ""}`}
       style={{ width: size, height: size, ...style }}
     >
-      <LottiePlayer data={flameData} className="harbor-flame-art" />
+      <LottiePlayer data={flameData} className="havoc-flame-art" />
     </span>
   );
 }

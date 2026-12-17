@@ -16,7 +16,7 @@ type ExternalLinkBackActions = ExternalLinkMenuActions & {
 type ExternalLinkDestinationActions = {
   setMenuOpen: (open: boolean) => void;
   rememberPreference: (action: ExternalLinkDestinationPreference) => void;
-  openInHarbor: () => void;
+  openInHavocCine: () => void;
   openInBrowser: () => void;
 };
 
@@ -66,7 +66,7 @@ export function chooseExternalLinkDestination(
 ): void {
   dismissExternalLinkMenu("selection", actions);
   if (source === "alternate") actions.rememberPreference(action);
-  if (action === "harbor") actions.openInHarbor();
+  if (action === "havoc") actions.openInHavocCine();
   else actions.openInBrowser();
 }
 

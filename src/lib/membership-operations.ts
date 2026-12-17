@@ -88,7 +88,7 @@ export function isMembershipItemInput(value: unknown): boolean {
 function readMembershipProfile(): { profile: MembershipProfile } | MembershipFailure {
   let raw: string | null;
   try {
-    raw = localStorage.getItem("harbor.profiles.v1");
+    raw = localStorage.getItem("havoc.profiles.v1");
   } catch {
     return { status: "error", reason: "storage-failed" };
   }
@@ -250,11 +250,11 @@ export function membershipStorageKey(baseKey: string, profile: MembershipProfile
   if (!profile.activeId || profile.settingsLinked) return baseKey;
   // Before the list-store factory, custom lists used an unversioned profile key.
   // Prefer that snapshot over the shared fallback or a later, separate snapshot.
-  if (baseKey === "harbor.customlists.v1") {
-    const legacyKey = `harbor.customlists.${profile.activeId}`;
+  if (baseKey === "havoc.customlists.v1") {
+    const legacyKey = `havoc.customlists.${profile.activeId}`;
     if (localStorage.getItem(legacyKey) !== null) return legacyKey;
   }
-  return `${baseKey === "harbor.collections.v1" ? "harbor.collections" : baseKey}.${profile.activeId}`;
+  return `${baseKey === "havoc.collections.v1" ? "havoc.collections" : baseKey}.${profile.activeId}`;
 }
 
 export function readMembershipSnapshot(

@@ -126,8 +126,8 @@ const GameDetailPage = deferredGameView(async () => ({
 type ReturnFocus = { top: number; element: HTMLElement | null; gameId?: string; label?: string };
 
 type GamesViewProps = {
-  harborNavigationOpen?: boolean;
-  onHarborNavigationChange?: (open: boolean) => void;
+  havocNavigationOpen?: boolean;
+  onHavocNavigationChange?: (open: boolean) => void;
   shellBackAvailable?: boolean;
   active?: boolean;
   profileId?: string;
@@ -148,8 +148,8 @@ export function GamesView(props: GamesViewProps) {
   );
 }
 function GamesViewContent({
-  harborNavigationOpen = false,
-  onHarborNavigationChange,
+  havocNavigationOpen = false,
+  onHavocNavigationChange,
   shellBackAvailable = false,
   active = true,
   profileId = "default",
@@ -365,7 +365,7 @@ function GamesViewContent({
   const [exploreVisit, setExploreVisit] = useState(() => createExploreVisit(profileId));
   const previousActive = useRef(active);
   useLayoutEffect(() => {
-    // Detail/genre Back is the same visit. Returning from another Harbor section
+    // Detail/genre Back is the same visit. Returning from another Havoc Cine section
     // at Explore's root is a new one; linked-media Back keeps its saved position.
     if (
       exploreVisit.profile !== profileId ||
@@ -899,8 +899,8 @@ function GamesViewContent({
         >
           <div ref={workspace} className={`games-workspace${libraryContext ? " is-library" : ""}`}>
             <GameLibrarySidebar
-              harborNavigationOpen={harborNavigationOpen}
-              onHarborNavigationChange={onHarborNavigationChange}
+              havocNavigationOpen={havocNavigationOpen}
+              onHavocNavigationChange={onHavocNavigationChange}
               active={active}
               destination={tab}
               query={tab === "library" ? query : sidebarQuery}

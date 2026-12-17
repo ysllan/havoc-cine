@@ -1,7 +1,7 @@
 """Reproduce the small synthetic corpus with pycdlib==1.14.0 (test-only).
 
 Run with PYTHONPATH pointing at a pycdlib installation. No game content is used.
-Gzip is only the fixture transport; Harbor receives the expanded disc image.
+Gzip is only the fixture transport; Havoc Cine receives the expanded disc image.
 """
 import binascii
 import gzip
@@ -12,7 +12,7 @@ from pathlib import Path
 import pycdlib
 
 ROOT = Path(__file__).parent
-PAYLOAD = bytes(range(256)) * 2053 + b'Harbor independent ISO fixture\x00\xff'
+PAYLOAD = bytes(range(256)) * 2053 + b'Havoc Cine independent ISO fixture\x00\xff'
 manifest = []
 
 def save(name, data):
@@ -33,7 +33,7 @@ for kind, options in [
     ('udf_bridge', dict(interchange_level=3, joliet=3, udf='2.60')),
 ]:
     image = pycdlib.PyCdlib()
-    image.new(vol_ident='HARBOR_TEST', **options)
+    image.new(vol_ident='HAVOC_TEST', **options)
     directory, file, empty = dict(iso_path='/DATA'), dict(iso_path='/DATA/PAYLOAD.BIN;1'), dict(iso_path='/EMPTY')
     for option, field in [('joliet', 'joliet_path'), ('rock_ridge', 'rr_name'), ('udf', 'udf_path')]:
         if options.get(option):

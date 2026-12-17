@@ -25,8 +25,8 @@ const inventory: Record<string, string> = {
   Actor: "Acteur",
   "Already have a TMDB login? Sign in and skip ahead. Otherwise press Register and fill in a username, password and email.":
     "Vous avez déjà un compte TMDB ? Connectez-vous pour passer directement à la suite. Sinon, appuyez sur S’inscrire et saisissez un nom d’utilisateur, un mot de passe et une adresse e-mail.",
-  "Back on the API page, scroll to the bottom. Copy the value under API Key and paste it into Harbor. Harbor saves it on its own.":
-    "De retour sur la page de l’API, faites défiler jusqu’en bas. Copiez la valeur sous Clé API et collez-la dans Harbor. HAVOC CINE l’enregistre automatiquement.",
+  "Back on the API page, scroll to the bottom. Copy the value under API Key and paste it into Havoc Cine. Havoc Cine saves it on its own.":
+    "De retour sur la page de l’API, faites défiler jusqu’en bas. Copiez la valeur sous Clé API et collez-la dans Havoc Cine. HAVOC CINE l’enregistre automatiquement.",
   "Back on TMDB, click your avatar in the top right and choose Settings from the menu.":
     "De retour sur TMDB, cliquez sur votre avatar en haut à droite, puis choisissez Paramètres dans le menu.",
   BL: "BL",
@@ -35,7 +35,7 @@ const inventory: Record<string, string> = {
   Bromance: "Bromance",
   center: "centre",
   CGI: "CGI",
-  "Changing the metadata language reloads Harbor so the new language takes effect. Apply when you're done with the options above.":
+  "Changing the metadata language reloads Havoc Cine so the new language takes effect. Apply when you're done with the options above.":
     "Changer la langue des métadonnées recharge HAVOC CINE afin d’appliquer la nouvelle langue. Appliquez les changements une fois les options ci-dessus réglées.",
   Character: "Personnage",
   "Choose API in the sidebar": "Sélectionnez API dans la barre latérale",
@@ -49,12 +49,12 @@ const inventory: Record<string, string> = {
   Detecting: "Détection",
   Ending: "Fin",
   Excellence: "Excellence",
-  "Export your Harbor setup to a single file — pick exactly what goes in. Restore brings back only what the file contains. Your Stremio sign-in is always left out.":
+  "Export your Havoc Cine setup to a single file — pick exactly what goes in. Restore brings back only what the file contains. Your Stremio sign-in is always left out.":
     "Exportez votre configuration HAVOC CINE dans un seul fichier, en choisissant précisément son contenu. La restauration ne rétablit que ce que contient le fichier. Vos identifiants Stremio sont toujours exclus.",
   Fight: "Combat",
   "Fill in the details, then Subscribe": "Renseignez les informations, puis sélectionnez S’abonner",
   Film: "Film",
-  "For Application URL anything works, for example https://harborcommunity.site. TMDB never visits it.":
+  "For Application URL anything works, for example https://havoc.gg. TMDB never visits it.":
     "Pour l’URL de l’application, n’importe quelle adresse convient, par exemple https://harborcommunity.site. TMDB ne la consultera jamais.",
   "Free forever for personal use. No payment, ever.":
     "Gratuit à vie pour un usage personnel. Aucun paiement, jamais.",
@@ -64,7 +64,7 @@ const inventory: Record<string, string> = {
   GL: "GL",
   Heartwarming: "Réconfortant",
   Hero: "Bandeau principal",
-  "How quickly the Harbor cursor moves with the right stick.":
+  "How quickly the Havoc Cine cursor moves with the right stick.":
     "Vitesse du curseur HAVOC CINE avec le stick droit.",
   Isekai: "Isekai",
   "Jina Reader": "Jina Reader",
@@ -95,7 +95,7 @@ const inventory: Record<string, string> = {
   Score: "Note",
   service: "service",
   services: "services",
-  "Sets streaming availability and the Now Playing release window. Pick a country and Harbor offers to match the interface, metadata, subtitle, and audio languages to it.":
+  "Sets streaming availability and the Now Playing release window. Pick a country and Havoc Cine offers to match the interface, metadata, subtitle, and audio languages to it.":
     "Définit la disponibilité des contenus en streaming et la période de sortie dans En cours de lecture. Choisissez un pays et HAVOC CINE vous proposera d’adapter la langue de l’interface, des métadonnées, des sous-titres et de l’audio.",
   Short: "Court",
   "Show a lock control in the player that blocks mouse, keyboard, remote, and media-key input until you unlock it.":

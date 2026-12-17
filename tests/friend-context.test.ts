@@ -68,7 +68,7 @@ function confirmationHarness() {
   const api = load("../src/views/profile/context-targets.tsx", {
     "react/jsx-runtime": jsxRuntime,
     "lucide-react": icons,
-    "@/lib/config/endpoints": { HARBOR_API_BASE: "https://fixture.invalid" },
+    "@/lib/config/endpoints": { HAVOC_API_BASE: "https://fixture.invalid" },
     "@/lib/social/open-profile": { requestOpenProfile: unexpected, canOpenProfile },
     "@/lib/i18n": { t: (text: string) => text },
     "@/components/context-menu/content-actions": { copyContextText: unexpected },

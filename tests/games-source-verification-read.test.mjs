@@ -10,8 +10,8 @@ const script = (
     "utf8",
   )
 )
-  .replace("__HARBOR_SOURCE_URL__", JSON.stringify(target))
-  .replace("__HARBOR_SOURCE_MAX_BYTES__", "64");
+  .replace("__HAVOC_SOURCE_URL__", JSON.stringify(target))
+  .replace("__HAVOC_SOURCE_MAX_BYTES__", "64");
 const tick = () => new Promise((resolve) => setImmediate(resolve));
 function browser(fetch) {
   const timers = new Map(),
@@ -61,15 +61,15 @@ test("delayed browser reads stay pending and use the exact catalog without remot
   const pending = b.read();
   b.retry();
   assert.equal(b.calls.length, 1);
-  assert.equal(b.window.__harborSourceResult, undefined);
+  assert.equal(b.window.__havocSourceResult, undefined);
   assert.equal(b.timers.size, 1);
   assert.equal(b.calls[0][0], target);
   assert.equal(b.calls[0][1].credentials, "include");
   assert.equal(b.calls[0][1].redirect, "error");
   finish(new Response('{"name":"日本語"}'));
   await pending;
-  assert.equal(b.window.__harborSourceResult.body, '{"name":"日本語"}');
-  assert.equal(b.window.__harborSourceResult.status, "ready");
+  assert.equal(b.window.__havocSourceResult.body, '{"name":"日本語"}');
+  assert.equal(b.window.__havocSourceResult.status, "ready");
   b.retry();
   assert.equal(b.timers.size, 0);
 });
@@ -85,10 +85,10 @@ test("a transient rejected or blocked read retries instead of clearing its inter
   assert.equal(b.timers.size, 1);
   b.retry();
   await tick();
-  assert.equal(b.window.__harborSourceResult, undefined);
+  assert.equal(b.window.__havocSourceResult, undefined);
   b.retry();
   await tick();
-  assert.equal(b.window.__harborSourceResult.body, "{}");
+  assert.equal(b.window.__havocSourceResult.body, "{}");
   assert.equal(b.calls.length, 3);
 });
 
@@ -99,7 +99,7 @@ test("challenge pages are not read or accepted as catalogs even with status 200"
   assert.equal(b.calls.length, 0);
   b.document.title = "";
   await b.read();
-  assert.equal(b.window.__harborSourceResult, undefined);
+  assert.equal(b.window.__havocSourceResult, undefined);
   assert.equal(b.timers.size, 1);
 });
 
@@ -118,8 +118,8 @@ test("declared and streaming limits cancel the body before reporting oversized c
       async () => new Response(stream, { headers: declared ? { "content-length": "100" } : {} }),
     );
     await b.read();
-    assert.equal(b.window.__harborSourceResult.status, "error");
-    assert.equal(b.window.__harborSourceResult.error, "source_limit");
+    assert.equal(b.window.__havocSourceResult.status, "error");
+    assert.equal(b.window.__havocSourceResult.error, "source_limit");
     assert.equal(canceled, true);
   }
 });
@@ -134,5 +134,5 @@ test("streaming UTF-8 chunks preserve multibyte text without accepting partial b
   });
   const b = browser(async () => new Response(stream));
   await b.read();
-  assert.equal(b.window.__harborSourceResult.body, '{"name":"日本語"}');
+  assert.equal(b.window.__havocSourceResult.body, '{"name":"日本語"}');
 });

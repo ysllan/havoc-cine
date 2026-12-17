@@ -506,7 +506,7 @@ const music: Record<string, string> = {
   "music.transport.repeatAll": "全部循环",
   "music.transport.repeat": "循环",
   "music.footer.connections": "连接",
-  "music.footer.harbor": "HAVOC CINE",
+  "music.footer.havoc": "HAVOC CINE",
   "music.footer.setup": "设置",
   "music.hero.resumeAt": "{source} 上的 {artist}，暂停于 {time}",
   "music.hero.pausedAt": "暂停于 {time}",

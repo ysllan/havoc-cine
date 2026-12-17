@@ -8,7 +8,7 @@ export default {
   "games.searchUi.settings": "Ustawienia AI",
   "games.searchUi.setup": "Połącz dostawcę AI",
   "games.searchUi.setupNote":
-    "Użyj tego samego konta OpenRouter lub Groq i modelu, co w pozostałych częściach Harbor.",
+    "Użyj tego samego konta OpenRouter lub Groq i modelu, co w pozostałych częściach Havoc Cine.",
   "games.searchUi.aiHint": "Naciśnij Enter. Wybrane filtry dotyczą również wyników AI.",
   "games.searchUi.thinking": "Wyszukiwanie gier i sprawdzanie Steam…",
   "games.searchUi.verified": "{count} wyników Steam · Propozycje AI",

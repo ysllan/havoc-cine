@@ -91,7 +91,7 @@ function harness(
     exports,
   );
   const MalMenuItems = exports.MalMenuItems as React.ComponentType<{
-    harborId: string;
+    havocId: string;
     onAction: () => void;
   }>;
   assert.ok(MalMenuItems, "MAL overflow item is exported");
@@ -107,7 +107,7 @@ function harness(
       await React.act(async () => {
         root.render(
           jsx.jsx(MalMenuItems, {
-            harborId: "anilist:789",
+            havocId: "anilist:789",
             onAction: () => calls.push("close"),
           }),
         );
@@ -136,7 +136,7 @@ test("detail overflow preserves the MAL tracker action in compact layouts", () =
   assert.match(detail, /actionStage < 2 && animeIdentity && animeTrackerId/);
   assert.match(
     detail,
-    /mal=\{animeIdentity && animeTrackerId \? \{ harborId: animeTrackerId \} : null\}/,
+    /mal=\{animeIdentity && animeTrackerId \? \{ havocId: animeTrackerId \} : null\}/,
   );
   assert.match(overflow, /\{showSync && \(/);
   assert.match(overflow, /\{mal && \(\s*<MalMenuItems/);

@@ -1,7 +1,7 @@
-"""Isolated Moonshine Voice 0.1.6 worker for Harbor subtitle sync.
+"""Isolated Moonshine Voice 0.1.6 worker for Havoc Cine subtitle sync.
 
 Invoked with python -I -c, never from the playback process. Only the final
-JSON line prefixed with HARBOR_MOONSHINE_RESULT is read by Rust.
+JSON line prefixed with HAVOC_MOONSHINE_RESULT is read by Rust.
 """
 import importlib.util
 import json
@@ -11,7 +11,7 @@ from pathlib import Path
 import sys
 import traceback
 
-PREFIX = "HARBOR_MOONSHINE_RESULT="
+PREFIX = "HAVOC_MOONSHINE_RESULT="
 LANGUAGES = {"en", "ar", "de", "es", "ja", "zh", "tl", "vi"}
 
 def emit(value):
@@ -91,7 +91,7 @@ def extract_timed_speech(lines, start, length):
     """Prefer word timestamps, but retain reliable line-level time spans.
 
     Some Moonshine clips return a transcript with no word alignments. The
-    existing Harbor matcher accepts speech intervals, so discarding timed
+    existing Havoc Cine matcher accepts speech intervals, so discarding timed
     sentence/phrase lines was unnecessarily losing useful sync evidence.
     """
     tokens = []
@@ -214,7 +214,7 @@ def main():
         emit(download(root, language))
     elif mode == "remove":
         # Release the installed model assets as well as the status marker.
-        # Never delete outside Harbor's own asset cache, even if a marker was edited.
+        # Never delete outside Havoc Cine's own asset cache, even if a marker was edited.
         import shutil
         installed = read_installed(root, language)
         manifest_path(root, language).unlink(missing_ok=True)

@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
-import { applyHarborTheme } from "./theme.mjs";
+import { applyHavocTheme } from "./theme.mjs";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const globals =
   "document,window,history,location,fetch,matchMedia,addEventListener,removeEventListener,scrollTo,setTimeout,clearTimeout,requestAnimationFrame,cancelAnimationFrame,IntersectionObserver,ResizeObserver,MutationObserver";
@@ -63,7 +63,7 @@ export async function buildNativeRuntime(source, sourceFiles) {
   const modules = [];
   for (const name of [...sourceFiles].filter((name) => name.endsWith(".js")).sort()) {
     const code = await readFile(
-      name === "harbor-bridge.js" ? path.join(here, "bridge.js") : path.join(source, name),
+      name === "havoc-bridge.js" ? path.join(here, "bridge.js") : path.join(source, name),
       "utf8",
     );
     modules.push(compileModule(name, code));
@@ -136,14 +136,14 @@ export async function buildNativeRuntime(source, sourceFiles) {
     .replace(/position\s*:\s*fixed/g, "position:absolute")
     .replace(/url\(['"]?(assets\/[^)'"\s]+)['"]?\)/g, "url('/spooktober/$1')");
   const scope = `:host{display:block;position:relative;container:spooktober / inline-size;isolation:isolate;min-height:100%;color-scheme:inherit} .spook-native-body{position:relative;min-height:var(--spook-height);margin:0;overflow:clip;font-synthesis:none} .spook-native-overlay{position:sticky;top:0;height:0;z-index:100;pointer-events:none}.spook-native-viewport{position:absolute;top:0;left:0;width:100%;height:var(--spook-height);pointer-events:none}.spook-native-viewport>*{pointer-events:auto}.spook-native-body>main{margin:0}.spook-native-viewport [hidden]{display:none!important}\n`;
-  css = applyHarborTheme(css).replaceAll("color-scheme:dark", "color-scheme:inherit");
+  css = applyHavocTheme(css).replaceAll("color-scheme:dark", "color-scheme:inherit");
   const theme = await readFile(path.join(here, "theme.css"), "utf8");
   output.set(
     "native-styles.css",
     scope +
       css +
       theme +
-      "\n.spook-native-body{padding:0;border:0;border-radius:0}.spook-native-viewport{background:transparent!important}.harbor-native .page-navigation{display:none}.harbor-native .route-page-content{padding-top:28px}\n",
+      "\n.spook-native-body{padding:0;border:0;border-radius:0}.spook-native-viewport{background:transparent!important}.havoc-native .page-navigation{display:none}.havoc-native .route-page-content{padding-top:28px}\n",
   );
   output.set("native-fonts.json", JSON.stringify(fonts, null, 2) + "\n");
   return output;

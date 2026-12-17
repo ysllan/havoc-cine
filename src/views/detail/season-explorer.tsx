@@ -67,7 +67,7 @@ const SeasonCardTitle = memo(function SeasonCardTitle({
         data-overflow={distance !== 0 || undefined}
         style={
           {
-            "--harbor-marquee": `${distance}px`,
+            "--havoc-marquee": `${distance}px`,
             "--season-title-duration": `${Math.round(marqueeDurationMs(Math.abs(distance)) / 0.52)}ms`,
           } as React.CSSProperties
         }

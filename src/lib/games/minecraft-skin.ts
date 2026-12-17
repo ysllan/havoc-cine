@@ -235,7 +235,7 @@ export type SkinDraft = {
   texture: string;
   updated: number;
 };
-const draftKey = (profile: string) => `harbor.games.minecraft.skins.v1.${profile}`;
+const draftKey = (profile: string) => `havoc.games.minecraft.skins.v1.${profile}`;
 export function skinDrafts(profile: string): SkinDraft[] {
   try {
     const data: unknown = JSON.parse(localStorage.getItem(draftKey(profile)) ?? "[]");

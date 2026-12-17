@@ -23,7 +23,7 @@ const settingsRefinements: Record<string, string> = {
   "Activity from adult addons is never shown on Discord.":
     "Activity from adult addons is never shown on Discord.",
   "Ad skipping": "Ad skipping",
-  "Add TMDB for more catalogs and artwork. Other providers add the features listed below. You can use Harbor with Cinemeta without adding a key.":
+  "Add TMDB for more catalogs and artwork. Other providers add the features listed below. You can use Havoc Cine with Cinemeta without adding a key.":
     "Add TMDB for more catalogs and artwork. Other providers add the features listed below. You can use HAVOC CINE with Cinemeta without adding a key.",
   "Add a timer beside Downloads. Pause playback after a set time or number of episodes.":
     "Add a timer beside Downloads. Pause playback after a set time or number of episodes.",
@@ -82,13 +82,13 @@ const settingsRefinements: Record<string, string> = {
     "Balance picture quality and performance. Changes apply to the next video you play.",
   "Between episodes": "Between episodes",
   "Between episodes on the TV": "Between episodes on the TV",
-  "Bring your anime list into Harbor and update your episode count as you watch. Your existing progress is kept.":
+  "Bring your anime list into Havoc Cine and update your episode count as you watch. Your existing progress is kept.":
     "Bring your anime list into HAVOC CINE and update your episode count as you watch. Your existing progress is kept.",
   "Bringing your Stremio library?": "Bringing your Stremio library?",
   "Browse by story arc on supported shows, such as One Piece. Requires a TMDB key.":
     "Browse by story arc on supported shows, such as One Piece. Requires a TMDB key.",
   "Browse pages": "Browse pages",
-  "Browse your anime lists in Harbor and update your episode progress as you watch. Sign in to AniList to connect.":
+  "Browse your anime lists in Havoc Cine and update your episode progress as you watch. Sign in to AniList to connect.":
     "Browse your anime lists in HAVOC CINE and update your episode progress as you watch. Sign in to AniList to connect.",
   "Browser details": "Browser details",
   "Build a named filter once, then apply it in the source picker to trim a noisy stream list down to exactly what you want.":
@@ -111,7 +111,7 @@ const settingsRefinements: Record<string, string> = {
   "Check whether this device can reach the saved server address.":
     "Check whether this device can reach the saved server address.",
   "Checking SVP installation…": "Checking SVP installation…",
-  "Choose a Harbor backup and review what it contains before restoring. Your Stremio sign-in stays on this device.":
+  "Choose a Havoc Cine backup and review what it contains before restoring. Your Stremio sign-in stays on this device.":
     "Choose a HAVOC CINE backup and review what it contains before restoring. Your Stremio sign-in stays on this device.",
   "Choose a look or adjust each setting. Reset picture restores the original values.":
     "Choose a look or adjust each setting. Reset picture restores the original values.",
@@ -134,13 +134,13 @@ const settingsRefinements: Record<string, string> = {
   "Choose the services you want to see while browsing on your TV.":
     "Choose the services you want to see while browsing on your TV.",
   "Choose the streams you prefer.": "Choose the streams you prefer.",
-  "Choose what happens when you close, minimize, or switch away from Harbor.":
-    "Choose what happens when you close, minimize, or switch away from Harbor.",
-  "Choose when Harbor asks you to pick a profile. Timed prompts appear when you return to Harbor.":
-    "Choose when HAVOC CINE asks you to pick a profile. Timed prompts appear when you return to Harbor.",
-  "Choose when the next episode starts and when Harbor checks that you are still watching.":
+  "Choose what happens when you close, minimize, or switch away from Havoc Cine.":
+    "Choose what happens when you close, minimize, or switch away from Havoc Cine.",
+  "Choose when Havoc Cine asks you to pick a profile. Timed prompts appear when you return to Havoc Cine.":
+    "Choose when HAVOC CINE asks you to pick a profile. Timed prompts appear when you return to Havoc Cine.",
+  "Choose when the next episode starts and when Havoc Cine checks that you are still watching.":
     "Choose when the next episode starts and when HAVOC CINE checks that you are still watching.",
-  "Choose where Harbor searches for subtitles. Results from enabled sources appear together, with duplicates removed.":
+  "Choose where Havoc Cine searches for subtitles. Results from enabled sources appear together, with duplicates removed.":
     "Choose where HAVOC CINE searches for subtitles. Results from enabled sources appear together, with duplicates removed.",
   "Choose where videos and eBooks are saved, and how their folders are organized.":
     "Choose where videos and eBooks are saved, and how their folders are organized.",
@@ -178,8 +178,8 @@ const settingsRefinements: Record<string, string> = {
     "Connect your MyAnimeList account to sync your watch progress and browse your list.",
   "Connect {service}": "Connect {service}",
   "Contact & credit": "Contact & credit",
-  "Control what appears on your Discord profile while you use Harbor.":
-    "Control what appears on your Discord profile while you use Harbor.",
+  "Control what appears on your Discord profile while you use Havoc Cine.":
+    "Control what appears on your Discord profile while you use Havoc Cine.",
   "Controls how bright highlights are reduced to fit your display. The diagrams illustrate each curve.":
     "Controls how bright highlights are reduced to fit your display. The diagrams illustrate each curve.",
   "Converts video to 8-bit color for compatibility with older graphics cards. This disables HDR.":
@@ -204,26 +204,26 @@ const settingsRefinements: Record<string, string> = {
     "Could not save {name}. Try again and choose a writable folder.",
   "Couldn't copy the address. Select it above and copy it manually.":
     "Couldn't copy the address. Select it above and copy it manually.",
-  "Couldn't reach Harbor. Check your connection and try again.":
-    "Couldn't reach Harbor. Check your connection and try again.",
+  "Couldn't reach Havoc Cine. Check your connection and try again.":
+    "Couldn't reach Havoc Cine. Check your connection and try again.",
   "Covers everything. The taskbar is hidden.": "Covers everything. The taskbar is hidden.",
   "Create a stream filter": "Create a stream filter",
-  "Create a theme or share one you've made with the Harbor community.":
+  "Create a theme or share one you've made with the Havoc Cine community.":
     "Create a theme or share one you've made with the HAVOC CINE community.",
   "Create my account": "Create my account",
-  "Create profiles for the people who use Harbor. Each can have its own appearance, settings, and PIN.":
-    "Create profiles for the people who use Harbor. Each can have its own appearance, settings, and PIN.",
-  "Create your Harbor account": "Create your HAVOC CINE account",
+  "Create profiles for the people who use Havoc Cine. Each can have its own appearance, settings, and PIN.":
+    "Create profiles for the people who use Havoc Cine. Each can have its own appearance, settings, and PIN.",
+  "Create your Havoc Cine account": "Create your HAVOC CINE account",
   "Create your first filter with the stream quality you prefer.":
     "Create your first filter with the stream quality you prefer.",
   "Custom color": "Custom color",
-  "Customize Harbor with your own CSS, JavaScript, and HTML. Changes apply as you type.":
+  "Customize Havoc Cine with your own CSS, JavaScript, and HTML. Changes apply as you type.":
     "Customize HAVOC CINE with your own CSS, JavaScript, and HTML. Changes apply as you type.",
   "Default Downloads folder": "Default Downloads folder",
   "Delete this rule?": "Delete this rule?",
   "Describe the problem in one sentence.": "Describe the problem in one sentence.",
   "Describe the result you were after.": "Describe the result you were after.",
-  "Describe what Harbor did instead, including any message on screen.":
+  "Describe what Havoc Cine did instead, including any message on screen.":
     "Describe what HAVOC CINE did instead, including any message on screen.",
   "Device compatibility": "Device compatibility",
   "Discovery languages": "Discovery languages",
@@ -240,14 +240,14 @@ const settingsRefinements: Record<string, string> = {
   "Email address or Discord handle": "Email address or Discord handle",
   "Enable P2P streaming to run the local engine self-test.":
     "Enable P2P streaming to run the local engine self-test.",
-  "Enter a full http:// or https:// address, or leave blank to use Harbor's server.":
+  "Enter a full http:// or https:// address, or leave blank to use Havoc Cine's server.":
     "Enter a full http:// or https:// address, or leave blank to use HAVOC CINE's server.",
   "Enter a size of 0 or more.": "Enter a size of 0 or more.",
   "Enter a whole number of 0 or more.": "Enter a whole number of 0 or more.",
   "Enter all 4 digits to save this PIN.": "Enter all 4 digits to save this PIN.",
   "Enter one mpv option per line, such as brightness=5. These override the video settings on other pages. Incorrect options can affect playback. Restart playback to apply changes.":
     "Enter one mpv option per line, such as brightness=5. These override the video settings on other pages. Incorrect options can affect playback. Restart playback to apply changes.",
-  "Every icon and animation drawn for Harbor, who drew them, and how to take one with you.":
+  "Every icon and animation drawn for Havoc Cine, who drew them, and how to take one with you.":
     "Every icon and animation drawn for HAVOC CINE, who drew them, and how to take one with you.",
   "Example scores with your settings.": "Example scores with your settings.",
   "Excludes streams with fewer seeders or no seeder count. Leave blank or enter 0 for any.":
@@ -268,7 +268,7 @@ const settingsRefinements: Record<string, string> = {
     "Finish setting up the SVP engine above before enabling it.",
   "Forget remote streaming server": "Forget remote streaming server",
   "Forgot password?": "Forgot password?",
-  "GPU shaders that reshape the picture as it plays: Anime4K upscaling, HDR tone-mapping, neural upscalers, and sharpeners. Download the ones you want and Harbor applies them in the mpv engine.":
+  "GPU shaders that reshape the picture as it plays: Anime4K upscaling, HDR tone-mapping, neural upscalers, and sharpeners. Download the ones you want and Havoc Cine applies them in the mpv engine.":
     "GPU shaders that reshape the picture as it plays: Anime4K upscaling, HDR tone-mapping, neural upscalers, and sharpeners. Download the ones you want and HAVOC CINE applies them in the mpv engine.",
   "Get SVP": "Get SVP",
   "Get release alerts in Discord or Telegram. Connect a destination, then choose the sources and rules for your alerts.":
@@ -283,28 +283,28 @@ const settingsRefinements: Record<string, string> = {
   "Handles cannot start or end with a hyphen.": "Handles cannot start or end with a hyphen.",
   "Handles need at least 3 characters.": "Handles need at least 3 characters.",
   "Handles need at least one letter.": "Handles need at least one letter.",
-  "Harbor Discover showing Steamboat Willie and The General":
+  "Havoc Cine Discover showing Steamboat Willie and The General":
     "HAVOC CINE Discover showing Steamboat Willie and The General",
-  "Harbor checks the receiving device and uses ffmpeg when the stream needs conversion.":
+  "Havoc Cine checks the receiving device and uses ffmpeg when the stream needs conversion.":
     "HAVOC CINE checks the receiving device and uses ffmpeg when the stream needs conversion.",
-  "Harbor could not apply the P2P setting. Reopen Harbor to try again.":
+  "Havoc Cine could not apply the P2P setting. Reopen Havoc Cine to try again.":
     "HAVOC CINE could not apply the P2P setting. Reopen HAVOC CINE to try again.",
-  "Harbor couldn't check the SVP installation. Try again.":
+  "Havoc Cine couldn't check the SVP installation. Try again.":
     "HAVOC CINE couldn't check the SVP installation. Try again.",
-  "Harbor looks for subtitles in this order. Put your preferred language first.":
+  "Havoc Cine looks for subtitles in this order. Put your preferred language first.":
     "HAVOC CINE looks for subtitles in this order. Put your preferred language first.",
-  "Harbor on your other devices: the web app, the phone remote, and the manga reader remote.":
+  "Havoc Cine on your other devices: the web app, the phone remote, and the manga reader remote.":
     "HAVOC CINE on your other devices: the web app, the phone remote, and the manga reader remote.",
-  "Harbor profile showing watch statistics": "HAVOC CINE profile showing watch statistics",
-  "Harbor uses its own community server. You can point it at a server you run yourself.":
+  "Havoc Cine profile showing watch statistics": "HAVOC CINE profile showing watch statistics",
+  "Havoc Cine uses its own community server. You can point it at a server you run yourself.":
     "HAVOC CINE uses its own community server. You can point it at a server you run yourself.",
-  "Harbor's built-in peer-to-peer engine, its self-test, and any streaming server you point it at.":
+  "Havoc Cine's built-in peer-to-peer engine, its self-test, and any streaming server you point it at.":
     "HAVOC CINE's built-in peer-to-peer engine, its self-test, and any streaming server you point it at.",
-  "Harbor's licence, the projects it is built on, and the people and services that make it possible.":
+  "Havoc Cine's licence, the projects it is built on, and the people and services that make it possible.":
     "HAVOC CINE's licence, the projects it is built on, and the people and services that make it possible.",
-  "Harbor's remote server isn't responding on port {WEB_PORT}. Check that the desktop server is running, or turn this setting off and on to restart it.":
+  "Havoc Cine's remote server isn't responding on port {WEB_PORT}. Check that the desktop server is running, or turn this setting off and on to restart it.":
     "HAVOC CINE's remote server isn't responding on port {WEB_PORT}. Check that the desktop server is running, or turn this setting off and on to restart it.",
-  "Harbor, with a few classics.": "HAVOC CINE, with a few classics.",
+  "Havoc Cine, with a few classics.": "HAVOC CINE, with a few classics.",
   "Help & about": "Help & about",
   "Hex color": "Hex color",
   "Hide suspicious files, mismatched releases, likely camera recordings and trailers. Also check file sizes and season packs.":
@@ -312,9 +312,9 @@ const settingsRefinements: Record<string, string> = {
   "Hide {name} from navigation": "Hide {name} from navigation",
   "High loads sharper artwork. Choose Balanced if browsing feels slow. This does not affect video quality.":
     "High loads sharper artwork. Choose Balanced if browsing feels slow. This does not affect video quality.",
-  "How long Harbor waits for each addon to return results.":
+  "How long Havoc Cine waits for each addon to return results.":
     "How long HAVOC CINE waits for each addon to return results.",
-  "How much does this affect your use of Harbor?": "How much does this affect your use of HAVOC CINE?",
+  "How much does this affect your use of Havoc Cine?": "How much does this affect your use of HAVOC CINE?",
   "How to connect Discord": "How to connect Discord",
   "How to connect Telegram": "How to connect Telegram",
   "How video plays, how it looks, and what happens between episodes.":
@@ -335,17 +335,17 @@ const settingsRefinements: Record<string, string> = {
     "Included with your report: app and device details, enabled-service counts, the player check, and recent error messages.",
   "Install SVP and check again before enabling it.":
     "Install SVP and check again before enabling it.",
-  "Install SVP with its VapourSynth components, then check again so Harbor can find them.":
+  "Install SVP with its VapourSynth components, then check again so Havoc Cine can find them.":
     "Install SVP with its VapourSynth components, then check again so HAVOC CINE can find them.",
-  "Install icon packs or upload your own image for every award. Packs are hosted by their makers, not bundled with Harbor.":
-    "Install icon packs or upload your own image for every award. Packs are hosted by their makers, not bundled with Harbor.",
+  "Install icon packs or upload your own image for every award. Packs are hosted by their makers, not bundled with Havoc Cine.":
+    "Install icon packs or upload your own image for every award. Packs are hosted by their makers, not bundled with Havoc Cine.",
   "Install updates, try beta builds, and keep a copy of your setup.":
     "Install updates, try beta builds, and keep a copy of your setup.",
   "Instant starts the best-ranked stream straight away. Pick a source opens the stream list every time, so you choose the release, quality and provider yourself.":
     "Instant starts the best-ranked stream straight away. Pick a source opens the stream list every time, so you choose the release, quality and provider yourself.",
   "Jump past openings automatically the moment one starts. Seeking back into an intro replays it without skipping again. The Skip button follows the setting above.":
     "Jump past openings automatically the moment one starts. Seeking back into an intro replays it without skipping again. The Skip button follows the setting above.",
-  "Keep Harbor fullscreen when you close the player.":
+  "Keep Havoc Cine fullscreen when you close the player.":
     "Keep HAVOC CINE fullscreen when you close the player.",
   "Keep code": "Keep code",
   "Keep my shortcuts": "Keep my shortcuts",
@@ -367,15 +367,15 @@ const settingsRefinements: Record<string, string> = {
   "Kids avatar {number}": "Kids avatar {number}",
   "Language preference order": "Language preference order",
   "Larger artwork with the song title below it.": "Larger artwork with the song title below it.",
-  "Leave this on Automatic unless Harbor's interface flickers or stutters. This controls the app window, not video playback.":
+  "Leave this on Automatic unless Havoc Cine's interface flickers or stutters. This controls the app window, not video playback.":
     "Leave this on Automatic unless HAVOC CINE's interface flickers or stutters. This controls the app window, not video playback.",
-  "Let Harbor stream over P2P from this device when a debrid link is unavailable. Turn off to prevent local P2P playback. A configured remote server can still stream them.":
+  "Let Havoc Cine stream over P2P from this device when a debrid link is unavailable. Turn off to prevent local P2P playback. A configured remote server can still stream them.":
     "Let HAVOC CINE stream over P2P from this device when a debrid link is unavailable. Turn off to prevent local P2P playback. A configured remote server can still stream them.",
   Licence: "Licence",
   "Licenses & attribution": "Licenses & attribution",
   "Lightens or darkens the whole picture.": "Lightens or darkens the whole picture.",
-  "List the steps that lead to the problem, starting from when you open Harbor.":
-    "List the steps that lead to the problem, starting from when you open Harbor.",
+  "List the steps that lead to the problem, starting from when you open Havoc Cine.":
+    "List the steps that lead to the problem, starting from when you open Havoc Cine.",
   "Load failed. Retry": "Load failed. Retry",
   "Loading {name}…": "Loading {name}…",
   "Local address for this computer. Connect to a local network to get an address for your other devices.":
@@ -400,7 +400,7 @@ const settingsRefinements: Record<string, string> = {
   "Move {language} earlier": "Move {language} earlier",
   "Move {name} down": "Move {name} down",
   "Move {name} up": "Move {name} up",
-  "No custom options. Harbor uses your video settings.":
+  "No custom options. Havoc Cine uses your video settings.":
     "No custom options. HAVOC CINE uses your video settings.",
   "No default profile": "No default profile",
   "No preferences selected. Edit this filter to choose the streams you prefer.":
@@ -416,7 +416,7 @@ const settingsRefinements: Record<string, string> = {
   "Notification sources": "Notification sources",
   "On your local network": "On your local network",
   "On-screen controls": "On-screen controls",
-  "Open Harbor account": "Open HAVOC CINE account",
+  "Open Havoc Cine account": "Open HAVOC CINE account",
   "Open Stremio settings": "Open Stremio settings",
   "Open on YouTube": "Open on YouTube",
   "Open the cast while you watch and tap anyone for their bio and other titles. You can also enable on-device face matching to show who is on screen. Off by default.":
@@ -424,7 +424,7 @@ const settingsRefinements: Record<string, string> = {
   "Open this profile at launch. Timed prompts can still appear later. Profiles with a PIN cannot be a default.":
     "Open this profile at launch. Timed prompts can still appear later. Profiles with a PIN cannot be a default.",
   "Open {label} address": "Open {label} address",
-  "Optional video effects downloaded from their authors. Harbor applies enabled shaders in the order shown below.":
+  "Optional video effects downloaded from their authors. Havoc Cine applies enabled shaders in the order shown below.":
     "Optional video effects downloaded from their authors. HAVOC CINE applies enabled shaders in the order shown below.",
   "Optional. Leave your contact details if we may follow up, and choose whether you want public credit.":
     "Optional. Leave your contact details if we may follow up, and choose whether you want public credit.",
@@ -495,12 +495,12 @@ const settingsRefinements: Record<string, string> = {
     "Right in the middle of the picture, hard to miss.",
   "Rule name": "Rule name",
   "SVP interpolation": "SVP interpolation",
-  "SVP is handling motion smoothing. Turn it off on the SVP page to use Harbor's smoothing instead.":
+  "SVP is handling motion smoothing. Turn it off on the SVP page to use Havoc Cine's smoothing instead.":
     "SVP is handling motion smoothing. Turn it off on the SVP page to use HAVOC CINE's smoothing instead.",
   "Same coverage, but still a window, so alt-tab stays instant.":
     "Same coverage, but still a window, so alt-tab stays instant.",
   "Saturation {s}%, brightness {v}%": "Saturation {s}%, brightness {v}%",
-  "Save the stream quality you prefer. Streams must match every category you set; leave a category blank to accept any value. If nothing matches, Harbor uses the next best available source.":
+  "Save the stream quality you prefer. Streams must match every category you set; leave a category blank to accept any value. If nothing matches, Havoc Cine uses the next best available source.":
     "Save the stream quality you prefer. Streams must match every category you set; leave a category blank to accept any value. If nothing matches, HAVOC CINE uses the next best available source.",
   "Save {name} as JSON": "Save {name} as JSON",
   "Save {name} as SVG": "Save {name} as SVG",
@@ -523,7 +523,7 @@ const settingsRefinements: Record<string, string> = {
   "Secondary copy sits here": "Secondary copy sits here",
   "See the resolution, HDR format and audio while you watch.":
     "See the resolution, HDR format and audio while you watch.",
-  "See what Harbor stores on this computer and clear caches when you want the space back.":
+  "See what Havoc Cine stores on this computer and clear caches when you want the space back.":
     "See what HAVOC CINE stores on this computer and clear caches when you want the space back.",
   "Send audio to specific speakers, headphones or a receiver. System default follows your system's audio output.":
     "Send audio to specific speakers, headphones or a receiver. System default follows your system's audio output.",
@@ -534,7 +534,7 @@ const settingsRefinements: Record<string, string> = {
   "Set up a destination": "Set up a destination",
   "Set up rating providers": "Set up rating providers",
   "Set up song identification": "Set up song identification",
-  "Set up your television from here. Everything on this page is written to your Harbor account and picked up by Big Picture on the TV, so you never have to type on a remote.":
+  "Set up your television from here. Everything on this page is written to your Havoc Cine account and picked up by Big Picture on the TV, so you never have to type on a remote.":
     "Set up your television from here. Everything on this page is written to your HAVOC CINE account and picked up by Big Picture on the TV, so you never have to type on a remote.",
   "Sets the age level for the kids space.": "Sets the age level for the kids space.",
   "Setting up SVP…": "Setting up SVP…",
@@ -577,7 +577,7 @@ const settingsRefinements: Record<string, string> = {
     "Small outlined pills that slide in under the title.",
   "Smooth motion and where SVP fits in. Frame interpolation for anime lives here; picture shaders moved to their own tab.":
     "Smooth motion and where SVP fits in. Frame interpolation for anime lives here; picture shaders moved to their own tab.",
-  "Smooths camera movement using Harbor's player. Works best when your screen refreshes faster than the video's frame rate.":
+  "Smooths camera movement using Havoc Cine's player. Works best when your screen refreshes faster than the video's frame rate.":
     "Smooths camera movement using HAVOC CINE's player. Works best when your screen refreshes faster than the video's frame rate.",
   "Smooths motion using SVP. Restart playback to apply; turn this off if video will not play.":
     "Smooths motion using SVP. Restart playback to apply; turn this off if video will not play.",
@@ -586,8 +586,8 @@ const settingsRefinements: Record<string, string> = {
     "Some TV settings cannot sync in this build. Your changes remain saved on this computer.",
   "Someone released that handle recently. It frees up 14 days after they dropped it.":
     "Someone released that handle recently. It frees up 14 days after they dropped it.",
-  "Something behaves unexpectedly, but you can keep using Harbor.":
-    "Something behaves unexpectedly, but you can keep using Harbor.",
+  "Something behaves unexpectedly, but you can keep using Havoc Cine.":
+    "Something behaves unexpectedly, but you can keep using Havoc Cine.",
   "Something looks wrong, but the feature still works.":
     "Something looks wrong, but the feature still works.",
   "Something went wrong. Try again.": "Something went wrong. Try again.",
@@ -623,7 +623,7 @@ const settingsRefinements: Record<string, string> = {
   "Testing remote streaming server": "Testing remote streaming server",
   "Text is enlarged in this preview so you can judge the style.":
     "Text is enlarged in this preview so you can judge the style.",
-  "That Stremio account is already linked to a different Harbor account. Unlink it there first.":
+  "That Stremio account is already linked to a different Havoc Cine account. Unlink it there first.":
     "That Stremio account is already linked to a different HAVOC CINE account. Unlink it there first.",
   "That Stremio sign-in did not go through. Try again.":
     "That Stremio sign-in did not go through. Try again.",
@@ -657,11 +657,11 @@ const settingsRefinements: Record<string, string> = {
   "The handful of settings most people set once.": "The handful of settings most people set once.",
   "The handful of settings most people set once. Sign in, choose how Play behaves, and pick your look.":
     "The handful of settings most people set once. Sign in, choose how Play behaves, and pick your look.",
-  "The language of Harbor's menus, buttons, and labels. Audio, subtitles, and title information have their own language settings.":
+  "The language of Havoc Cine's menus, buttons, and labels. Audio, subtitles, and title information have their own language settings.":
     "The language of HAVOC CINE's menus, buttons, and labels. Audio, subtitles, and title information have their own language settings.",
   "The same slow camera pan, with motion smoothing off and on.":
     "The same slow camera pan, with motion smoothing off and on.",
-  "The saved JavaScript will be removed. Restart Harbor to clear any effects from scripts that already ran.":
+  "The saved JavaScript will be removed. Restart Havoc Cine to clear any effects from scripts that already ran.":
     "The saved JavaScript will be removed. Restart HAVOC CINE to clear any effects from scripts that already ran.",
   "The saved {name} will be removed and its changes will stop applying.":
     "The saved {name} will be removed and its changes will stop applying.",
@@ -670,7 +670,7 @@ const settingsRefinements: Record<string, string> = {
     "The six largest local settings entries, including preferences and lookup data.",
   "{count} entries": "{count} entries",
   "The volume pop-up is hidden.": "The volume pop-up is hidden.",
-  "Theme, the player's own layout, artwork, and what Harbor shows on a card.":
+  "Theme, the player's own layout, artwork, and what Havoc Cine shows on a card.":
     "Theme, the player's own layout, artwork, and what HAVOC CINE shows on a card.",
   "This account has been suspended. Reach out to support if you think that's wrong.":
     "This account has been suspended. Reach out to support if you think that's wrong.",
@@ -678,7 +678,7 @@ const settingsRefinements: Record<string, string> = {
   "This backup has no data in it.": "This backup has no data in it.",
   "This is how your subtitles": "This is how your subtitles",
   "This is how your subtitles will look.": "This is how your subtitles will look.",
-  "This is not a Harbor backup file.": "This is not a HAVOC CINE backup file.",
+  "This is not a Havoc Cine backup file.": "This is not a HAVOC CINE backup file.",
   "To stream from this computer on another device, copy its local network address and enter it in Remote streaming server on that device.":
     "To stream from this computer on another device, copy its local network address and enter it in Remote streaming server on that device.",
   "Too many attempts in a row. Wait a minute, then try again.":
@@ -704,7 +704,7 @@ const settingsRefinements: Record<string, string> = {
   "Untranslated text stays in English. Choose a language, then select Apply and reload.":
     "Untranslated text stays in English. Choose a language, then select Apply and reload.",
   "Unwatched episodes": "Unwatched episodes",
-  "Upload a picture of your own, or pick one from the Harbor catalog.":
+  "Upload a picture of your own, or pick one from the Havoc Cine catalog.":
     "Upload a picture of your own, or pick one from the HAVOC CINE catalog.",
   "Use letters, numbers, and single hyphens only.":
     "Use letters, numbers, and single hyphens only.",
@@ -714,7 +714,7 @@ const settingsRefinements: Record<string, string> = {
   "Use {name}": "Use {name}",
   "Used only if we need one more detail to reproduce the bug.":
     "Used only if we need one more detail to reproduce the bug.",
-  "Uses SVP to smooth motion inside Harbor's player. Install SVP once; Harbor uses its engine and opens SVP Manager when needed.":
+  "Uses SVP to smooth motion inside Havoc Cine's player. Install SVP once; Havoc Cine uses its engine and opens SVP Manager when needed.":
     "Uses SVP to smooth motion inside HAVOC CINE's player. Install SVP once; HAVOC CINE uses its engine and opens SVP Manager when needed.",
   "Uses SVP's motion engine through VapourSynth. Restart playback to apply.":
     "Uses SVP's motion engine through VapourSynth. Restart playback to apply.",
@@ -726,16 +726,16 @@ const settingsRefinements: Record<string, string> = {
     "Uses the older GPU renderer for graphics cards that have trouble with the modern renderer.",
   "Uses the processor to decode video. Try this if hardware decoding causes picture problems.":
     "Uses the processor to decode video. Try this if hardware decoding causes picture problems.",
-  "Uses your Linux SVP and VapourSynth installation to smooth motion inside Harbor's player.":
+  "Uses your Linux SVP and VapourSynth installation to smooth motion inside Havoc Cine's player.":
     "Uses your Linux SVP and VapourSynth installation to smooth motion inside HAVOC CINE's player.",
   "Video quality": "Video quality",
   "View generated mpv options": "View generated mpv options",
   "Volume pop-up": "Volume pop-up",
   "We tag this account on the issue so you see the fix land.":
     "We tag this account on the issue so you see the fix land.",
-  "What language Harbor speaks, and how subtitles behave.":
+  "What language Havoc Cine speaks, and how subtitles behave.":
     "What language HAVOC CINE speaks, and how subtitles behave.",
-  "What language Harbor speaks, and which audio tracks it reaches for first.":
+  "What language Havoc Cine speaks, and which audio tracks it reaches for first.":
     "What language HAVOC CINE speaks, and which audio tracks it reaches for first.",
   "Where streams come from, how they are filtered, and the metadata behind them.":
     "Where streams come from, how they are filtered, and the metadata behind them.",
@@ -749,7 +749,7 @@ const settingsRefinements: Record<string, string> = {
   "Window behavior": "Window behavior",
   "You can also turn off Rule is active to pause it without deleting it.":
     "You can also turn off Rule is active to pause it without deleting it.",
-  "You cannot use Harbor.": "You cannot use Harbor.",
+  "You cannot use Havoc Cine.": "You cannot use Havoc Cine.",
   "You changed your handle recently. You can change it again after the cooldown.":
     "You changed your handle recently. You can change it again after the cooldown.",
   "You have unsaved changes that will be lost when switching player styles. Continue?":
@@ -827,21 +827,21 @@ const settingsRefinements: Record<string, string> = {
   "Speed pop-up position": "Speed pop-up position",
   "Show the playback speed when you change it with a shortcut or the speed menu.":
     "Show the playback speed when you change it with a shortcut or the speed menu.",
-  "Refresh the Harbor remote page to update the reader controls.":
+  "Refresh the Havoc Cine remote page to update the reader controls.":
     "Refresh the HAVOC CINE remote page to update the reader controls.",
-  "This remote isn't paired. Scan the QR code in Harbor's settings on your computer again.":
+  "This remote isn't paired. Scan the QR code in Havoc Cine's settings on your computer again.":
     "This remote isn't paired. Scan the QR code in HAVOC CINE's settings on your computer again.",
-  "Pair {name} with this Harbor?": "Pair {name} with this HAVOC CINE?",
+  "Pair {name} with this Havoc Cine?": "Pair {name} with this HAVOC CINE?",
   "Type this code on that computer. Only pair computers you trust.":
     "Type this code on that computer. Only pair computers you trust.",
   "Another computer": "Another computer",
   "Paired computers": "Paired computers",
-  "These computers paired with this Harbor and can send it titles with Play on.":
+  "These computers paired with this Havoc Cine and can send it titles with Play on.":
     "These computers paired with this HAVOC CINE and can send it titles with Play on.",
-  "No computer has paired with this Harbor yet.": "No computer has paired with this HAVOC CINE yet.",
+  "No computer has paired with this Havoc Cine yet.": "No computer has paired with this HAVOC CINE yet.",
   "This theme's script is turned off": "This theme's script is turned off",
   "This theme's script is running": "This theme's script is running",
-  "Theme scripts get full access to Harbor and your files. Only run a script from a theme you trust.":
+  "Theme scripts get full access to Havoc Cine and your files. Only run a script from a theme you trust.":
     "Theme scripts get full access to HAVOC CINE and your files. Only run a script from a theme you trust.",
   "Run this theme's script": "Run this theme's script",
   "Turn off script": "Turn off script",
@@ -858,8 +858,8 @@ const settingsRefinements: Record<string, string> = {
   "Clip length": "Clip length",
   "How many seconds Save video clip keeps, counting back from where you are.":
     "How many seconds Save video clip keeps, counting back from where you are.",
-  "Save the last seconds of video, set by Clip length, as a clip with audio, choosing subtitles on or off. Saves to Pictures/Harbor.":
-    "Save the last seconds of video, set by Clip length, as a clip with audio, choosing subtitles on or off. Saves to Pictures/Harbor.",
+  "Save the last seconds of video, set by Clip length, as a clip with audio, choosing subtitles on or off. Saves to Pictures/Havoc Cine.":
+    "Save the last seconds of video, set by Clip length, as a clip with audio, choosing subtitles on or off. Saves to Pictures/Havoc Cine.",
   "Cycle subtitles backward": "Cycle subtitles backward",
   "Cycle through subtitle tracks in reverse order.":
     "Cycle through subtitle tracks in reverse order.",
@@ -890,12 +890,12 @@ const settingsRefinements: Record<string, string> = {
   "Hold this modifier and press 1-9 to open that sidebar room. When changing it, press any digit with the modifier you want, or Delete to turn it off. Off while the player is open.":
     "Hold this modifier and press 1-9 to open that sidebar room. When changing it, press any digit with the modifier you want, or Delete to turn it off. Off while the player is open.",
   "Toggle window fullscreen": "Toggle window fullscreen",
-  "Make Harbor's window fill the screen, or restore it.":
+  "Make Havoc Cine's window fill the screen, or restore it.":
     "Make HAVOC CINE's window fill the screen, or restore it.",
   "Toggle memory monitor": "Toggle memory monitor",
   "Show or hide the memory and cache monitor.": "Show or hide the memory and cache monitor.",
   "Show test error page": "Show test error page",
-  "Open Harbor's error page with a sample error, to check how it looks.":
+  "Open Havoc Cine's error page with a sample error, to check how it looks.":
     "Open HAVOC CINE's error page with a sample error, to check how it looks.",
   "Jump through video 0-9": "Jump through video 0-9",
   "Press 0-9 to jump to that tenth of the video (0 is the start, 5 the middle). When changing it, press any digit with the modifier you want, or Delete to turn it off.":
@@ -926,20 +926,20 @@ const settingsRefinements: Record<string, string> = {
   Embedded: "Embedded",
   Unknown: "Unknown",
   "Checking GitHub for a newer build.": "Checking GitHub for a newer build.",
-  "Harbor checks its GitHub releases for new versions and installs them in place. Nothing installs until you choose to, and a dismissed update never nags you again.":
+  "Havoc Cine checks its GitHub releases for new versions and installs them in place. Nothing installs until you choose to, and a dismissed update never nags you again.":
     "HAVOC CINE checks its GitHub releases for new versions and installs them in place. Nothing installs until you choose to, and a dismissed update never nags you again.",
-  "Harbor offers the newest build again on its next check. Dismiss that update to stay on the earlier one.":
+  "Havoc Cine offers the newest build again on its next check. Dismiss that update to stay on the earlier one.":
     "HAVOC CINE offers the newest build again on its next check. Dismiss that update to stay on the earlier one.",
   "Disk cache": "Disk cache",
   "Buffer streams in a folder on disk instead of memory. Useful on low-memory computers or for big remuxes. Off keeps buffering in memory.":
     "Buffer streams in a folder on disk instead of memory. Useful on low-memory computers or for big remuxes. Off keeps buffering in memory.",
   "Cache streams on disk": "Cache streams on disk",
-  "mpv writes buffered video to the cache folder, up to the size limit. The folder is emptied when Harbor closes and removed when you turn this off. Applies when playback restarts.":
+  "mpv writes buffered video to the cache folder, up to the size limit. The folder is emptied when Havoc Cine closes and removed when you turn this off. Applies when playback restarts.":
     "mpv writes buffered video to the cache folder, up to the size limit. The folder is emptied when HAVOC CINE closes and removed when you turn this off. Applies when playback restarts.",
   "Cache size limit": "Cache size limit",
   "Maximum disk space used for one video's cache, ahead and behind.":
     "Maximum disk space used for one video's cache, ahead and behind.",
-  "Pick a drive with room to spare. Harbor only writes inside its own subfolder.":
+  "Pick a drive with room to spare. Havoc Cine only writes inside its own subfolder.":
     "Pick a drive with room to spare. HAVOC CINE only writes inside its own subfolder.",
   "Disk cache folder": "Disk cache folder",
   "Local subtitles": "Local subtitles",
@@ -947,9 +947,9 @@ const settingsRefinements: Record<string, string> = {
     "Choose a folder to automatically load matching subtitles for movies and episodes.",
   "Subtitle folder": "Subtitle folder",
   "No folder selected": "No folder selected",
-  "Harbor can't read this folder, so no subtitles load from it. Choose it again or pick another folder.":
+  "Havoc Cine can't read this folder, so no subtitles load from it. Choose it again or pick another folder.":
     "HAVOC CINE can't read this folder, so no subtitles load from it. Choose it again or pick another folder.",
-  "Harbor couldn't find this episode's file in this source. Pick another source.":
+  "Havoc Cine couldn't find this episode's file in this source. Pick another source.":
     "HAVOC CINE couldn't find this episode's file in this source. Pick another source.",
   "Your debrid couldn't serve the selected file from this source. Pick another source.":
     "Your debrid couldn't serve the selected file from this source. Pick another source.",
@@ -964,7 +964,7 @@ const settingsRefinements: Record<string, string> = {
   GIFs: "GIFs",
   "Video clips": "Video clips",
   "Player captures": "Player captures",
-  "Pictures/Harbor": "Pictures/Harbor",
+  "Pictures/Havoc Cine": "Pictures/Havoc Cine",
   "Save the current frame (video only, no subtitles) as a PNG to the Screenshots folder.":
     "Save the current frame (video only, no subtitles) as a PNG to the Screenshots folder.",
   "Start or stop recording a GIF of the video (no subtitles). Saves to the GIFs folder.":

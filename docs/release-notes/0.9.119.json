@@ -1,7 +1,7 @@
 {
   "notes": {
     "0.9.119": {
-      "title": "Harbor Beta 0.9.119",
+      "title": "Havoc Cine Beta 0.9.119",
       "intro": "A large reliability and workflow update focused on playback, P2P downloads, subtitles, profiles, anime, Manga, Live TV, controller support, and safer external links. Every entry credits the contributor responsible for the work.",
       "sections": [
         {
@@ -13,7 +13,7 @@
             "Improved recovery from black screens, failed sources, app focus changes, and paused or resumed playback — @Talal1011",
             "Pause state is preserved across seek restarts, with keyframe seeking used for normal seek actions — @Talal1011",
             "Continue Watching and next-episode playback keep the selected source when it remains compatible — @Talal1011",
-            "Streams that end prematurely retry the same source once before Harbor tries another candidate — @Thunderhawkk",
+            "Streams that end prematurely retry the same source once before Havoc Cine tries another candidate — @Thunderhawkk",
             "Added an optional player interaction lock with a setting and configurable hotkey — @Talal1011",
             "Locked playback now blocks player input, while inactive lock controls disappear automatically — @Talal1011",
             "Player overlays remain independent when menus such as the subtitle panel are moved or resized — @Talal1011",
@@ -29,7 +29,7 @@
           "items": [
             "Playback, intentional downloads, and background streaming now have explicit torrent ownership — @Talal1011",
             "Abandoned stream torrents are cleaned up after cancellation, failed connection, source switching, or player exit — @Talal1011",
-            "Cancelled stream jobs no longer silently resume from stale persisted sessions after Harbor restarts — @Talal1011",
+            "Cancelled stream jobs no longer silently resume from stale persisted sessions after Havoc Cine restarts — @Talal1011",
             "Streaming and downloading the same torrent reuse one local-engine job instead of creating duplicate data — @Talal1011",
             "Completed intentional downloads can be reused when the same source is selected for playback — @Talal1011",
             "Downloaded data remains available until its final intentional owner is cancelled — @Talal1011",
@@ -41,7 +41,7 @@
         {
           "heading": "Subtitles",
           "items": [
-            "Automatic subtitle discovery keeps searching configured Stremio addons and Harbor providers instead of stopping after the first fallback track — @Talal1011",
+            "Automatic subtitle discovery keeps searching configured Stremio addons and Havoc Cine providers instead of stopping after the first fallback track — @Talal1011",
             "Automatic subtitle selection follows preferred languages while Find more subtitles still exposes the complete manual search — @Talal1011",
             "Subtitle discovery is prioritized ahead of optional content-advisory work — @Talal1011",
             "Prevented foreign embedded subtitles from flashing before preferred-language selection completes — @Talal1011",
@@ -66,7 +66,7 @@
           "items": [
             "X-Ray recognition work is moved away from the main interface path for more responsive cast detection — @Talal1011",
             "Recognition cadence, image work, caches, and cleanup are bounded to reduce CPU and memory growth — @Talal1011",
-            "Packaged-app compatibility was improved without weakening Harbor's required security policy — @Talal1011",
+            "Packaged-app compatibility was improved without weakening Havoc Cine's required security policy — @Talal1011",
             "X-Ray resources are released when the overlay or player closes, with a clear memory-usage notice in settings — @Talal1011",
             "Updated X-Ray cast presentation inside the player — @Talal1011",
             "Content advisory now uses Common Sense Media age guidance and four clear severity categories — @O1Abdulrahman",
@@ -77,9 +77,9 @@
           "heading": "Profiles, accounts, library, and recovery",
           "items": [
             "Discord can now be used for sign-up, sign-in, account linking, unlinking, and account recovery — @uddx7",
-            "Linked Discord accounts can join the Harbor server and receive recovery PINs through Discord — @uddx7",
+            "Linked Discord accounts can join the Havoc Cine server and receive recovery PINs through Discord — @uddx7",
             "Improved Discord OAuth cancellation, listener restart, stale-state cleanup, and error handling — @uddx7",
-            "Sessions, addon keys, watched state, progress, library synchronization, and recovery data are isolated per Harbor profile — @Thunderhawkk",
+            "Sessions, addon keys, watched state, progress, library synchronization, and recovery data are isolated per Havoc Cine profile — @Thunderhawkk",
             "Addons and catalogs refresh correctly after switching profiles — @Thunderhawkk",
             "Stale addon deep links no longer replay on a later launch — @Thunderhawkk",
             "Custom profile backgrounds are stored independently for each profile — @uddx7 (omar)",
@@ -127,9 +127,9 @@
         {
           "heading": "Controllers, Live TV, and navigation",
           "items": [
-            "Added a Harbor controller cursor with hover, click, scrolling, player, and seek-bar support — @capex122",
+            "Added a Havoc Cine controller cursor with hover, click, scrolling, player, and seek-bar support — @capex122",
             "Added a controller on-screen keyboard with D-pad navigation, language and numeric layouts, shortcuts, and size controls — @capex122",
-            "Controller input no longer controls Harbor while its window is unfocused unless background input is enabled — @Thunderhawkk",
+            "Controller input no longer controls Havoc Cine while its window is unfocused unless background input is enabled — @Thunderhawkk",
             "Live TV Multiview now supports fullscreen split view and hiding the application chrome — @O1Abdulrahman",
             "Multiview tiles can be resized independently, aligned when desired, and restored from saved layouts — @O1Abdulrahman",
             "Added a configurable Open settings shortcut with search discovery and translated descriptions — @OwaisByte",
@@ -141,7 +141,7 @@
           "items": [
             "External links across profiles, groups, BBCode, and Community Store comments now use one app-wide confirmation — @OwaisByte",
             "The external-link confirmation owns keyboard, remote, mouse, Escape, and Back actions without navigating underneath it — @OwaisByte",
-            "Eligible HTTPS links can optionally open in a protected Harbor viewer with Reload, Open in browser, and Close controls — @OwaisByte",
+            "Eligible HTTPS links can optionally open in a protected Havoc Cine viewer with Reload, Open in browser, and Close controls — @OwaisByte",
             "HTTP links remain browser-only, while embedded HTTPS pages use sandboxing, no referrer, and denied sensitive permissions — @OwaisByte",
             "Updated Tauri to the patched runtime that fixes the isolated-WebView origin vulnerability — @OwaisByte",
             "Addon requests can try other manifest-declared content types when the original type has no matching streams — @Thunderhawkk",

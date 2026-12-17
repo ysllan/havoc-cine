@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Verify a Harbor macOS updater archive before it is published.
+// Verify a Havoc Cine macOS updater archive before it is published.
 //
 // A release build must link the libmpv that ships inside Contents/Frameworks.
 // A Homebrew-linked build still launches on the machine that built it (the
@@ -9,7 +9,7 @@
 // or relative ones the archive does not ship, even when the bundle was built
 // outside the verified CI workflow.
 //
-// Usage: node scripts/macos-verify-artifact.mjs Harbor_<version>_aarch64.app.tar.gz
+// Usage: node scripts/macos-verify-artifact.mjs Havoc Cine_<version>_aarch64.app.tar.gz
 
 import { createReadStream } from "node:fs";
 import { createGunzip } from "node:zlib";
@@ -318,8 +318,8 @@ export async function verifyMacAppArchive(file) {
     if (plan) binaries.set(name, data);
   });
 
-  const executable = [...binaries.keys()].find((name) => name.endsWith("/Contents/MacOS/harbor"));
-  if (!executable) throw new Error(`${file}: no Harbor.app/Contents/MacOS/harbor in the archive`);
+  const executable = [...binaries.keys()].find((name) => name.endsWith("/Contents/MacOS/havoc"));
+  if (!executable) throw new Error(`${file}: no Havoc Cine.app/Contents/MacOS/havoc in the archive`);
   const app = executable.slice(0, executable.indexOf("/"));
   if (
     ![...bundled].some(
@@ -344,7 +344,7 @@ const invokedDirectly = process.argv[1] && import.meta.url === pathToFileURL(pro
 if (invokedDirectly) {
   const file = process.argv[2];
   if (!file) {
-    console.error("usage: node scripts/macos-verify-artifact.mjs <Harbor_*.app.tar.gz>");
+    console.error("usage: node scripts/macos-verify-artifact.mjs <Havoc Cine_*.app.tar.gz>");
     process.exit(2);
   }
   verifyMacAppArchive(file)

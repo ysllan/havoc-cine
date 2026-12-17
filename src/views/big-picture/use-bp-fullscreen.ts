@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { readWindowFullscreen, setWindowFullscreen } from "@/lib/window";
 
-const FLAG = "harbor.bigpicture.forcedFullscreen";
+const FLAG = "havoc.bigpicture.forcedFullscreen";
 
 // The window is normally clamped to the work area so maximising never hides the
 // taskbar. Fullscreen has to cover it, so the clamp is lifted for the duration.

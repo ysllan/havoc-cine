@@ -17,7 +17,7 @@ export function usePipMode(params: {
   onDetachRef.current = onDetach;
   const onReattachRef = useRef(onReattach);
   onReattachRef.current = onReattach;
-  // Detached moves the live surface into its own window; resize shrinks Harbor itself.
+  // Detached moves the live surface into its own window; resize shrinks Havoc Cine itself.
   const detached = settings.pipBehavior === "native";
   const [pipMode, setPipMode] = useState(false);
   const nativeDetached = useRef(false);
@@ -35,7 +35,7 @@ export function usePipMode(params: {
       const fire = () => {
         try {
           window.dispatchEvent(new Event("resize"));
-          window.dispatchEvent(new Event("harbor:mpv-refresh-geom"));
+          window.dispatchEvent(new Event("havoc:mpv-refresh-geom"));
           void import("@tauri-apps/api/core").then(({ invoke }) =>
             invoke("hdr_overlay_sync").catch(() => {}),
           );
@@ -63,7 +63,7 @@ export function usePipMode(params: {
           kickLayout();
         }),
       );
-      // Detached keeps the Harbor window full size, so its chrome stays put and the
+      // Detached keeps the Havoc Cine window full size, so its chrome stays put and the
       // player closes back to whatever the viewer was on.
       const onDetachedEntered = makeSafeTauriUnlisten(
         await listen("pip://detached-entered", () => {

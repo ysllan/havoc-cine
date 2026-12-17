@@ -122,7 +122,7 @@ export async function sourceDocumentResponse(
 ) {
   const body = await decodeDocument(document.body, signal, maxBytes);
   const headers = new Headers(document.headers);
-  headers.set("x-harbor-final-url", document.url || url);
+  headers.set("x-havoc-final-url", document.url || url);
   return new Response([204, 205, 304].includes(document.status) ? null : body, {
     status: document.status,
     headers,

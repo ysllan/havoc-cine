@@ -3,7 +3,7 @@
   inset-block-start: 0;
   inset-inline: 0;
   height: 100%;
-  max-height: calc(100dvh - var(--harbor-dock-gap, 76px));
+  max-height: calc(100dvh - var(--havoc-dock-gap, 76px));
   z-index: 120;
   display: flex;
   flex-direction: column;
@@ -183,11 +183,11 @@
   gap: 6px;
 }
 
-/* A non-modal lyrics surface above the player, leaving the rest of Harbor usable. */
+/* A non-modal lyrics surface above the player, leaving the rest of Havoc Cine usable. */
 .music-karaoke.music-karaoke-compact {
-  inset: auto 16px calc(var(--harbor-dock-gap, 76px) + 16px) auto;
+  inset: auto 16px calc(var(--havoc-dock-gap, 76px) + 16px) auto;
   inline-size: min(360px, calc(100vw - 32px));
-  block-size: min(420px, calc(100dvh - var(--harbor-dock-gap, 76px) - 32px));
+  block-size: min(420px, calc(100dvh - var(--havoc-dock-gap, 76px) - 32px));
   max-height: none;
   border: 1px solid var(--color-edge-soft);
   border-radius: 18px;
@@ -306,12 +306,12 @@
 }
 @media (min-width: 880px) {
   [data-music-dock][data-queue-open] .music-karaoke-compact {
-    inset: auto 488px calc(var(--harbor-dock-gap, 76px) + 16px) auto;
+    inset: auto 488px calc(var(--havoc-dock-gap, 76px) + 16px) auto;
   }
 }
 @media (max-width: 879px) {
   [data-music-dock][data-queue-open] .music-karaoke-compact {
-    block-size: min(420px, calc((100dvh - var(--harbor-dock-gap, 76px) - 100px) / 2));
+    block-size: min(420px, calc((100dvh - var(--havoc-dock-gap, 76px) - 100px) / 2));
   }
 }
 

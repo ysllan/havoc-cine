@@ -51,7 +51,7 @@ test("resetting removes the stored background", () => {
 
 test("keeps ebook and manga backgrounds under separate keys", () => {
   const storage = new ReplacingStorage();
-  writeReaderBackground(storage, "manga", "harbor.manga.reader.background.v1");
-  assert.equal(storage.getItem("harbor.manga.reader.background.v1"), "manga");
+  writeReaderBackground(storage, "manga", "havoc.manga.reader.background.v1");
+  assert.equal(storage.getItem("havoc.manga.reader.background.v1"), "manga");
   assert.equal(storage.getItem(READER_BACKGROUND_KEY), "old");
 });

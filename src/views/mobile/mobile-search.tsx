@@ -4,7 +4,7 @@ import type { Meta, MetaType } from "@/lib/cinemeta";
 import { Poster, usePosterChain } from "@/components/poster";
 import { Laurel } from "@/components/icons/laurel";
 import { AwardLogo } from "@/components/icons/award-logo";
-import { HarborLoader } from "@/components/harbor-loader";
+import { HavocLoader } from "@/components/havoc-loader";
 import { AiModeButton } from "@/components/search/ai-mode-button";
 import { AiSearchSection } from "@/components/search/ai-search-section";
 import { providerTabFor } from "@/lib/ai-models";
@@ -1010,7 +1010,7 @@ function EmptyState({ Icon, text }: { Icon: typeof SearchIcon; text: string }) {
 function LoaderBlock() {
   return (
     <div className="flex justify-center pt-24">
-      <HarborLoader size="md" />
+      <HavocLoader size="md" />
     </div>
   );
 }

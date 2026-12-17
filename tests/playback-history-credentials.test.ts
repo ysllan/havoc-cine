@@ -25,7 +25,7 @@ Object.defineProperty(globalThis, "localStorage", {
   },
 });
 
-const storageKey = "harbor.playback-history.v1.one";
+const storageKey = "havoc.playback-history.v1.one";
 const actor = { profileId: "one", storageProfileId: "one", accountId: null };
 const snapshot = {
   ...initialPlayerSnapshot(),
@@ -41,7 +41,7 @@ const snapshot = {
 function configure(privateCw = false): void {
   values.clear();
   values.set(
-    "harbor.profiles.v1",
+    "havoc.profiles.v1",
     JSON.stringify({
       activeId: "one",
       profiles: [
@@ -50,7 +50,7 @@ function configure(privateCw = false): void {
       ],
     }),
   );
-  values.set("harbor.settings.shared", JSON.stringify({ cwPerProfile: privateCw }));
+  values.set("havoc.settings.shared", JSON.stringify({ cwPerProfile: privateCw }));
 }
 
 function serverSource(provider: string, query: string): PlayerSrc {
@@ -159,7 +159,7 @@ for (const [provider, query] of [
 }
 
 test("read boundaries scrub legacy shared and private actual slots without changing progress or ownership", () => {
-  for (const legacyKey of ["harbor.playback-history.v1", storageKey]) {
+  for (const legacyKey of ["havoc.playback-history.v1", storageKey]) {
     configure(true);
     const src = serverSource("legacy", "access_token");
     const at = Date.now() - 1000;

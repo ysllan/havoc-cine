@@ -12,7 +12,7 @@ export default {
   "games.cleanup.uncertainNote":
     "HAVOC CINE nie potwierdził wyniku. Przed kontynuowaniem sprawdź pierwotny folder i kosz.",
   "games.cleanup.recoveryNote":
-    "Niektóre części mogą być w folderze tymczasowym Harbor. Kontynuuj porządkowanie lub przywróć je bez zastępowania istniejących plików.",
+    "Niektóre części mogą być w folderze tymczasowym Havoc Cine. Kontynuuj porządkowanie lub przywróć je bez zastępowania istniejących plików.",
   "games.cleanup.working": "Sprawdzanie plików archiwum",
   "games.cleanup.restore": "Przywróć zachowane pliki",
   "games.cleanup.resume": "Kontynuuj porządkowanie",
@@ -119,7 +119,7 @@ export default {
   "games.archive.openFolder": "Pokaż folder",
   "games.archive.localLibrary": "Gry lokalne",
   "games.archive.archive_profile":
-    "Nie udało się rozpoznać tego profilu Harbor. Otwórz ponownie Gry i spróbuj jeszcze raz.",
+    "Nie udało się rozpoznać tego profilu Havoc Cine. Otwórz ponownie Gry i spróbuj jeszcze raz.",
   "games.archive.archive_busy": "Trwa inna operacja na archiwum. Najpierw ją zakończ lub anuluj.",
   "games.archive.archive_canceled":
     "Rozpakowywanie anulowane. Oryginalne archiwum nadal jest dostępne.",
@@ -127,7 +127,7 @@ export default {
     "Nie udało się odczytać archiwum. Sprawdź, czy plik jest nadal dostępny, i spróbuj ponownie.",
   "games.archive.archive_links":
     "To archiwum zawiera dowiązania lub pliki specjalne. Skorzystaj z instrukcji instalacji projektu.",
-  "games.archive.archive_limit": "To archiwum przekracza obecne limity rozpakowywania Harbor.",
+  "games.archive.archive_limit": "To archiwum przekracza obecne limity rozpakowywania Havoc Cine.",
   "games.archive.archive_changed":
     "Archiwum zmieniło się po sprawdzeniu. Sprawdź je ponownie przed rozpakowaniem.",
   "games.archive.archive_path":
@@ -155,7 +155,7 @@ export default {
   "games.archive.space.checking": "Sprawdzanie miejsca docelowego…",
   "games.archive.space.free": "Dostępne: {size}",
   "games.archive.space.required": "Do rozpakowania: {size}",
-  "games.archive.space.reserved": "Zarezerwowane przez inne operacje Harbor: {size}",
+  "games.archive.space.reserved": "Zarezerwowane przez inne operacje Havoc Cine: {size}",
   "games.archive.space.after": "Dostępne po rozpakowaniu: {size}",
   "games.archive.space.shortfall": "Brakuje {size} miejsca",
   "games.archive.space.unknown":
@@ -194,7 +194,7 @@ export default {
   "games.archive.continueSetup": "Przygotuj grę",
   "games.archive.dismissRecord": "Usuń wpis · zachowaj pliki",
   "games.archive.archive_multipart":
-    "Ten format podzielonego archiwum nie jest jeszcze obsługiwany. Rozpakuj je programem do archiwów, a następnie otwórz rozpakowany folder w Harbor.",
+    "Ten format podzielonego archiwum nie jest jeszcze obsługiwany. Rozpakuj je programem do archiwów, a następnie otwórz rozpakowany folder w Havoc Cine.",
   "games.archive.partsCount": "Części archiwum: {count}",
   "games.archive.partsNote":
     "Zachowaj wszystkie części w jednym folderze. HAVOC CINE rozpakuje je razem.",

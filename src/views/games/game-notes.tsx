@@ -290,7 +290,7 @@ export function GameNotes({
       const data = unreadable
         ? (localStorage.getItem(key) ?? "")
         : JSON.stringify({ version: 1, revision: 0, notes }, null, 2);
-      await saveTextFileWithPath("Harbor game notes.json", data, ["json"], "Harbor", {
+      await saveTextFileWithPath("Havoc Cine game notes.json", data, ["json"], "Havoc Cine", {
         nativeFailure: "throw",
       });
     } catch {

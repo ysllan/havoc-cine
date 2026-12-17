@@ -24,7 +24,7 @@ pub struct PreparedCacheAudio {
 }
 
 fn cache_dump_path(input: &str) -> Result<PathBuf, String> {
-    let allowed_dir = std::fs::canonicalize(std::env::temp_dir().join("harbor-subs").join("live"))
+    let allowed_dir = std::fs::canonicalize(std::env::temp_dir().join("havoc-subs").join("live"))
         .map_err(|_| "cache-audio-temp-dir-unavailable")?;
     let source = std::fs::canonicalize(input).map_err(|_| "cache-audio-dump-missing")?;
     if source.parent() != Some(allowed_dir.as_path())
@@ -41,7 +41,7 @@ fn cache_dump_path(input: &str) -> Result<PathBuf, String> {
 
 /// Normalize the *selected* stream to PCM, avoiding the muxer's broken video
 /// packets and giving the matcher a clean, zero-based audio timeline.
-/// The input must be Harbor's temporary cache dump, never an arbitrary path.
+/// The input must be Havoc Cine's temporary cache dump, never an arbitrary path.
 #[tauri::command]
 pub async fn subsync_prepare_cache_audio(
     input: String,

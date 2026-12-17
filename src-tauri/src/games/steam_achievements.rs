@@ -10,8 +10,8 @@ use std::{
     time::{Duration, Instant},
 };
 
-const ARG: &str = "--harbor-steam-achievements-v1";
-const PREFIX: &str = "HARBOR_STEAM_ACHIEVEMENTS_V1:";
+const ARG: &str = "--havoc-steam-achievements-v1";
+const PREFIX: &str = "HAVOC_STEAM_ACHIEVEMENTS_V1:";
 const OUTPUT_LIMIT: u64 = 16 * 1024 * 1024;
 const INPUT_LIMIT: u64 = 4 * 1024 * 1024;
 const PLAN_LIFETIME: Duration = Duration::from_secs(300);
@@ -103,7 +103,7 @@ pub fn apply(profile: String, token: String, choices: Vec<Change>) -> Result<App
     }
 }
 
-/// The installed Steam client can crash or stall independently of Harbor's UI process.
+/// The installed Steam client can crash or stall independently of Havoc Cine's UI process.
 fn supervise(request: Request) -> Result<Response> {
     if !cfg!(all(target_os = "windows", target_arch = "x86_64")) {
         return Err("achievement_unsupported_platform");

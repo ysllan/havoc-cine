@@ -1,4 +1,4 @@
-export type BridgeKind = "direct" | "directFail" | "harborFetch" | "pluginHttp";
+export type BridgeKind = "direct" | "directFail" | "havocFetch" | "pluginHttp";
 export type BridgeOutcome = "ok" | "error" | "timeout" | "abort";
 
 export type BridgeRow = {
@@ -27,7 +27,7 @@ const buckets = new Map<string, Bucket>();
 
 declare global {
   interface Window {
-    __harborBridges?: () => BridgeRow[];
+    __havocBridges?: () => BridgeRow[];
   }
 }
 
@@ -120,5 +120,5 @@ export function formatBridgeSection(rows: BridgeRow[]): string[] {
 }
 
 if (typeof window !== "undefined") {
-  window.__harborBridges = bridgeRows;
+  window.__havocBridges = bridgeRows;
 }

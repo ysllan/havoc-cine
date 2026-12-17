@@ -39,7 +39,7 @@ pub(crate) fn configured_library() -> Option<PathBuf> {
     if unsafe { libmpv2_sys::mpv_client_api_version() } < ((2 << 16) | 7) {
         return None;
     }
-    if let Some(path) = std::env::var_os("HARBOR_LINUX_EMBEDDED_HDR_LIBRARY") {
+    if let Some(path) = std::env::var_os("HAVOC_LINUX_EMBEDDED_HDR_LIBRARY") {
         let path = PathBuf::from(path);
         return (path.is_absolute() && path.is_file()).then_some(path);
     }
@@ -48,18 +48,18 @@ pub(crate) fn configured_library() -> Option<PathBuf> {
     let exe = std::env::current_exe().ok()?;
     let dir = exe.parent()?;
     [
-        dir.join("../lib/harbor-hdr/libharbor-linux-hdr.so"),
-        dir.join("harbor-hdr/libharbor-linux-hdr.so"),
+        dir.join("../lib/havoc-hdr/libhavoc-linux-hdr.so"),
+        dir.join("havoc-hdr/libhavoc-linux-hdr.so"),
         // Some AppImage packers relocate the executable inside the image.
-        dir.join("../../usr/lib/harbor-hdr/libharbor-linux-hdr.so"),
+        dir.join("../../usr/lib/havoc-hdr/libhavoc-linux-hdr.so"),
         // Sharun places the real executable in AppDir/shared/bin.
-        dir.join("../../lib/harbor-hdr/libharbor-linux-hdr.so"),
+        dir.join("../../lib/havoc-hdr/libhavoc-linux-hdr.so"),
     ]
     .into_iter()
     .find(|path| path.is_file())
 }
 
-/// Headless packaging smoke check. Use the exact library resolution of Harbor,
+/// Headless packaging smoke check. Use the exact library resolution of Havoc Cine,
 /// not an independent test executable that could load a different libmpv.
 pub(crate) fn verify_packaged_runtime() -> Result<String, String> {
     let path = configured_library().ok_or("compatible packaged HDR library not found")?;
@@ -69,21 +69,21 @@ pub(crate) fn verify_packaged_runtime() -> Result<String, String> {
         if library.is_null() {
             return Err("could not load packaged HDR library".into());
         }
-        let abi = libc::dlsym(library, c"harbor_hdr_abi".as_ptr());
+        let abi = libc::dlsym(library, c"havoc_hdr_abi".as_ptr());
         let version = libc::dlsym(library, c"mpv_client_api_version".as_ptr());
         let ok = !abi.is_null()
             && version == libmpv2_sys::mpv_client_api_version as *const () as *mut c_void
             && std::mem::transmute::<_, Abi>(abi)() == 1
-            && !libc::dlsym(library, c"harbor_hdr_supported".as_ptr()).is_null()
-            && !libc::dlsym(library, c"harbor_hdr_attach".as_ptr()).is_null()
-            && !libc::dlsym(library, c"harbor_hdr_detach".as_ptr()).is_null();
+            && !libc::dlsym(library, c"havoc_hdr_supported".as_ptr()).is_null()
+            && !libc::dlsym(library, c"havoc_hdr_attach".as_ptr()).is_null()
+            && !libc::dlsym(library, c"havoc_hdr_detach".as_ptr()).is_null();
         libc::dlclose(library);
         if !ok {
             return Err("packaged HDR renderer ABI/libmpv mismatch".into());
         }
         let version = libmpv2_sys::mpv_client_api_version();
         Ok(format!(
-            "Harbor native HDR ABI 1 / libmpv API {}.{} ({})",
+            "Havoc Cine native HDR ABI 1 / libmpv API {}.{} ({})",
             version >> 16,
             version & 65535,
             path.display()
@@ -112,8 +112,8 @@ pub(crate) async fn available(app: &tauri::AppHandle) -> bool {
                     if library.is_null() {
                         return None;
                     }
-                    let abi = libc::dlsym(library, c"harbor_hdr_abi".as_ptr());
-                    let supported = libc::dlsym(library, c"harbor_hdr_supported".as_ptr());
+                    let abi = libc::dlsym(library, c"havoc_hdr_abi".as_ptr());
+                    let supported = libc::dlsym(library, c"havoc_hdr_supported".as_ptr());
                     let version = libc::dlsym(library, c"mpv_client_api_version".as_ptr());
                     let ok = !abi.is_null()
                         && !supported.is_null()
@@ -172,7 +172,7 @@ pub(crate) fn install(
         return Err("native HDR renderer already attached".into());
     }
     if !path.is_absolute() {
-        return Err("HARBOR_LINUX_EMBEDDED_HDR_LIBRARY must be an absolute path".into());
+        return Err("HAVOC_LINUX_EMBEDDED_HDR_LIBRARY must be an absolute path".into());
     }
     let web = vbox
         .children()
@@ -186,11 +186,11 @@ pub(crate) fn install(
             return Err("could not load optional native HDR library".into());
         }
         let result = (|| {
-            let abi = libc::dlsym(library, c"harbor_hdr_abi".as_ptr());
-            let attach = libc::dlsym(library, c"harbor_hdr_attach".as_ptr());
-            let detach = libc::dlsym(library, c"harbor_hdr_detach".as_ptr());
+            let abi = libc::dlsym(library, c"havoc_hdr_abi".as_ptr());
+            let attach = libc::dlsym(library, c"havoc_hdr_attach".as_ptr());
+            let detach = libc::dlsym(library, c"havoc_hdr_detach".as_ptr());
             let version = libc::dlsym(library, c"mpv_client_api_version".as_ptr());
-            // Both renderer and Harbor must call the same loaded libmpv.
+            // Both renderer and Havoc Cine must call the same loaded libmpv.
             if abi.is_null()
                 || attach.is_null()
                 || detach.is_null()
@@ -237,7 +237,7 @@ pub(super) fn uninstall() -> Result<(), String> {
         if let Some(native) = slot.as_ref() {
             unsafe {
                 if (native.detach)(native.token) == 0 {
-                    return Err("native HDR EGL context lost; restart Harbor before starting another player".into());
+                    return Err("native HDR EGL context lost; restart Havoc Cine before starting another player".into());
                 }
             }
         }

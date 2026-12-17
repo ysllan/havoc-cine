@@ -107,7 +107,7 @@ pub async fn asr_model_download(app: tauri::AppHandle) -> Result<String, String>
 
         let result: Result<(), String> = async {
             let client = reqwest::Client::builder()
-                .user_agent("Harbor")
+                .user_agent("Havoc Cine")
                 .connect_timeout(Duration::from_secs(15))
                 .timeout(Duration::from_secs(180))
                 .build()

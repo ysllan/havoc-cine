@@ -26,9 +26,9 @@ test("PDF view state is owned by the book details session, not the keyed chapter
   const reader = read("../src/views/ebook/ebook-reader.tsx");
   assert.match(
     reader,
-    /<HarborReader[\s\S]*?pdfView=\{pdfView\}[\s\S]*?onPdfViewChange=\{onPdfViewChange\}/,
+    /<HavocReader[\s\S]*?pdfView=\{pdfView\}[\s\S]*?onPdfViewChange=\{onPdfViewChange\}/,
   );
-  const page = read("../src/views/ebook/harbor-reader.tsx");
+  const page = read("../src/views/ebook/havoc-reader.tsx");
   assert.match(page, /const \{ fit, zoom \} = view/);
   assert.match(
     page,

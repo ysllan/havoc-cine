@@ -139,7 +139,7 @@ export function GroupsPanel({ isOwner, handle }: { isOwner: boolean; handle: str
           </button>
         </div>
       ) : (
-        <div className="harbor-scroll flex max-h-[380px] flex-col gap-0.5 overflow-y-auto pe-0.5">
+        <div className="havoc-scroll flex max-h-[380px] flex-col gap-0.5 overflow-y-auto pe-0.5">
           {groups.map((g) => (
             <GroupCard key={g.id} group={g} onOpen={openGroup} />
           ))}

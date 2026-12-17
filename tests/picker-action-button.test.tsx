@@ -13,7 +13,7 @@ const TB = { slug: "tb", name: "TorBox", queueCache: () => undefined };
 const debrids = (...list: unknown[]) => list as CardProps["debrids"];
 
 let show: () => void;
-/** Draws its content later: Harbor's settings do desktop work when they start inside the app. */
+/** Draws its content later: Havoc Cine's settings do desktop work when they start inside the app. */
 function Later({ children }: { children: React.ReactNode }) {
   const [on, setOn] = React.useState(false);
   show = () => setOn(true);
@@ -60,7 +60,7 @@ const torrent = (partial: Partial<ScoredStream> = {}) => source("A.Film.2020.108
 const link = (partial: Partial<ScoredStream> = {}) =>
   torrent({ infoHash: undefined, url: "https://example.test/a.mkv", ...partial });
 
-test("a page outside Harbor opens in the browser", async () => {
+test("a page outside Havoc Cine opens in the browser", async () => {
   const outside = torrent({ infoHash: undefined, externalUrl: "https://example.test/watch" });
   assert.deepEqual(await mainButton(outside, { debrids: debrids(TB) }), {
     text: "Open in browser",

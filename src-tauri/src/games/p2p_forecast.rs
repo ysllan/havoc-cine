@@ -129,7 +129,7 @@ impl Torrents {
                         continue;
                     }
                     probes += 1;
-                    // Validate ancestors and Harbor's destination marker before
+                    // Validate ancestors and Havoc Cine's destination marker before
                     // inspecting allocation; never follow a replaced directory.
                     match files::verify_destination(record, std::slice::from_ref(file)).and_then(
                         |_| {

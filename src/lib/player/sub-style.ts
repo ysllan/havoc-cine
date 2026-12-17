@@ -237,10 +237,10 @@ function sameItems(a: string[] | null, b: string[]): boolean {
   return a != null && a.length === b.length && a.every((item, i) => item === b[i]);
 }
 
-// Harbor only touches mpv's style overrides while "Change font only" is on. It reads the list mpv
+// Havoc Cine only touches mpv's style overrides while "Change font only" is on. It reads the list mpv
 // has, adds the font to it, and puts that exact list back when the mode is left.
 let ownStyleOverrides: string[] | null = null;
-let harborStyleOverrides: string[] | null = null;
+let havocStyleOverrides: string[] | null = null;
 let styleOverridesQueue: Promise<void> = Promise.resolve();
 
 function setStyleOverrides(items: string[]): Promise<boolean> {
@@ -254,23 +254,23 @@ function applyFontOnlyOverrides(fontOnly: boolean, font: string): Promise<void> 
   // Each change reads mpv's list first, so the steps must not overlap.
   styleOverridesQueue = styleOverridesQueue
     .then(async () => {
-      if (!fontOnly && !harborStyleOverrides) return;
+      if (!fontOnly && !havocStyleOverrides) return;
       const current = await invoke<string[]>("mpv_get_property_list", {
         name: STYLE_OVERRIDES,
       }).catch(() => null);
       if (!current) return;
       // Any other list means a new mpv started from the user's own options, so there is nothing
-      // of Harbor's to undo and the new list is the one to keep.
-      const harborsList = sameItems(harborStyleOverrides, current);
+      // of Havoc Cine's to undo and the new list is the one to keep.
+      const havocsList = sameItems(havocStyleOverrides, current);
       if (!fontOnly) {
-        if (harborsList && ownStyleOverrides) await setStyleOverrides(ownStyleOverrides);
+        if (havocsList && ownStyleOverrides) await setStyleOverrides(ownStyleOverrides);
         ownStyleOverrides = null;
-        harborStyleOverrides = null;
+        havocStyleOverrides = null;
         return;
       }
-      if (!harborsList) ownStyleOverrides = current;
+      if (!havocsList) ownStyleOverrides = current;
       const next = [...(ownStyleOverrides ?? []).filter(Boolean), `FontName=${font}`];
-      harborStyleOverrides = (await setStyleOverrides(next)) ? next : null;
+      havocStyleOverrides = (await setStyleOverrides(next)) ? next : null;
     })
     .catch(() => {});
   return styleOverridesQueue;
@@ -282,7 +282,7 @@ const DEFAULT_CONTEXT: SubRenderContext = {
 };
 
 /** mpv exposes some subtitle properties under legacy alias names. Pinning any
- * alias must stop Harbor writing the rest, or the alias write overwrites it. */
+ * alias must stop Havoc Cine writing the rest, or the alias write overwrites it. */
 const SUB_PROPERTY_ALIASES: Record<string, string> = {
   "sub-outline-color": "sub-border-color",
   "sub-outline-size": "sub-border-size",
@@ -294,7 +294,7 @@ function canonicalSubProperty(name: string): string {
 }
 
 /**
- * The subtitle properties Harbor owns. Keys set explicitly in Advanced
+ * The subtitle properties Havoc Cine owns. Keys set explicitly in Advanced
  * (mpv.conf) are left out so they keep the value mpv_start applied.
  */
 export function subStyleProperties(

@@ -1,6 +1,6 @@
 import { getSecret, setSecret } from "../secret-store";
 
-const KEY = "harbor.sports.api-sports.v1";
+const KEY = "havoc.sports.api-sports.v1";
 let revision = 0;
 const listeners = new Set<() => void>();
 export const sportsApiRevision = () => revision;
@@ -11,7 +11,7 @@ export function subscribeSportsApiCredentials(listener: () => void) {
   };
 }
 
-/** Uses Harbor's device-local credential store; never include this in metadata URLs. */
+/** Uses Havoc Cine's device-local credential store; never include this in metadata URLs. */
 export function readSportsApiKey(): string {
   return getSecret(KEY)?.trim() ?? "";
 }

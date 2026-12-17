@@ -12,6 +12,6 @@ export function useSelfAvatar(): { handle: string | null; avatar: string | undef
     handle: author?.handle ?? null,
     avatar:
       activeProfile?.avatar ??
-      (isNuvio ? undefined : (settings.harborAvatar ?? author?.avatar ?? undefined)),
+      (isNuvio ? undefined : (settings.havocAvatar ?? author?.avatar ?? undefined)),
   };
 }

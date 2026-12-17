@@ -88,7 +88,7 @@ export function PokemonDetectedSaves({
               onClick={() => open(item.path)}
               title={item.path}
             >
-              {item.origin === "harbor" ? <Save size={24} /> : <FolderOpen size={24} />}
+              {item.origin === "havoc" ? <Save size={24} /> : <FolderOpen size={24} />}
               <span>
                 <strong>{item.romName}</strong>
                 <small>

@@ -2,7 +2,7 @@ use std::path::PathBuf;
 
 use serde::Serialize;
 
-const MARKER: &str = "harbor-install.json";
+const MARKER: &str = "havoc-install.json";
 
 #[derive(Clone, Serialize)]
 #[serde(rename_all = "camelCase")]

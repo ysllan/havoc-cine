@@ -13,7 +13,7 @@ export function startIdleAway(): () => void {
       autoAway = true;
       setStatus("away");
       try {
-        localStorage.setItem("harbor.presence.status", "online");
+        localStorage.setItem("havoc.presence.status", "online");
       } catch {
         void 0;
       }

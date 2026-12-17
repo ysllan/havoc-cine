@@ -35,10 +35,10 @@ function load(path, mocks) {
 }
 
 const pluginMocks = {
-  PLUGIN_ADDON_PREFIX: "harbor-plugin://",
-  isPluginAddon: (addon) => addon.transportUrl.startsWith("harbor-plugin://"),
+  PLUGIN_ADDON_PREFIX: "havoc-plugin://",
+  isPluginAddon: (addon) => addon.transportUrl.startsWith("havoc-plugin://"),
   pluginIdFromCatalogueBase: (base) =>
-    base.startsWith("harbor-plugin://") ? base.slice(16) : undefined,
+    base.startsWith("havoc-plugin://") ? base.slice(16) : undefined,
   pluginAddonById: () => undefined,
   pluginsForAddon: () => [],
 };
@@ -113,7 +113,7 @@ function transport(empty = false) {
     },
     "./identity": { streamKey },
     "@/lib/debug": { dlog() {}, dwarn() {} },
-    "@/lib/fetch-fallback-policy": { isHarborFetchPolicyError: () => false },
+    "@/lib/fetch-fallback-policy": { isHavocFetchPolicyError: () => false },
     "@/lib/local-network": { isLocalNetworkUrl: () => false },
     "./addon-detect": {
       detectAddonFamily: () => "other",
@@ -296,7 +296,7 @@ test("forced native addon IDs and pinned plugins retain their lookup contract", 
     ["native:page"],
   );
   const h = transport();
-  const plugin = { ...addon(), transportUrl: "harbor-plugin://fixture" };
+  const plugin = { ...addon(), transportUrl: "havoc-plugin://fixture" };
   assert.equal(
     h.api.pluginQueryId(plugin, req, "capstan:fixture:page:1:1"),
     "capstan:fixture:page:1:1",

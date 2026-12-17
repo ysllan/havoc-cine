@@ -20,7 +20,7 @@ const SUBCLASS_ID: usize = 0x4842_5442;
 const WM_SYNC: u32 = WM_APP + 0x42;
 const WM_ART: u32 = WM_APP + 0x43;
 const NEVER_APPLIED: u32 = u32::MAX;
-pub const EVENT: &str = "harbor://taskbar-button";
+pub const EVENT: &str = "havoc://taskbar-button";
 
 const ID_FAV: u32 = 1;
 const ID_BACK: u32 = 2;
@@ -241,7 +241,7 @@ pub fn init(app: &AppHandle) {
                     apply();
                 }
             }
-            Err(error) => eprintln!("[harbor::taskbar] taskbar list unavailable: {error}"),
+            Err(error) => eprintln!("[havoc::taskbar] taskbar list unavailable: {error}"),
         }
     }
 }
@@ -368,7 +368,7 @@ fn icon_sizes() -> (u32, u32) {
 }
 
 pub fn set_artwork(url: Option<String>, app_icon: bool) {
-    // A null WM_SETICON erases Harbor's window icon. The frontend restores the
+    // A null WM_SETICON erases Havoc Cine's window icon. The frontend restores the
     // configured icon through set_app_icon instead when artwork is disabled.
     // Increment even when clearing, so an older download cannot restore stale art.
     let request = ART_REQUEST.fetch_add(1, Ordering::SeqCst).wrapping_add(1);

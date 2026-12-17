@@ -1,7 +1,7 @@
 export default {
   "Search shortcuts": "Atajos de búsqueda",
   "Steam search shortcut": "Atajo de búsqueda en Steam",
-  "Type “st ” or “st:” to search the Steam store. Turn off to use normal Harbor search for these queries.":
+  "Type “st ” or “st:” to search the Steam store. Turn off to use normal Havoc Cine search for these queries.":
     "Escribe «st » o «st:» para buscar en la tienda de Steam. Desactívalo para usar la búsqueda normal de HAVOC CINE con estas consultas.",
   "games.storeSearch.title": "Tienda de Steam",
   "games.storeSearch.hint": "Usa «st » en la búsqueda de HAVOC CINE para buscar directamente en Steam.",

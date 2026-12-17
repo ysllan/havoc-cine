@@ -1,5 +1,5 @@
 import { Check, Plus } from "lucide-react";
-import { ShowcaseIcon } from "@/components/icons/harbor-glyphs";
+import { ShowcaseIcon } from "@/components/icons/havoc-glyphs";
 import { useState, type RefObject } from "react";
 import {
   createListWithItem,

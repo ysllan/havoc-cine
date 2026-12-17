@@ -40,7 +40,7 @@ fn rules() -> &'static ScrubRules {
         )
         .unwrap(),
         storage_key: Regex::new(
-            r#"(?i)(harbor\.(?:theme-session|session\.token|auth(?:\.[A-Za-z0-9_.-]+)?))("?\s*[:=]\s*"?)([^"'\s,;&}\)]+)"#,
+            r#"(?i)(havoc\.(?:theme-session|session\.token|auth(?:\.[A-Za-z0-9_.-]+)?))("?\s*[:=]\s*"?)([^"'\s,;&}\)]+)"#,
         )
         .unwrap(),
         key_value: Regex::new(
@@ -240,7 +240,7 @@ mod tests {
     #[test]
     fn log_worker_replaces_old_raw_logs_and_writes_only_scrubbed_messages() {
         let path = std::env::temp_dir().join(format!(
-            "harbor-log-privacy-{}-{}.log",
+            "havoc-log-privacy-{}-{}.log",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)

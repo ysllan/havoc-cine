@@ -1,4 +1,4 @@
-package harbor.capstan.probe
+package havoc.capstan.probe
 
 import com.lagradost.cloudstream3.SubtitleFile
 import com.lagradost.cloudstream3.utils.ExtractorLink

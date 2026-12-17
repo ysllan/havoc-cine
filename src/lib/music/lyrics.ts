@@ -34,9 +34,9 @@ type LrcRow = {
 const API = "https://lrclib.net/api";
 const CACHE_MAX = 160;
 const CLIENT =
-  "Harbor/" +
+  "Havoc Cine/" +
   (typeof __APP_VERSION__ === "string" ? __APP_VERSION__ : "dev") +
-  " (https://github.com/HarborCommunity/Harbor)";
+  " (https://github.com/Havoc/HavocCine)";
 let rateLimitedUntil = 0;
 const STAMP = /^\s*\[(\d{1,4}):([0-5]?\d)(?:[.:](\d{1,3}))?\]/;
 

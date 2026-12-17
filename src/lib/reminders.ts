@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { setItemWithRecovery } from "@/lib/storage-recovery";
 
-const KEY = "harbor.reminders.v1";
+const KEY = "havoc.reminders.v1";
 
 export type ReminderTone = "chime" | "pulse" | "silent";
 
@@ -90,7 +90,7 @@ export function removeReminder(metaId: string): void {
   emit();
 }
 
-const UNSEEN_KEY = "harbor.reminders.unseen.v1";
+const UNSEEN_KEY = "havoc.reminders.unseen.v1";
 
 function readUnseen(): string[] {
   try {

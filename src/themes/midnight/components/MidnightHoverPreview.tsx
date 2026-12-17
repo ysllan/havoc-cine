@@ -215,7 +215,7 @@ type RowTweak = { el: HTMLElement; transform: string; transition: string; opacit
 
 let rowTweaks: RowTweak[] = [];
 
-/** Puts every tile the preview moved back exactly as Harbor left it. */
+/** Puts every tile the preview moved back exactly as Havoc Cine left it. */
 function restoreRow(): void {
   for (const tweak of rowTweaks) {
     tweak.el.style.transform = tweak.transform;
@@ -230,7 +230,7 @@ function restoreRow(): void {
  *
  * The neighbours made room for the card; putting them back in a single frame while the card is
  * still fading reads as the row tearing itself shut. The inline styles are dropped once they
- * land, so Harbor's own transforms are untouched.
+ * land, so Havoc Cine's own transforms are untouched.
  */
 function releaseRow(): void {
   if (rowTweaks.length === 0) return;
@@ -264,7 +264,7 @@ function tweakRow(el: HTMLElement, next: { transform?: string; opacity?: string 
 
 /** The row tile holding a card: a direct child of the horizontal track. */
 function rowCellOf(card: HTMLElement): HTMLElement | null {
-  const track = card.closest<HTMLElement>(".harbor-row-track");
+  const track = card.closest<HTMLElement>(".havoc-row-track");
   if (!track) return null;
   let node: HTMLElement | null = card;
   while (node && node.parentElement !== track) node = node.parentElement;
@@ -372,7 +372,7 @@ export function MidnightHoverPreview() {
   const t = useT();
   const finePointer = useFinePointer();
   const shape = usePreviewShape();
-  // Harbor's dock magnification animates the same tiles the preview would move aside.
+  // Havoc Cine's dock magnification animates the same tiles the preview would move aside.
   const dockMagnify = settings.posterDockMagnification === true;
 
   const [session, setSession] = useState<Session | null>(null);
@@ -401,7 +401,7 @@ export function MidnightHoverPreview() {
   const closeTimer = useRef<number | null>(null);
   const exitTimer = useRef<number | null>(null);
 
-  // Harbor's "Peek at a title on hover" owns this feature, so the theme reads it as the user's
+  // Havoc Cine's "Peek at a title on hover" owns this feature, so the theme reads it as the user's
   // answer rather than as something to work around: see ../preview-gate.ts.
   const enabled = midnightPreviewEnabled({
     finePointer,
@@ -424,7 +424,7 @@ export function MidnightHoverPreview() {
     const panel = panelRef.current;
     if (!panel) return;
     const reading = hoverRef.current && scrollableSynopsis(panel) !== null;
-    panel.toggleAttribute("data-harbor-context-layer", reading);
+    panel.toggleAttribute("data-havoc-context-layer", reading);
   }, []);
 
   const clearTimers = useCallback(() => {
@@ -442,7 +442,7 @@ export function MidnightHoverPreview() {
     clearTimers();
     hoverRef.current = false;
     // The frame leaves the reading state with the card, so it is back in the board's reach.
-    panelRef.current?.removeAttribute("data-harbor-context-layer");
+    panelRef.current?.removeAttribute("data-havoc-context-layer");
     // The row glides back over the same curve that opened it, so the tiles that made room for
     // the card return home while it settles out instead of snapping shut under it.
     releaseRow();
@@ -873,7 +873,7 @@ export function MidnightHoverPreview() {
   const { data } = session;
   const meta = data.meta;
   const name = language.name || meta.name;
-  // Harbor primes art through a serial queue before publishing it; painting the backdrop
+  // Havoc Cine primes art through a serial queue before publishing it; painting the backdrop
   // straight away (over the plate) shows the artwork at dwell speed instead of later.
   const fallbackSrc = meta.background
     ? rewriteTmdbRung(meta.background)

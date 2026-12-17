@@ -151,10 +151,10 @@ fn malformed_xml_and_bounded_snippets_do_not_make_valid_packages_unusable() {
 struct Fixture(PathBuf);
 impl Fixture {
     fn new() -> Self {
-        let base = std::env::var_os("HARBOR_SIMS_PROOF_ROOT")
+        let base = std::env::var_os("HAVOC_SIMS_PROOF_ROOT")
             .map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir);
-        let p = base.join(format!("harbor-sims-metadata-{}", uuid::Uuid::new_v4()));
+        let p = base.join(format!("havoc-sims-metadata-{}", uuid::Uuid::new_v4()));
         fs::create_dir_all(p.join("Mods")).unwrap();
         fs::create_dir(p.join("saves")).unwrap();
         fs::write(p.join("GameVersion.txt"), "1.120.123.1020").unwrap();
@@ -186,7 +186,7 @@ impl Drop for Fixture {
             .file_name()
             .unwrap()
             .to_string_lossy()
-            .starts_with("harbor-sims-metadata-")
+            .starts_with("havoc-sims-metadata-")
             && files::directory(&self.0).is_ok()
         {
             let _ = fs::remove_dir_all(&self.0);
@@ -273,7 +273,7 @@ fn metadata_reads_loose_enabled_and_disabled_files_without_writing_or_claiming_s
 
 #[test]
 fn actual_core_library_manifest_has_original_creator_name_and_version() {
-    let Some(base) = std::env::var_os("HARBOR_SIMS_LOT51_FIXTURES") else {
+    let Some(base) = std::env::var_os("HAVOC_SIMS_LOT51_FIXTURES") else {
         return;
     };
     let data = fs::read(PathBuf::from(base).join("lot51-core-live.zip")).unwrap();
@@ -340,7 +340,7 @@ fn import_metadata_describes_held_bytes_before_apply_and_update_cancel_keeps_ins
     assert_eq!(group.title, "Chosen title");
     assert!(group.source.is_none());
     let installed =
-        f.0.join(format!("Mods/Harbor-{}/incoming.package", group.id));
+        f.0.join(format!("Mods/Havoc Cine-{}/incoming.package", group.id));
     assert_eq!(fs::read(&installed).unwrap(), original);
     let update = sims_reviews::review(
         "proof".into(),
@@ -382,7 +382,7 @@ fn invalid_optional_metadata_does_not_block_a_supported_package_review_or_apply(
         .state;
     assert_eq!(
         fs::read(f.0.join(format!(
-            "Mods/Harbor-{}/supported.package",
+            "Mods/Havoc Cine-{}/supported.package",
             state.groups[0].id
         )))
         .unwrap(),

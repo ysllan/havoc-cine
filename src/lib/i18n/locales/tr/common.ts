@@ -42,7 +42,7 @@ const common: Record<string, string> = {
   "Controller support": "Kumanda desteği",
   Controllers: "Kumandalar",
   "Controllers / gamepad": "Kumandalar / gamepad",
-  "Controllers Harbor can see right now. Connect one over USB or Bluetooth and it shows up here.":
+  "Controllers Havoc Cine can see right now. Connect one over USB or Bluetooth and it shows up here.":
     "HAVOC CINE'ın şu anda algıladığı kumandalar. USB veya Bluetooth üzerinden bir kumanda bağladığınızda burada görünür.",
   "Copied to clipboard": "Panoya kopyalandı",
   "Copy URL": "URL'yi kopyala",
@@ -91,7 +91,7 @@ const common: Record<string, string> = {
   "Hide titles under posters": "Posterlerin altındaki başlıkları gizle",
   "Home layout": "Ana sayfa düzeni",
   "Hover preview": "Üzerine gelince önizleme",
-  "How far you push the stick before Harbor reacts. Raise it if the focus drifts on its own.":
+  "How far you push the stick before Havoc Cine reacts. Raise it if the focus drifts on its own.":
     "HAVOC CINE'ın tepki vermesi için analog çubuğu ne kadar itmeniz gerektiğini belirler. Odak kendiliğinden kayıyorsa artırın.",
   "How fast a held direction keeps moving the focus.":
     "Bir yön basılı tutulduğunda odağın ne kadar hızlı hareket etmeye devam edeceğini belirler.",
@@ -251,9 +251,9 @@ const common: Record<string, string> = {
   "Use AniList avatar": "AniList avatarını kullan",
   "Use Simkl avatar": "Simkl avatarını kullan",
   "Use Trakt avatar": "Trakt avatarını kullan",
-  "Use a game controller to browse Harbor and control playback. Tune the sticks and see the button map.":
+  "Use a game controller to browse Havoc Cine and control playback. Tune the sticks and see the button map.":
     "HAVOC CINE'da gezinmek ve oynatmayı kontrol etmek için oyun kumandası kullanın. Analog çubukları ayarlayın ve düğme eşlemesini görüntüleyin.",
-  "Use a game controller to browse Harbor and control playback. Works with Xbox, PlayStation, and most USB or Bluetooth gamepads.":
+  "Use a game controller to browse Havoc Cine and control playback. Works with Xbox, PlayStation, and most USB or Bluetooth gamepads.":
     "HAVOC CINE'da gezinmek ve oynatmayı kontrol etmek için oyun kumandası kullanın. Xbox, PlayStation ve çoğu USB veya Bluetooth gamepad ile çalışır.",
   "Use a separate Stremio account": "Ayrı bir Stremio hesabı kullan",
   "Use the primary profile's Stremio library, watchlist, and addons.":
@@ -262,7 +262,7 @@ const common: Record<string, string> = {
   "Volume up or down": "Sesi artır veya azalt",
   "Watch again": "Tekrar izle",
   "Watch on": "Şurada izle",
-  "When on, a connected controller moves focus around Harbor and drives the player. Turn it off to ignore all controllers.":
+  "When on, a connected controller moves focus around Havoc Cine and drives the player. Turn it off to ignore all controllers.":
     "Açıkken bağlı kumanda HAVOC CINE'da odağı hareket ettirir ve oynatıcıyı kontrol eder. Tüm kumandaları yok saymak için kapatın.",
   "Where to watch": "Nerede izlenir",
   "Who's watching?": "Kim izliyor?",
@@ -281,7 +281,7 @@ const common: Record<string, string> = {
   "arabic.row.ramadan": "2026 Ramazan Dizileri",
   "arabic.row.trending": "Popüler Arapça İçerikler",
   "chrome.backToTop": "Başa dön",
-  "chrome.harborHome": "HAVOC CINE ana sayfası",
+  "chrome.havocHome": "HAVOC CINE ana sayfası",
   "chrome.locked": "Kilitli",
   "chrome.lockedRequiresPin": "{label} (kilitli, PIN gerekli)",
   "chrome.lockedShort": "{label} · kilitli",
@@ -337,9 +337,9 @@ const common: Record<string, string> = {
   "profile.signIn": "Stremio'da oturum aç",
   "profile.signOut": "Stremio oturumunu kapat",
   "profile.signedIn": "Stremio oturumu açık",
-  "Signed in to Harbor": "HAVOC CINE oturumu açık",
-  "Signed out of Harbor": "HAVOC CINE'dan çıkış yapıldı",
-  "Sign out of Harbor": "HAVOC CINE'dan çıkış yap",
+  "Signed in to Havoc Cine": "HAVOC CINE oturumu açık",
+  "Signed out of Havoc Cine": "HAVOC CINE'dan çıkış yapıldı",
+  "Sign out of Havoc Cine": "HAVOC CINE'dan çıkış yap",
   "profile.switch": "Profil değiştir",
   "profile.whoWatching": "Kim izliyor?",
   "search.placeholder": "Film, dizi, kişi ara…",

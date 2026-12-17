@@ -27,7 +27,7 @@ def probe(command, output: Path, seconds: float, env: dict) -> None:
             except subprocess.TimeoutExpired:
                 print(f"[macos-startup] process survived {seconds:g}s; UI and playback are not tested")
             else:
-                raise RuntimeError(f"Harbor exited during startup (status {status}); see {output / 'stderr.log'}")
+                raise RuntimeError(f"Havoc Cine exited during startup (status {status}); see {output / 'stderr.log'}")
         finally:
             if os.name != "nt":
                 try:
@@ -47,7 +47,7 @@ def probe(command, output: Path, seconds: float, env: dict) -> None:
 
 
 def cleanup_profile(path: Path) -> None:
-    # WebKit helpers can still be writing caches after Harbor's process exits.
+    # WebKit helpers can still be writing caches after Havoc Cine's process exits.
     # Retry the resulting ENOTEMPTY/EBUSY race, but don't turn a successful
     # startup check into a failed build just because an ephemeral cache remains.
     for attempt in range(8):
@@ -77,7 +77,7 @@ def main() -> int:
         parser.error("The packaged app startup check requires macOS")
     if not 1 <= args.seconds <= 120:
         parser.error("--seconds must be between 1 and 120")
-    binary = args.app.resolve() / "Contents/MacOS/harbor"
+    binary = args.app.resolve() / "Contents/MacOS/havoc"
     if not binary.is_file():
         parser.error(f"Missing executable: {binary}")
     output = args.output.resolve()

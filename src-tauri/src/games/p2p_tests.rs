@@ -3,7 +3,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 
 fn root() -> PathBuf {
     let root = PathBuf::from(
-        std::env::var("HARBOR_GAME_TEST_ROOT").expect("Set fixture root on data drive"),
+        std::env::var("HAVOC_GAME_TEST_ROOT").expect("Set fixture root on data drive"),
     )
     .join(format!("p2p-{}", uuid::Uuid::new_v4()));
     fs::create_dir_all(&root).unwrap();
@@ -41,7 +41,7 @@ fn rejects_unsafe_metadata_before_any_output() {
         "con.txt",
         "NUL",
         "trailing.",
-        ".harbor-torrent",
+        ".havoc-torrent",
         "a:b",
         "bad\0name",
     ] {
@@ -289,7 +289,7 @@ async fn changed_metadata_and_destination_fail_without_replacing_files() {
     )
     .unwrap();
     fs::write(
-        Path::new(&record.destination).join(".harbor-torrent"),
+        Path::new(&record.destination).join(".havoc-torrent"),
         "changed",
     )
     .unwrap();

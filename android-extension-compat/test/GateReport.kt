@@ -1,6 +1,6 @@
-package harbor.capstan.test
+package havoc.capstan.test
 
-import com.harbor.capstan.LoadStage
+import com.havoc.capstan.LoadStage
 import java.time.LocalDate
 
 object GateReport {

@@ -5,7 +5,7 @@ export type PokemonDetectedSave = {
   path: string;
   name: string;
   romName: string;
-  origin: "harbor" | "adjacent";
+  origin: "havoc" | "adjacent";
   modified: number;
 };
 export type PokemonEntity = {
@@ -105,7 +105,7 @@ export type PokemonBankResponse = Omit<
 let workspace: string | undefined;
 function workspaceId() {
   if (workspace) return workspace;
-  const key = "harbor.pokemon.workspace";
+  const key = "havoc.pokemon.workspace";
   try {
     workspace = sessionStorage.getItem(key) || crypto.randomUUID();
     sessionStorage.setItem(key, workspace);

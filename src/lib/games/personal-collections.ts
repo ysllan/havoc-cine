@@ -39,7 +39,7 @@ export const emptyPersonalCollections = (): PersonalGameCollections => ({
   games: {},
 });
 export const personalCollectionsKey = (profile: string) =>
-  `harbor.games.collections.v1:${encodeURIComponent(profile)}`;
+  `havoc.games.collections.v1:${encodeURIComponent(profile)}`;
 const MAX_BYTES = 4 * 1024 * 1024,
   MAX_COLLECTIONS = 200,
   MAX_GAMES = 5000;

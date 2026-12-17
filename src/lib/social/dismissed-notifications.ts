@@ -1,6 +1,6 @@
 import { persistCritical } from "@/lib/storage-recovery";
 
-const KEY = "harbor.nc.dismissed.v1";
+const KEY = "havoc.nc.dismissed.v1";
 const CAP = 500;
 
 let set: Set<string> | null = null;

@@ -7,7 +7,7 @@ import {
   type PlaylistEditTarget,
 } from "@/components/music/music-playlist-edit-dialog";
 import {
-  harborPlaylistMenuItems,
+  havocPlaylistMenuItems,
   spotifyPlaylistMenuItems,
 } from "@/components/music/music-playlist-menu-items";
 import { MusicTrackMenu, type MusicTrackMenuItem } from "@/components/music/music-track-menu";
@@ -71,11 +71,11 @@ function PinnedToHome({ ctx, title }: { ctx: MusicBandContext; title: string }) 
     ctx.openLibrary({ view: "playlists", playlistId: entry.id });
   };
 
-  const harborPlaylist = async (id: string) =>
+  const havocPlaylist = async (id: string) =>
     (await listMusicPlaylists()).find((playlist) => playlist.id === id) ?? null;
 
   const playEntry = async (entry: MusicPinnedPlaylist) => {
-    const playlist = await harborPlaylist(entry.id);
+    const playlist = await havocPlaylist(entry.id);
     const first = playlist?.tracks[0];
     if (!playlist || !first) return;
     recordMusicPlaylistPlayback(playlist, playlist.tracks);
@@ -83,7 +83,7 @@ function PinnedToHome({ ctx, title }: { ctx: MusicBandContext; title: string }) 
   };
 
   const exportEntry = async (entry: MusicPinnedPlaylist) => {
-    const playlist = await harborPlaylist(entry.id);
+    const playlist = await havocPlaylist(entry.id);
     if (!playlist?.tracks.length) return;
     const path = await save({
       defaultPath: playlistFilename(playlist.name),
@@ -118,7 +118,7 @@ function PinnedToHome({ ctx, title }: { ctx: MusicBandContext; title: string }) 
       setEditTarget({ id: found.id, name: found.name, artwork: found.artwork, spotify: true });
       return;
     }
-    const playlist = await harborPlaylist(entry.id);
+    const playlist = await havocPlaylist(entry.id);
     setEditTarget({
       id: entry.id,
       name: playlist?.name ?? entry.name,
@@ -156,7 +156,7 @@ function PinnedToHome({ ctx, title }: { ctx: MusicBandContext; title: string }) 
           onOpenInSpotify: () =>
             openUrl(`https://open.spotify.com/playlist/${target.entry.id.split(":").pop()}`),
         })
-      : harborPlaylistMenuItems({
+      : havocPlaylistMenuItems({
           t,
           name: target.entry.name,
           pinned: pinnedHere,

@@ -1,4 +1,4 @@
-package com.harbor.capstan
+package com.havoc.capstan
 
 import com.lagradost.cloudstream3.MainActivity
 import com.lagradost.cloudstream3.plugins.BasePlugin
@@ -6,8 +6,8 @@ import com.lagradost.cloudstream3.plugins.CloudstreamPlugin
 import com.lagradost.cloudstream3.plugins.Plugin
 import com.lagradost.cloudstream3.plugins.PluginManager
 import com.lagradost.cloudstream3.utils.registerExtractor
-import harbor.compat.host.AndroidKeyStoreProvider
-import harbor.compat.host.PlatformHost
+import havoc.compat.host.AndroidKeyStoreProvider
+import havoc.compat.host.PlatformHost
 import kotlinx.coroutines.CoroutineName
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

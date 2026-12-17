@@ -3,12 +3,12 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import ts from "typescript";
 
-const MARKER = "harbor.trakt.legacy-migrated.v1";
+const MARKER = "havoc.trakt.legacy-migrated.v1";
 
 function fixture(opts: { primary?: boolean; blob?: Record<string, unknown> } = {}) {
   const secrets = new Map<string, string>();
   const storage = new Map<string, string>();
-  if (opts.blob) storage.set("harbor.settings", JSON.stringify(opts.blob));
+  if (opts.blob) storage.set("havoc.settings", JSON.stringify(opts.blob));
   const profile = { primary: opts.primary ?? true };
   const localStorage = {
     getItem: (k: string) => storage.get(k) ?? null,
@@ -65,7 +65,7 @@ test("the migration marker is set on the first read even when nothing migrates",
   const h = fixture();
   assert.equal(h.api.getSession(), null);
   assert.equal(h.storage.has(MARKER), true);
-  h.storage.set("harbor.settings", JSON.stringify(legacyBlob()));
+  h.storage.set("havoc.settings", JSON.stringify(legacyBlob()));
   h.api.resetForProfile();
   assert.equal(h.api.getSession(), null);
 });

@@ -71,7 +71,7 @@ async function fixture(looks: Look[]) {
   const root = createRoot(document.getElementById("root")!);
   const render = () => React.act(() => root.render(React.createElement(CustomCodeMount)));
   await render();
-  const overlay = () => document.getElementById("harbor-custom-overlay")!;
+  const overlay = () => document.getElementById("havoc-custom-overlay")!;
   return {
     state,
     render,
@@ -84,8 +84,8 @@ async function fixture(looks: Look[]) {
       return render();
     },
     highlighted: () =>
-      [...overlay().querySelectorAll("[data-harbor-nav][data-active]")].map((el) =>
-        el.getAttribute("data-harbor-nav"),
+      [...overlay().querySelectorAll("[data-havoc-nav][data-active]")].map((el) =>
+        el.getAttribute("data-havoc-nav"),
       ),
     async close() {
       await React.act(() => root.unmount());
@@ -95,19 +95,19 @@ async function fixture(looks: Look[]) {
 }
 
 const railHtml =
-  '<nav id="look-rail"><button data-harbor-nav="home">Home</button><button data-harbor-nav="library">Library</button></nav>';
+  '<nav id="look-rail"><button data-havoc-nav="home">Home</button><button data-havoc-nav="library">Library</button></nav>';
 const rail = (): Look => ({ id: "user:rail", css: "", js: "", html: railHtml });
 const dock = (): Look => ({
   id: "user:dock",
   css: "",
   js: "",
-  html: '<nav id="look-dock"><button data-harbor-nav="home">Home</button></nav>',
+  html: '<nav id="look-dock"><button data-havoc-nav="home">Home</button></nav>',
 });
 
 test("a look's own HTML is kept while the shell re-renders", async () => {
   const f = await fixture([rail(), dock()]);
   try {
-    const home = f.overlay().querySelector<HTMLElement>('[data-harbor-nav="home"]')!;
+    const home = f.overlay().querySelector<HTMLElement>('[data-havoc-nav="home"]')!;
     // What a look's script does to its buttons.
     let clicks = 0;
     home.addEventListener("click", () => {
@@ -124,7 +124,7 @@ test("a look's own HTML is kept while the shell re-renders", async () => {
     await f.render();
 
     assert.equal(
-      f.overlay().querySelector('[data-harbor-nav="home"]'),
+      f.overlay().querySelector('[data-havoc-nav="home"]'),
       home,
       "the button must be the same node, not a rebuilt copy",
     );
@@ -206,8 +206,8 @@ test("a look's script finds the mark when it starts", async () => {
   const seen: string[][] = [];
   (globalThis as unknown as { recordHighlighted: () => void }).recordHighlighted = () => {
     seen.push(
-      [...document.querySelectorAll("[data-harbor-nav][data-active]")].map(
-        (el) => el.getAttribute("data-harbor-nav") ?? "",
+      [...document.querySelectorAll("[data-havoc-nav][data-active]")].map(
+        (el) => el.getAttribute("data-havoc-nav") ?? "",
       ),
     );
   };
@@ -242,15 +242,15 @@ test("the overlay is hidden, not rebuilt, while the player is open", async () =>
 // the overlay and remove them again when it ends.
 const listens = (name: string) => `
   document
-    .querySelector('#look-rail [data-harbor-nav="home"]')
+    .querySelector('#look-rail [data-havoc-nav="home"]')
     .addEventListener("click", () => window.heard.push("${name}"));`;
 const movesRail = (version: string) => `
-  const rail = document.querySelector("#harbor-custom-overlay #look-rail");
+  const rail = document.querySelector("#havoc-custom-overlay #look-rail");
   if (rail) document.body.append(rail);
-  window.__harborThemeCleanup = () => rail?.remove(); // ${version}`;
+  window.__havocThemeCleanup = () => rail?.remove(); // ${version}`;
 
 const homeButton = () =>
-  document.querySelector<HTMLElement>('#look-rail [data-harbor-nav="home"]')!;
+  document.querySelector<HTMLElement>('#look-rail [data-havoc-nav="home"]')!;
 const railParents = () =>
   [...document.querySelectorAll("#look-rail")].map((el) => el.parentElement!.tagName);
 
@@ -280,7 +280,7 @@ test("another look starts on new nodes even when its HTML is the same", async ()
 test("another look with the same HTML and the same script has it running on its new nodes", async () => {
   // A copy saved with other colors only.
   const js = `${listens("click")}
-    window.__harborThemeCleanup = () => window.heard.push("cleanup");`;
+    window.__havocThemeCleanup = () => window.heard.push("cleanup");`;
   const f = await fixture([
     { ...rail(), id: "user:first", js },
     { ...rail(), id: "user:copy", css: ":root { --color-accent: #e05; }", js },
@@ -328,7 +328,7 @@ test("another look without a script starts on new nodes too", async () => {
 test("another look that is only a script starts it even when it is the same script", async () => {
   const js = `
     window.heard.push("start");
-    window.__harborThemeCleanup = () => window.heard.push("end");`;
+    window.__havocThemeCleanup = () => window.heard.push("end");`;
   const f = await fixture([
     { id: "user:first", css: "", js, html: "" },
     { id: "user:copy", css: "", js, html: "" },
@@ -391,7 +391,7 @@ test("a change in the library that leaves the look's HTML and script alone leave
   const saved: Look = {
     ...rail(),
     js: `${listens("click")}
-      window.__harborThemeCleanup = () => window.heard.push("cleanup");`,
+      window.__havocThemeCleanup = () => window.heard.push("cleanup");`,
   };
   const looks = [saved];
   const f = await fixture(looks);

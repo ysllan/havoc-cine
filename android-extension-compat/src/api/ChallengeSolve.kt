@@ -1,6 +1,6 @@
 package com.lagradost.nicehttp
 
-import harbor.compat.host.HostLink
+import havoc.compat.host.HostLink
 import okhttp3.Request
 import okhttp3.Response
 

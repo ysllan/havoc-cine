@@ -48,14 +48,14 @@ export function CustomFontTiles({
     <>
       {fonts.map((f) => {
         const active = f.id === activeId;
-        const family = `"harbor-font-${f.id}", sans-serif`;
+        const family = `"havoc-font-${f.id}", sans-serif`;
         return (
           <div
             key={f.id}
             className={`group/font relative flex flex-col ${radius} border ${pad} transition-colors ${
               active ? activeCls : "border-edge-soft bg-elevated hover:border-edge"
             }`}
-            style={{ animation: "harborFontIn 240ms ease both" }}
+            style={{ animation: "havocFontIn 240ms ease both" }}
           >
             <button
               type="button"
@@ -66,7 +66,7 @@ export function CustomFontTiles({
                 className={`${previewSize} font-medium leading-none tracking-tight text-ink`}
                 style={{ fontFamily: family }}
               >
-                Harbor
+                Havoc Cine
               </span>
               {!compact && (
                 <span

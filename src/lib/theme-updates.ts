@@ -1,4 +1,4 @@
-const KEY = "harbor.theme-downloads.v1";
+const KEY = "havoc.theme-downloads.v1";
 
 export type DownloadRec = { storeId: string; version: number; name: string };
 type RecMap = Record<string, DownloadRec>;

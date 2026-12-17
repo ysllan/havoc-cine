@@ -581,7 +581,7 @@ function GridModal({ payload }: { payload: LocalEpisodesPayload }) {
                         label: t("Manage home servers"),
                         restoreFocus: false,
                         run: () => {
-                          sessionStorage.setItem("harbor.settings.streaming.home-servers", "1");
+                          sessionStorage.setItem("havoc.settings.streaming.home-servers", "1");
                           openSettings("streaming");
                         },
                       },

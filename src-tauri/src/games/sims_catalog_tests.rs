@@ -65,7 +65,7 @@ fn source_metadata_is_bounded_and_old_groups_remain_readable() {
 }
 #[test]
 fn observed_creator_page_parses_when_supplied() {
-    let Ok(path) = std::env::var("HARBOR_SIMS_CREATOR_PAGE") else {
+    let Ok(path) = std::env::var("HAVOC_SIMS_CREATOR_PAGE") else {
         return;
     };
     let data = parse(&std::fs::read_to_string(path).unwrap()).unwrap();

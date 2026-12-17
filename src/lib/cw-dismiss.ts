@@ -22,10 +22,10 @@ import {
   type ProviderDismissResult,
 } from "./cw-provider-dismiss";
 
-const SIMKL_KEY = "harbor.cw.dismissed.simkl";
-const DISMISS_KEY = "harbor.cw.dismissed.v1";
-const PRIVATE_PREFIX = "harbor.cw.dismissed.private.v1.";
-const MIGRATION_KEY = "harbor.cw.dismissed.private-migrated.v1";
+const SIMKL_KEY = "havoc.cw.dismissed.simkl";
+const DISMISS_KEY = "havoc.cw.dismissed.v1";
+const PRIVATE_PREFIX = "havoc.cw.dismissed.private.v1.";
+const MIGRATION_KEY = "havoc.cw.dismissed.private-migrated.v1";
 let loadedKey: string | null = null;
 const dismissed = new Map<string, number>();
 const dismissedVid = new Map<string, string>();
@@ -38,7 +38,7 @@ let version = 0;
 function migratePrivateDismissals(): void {
   try {
     if (localStorage.getItem(MIGRATION_KEY)) return;
-    const roster = JSON.parse(localStorage.getItem("harbor.profiles.v1") ?? "null");
+    const roster = JSON.parse(localStorage.getItem("havoc.profiles.v1") ?? "null");
     if (!Array.isArray(roster?.profiles) || !roster.profiles.length) return;
     // The old store applied to every existing profile. Snapshot it once for
     // those profiles, preserving newer private stores (including explicit {}).
@@ -214,7 +214,7 @@ function aheadStamps(key: string, at: number, items: readonly LibraryItem[]): nu
 }
 
 function itemActivity(item: LibraryItem): number {
-  // Harbor's own resume (and external playback imports) write `harbor.resume` with
+  // Havoc Cine's own resume (and external playback imports) write `havoc.resume` with
   // t=Date.now() without touching the Stremio cloud _mtime, so it must join the max
   // instead of being a fallback. Otherwise a same-episode resume after dismiss keeps
   // returning the dismissal-time _mtime and never un-dismisses.
@@ -797,11 +797,11 @@ export function dismissCw(
       const write = deleteWatchProgressFromNuvio(slot, id, undefined, season, episode);
       void dismissNextUpInNuvioCloud(slot, id, season, episode);
       window.dispatchEvent(
-        new CustomEvent("harbor:nuvio-progress-deleted", {
+        new CustomEvent("havoc:nuvio-progress-deleted", {
           detail: { profileIndex: slot, contentId: id },
         }),
       );
-      window.dispatchEvent(new CustomEvent("harbor:continue-watching-updated"));
+      window.dispatchEvent(new CustomEvent("havoc:continue-watching-updated"));
       if (options.acknowledged) {
         if (write && typeof write.then === "function") {
           return write.then(
@@ -921,9 +921,9 @@ if (typeof window !== "undefined") {
     loadDismissed();
     emit();
   };
-  window.addEventListener("harbor:active-profile-changed", refresh);
-  window.addEventListener("harbor:profiles-updated", refresh);
-  window.addEventListener("harbor:nuvio-profile-changed", refresh);
-  window.addEventListener("harbor:nuvio-state-changed", refresh);
-  window.addEventListener("harbor:account-provider-changed", refresh);
+  window.addEventListener("havoc:active-profile-changed", refresh);
+  window.addEventListener("havoc:profiles-updated", refresh);
+  window.addEventListener("havoc:nuvio-profile-changed", refresh);
+  window.addEventListener("havoc:nuvio-state-changed", refresh);
+  window.addEventListener("havoc:account-provider-changed", refresh);
 }

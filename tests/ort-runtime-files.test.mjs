@@ -6,7 +6,7 @@ import test from "node:test";
 import { isOrtRuntimeFile, listOrtRuntimeFiles } from "../scripts/ort-runtime-files.mjs";
 
 test("static ONNX Runtime only requires the dynamic DirectML dependency", () => {
-  const root = mkdtempSync(join(tmpdir(), "harbor-ort-static-"));
+  const root = mkdtempSync(join(tmpdir(), "havoc-ort-static-"));
   try {
     assert.throws(() => listOrtRuntimeFiles(root), /missing DirectML\.dll/);
     writeFileSync(join(root, "onnxruntime.dll"), "dynamic");
@@ -28,7 +28,7 @@ test("static ONNX Runtime only requires the dynamic DirectML dependency", () => 
 });
 
 test("packaging refuses missing or empty DirectML and optional runtime DLLs", () => {
-  const root = mkdtempSync(join(tmpdir(), "harbor-ort-invalid-"));
+  const root = mkdtempSync(join(tmpdir(), "havoc-ort-invalid-"));
   try {
     writeFileSync(join(root, "DirectML.dll"), "");
     assert.throws(() => listOrtRuntimeFiles(root), /empty DirectML\.dll/);

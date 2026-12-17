@@ -17,7 +17,7 @@ export default {
     "احتفظ بملفاتك المثبتة. يتحقق HAVOC CINE من حزمة المطور ويحفظ الإصدار السابق قبل التحديثات أو الإزالة مستقبلًا.",
   "games.wow.manager.keepVersion": "الاحتفاظ بالإصدار المثبت {version}",
   "games.wow.manager.keep": "احتفاظ",
-  "games.wow.manager.importSuccess": "أصبحت هذه الإضافة بإدارة Harbor.",
+  "games.wow.manager.importSuccess": "أصبحت هذه الإضافة بإدارة Havoc Cine.",
 
   "games.wow.manager.browse": "البحث عن إضافات",
   "games.wow.manager.managed": "بإدارة HAVOC CINE",

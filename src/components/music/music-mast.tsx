@@ -295,7 +295,7 @@ export function MusicMast({
         {showingHistory ? (
           <div
             data-music-search-panel
-            className="harbor-float animate-menu-in max-h-[min(560px,60vh)] overflow-y-auto overscroll-contain rounded-md bg-elevated ring-1 ring-edge-soft"
+            className="havoc-float animate-menu-in max-h-[min(560px,60vh)] overflow-y-auto overscroll-contain rounded-md bg-elevated ring-1 ring-edge-soft"
           >
             <MusicSearchHistory entries={history} activeIndex={activeIndex} onPick={recall} />
           </div>
@@ -322,7 +322,7 @@ export function MusicMast({
       <AnchoredMenu anchorRef={chipRef} open={menuOpen} onClose={closeMenu} width={224}>
         <div
           ref={menuRef}
-          className="harbor-float animate-menu-in overflow-hidden rounded-md bg-elevated p-1 ring-1 ring-edge-soft"
+          className="havoc-float animate-menu-in overflow-hidden rounded-md bg-elevated p-1 ring-1 ring-edge-soft"
         >
           <ScopeOption
             label={t("music.search.scopeAll")}
@@ -404,7 +404,7 @@ function SourceCount({
   const t = useT();
 
   if (status === "loading") {
-    return <span aria-hidden="true" className="harbor-shimmer block h-3 w-40 rounded-full" />;
+    return <span aria-hidden="true" className="havoc-shimmer block h-3 w-40 rounded-full" />;
   }
 
   if (status === "error") {

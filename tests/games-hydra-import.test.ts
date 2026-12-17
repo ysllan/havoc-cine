@@ -159,7 +159,7 @@ test("selected native validation is bounded, drains on cancellation and writes n
   assert.equal(active, 0);
   assert.equal(storage.size, 0);
 });
-test("exact provenance/path dedup preserves Harbor settings and separate installations", () => {
+test("exact provenance/path dedup preserves Havoc Cine settings and separate installations", () => {
   const initial = mergeHydraGames(emptyCustomLibrary(), [plan()]).store;
   initial.games[0].name = "My title";
   initial.games[0].pinned = false;
@@ -191,7 +191,7 @@ test("exact provenance/path dedup preserves Harbor settings and separate install
   ]);
   assert.equal(separate.added, 1);
 });
-test("imported history is separate from Harbor measurements and survives configuration repair", () => {
+test("imported history is separate from Havoc Cine measurements and survives configuration repair", () => {
   let store = mergeHydraGames(emptyCustomLibrary(), [plan(game(), true)], Date.now()).store;
   let imported = store.games[0];
   assert.equal(imported.measuredSeconds, 0);
@@ -370,7 +370,7 @@ test("import checks only selected plain paths and retains unavailable or configu
 test("current existing games skip probes and a profile change during probes commits nothing", async () => {
   const store = mergeHydraGames(emptyCustomLibrary(), [plan()]).store,
     raw = JSON.stringify(store),
-    storage = new Map([["harbor.games.custom.v1:current", raw]]);
+    storage = new Map([["havoc.games.custom.v1:current", raw]]);
   Object.defineProperty(globalThis, "localStorage", {
     value: {
       getItem: (k: string) => storage.get(k) ?? null,
@@ -393,7 +393,7 @@ test("current existing games skip probes and a profile change during probes comm
     () => true,
   );
   assert.equal(result.existing, 1);
-  assert.equal(storage.get("harbor.games.custom.v1:current"), raw);
+  assert.equal(storage.get("havoc.games.custom.v1:current"), raw);
   let current = true;
   await assert.rejects(
     applyHydraGames(
@@ -408,7 +408,7 @@ test("current existing games skip probes and a profile change during probes comm
     ),
     /hydra_canceled/,
   );
-  assert.equal(storage.has("harbor.games.custom.v1:changed"), false);
+  assert.equal(storage.has("havoc.games.custom.v1:changed"), false);
 });
 
 test("indexed duplicate matching preserves earliest-library precedence and canonical aliases", async () => {
@@ -433,7 +433,7 @@ test("library capacity refuses the whole selection and preserves previous data",
   );
   const store = mergeHydraGames(emptyCustomLibrary(), records).store,
     raw = JSON.stringify(store);
-  const storage = new Map([["harbor.games.custom.v1:hydra-full", raw]]);
+  const storage = new Map([["havoc.games.custom.v1:hydra-full", raw]]);
   Object.defineProperty(globalThis, "localStorage", {
     value: {
       getItem: (k: string) => storage.get(k) ?? null,
@@ -451,5 +451,5 @@ test("library capacity refuses the whole selection and preserves previous data",
     ),
     /launch_limit/,
   );
-  assert.equal(storage.get("harbor.games.custom.v1:hydra-full"), raw);
+  assert.equal(storage.get("havoc.games.custom.v1:hydra-full"), raw);
 });

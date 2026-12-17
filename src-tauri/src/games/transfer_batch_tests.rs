@@ -11,7 +11,7 @@ fn batch_args(f: &Fixture, s: &Server, names: &[&str]) -> NewBatch {
     }
 }
 fn batch_partials(f: &Fixture) -> usize {
-    fs::read_dir(&f.0).unwrap().flatten().filter(|entry| entry.file_name().to_string_lossy().starts_with(".harbor-")).count()
+    fs::read_dir(&f.0).unwrap().flatten().filter(|entry| entry.file_name().to_string_lossy().starts_with(".havoc-")).count()
 }
 
 #[tokio::test]
@@ -40,7 +40,7 @@ async fn batch_downloads_keep_names_order_hashes_and_restart_history() {
 #[test]
 fn batch_invalid_metadata_and_names_never_create_partial_queues() {
     let f = Fixture::new(); let s = Server::start(); let manager = Transfers::load(f.0.join("state"), |_| {}).unwrap();
-    for invalid in ["../escape.zip", "a/b.zip", "a\\b.zip", "con.rar", "x:stream", "a. ", ".", ".harbor-secret", ""] {
+    for invalid in ["../escape.zip", "a/b.zip", "a\\b.zip", "con.rar", "x:stream", "a. ", ".", ".havoc-secret", ""] {
         assert!(matches!(manager.add_batch(batch_args(&f,&s,&["ok.zip", invalid])), Err("transfer_batch_names")));
     }
     assert!(matches!(manager.add_batch(batch_args(&f,&s,&["Part01.rar", "part01.rar"])), Err("transfer_batch_names")));

@@ -1,7 +1,7 @@
 import { isLocalNetworkHostName } from "@/lib/local-network";
 
 /** Internal renderer-to-native policy marker. It must never be sent upstream. */
-export const SUBTITLE_PUBLIC_NETWORK_HEADER = "X-Harbor-Public-Network-Only";
+export const SUBTITLE_PUBLIC_NETWORK_HEADER = "X-Havoc Cine-Public-Network-Only";
 
 function ipv4Octets(host: string): number[] | null {
   const parts = host.split(".");

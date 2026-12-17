@@ -28,8 +28,8 @@ import { useIptvPlaylist } from "./live/hooks/use-iptv-playlist";
 import { MultiviewView } from "./multiview";
 import { supportsMultiview, ViewModeToggle, type ViewMode } from "./live/view-mode-toggle";
 
-const ACTIVE_KEY = "harbor.iptv.active";
-const MODE_KEY = "harbor.iptv.viewMode";
+const ACTIVE_KEY = "havoc.iptv.active";
+const MODE_KEY = "havoc.iptv.viewMode";
 const EMPTY_CHANNELS: IptvChannel[] = [];
 
 function readActiveId(): string | null {
@@ -164,14 +164,14 @@ export function LiveView({ active }: { active: boolean }) {
       e.preventDefault();
       goLiveHome();
     };
-    window.addEventListener("harbor:local-back", onLocalBack);
-    return () => window.removeEventListener("harbor:local-back", onLocalBack);
+    window.addEventListener("havoc:local-back", onLocalBack);
+    return () => window.removeEventListener("havoc:local-back", onLocalBack);
   }, [active, goLiveHome, group, mode, query, setView, sources.length]);
   const [immersive, setImmersive] = useState(false);
   useEffect(() => {
     const onImm = (e: Event) => setImmersive((e as CustomEvent<boolean>).detail === true);
-    window.addEventListener("harbor:immersive", onImm);
-    return () => window.removeEventListener("harbor:immersive", onImm);
+    window.addEventListener("havoc:immersive", onImm);
+    return () => window.removeEventListener("havoc:immersive", onImm);
   }, []);
   useEffect(() => {
     if (mode !== "multiview" && immersive) setImmersive(false);

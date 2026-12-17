@@ -1,12 +1,12 @@
 const musicCast: Record<string, string> = {
   "music.cast.title": "Сетевые колонки",
-  "music.cast.body": "Колонка должна быть включена и подключена к той же сети, что и Harbor.",
+  "music.cast.body": "Колонка должна быть включена и подключена к той же сети, что и Havoc Cine.",
   "music.cast.discover": "Найти колонки",
   "music.cast.discovering": "Поиск колонок…",
   "music.cast.empty": "Совместимые колонки не найдены. Проверьте сеть и повторите поиск.",
   "music.cast.compatibility":
     "Поддержка Sonos и Marantz зависит от модели. HAVOC CINE использует DLNA или Chromecast; AirPlay 2 не поддерживается.",
-  "music.cast.airplay": "Аудио AirPlay 2 не поддерживается в Harbor.",
+  "music.cast.airplay": "Аудио AirPlay 2 не поддерживается в Havoc Cine.",
   "music.cast.unsupportedDevice": "Протокол этого устройства не поддерживается в Музыке.",
   "music.cast.invalidDevice": "Данные устройства неполные. Повторите поиск.",
   "music.cast.noTrack": "Выберите песню перед отправкой на колонку.",

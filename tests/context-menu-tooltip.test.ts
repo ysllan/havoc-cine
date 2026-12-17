@@ -4,7 +4,7 @@ import { JSDOM } from "jsdom";
 import { act, createElement } from "react";
 import { HoverTooltip } from "../src/components/hover-tooltip.tsx";
 
-test("Harbor menu tooltips preserve fullscreen, focus, and Escape ownership", async () => {
+test("Havoc Cine menu tooltips preserve fullscreen, focus, and Escape ownership", async () => {
   const dom = new JSDOM("<!doctype html><div id='fullscreen'><div id='root'></div></div>");
   Object.assign(globalThis, {
     window: dom.window,
@@ -67,7 +67,7 @@ test("Harbor menu tooltips preserve fullscreen, focus, and Escape ownership", as
     assert.ok(tooltip);
     assert.equal(document.activeElement, button, "showing a tooltip never moves focus");
     assert.equal(button.getAttribute("aria-describedby"), tooltip.id);
-    const layer = tooltip.closest<HTMLElement>("[data-harbor-context-layer]")!;
+    const layer = tooltip.closest<HTMLElement>("[data-havoc-context-layer]")!;
     assert.equal(layer.parentElement, fullscreen);
     assert.ok(
       parseFloat(layer.style.top) < 560,

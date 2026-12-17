@@ -1,5 +1,5 @@
 const addons: Record<string, string> = {
-  "A safety copy of your addon order. One is saved automatically before Harbor writes any change, and you can save one yourself any time. The five most recent are kept.":
+  "A safety copy of your addon order. One is saved automatically before Havoc Cine writes any change, and you can save one yourself any time. The five most recent are kept.":
     "Une copie de sauvegarde de l’ordre de vos modules. Une copie est enregistrée automatiquement avant toute modification apportée par HAVOC CINE, et vous pouvez en enregistrer une vous-même à tout moment. Les cinq plus récentes sont conservées.",
   "Anime done right": "L’anime comme il se doit",
   "Back to addons": "Retour aux extensions",
@@ -14,12 +14,12 @@ const addons: Record<string, string> = {
   "Cached on Real-Debrid, TorBox, AllDebrid. Instant play.":
     "En cache sur Real-Debrid, TorBox, AllDebrid. Lecture instantanée.",
   "Catalogs & metadata": "Catalogues et métadonnées",
-  "Click below to open {name}'s setup page in Harbor's built-in browser. Pick your options. When you click Install on their page, Harbor catches the link automatically and updates the addon.":
-    "Cliquez ci-dessous pour ouvrir la page de configuration de {name} dans le navigateur intégré de Harbor. Choisissez vos options. Lorsque vous cliquez sur Installer sur cette page, HAVOC CINE récupère automatiquement le lien et met à jour l’extension.",
+  "Click below to open {name}'s setup page in Havoc Cine's built-in browser. Pick your options. When you click Install on their page, Havoc Cine catches the link automatically and updates the addon.":
+    "Cliquez ci-dessous pour ouvrir la page de configuration de {name} dans le navigateur intégré de Havoc Cine. Choisissez vos options. Lorsque vous cliquez sur Installer sur cette page, HAVOC CINE récupère automatiquement le lien et met à jour l’extension.",
   "Click below to open {name}'s setup page. Pick your options, then copy the install link it gives you and paste it below to update the addon.":
     "Cliquez ci-dessous pour ouvrir la page de configuration de {name}. Choisissez vos options, puis copiez le lien d’installation fourni et collez-le ci-dessous pour mettre à jour l’extension.",
-  "Click to open {name}'s setup page in Harbor's built-in browser. Pick your options. When you click Install on their page, Harbor catches the link automatically and updates the addon.":
-    "Cliquez pour ouvrir la page de configuration de {name} dans le navigateur intégré de Harbor. Choisissez vos options. Lorsque vous cliquez sur Installer sur cette page, HAVOC CINE récupère automatiquement le lien et met à jour l’extension.",
+  "Click to open {name}'s setup page in Havoc Cine's built-in browser. Pick your options. When you click Install on their page, Havoc Cine catches the link automatically and updates the addon.":
+    "Cliquez pour ouvrir la page de configuration de {name} dans le navigateur intégré de Havoc Cine. Choisissez vos options. Lorsque vous cliquez sur Installer sur cette page, HAVOC CINE récupère automatiquement le lien et met à jour l’extension.",
   "Click to open {name}'s setup page. Pick your options, then copy the install link it gives you and paste it below to update the addon.":
     "Cliquez pour ouvrir la page de configuration de {name}. Choisissez vos options, puis copiez le lien d’installation fourni et collez-le ci-dessous pour mettre à jour l’extension.",
   "Couldn't load your Stremio collection. Nothing can be reordered safely without it.":
@@ -35,7 +35,7 @@ const addons: Record<string, string> = {
   "From stremio-addons.net": "Depuis stremio-addons.net",
   "Go back": "Revenir",
   "Good to know": "Bon à savoir",
-  "Harbor double-checks with Stremio after saving, so a half-written order can't slip through.":
+  "Havoc Cine double-checks with Stremio after saving, so a half-written order can't slip through.":
     "Après l’enregistrement, HAVOC CINE effectue une seconde vérification auprès de Stremio pour éviter qu’un ordre partiellement enregistré ne soit appliqué.",
   'Heads-up: a few addons (like AIOStatus) don\'t pre-fill from the URL. If the form loads blank, paste the existing manifest URL into their "Import from URL" field to restore your settings.':
     "Attention : certains extensions (comme AIOStatus) ne préremplissent pas le formulaire à partir de l’URL. Si le formulaire est vide, collez l’URL du manifeste existant dans leur champ « Importer depuis une URL » pour restaurer vos paramètres.",
@@ -73,7 +73,7 @@ const addons: Record<string, string> = {
   "Rising · +{n} star in 24h": "En hausse · +{n} étoile en 24 h",
   "Rising · +{n} stars in 24h": "En hausse · +{n} étoiles en 24 h",
   "Save order": "Enregistrer l’ordre",
-  "Saved, but Harbor couldn't confirm the new order. Retry to re-check.":
+  "Saved, but Havoc Cine couldn't confirm the new order. Retry to re-check.":
     "Enregistré, mais HAVOC CINE n’a pas pu confirmer le nouvel ordre. Réessayez pour le vérifier.",
   "Search addons": "Rechercher des extensions",
   "See all ({n})": "Tout voir ({n})",
@@ -85,8 +85,8 @@ const addons: Record<string, string> = {
   "Sports & live TV": "Sports et TV en direct",
   "Start here. The ones almost everyone has.":
     "Commencez ici. Ceux que presque tout le monde utilise.",
-  "Stremio addon, packaged into Harbor's catalog.":
-    "Extension Stremio intégrée au catalogue de Harbor.",
+  "Stremio addon, packaged into Havoc Cine's catalog.":
+    "Extension Stremio intégrée au catalogue de Havoc Cine.",
   "Stremio didn't confirm the save. Your collection may be unchanged. Retry will re-check before writing again.":
     "Stremio n’a pas confirmé l’enregistrement. Votre collection est peut-être inchangée. Réessayer vérifiera à nouveau son état avant toute nouvelle écriture.",
   "Stremio link copied": "Lien Stremio copié",
@@ -96,7 +96,7 @@ const addons: Record<string, string> = {
     "Le bouton Sauvegardes en haut conserve vos cinq derniers agencements. Un clic suffit pour restaurer celui de votre choix.",
   "The order also decides which addon's rows win on your Home screen.":
     "L’ordre détermine également quelles lignes d’extensions sont prioritaires sur votre écran d’accueil.",
-  "These live in Harbor on this computer and never touch your account.":
+  "These live in Havoc Cine on this computer and never touch your account.":
     "Ces éléments restent dans HAVOC CINE sur cet ordinateur et ne sont jamais associés à votre compte.",
   "This order drives your catalog rows and the default stream order. A stream priority set in Settings overrides it for streams.":
     "Cet ordre détermine les lignes de votre catalogue et l’ordre par défaut des flux. Pour les flux, la priorité définie dans les Paramètres prévaut.",

@@ -7,7 +7,7 @@ import {
   CHROME_HIDE_MS_RESUME,
 } from "../player-utils";
 
-const UI_SCALE_ACTIVITY_EVENT = "harbor:ui-scale-activity";
+const UI_SCALE_ACTIVITY_EVENT = "havoc:ui-scale-activity";
 const UI_SCALE_RESIZE_HOLD_MS = 700;
 
 export function useChromeVisibility(params: {
@@ -90,13 +90,13 @@ export function useChromeVisibility(params: {
     };
     window.addEventListener("mousemove", onMove);
     window.addEventListener("touchstart", onMove);
-    window.addEventListener("harbor:controller-activity", onMove);
+    window.addEventListener("havoc:controller-activity", onMove);
     window.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("keydown", onKeyDown);
     return () => {
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("touchstart", onMove);
-      window.removeEventListener("harbor:controller-activity", onMove);
+      window.removeEventListener("havoc:controller-activity", onMove);
       window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("keydown", onKeyDown);
       if (hideTimer.current) window.clearTimeout(hideTimer.current);
@@ -191,7 +191,7 @@ export function useChromeVisibility(params: {
         ? { cursor: "none" }
         : !chromeVisible && playing
           ? { cursor: "none" }
-          : { cursor: "var(--harbor-cursor-default, default)" },
+          : { cursor: "var(--havoc-cursor-default, default)" },
     [drawMode, chromeVisible, playing],
   );
 

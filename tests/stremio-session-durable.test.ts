@@ -7,7 +7,7 @@ import test from "node:test";
 import ts from "typescript";
 
 // The real secret store and session helper run over an in-memory localStorage and a fake secrets.json.
-const MIRROR = "harbor.stremio.session.v1";
+const MIRROR = "havoc.stremio.session.v1";
 const SESSION = JSON.stringify({ authKey: "fake-key-a", user: { _id: "fixture-a" } });
 const OTHER = JSON.stringify({ authKey: "fake-key-b", user: { _id: "fixture-b" } });
 const ROSTER = JSON.stringify({
@@ -76,7 +76,7 @@ function harness({
     }
     if (name === "./active-profile-id") return { profilesForSessionAdoption: () => [] };
     if (name === "./settings/secret-fields") {
-      return { SETTINGS_SECRETS_PREFIX: "harbor.settings-secrets.v1" };
+      return { SETTINGS_SECRETS_PREFIX: "havoc.settings-secrets.v1" };
     }
     throw new Error(`Unexpected import: ${name}`);
   });
@@ -97,14 +97,14 @@ function harness({
 
 test("a wiped WebView gets the session of a restored roster profile back from secrets.json", async () => {
   const h = harness({
-    local: { "harbor.profiles.v1": ROSTER },
+    local: { "havoc.profiles.v1": ROSTER },
     secrets: { [`${MIRROR}.p_main`]: SESSION },
   });
   try {
     await h.api.loadSecrets();
     h.api.restoreStremioSessions();
-    assert.equal(h.values.get("harbor.auth.p_main"), SESSION);
-    assert.equal(h.values.has("harbor.auth.p_kid"), false);
+    assert.equal(h.values.get("havoc.auth.p_main"), SESSION);
+    assert.equal(h.values.has("havoc.auth.p_kid"), false);
   } finally {
     h.restore();
   }
@@ -112,31 +112,31 @@ test("a wiped WebView gets the session of a restored roster profile back from se
 
 test("signing out removes the mirror so a later wipe cannot sign the profile back in", async () => {
   const h = harness({
-    local: { "harbor.profiles.v1": ROSTER, "harbor.auth.p_main": SESSION },
+    local: { "havoc.profiles.v1": ROSTER, "havoc.auth.p_main": SESSION },
     secrets: { [`${MIRROR}.p_main`]: SESSION },
   });
   try {
     await h.api.loadSecrets();
     h.api.writeStremioSession("p_main", null);
     await h.api.flushSecrets();
-    assert.equal(h.values.has("harbor.auth.p_main"), false);
+    assert.equal(h.values.has("havoc.auth.p_main"), false);
     assert.equal(h.disk?.[`${MIRROR}.p_main`], undefined);
     h.values.clear();
-    h.values.set("harbor.profiles.v1", ROSTER);
+    h.values.set("havoc.profiles.v1", ROSTER);
     h.api.restoreStremioSessions();
-    assert.equal(h.values.has("harbor.auth.p_main"), false);
+    assert.equal(h.values.has("havoc.auth.p_main"), false);
   } finally {
     h.restore();
   }
 });
 
 test("a sign-in made before secrets.json is read is mirrored once it is", async () => {
-  const h = harness({ local: { "harbor.profiles.v1": ROSTER }, secrets: {} });
+  const h = harness({ local: { "havoc.profiles.v1": ROSTER }, secrets: {} });
   try {
     h.api.writeStremioSession("p_kid", OTHER);
     await h.api.loadSecrets();
     await h.api.flushSecrets();
-    assert.equal(h.values.get("harbor.auth.p_kid"), OTHER);
+    assert.equal(h.values.get("havoc.auth.p_kid"), OTHER);
     assert.equal(h.disk?.[`${MIRROR}.p_kid`], OTHER);
   } finally {
     h.restore();
@@ -145,7 +145,7 @@ test("a sign-in made before secrets.json is read is mirrored once it is", async 
 
 test("an existing user's session already in localStorage is mirrored at boot", async () => {
   const h = harness({
-    local: { "harbor.profiles.v1": ROSTER, "harbor.auth.p_main": SESSION },
+    local: { "havoc.profiles.v1": ROSTER, "havoc.auth.p_main": SESSION },
     secrets: {},
   });
   try {
@@ -153,7 +153,7 @@ test("an existing user's session already in localStorage is mirrored at boot", a
     h.api.restoreStremioSessions();
     await h.api.flushSecrets();
     assert.equal(h.disk?.[`${MIRROR}.p_main`], SESSION);
-    assert.equal(h.values.get("harbor.auth.p_main"), SESSION);
+    assert.equal(h.values.get("havoc.auth.p_main"), SESSION);
   } finally {
     h.restore();
   }
@@ -161,14 +161,14 @@ test("an existing user's session already in localStorage is mirrored at boot", a
 
 test("a session already in localStorage is never overwritten by its mirror", async () => {
   const h = harness({
-    local: { "harbor.profiles.v1": ROSTER, "harbor.auth.p_main": OTHER },
+    local: { "havoc.profiles.v1": ROSTER, "havoc.auth.p_main": OTHER },
     secrets: { [`${MIRROR}.p_main`]: SESSION },
   });
   try {
     await h.api.loadSecrets();
     h.api.restoreStremioSessions();
     await h.api.flushSecrets();
-    assert.equal(h.values.get("harbor.auth.p_main"), OTHER);
+    assert.equal(h.values.get("havoc.auth.p_main"), OTHER);
     assert.equal(h.disk?.[`${MIRROR}.p_main`], OTHER, "the mirror follows the working copy");
   } finally {
     h.restore();
@@ -177,14 +177,14 @@ test("a session already in localStorage is never overwritten by its mirror", asy
 
 test("no session is restored for a profile missing from the roster", async () => {
   const h = harness({
-    local: { "harbor.profiles.v1": ROSTER },
+    local: { "havoc.profiles.v1": ROSTER },
     secrets: { [`${MIRROR}.p_gone`]: SESSION, [`${MIRROR}.default`]: OTHER },
   });
   try {
     await h.api.loadSecrets();
     h.api.restoreStremioSessions();
-    assert.equal(h.values.has("harbor.auth.p_gone"), false);
-    assert.equal(h.values.has("harbor.auth.default"), false);
+    assert.equal(h.values.has("havoc.auth.p_gone"), false);
+    assert.equal(h.values.has("havoc.auth.default"), false);
   } finally {
     h.restore();
   }
@@ -197,7 +197,7 @@ const MARKER_ROSTER = JSON.stringify({
 
 test("the legacy migration marker is never mirrored", async () => {
   const h = harness({
-    local: { "harbor.profiles.v1": MARKER_ROSTER, "harbor.auth.migrated.v1": "1" },
+    local: { "havoc.profiles.v1": MARKER_ROSTER, "havoc.auth.migrated.v1": "1" },
     secrets: {},
   });
   try {
@@ -213,21 +213,21 @@ test("the legacy migration marker is never mirrored", async () => {
 
 test("the legacy migration marker is never restored", async () => {
   const h = harness({
-    local: { "harbor.profiles.v1": MARKER_ROSTER },
+    local: { "havoc.profiles.v1": MARKER_ROSTER },
     secrets: { [`${MIRROR}.migrated.v1`]: "1" },
   });
   try {
     await h.api.loadSecrets();
     h.api.restoreStremioSessions();
-    assert.equal(h.values.has("harbor.auth.migrated.v1"), false);
+    assert.equal(h.values.has("havoc.auth.migrated.v1"), false);
   } finally {
     h.restore();
   }
 });
 
-test("backups leave out the session mirror like the harbor.auth keys themselves", async () => {
-  const h = harness({ local: { "harbor.profiles.v1": ROSTER } });
-  const mirror = { [`${MIRROR}.p_main`]: SESSION, "harbor.trakt.session.v1": "{}" };
+test("backups leave out the session mirror like the havoc.auth keys themselves", async () => {
+  const h = harness({ local: { "havoc.profiles.v1": ROSTER } });
+  const mirror = { [`${MIRROR}.p_main`]: SESSION, "havoc.trakt.session.v1": "{}" };
   const empty = {};
   const mocks: Record<string, unknown> = {
     "@/lib/download-text": empty,
@@ -257,19 +257,19 @@ test("backups leave out the session mirror like the harbor.auth keys themselves"
     }) as { buildBackup: (sections?: string[]) => Promise<{ data: Record<string, string> }> };
     const exported = await backup.buildBackup();
     assert.equal(exported.data[`${MIRROR}.p_main`], undefined);
-    assert.equal(exported.data["harbor.trakt.session.v1"], "{}", "other sessions still export");
+    assert.equal(exported.data["havoc.trakt.session.v1"], "{}", "other sessions still export");
   } finally {
     h.restore();
   }
 });
 
 test("off Tauri the session stays in localStorage alone, with no mirror key", async () => {
-  const h = harness({ local: { "harbor.profiles.v1": ROSTER }, secrets: null });
+  const h = harness({ local: { "havoc.profiles.v1": ROSTER }, secrets: null });
   try {
     await h.api.loadSecrets();
     h.api.writeStremioSession("p_main", SESSION);
     h.api.restoreStremioSessions();
-    assert.deepEqual([...h.values.keys()].sort(), ["harbor.auth.p_main", "harbor.profiles.v1"]);
+    assert.deepEqual([...h.values.keys()].sort(), ["havoc.auth.p_main", "havoc.profiles.v1"]);
   } finally {
     h.restore();
   }

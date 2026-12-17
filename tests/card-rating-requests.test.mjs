@@ -5,7 +5,7 @@ import ts from "typescript";
 
 test("duplicate cards share an in-flight title rating and cache the result", async () => {
   const source = readFileSync(
-    new URL("../src/lib/providers/harbor-imdb.ts", import.meta.url),
+    new URL("../src/lib/providers/havoc-imdb.ts", import.meta.url),
     "utf8",
   );
   const code = ts.transpileModule(source, {
@@ -30,10 +30,10 @@ test("duplicate cards share an in-flight title rating and cache the result", asy
       return response;
     },
   );
-  const cards = Array.from({ length: 20 }, () => exports.harborImdbTitle("tt123"));
+  const cards = Array.from({ length: 20 }, () => exports.havocImdbTitle("tt123"));
   assert.equal(requests, 1);
   finish({ ok: true, json: async () => ({ rating: 8.2 }) });
   assert.deepEqual(await Promise.all(cards), Array(20).fill(8.2));
-  assert.equal(await exports.harborImdbTitle("tt123"), 8.2);
+  assert.equal(await exports.havocImdbTitle("tt123"), 8.2);
   assert.equal(requests, 1);
 });

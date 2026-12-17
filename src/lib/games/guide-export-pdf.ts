@@ -121,7 +121,7 @@ export async function createGuidePdf(
   await Promise.all(
     [...needed].map(async (name) => {
       const data = await guidePdfFont(name, signal),
-        file = `Harbor-${name}.font`;
+        file = `Havoc Cine-${name}.font`;
       pdfMake.addVirtualFileSystem({ [file]: data });
       pdfMake.addFonts({ [name]: { normal: file, bold: file, italics: file, bolditalics: file } });
     }),
@@ -129,7 +129,7 @@ export async function createGuidePdf(
   const source = item.source === "pcwiki" ? "PCGamingWiki" : "Steam Community";
   const content: Content[] = [
     {
-      text: `HARBOR  /  ${game}`,
+      text: `HAVOC CINE  /  ${game}`,
       fontSize: 9,
       bold: true,
       color: "#666c71",
@@ -252,7 +252,7 @@ export async function createGuidePdf(
     pageMargins: [48, 48, 48, 50],
     content,
     defaultStyle: { font: "Roboto", fontSize: 10.5, lineHeight: 1.3, color: "#20272d" },
-    info: { title: article.title, author, subject: game, creator: "Harbor" },
+    info: { title: article.title, author, subject: game, creator: "Havoc Cine" },
     header: (page) =>
       page === 1
         ? null
@@ -264,7 +264,7 @@ export async function createGuidePdf(
           },
     footer: (page, count) => ({
       columns: [
-        { text: "HARBOR", width: "*" },
+        { text: "HAVOC CINE", width: "*" },
         { text: `${page} / ${count}`, alignment: "right" },
       ],
       margin: [48, 18, 48, 0],

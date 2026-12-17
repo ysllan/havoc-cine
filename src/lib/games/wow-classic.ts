@@ -20,7 +20,7 @@ export const wowClassicStorageKey = (
   profile: string,
   edition: WowClassicEdition,
   region: WowRealmRegion,
-) => `harbor.games.wow.realms:${profile}:${edition}:${region}`;
+) => `havoc.games.wow.realms:${profile}:${edition}:${region}`;
 export function parsePinnedWowRealms(value: unknown): string[] {
   return Array.isArray(value)
     ? [

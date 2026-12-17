@@ -132,7 +132,7 @@ export function render(mount, ctx) {
   langName.className = "hb-lang-name";
 
   function paintConsequence(locale) {
-    const parts = t("Harbor will open in {name}.").split("{name}");
+    const parts = t("Havoc Cine will open in {name}.").split("{name}");
     langName.lang = locale.code;
     langName.textContent = locale.name;
     line.replaceChildren(

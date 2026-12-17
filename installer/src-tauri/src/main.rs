@@ -17,7 +17,7 @@ fn main() {
             install::run_install,
             install::installed_features,
             install::run_repair,
-            install::launch_harbor,
+            install::launch_havoc,
             install::run_uninstall,
             install::payload_entries,
             install::install_facts,
@@ -25,13 +25,13 @@ fn main() {
             install::fetch_changelog,
             install::free_space_at,
             install::existing_install,
-            language::installed_harbor_language,
+            language::installed_havoc_language,
             install::print_terms,
             install::save_license,
-            install::harbor_version,
+            install::havoc_version,
             install::is_uninstall_mode,
             install::uninstall_facts,
         ])
         .run(tauri::generate_context!())
-        .expect("failed to start Harbor Shipyard");
+        .expect("failed to start Havoc Cine Installer");
 }

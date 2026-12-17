@@ -10,7 +10,7 @@ export const SCREENSAVER_EXT = [
   ...SCREENSAVER_IMAGE_EXT,
 ];
 
-const PREVIEW_EVENT = "harbor:screensaver-preview";
+const PREVIEW_EVENT = "havoc:screensaver-preview";
 
 function isTauri(): boolean {
   return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;

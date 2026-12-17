@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const DOCK = "var(--harbor-music-dock";
-const GAP = "var(--harbor-dock-gap";
+const DOCK = "var(--havoc-music-dock";
+const GAP = "var(--havoc-dock-gap";
 const NEWLINE = String.fromCharCode(10);
 const read = (p: string) => readFileSync(p, "utf8");
 
@@ -19,7 +19,7 @@ function topLevelBlock(css: string, selector: string): string {
 test("the dock publishes its height for everything else to clear", () => {
   assert.match(
     read("src/components/music/music-dock.tsx"),
-    /setProperty\(\s*"--harbor-music-dock"/,
+    /setProperty\(\s*"--havoc-music-dock"/,
   );
 });
 
@@ -36,8 +36,8 @@ test("settings content, rail and footer all clear the dock", () => {
 
 test("the composite gap covers both the dock and any viewport lift", () => {
   const dock = read("src/components/music/music-dock.tsx");
-  assert.ok(dock.includes("--harbor-dock-gap"), "the dock must publish the composite gap");
-  assert.ok(dock.includes("var(--harbor-viewport-bottom, 0px)"), "the gap must fold in the lift");
+  assert.ok(dock.includes("--havoc-dock-gap"), "the dock must publish the composite gap");
+  assert.ok(dock.includes("var(--havoc-viewport-bottom, 0px)"), "the gap must fold in the lift");
 });
 
 test("floating bottom surfaces clear the dock", () => {
@@ -60,7 +60,7 @@ test("the existing ebook back-to-top clears the music dock without a redesign", 
   const ebook = read("src/views/ebook.tsx");
   const control = ebook.slice(ebook.indexOf("{showScrollTop && !reading"));
   assert.ok(control.includes(DOCK));
-  assert.ok(control.includes("var(--harbor-viewport-bottom"));
+  assert.ok(control.includes("var(--havoc-viewport-bottom"));
 });
 
 test("the sports hub scroller clears the dock so the last card is reachable", () => {

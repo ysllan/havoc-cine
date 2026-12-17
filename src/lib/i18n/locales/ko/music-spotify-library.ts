@@ -4,7 +4,7 @@ const musicSpotifyLibrary: Record<string, string> = {
   "music.spotifyLibrary.connect": "Spotify 연결",
   "music.spotifyLibrary.liked": "좋아요 표시한 곡",
   "music.spotifyLibrary.playlists": "Spotify 플레이리스트",
-  "music.spotifyLibrary.harbor": "HAVOC CINE 플레이리스트",
+  "music.spotifyLibrary.havoc": "HAVOC CINE 플레이리스트",
   "music.spotifyLibrary.back": "Spotify 라이브러리로 돌아가기",
   "music.spotifyLibrary.import": "HAVOC CINE로 가져오기",
   "music.spotifyLibrary.importBody":

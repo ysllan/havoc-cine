@@ -275,7 +275,7 @@ export function RatingsMatrix({
       </div>
 
       <div className="flex items-end gap-1.5">
-        <span className="harbor-settings-label min-w-0 flex-1">{t("Rating")}</span>
+        <span className="havoc-settings-label min-w-0 flex-1">{t("Rating")}</span>
         <div className="flex shrink-0 items-end justify-end gap-2.5">
           <ColumnHead
             icon={<ImageIcon size={18} strokeWidth={2} />}

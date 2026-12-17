@@ -1,6 +1,6 @@
 import { IDENTITY_FLAG_DEFAULTS, type IdentityFlags } from "./types";
 
-const KEY = "harbor.identity.flags.v1";
+const KEY = "havoc.identity.flags.v1";
 let override: IdentityFlags | null = null;
 
 function storage(): Storage | null {

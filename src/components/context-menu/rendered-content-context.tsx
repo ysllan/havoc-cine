@@ -5,7 +5,7 @@ import { useView } from "@/lib/view";
 import { t } from "@/lib/i18n";
 import { userContextTarget } from "@/views/profile/context-targets";
 
-/** Only attach to containers rendered by Harbor's escaping BBCode renderer.
+/** Only attach to containers rendered by Havoc Cine's escaping BBCode renderer.
  * These attributes describe links, never ownership or native capabilities. */
 export function useRenderedContentContext() {
   const { open } = useContextMenuActions();
@@ -15,22 +15,22 @@ export function useRenderedContentContext() {
     const markup = container.innerHTML;
     const isValid = () => container.isConnected && container.innerHTML === markup;
     const element = event.target instanceof Element ? event.target : null;
-    const mention = element?.closest<HTMLElement>("[data-harbor-mention]");
+    const mention = element?.closest<HTMLElement>("[data-havoc-mention]");
     if (mention && event.currentTarget.contains(mention)) {
-      const handle = mention.getAttribute("data-harbor-mention");
+      const handle = mention.getAttribute("data-havoc-mention");
       if (handle && /^[a-z\d_.-]+$/i.test(handle)) {
         const target = userContextTarget(handle);
         open(event, { ...target, isValid: () => isValid() && target.isValid?.() !== false });
       }
       return;
     }
-    const card = element?.closest<HTMLElement>("[data-harbor-media]");
+    const card = element?.closest<HTMLElement>("[data-havoc-media]");
     if (!card || !event.currentTarget.contains(card)) return;
-    const id = card.getAttribute("data-harbor-media");
-    const kind = card.getAttribute("data-harbor-media-kind");
-    const name = card.getAttribute("data-harbor-media-title") || t("Title");
+    const id = card.getAttribute("data-havoc-media");
+    const kind = card.getAttribute("data-havoc-media-kind");
+    const name = card.getAttribute("data-havoc-media-title") || t("Title");
     if (!id || !["movie", "series", "anime", "manga"].includes(kind ?? "")) return;
-    const poster = card.getAttribute("data-harbor-media-poster") || undefined;
+    const poster = card.getAttribute("data-havoc-media-poster") || undefined;
     // The embedded link may carry a user-written label. Resolve the real title
     // on its detail page before offering state mutations against its identity.
     open(event, {

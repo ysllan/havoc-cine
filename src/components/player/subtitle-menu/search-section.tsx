@@ -258,7 +258,7 @@ export function SearchSection(
         addons: addons ?? [],
         preferredLangs: settings.preferredSubLangs ?? [],
         extra: {
-          userAgent: "Harbor",
+          userAgent: "Havoc Cine",
           netAllowed: true,
           subdlApiKey: settings.subdlApiKey || null,
           subsourceApiKey: settings.subsourceApiKey || null,

@@ -37,7 +37,7 @@ export function TogetherModalShell() {
     const onDown = (e: MouseEvent) => {
       const target = e.target as Element | null;
       if (panelRef.current?.contains(target as Node)) return;
-      if (target?.closest?.(".harbor-together-btn")) return;
+      if (target?.closest?.(".havoc-together-btn")) return;
       closeModal();
     };
     document.addEventListener("keydown", onKey);
@@ -104,7 +104,7 @@ export function TogetherPopover({
   const handleJoin = () => {
     const value = joinCode.trim();
     if (!value) return;
-    if (/^https?:\/\//i.test(value) || value.includes("harbor-relay=")) {
+    if (/^https?:\/\//i.test(value) || value.includes("havoc-relay=")) {
       try {
         const url = new URL(
           value.startsWith("http")
@@ -337,7 +337,7 @@ export function TogetherPopover({
             <button
               onClick={handleStart}
               disabled={connecting}
-              className="harbor-press-pop flex h-11 items-center justify-center gap-2 rounded-xl bg-ink text-[13.5px] font-medium text-canvas transition-transform hover:scale-[1.01] disabled:opacity-40 disabled:hover:scale-100"
+              className="havoc-press-pop flex h-11 items-center justify-center gap-2 rounded-xl bg-ink text-[13.5px] font-medium text-canvas transition-transform hover:scale-[1.01] disabled:opacity-40 disabled:hover:scale-100"
             >
               <Plus size={15} strokeWidth={2.2} />
               {connecting ? t("Starting…") : t("Start a new room")}
@@ -368,7 +368,7 @@ export function TogetherPopover({
                 <button
                   onClick={handleJoin}
                   disabled={joinCode.trim().length === 0 || connecting}
-                  className="harbor-press-pop h-10 rounded-lg bg-white/[0.06] px-4 text-[13px] font-medium text-ink transition-colors hover:bg-white/[0.10] disabled:opacity-40 disabled:hover:bg-white/[0.06]"
+                  className="havoc-press-pop h-10 rounded-lg bg-white/[0.06] px-4 text-[13px] font-medium text-ink transition-colors hover:bg-white/[0.10] disabled:opacity-40 disabled:hover:bg-white/[0.06]"
                 >
                   {t("Join")}
                 </button>
@@ -510,7 +510,7 @@ function TogetherSurface({
   cornerStyle?: CSSProperties;
   children: React.ReactNode;
 }) {
-  const surfaceClass = `harbor-together-surface w-[400px] max-w-[calc(100vw-2rem)] ${shapeClass}`;
+  const surfaceClass = `havoc-together-surface w-[400px] max-w-[calc(100vw-2rem)] ${shapeClass}`;
   const contentClass =
     "flex max-h-[85vh] w-full flex-col gap-4 overflow-y-auto p-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 

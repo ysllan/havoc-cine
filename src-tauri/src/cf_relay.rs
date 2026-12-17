@@ -4,7 +4,7 @@ use serde_json::{json, Value};
 use std::time::Duration;
 
 const WORKER_JS: &str = include_str!("../relay/worker.js");
-const SCRIPT_NAME: &str = "harbor-together-relay";
+const SCRIPT_NAME: &str = "havoc-together-relay";
 const CF_BASE: &str = "https://api.cloudflare.com/client/v4";
 
 const NAMESPACE_RETRY_BACKOFF_MS: [u64; 6] = [1500, 2500, 4000, 6000, 8000, 10000];
@@ -25,7 +25,7 @@ pub struct DeployResult {
 
 fn client() -> reqwest::Client {
     reqwest::Client::builder()
-        .user_agent("harbor/0.1")
+        .user_agent("havoc/0.1")
         .build()
         .expect("reqwest client")
 }

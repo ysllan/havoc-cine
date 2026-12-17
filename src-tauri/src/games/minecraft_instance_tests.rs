@@ -5,7 +5,7 @@ use serde_json::{json, Value};
 struct Fixture { base: PathBuf, root: PathBuf }
 impl Fixture {
     fn new() -> Self {
-        let base = std::env::var_os("HARBOR_GAME_TEST_ROOT").map(PathBuf::from).unwrap_or_else(std::env::temp_dir);
+        let base = std::env::var_os("HAVOC_GAME_TEST_ROOT").map(PathBuf::from).unwrap_or_else(std::env::temp_dir);
         fs::create_dir_all(&base).unwrap(); let root = base.join(format!("minecraft-instances-{}", uuid::Uuid::new_v4())); fs::create_dir(&root).unwrap(); Self { base, root }
     }
     fn archive(&self, index: &Value, entries: &[(&str, &[u8])]) -> PathBuf {
@@ -44,7 +44,7 @@ fn index() -> Value { json!({"formatVersion":1,"game":"minecraft","versionId":"1
 }
 #[test] fn minecraft_pack_rejects_traversal_collisions_unknown_loaders_and_untrusted_downloads() {
     let fixture = Fixture::new(); let cancel = AtomicBool::new(false);
-    for path in ["../outside.jar", "/absolute.jar", "C:/escape.jar", "mods\\file.jar", "mods/CON.jar", "mods/file.jar:ads", ".harbor-secret"] {
+    for path in ["../outside.jar", "/absolute.jar", "C:/escape.jar", "mods\\file.jar", "mods/CON.jar", "mods/file.jar:ads", ".havoc-secret"] {
         let mut data = index(); data["files"][0]["path"] = json!(path); assert!(pack::parse(&fixture.archive(&data, &[]), &cancel).is_err(), "accepted {path}");
     }
     let mut data = index(); data["files"][1]["path"] = json!("MODS/REQUIRED.jar"); assert!(pack::parse(&fixture.archive(&data, &[]), &cancel).is_err());
@@ -59,5 +59,5 @@ fn index() -> Value { json!({"formatVersion":1,"game":"minecraft","versionId":"1
     let fixture = Fixture::new(); let cancel = AtomicBool::new(false); let archive = fixture.archive(&index(), &[]); let old = pack::hash(&archive, &cancel).unwrap();
     fs::OpenOptions::new().append(true).open(&archive).unwrap().write_all(b"changed").unwrap(); assert_ne!(old, pack::hash(&archive, &cancel).unwrap());
     // Optional primary-provider fixture is supplied explicitly by the focused local QA run.
-    if let Some(path) = std::env::var_os("HARBOR_MINECRAFT_PACK_FIXTURE") { let result = pack::parse(Path::new(&path), &cancel).unwrap(); assert!(!result.index.name.is_empty()); assert!(!result.files.is_empty()); }
+    if let Some(path) = std::env::var_os("HAVOC_MINECRAFT_PACK_FIXTURE") { let result = pack::parse(Path::new(&path), &cancel).unwrap(); assert!(!result.index.name.is_empty()); assert!(!result.files.is_empty()); }
 }

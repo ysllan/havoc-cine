@@ -26,7 +26,7 @@ const coverage: Record<string, string> = {
     "Altyazılar akarken [kapı gıcırdıyor] gibi köşeli parantez içindeki açıklamaları ve JOHN: gibi büyük harfle yazılmış konuşan adlarını kaldırır; böylece yalnızca SDH altyazısı olan bir sürüm de düz diyalog gibi okunur. Şarkı sözleri, normal parantezler ve Latin dışı yazılar olduğu gibi kalır. Zorunlu ve görüntü tabanlı altyazılarda uygulanmaz.",
   '"{name}" and everything in it will be removed. This cannot be undone.':
     '"{name}" ve içindeki her şey kaldırılacak. Bu işlem geri alınamaz.',
-  "A full screen, couch friendly Harbor for TVs, handhelds and big monitors.":
+  "A full screen, couch friendly Havoc Cine for TVs, handhelds and big monitors.":
     "TV'ler, taşınabilir cihazlar ve büyük monitörler için tam ekran, koltuktan kullanıma uygun HAVOC CINE deneyimi.",
   Activity: "Etkinlik",
   "Actual size on screen": "Ekrandaki gerçek boyut",
@@ -37,7 +37,7 @@ const coverage: Record<string, string> = {
   Added: "Eklendi",
   'Added to "{name}"': '"{name}" listesine eklendi',
   "Addons you could install": "Yükleyebileceğiniz eklentiler",
-  "Adds a Big Picture button to Harbor's navigation. Turn this off to keep it out of the way.":
+  "Adds a Big Picture button to Havoc Cine's navigation. Turn this off to keep it out of the way.":
     "HAVOC CINE'ın gezinme menüsüne bir Big Picture düğmesi ekler. Görünmesini istemiyorsanız bunu kapatın.",
   Airing: "Yayında",
   Align: "Hizala",
@@ -49,7 +49,7 @@ const coverage: Record<string, string> = {
   Anime4K: "Anime4K",
   Announcement: "Duyuru",
   Anonymous: "Anonim",
-  "Another program already holds this port, usually a Stremio server that is running on this machine. Harbor tried its spare ports too. Stop that server, or leave it running and point Harbor at it in Remote streaming server below.":
+  "Another program already holds this port, usually a Stremio server that is running on this machine. Havoc Cine tried its spare ports too. Stop that server, or leave it running and point Havoc Cine at it in Remote streaming server below.":
     "Bu bağlantı noktası başka bir program tarafından kullanılıyor. Bu genellikle bu makinede çalışan bir Stremio sunucusudur. HAVOC CINE yedek bağlantı noktalarını da denedi. Bu sunucuyu durdurun veya çalışır durumda bırakıp aşağıdaki Uzak yayın sunucusu bölümünden HAVOC CINE'ı ona yönlendirin.",
   Arcs: "Hikâye bölümleri",
   Arrows: "Ok tuşları",
@@ -87,14 +87,14 @@ const coverage: Record<string, string> = {
   "Checking {total} episodes for sources.": "{total} bölüm için kaynaklar kontrol ediliyor.",
   Chime: "Çan sesi",
   Choose: "Seç",
-  "Choose one season package. Harbor will match and download every available episode from it.":
+  "Choose one season package. Havoc Cine will match and download every available episode from it.":
     "Bir sezon paketi seçin. HAVOC CINE paketteki tüm mevcut bölümleri eşleştirip indirecek.",
   "Choose where subtitle timing feedback appears and how large it is.":
     "Altyazı zamanlama geri bildiriminin nerede görüneceğini ve boyutunu seçin.",
   "Choose who can see the friends on your profile":
     "Profilinizdeki arkadaşları kimlerin görebileceğini seçin",
   Cinematography: "Görüntü yönetimi",
-  "Claim one so people can find you across Harbor.":
+  "Claim one so people can find you across Havoc Cine.":
     "İnsanların sizi HAVOC CINE genelinde bulabilmesi için bir kullanıcı adı alın.",
   "Clear recent searches": "Son aramaları temizle",
   "Click anywhere to skip": "Atlamak için herhangi bir yere tıklayın",
@@ -141,7 +141,7 @@ const coverage: Record<string, string> = {
   Dot: "Nokta",
   Down: "Aşağı",
   "Download episode by episode": "Bölümleri tek tek indir",
-  "Downloaded subtitles can arrive after playback starts. Harbor switches from a temporary track when a stronger release match becomes available.":
+  "Downloaded subtitles can arrive after playback starts. Havoc Cine switches from a temporary track when a stronger release match becomes available.":
     "İndirilen altyazılar oynatma başladıktan sonra gelebilir. HAVOC CINE, sürümle daha iyi eşleşen bir altyazı kullanılabilir olduğunda geçici altyazı parçasından ona geçer.",
   "Drift fixed": "Kayma düzeltildi",
   "Drifting poster wall behind the interface. Turn off on low power devices.":
@@ -196,14 +196,14 @@ const coverage: Record<string, string> = {
   Guide: "Rehber",
   HI: "HI",
   Handle: "Kullanıcı adı",
-  "Harbor couldn't reach the catalog servers. Check the connection and reopen Big Picture.":
+  "Havoc Cine couldn't reach the catalog servers. Check the connection and reopen Big Picture.":
     "HAVOC CINE katalog sunucularına ulaşamadı. Bağlantıyı kontrol edip Big Picture'ı yeniden açın.",
-  "Harbor found episode sources for {season}, but none of them is a single downloadable package. It can still fetch the episodes one at a time.":
+  "Havoc Cine found episode sources for {season}, but none of them is a single downloadable package. It can still fetch the episodes one at a time.":
     "HAVOC CINE, {season} için bölüm kaynakları buldu ancak hiçbiri tek parça indirilebilir paket değil. Bölümleri yine de tek tek indirebilir.",
-  "Harbor found episode sources, but none was a downloadable package for {season}. Try another addon or refresh the sources.":
+  "Havoc Cine found episode sources, but none was a downloadable package for {season}. Try another addon or refresh the sources.":
     "HAVOC CINE bölüm kaynakları buldu ancak bunların hiçbiri {season} için indirilebilir bir paket değildi. Başka bir eklenti deneyin veya kaynakları yenileyin.",
-  "Harbor in a browser": "Tarayıcıda HAVOC CINE",
-  "Harbor's full video engine. Plays anything you throw at it.":
+  "Havoc Cine in a browser": "Tarayıcıda HAVOC CINE",
+  "Havoc Cine's full video engine. Plays anything you throw at it.":
     "HAVOC CINE'ın tam donanımlı video motoru. Karşısına ne çıkarırsanız oynatır.",
   "Hide replies": "Yanıtları gizle",
   Highlights: "Öne çıkanlar",
@@ -211,7 +211,7 @@ const coverage: Record<string, string> = {
   "Hold to skip or continue": "Atlamak veya devam etmek için basılı tutun",
   Horizontal: "Yatay",
   Host: "Ev sahibi",
-  "How people find you across Harbor.": "İnsanların sizi HAVOC CINE genelinde nasıl bulacağı.",
+  "How people find you across Havoc Cine.": "İnsanların sizi HAVOC CINE genelinde nasıl bulacağı.",
   ID: "ID",
   Imported: "İçe aktarıldı",
   "In this collection": "Bu koleksiyonda",
@@ -220,7 +220,7 @@ const coverage: Record<string, string> = {
   "Interface sounds": "Arayüz sesleri",
   Interrupted: "Kesintiye uğradı",
   Invert: "Ters çevir",
-  "Join Harbor": "HAVOC CINE'a katıl",
+  "Join Havoc Cine": "HAVOC CINE'a katıl",
   "Jump back in": "Kaldığınız yerden devam edin",
   Keep: "Koru",
   "Keep the clock on screen when the player is not fullscreen.":
@@ -228,9 +228,9 @@ const coverage: Record<string, string> = {
   "Known for": "Tanındığı yapımlar",
   Language: "Dil",
   Latest: "En yeni",
-  "Launch straight into Big Picture when Harbor starts":
+  "Launch straight into Big Picture when Havoc Cine starts":
     "HAVOC CINE açıldığında doğrudan Big Picture'ı başlat",
-  "Launch straight into Big Picture when Harbor starts. Press Esc at any time to leave.":
+  "Launch straight into Big Picture when Havoc Cine starts. Press Esc at any time to leave.":
     "HAVOC CINE açıldığında doğrudan Big Picture'a geçer. Çıkmak için istediğiniz zaman Esc tuşuna basın.",
   Leave: "Ayrıl",
   "Leave Big Picture": "Big Picture'dan çık",
@@ -289,7 +289,7 @@ const coverage: Record<string, string> = {
     "Bu bölümlerin hiçbiri için kaynak bulunamadı. Yenilemeyi veya başka bir eklenti kullanmayı deneyin.",
   "No trailer available for {name}": "{name} için fragman yok",
   Nominee: "Aday",
-  "None of your addons returned a downloadable package for {season}. Harbor can still fetch the episodes one at a time, or you can refresh the sources.":
+  "None of your addons returned a downloadable package for {season}. Havoc Cine can still fetch the episodes one at a time, or you can refresh the sources.":
     "Eklentilerinizin hiçbiri {season} için indirilebilir bir paket sunmadı. HAVOC CINE bölümleri yine de tek tek indirebilir veya kaynakları yenileyebilirsiniz.",
   "None of your addons returned a downloadable package for {season}. Refresh the sources or check your source settings.":
     "Eklentilerinizin hiçbiri {season} için indirilebilir bir paket döndürmedi. Kaynakları yenileyin veya kaynak ayarlarınızı kontrol edin.",
@@ -312,21 +312,21 @@ const coverage: Record<string, string> = {
   "On-screen keyboard": "Ekran klavyesi",
   "One free account for your handle, themes, and sync.":
     "Kullanıcı adınız, temalarınız ve senkronizasyon için tek bir ücretsiz hesap.",
-  "One switch serves Harbor on your network. Scan a code below with your phone, or open an address on any device on the same Wi-Fi.":
+  "One switch serves Havoc Cine on your network. Scan a code below with your phone, or open an address on any device on the same Wi-Fi.":
     "Tek bir anahtarla HAVOC CINE'ı ağınızda kullanıma açın. Telefonunuzla aşağıdaki kodlardan birini tarayın veya aynı Wi-Fi'daki herhangi bir cihazda adreslerden birini açın.",
   Ongoing: "Devam ediyor",
   Online: "Çevrimiçi",
   "Only embedded subtitles are available right now.":
     "Şu anda yalnızca gömülü altyazılar kullanılabilir.",
   "Only me": "Yalnızca ben",
-  "Open Harbor on desktop to verify ownership in your browser.":
+  "Open Havoc Cine on desktop to verify ownership in your browser.":
     "Sahipliği tarayıcınızda doğrulamak için HAVOC CINE'ı masaüstünde açın.",
   "Open here": "Burada aç",
   "Open in Big Picture": "Big Picture'da aç",
-  "Opens Stremio in your browser. Works with email, Facebook, and Apple. Harbor never sees your password.":
+  "Opens Stremio in your browser. Works with email, Facebook, and Apple. Havoc Cine never sees your password.":
     "Stremio'yu tarayıcınızda açar. E-posta, Facebook ve Apple ile çalışır. HAVOC CINE şifrenizi hiçbir zaman görmez.",
   "Ownership verified": "Sahiplik doğrulandı",
-  "PNG, WEBP, SVG or GIF. Harbor shrinks it to 128px so it stays small on disk.":
+  "PNG, WEBP, SVG or GIF. Havoc Cine shrinks it to 128px so it stays small on disk.":
     "PNG, WEBP, SVG veya GIF. HAVOC CINE, diskte az yer kaplaması için görseli 128px boyutuna küçültür.",
   "Page background": "Sayfa arka planı",
   Paid: "Ücretli",
@@ -367,7 +367,7 @@ const coverage: Record<string, string> = {
   Queue: "Kuyruk",
   Queued: "Kuyruğa alındı",
   "Queued {queued} of {total} episodes.": "{total} bölümden {queued} tanesi sıraya alındı.",
-  "Queued {queued} of {total} episodes. Harbor could not match every episode in this package.":
+  "Queued {queued} of {total} episodes. Havoc Cine could not match every episode in this package.":
     "{total} bölümden {queued} tanesi kuyruğa alındı. HAVOC CINE bu paketteki tüm bölümleri eşleştiremedi.",
   "Quick panel": "Hızlı panel",
   Quiet: "Sakin",
@@ -424,7 +424,7 @@ const coverage: Record<string, string> = {
   "Scroll awards left": "Ödülleri sola kaydır",
   "Scroll awards right": "Ödülleri sağa kaydır",
   Search: "Ara",
-  "Search Harbor": "HAVOC CINE'da ara",
+  "Search Havoc Cine": "HAVOC CINE'da ara",
   "Search all sources again": "Tüm kaynaklarda yeniden ara",
   "Search movies, shows, and manga to add": "Eklemek için film, dizi ve manga ara",
   Searching: "Aranıyor",
@@ -432,7 +432,7 @@ const coverage: Record<string, string> = {
   Seasons: "Sezonlar",
   Servers: "Sunucular",
   Share: "Paylaş",
-  "Shared collections from across Harbor will show up here soon.":
+  "Shared collections from across Havoc Cine will show up here soon.":
     "HAVOC CINE genelinde paylaşılan koleksiyonlar yakında burada görünecek.",
   "Shift + Arrows": "Shift + Ok tuşları",
   "Short {word} {n} seconds": "{word} {n} saniye kısa",
@@ -457,12 +457,12 @@ const coverage: Record<string, string> = {
   Shown: "Gösteriliyor",
   "Shown on the card and at the top of the page.": "Kartta ve sayfanın üst kısmında gösterilir.",
   Shows: "Diziler",
-  "Sign in to Harbor to check availability.":
+  "Sign in to Havoc Cine to check availability.":
     "Kullanılabilirliği kontrol etmek için HAVOC CINE'da oturum açın.",
   "Sign in to pick up where you left off.": "Kaldığınız yerden devam etmek için oturum açın.",
   "Sign in to upload a custom image.": "Özel bir görsel yüklemek için oturum açın.",
   "Signed in as {username}": "{username} olarak oturum açıldı",
-  "Signed in to your Harbor account": "HAVOC CINE hesabınızda oturum açıldı",
+  "Signed in to your Havoc Cine account": "HAVOC CINE hesabınızda oturum açıldı",
   Silent: "Sessiz",
   Size: "Boyut",
   "Skip the launch": "Açılışı atla",
@@ -517,7 +517,7 @@ const coverage: Record<string, string> = {
     "Bu görsel kullanılamadı. Daha küçük bir PNG veya WEBP deneyin.",
   "The 20-character key from when you created your account. Paste it or type each block.":
     "Hesabınızı oluştururken verilen 20 karakterlik anahtar. Yapıştırın veya her bloğu ayrı ayrı yazın.",
-  "The pointer your right stick moves around Harbor. Pick a shape or use your own image.":
+  "The pointer your right stick moves around Havoc Cine. Pick a shape or use your own image.":
     "Sağ çubuğun HAVOC CINE'da hareket ettirdiği işaretçi. Bir şekil seçin veya kendi görselinizi kullanın.",
   "These episodes are already downloading.": "Bu bölümler zaten indiriliyor.",
   Thickness: "Kalınlık",
@@ -560,7 +560,7 @@ const coverage: Record<string, string> = {
   Up: "Yukarı",
   Uploads: "Yüklenenler",
   "Use a different Stremio account": "Farklı bir Stremio hesabı kullan",
-  "Use a gamepad or remote to move around Harbor":
+  "Use a gamepad or remote to move around Havoc Cine":
     "HAVOC CINE'da gezinmek için oyun kumandası veya uzaktan kumanda kullanın",
   Verified: "Doğrulandı",
   Verify: "Doğrula",
@@ -578,7 +578,7 @@ const coverage: Record<string, string> = {
   "Welcome back": "Tekrar hoş geldiniz",
   "What ties these together? A studio, a mood, a marathon night.":
     "Bunları bir araya getiren ne? Bir stüdyo, bir ruh hâli, bir maraton gecesi.",
-  "When a subtitle runs early or late, Harbor measures the speech and corrects the timing on its own.":
+  "When a subtitle runs early or late, Havoc Cine measures the speech and corrects the timing on its own.":
     "Altyazı erken veya geç göründüğünde HAVOC CINE konuşmayı ölçer ve zamanlamayı otomatik olarak düzeltir.",
   "When people share a collection it shows up here. Build one you love and share it, that is how it starts.":
     "Kullanıcılar bir koleksiyonu paylaştığında burada görünür. Sevdiğiniz bir koleksiyon oluşturup paylaşın, her şey böyle başlar.",
@@ -618,7 +618,7 @@ const coverage: Record<string, string> = {
   favorited: "favorilere eklendi",
   finished: "tamamlandı",
   hr: "sa.",
-  "libmpv did not load, so playback falls back to HTML5 and formats like MKV may refuse to play. On Linux, install your distribution's libmpv package, then restart Harbor.":
+  "libmpv did not load, so playback falls back to HTML5 and formats like MKV may refuse to play. On Linux, install your distribution's libmpv package, then restart Havoc Cine.":
     "libmpv yüklenemediğinden oynatma HTML5'e geçer ve MKV gibi biçimler oynatılamayabilir. Linux'ta dağıtımınızın libmpv paketini yükleyip HAVOC CINE'ı yeniden başlatın.",
   local: "yerel",
   "m:ss": "m:ss",
@@ -670,21 +670,21 @@ const coverage: Record<string, string> = {
   "A local folder": "Yerel bir klasör",
   "Advanced: build a plugin": "İleri düzey: eklenti geliştirin",
   "Also Known As": "Diğer adları",
-  "Back in Harbor: Manga > Set up a source > Your server, and paste your server address (for example {localUrl}, or your LAN IP if it runs on another machine, e.g. {lanUrl}).":
+  "Back in Havoc Cine: Manga > Set up a source > Your server, and paste your server address (for example {localUrl}, or your LAN IP if it runs on another machine, e.g. {lanUrl}).":
     "HAVOC CINE'da Manga > Kaynak ayarla > Sunucunuz bölümüne dönün ve sunucu adresinizi yapıştırın (örneğin {localUrl}; sunucu başka bir makinede çalışıyorsa yerel ağ IP adresiniz, örneğin {lanUrl}).",
   "Controller preview": "Kumanda önizlemesi",
   "Couldn't save that font. It may be invalid, or storage is full.":
     "Bu yazı tipi kaydedilemedi. Geçersiz olabilir veya depolama alanı dolu olabilir.",
   "Download and run Suwayomi Server:": "Suwayomi Server'ı indirip çalıştırın:",
-  "Every source you enable in Suwayomi then shows up in Harbor. Suwayomi keeps its extensions updated when a site changes, so they keep working.":
+  "Every source you enable in Suwayomi then shows up in Havoc Cine. Suwayomi keeps its extensions updated when a site changes, so they keep working.":
     "Suwayomi'de etkinleştirdiğiniz her kaynak daha sonra HAVOC CINE'da görünür. Suwayomi, bir site değiştiğinde uzantılarını güncel tutar; böylece çalışmaya devam ederler.",
   "Everything else, through your own server (Suwayomi)":
     "Diğer her şey, kendi sunucunuz (Suwayomi) üzerinden",
   "Expand {title} image": "{title} görselini büyüt",
-  "Getting manga sources into Harbor": "HAVOC CINE'a manga kaynağı ekleme",
-  "Harbor also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Harbor repository. Only install plugins from repositories you trust.":
+  "Getting manga sources into Havoc Cine": "HAVOC CINE'a manga kaynağı ekleme",
+  "Havoc Cine also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Havoc Cine repository. Only install plugins from repositories you trust.":
     "HAVOC CINE ayrıca deneysel bir eklenti çalışma zamanı sunar. Bir kaynak eklentisi yazmak istiyorsanız HAVOC CINE deposundaki {path} yoluna bakın. Yalnızca güvendiğiniz depolardan eklenti kurun.",
-  "Harbor ships no manga and no scrapers. It is a reader. You bring the sources, and what those sources contain belongs to whoever runs them, not to Harbor. There are two ways to add sources.":
+  "Havoc Cine ships no manga and no scrapers. It is a reader. You bring the sources, and what those sources contain belongs to whoever runs them, not to Havoc Cine. There are two ways to add sources.":
     "HAVOC CINE, manga veya kazıyıcı içermez; yalnızca bir okuyucudur. Kaynakları siz sağlarsınız ve bu kaynakların içeriği HAVOC CINE'a değil, onları işletenlere aittir. Kaynak eklemenin iki yolu vardır.",
   "Import failed": "İçe aktarma başarısız oldu",
   "It serves a web UI at {url}": "{url} adresinde bir web arayüzü sunar",
@@ -725,7 +725,7 @@ const coverage: Record<string, string> = {
   heard: "duyulan",
   of: "/",
   orig: "orij.",
-  "Open the signed-in user's own Harbor profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.":
+  "Open the signed-in user's own Havoc Cine profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.":
     "Oturum açmış kullanıcının kendi HAVOC CINE profilini, kullanıcı adı yüklendiği anda hemen açar. Gezinme başladığında true, diğer durumlarda false döndürür.",
   "AI search failed.": "Yapay zekâ araması başarısız oldu.",
   "Add a debrid provider in Settings first.": "Önce Ayarlar'dan bir debrid sağlayıcısı ekleyin.",
@@ -738,8 +738,8 @@ const coverage: Record<string, string> = {
     "Bu P2P kaynağı hazırlanamadı. Erişilebilir eşleri olmayabilir. Tekrar deneyin veya başka bir kaynak seçin.",
   "Direct torrent streaming is turned off. Turn it on in Settings > P2P & servers to stream torrents without a debrid.":
     "Doğrudan torrent yayını kapalı. Torrentleri debrid olmadan oynatmak için Ayarlar > P2P ve sunucular bölümünden açın.",
-  "Harbor could not open your browser.": "HAVOC CINE tarayıcınızı açamadı.",
-  "Harbor's peer-to-peer engine is warming up. This clears on its own in a few seconds, then Play works.":
+  "Havoc Cine could not open your browser.": "HAVOC CINE tarayıcınızı açamadı.",
+  "Havoc Cine's peer-to-peer engine is warming up. This clears on its own in a few seconds, then Play works.":
     "HAVOC CINE'ın eşler arası motoru hazırlanıyor. Bu durum birkaç saniye içinde kendiliğinden düzelir, ardından Oynat çalışır.",
   Minus: "Eksi",
   "None of your debrid services could deliver a working file. Pick another stream.":
@@ -768,7 +768,7 @@ const coverage: Record<string, string> = {
     "Bu ham bir NZB dosyasıdır. Oynatılmadan önce SABnzbd veya NZBGet ile indirilmesi gerekir.",
   "This source isn't ready on your debrid yet. Try it again in a moment or pick another.":
     "Bu kaynak debrid hizmetinizde henüz hazır değil. Birazdan tekrar deneyin veya başka bir kaynak seçin.",
-  "This source only opens in an external browser, not in Harbor's player.":
+  "This source only opens in an external browser, not in Havoc Cine's player.":
     "Bu kaynak HAVOC CINE oynatıcısında değil, yalnızca harici bir tarayıcıda açılır.",
   "This stream has no playable source.": "Bu yayında oynatılabilir kaynak yok.",
   "This stream isn't cached on your debrid yet. Try a different one from the list.":
@@ -784,7 +784,7 @@ const coverage: Record<string, string> = {
     "Debrid anahtarınız reddedildi. Ayarlar'dan kontrol edin.",
   "Your debrid served a placeholder/error video instead of the real file. Pick another stream.":
     "Debrid hizmetiniz gerçek dosya yerine bir yer tutucu veya hata videosu sundu. Başka bir yayın seçin.",
-  "Your debrid service doesn't support queueing torrents from Harbor yet.":
+  "Your debrid service doesn't support queueing torrents from Havoc Cine yet.":
     "Debrid hizmetiniz torrentleri HAVOC CINE'dan kuyruğa almayı henüz desteklemiyor.",
   "Your debrid subscription has expired.": "Debrid aboneliğinizin süresi dolmuş.",
   "Your debrid took too long to respond. Hit Play again, or try another stream.":
@@ -792,7 +792,7 @@ const coverage: Record<string, string> = {
   "Your {name} subscription looks expired.": "{name} aboneliğinizin süresi dolmuş görünüyor.",
   "{name} is over its traffic or fair-use limit right now.":
     "{name} şu anda trafik veya adil kullanım sınırını aşmış.",
-  "{name} is rate-limiting Harbor right now.": "{name} şu anda HAVOC CINE'ın istek hızını sınırlıyor.",
+  "{name} is rate-limiting Havoc Cine right now.": "{name} şu anda HAVOC CINE'ın istek hızını sınırlıyor.",
   "{name} is temporarily unavailable (server error).":
     "{name} geçici olarak kullanılamıyor (sunucu hatası).",
   "{name} rejected your API key.": "{name} API anahtarınızı reddetti.",
@@ -825,7 +825,7 @@ const coverage: Record<string, string> = {
   "Connect Jellyfin, Emby, or Plex in Streaming sources.":
     "Yayın kaynakları bölümünden Jellyfin, Emby veya Plex'i bağlayın.",
   "Connect and sync": "Bağlan ve eşitle",
-  "Connect books you own, reading sources, and metadata services. Harbor keeps the shelf coherent while every source stays under your control.":
+  "Connect books you own, reading sources, and metadata services. Havoc Cine keeps the shelf coherent while every source stays under your control.":
     "Sahip olduğunuz kitapları, okuma kaynaklarını ve meta veri hizmetlerini bağlayın. Tüm kaynaklar denetiminizde kalırken HAVOC CINE rafınızı düzenli tutar.",
   "Connect home server": "Ev sunucusu bağla",
   "Connect now": "Şimdi bağlan",
@@ -838,17 +838,17 @@ const coverage: Record<string, string> = {
   Disable: "Devre dışı bırak",
   "Download media": "Medyayı indir",
   "Download selected ({n})": "Seçilenleri indir ({n})",
-  "Edge voices need the Harbor desktop app. Reading with the device voice.":
+  "Edge voices need the Havoc Cine desktop app. Reading with the device voice.":
     "Edge sesleri için HAVOC CINE masaüstü uygulaması gerekir. Cihazın sesiyle okunuyor.",
   "Edit home server": "Ev sunucusunu düzenle",
   Enrichment: "Zenginleştirme",
   "Every…": "Her…",
   "Featured book": "Öne çıkan kitap",
-  "Harbor does not host any books. Open a folder on this device, install a source extension, or connect your own server. Metadata can describe a book, but a source is what lets Harbor open it.":
+  "Havoc Cine does not host any books. Open a folder on this device, install a source extension, or connect your own server. Metadata can describe a book, but a source is what lets Havoc Cine open it.":
     "HAVOC CINE hiçbir kitabı barındırmaz. Bu cihazda bir klasör açın, kaynak uzantısı kurun veya kendi sunucunuzu bağlayın. Meta veriler kitabı tanımlayabilir ancak HAVOC CINE'ın kitabı açabilmesini sağlayan şey kaynaktır.",
-  "Harbor opens Plex in your browser. Your Plex password is never entered in Harbor.":
+  "Havoc Cine opens Plex in your browser. Your Plex password is never entered in Havoc Cine.":
     "HAVOC CINE, Plex'i tarayıcınızda açar. Plex parolanız HAVOC CINE'a hiçbir zaman girilmez.",
-  "Harbor tries HTTP, HTTPS, reverse proxies, and the provider’s default port. Credentials are stored separately.":
+  "Havoc Cine tries HTTP, HTTPS, reverse proxies, and the provider’s default port. Credentials are stored separately.":
     "HAVOC CINE; HTTP, HTTPS, ters proxy'ler ve sağlayıcının varsayılan bağlantı noktasını dener. Kimlik bilgileri ayrı saklanır.",
   "Home server": "Ev sunucusu",
   "Home server quality": "Ev sunucusu kalitesi",
@@ -875,7 +875,7 @@ const coverage: Record<string, string> = {
   "Prefer this device": "Bu cihazı tercih et",
   "Preferred home server": "Tercih edilen ev sunucusu",
   "Preparing narration audio": "Sesli okuma hazırlanıyor",
-  "Read eBooks in Harbor": "eKitapları HAVOC CINE'da okuyun",
+  "Read eBooks in Havoc Cine": "eKitapları HAVOC CINE'da okuyun",
   "Refresh interval in days": "Gün cinsinden yenileme aralığı",
   "Refresh policy": "Yenileme ilkesi",
   "Remove folder?": "Klasör kaldırılsın mı?",
@@ -922,13 +922,13 @@ const coverage: Record<string, string> = {
   "Direct/debrid only": "Yalnızca doğrudan/debrid",
   "Match subtitles across languages (experimental)":
     "Farklı dillerdeki altyazıları eşleştir (deneysel)",
-  "When the audio and subtitle use different languages, Harbor compares a release-matched subtitle in the audio language. It only offers a fix unless every safety check is measured.":
+  "When the audio and subtitle use different languages, Havoc Cine compares a release-matched subtitle in the audio language. It only offers a fix unless every safety check is measured.":
     "Ses ve altyazı farklı dillerde olduğunda HAVOC CINE, ses dilindeki aynı sürümle eşleşen bir altyazıyla karşılaştırır. Tüm güvenlik kontrolleri ölçülmedikçe yalnızca bir düzeltme önerir.",
   "New York Times": "New York Times",
   "Bestseller lists in the eBook section.": "eBook bölümündeki çok satanlar listeleri.",
   "New York Times · bestseller lists": "New York Times · çok satanlar listeleri",
   "NYT Books API key": "NYT Books API anahtarı",
-  "Choose whether Harbor prefers direct and debrid sources, peer-to-peer torrents, or shows both.":
+  "Choose whether Havoc Cine prefers direct and debrid sources, peer-to-peer torrents, or shows both.":
     "HAVOC CINE'ın doğrudan ve debrid kaynaklarını mı, eşler arası torrentleri mi tercih edeceğini veya ikisini birden mi göstereceğini seçin.",
   "Largest first": "Önce en büyük",
   "Smallest first": "Önce en küçük",
@@ -950,7 +950,7 @@ const coverage: Record<string, string> = {
   "Save to library": "Kütüphaneye kaydet",
   "In library": "Kütüphanede",
   "In your library": "Kütüphanenizde",
-  'Right-click any title in Harbor or hit "Save to library" on its detail page to add it here.':
+  'Right-click any title in Havoc Cine or hit "Save to library" on its detail page to add it here.':
     'HAVOC CINE\'da herhangi bir başlığa sağ tıklayın veya buraya eklemek için ayrıntı sayfasındaki "Kütüphaneye kaydet" düğmesine basın.',
   "Add to all trackers": "Tüm izleyicilere ekle",
   "Remove from all trackers": "Tüm izleyicilerden kaldır",

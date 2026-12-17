@@ -23,7 +23,7 @@ const gameHub: Record<string, string> = {
   "games.hub.communityMade": "Do cộng đồng tạo ra",
   "games.hub.title": "ROM hack",
   "games.hub.note":
-    "Cuộc phiêu lưu mới, kinh điển được làm mới. Tìm bản hack, lưu lại và chơi bản sao đã vá của bạn trong Harbor.",
+    "Cuộc phiêu lưu mới, kinh điển được làm mới. Tìm bản hack, lưu lại và chơi bản sao đã vá của bạn trong Havoc Cine.",
   "games.hub.hacksFor": "Bản hack cho {name}",
   "games.hub.baseNote": "Khám phá những gì cộng đồng đã tạo ra từ trò chơi này.",
   "games.hub.how": "Cách chơi ROM hack",

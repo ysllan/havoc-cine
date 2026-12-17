@@ -36,7 +36,7 @@ test("all-caps latin speaker labels go, and nothing else that ends in a colon do
   assert.equal(stripSdhText("Chapter 3: The Reckoning"), "Chapter 3: The Reckoning");
   assert.equal(stripSdhText("The score was 3:1 at half."), "The score was 3:1 at half.");
   assert.equal(stripSdhText("Meet me at 10:30 tonight."), "Meet me at 10:30 tonight.");
-  assert.equal(stripSdhText("Visit https://harbor.tv now."), "Visit https://harbor.tv now.");
+  assert.equal(stripSdhText("Visit https://havoc.tv now."), "Visit https://havoc.tv now.");
 });
 
 test("shouting is not a speaker label", () => {

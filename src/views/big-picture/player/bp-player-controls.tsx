@@ -1,5 +1,5 @@
 import { Pause, Play, Rewind, FastForward } from "lucide-react";
-import { SkipBackIcon, SkipIcon } from "@/components/icons/harbor-glyphs";
+import { SkipBackIcon, SkipIcon } from "@/components/icons/havoc-glyphs";
 import { useSettings } from "@/lib/settings";
 import { SFX } from "@/lib/sfx";
 import { useBpT } from "../bp-i18n";

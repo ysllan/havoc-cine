@@ -23,7 +23,7 @@ async function request(path: string, signal: AbortSignal, ttl = TTL) {
     const response = await safeFetchBytes(
       `https://www.cheapshark.com/api/1.0/${path}`,
       {
-        headers: { "User-Agent": "HarborGames/1.0 (+https://harborcommunity.site)" },
+        headers: { "User-Agent": "HavocGames/1.0 (+https://harborcommunity.site)" },
         signal: AbortSignal.any([signal, AbortSignal.timeout(12_000)]),
       },
       12_000,

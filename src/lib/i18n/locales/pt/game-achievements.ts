@@ -65,7 +65,7 @@ export default {
   "games.achievementManager.consentRules":
     "O HAVOC CINE usa a interface de conquistas do Steam sem injetar código nos jogos. As regras e os requisitos de recompensas de cada jogo continuam valendo.",
   "games.achievementManager.consentSam": "Inspirado no fluxo de conquistas do SAM",
-  "games.achievementManager.consentOnce": "Exibido uma vez para este perfil do Harbor.",
+  "games.achievementManager.consentOnce": "Exibido uma vez para este perfil do Havoc Cine.",
   "games.achievementManager.consentAccept": "Entendi",
   "games.achievementManager.desktopOnly":
     "Use o HAVOC CINE no Windows com o Steam aberto para alterar conquistas.",

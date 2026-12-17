@@ -37,7 +37,7 @@ const sync: Record<string, string> = {
   "Chat history": "Historial del chat",
   "Keep chat history open": "Mantener abierto el historial del chat",
   "Shows earlier messages over the video": "Muestra los mensajes anteriores sobre el vídeo",
-  "Harbor's public relay has not rolled out the latest protocol yet.":
+  "Havoc Cine's public relay has not rolled out the latest protocol yet.":
     "El retransmisor público de HAVOC CINE aún no ha implementado el protocolo más reciente.",
   "Invite link": "Enlace de invitación",
   "Invite via link": "Invitar mediante un enlace",
@@ -72,7 +72,7 @@ const sync: Record<string, string> = {
   "Prompts guests to choose instead of auto-matching":
     "Pide a los invitados que elijan en lugar de asignarlos automáticamente",
   "Ready to save": "Listo para guardar",
-  "Redeploy it to get the latest Watch Together fixes. Harbor's public relay updates on its own.":
+  "Redeploy it to get the latest Watch Together fixes. Havoc Cine's public relay updates on its own.":
     "Vuelve a implementarlo para obtener las correcciones más recientes de Ver juntos. El relé público de HAVOC CINE se actualiza automáticamente.",
   "Relay outdated. Your self-hosted relay is running an older version.":
     "El retransmisor está desactualizado. Tu retransmisor autoalojado ejecuta una versión anterior.",
@@ -85,8 +85,8 @@ const sync: Record<string, string> = {
   "Say hi.": "Di hola.",
   "Second anchor": "Segundo anclaje",
   "Show cursors": "Mostrar cursores",
-  "Show your AniList lists as rails on the Anime page, keep your watch progress in sync as you finish episodes, and use your AniList avatar as your Harbor photo. Free at anilist.co.":
-    "Mostrar tus listas de AniList como filas en la página Anime, mantener sincronizado tu progreso de visualización al terminar episodios y usar tu avatar de AniList como foto de Harbor. Gratis en anilist.co.",
+  "Show your AniList lists as rails on the Anime page, keep your watch progress in sync as you finish episodes, and use your AniList avatar as your Havoc Cine photo. Free at anilist.co.":
+    "Mostrar tus listas de AniList como filas en la página Anime, mantener sincronizado tu progreso de visualización al terminar episodios y usar tu avatar de AniList como foto de Havoc Cine. Gratis en anilist.co.",
   "Sign in to": "Iniciar sesión en",
   "Sign in to filter by your library": "Inicia sesión para filtrar por tu biblioteca",
   "Sign in to see your library calendar": "Inicia sesión para ver el calendario de tu biblioteca",
@@ -99,7 +99,7 @@ const sync: Record<string, string> = {
   "Start a new room": "Iniciar una nueva sala",
   "Start a room first.": "Primero inicia una sala.",
   "Starting…": "Iniciando…",
-  "Sync and track movies, shows, and anime across everything you use. Harbor marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
+  "Sync and track movies, shows, and anime across everything you use. Havoc Cine marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
     "Sincroniza y lleva un registro de películas, series y anime en todos tus dispositivos. HAVOC CINE marca en Simkl como visto lo que terminas y mantiene actualizada tu lista de pendientes. Gratis en simkl.com.",
   "Sync subtitles via text": "Sincronizar subtítulos mediante texto",
   "Sync unavailable": "Sincronización no disponible",

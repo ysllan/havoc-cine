@@ -177,7 +177,7 @@ mod tests {
 
     fn temp_dir() -> std::path::PathBuf {
         let dir = std::env::temp_dir().join(format!(
-            "harbor-crash-report-test-{}-{}",
+            "havoc-crash-report-test-{}-{}",
             std::process::id(),
             uuid::Uuid::new_v4()
         ));

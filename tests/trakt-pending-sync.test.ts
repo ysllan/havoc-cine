@@ -13,7 +13,7 @@ import {
 } from "../src/lib/trakt/pending-sync.ts";
 
 function clearPending() {
-  localStorage.removeItem("harbor.trakt.pendingstops.v1.default");
+  localStorage.removeItem("havoc.trakt.pendingstops.v1.default");
 }
 
 test("failed terminal stops below the watched threshold are not queued", () => {

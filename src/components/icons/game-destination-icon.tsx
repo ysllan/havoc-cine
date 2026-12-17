@@ -1,4 +1,4 @@
-/** Games destinations share Harbor's 24-unit grid and restrained outline weight. */
+/** Games destinations share Havoc Cine's 24-unit grid and restrained outline weight. */
 export function GameDestinationIcon({
   name,
   size = 21,

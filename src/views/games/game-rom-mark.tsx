@@ -1,4 +1,4 @@
-// Original Harbor navigation marks: cartridge, console, collection, patch and library.
+// Original Havoc Cine navigation marks: cartridge, console, collection, patch and library.
 export function RomMark({
   kind,
 }: {

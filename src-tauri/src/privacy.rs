@@ -64,7 +64,7 @@ pub fn privacy_set_enabled(app: tauri::AppHandle, enabled: bool) -> Result<Priva
 }
 
 pub fn init() -> tauri::plugin::TauriPlugin<tauri::Wry> {
-    tauri::plugin::Builder::new("harbor-privacy")
+    tauri::plugin::Builder::new("havoc-privacy")
         .on_webview_ready(|webview| {
             #[cfg(target_os = "windows")]
             windows_impl::install(webview);
@@ -152,7 +152,7 @@ mod windows_impl {
         let path = app
             .path()
             .resource_dir()
-            .map(|dir| dir.join("resources/harbor-stream-blocker"));
+            .map(|dir| dir.join("resources/havoc-cine-stream-blocker"));
         let result = webview.with_webview(move |platform| {
             let install_result = (|| -> Result<(), String> {
                 let path = path.map_err(|e| e.to_string())?;
@@ -171,7 +171,7 @@ mod windows_impl {
                     .map_err(|e| e.to_string())?;
                 {
                     let mut all = profiles().lock().map_err(|_| "Privacy state lock failed")?;
-                    // All Harbor windows sharing a profile need only one installation.
+                    // All Havoc Cine windows sharing a profile need only one installation.
                     if all.contains_key(&key) {
                         return Ok(());
                     }

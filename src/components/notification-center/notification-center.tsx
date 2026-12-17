@@ -117,7 +117,7 @@ export function NotificationCenter({ trigger = true }: { trigger?: boolean } = {
           type="button"
           onClick={() => setOpen(true)}
           aria-label={t("Notifications")}
-          className="harbor-navbtn relative grid h-9 w-9 place-items-center rounded-full text-ink-muted transition-colors hover:bg-elevated/60 hover:text-ink"
+          className="havoc-navbtn relative grid h-9 w-9 place-items-center rounded-full text-ink-muted transition-colors hover:bg-elevated/60 hover:text-ink"
         >
           <UiIcon name="notification" className="h-[17px] w-[17px]" />
           {badge > 0 && (
@@ -142,7 +142,7 @@ export function NotificationCenter({ trigger = true }: { trigger?: boolean } = {
               role="dialog"
               aria-modal="true"
               onClick={(e) => e.stopPropagation()}
-              className="harbor-together-surface animate-panel-in absolute end-4 top-[88px] flex max-h-[74vh] w-[min(400px,calc(100vw-2rem))] flex-col overflow-hidden rounded-md shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)]"
+              className="havoc-together-surface animate-panel-in absolute end-4 top-[88px] flex max-h-[74vh] w-[min(400px,calc(100vw-2rem))] flex-col overflow-hidden rounded-md shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)]"
             >
               <div className="flex items-center justify-between px-4 py-3">
                 {detail || settingsOpen ? (
@@ -266,7 +266,7 @@ export function NotificationCenter({ trigger = true }: { trigger?: boolean } = {
                     ) : (
                       nc.pending.length === 0 && (
                         <div className="flex flex-col items-center gap-3 px-6 py-12 text-center">
-                          <div className="harbor-pop relative inline-flex">
+                          <div className="havoc-pop relative inline-flex">
                             <UiIcon
                               name="notification"
                               className="h-16 w-16 text-ink-subtle opacity-90"

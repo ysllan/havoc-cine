@@ -2,7 +2,7 @@ use super::*;
 #[test]
 fn creator_archive_uses_tray_destinations_and_preserves_origin_through_remove_restore() {
     let f = Fixture::new();
-    let Ok(fixture) = std::env::var("HARBOR_TEST_MTS_HOUSEHOLD") else {
+    let Ok(fixture) = std::env::var("HAVOC_TEST_MTS_HOUSEHOLD") else {
         return;
     };
     let bytes = fs::read(fixture).unwrap();
@@ -68,7 +68,7 @@ fn downloaded_creation_validation_keeps_cancel_and_legacy_records() {
     let new =
         tray::plan_import_checked(f.path(), "Creator house".into(), imported, &|| Ok(())).unwrap();
     assert_eq!(new.reviewed_files()[..3], plan.reviewed_files()[..3]);
-    assert!(new.reviewed_files()[3].name.starts_with("Mods/Harbor-"));
+    assert!(new.reviewed_files()[3].name.starts_with("Mods/Havoc Cine-"));
     assert_eq!(new.reviewed_files()[3].hash, plan.reviewed_files()[3].hash);
 }
 fn prepared() -> (Fixture, Vec<String>) {
@@ -109,7 +109,7 @@ fn tray_review_import_remove_restore_preserve_bundled_cc_and_unrelated_library_f
     assert!(p
         .reviewed_files()
         .iter()
-        .all(|s| s.name.starts_with("Tray/") || s.name.starts_with("Mods/Harbor-")));
+        .all(|s| s.name.starts_with("Tray/") || s.name.starts_with("Mods/Havoc Cine-")));
     assert!(!f.0.join(STORE).exists());
     assert!(!f.0.join("Tray").exists());
     let state = Store::connect(f.path()).unwrap().apply(p).unwrap();
@@ -119,7 +119,7 @@ fn tray_review_import_remove_restore_preserve_bundled_cc_and_unrelated_library_f
     assert_eq!(item.category, "lot");
     assert_eq!(files::tree(&f.0.join("Tray")).unwrap(), item.files);
     assert_eq!(
-        files::tree(&f.0.join(format!("Mods/Harbor-{}", cc.id))).unwrap(),
+        files::tree(&f.0.join(format!("Mods/Havoc Cine-{}", cc.id))).unwrap(),
         cc.files
     );
     let other = f.0.join("Tray/unrelated.trayitem");
@@ -205,7 +205,7 @@ fn tray_rejects_incomplete_sets_duplicate_destinations_and_external_edits() {
 }
 #[test]
 fn tray_creator_zip_groups_all_seven_real_lot_files() {
-    let Ok(archive) = std::env::var("HARBOR_SIMS_TRAY_ARCHIVE") else {
+    let Ok(archive) = std::env::var("HAVOC_SIMS_TRAY_ARCHIVE") else {
         return;
     };
     let f = Fixture::new();
@@ -266,8 +266,8 @@ fn tray_set_identification_keeps_rooms_households_and_export_ids_distinct() {
 #[test]
 #[ignore = "Owned worker for Tray publication/recovery boundaries"]
 fn interruption_worker() {
-    let root = std::env::var("HARBOR_TRAY_ROOT").unwrap();
-    let action = std::env::var("HARBOR_TRAY_ACTION").unwrap();
+    let root = std::env::var("HAVOC_TRAY_ROOT").unwrap();
+    let action = std::env::var("HAVOC_TRAY_ACTION").unwrap();
     if action == "recover" {
         Store::connect(&root).unwrap().recover().unwrap();
     } else {
@@ -304,10 +304,10 @@ fn interrupt(f: &Fixture, phase: &str, action: &str) {
     );
     let mut cmd = Command::new(std::env::current_exe().unwrap());
     cmd.args(["--exact", &worker, "--ignored", "--nocapture"])
-        .env("HARBOR_TRAY_ROOT", f.path())
-        .env("HARBOR_TRAY_ACTION", action)
-        .env("HARBOR_SAVE_INTERRUPT_PHASE", phase)
-        .env("HARBOR_SAVE_INTERRUPT_MARKER", &marker)
+        .env("HAVOC_TRAY_ROOT", f.path())
+        .env("HAVOC_TRAY_ACTION", action)
+        .env("HAVOC_SAVE_INTERRUPT_PHASE", phase)
+        .env("HAVOC_SAVE_INTERRUPT_MARKER", &marker)
         .stdout(Stdio::null())
         .stderr(Stdio::inherit());
     #[cfg(windows)]

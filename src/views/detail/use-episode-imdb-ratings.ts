@@ -1,23 +1,23 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {
-  harborImdbEpisodes,
-  harborImdbEpisodesCached,
-  subscribeHarborImdbEpisodes,
-} from "@/lib/providers/harbor-imdb";
+  havocImdbEpisodes,
+  havocImdbEpisodesCached,
+  subscribeHavocImdbEpisodes,
+} from "@/lib/providers/havoc-imdb";
 import { omdbSeasonRatings } from "@/lib/providers/omdb";
 import { createOmdbSeasonQueue } from "@/lib/omdb-season-queue";
 import { searchCinemeta } from "@/lib/search";
 
 const NO_RATINGS = new Map<string, number>();
 
-export function useHarborEpisodeRatings(imdbId: string | null): ReadonlyMap<string, number> {
+export function useHavocEpisodeRatings(imdbId: string | null): ReadonlyMap<string, number> {
   const id = imdbId && /^tt\d+$/.test(imdbId) ? imdbId : null;
   const subscribe = useCallback(
-    (listener: () => void) => (id ? subscribeHarborImdbEpisodes(id, listener) : () => {}),
+    (listener: () => void) => (id ? subscribeHavocImdbEpisodes(id, listener) : () => {}),
     [id],
   );
   const snapshot = useCallback(
-    () => (id ? harborImdbEpisodesCached(id) : undefined) ?? NO_RATINGS,
+    () => (id ? havocImdbEpisodesCached(id) : undefined) ?? NO_RATINGS,
     [id],
   );
   const ratings = useSyncExternalStore(subscribe, snapshot, () => NO_RATINGS);
@@ -26,13 +26,13 @@ export function useHarborEpisodeRatings(imdbId: string | null): ReadonlyMap<stri
     if (!id) return;
     let cancelled = false;
     let retry: ReturnType<typeof setTimeout> | undefined;
-    void harborImdbEpisodes(id)
+    void havocImdbEpisodes(id)
       .then((map) => {
         if (cancelled || map.size > 0) return;
         // Retry once after the negative cache expires; unmounting or changing
         // titles cancels the retry rather than polling in the background.
         retry = setTimeout(() => {
-          if (!cancelled) void harborImdbEpisodes(id).catch(() => {});
+          if (!cancelled) void havocImdbEpisodes(id).catch(() => {});
         }, 60_000);
       })
       .catch(() => {});
@@ -57,13 +57,13 @@ export function useEntryEpisodeRatings(
   year: number | null,
 ): { ratings: ReadonlyMap<string, number>; season: number | null } {
   const [entryId, setEntryId] = useState<string | null>(null);
-  const baseRatings = useHarborEpisodeRatings(imdbId);
+  const baseRatings = useHavocEpisodeRatings(imdbId);
 
   useEffect(() => {
     setEntryId(null);
     if (!imdbId || entrySeason == null || entrySeason <= 1 || !title) return;
     let cancelled = false;
-    void harborImdbEpisodes(imdbId)
+    void havocImdbEpisodes(imdbId)
       .then(async (map) => {
         if (cancelled) return;
         if ([...map.keys()].some((key) => key.startsWith(`${entrySeason}:`))) return;
@@ -83,7 +83,7 @@ export function useEntryEpisodeRatings(
     };
   }, [imdbId, entrySeason, title, year]);
 
-  const entryRatings = useHarborEpisodeRatings(entryId);
+  const entryRatings = useHavocEpisodeRatings(entryId);
   return entryId ? { ratings: entryRatings, season: 1 } : { ratings: baseRatings, season: null };
 }
 
@@ -98,7 +98,7 @@ export function useEpisodeImdbRatings(
   const key = JSON.stringify([imdbId, omdbKey]);
   const [result, setResult] = useState({
     key: "",
-    harbor: new Map<string, number>(),
+    havoc: new Map<string, number>(),
     omdb: new Map<string, number>(),
   });
   const queueRef = useRef<{
@@ -109,9 +109,9 @@ export function useEpisodeImdbRatings(
   useEffect(() => {
     let cancelled = false;
     // The two sources answer in whatever order the network gives them, so keep them apart and rank
-    // them when read, Harbor first, matching src/lib/imdb-rating.ts. Merging in arrival order would
+    // them when read, Havoc Cine first, matching src/lib/imdb-rating.ts. Merging in arrival order would
     // make the badge depend on which request happened to finish last.
-    const publish = (source: "harbor" | "omdb", ratings: Map<string, number>) => {
+    const publish = (source: "havoc" | "omdb", ratings: Map<string, number>) => {
       const valid = new Map<string, number>();
       for (const [coordinate, rating] of ratings) {
         if (Number.isFinite(rating) && rating > 0 && rating <= 10) valid.set(coordinate, rating);
@@ -121,7 +121,7 @@ export function useEpisodeImdbRatings(
         const held = previous.key === key ? previous : null;
         return {
           key,
-          harbor: source === "harbor" ? valid : (held?.harbor ?? new Map<string, number>()),
+          havoc: source === "havoc" ? valid : (held?.havoc ?? new Map<string, number>()),
           omdb:
             source === "omdb"
               ? new Map([...(held?.omdb ?? new Map<string, number>()), ...valid])
@@ -130,9 +130,9 @@ export function useEpisodeImdbRatings(
       });
     };
     if (imdbId?.match(/^tt\d+$/)) {
-      // Independent requests: a retired Harbor server must not hold up OMDb.
-      void harborImdbEpisodes(imdbId)
-        .then((ratings) => publish("harbor", ratings))
+      // Independent requests: a retired Havoc Cine server must not hold up OMDb.
+      void havocImdbEpisodes(imdbId)
+        .then((ratings) => publish("havoc", ratings))
         .catch(() => {});
       if (omdbKey) {
         const queue = createOmdbSeasonQueue(
@@ -164,6 +164,6 @@ export function useEpisodeImdbRatings(
   }, [key, seasonsKey]);
   return useMemo(() => {
     if (result.key !== key) return new Map<string, number>();
-    return new Map([...result.omdb, ...result.harbor]);
+    return new Map([...result.omdb, ...result.havoc]);
   }, [result, key]);
 }

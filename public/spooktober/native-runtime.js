@@ -21,7 +21,7 @@ const { loadFreshReleases } = __require("fresh-releases.js");
 const { loadHalloweenNight, isHalloweenNight, HALLOWEEN_NIGHT_SECTION } = __require("halloween-night.js");
 const { initShudderArt } = __require("shudder-art.js");
 const { mountEncounter } = __require("encounter.js");
-const { isHarborEmbedded, initHarborBridge, hostOpenItem, hostOpenPlaylist, notifyHarborReady } = __require("harbor-bridge.js");
+const { isHavocEmbedded, initHavocBridge, hostOpenItem, hostOpenPlaylist, notifyHavocReady } = __require("havoc-bridge.js");
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -37,7 +37,7 @@ let screening = { features: [], shudder: [], videos: [] };
 let musicUnavailable = false, catalogView, directorContext = null, playlistContext = null, collectionContext = null, dialogFromCatalog = false;
 let items = [], saved = new Set(), lastTrigger = null;
 try {
-    const data = JSON.parse(localStorage.getItem('harbor-spookfest-list') || '[]');
+    const data = JSON.parse(localStorage.getItem('havoc-spookfest-list') || '[]');
     if (Array.isArray(data))
         saved = new Set(data.filter(x => typeof x === 'string'));
 }
@@ -46,7 +46,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let motion = !reduced.matches;
 let hostPaused = false;
 try {
-    motion = !reduced.matches && localStorage.getItem('harbor-spookfest-motion') !== 'off';
+    motion = !reduced.matches && localStorage.getItem('havoc-spookfest-motion') !== 'off';
 }
 catch { }
 const sectionDefinitions = [
@@ -88,7 +88,7 @@ function shelf(def) {
     const scenery = id === 'new' ? `<div class="shelf-garden" aria-hidden="true"><img class="garden-tree" src="${art('foreground-tree')}" alt=""><img class="garden-ghost" src="${art('ghost-float')}" alt=""><img class="garden-stone-front" src="${art('headstone-ornate')}" alt=""><img class="garden-grass" src="${art('grass-clump')}" alt=""></div>` : id === 'books' ? `<div class="reading-stone" aria-hidden="true"><img src="${art('headstone-cross')}" alt=""><img src="${art('grass-clump')}" alt=""></div>` : '';
     return `<section id="section-${id}" class="shelf scene ${id === 'cozy' ? 'cozy-shelf' : ''}" data-section="${id}" tabindex="-1" aria-labelledby="heading-${id}">
    
-   <div class="section-top"><div class="section-heading"><img class="collection-icon" src="/spooktober/assets/icons/${({ classics: 'midnight-film', new: 'candle', series: 'ghost-tv', books: 'haunted-book', manga: 'ink-eye', cozy: 'candy', modern: 'moon', anime: 'anime-spirit', international: 'ink-eye', music: 'haunted-record', 'true-crime': 'case-file', gotham: 'moon' })[id]}.svg" alt=""><div><h2 id="heading-${id}">${title}</h2><p>${id === 'music' ? selected.length + (isHarborEmbedded ? ' songs. Play in Harbor.' : ' songs. Listen to previews.') : id === 'manga' ? selected.length + ' titles to discover.' : id === 'true-crime' ? selected.length + ' documentaries and docuseries.' : id === 'anime' ? selected.length + ' anime series &amp; films.' : description}</p></div></div>${sectionAction(id)}</div></div>
+   <div class="section-top"><div class="section-heading"><img class="collection-icon" src="/spooktober/assets/icons/${({ classics: 'midnight-film', new: 'candle', series: 'ghost-tv', books: 'haunted-book', manga: 'ink-eye', cozy: 'candy', modern: 'moon', anime: 'anime-spirit', international: 'ink-eye', music: 'haunted-record', 'true-crime': 'case-file', gotham: 'moon' })[id]}.svg" alt=""><div><h2 id="heading-${id}">${title}</h2><p>${id === 'music' ? selected.length + (isHavocEmbedded ? ' songs. Play in Havoc Cine.' : ' songs. Listen to previews.') : id === 'manga' ? selected.length + ' titles to discover.' : id === 'true-crime' ? selected.length + ' documentaries and docuseries.' : id === 'anime' ? selected.length + ' anime series &amp; films.' : description}</p></div></div>${sectionAction(id)}</div></div>
    ${id === 'new' ? '<div class="new-release-layout">' : ''}${railMarkup(selected.map(i => card(i, true)).join(''), title, 'media-row', id === 'new' ? 'garden-rail' : '')}
    ${scenery}${id === 'new' ? '</div>' : ''}
  </section>`;
@@ -158,7 +158,7 @@ document.addEventListener('click', e => {
     }
     const direction = e.target.closest('[data-direction]');
     if (direction) {
-        scrollRail($('.rail-track', direction.closest('.harbor-rail')), Number(direction.dataset.direction));
+        scrollRail($('.rail-track', direction.closest('.havoc-rail')), Number(direction.dataset.direction));
         return;
     }
     const director = e.target.closest('[data-director]');
@@ -265,7 +265,7 @@ function openCollection(id, trigger, filter = 'all') {
 }
 function syncFeatureSaves() { $$('[data-feature-save]').forEach(b => { const active = saved.has(b.dataset.featureSave); b.setAttribute('aria-pressed', String(active)); $('span', b).textContent = active ? 'Saved' : 'Save'; }); }
 function persist() { syncFeatureSaves(); catalogView?.refreshSaved(); try {
-    localStorage.setItem('harbor-spookfest-list', JSON.stringify([...saved]));
+    localStorage.setItem('havoc-spookfest-list', JSON.stringify([...saved]));
 }
 catch {
     toast('Your list is available for this visit.');
@@ -279,7 +279,7 @@ else
     $('#about-button').focus({ preventScroll: true }); });
 let toastTimer;
 function toast(message) { clearTimeout(toastTimer); $('#toast').textContent = message; $('#toast').classList.add('visible'); toastTimer = setTimeout(() => $('#toast').classList.remove('visible'), 2800); }
-$('#about-button').onclick = e => showDialog(`<div class="list-content"><p class="eyebrow">HARBOR SPOOKTOBER</p><h2 id="dialog-title" style="margin-top:16px">About Spooktober</h2><p>${isHarborEmbedded ? 'Explore Halloween films, shows, books, manga and music in Harbor. Films and shows open their Harbor details; songs and playlists use your music player.' : 'A standalone design preview using Harbor’s original vector artwork. The opening 2026 films follow Cinemeta’s horror popularity feed checked September 28, 2026. Seasonal, upcoming and service picks follow; this preview is a dated snapshot. Your list stays in this browser. ' + items.filter(i => i.type === 'Music' && i.preview).length + ' song previews, curated playlists and ' + screening.videos.length + ' official YouTube videos are available; full films and the Harbor library are not connected.'}</p><p style="margin-top:18px">Recent release details checked September 28, 2026. Dates refer to the U.S. release where shown; availability varies by region. Cover art belongs to its respective owners.</p><div class="about-links"><a href="credits.html" target="_blank" rel="noopener">Artwork &amp; sources ↗</a><a href="/spooktober/assets/art/Harbor-Spookfest-Original.svg" target="_blank">Original illustration ↗</a></div></div>`, e.currentTarget);
+$('#about-button').onclick = e => showDialog(`<div class="list-content"><p class="eyebrow">HAVOC CINE SPOOKTOBER</p><h2 id="dialog-title" style="margin-top:16px">About Spooktober</h2><p>${isHavocEmbedded ? 'Explore Halloween films, shows, books, manga and music in Havoc Cine. Films and shows open their Havoc Cine details; songs and playlists use your music player.' : 'A standalone design preview using Havoc Cine’s original vector artwork. The opening 2026 films follow Cinemeta’s horror popularity feed checked September 28, 2026. Seasonal, upcoming and service picks follow; this preview is a dated snapshot. Your list stays in this browser. ' + items.filter(i => i.type === 'Music' && i.preview).length + ' song previews, curated playlists and ' + screening.videos.length + ' official YouTube videos are available; full films and the Havoc Cine library are not connected.'}</p><p style="margin-top:18px">Recent release details checked September 28, 2026. Dates refer to the U.S. release where shown; availability varies by region. Cover art belongs to its respective owners.</p><div class="about-links"><a href="credits.html" target="_blank" rel="noopener">Artwork &amp; sources ↗</a><a href="/spooktober/assets/art/HavocCine-Spookfest-Original.svg" target="_blank">Original illustration ↗</a></div></div>`, e.currentTarget);
 let resizeTimer;
 window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => $$('.rail-track').forEach(updateRail), 100); }, { passive: true });
 async function init() {
@@ -372,7 +372,7 @@ async function init() {
         initBackToTop();
         catalogView?.refreshSaved();
         restorePageRoute();
-        notifyHarborReady();
+        notifyHavocReady();
     }
     catch {
         $('#collections').innerHTML = '<div class="collection-error"><p>The collection couldn’t load.</p><button class="primary-button" id="retry">Try again</button></div>';
@@ -516,7 +516,7 @@ function scheduleEye(s, first = false) {
     }, first ? EYE_TIMING.first + s.index * EYE_TIMING.stagger : EYE_TIMING.rest + Math.random() * EYE_TIMING.variation);
 }
 function syncWatchers() { eyeStates.forEach(s => scheduleEye(s, true)); }
-initHarborBridge({ onVisibilityChange(paused) {
+initHavocBridge({ onVisibilityChange(paused) {
         hostPaused = paused;
         setMotion();
         syncWatchers();
@@ -1335,10 +1335,10 @@ async function loadHalloweenNight(items, date = new Date()) {
 
 Object.assign(__exports,{HALLOWEEN_NIGHT_SECTION,isHalloweenNight,loadHalloweenNight});
 },
-"harbor-bridge.js":(__env,__require,__exports)=>{
+"havoc-bridge.js":(__env,__require,__exports)=>{
 const {document,window,history,location,fetch,matchMedia,addEventListener,removeEventListener,scrollTo,setTimeout,clearTimeout,requestAnimationFrame,cancelAnimationFrame,IntersectionObserver,ResizeObserver,MutationObserver}=__env;
-const CHANNEL = 'harbor-spooktober';
-const isHarborEmbedded = true;
+const CHANNEL = 'havoc-spooktober';
+const isHavocEmbedded = true;
 function send(intent, payload = {}) { window.__spookIntent({ channel: CHANNEL, intent, ...payload }); return true; }
 function hostItem(item) {
     const result = {};
@@ -1371,9 +1371,9 @@ function hostOpenItem(item) {
 function hostOpenVideo(video) { if (!video || typeof video.id !== 'string' || !/^[\w-]{11}$/.test(video.id))
     return false; return send('video', { item: { id: video.id, title: String(video.title || ''), artist: String(video.artist || ''), image: typeof video.image === 'string' ? new URL(video.image, location.href).href : '' } }); }
 function hostOpenPlaylist(id) { return typeof id === 'string' && send('playlist', { id }); }
-function notifyHarborReady() { return send('ready'); }
-function initHarborBridge({ onVisibilityChange } = {}) {
-    document.body.classList.add('harbor-native');
+function notifyHavocReady() { return send('ready'); }
+function initHavocBridge({ onVisibilityChange } = {}) {
+    document.body.classList.add('havoc-native');
     document.addEventListener('visibilitychange', () => onVisibilityChange?.(document.hidden));
     function external(event) {
         if (event.type === 'auxclick' && event.button !== 1)
@@ -1418,7 +1418,7 @@ function initHarborBridge({ onVisibilityChange } = {}) {
     });
 }
 
-Object.assign(__exports,{isHarborEmbedded,hostOpenItem,hostOpenVideo,hostOpenPlaylist,notifyHarborReady,initHarborBridge});
+Object.assign(__exports,{isHavocEmbedded,hostOpenItem,hostOpenVideo,hostOpenPlaylist,notifyHavocReady,initHavocBridge});
 },
 "hero-depth.js":(__env,__require,__exports)=>{
 const {document,window,history,location,fetch,matchMedia,addEventListener,removeEventListener,scrollTo,setTimeout,clearTimeout,requestAnimationFrame,cancelAnimationFrame,IntersectionObserver,ResizeObserver,MutationObserver}=__env;
@@ -1832,7 +1832,7 @@ function createPageNavigation(onLeave, restoreRoute) {
         host.hidden = key === 'event';
         host.replaceChildren(...(page.node ? [page.node] : []));
         document.body.classList.toggle('viewing-page', key !== 'event');
-        document.title = key === 'event' ? 'Harbor · Spooktober' : `${page.title} · Spooktober`;
+        document.title = key === 'event' ? 'Havoc Cine · Spooktober' : `${page.title} · Spooktober`;
         if (restore && page.focus?.isConnected)
             page.focus.focus({ preventScroll: true });
         else if (page.node) {
@@ -1897,7 +1897,7 @@ const totalTime = value => {
 };
 const searchable = value => String(value ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();
 const initialized = new WeakMap();
-// Original Harbor Illustrator masters, prepared identically to music-glyph.tsx.
+// Original Havoc Cine Illustrator masters, prepared identically to music-glyph.tsx.
 const playIcon = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><g> <path fill=\"currentColor\" d=\"M7.05,3.45c-0.66-0.41-1.5,0.07-1.5,0.84v15.42c0,0.77,0.84,1.25,1.5,0.84l12.34-7.71 c0.62-0.39,0.62-1.29,0-1.68L7.05,3.45z\"/> </g></svg>";
 const pauseIcon = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><g> <path fill=\"currentColor\" d=\"M5.45,3.5h2.9c0.5799,0,1.05,0.4701,1.05,1.05v14.9c0,0.5799-0.4701,1.05-1.05,1.05h-2.9 c-0.5799,0-1.05-0.4701-1.05-1.05V4.55C4.4,3.9701,4.8701,3.5,5.45,3.5L5.45,3.5z\"/> <path fill=\"currentColor\" d=\"M15.65,3.5h2.9c0.5799,0,1.05,0.4701,1.05,1.05v14.9c0,0.5799-0.4701,1.05-1.05,1.05 h-2.9c-0.5799,0-1.05-0.4701-1.05-1.05V4.55C14.6,3.9701,15.0701,3.5,15.65,3.5L15.65,3.5z\"/> </g></svg>";
 const shuffleIcon = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><g> <path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"10\" d=\" M1.6,5.1h3.2c5.8,0,6.1,13.8,11.6,13.8H18\"/> <path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"10\" d=\" M1.6,18.9h3.2c2.36,0,3.77-2.12,5.02-5.1\"/> <path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"10\" d=\" M13.23,7.76c0.89-1.65,1.89-2.66,3.17-2.66H18\"/> <path fill=\"currentColor\" d=\"M16.75,1.85c-0.51-0.3-0.87,0.13-0.58,0.6c0.69,1.1,1.09,1.98,1.23,2.65c-0.14,0.67-0.54,1.55-1.23,2.65 c-0.29,0.47,0.07,0.9,0.58,0.6l5.37-2.66c0.48-0.24,0.48-0.94,0-1.18L16.75,1.85z\"/> <path fill=\"currentColor\" d=\"M16.75,15.65c-0.51-0.3-0.87,0.13-0.58,0.6c0.69,1.1,1.09,1.98,1.23,2.65c-0.14,0.67-0.54,1.55-1.23,2.65 c-0.29,0.47,0.07,0.9,0.58,0.6l5.37-2.66c0.48-0.24,0.48-0.94,0-1.18L16.75,15.65z\"/> </g></svg>";
@@ -2217,7 +2217,7 @@ Object.assign(__exports,{playlistPage,initPlaylistPage});
 },
 "rails.js":(__env,__require,__exports)=>{
 const {document,window,history,location,fetch,matchMedia,addEventListener,removeEventListener,scrollTo,setTimeout,clearTimeout,requestAnimationFrame,cancelAnimationFrame,IntersectionObserver,ResizeObserver,MutationObserver}=__env;
-// Mirrors Harbor's Row/NavChevron controls for this standalone review surface.
+// Mirrors Havoc Cine's Row/NavChevron controls for this standalone review surface.
 const CHEVRON = 'M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z';
 const RAIL = { dragThreshold: 6, minDuration: 280, maxDuration: 620, baseDuration: 260, distanceTime: .45, friction: .004 };
 const states = new WeakMap();
@@ -2262,10 +2262,10 @@ function fitRail(row) {
 function railMarkup(content, title, trackClass = 'media-row', extraClass = '') {
     const label = title.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const edge = (dir, name) => `<button class="rail-edge rail-${name}" data-direction="${dir}" aria-label="Scroll ${name}: ${label}" disabled tabindex="-1"><span><svg viewBox="0 0 320 512" aria-hidden="true"><path d="${CHEVRON}" fill="currentColor"/></svg></span></button>`;
-    return `<div class="harbor-rail ${extraClass}"><div class="rail-track ${trackClass}" role="group" aria-label="${label}">${content}</div>${edge(-1, 'left')}${edge(1, 'right')}</div>`;
+    return `<div class="havoc-rail ${extraClass}"><div class="rail-track ${trackClass}" role="group" aria-label="${label}">${content}</div>${edge(-1, 'left')}${edge(1, 'right')}</div>`;
 }
 function updateRail(row) {
-    const rail = row.closest('.harbor-rail');
+    const rail = row.closest('.havoc-rail');
     if (!rail)
         return;
     const left = rail.querySelector('.rail-left'), right = rail.querySelector('.rail-right');
@@ -2612,7 +2612,7 @@ function initShudderArt() {
     shelf.querySelector('.shudder-splatter-scene')?.remove();
     shelf.insertAdjacentHTML('afterbegin', '<div class="shudder-knife-scene" aria-hidden="true"><div class="shudder-figure"><div class="slasher-body-lean"><img class="shudder-figure-body" src="/spooktober/assets/art/shudder-figure-body.svg?v=1" alt="" loading="lazy" width="280" height="520"><div class="slasher-head"><img src="/spooktober/assets/art/shudder-figure-head.svg?v=1" alt="" loading="lazy" width="280" height="520"></div>' + ARM + '</div></div></div>');
     shelf.insertAdjacentHTML('afterbegin', '<div class="shudder-splatter-scene" aria-hidden="true"><div class="shudder-blood-hit blood-near">' + SPLATTER + '</div><div class="shudder-blood-hit blood-far">' + SPLATTER + '</div><div class="shudder-blood-hit blood-crown">' + SPLATTER + '</div></div>');
-    const rail = shelf.querySelector('.harbor-rail'), poster = shelf.querySelector('.poster-wrap');
+    const rail = shelf.querySelector('.havoc-rail'), poster = shelf.querySelector('.poster-wrap');
     function measureBlood() {
         if (!rail || !poster)
             return;

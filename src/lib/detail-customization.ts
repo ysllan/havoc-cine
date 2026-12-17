@@ -5,7 +5,7 @@ export type DetailCustomization = {
   hidden: string[];
 };
 
-const KEY = "harbor.detailLayout";
+const KEY = "havoc.detailLayout";
 const EMPTY: DetailCustomization = { order: [], hidden: [] };
 
 export function loadDetailCustomization(): DetailCustomization {

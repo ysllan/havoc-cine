@@ -8,7 +8,7 @@ export default {
   "games.searchUi.settings": "Cài đặt AI",
   "games.searchUi.setup": "Kết nối nhà cung cấp AI",
   "games.searchUi.setupNote":
-    "Dùng cùng tài khoản OpenRouter hoặc Groq và mô hình bạn đã dùng trong Harbor.",
+    "Dùng cùng tài khoản OpenRouter hoặc Groq và mô hình bạn đã dùng trong Havoc Cine.",
   "games.searchUi.aiHint": "Nhấn Enter khi sẵn sàng. Bộ lọc đã chọn cũng áp dụng cho kết quả AI.",
   "games.searchUi.thinking": "Đang tìm trò chơi và kiểm tra trên Steam…",
   "games.searchUi.verified": "{count} kết quả Steam · Gợi ý AI",

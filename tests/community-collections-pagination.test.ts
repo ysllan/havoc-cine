@@ -257,7 +257,7 @@ test("page adapter forwards cursor, abort signal and auth; normalizes artwork an
       },
     },
     "@/lib/theme-auth": { authToken: () => "fixture-token" },
-    "@/lib/config/endpoints": { HARBOR_API_BASE: "https://harborcommunity.site" },
+    "@/lib/config/endpoints": { HAVOC_API_BASE: "https://harborcommunity.site" },
     "@/lib/collections": {
       absCollectionImage: (path: string) =>
         path ? `https://harborcommunity.site${path}` : undefined,

@@ -122,7 +122,7 @@ function searchHarness() {
       ri = si = ei = 0;
       pending = [];
       const tree = exports.SearchOverlay();
-      const node = find(tree, (el) => el.props?.className?.startsWith("harbor-search-body"));
+      const node = find(tree, (el) => el.props?.className?.startsWith("havoc-search-body"));
       if (node) {
         element ??= { scrollTop: 0 };
         node.props.ref.current = element;

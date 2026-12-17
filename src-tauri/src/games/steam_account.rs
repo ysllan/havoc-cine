@@ -155,7 +155,7 @@ fn client() -> Result<reqwest::Client> {
         .timeout(Duration::from_secs(15))
         .connect_timeout(Duration::from_secs(8))
         .redirect(reqwest::redirect::Policy::none())
-        .user_agent("Harbor-Games/1.0")
+        .user_agent("Havoc Cine-Games/1.0")
         .build()
         .map_err(|_| "steam_account_network")
 }

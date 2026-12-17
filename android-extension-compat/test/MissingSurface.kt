@@ -1,4 +1,4 @@
-package harbor.capstan.test
+package havoc.capstan.test
 
 import java.io.File
 import java.util.zip.ZipFile

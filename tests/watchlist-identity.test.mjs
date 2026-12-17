@@ -61,11 +61,11 @@ const trakt = (tmdb, imdb, year) => ({
 test("card watchlist checks reuse parsed entries and observe writes and profile switches", () => {
   const values = new Map([
     [
-      "harbor.profiles.v1",
+      "havoc.profiles.v1",
       JSON.stringify({ activeId: "one", profiles: [{ id: "one" }, { id: "two" }] }),
     ],
-    ["harbor.watchlist.v1.one", JSON.stringify([local("tt1")])],
-    ["harbor.watchlist.v1.two", JSON.stringify([local("tt2")])],
+    ["havoc.watchlist.v1.one", JSON.stringify([local("tt1")])],
+    ["havoc.watchlist.v1.two", JSON.stringify([local("tt2")])],
   ]);
   const storage = {
     getItem: (key) => values.get(key) ?? null,
@@ -88,7 +88,7 @@ test("card watchlist checks reuse parsed entries and observe writes and profile 
   const originalParse = JSON.parse;
   let entryParses = 0;
   JSON.parse = (raw, ...args) => {
-    if (raw === values.get("harbor.watchlist.v1.one")) entryParses++;
+    if (raw === values.get("havoc.watchlist.v1.one")) entryParses++;
     return originalParse(raw, ...args);
   };
   try {
@@ -100,9 +100,9 @@ test("card watchlist checks reuse parsed entries and observe writes and profile 
   watchlist.addToWatchlist({ id: "tt3", name: "Added", type: "movie" });
   assert.equal(watchlist.watchlistHas("tt3"), true);
   assert.equal(watchlist.watchlistHas("tt1"), true);
-  values.set("harbor.watchlist.v1.one", "[]");
+  values.set("havoc.watchlist.v1.one", "[]");
   assert.equal(watchlist.watchlistHas("tt1"), false);
-  values.set("harbor.profiles.v1", JSON.stringify({ activeId: "two", profiles: [{ id: "two" }] }));
+  values.set("havoc.profiles.v1", JSON.stringify({ activeId: "two", profiles: [{ id: "two" }] }));
   assert.equal(watchlist.watchlistHas("tt2"), true);
   assert.equal(watchlist.watchlistHas("tt3"), false);
 });
@@ -324,7 +324,7 @@ test("a late Nuvio snapshot cannot clear the next account's watchlist membership
 
     api.WatchlistSync();
     accountId = "user-b";
-    listeners.get("harbor:nuvio-state-changed")();
+    listeners.get("havoc:nuvio-state-changed")();
     finishB([{ content_id: "tt-b" }]);
     await pullB;
     finishA([]);

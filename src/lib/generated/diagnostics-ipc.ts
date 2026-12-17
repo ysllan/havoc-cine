@@ -1,4 +1,4 @@
-// Generated from src-tauri/src/diagnostics.rs; do not edit. Regenerate: HARBOR_WRITE_BINDINGS=1 cargo test export_bindings
+// Generated from src-tauri/src/diagnostics.rs; do not edit. Regenerate: HAVOC_WRITE_BINDINGS=1 cargo test export_bindings
 
 export type CollectInput = { requestId: string, ticket: string, runtimeText: string, };
 

@@ -1,6 +1,6 @@
 import { markPlaybackTrace } from "@/lib/perf/playback-trace";
 import { useEffect, useRef, useState } from "react";
-import { HarborLoader } from "@/components/harbor-loader";
+import { HavocLoader } from "@/components/havoc-loader";
 import { CustomArtwork } from "@/components/custom-artwork";
 import type { PlayerSnapshot } from "@/lib/player/bridge";
 import { isLocalUrl } from "@/lib/player/local-url";
@@ -120,7 +120,7 @@ export function CinematicPlayerLoader({
   return (
     <div
       data-tauri-drag-region
-      className={`harbor-connecting absolute inset-0 z-[80] overflow-hidden transition-opacity duration-300 ${
+      className={`havoc-connecting absolute inset-0 z-[80] overflow-hidden transition-opacity duration-300 ${
         kid ? "bg-[#0c4a6e]" : "bg-black"
       } ${showing ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`}
     >
@@ -130,13 +130,13 @@ export function CinematicPlayerLoader({
           src={backdrop}
           alt=""
           aria-hidden
-          className={`harbor-connecting-art absolute inset-0 h-full w-full object-cover saturate-150 ${
+          className={`havoc-connecting-art absolute inset-0 h-full w-full object-cover saturate-150 ${
             kid ? "opacity-20 blur-[36px]" : "opacity-40 blur-[28px]"
           }`}
         />
       )}
       <div
-        className={`harbor-connecting-veil absolute inset-0 ${
+        className={`havoc-connecting-veil absolute inset-0 ${
           kid
             ? "bg-gradient-to-b from-[#3aa6c4]/85 via-[#1c789f]/88 to-[#0a3d5c]/94"
             : "bg-gradient-to-b from-black/65 via-black/55 to-black/85"
@@ -181,7 +181,7 @@ export function CinematicPlayerLoader({
       )}
       <div
         data-tauri-drag-region
-        className="harbor-connecting-body relative flex h-full flex-col items-center justify-center gap-7 px-8 text-center"
+        className="havoc-connecting-body relative flex h-full flex-col items-center justify-center gap-7 px-8 text-center"
       >
         <LoaderLogoOrText
           logo={pinnedLogo ?? localizedLogo ?? src.meta.logo ?? null}
@@ -208,13 +208,13 @@ export function CinematicPlayerLoader({
               <div className="flex items-center gap-2.5">
                 <button
                   onClick={onCancel}
-                  className="harbor-connecting-btn flex h-11 cursor-pointer items-center rounded-full bg-[#34343b] px-6 text-[13.5px] font-medium text-white/90 transition-colors hover:bg-[#41414a]"
+                  className="havoc-connecting-btn flex h-11 cursor-pointer items-center rounded-full bg-[#34343b] px-6 text-[13.5px] font-medium text-white/90 transition-colors hover:bg-[#41414a]"
                 >
                   {t("Go back")}
                 </button>
                 <button
                   onClick={prep.retry}
-                  className="harbor-connecting-btn2 flex h-11 cursor-pointer items-center rounded-full bg-[#26262c] px-6 text-[13.5px] font-medium text-white/70 transition-colors hover:bg-[#31313a] hover:text-white"
+                  className="havoc-connecting-btn2 flex h-11 cursor-pointer items-center rounded-full bg-[#26262c] px-6 text-[13.5px] font-medium text-white/70 transition-colors hover:bg-[#31313a] hover:text-white"
                 >
                   {t("Try again")}
                 </button>
@@ -248,7 +248,7 @@ export function CinematicPlayerLoader({
             </div>
           )
         ) : (
-          <HarborLoader size="md" caption={isLocal ? t("Loading") : t("Connecting")} />
+          <HavocLoader size="md" caption={isLocal ? t("Loading") : t("Connecting")} />
         )}
         {!kid && showEngineActivity && !isLocalEngine && (
           <p className="text-[12.5px] font-medium tracking-wide text-white/50 tabular-nums">
@@ -266,7 +266,7 @@ export function CinematicPlayerLoader({
       {!(isLocalEngine && prep.phase === "no-peers") && (
         <button
           onClick={onCancel}
-          className="harbor-connecting-btn absolute bottom-10 left-1/2 z-10 flex h-11 -translate-x-1/2 cursor-pointer items-center gap-2 rounded-full bg-[#34343b] px-6 text-[13.5px] font-medium text-white/85 transition-colors hover:bg-[#41414a]"
+          className="havoc-connecting-btn absolute bottom-10 left-1/2 z-10 flex h-11 -translate-x-1/2 cursor-pointer items-center gap-2 rounded-full bg-[#34343b] px-6 text-[13.5px] font-medium text-white/85 transition-colors hover:bg-[#41414a]"
         >
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
             <path

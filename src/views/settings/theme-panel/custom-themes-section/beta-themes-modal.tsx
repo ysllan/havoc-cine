@@ -6,7 +6,7 @@ import { BETA_THEMES, type ThemeCredit, type ThemePreset } from "@/lib/theme";
 import { isBackKey } from "@/lib/keyboard-navigation/geometry";
 import { useT } from "@/lib/i18n";
 import { openUrl } from "@/lib/window";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 import { requestOpenProfile } from "@/lib/social/open-profile";
 import { fetchSummary } from "@/views/profile/profile-api";
 import { Avatar, VerifiedCheck } from "@/views/profile/profile-bits";
@@ -256,16 +256,16 @@ function ThemeCredit({
   credit: ThemeCredit;
   onOpenProfile: (handle: string) => void;
 }) {
-  const harbor = credit.harbor;
-  const profile = useCreditProfile(harbor);
+  const havoc = credit.havoc;
+  const profile = useCreditProfile(havoc);
   const name = profile?.alias?.trim() || credit.name;
   return (
     <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13.5px] leading-[18px] text-ink-subtle">
-      {harbor ? (
+      {havoc ? (
         <button
           type="button"
-          onClick={() => onOpenProfile(harbor)}
-          title={`${HARBOR_API_BASE}/u/${harbor}`}
+          onClick={() => onOpenProfile(havoc)}
+          title={`${HAVOC_API_BASE}/u/${havoc}`}
           className="flex items-center gap-1.5 rounded-full text-ink-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <Avatar src={profile?.avatarUrl} size={22} alias={name} />

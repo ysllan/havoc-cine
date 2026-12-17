@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { readMusicPreference, writeMusicPreference } from "./preferences";
 
-const KEY = "harbor.music.recents.hidden.v1";
+const KEY = "havoc.music.recents.hidden.v1";
 
 function read(): string[] {
   try {

@@ -3,7 +3,7 @@ import { useTogether } from "@/lib/together/provider";
 import { useT } from "@/lib/i18n";
 import { useView } from "@/lib/view";
 
-const PREF_KEY = "harbor.together.followHostExit";
+const PREF_KEY = "havoc.together.followHostExit";
 
 type Pref = "leave" | "stay" | null;
 

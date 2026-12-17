@@ -71,5 +71,5 @@ test("all resolutions use adaptive selection when ffmpeg is available", () => {
   const downloadArgs = /fn download_args\([\s\S]*?\n\}/.exec(backend)?.[0] ?? "";
   assert.ok(downloadArgs, "download_args remains inspectable");
   assert.doesNotMatch(downloadArgs, /--skip-download/);
-  assert.match(backend, /after_move:HARBOR_TRAILER:/);
+  assert.match(backend, /after_move:HAVOC_TRAILER:/);
 });

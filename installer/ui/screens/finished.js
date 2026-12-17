@@ -1,7 +1,7 @@
 import { t } from "../i18n.js";
 import { launch, closeWindow } from "../bridge.js";
 export const id = "finished";
-export const title = "Harbor is ready";
+export const title = "Havoc Cine is ready";
 export const label = "Finished";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -114,7 +114,7 @@ export function render(mount, ctx) {
 
   const lead = document.createElement("p");
   lead.className = "t-lead";
-  lead.textContent = report ? t("Harbor is repaired") : t("Harbor is installed");
+  lead.textContent = report ? t("Havoc Cine is repaired") : t("Havoc Cine is installed");
 
   const sub = document.createElement("p");
   sub.className = "t-sub";
@@ -137,14 +137,14 @@ export function render(mount, ctx) {
 
   function paintOutcome() {
     outcome.textContent = ctx.state.launchNow
-      ? t("Harbor will open when this window closes.")
-      : t("Harbor will not open now.");
+      ? t("Havoc Cine will open when this window closes.")
+      : t("Havoc Cine will not open now.");
   }
 
   const choices = document.createElement("div");
   choices.className = "hb-fin-choices";
   choices.append(
-    choice(t("Launch Harbor now"), launchNow, (value) => {
+    choice(t("Launch Havoc Cine now"), launchNow, (value) => {
       ctx.setState({ launchNow: value });
       paintOutcome();
     }),

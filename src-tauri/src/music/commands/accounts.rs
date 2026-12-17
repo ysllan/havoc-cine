@@ -214,7 +214,7 @@ pub(crate) async fn scrobble_track(
     started_at: u64,
 ) -> Result<bool, String> {
     if let Err(error) = subsonic::scrobble(app, track, started_at).await {
-        eprintln!("[harbor::music] Subsonic scrobble failed: {error}");
+        eprintln!("[havoc::music] Subsonic scrobble failed: {error}");
     }
     let result = lastfm::scrobble(app, track, started_at).await;
     record_lastfm_health(app.state::<MusicState>().inner(), &result);

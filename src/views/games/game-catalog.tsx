@@ -76,7 +76,7 @@ export function GameCatalog({
   const t = useT();
   const [resultView, setResultView] = useState<"grid" | "rows">(() => {
     try {
-      return localStorage.getItem(`harbor.games.search-view:${profile}`) === "rows"
+      return localStorage.getItem(`havoc.games.search-view:${profile}`) === "rows"
         ? "rows"
         : "grid";
     } catch {
@@ -86,7 +86,7 @@ export function GameCatalog({
   const changeView = (value: "grid" | "rows") => {
     setResultView(value);
     try {
-      localStorage.setItem(`harbor.games.search-view:${profile}`, value);
+      localStorage.setItem(`havoc.games.search-view:${profile}`, value);
     } catch {
       /* Retain the session choice. */
     }

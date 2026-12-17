@@ -4,7 +4,7 @@ export type ExternalLinkDestination = {
   href: string;
   hostname: string;
   protocol: ExternalLinkProtocol;
-  canOpenInHarbor: boolean;
+  canOpenInHavocCine: boolean;
 };
 
 export type ExternalLinkParseFailureReason =
@@ -41,7 +41,7 @@ export function parseExternalLink(raw: string): ExternalLinkParseResult {
       href: url.href,
       hostname: url.hostname,
       protocol: url.protocol,
-      canOpenInHarbor: url.protocol === "https:",
+      canOpenInHavocCine: url.protocol === "https:",
     },
   };
 }

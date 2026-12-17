@@ -132,12 +132,12 @@ test("family-name parsing survives junk instead of guessing", () => {
 
 test("an uploaded font is registered from bytes, not a megabyte-long css url", () => {
   assert.match(picker, /const bytes = await file\.arrayBuffer\(\);/);
-  assert.match(picker, /new FontFace\(`harbor-font-\$\{id\}`, bytes, \{ display: "swap" \}\)/);
-  assert.doesNotMatch(picker, /new FontFace\(`harbor-font-\$\{id\}`, `url\(/);
+  assert.match(picker, /new FontFace\(`havoc-font-\$\{id\}`, bytes, \{ display: "swap" \}\)/);
+  assert.doesNotMatch(picker, /new FontFace\(`havoc-font-\$\{id\}`, `url\(/);
 });
 
 test("a font that failed to load is shown as broken instead of silently falling back", () => {
-  assert.match(picker, /face\.family === `harbor-font-\$\{f\.id\}` && face\.status === "loaded"/);
+  assert.match(picker, /face\.family === `havoc-font-\$\{f\.id\}` && face\.status === "loaded"/);
   assert.match(picker, /const broken = f\.custom && unloaded\.has/);
   assert.match(picker, /border-danger(?:\/40\s+bg-danger\/10|\s+bg-elevated)\s+text-danger/);
 });

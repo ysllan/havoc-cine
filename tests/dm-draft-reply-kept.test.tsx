@@ -7,7 +7,7 @@ import { JSDOM } from "jsdom";
 // store ask the server for the inbox, and the inbox says what a chat may do: answer a message,
 // send a picture. The storage is set alone, without a window, as these modules load without one.
 const stored = new Map([
-  ["harbor.theme-session", JSON.stringify({ token: "token", user: { id: "me", username: "me" } })],
+  ["havoc.theme-session", JSON.stringify({ token: "token", user: { id: "me", username: "me" } })],
 ]);
 Object.assign(globalThis, {
   localStorage: {

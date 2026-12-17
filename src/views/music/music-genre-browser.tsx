@@ -19,7 +19,7 @@ type Filters = { query: string; countries: string[]; family: string };
 const defaults: Filters = { query: "", countries: [], family: "" };
 function readFilters(mode: string): Filters {
   try {
-    const stored = JSON.parse(readMusicPreference(`harbor.music.genres.${mode}.v1`) ?? "null");
+    const stored = JSON.parse(readMusicPreference(`havoc.music.genres.${mode}.v1`) ?? "null");
     if (!stored) return defaults;
     return {
       query: typeof stored.query === "string" ? stored.query.slice(0, 120) : "",
@@ -52,7 +52,7 @@ export function MusicGenreBrowser({
     countryName(a).localeCompare(countryName(b), language),
   );
   useEffect(
-    () => writeMusicPreference(`harbor.music.genres.${mode}.v1`, JSON.stringify(filters)),
+    () => writeMusicPreference(`havoc.music.genres.${mode}.v1`, JSON.stringify(filters)),
     [filters, mode],
   );
   const filtered = filterMusicGenres(

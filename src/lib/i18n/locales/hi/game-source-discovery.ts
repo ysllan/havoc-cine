@@ -182,7 +182,7 @@ export default {
 
   "games.sources.discovery.change": "लिंक बदलें",
 
-  "games.sources.discovery.harbor": "HAVOC CINE कैटलॉग",
+  "games.sources.discovery.havoc": "HAVOC CINE कैटलॉग",
 
   "games.sources.discovery.community": "Hydra के अनुकूल कैटलॉग",
 

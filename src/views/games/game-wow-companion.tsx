@@ -22,7 +22,7 @@ import "./game-wow-companion.css";
 
 function readRegion(profile: string) {
   try {
-    return wowRegion(localStorage.getItem(`harbor.games.wow.region:${profile}`));
+    return wowRegion(localStorage.getItem(`havoc.games.wow.region:${profile}`));
   } catch {
     return "us" as const;
   }
@@ -212,7 +212,7 @@ export function GameWowCompanion({ active, profile }: { active: boolean; profile
               setRegion(next);
               setFailed(false);
               try {
-                localStorage.setItem(`harbor.games.wow.region:${profile}`, next);
+                localStorage.setItem(`havoc.games.wow.region:${profile}`, next);
               } catch {}
             }}
           />

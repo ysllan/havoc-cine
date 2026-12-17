@@ -83,10 +83,10 @@ test("existing nested platform precedence is unchanged and top-level support is 
     parse({ platform: "ps1", game: { steamId: 1, igdbId: 2 } }).entries[0].steamId,
     undefined,
   );
-  const harbor = (game?: object) =>
+  const havoc = (game?: object) =>
     parseSourceManifest({
       schema: SOURCE_SCHEMA,
-      name: "Harbor source",
+      name: "Havoc Cine source",
       items: [
         {
           id: "classic",
@@ -97,8 +97,8 @@ test("existing nested platform precedence is unchanged and top-level support is 
         },
       ],
     }).entries[0];
-  assert.equal(harbor().platform, undefined);
-  assert.equal(harbor({ platform: "ps2" }).platform, "ps2");
+  assert.equal(havoc().platform, undefined);
+  assert.equal(havoc({ platform: "ps2" }).platform, "ps2");
 });
 
 test("platform metadata is bounded explicit text and never inferred from a game title", () => {

@@ -13,7 +13,7 @@ function clamp01(n: number) {
   return Math.max(0, Math.min(1, n));
 }
 
-export const HARBOR_COLOR_SWATCHES = [
+export const HAVOC_COLOR_SWATCHES = [
   "#7dd3fc",
   "#60a5fa",
   "#a78bfa",
@@ -34,12 +34,12 @@ export function ColorPicker({
   onChange: (hex: string) => void;
 }) {
   const t = useT();
-  const isPreset = HARBOR_COLOR_SWATCHES.includes(value.toLowerCase());
+  const isPreset = HAVOC_COLOR_SWATCHES.includes(value.toLowerCase());
   return (
     <div className="flex flex-col gap-2 pt-1">
-      <span className="harbor-settings-label">{t("Your color")}</span>
+      <span className="havoc-settings-label">{t("Your color")}</span>
       <div className="flex flex-wrap items-center gap-2">
-        {HARBOR_COLOR_SWATCHES.map((hex) => {
+        {HAVOC_COLOR_SWATCHES.map((hex) => {
           const selected = value.toLowerCase() === hex;
           return (
             <button
@@ -197,7 +197,7 @@ export function ColorPopoverTrigger({
       aria-modal="true"
       aria-label={t("Custom color")}
       tabIndex={-1}
-      className="animate-nudge-in max-h-[calc(100vh-16px)] w-[280px] max-w-[calc(100vw-16px)] overflow-y-auto rounded-md bg-surface p-3 harbor-float"
+      className="animate-nudge-in max-h-[calc(100vh-16px)] w-[280px] max-w-[calc(100vw-16px)] overflow-y-auto rounded-md bg-surface p-3 havoc-float"
     >
       <CustomColorPanel value={value} onChange={onChange} />
     </div>

@@ -3,8 +3,8 @@ import type { AiModel } from "./ai-models";
 import { safeFetch } from "@/lib/safe-fetch";
 
 const CACHE_MS = 6 * 60 * 60 * 1000;
-const OPENROUTER_KEY = "harbor.ai.catalog.openrouter.v1";
-const GROQ_KEY = "harbor.ai.catalog.groq.v1";
+const OPENROUTER_KEY = "havoc.ai.catalog.openrouter.v1";
+const GROQ_KEY = "havoc.ai.catalog.groq.v1";
 
 type CachedCatalog = { at: number; ids: string[] };
 

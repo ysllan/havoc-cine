@@ -434,7 +434,7 @@ test("remote Select and Back preserve the real image viewer and a menu above it"
     assert.equal(document.querySelector("[aria-live='polite']")?.textContent, "100%");
     await h.remote("select");
     assert.equal(document.querySelector("[aria-live='polite']")?.textContent, "125%");
-    const shown = document.querySelector<HTMLImageElement>("[data-harbor-image-viewer] img")!;
+    const shown = document.querySelector<HTMLImageElement>("[data-havoc-image-viewer] img")!;
     Object.defineProperty(shown, "offsetWidth", { value: 800 });
     await h.remote("right");
     assert.equal(
@@ -449,7 +449,7 @@ test("remote Select and Back preserve the real image viewer and a menu above it"
     await render(false);
     await React.act(() =>
       document
-        .querySelector<HTMLButtonElement>("[data-harbor-image-viewer] [aria-label='Close']")!
+        .querySelector<HTMLButtonElement>("[data-havoc-image-viewer] [aria-label='Close']")!
         .focus(),
     );
     await h.remote("select");

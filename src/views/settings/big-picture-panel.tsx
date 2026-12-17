@@ -20,11 +20,11 @@ export function BigPicturePanel() {
   }));
 
   return (
-    <div className="harbor-cascade flex flex-col gap-10">
+    <div className="havoc-cascade flex flex-col gap-10">
       <Section title={t("Launch")}>
         <ToggleRow
           label={t("Open in Big Picture")}
-          sub={t("Start Harbor in the couch-friendly Big Picture layout whenever the app opens.")}
+          sub={t("Start Havoc Cine in the couch-friendly Big Picture layout whenever the app opens.")}
           value={settings.bigPictureAutoStart}
           onChange={(v) => update({ bigPictureAutoStart: v })}
         />

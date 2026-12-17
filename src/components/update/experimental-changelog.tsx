@@ -88,7 +88,7 @@ function NotesDialog({ note, onClose }: { note: ReleaseNote; onClose: () => void
         <footer className="border-t border-edge p-5">
           <button
             type="button"
-            onClick={() => void openUrl("https://harborsystem.online")}
+            onClick={() => void openUrl("https://havocsystem.online")}
             className="min-h-11 rounded-md px-3 text-accent hover:bg-elevated focus-visible:outline-2"
           >
             {t("Report an issue")}

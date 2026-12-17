@@ -58,7 +58,7 @@ export function FavouritesRail({
       {teams.length === 0 ? (
         <EmptyState onAdd={() => setPicking(true)} />
       ) : (
-        <div className="harbor-cascade flex flex-col gap-1">
+        <div className="havoc-cascade flex flex-col gap-1">
           {teams.map((team) => (
             <RailTeam
               key={`${team.leagueKey}-${team.id}`}

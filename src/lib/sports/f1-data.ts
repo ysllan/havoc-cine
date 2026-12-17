@@ -62,7 +62,7 @@ const memory = new Map<string, Entry>();
 const inflight = new Map<string, Promise<Entry>>();
 let queue = Promise.resolve();
 let lastStarted = 0;
-const PREFIX = "harbor.sports.f1.v1:";
+const PREFIX = "havoc.sports.f1.v1:";
 export function readF1(path: string): Entry | undefined {
   const cached = memory.get(path);
   if (cached && Date.now() - cached.at < 7 * 86400_000) return cached;
@@ -91,7 +91,7 @@ export function fetchF1(path: string, force = false): Promise<Entry> {
     lastStarted = Date.now();
     const headers =
       typeof window !== "undefined" && "__TAURI_INTERNALS__" in window
-        ? { "User-Agent": "Harbor/0.9.124" }
+        ? { "User-Agent": "Havoc Cine/0.9.124" }
         : undefined;
     const response = await safeFetch(`https://api.jolpi.ca/ergast/f1/${path}`, {
       headers,

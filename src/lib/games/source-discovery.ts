@@ -110,16 +110,16 @@ export function discoverSourceLinks(
   template.innerHTML = html;
   const candidates = new Map<string, SourceCandidate>();
   for (const node of template.content.querySelectorAll(
-    "a[href],link[href],meta[name='harbor-game-source']",
+    "a[href],link[href],meta[name='havoc-game-source']",
   )) {
     const rel = (node.getAttribute("rel") || "").toLowerCase().split(/\s+/);
     const type = (node.getAttribute("type") || "").toLowerCase();
     const declared =
       node.localName === "meta" ||
       (node.localName === "link" &&
-        (rel.includes("harbor-game-source") ||
+        (rel.includes("havoc-game-source") ||
           (rel.includes("alternate") &&
-            ["application/json", "application/vnd.harbor.games+json"].includes(type))));
+            ["application/json", "application/vnd.havoc.games+json"].includes(type))));
     if (node.localName === "link" && !declared) continue;
     const candidate = sourceCandidate(
       node.getAttribute(node.localName === "meta" ? "content" : "href") || "",
@@ -133,7 +133,7 @@ export function discoverSourceLinks(
       node.localName === "link" &&
       type === "application/json" &&
       rel.includes("alternate") &&
-      !rel.includes("harbor-game-source") &&
+      !rel.includes("havoc-game-source") &&
       isWebsiteApiResource(candidate.url, websiteApi)
     )
       continue;

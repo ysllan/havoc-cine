@@ -2,7 +2,7 @@ export function Spinner({ size = 20, className = "" }: { size?: number; classNam
   return (
     <span
       aria-hidden
-      className={`harbor-spinner ${className}`}
+      className={`havoc-spinner ${className}`}
       style={{
         width: size,
         height: size,

@@ -115,7 +115,7 @@ mod tests {
     #[cfg(target_os = "macos")]
     #[test]
     fn bundles_require_the_declared_executable_and_reject_traversal() {
-        let dir = std::env::var_os("HARBOR_GAME_TEST_ROOT")
+        let dir = std::env::var_os("HAVOC_GAME_TEST_ROOT")
             .map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir)
             .join(format!("bundle-{}", uuid::Uuid::new_v4()));
@@ -202,7 +202,7 @@ mod permission_tests {
     fn permission_repair_only_changes_the_selected_native_files_owner_bit() {
         use std::{fs, path::PathBuf};
         use std::os::unix::fs::{symlink, PermissionsExt};
-        let root = std::env::var_os("HARBOR_GAME_TEST_ROOT")
+        let root = std::env::var_os("HAVOC_GAME_TEST_ROOT")
             .map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir)
             .join(format!("permission-{}", uuid::Uuid::new_v4()));

@@ -1,6 +1,6 @@
 //! Deliberate, confirmed removal of downloaded game data.
 //! The ordinary Remove action intentionally preserves user files.
-//! This operation deletes only paths verified against Harbor download records.
+//! This operation deletes only paths verified against Havoc Cine download records.
 use serde::{Deserialize, Serialize};
 use std::{
     collections::HashSet,
@@ -84,7 +84,7 @@ fn recorded_destination(value: &str) -> Result<Option<PathBuf>, &'static str> {
             .any(|part| matches!(part, std::path::Component::ParentDir))
         || path
             .file_name()
-            .is_some_and(|name| name.to_string_lossy().starts_with(".harbor-"))
+            .is_some_and(|name| name.to_string_lossy().starts_with(".havoc-"))
     {
         return Err("games_delete_unsafe");
     }
@@ -225,10 +225,10 @@ pub async fn delete(
             missing_torrents.push(id.clone());
             continue;
         }
-        // Torrent roots are dedicated folders created by Harbor. Confirm their
+        // Torrent roots are dedicated folders created by Havoc Cine. Confirm their
         // marker, including profile digest and info hash, before recursive deletion.
         let marker =
-            fs::read_to_string(path.join(".harbor-torrent")).map_err(|_| "games_delete_unsafe")?;
+            fs::read_to_string(path.join(".havoc-torrent")).map_err(|_| "games_delete_unsafe")?;
         let expected = format!(
             "{}\n{}\n{}",
             id,

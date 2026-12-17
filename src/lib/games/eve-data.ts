@@ -171,7 +171,7 @@ export const defaultEvePlan = (): EvePlan => ({
   preference: "Safer",
   avoid: [],
 });
-export const evePlanKey = (profile: string) => `harbor.games.eve.route:${profile}`;
+export const evePlanKey = (profile: string) => `havoc.games.eve.route:${profile}`;
 export function readEvePlan(profile: string): EvePlan {
   try {
     const raw = localStorage.getItem(evePlanKey(profile));

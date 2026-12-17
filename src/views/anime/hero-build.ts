@@ -22,7 +22,7 @@ export function heroSourceLabel(source?: string): string {
 
 const isAnimeId = (id: string) => /^(kitsu|mal|anilist|anidb):/.test(id);
 
-const HERO_CACHE_KEY = "harbor.anime.hero.v5";
+const HERO_CACHE_KEY = "havoc.anime.hero.v5";
 const HERO_TTL_MS = 3 * 60 * 60 * 1000;
 const HERO_DESC_MAX = 320;
 

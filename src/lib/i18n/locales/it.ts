@@ -357,7 +357,7 @@ const it: Record<string, string> = {
   ...gameLaunchHealth,
   "games.torrent.share.title": "Condividi torrent",
   "games.torrent.share.note":
-    "Condividi file verificati con i peer. Si ferma al raggiungimento di un limite o alla chiusura di Harbor. Interrompi la condivisione prima di modificare i file.",
+    "Condividi file verificati con i peer. Si ferma al raggiungimento di un limite o alla chiusura di Havoc Cine. Interrompi la condivisione prima di modificare i file.",
   "games.torrent.share.upload": "Limite invio (KB/s)",
   "games.torrent.share.ratio": "Rapporto (1–10)",
   "games.torrent.share.minutes": "Limite di tempo (minuti)",
@@ -389,16 +389,16 @@ const it: Record<string, string> = {
   ...liveWeb,
   ...seekSteps,
   "Refract sync": "Sincronizzazione Refract",
-  "Sync watched history and Harbor watchlist changes with Refract.":
+  "Sync watched history and Havoc Cine watchlist changes with Refract.":
     "Sincronizza la cronologia di visione e le modifiche alla lista da guardare di HAVOC CINE con Refract.",
   "Refract personal API key": "Chiave API personale di Refract",
   "Verifying...": "Verifica in corso…",
   "Connect Refract": "Collega Refract",
-  "Refract key saved in Harbor's secret store":
+  "Refract key saved in Havoc Cine's secret store":
     "Chiave Refract salvata nell'archivio sicuro di HAVOC CINE",
   "Sync watched history and watchlist": "Sincronizza cronologia di visione e lista da guardare",
-  "Send watched history and watchlist changes from Harbor to Refract. Only the primary Harbor profile is synced.":
-    "Invia la cronologia di visione e le modifiche alla lista da guardare da HAVOC CINE a Refract. Viene sincronizzato solo il profilo principale di Harbor.",
+  "Send watched history and watchlist changes from Havoc Cine to Refract. Only the primary Havoc Cine profile is synced.":
+    "Invia la cronologia di visione e le modifiche alla lista da guardare da HAVOC CINE a Refract. Viene sincronizzato solo il profilo principale di Havoc Cine.",
   "Retry pending watches": "Riprova a inviare le visioni in sospeso",
   "Disconnect Refract": "Scollega Refract",
   "Connected to Refract ({identity}). Watched history sync is enabled.":
@@ -411,9 +411,9 @@ const it: Record<string, string> = {
   "Automatic watch threshold": "Soglia di registrazione automatica delle visioni",
   "After {count} minutes": "Dopo {count} minuti",
   "{count}% (default)": "{count}% (predefinito)",
-  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Harbor's own completion threshold is unchanged.":
+  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Havoc Cine's own completion threshold is unchanged.":
     "Registra un film o un episodio in Refract quando la riproduzione raggiunge il tempo o la percentuale selezionati. Anche avanzare oltre la soglia è valido. La registrazione anticipata indica un contenuto visto, non parzialmente visto. La soglia di completamento di HAVOC CINE rimane invariata.",
-  "Harbor → Refract Plan to Watch": "HAVOC CINE → Refract: da guardare",
+  "Havoc Cine → Refract Plan to Watch": "HAVOC CINE → Refract: da guardare",
   "New watchlist additions and removals are sent automatically while sync is enabled. Requires library:write; reconnect with an updated key if needed. Existing Refract history and other library statuses are preserved.":
     "Le aggiunte e le rimozioni dalla lista da guardare vengono inviate automaticamente quando la sincronizzazione è attiva. È necessaria l'autorizzazione library:write; se necessario, ricollegati con una chiave aggiornata. La cronologia Refract esistente e gli altri stati della libreria vengono conservati.",
   "{sent} sent · {pending} pending · {failed} unmatched":

@@ -5,7 +5,7 @@ export const AVATAR_PACK_FORMAT = 1;
 export type AvatarPackJsonItem = { name?: string; data?: string; file?: string; url?: string };
 export type AvatarPackJsonSet = { name: string; items: Array<AvatarPackJsonItem | string> };
 export type AvatarPackJson = {
-  harborAvatarPack: number;
+  havocAvatarPack: number;
   name?: string;
   author?: string;
   description?: string;
@@ -49,11 +49,11 @@ export function parseAvatarPackJson(text: string): ParsedPack {
   }
   if (!json || typeof json !== "object")
     throw new AvatarPackError("That file is not an avatar pack.");
-  if (typeof json.harborAvatarPack !== "number") {
-    throw new AvatarPackError('Missing "harborAvatarPack": 1 at the top level.');
+  if (typeof json.havocAvatarPack !== "number") {
+    throw new AvatarPackError('Missing "havocAvatarPack": 1 at the top level.');
   }
-  if (json.harborAvatarPack > AVATAR_PACK_FORMAT) {
-    throw new AvatarPackError("This pack needs a newer version of Harbor.");
+  if (json.havocAvatarPack > AVATAR_PACK_FORMAT) {
+    throw new AvatarPackError("This pack needs a newer version of Havoc Cine.");
   }
 
   const sets: ParsedPackSet[] = [];
@@ -82,7 +82,7 @@ export function packItemCount(pack: ParsedPack): number {
 
 export function avatarPackToJson(pack: AvatarPack): string {
   const json: AvatarPackJson = {
-    harborAvatarPack: AVATAR_PACK_FORMAT,
+    havocAvatarPack: AVATAR_PACK_FORMAT,
     name: pack.name,
     items: pack.items.map((it) => ({ name: it.name, data: it.data })),
   };
@@ -96,7 +96,7 @@ export function packFileName(pack: AvatarPack): string {
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-+|-+$/g, "")
       .slice(0, 40) || "avatar-pack";
-  return `${slug}.harbor-avatars.json`;
+  return `${slug}.havoc-avatars.json`;
 }
 
 export function itemLabel(item: AvatarPackJsonItem, index: number): string {

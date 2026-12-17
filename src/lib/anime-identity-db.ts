@@ -3,7 +3,7 @@
  * Stores are separated so large AniZip/episode records never inflate a small
  * synchronous identity lookup or the browser's localStorage quota.
  */
-const DB_NAME = "harbor-anime-cache";
+const DB_NAME = "havoc-anime-cache";
 const DB_VERSION = 1;
 const ENTRIES = "anime_entries";
 const IDS = "id_mappings";

@@ -34,7 +34,7 @@ export type ResolvedAddon = {
   curated?: CuratedEntry;
   manifest: Addon["manifest"] | null;
   transportUrl: string;
-  source: "curated" | "community" | "stremio-user" | "harbor-local" | "nuvio-user";
+  source: "curated" | "community" | "stremio-user" | "havoc-local" | "nuvio-user";
   installed: boolean;
 };
 
@@ -109,7 +109,7 @@ export function useAddonsCatalog(adultsAllowed: boolean): {
       };
       for (const a of stremio) addRow(a, "stremio-user");
       for (const a of nuvio) addRow(a, "nuvio-user");
-      for (const a of local) addRow(a, "harbor-local");
+      for (const a of local) addRow(a, "havoc-local");
       const installedRows = rows
         .filter((r) => !ALWAYS_HIDDEN_IDS.has(r.manifest?.id ?? ""))
         .filter((r) => adultsAllowed || !isAdultAddon(r));
@@ -143,7 +143,7 @@ export function useAddonsCatalog(adultsAllowed: boolean): {
           curated: existing?.curated,
           manifest: a.manifest,
           transportUrl: a.transportUrl,
-          source: existing ? existing.source : "harbor-local",
+          source: existing ? existing.source : "havoc-local",
           installed: true,
         });
       }
@@ -313,23 +313,23 @@ export function useAddonsCatalog(adultsAllowed: boolean): {
       });
       setTick((t) => t + 1);
     };
-    window.addEventListener("harbor:addons-changed", onChange);
-    return () => window.removeEventListener("harbor:addons-changed", onChange);
+    window.addEventListener("havoc:addons-changed", onChange);
+    return () => window.removeEventListener("havoc:addons-changed", onChange);
   }, []);
 
   useEffect(() => {
     const onProfileChanged = () => setTick((t) => t + 1);
-    window.addEventListener("harbor:active-profile-changed", onProfileChanged);
-    window.addEventListener("harbor:nuvio-profile-changed", onProfileChanged);
-    window.addEventListener("harbor:nuvio-state-changed", onProfileChanged);
-    window.addEventListener("harbor:nuvio-addons-changed", onProfileChanged);
-    window.addEventListener("harbor:account-provider-changed", onProfileChanged);
+    window.addEventListener("havoc:active-profile-changed", onProfileChanged);
+    window.addEventListener("havoc:nuvio-profile-changed", onProfileChanged);
+    window.addEventListener("havoc:nuvio-state-changed", onProfileChanged);
+    window.addEventListener("havoc:nuvio-addons-changed", onProfileChanged);
+    window.addEventListener("havoc:account-provider-changed", onProfileChanged);
     return () => {
-      window.removeEventListener("harbor:active-profile-changed", onProfileChanged);
-      window.removeEventListener("harbor:nuvio-profile-changed", onProfileChanged);
-      window.removeEventListener("harbor:nuvio-state-changed", onProfileChanged);
-      window.removeEventListener("harbor:nuvio-addons-changed", onProfileChanged);
-      window.removeEventListener("harbor:account-provider-changed", onProfileChanged);
+      window.removeEventListener("havoc:active-profile-changed", onProfileChanged);
+      window.removeEventListener("havoc:nuvio-profile-changed", onProfileChanged);
+      window.removeEventListener("havoc:nuvio-state-changed", onProfileChanged);
+      window.removeEventListener("havoc:nuvio-addons-changed", onProfileChanged);
+      window.removeEventListener("havoc:account-provider-changed", onProfileChanged);
     };
   }, []);
 

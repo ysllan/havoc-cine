@@ -45,10 +45,10 @@ test("a hidden Content Advisory on a TMDB title can be shown, with no IMDb reque
     IS_REACT_ACT_ENVIRONMENT: true,
   });
   localStorage.setItem(
-    "harbor.detailLayout",
+    "havoc.detailLayout",
     JSON.stringify({ order: [], hidden: ["parentsGuide"] }),
   );
-  localStorage.removeItem("harbor.content-advisory.keep-expanded");
+  localStorage.removeItem("havoc.content-advisory.keep-expanded");
 
   let resolveImdb!: (id: string | null) => void;
   const imdbAnswer = new Promise<string | null>((resolve) => (resolveImdb = resolve));
@@ -218,7 +218,7 @@ test("Content Advisory category chevrons use the row button as the only pointer 
     localStorage: dom.window.localStorage,
     IS_REACT_ACT_ENVIRONMENT: true,
   });
-  localStorage.removeItem("harbor.content-advisory.keep-expanded");
+  localStorage.removeItem("havoc.content-advisory.keep-expanded");
 
   const Icon = (props: any) =>
     React.createElement("svg", { ...props, "aria-hidden": "true" }, React.createElement("path"));

@@ -6,7 +6,7 @@ All UI text goes through `t()` / `useT()` (`translate.ts`). Sixteen languages: `
 
 - `locales/<lang>.ts` is a barrel that imports and spreads topic files from `locales/<lang>/`. Only English is compiled in; `load-locale.ts` loads the selected language at startup and on a language change (`registerUiCatalog`).
 - Lookup order (`resolve` in `translate.ts`): the plural variant `key#one|few|many` when the key has a numeric `{name}` placeholder, then the active catalog, then `en`, then the raw key.
-- Keys are mostly the English text itself ("Continuous scrolling"). Dot keys ("settings.harborCursor.scale") also exist and must be defined in `en`, or English users see the raw key.
+- Keys are mostly the English text itself ("Continuous scrolling"). Dot keys ("settings.havocCursor.scale") also exist and must be defined in `en`, or English users see the raw key.
 
 ## Adding strings
 

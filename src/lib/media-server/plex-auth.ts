@@ -4,7 +4,7 @@ import { activeProfileId } from "@/lib/active-profile-id";
 import { mediaServerRequest } from "./transport";
 
 const PLEX_ORIGIN = "https://plex.tv";
-const DEVICE_KEY = "harbor.plex-auth.device.v1";
+const DEVICE_KEY = "havoc.plex-auth.device.v1";
 type PlexPin = { id: number; code: string; authToken?: string; expiresAt?: string };
 type PlexConnection = {
   uri?: string;
@@ -43,7 +43,7 @@ function clientId(): string {
 function headers(id = clientId()) {
   return {
     Accept: "application/json",
-    "X-Plex-Product": "Harbor",
+    "X-Plex-Product": "Havoc Cine",
     "X-Plex-Version": "1",
     "X-Plex-Client-Identifier": id,
   };
@@ -77,7 +77,7 @@ export async function signInWithPlex(
   const params = new URLSearchParams({
     clientID: id,
     code: pin.code,
-    "context[device][product]": "Harbor",
+    "context[device][product]": "Havoc Cine",
   });
   openUrl(`https://app.plex.tv/auth#?${params}`);
   onWaiting?.();

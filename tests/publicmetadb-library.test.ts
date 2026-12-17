@@ -278,7 +278,7 @@ test("PMDB detail button observes defaults and stays mounted while added members
     await React.act(async () =>
       h.root.render(
         React.createElement(AddToPmdbButton, {
-          harborId: "tmdb:movie:604",
+          havocId: "tmdb:movie:604",
           title: "Fixture",
           type: "movie",
         }),

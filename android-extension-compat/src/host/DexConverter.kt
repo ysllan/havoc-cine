@@ -1,4 +1,4 @@
-package com.harbor.capstan
+package com.havoc.capstan
 
 import java.io.File
 import java.lang.reflect.InvocationHandler
@@ -176,7 +176,7 @@ class DexConverter(private val toolsDir: File) {
     companion object {
         const val CODE_LIMIT = 65535
 
-        private const val TOOLS_PROPERTY = "harbor.capstan.dexTools"
+        private const val TOOLS_PROPERTY = "havoc.capstan.dexTools"
 
         private const val THROWN = "java/lang/UnsupportedOperationException"
 

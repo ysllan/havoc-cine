@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>gg.havoc.Cine</id>
+  <name>Havoc Cine</name>
+  <summary>A Stremio client built for adventure</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="site.havoc-cine">
+    <name>Havoc Cine Developers</name>
+  </developer>
+  <description>
+    <p>Havoc Cine is a desktop media client for browsing and playing content from Stremio addons.</p>
+  </description>
+  <launchable type="desktop-id">gg.havoc.Cine.desktop</launchable>
+  <provides>
+    <binary>havoc-cine</binary>
+    <mediatype>x-scheme-handler/havoc-cine</mediatype>
+    <mediatype>x-scheme-handler/stremio</mediatype>
+  </provides>
+  <url type="homepage">https://havoc-cinecommunity.site/</url>
+  <url type="bugtracker">https://github.com/Havoc CineCommunity/Havoc Cine/issues</url>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="1.0.0" date="2026-10-18" />
+    <release version="0.9.21" date="2026-07-13" />
+  </releases>
+</component>

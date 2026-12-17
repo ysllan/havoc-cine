@@ -1,7 +1,7 @@
 import { authToken, captureSessionScope, currentAuthor } from "@/lib/theme-auth";
 import { removeAvatar, uploadAvatar } from "@/lib/social/avatar";
 
-const MARK_PREFIX = "harbor.avatar-synced.";
+const MARK_PREFIX = "havoc.avatar-synced.";
 const UPLOAD_SIZE = 256;
 
 function hash(s: string): string {

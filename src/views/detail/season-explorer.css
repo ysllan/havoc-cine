@@ -112,6 +112,6 @@
     width: max-content;
     overflow: visible;
     text-overflow: clip;
-    animation: harbor-marquee var(--season-title-duration) linear infinite;
+    animation: havoc-marquee var(--season-title-duration) linear infinite;
   }
 }

@@ -70,9 +70,9 @@ fn page_choices_keep_identity_art_and_pack_scope() {
     assert!(parse(&(page() + r#"<a class="downloadlink" href="https://chii.modthesims.info/getfile.php?file=45678&v=1790788660">other.zip</a>"#), "12345").is_err());
 }
 #[test]
-#[ignore = "Requires original provider HTML via HARBOR_SIMS_GAME_FIXTURES"]
+#[ignore = "Requires original provider HTML via HAVOC_SIMS_GAME_FIXTURES"]
 fn older_sims_projects_are_browsable_but_never_installed_in_sims4() {
-    let root = std::path::PathBuf::from(std::env::var("HARBOR_SIMS_GAME_FIXTURES").unwrap());
+    let root = std::path::PathBuf::from(std::env::var("HAVOC_SIMS_GAME_FIXTURES").unwrap());
     for (game, id, name) in [
         (2, "679760", "Plantable Orchard Trees"),
         (3, "696922", "3D Sim Teeth Overhaul"),
@@ -173,7 +173,7 @@ fn installs_and_updates_use_exact_project_receipts() {
 }
 #[test]
 fn observed_public_page_and_archive_are_real_sims4_content() {
-    let Some(root) = std::env::var_os("HARBOR_SIMS_LOT51_FIXTURES").map(std::path::PathBuf::from)
+    let Some(root) = std::env::var_os("HAVOC_SIMS_LOT51_FIXTURES").map(std::path::PathBuf::from)
     else {
         return;
     };

@@ -7,11 +7,11 @@ import { addSimklRating, removeSimklRating, getCachedRatingByTarget } from "@/li
 import { useT } from "@/lib/i18n";
 
 export function SimklRatingPicker({
-  harborId,
+  havocId,
   type,
   simklConnected,
 }: {
-  harborId: string;
+  havocId: string;
   type: "movie" | "series";
   simklConnected: boolean;
 }) {
@@ -33,11 +33,11 @@ export function SimklRatingPicker({
     setReady(false);
     void (async () => {
       let tgt: SimklTarget | null = null;
-      const resolution = stremioIdToSimklTarget(harborId);
+      const resolution = stremioIdToSimklTarget(havocId);
       if (resolution.ok) {
         tgt = resolution.target;
-      } else if (harborId.startsWith("kitsu:")) {
-        const n = Number(harborId.split(":")[1]);
+      } else if (havocId.startsWith("kitsu:")) {
+        const n = Number(havocId.split(":")[1]);
         const mal = Number.isFinite(n) ? await kitsuToMal(n).catch(() => null) : null;
         if (mal != null) tgt = { kind: "show", ids: { mal } };
       }
@@ -58,7 +58,7 @@ export function SimklRatingPicker({
     return () => {
       cancelled = true;
     };
-  }, [harborId, type, simklConnected]);
+  }, [havocId, type, simklConnected]);
 
   if (!simklConnected || !target || !ready) return null;
 

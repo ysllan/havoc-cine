@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Plus } from "lucide-react";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HavocMark } from "@/components/icons/havoc-mark";
 import { useSettings } from "@/lib/settings";
 import { useT } from "@/lib/i18n";
 import { randomUuid } from "@/lib/uuid";
@@ -17,14 +17,14 @@ export function MyGroupsTab() {
   const [creating, setCreating] = useState(false);
   useEffect(() => {
     const selectRequested = () => {
-      const id = sessionStorage.getItem("harbor.library.open-group");
+      const id = sessionStorage.getItem("havoc.library.open-group");
       if (!id) return;
-      sessionStorage.removeItem("harbor.library.open-group");
+      sessionStorage.removeItem("havoc.library.open-group");
       setSelected(id);
     };
     selectRequested();
-    window.addEventListener("harbor:open-library-group", selectRequested);
-    return () => window.removeEventListener("harbor:open-library-group", selectRequested);
+    window.addEventListener("havoc:open-library-group", selectRequested);
+    return () => window.removeEventListener("havoc:open-library-group", selectRequested);
   }, []);
   const group = groups.find((entry) => entry.id === selected);
   const save = (next: LibraryGroup) =>
@@ -90,7 +90,7 @@ export function MyGroupsTab() {
                 {entry.image ? (
                   <img src={entry.image} alt="" className="h-full w-full object-cover" />
                 ) : (
-                  <HarborMark className="h-20 w-20 text-ink" />
+                  <HavocMark className="h-20 w-20 text-ink" />
                 )}
               </span>
               <span className="w-full truncate px-4 pt-3 text-lg font-semibold text-ink">

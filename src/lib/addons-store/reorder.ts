@@ -1,8 +1,8 @@
 import { getUserAddonsRaw, setUserAddonsRaw, type Addon } from "@/lib/addons";
 import { durableSetItem } from "@/lib/durable-store";
 
-const BACKUP_KEY = "harbor.addonOrderBackups";
-const ORDER_KEY = "harbor.addonOrder";
+const BACKUP_KEY = "havoc.addonOrderBackups";
+const ORDER_KEY = "havoc.addonOrder";
 const MAX_BACKUPS = 5;
 
 export type ReorderInvalid = "empty" | "length" | "null-item" | "url-multiset" | "item-identity";

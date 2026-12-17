@@ -45,7 +45,7 @@ export function createPluginStore<P extends WithId, R extends WithUrl = WithUrl>
   }
 
   function notify(): void {
-    const profiler = typeof window !== "undefined" ? window.__harborProfiler : undefined;
+    const profiler = typeof window !== "undefined" ? window.__havocProfiler : undefined;
     const started = performance.now();
     let index = 0;
     for (const l of listeners) {
@@ -81,7 +81,7 @@ export function createPluginStore<P extends WithId, R extends WithUrl = WithUrl>
         const result = req.result;
         const list = Array.isArray(result) ? (result as T[]) : [];
         if (typeof window !== "undefined")
-          window.__harborProfiler?.mark("plugin-store:read", {
+          window.__havocProfiler?.mark("plugin-store:read", {
             store: dbName,
             collection: storeName,
             count: list.length,

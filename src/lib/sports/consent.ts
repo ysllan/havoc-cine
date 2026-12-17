@@ -1,5 +1,5 @@
 export const SPORTS_CONSENT_VERSION = 1;
-export const SPORTS_CONSENT_KEY = "harbor-sports-consent";
+export const SPORTS_CONSENT_KEY = "havoc-sports-consent";
 
 export type SportsConsentStatus = "unknown" | "accepted" | "declined";
 export type SportsConsentSnapshot = Readonly<{

@@ -258,7 +258,7 @@ function LeagueSection({
         <p className="text-xs text-ink-muted">{t("This source provides a partial team list.")}</p>
       )}
       <div
-        className="harbor-cascade grid gap-3"
+        className="havoc-cascade grid gap-3"
         style={{ gridTemplateColumns: `repeat(${cols}, minmax(0,1fr))` }}
       >
         {teams.map((team) => (
@@ -315,7 +315,7 @@ function ClubCard({
         )}
         <span
           onAnimationEnd={() => setPop(false)}
-          className={`absolute start-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full transition-colors duration-150 ${pop ? "harbor-pop" : ""} ${
+          className={`absolute start-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full transition-colors duration-150 ${pop ? "havoc-pop" : ""} ${
             favourite
               ? "bg-accent text-canvas"
               : "bg-canvas/70 text-ink-subtle opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"

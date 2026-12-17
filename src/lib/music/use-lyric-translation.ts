@@ -7,7 +7,7 @@ import { translateLyrics } from "./lyrics-translation";
 import { prepareLyricTranslation, type LyricLine } from "./lyrics";
 import type { MusicTrack } from "./types";
 
-const LYRIC_TARGET_KEY = "harbor.lyrics.translate-to.v1";
+const LYRIC_TARGET_KEY = "havoc.lyrics.translate-to.v1";
 type Entry = {
   key: string;
   lines: (string | null)[] | null;

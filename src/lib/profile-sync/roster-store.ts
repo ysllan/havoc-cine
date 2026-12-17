@@ -1,9 +1,9 @@
 import type { LocalProfileLike, RosterApply, RosterStore } from "./types";
 
-const PROFILES_KEY = "harbor.profiles.v1";
+const PROFILES_KEY = "havoc.profiles.v1";
 
 /**
- * Reading harbor.profiles.v1 raw is the same idiom theme-auth.ts and active-profile-id.ts
+ * Reading havoc.profiles.v1 raw is the same idiom theme-auth.ts and active-profile-id.ts
  * already use and is harmless. WRITING it from outside ProfilesProvider is not: the
  * provider persists its own state on every change and never reads the key back, so an
  * external write is silently clobbered on the next render. The apply path is therefore

@@ -31,8 +31,8 @@ test("the Kitsu fallback stays gated and never runs for every title", () => {
 });
 
 test("the poisoned detected-anime set is purged via a storage version bump", () => {
-  assert.match(animeDetect, /harbor\.anime\.detected\.v2/);
-  assert.match(animeDetect, /removeItem\("harbor\.anime\.detected\.v1"\)/);
+  assert.match(animeDetect, /havoc\.anime\.detected\.v2/);
+  assert.match(animeDetect, /removeItem\("havoc\.anime\.detected\.v1"\)/);
 });
 
 test("watched-to-Stremio sync gates on the id SCHEME, never fuzzy anime detection", () => {

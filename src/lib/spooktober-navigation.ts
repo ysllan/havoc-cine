@@ -1,4 +1,4 @@
-export const SPOOKTOBER_PLAYLIST_EVENT = "harbor:spooktober-playlist";
+export const SPOOKTOBER_PLAYLIST_EVENT = "havoc:spooktober-playlist";
 export type SpooktoberPlaylistRequest = { id: string; trackId?: string };
 export const SPOOKTOBER_PLAYLISTS = new Set(["party", "dark", "scores", "goth", "emo", "darkpop"]);
 let pending: SpooktoberPlaylistRequest | null = null;

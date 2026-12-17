@@ -1,7 +1,7 @@
 import { isAndroidTv } from "@/lib/platform";
 import { pluginKinds } from "./index";
 
-const STAMP = "harbor.plugins.lastCheck.v1";
+const STAMP = "havoc.plugins.lastCheck.v1";
 const DAY_MS = 86_400_000;
 const BOOT_DELAY_MS = 60_000;
 

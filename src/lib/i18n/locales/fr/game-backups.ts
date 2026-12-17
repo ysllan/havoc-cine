@@ -16,7 +16,7 @@ export default {
   "games.backups.intro":
     "Gardez un point auquel revenir. Choisissez le dossier de sauvegarde de ce jeu et un dossier distinct pour les copies. Fermez le jeu avant de créer une copie ou de restaurer.",
   "games.backups.desktop":
-    "Les copies de sauvegarde sont disponibles dans l'application de bureau Harbor. Elles utilisent les dossiers que vous choisissez sur votre ordinateur.",
+    "Les copies de sauvegarde sont disponibles dans l'application de bureau Havoc Cine. Elles utilisent les dossiers que vous choisissez sur votre ordinateur.",
   "games.backups.folder.source": "Sauvegardes du jeu",
   "games.backups.folder.vault": "Dossier des copies",
   "games.backups.choose.source": "Choisir le dossier de sauvegarde du jeu",
@@ -54,7 +54,7 @@ export default {
   "games.backups.recoveryNote":
     "HAVOC CINE conserve un instantané de récupération et le dossier d'origine avant de remplacer les sauvegardes.",
   "games.backups.localNote":
-    "Conservés dans le dossier choisi, séparément pour chaque profil Harbor.",
+    "Conservés dans le dossier choisi, séparément pour chaque profil Havoc Cine.",
   "games.backups.openRecovery": "Afficher le dossier d'origine",
   "games.backups.reviewUndo": "Examiner l'annulation",
   "games.backups.result.restored": "Votre instantané est restauré",

@@ -364,8 +364,8 @@ dialog::backdrop { background:#0d1116cb; backdrop-filter:blur(8px); }
  .media-card:hover,.media-card:focus-visible { transform:none; }
 }
 
-/* Harbor edge rails. Poster-aligned controls, exact card stops, native touch. */
-.harbor-rail { position:relative; min-width:0; }
+/* Havoc Cine edge rails. Poster-aligned controls, exact card stops, native touch. */
+.havoc-rail { position:relative; min-width:0; }
 .rail-track { scroll-snap-type:x mandatory; scroll-padding-inline:8px; overflow-anchor:none; overscroll-behavior-x:contain; }
 .rail-track>* { scroll-snap-align:start; }
 .rail-track { --rail-min:156; --rail-max:6; }
@@ -441,7 +441,7 @@ dialog::backdrop { background:#0d1116cb; backdrop-filter:blur(8px); }
  .director-row { margin-right:-7px; padding-right:7px; }
  .rail-edge { width:37px; } .rail-edge svg { width:35px; height:35px; }
  .rail-left { left:-24px; } .rail-right { right:-24px; }
- .harbor-rail:focus-within .rail-edge:enabled>span { opacity:.9; transform:none; }
+ .havoc-rail:focus-within .rail-edge:enabled>span { opacity:.9; transform:none; }
  .section-top .section-cta { margin-left:0; }
  .section-top:has(.section-cta) .section-actions { flex-basis:100%; justify-content:flex-start; padding-left:40px; }
  .event-charm { width:55px; height:73px; right:4px; }

@@ -1,6 +1,6 @@
 import { setItemWithRecovery } from "@/lib/storage-recovery";
 
-export const UPDATE_CHANNEL_KEY = "harbor.update.channel.v1";
+export const UPDATE_CHANNEL_KEY = "havoc.update.channel.v1";
 export type NormalUpdateChannel = "stable" | "beta";
 export type UpdateChannel = NormalUpdateChannel | "experimental";
 export type ChannelPreference = {
@@ -34,7 +34,7 @@ export function readChannelPreference(): ChannelPreference | null {
 
 export function legacyUpdateChannel(): NormalUpdateChannel {
   try {
-    const value = JSON.parse(localStorage.getItem("harbor.settings") ?? "null");
+    const value = JSON.parse(localStorage.getItem("havoc.settings") ?? "null");
     return value?.betaUpdates === true ? "beta" : "stable";
   } catch {
     return "stable";
@@ -62,5 +62,5 @@ export function writeUpdateChannel(channel: UpdateChannel): boolean {
 }
 
 export function updateHeaders(channel: UpdateChannel): { headers: Record<string, string> } {
-  return { headers: { "x-harbor-channel": channel } };
+  return { headers: { "x-havoc-channel": channel } };
 }

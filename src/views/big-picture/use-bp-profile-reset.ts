@@ -19,7 +19,7 @@ export function useBpProfileReset(): void {
       clearBpPositions();
       goBigPictureTab("home");
     };
-    window.addEventListener("harbor:active-profile-changed", onSwitch);
-    return () => window.removeEventListener("harbor:active-profile-changed", onSwitch);
+    window.addEventListener("havoc:active-profile-changed", onSwitch);
+    return () => window.removeEventListener("havoc:active-profile-changed", onSwitch);
   }, []);
 }

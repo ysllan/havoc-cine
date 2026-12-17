@@ -319,7 +319,7 @@ report(
 );
 
 let failed = 0;
-console.log("Harbor settings health\n");
+console.log("Havoc Cine settings health\n");
 for (const f of findings) {
   const ok = f.count === 0;
   if (!ok) failed++;

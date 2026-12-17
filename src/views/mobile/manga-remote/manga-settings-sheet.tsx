@@ -45,12 +45,12 @@ export function MangaSettingsSheet({
 
   return (
     <div
-      className={`fixed inset-0 z-[70] flex flex-col justify-end bg-black/60 backdrop-blur-sm ${leaving ? "harbor-sheet-scrim-out" : reduce ? "" : "animate-fade-in"}`}
+      className={`fixed inset-0 z-[70] flex flex-col justify-end bg-black/60 backdrop-blur-sm ${leaving ? "havoc-sheet-scrim-out" : reduce ? "" : "animate-fade-in"}`}
       onClick={onClose}
     >
       <style>{SHEET_EXIT_CSS}</style>
       <div
-        className={`flex max-h-[78vh] flex-col overflow-y-auto rounded-t-2xl border-t border-edge-soft/60 bg-elevated ${leaving ? "harbor-sheet-panel-out" : reduce ? "" : "animate-in slide-in-from-bottom-4 duration-300"}`}
+        className={`flex max-h-[78vh] flex-col overflow-y-auto rounded-t-2xl border-t border-edge-soft/60 bg-elevated ${leaving ? "havoc-sheet-panel-out" : reduce ? "" : "animate-in slide-in-from-bottom-4 duration-300"}`}
         style={{ paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 20px)", ...panelStyle }}
         onClick={(e) => e.stopPropagation()}
       >

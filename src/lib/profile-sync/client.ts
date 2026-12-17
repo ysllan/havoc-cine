@@ -4,7 +4,7 @@ import type { PushResponse, PushResult, PushWrite, SyncDoc, SyncStateResponse } 
 
 /**
  * These paths hang off the authenticated themes API that socialGet/socialPost already
- * carry a bearer for. They deliberately do NOT use HARBOR_SYNC_BASE from
+ * carry a bearer for. They deliberately do NOT use HAVOC_SYNC_BASE from
  * lib/config/endpoints: sync.harborcommunity.site is the anonymous subtitle autosync crowd
  * database keyed on content hashes, it has no auth and no backup, and the name is a trap.
  */

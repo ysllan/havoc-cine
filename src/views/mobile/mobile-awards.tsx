@@ -24,7 +24,7 @@ const MOBILE_AWARDS: AwardType[] = [
 
 const INITIAL = 48;
 const STEP = 24;
-const MODE_KEY = "harbor.award.mobile.mode";
+const MODE_KEY = "havoc.award.mobile.mode";
 type Mode = "grid" | "list";
 
 const prefersReducedMotion = () =>

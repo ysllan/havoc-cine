@@ -3,8 +3,8 @@ export const JA = {
   "Choose your language": "言語を選択してください",
   "Terms of service": "利用規約",
   "What gets installed": "インストールされるもの",
-  "Installing Harbor": "ハーバーの設置",
-  "Harbor is ready": "港の準備ができました",
+  "Installing Havoc Cine": "ハーバーの設置",
+  "Havoc Cine is ready": "港の準備ができました",
   Back: "戻る",
   Continue: "続ける",
   Install: "インストール",
@@ -13,12 +13,12 @@ export const JA = {
   Downgrade: "ダウングレード",
   Cancel: "キャンセル",
   Close: "閉じる",
-  "Launch Harbor": "ローンチハーバー",
+  "Launch Havoc Cine": "ローンチハーバー",
   "MIT License": "MITライセンス",
   "Free and open source": "無料でオープンソース",
-  "Harbor contributors": "ハーバーの貢献者",
-  "The licence file ships alongside Harbor in the install folder.":
-    "ライセンス ファイルは、インストール フォルダー内の Harbor と一緒に出荷されます。",
+  "Havoc Cine contributors": "ハーバーの貢献者",
+  "The licence file ships alongside Havoc Cine in the install folder.":
+    "ライセンス ファイルは、インストール フォルダー内の Havoc Cine と一緒に出荷されます。",
   Download: "ダウンロード",
   "Saved to Downloads": "ダウンロードに保存されました",
   "{size} on disk": "ディスク上の {size}",
@@ -29,7 +29,7 @@ export const JA = {
   Repair: "修理",
   "Only broken files are replaced": "壊れたファイルのみが置き換えられます",
   "Your data is left alone": "データはそのまま残されます",
-  "Repairing Harbor": "港の修復中",
+  "Repairing Havoc Cine": "港の修復中",
   "Install failed: {error}": "インストールに失敗しました: {error}",
   "Repair failed: {error}": "修復に失敗しました: {error}",
   Preparing: "準備中",
@@ -42,7 +42,7 @@ export const JA = {
   "Checking shortcuts": "ショートカットを確認する",
   "Checking the uninstall entry": "アンインストールエントリの確認",
   Finished: "完了しました",
-  "Harbor is repaired": "港が修復されました",
+  "Havoc Cine is repaired": "港が修復されました",
   "Checked {total} files and restored {count}.":
     "{total} ファイルをチェックし、{count} を復元しました。",
   "Checked {total} files. Nothing needed repair.":
@@ -50,14 +50,14 @@ export const JA = {
   "The Start Menu shortcut was put back.": "[スタート] メニューのショートカットが元に戻りました。",
   "The uninstall entry was rewritten.": "アンインストールエントリが書き換えられました。",
   "Your library and settings were not touched.": "ライブラリと設定は変更されていません。",
-  "Uninstall Harbor": "ハーバーをアンインストールする",
-  "Harbor has been removed": "港は撤去されました",
-  "Uninstalling Harbor": "Harbor のアンインストール",
-  "This removes the Harbor app from this computer. Nothing else is touched.":
-    "これにより、このコンピューターから Harbor アプリが削除されます。他には何も触れられていません。",
+  "Uninstall Havoc Cine": "ハーバーをアンインストールする",
+  "Havoc Cine has been removed": "港は撤去されました",
+  "Uninstalling Havoc Cine": "Havoc Cine のアンインストール",
+  "This removes the Havoc Cine app from this computer. Nothing else is touched.":
+    "これにより、このコンピューターから Havoc Cine アプリが削除されます。他には何も触れられていません。",
   "What gets removed": "削除されるもの",
   "What stays": "残るもの",
-  "Harbor {version} and its player files": "Harbor {version} とそのプレーヤー ファイル",
+  "Havoc Cine {version} and its player files": "Havoc Cine {version} とそのプレーヤー ファイル",
   "{size} in {path}": "{size} ({path})",
   "Start Menu and desktop shortcuts": "スタートメニューとデスクトップのショートカット",
   "Your library, watch history and continue watching": "ライブラリ、視聴履歴、視聴を続ける",
@@ -65,17 +65,17 @@ export const JA = {
   "Downloaded manga and subtitle caches": "ダウンロードしたマンガと字幕のキャッシュ",
   "Remove my data too": "私のデータも削除してください",
   "Remove my data too ({size})": "私のデータも削除してください ({size})",
-  "If Harbor was not for you": "もしハーバーがあなたのためではなかったなら",
-  "Keep Harbor": "キープハーバー",
+  "If Havoc Cine was not for you": "もしハーバーがあなたのためではなかったなら",
+  "Keep Havoc Cine": "キープハーバー",
   Uninstall: "アンインストール",
   "This takes a moment.": "これには少し時間がかかります。",
   "Your data was removed as well.": "あなたのデータも削除されました。",
   "Thanks for giving it a run.": "実行していただきありがとうございます。",
   "Your library and settings are still on this computer, so reinstalling picks up exactly where you left off.":
     "ライブラリと設定はまだこのコンピューター上にあるため、再インストールすると中断したところから再開されます。",
-  "Download Harbor again": "ハーバーを再度ダウンロードする",
-  "Harbor could not be removed": "港を削除できませんでした",
-  "Close Harbor if it is running, then try again.":
+  "Download Havoc Cine again": "ハーバーを再度ダウンロードする",
+  "Havoc Cine could not be removed": "港を削除できませんでした",
+  "Close Havoc Cine if it is running, then try again.":
     "ハーバーが実行中の場合は閉じて、もう一度試してください。",
   "The original. Addons, catalogs, its own player.":
     "オリジナル。アドオン、カタログ、独自のプレーヤー。",
@@ -87,14 +87,14 @@ export const JA = {
   Maximize: "最大化する",
   "Close installer": "インストーラーを閉じる",
   "Change the install location": "インストール場所を変更する",
-  "Choose where Harbor is installed": "Harbor がインストールされる場所を選択してください",
-  "Harbor is a media client that runs on your own computer. This installer sets it up for your account only, and needs no administrator rights.":
-    "Harbor は、自分のコンピュータ上で実行されるメディア クライアントです。このインストーラーは自分のアカウントに対してのみセットアップし、管理者権限は必要ありません。",
+  "Choose where Havoc Cine is installed": "Havoc Cine がインストールされる場所を選択してください",
+  "Havoc Cine is a media client that runs on your own computer. This installer sets it up for your account only, and needs no administrator rights.":
+    "Havoc Cine は、自分のコンピュータ上で実行されるメディア クライアントです。このインストーラーは自分のアカウントに対してのみセットアップし、管理者権限は必要ありません。",
   "What happens next": "次に何が起こるか",
-  "Pick the language Harbor opens in": "言語を選択してください 港が開くのは",
+  "Pick the language Havoc Cine opens in": "言語を選択してください 港が開くのは",
   "Read the terms and accept them": "規約を読んで同意します",
   "Review every component before it lands": "すべてのコンポーネントを実装前にレビューする",
-  "Install, then launch Harbor": "Harbor をインストールして起動します",
+  "Install, then launch Havoc Cine": "Havoc Cine をインストールして起動します",
   Website: "ウェブサイト",
   Source: "ソース",
   Bugs: "バグ",
@@ -107,49 +107,49 @@ export const JA = {
   "No {channel} releases listed yet.": "{channel} のリリースはまだリストされていません。",
   beta: "ベータ版",
   stable: "安定した",
-  "Harbor will open in {name}.": "{name}に港がオープンします。",
-  "Last updated 12 August 2026. These terms cover the Harbor application and the installer you are running now. They are short on purpose. Read them before you continue.":
-    "最終更新日は 2026 年 8 月 12 日です。これらの規約は、現在実行している Harbor アプリケーションとインストーラーを対象としています。わざと短くしています。続行する前に読んでください。",
-  "Harbor is a media client": "Harbor はメディアクライアントです",
-  "Harbor is a media client that runs on your own computer. It plays video, remembers what you have watched, and organizes the libraries you point it at.":
-    "Harbor は、自分のコンピュータ上で実行されるメディア クライアントです。ビデオを再生し、視聴した内容を記憶し、指定したライブラリを整理します。",
-  "Harbor is not a streaming service, not a subscription, and not a catalog. Freshly installed and left alone, it has nothing to play.":
-    "Harbor はストリーミング サービス、サブスクリプション、カタログではありません。インストールしたばかりで放置しておくと、何も遊ぶことができません。",
+  "Havoc Cine will open in {name}.": "{name}に港がオープンします。",
+  "Last updated 12 August 2026. These terms cover the Havoc Cine application and the installer you are running now. They are short on purpose. Read them before you continue.":
+    "最終更新日は 2026 年 8 月 12 日です。これらの規約は、現在実行している Havoc Cine アプリケーションとインストーラーを対象としています。わざと短くしています。続行する前に読んでください。",
+  "Havoc Cine is a media client": "Havoc Cine はメディアクライアントです",
+  "Havoc Cine is a media client that runs on your own computer. It plays video, remembers what you have watched, and organizes the libraries you point it at.":
+    "Havoc Cine は、自分のコンピュータ上で実行されるメディア クライアントです。ビデオを再生し、視聴した内容を記憶し、指定したライブラリを整理します。",
+  "Havoc Cine is not a streaming service, not a subscription, and not a catalog. Freshly installed and left alone, it has nothing to play.":
+    "Havoc Cine はストリーミング サービス、サブスクリプション、カタログではありません。インストールしたばかりで放置しておくと、何も遊ぶことができません。",
   "You supply the sources": "ソースを提供するのはあなたです",
-  "Every catalog, stream, subtitle and piece of artwork that Harbor shows you arrives from an addon. You choose which addons to install and you supply the address of each one. Harbor ships with none of its own.":
-    "Harbor が表示するすべてのカタログ、ストリーム、サブタイトル、アートワークはアドオンから取得されます。インストールするアドオンを選択し、それぞれのアドオンのアドレスを指定します。ハーバーには独自のものはありません。",
-  "Harbor does not curate, rank, endorse or verify addons, and it has no relationship with the people who write them. An addon you install can answer any request Harbor makes on your behalf, so install only the ones you trust.":
-    "Harbor はアドオンを管理、ランク付け、承認、検証することはなく、アドオンを作成した人々とは何の関係もありません。インストールするアドオンは、Harbor がユーザーに代わって行うあらゆるリクエストに応答できるため、信頼できるアドオンのみをインストールしてください。",
+  "Every catalog, stream, subtitle and piece of artwork that Havoc Cine shows you arrives from an addon. You choose which addons to install and you supply the address of each one. Havoc Cine ships with none of its own.":
+    "Havoc Cine が表示するすべてのカタログ、ストリーム、サブタイトル、アートワークはアドオンから取得されます。インストールするアドオンを選択し、それぞれのアドオンのアドレスを指定します。ハーバーには独自のものはありません。",
+  "Havoc Cine does not curate, rank, endorse or verify addons, and it has no relationship with the people who write them. An addon you install can answer any request Havoc Cine makes on your behalf, so install only the ones you trust.":
+    "Havoc Cine はアドオンを管理、ランク付け、承認、検証することはなく、アドオンを作成した人々とは何の関係もありません。インストールするアドオンは、Havoc Cine がユーザーに代わって行うあらゆるリクエストに応答できるため、信頼できるアドオンのみをインストールしてください。",
   "No content is hosted or provided": "コンテンツはホストまたは提供されません",
-  "Harbor hosts no media, stores no media and indexes no media. Harbor operates no source, no tracker, no index and no debrid service. Nothing you watch is served by us.":
+  "Havoc Cine hosts no media, stores no media and indexes no media. Havoc Cine operates no source, no tracker, no index and no debrid service. Nothing you watch is served by us.":
     "ハーバーはメディアをホストせず、メディアを保存せず、メディアのインデックスを作成しません。ハーバーは、ソース、トラッカー、インデックス、デブリッドサービスを運営していません。あなたが視聴したものは、私たちが提供するものではありません。",
   "When you press play, the request goes to a service you chose and configured, and the response comes back from that service. What it makes available, and whether you are entitled to reach it, is a matter between you and them.":
     "再生を押すと、選択して構成したサービスにリクエストが送信され、そのサービスから応答が返されます。それによって何が利用可能になるか、そしてあなたがそれに到達する権利があるかどうかは、あなたと彼らの間の問題です。",
   "Your responsibility": "あなたの責任",
-  "You are responsible for the addons you install, the accounts you connect, and the material you reach through them. You agree to use Harbor only in ways that are lawful where you live, and to respect the rights of the people who made the work you are watching. If you cannot tell whether a source is legitimate, do not use it.":
-    "あなたは、インストールするアドオン、接続するアカウント、およびそれらを通じてアクセスするマテリアルに対して責任を負います。あなたは、あなたが住んでいる地域で合法な方法でのみ Harbor を使用し、あなたが見ている作品を作成した人々の権利を尊重することに同意します。情報源が合法かどうか判断できない場合は、その情報源を使用しないでください。",
+  "You are responsible for the addons you install, the accounts you connect, and the material you reach through them. You agree to use Havoc Cine only in ways that are lawful where you live, and to respect the rights of the people who made the work you are watching. If you cannot tell whether a source is legitimate, do not use it.":
+    "あなたは、インストールするアドオン、接続するアカウント、およびそれらを通じてアクセスするマテリアルに対して責任を負います。あなたは、あなたが住んでいる地域で合法な方法でのみ Havoc Cine を使用し、あなたが見ている作品を作成した人々の権利を尊重することに同意します。情報源が合法かどうか判断できない場合は、その情報源を使用しないでください。",
   "Your data": "あなたのデータ",
-  "Your settings, your library and your playback history stay on this computer. If you create a Harbor account and turn on sync, the data you choose to sync is also held on Harbor servers so that your devices can share it. Credentials for the services you connect are kept on your machine and are never sent to us.":
-    "設定、ライブラリ、再生履歴はこのコンピュータに残ります。 Harbor アカウントを作成して同期をオンにすると、同期することを選択したデータは Harbor サーバーにも保持され、デバイスで共有できるようになります。接続するサービスの資格情報はマシン上に保持され、当社に送信されることはありません。",
+  "Your settings, your library and your playback history stay on this computer. If you create a Havoc Cine account and turn on sync, the data you choose to sync is also held on Havoc Cine servers so that your devices can share it. Credentials for the services you connect are kept on your machine and are never sent to us.":
+    "設定、ライブラリ、再生履歴はこのコンピュータに残ります。 Havoc Cine アカウントを作成して同期をオンにすると、同期することを選択したデータは Havoc Cine サーバーにも保持され、デバイスで共有できるようになります。接続するサービスの資格情報はマシン上に保持され、当社に送信されることはありません。",
   Updates: "アップデート",
-  "Harbor checks for updates and can install them for you. A later release may carry revised terms, and the current text always travels with the application. If you keep using Harbor after an update, you accept the terms that came with it.":
-    "Harbor はアップデートをチェックし、インストールできます。今後のリリースには改訂された条件が含まれる可能性があり、現在のテキストは常にアプリケーションとともに適用されます。アップデート後も Harbor を使用し続ける場合は、それに付属する規約に同意したことになります。",
+  "Havoc Cine checks for updates and can install them for you. A later release may carry revised terms, and the current text always travels with the application. If you keep using Havoc Cine after an update, you accept the terms that came with it.":
+    "Havoc Cine はアップデートをチェックし、インストールできます。今後のリリースには改訂された条件が含まれる可能性があり、現在のテキストは常にアプリケーションとともに適用されます。アップデート後も Havoc Cine を使用し続ける場合は、それに付属する規約に同意したことになります。",
   "No warranty": "保証なし",
-  "Harbor is provided as is and as available, without warranty of any kind, whether express or implied, including the implied warranties of merchantability, fitness for a particular purpose, and noninfringement. We do not warrant that playback will be uninterrupted, that any addon will keep working, or that the software is free of defects.":
-    "Harbor は、商品性、特定目的への適合性、および非侵害の黙示的な保証を含む、明示的か黙示的かを問わず、いかなる種類の保証もなく、現状のまま提供されます。当社は、再生が中断されないこと、アドオンが動作し続けること、またはソフトウェアに欠陥がないことを保証しません。",
+  "Havoc Cine is provided as is and as available, without warranty of any kind, whether express or implied, including the implied warranties of merchantability, fitness for a particular purpose, and noninfringement. We do not warrant that playback will be uninterrupted, that any addon will keep working, or that the software is free of defects.":
+    "Havoc Cine は、商品性、特定目的への適合性、および非侵害の黙示的な保証を含む、明示的か黙示的かを問わず、いかなる種類の保証もなく、現状のまま提供されます。当社は、再生が中断されないこと、アドオンが動作し続けること、またはソフトウェアに欠陥がないことを保証しません。",
   "Limitation of liability": "責任の制限",
-  "To the fullest extent permitted by law, the Harbor authors and contributors are not liable for any claim, damage, loss of data, lost profit, or other liability arising out of the software or the use of it, whether in an action of contract, tort or otherwise. Where a limitation of this kind is not permitted, our liability is limited to the smallest amount the law allows.":
-    "法律で認められる最大限の範囲で、Harbor の作者および寄稿者は、契約行為、不法行為、またはその他の行為にかかわらず、ソフトウェアまたはその使用から生じるいかなる請求、損害、データの損失、逸失利益、またはその他の責任に対して責任を負いません。この種の制限が許可されない場合、当社の責任は法律で認められる最小額に限定されます。",
+  "To the fullest extent permitted by law, the Havoc Cine authors and contributors are not liable for any claim, damage, loss of data, lost profit, or other liability arising out of the software or the use of it, whether in an action of contract, tort or otherwise. Where a limitation of this kind is not permitted, our liability is limited to the smallest amount the law allows.":
+    "法律で認められる最大限の範囲で、Havoc Cine の作者および寄稿者は、契約行為、不法行為、またはその他の行為にかかわらず、ソフトウェアまたはその使用から生じるいかなる請求、損害、データの損失、逸失利益、またはその他の責任に対して責任を負いません。この種の制限が許可されない場合、当社の責任は法律で認められる最小額に限定されます。",
   License: "ライセンス",
-  "Harbor is open source. The license file that ships with the application governs the source code itself, and nothing written here reduces the rights that license grants you.":
-    "Harbor はオープンソースです。アプリケーションに同梱されているライセンス ファイルはソース コード自体を管理しており、ここに書かれていることは、ライセンスによって付与される権利を減じるものではありません。",
+  "Havoc Cine is open source. The license file that ships with the application governs the source code itself, and nothing written here reduces the rights that license grants you.":
+    "Havoc Cine はオープンソースです。アプリケーションに同梱されているライセンス ファイルはソース コード自体を管理しており、ここに書かれていることは、ライセンスによって付与される権利を減じるものではありません。",
   "Accepting these terms": "これらの規約に同意する",
   "Ticking the box below records that you have read these terms and that you accept them. If you do not accept them, close this installer and nothing will be written to your computer.":
     "下のボックスにチェックを入れると、これらの規約を読み、同意したことが記録されます。これらを受け入れない場合は、このインストーラーを閉じると、コンピューターには何も書き込まれません。",
-  "I accept the Harbor Terms of Service": "ハーバー利用規約に同意します",
+  "I accept the Havoc Cine Terms of Service": "ハーバー利用規約に同意します",
   "Continue to choose what gets installed.": "インストールするものを選択し続けます。",
   "Accept the terms to continue.": "続行するには規約に同意してください。",
-  Harbor: "港",
+  Havoc Cine: "港",
   "Player, library, torrent engine": "プレーヤー、ライブラリ、トレント エンジン",
   "mpv playback engine": "MPV再生エンジン",
   "Hardware decoding, HDR, subtitles": "ハードウェアデコード、HDR、字幕",
@@ -170,7 +170,7 @@ export const JA = {
   "Free space unknown": "空き容量が不明",
   "Your own sources": "あなた自身の情報源",
   "Bring the addons you already trust": "すでに信頼しているアドオンを導入する",
-  "Harbor never decides where your streams come from.":
+  "Havoc Cine never decides where your streams come from.":
     "ハーバーがストリームがどこから来るかを決定することはありません。",
   Playback: "再生",
   "Real mpv, not a browser video tag": "ブラウザのビデオタグではなく、実際の mpv",
@@ -196,24 +196,24 @@ export const JA = {
   "Copying application files": "アプリケーションファイルのコピー",
   "Registering file associations": "ファイルの関連付けを登録する",
   "Writing configuration": "設定の書き込み",
-  "Harbor is installed": "港が設置されている",
-  "Launch Harbor now": "今すぐハーバーを起動してください",
+  "Havoc Cine is installed": "港が設置されている",
+  "Launch Havoc Cine now": "今すぐハーバーを起動してください",
   "Create a desktop shortcut": "デスクトップショートカットを作成する",
-  "Harbor will open when this window closes.": "このウィンドウが閉じるとハーバーが開きます。",
-  "Harbor will not open now.": "今は港は開かない。",
+  "Havoc Cine will open when this window closes.": "このウィンドウが閉じるとハーバーが開きます。",
+  "Havoc Cine will not open now.": "今は港は開かない。",
   "Version {version}, {size}": "バージョン {version}、{size}",
   "Installed to {path}": "{path} にインストール",
 };
 
 Object.assign(JA, {
   "Clean install": "クリーンインストール",
-  "Permanently removes Harbor settings, accounts, library, add-ons and cached data before reinstalling. Starts fresh with first-run setup.":
-    "再インストールする前に、Harbor の設定、アカウント、ライブラリ、アドオン、キャッシュされたデータを完全に削除します。初回実行セットアップで新たにスタートします。",
-  "Erase old Harbor data?": "古い Harbor データを消去しますか?",
-  "Clean install permanently deletes your local Harbor settings, sign-ins, library, add-ons, cached data and saves stored in Harbor's data folders. This cannot be undone. Harbor will start with first-run setup after installation.":
-    "クリーン インストールでは、ローカルの Harbor 設定、サインイン、ライブラリ、アドオン、キャッシュされたデータ、および Harbor のデータ フォルダーに保存されているセーブデータが完全に削除されます。これを元に戻すことはできません。 Harbor は、インストール後の初回実行セットアップで開始されます。",
+  "Permanently removes Havoc Cine settings, accounts, library, add-ons and cached data before reinstalling. Starts fresh with first-run setup.":
+    "再インストールする前に、Havoc Cine の設定、アカウント、ライブラリ、アドオン、キャッシュされたデータを完全に削除します。初回実行セットアップで新たにスタートします。",
+  "Erase old Havoc Cine data?": "古い Havoc Cine データを消去しますか?",
+  "Clean install permanently deletes your local Havoc Cine settings, sign-ins, library, add-ons, cached data and saves stored in Havoc Cine's data folders. This cannot be undone. Havoc Cine will start with first-run setup after installation.":
+    "クリーン インストールでは、ローカルの Havoc Cine 設定、サインイン、ライブラリ、アドオン、キャッシュされたデータ、および Havoc Cine のデータ フォルダーに保存されているセーブデータが完全に削除されます。これを元に戻すことはできません。 Havoc Cine は、インストール後の初回実行セットアップで開始されます。",
   "Confirm clean install": "クリーンインストールの確認",
-  "All local Harbor data will be permanently removed":
+  "All local Havoc Cine data will be permanently removed":
     "すべてのローカル港データは永久に削除されます",
   "Not in this build": "このビルドには含まれていません",
   "Plugins tab only; the extension runtime is not part of this build":

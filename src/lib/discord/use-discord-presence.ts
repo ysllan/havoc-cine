@@ -18,11 +18,11 @@ import {
   type BrowsePresence,
 } from "./presence";
 import { useActivityHint } from "./activity-hint";
-import { HARBOR_API_BASE, HARBOR_RELAY_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE, HAVOC_RELAY_BASE } from "@/lib/config/endpoints";
 
-const JOIN_BASE = HARBOR_RELAY_BASE;
+const JOIN_BASE = HAVOC_RELAY_BASE;
 
-const AWARD_IMG = `${HARBOR_API_BASE}/discord/awards`;
+const AWARD_IMG = `${HAVOC_API_BASE}/discord/awards`;
 const NORMAL_AWARD_IMG: Record<string, string> = {
   oscar: "oscar.png",
   emmy: "emmy.png",
@@ -43,7 +43,7 @@ const ANIME_AWARD_IMG: Record<string, string> = {
 };
 
 const STATIC_LABELS: Record<string, BrowsePresence> = {
-  home: { details: "Browsing Harbor" },
+  home: { details: "Browsing Havoc Cine" },
   discover: { details: "Browsing Discover" },
   movies: { details: "Browsing movies" },
   shows: { details: "Browsing shows" },
@@ -182,7 +182,7 @@ export function useDiscordPresence(): void {
         cancelled = true;
       };
     }
-    setBrowsePresence(STATIC_LABELS[topKind] ?? { details: "Browsing Harbor" });
+    setBrowsePresence(STATIC_LABELS[topKind] ?? { details: "Browsing Havoc Cine" });
   }, [
     topKind,
     service,

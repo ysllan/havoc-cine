@@ -31,7 +31,7 @@ function result(extra: Partial<SyncResult> = {}): SyncResult {
     jobId: "sync-1",
     verdict: "match",
     source: "C:/films/film.mkv",
-    outputPath: "C:/temp/harbor-synced-audio/abc.mka",
+    outputPath: "C:/temp/havoc-synced-audio/abc.mka",
     unsyncedPath: null,
     offsetSec: 10.464,
     speed: 1,

@@ -26,7 +26,7 @@ use librqbit::{PeerConnectionOptions, SessionOptions, SessionPersistenceConfig};
 /// Matches the directory name desktop uses under its own root.
 pub const ENGINE_SUBDIR: &str = "engine";
 
-/// Inbound listen range, identical to desktop on purpose. Two Harbors on one
+/// Inbound listen range, identical to desktop on purpose. Two Havoc Cines on one
 /// LAN both asking a router to forward 16881 is survivable: the second UPnP
 /// request is refused, tier 1 fails, and the tier ladder drops to no-inbound.
 /// A separate Android range would buy nothing and add a number to explain.
@@ -116,15 +116,15 @@ mod tests {
     use super::*;
 
     fn dir() -> PathBuf {
-        PathBuf::from("/data/user/0/com.harbor.app/engine")
+        PathBuf::from("/data/user/0/com.havoc.app/engine")
     }
 
     #[test]
     fn engine_root_hangs_off_the_data_dir_not_the_cache_dir() {
-        let root = engine_root(Path::new("/data/user/0/com.harbor.app"));
+        let root = engine_root(Path::new("/data/user/0/com.havoc.app"));
         assert_eq!(
             root,
-            PathBuf::from("/data/user/0/com.harbor.app").join("engine")
+            PathBuf::from("/data/user/0/com.havoc.app").join("engine")
         );
         assert!(!root.to_string_lossy().contains("cache"));
     }

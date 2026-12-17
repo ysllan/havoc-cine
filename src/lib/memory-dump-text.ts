@@ -37,7 +37,7 @@ export type DumpInput = {
   caches: CacheReport[];
   cacheHistory: Map<string, number[]>;
   renderReport: RenderReportRow[];
-  nativeMem: { harborRss: number; webviewRss: number; total: number };
+  nativeMem: { havocRss: number; webviewRss: number; total: number };
   ramTier: string;
   capabilities: DumpCapabilities;
   drift: DumpDrift;
@@ -83,11 +83,11 @@ function heapLines(input: DumpInput): string[] {
 }
 
 function rssLine(input: DumpInput): string {
-  const { harborRss, webviewRss, total } = input.nativeMem;
+  const { havocRss, webviewRss, total } = input.nativeMem;
   if (total <= 0) return "  native rss:    unavailable on this platform build";
   const webview =
     webviewRss > 0 ? `webview ${webviewRss.toFixed(0)}` : "webview not attributed on this platform";
-  return `  native rss:    ${total.toFixed(0)} MB (app ${harborRss.toFixed(0)}, ${webview}) tier ${input.ramTier}`;
+  return `  native rss:    ${total.toFixed(0)} MB (app ${havocRss.toFixed(0)}, ${webview}) tier ${input.ramTier}`;
 }
 
 function instrumentationSection(input: DumpInput): string[] {
@@ -228,7 +228,7 @@ function causeSection(input: DumpInput): string[] {
 export function buildDumpText(input: DumpInput): string {
   const lines: string[] = [];
   lines.push("==========================================================");
-  lines.push("  HARBOR MEMORY PROFILE DUMP");
+  lines.push("  HAVOC CINE MEMORY PROFILE DUMP");
   lines.push(`  Dumped at: ${new Date(input.now).toLocaleString()}`);
   lines.push(`  Window: last ${input.elapsedSec.toFixed(1)}s since reset`);
   lines.push("==========================================================");

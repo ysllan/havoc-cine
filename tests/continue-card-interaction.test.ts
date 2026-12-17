@@ -930,8 +930,8 @@ function realLocalCw(
         ]),
       ),
     );
-  data.set("harbor.localcw.v1.fixture-a", checkpoints(stores.shared));
-  data.set("harbor.localcw.private.v1.fixture-a", checkpoints(stores.private));
+  data.set("havoc.localcw.v1.fixture-a", checkpoints(stores.shared));
+  data.set("havoc.localcw.private.v1.fixture-a", checkpoints(stores.private));
   const storage = {
     getItem: (key: string) => data.get(key) ?? null,
     setItem: (key: string, value: string) => data.set(key, value),

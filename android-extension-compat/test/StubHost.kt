@@ -1,9 +1,9 @@
-package harbor.capstan.test
+package havoc.capstan.test
 
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
-import harbor.compat.host.HostChannel
-import harbor.compat.host.HostLink
+import havoc.compat.host.HostChannel
+import havoc.compat.host.HostLink
 import java.io.BufferedReader
 import java.io.InputStream
 import java.io.InputStreamReader

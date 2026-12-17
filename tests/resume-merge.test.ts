@@ -4,8 +4,8 @@ import { resolve } from "node:path";
 import test from "node:test";
 import ts from "typescript";
 
-const SHARED_KEY = "harbor.resume";
-const PRIVATE_PREFIX = "harbor.resume.private.v1.";
+const SHARED_KEY = "havoc.resume";
+const PRIVATE_PREFIX = "havoc.resume.private.v1.";
 
 function harness(opts: { privateId?: string | null; activeId?: string; nuvio?: boolean } = {}) {
   const data = new Map<string, string>();
@@ -21,7 +21,7 @@ function harness(opts: { privateId?: string | null; activeId?: string; nuvio?: b
   };
   const activeId = opts.activeId ?? "a";
   data.set(
-    "harbor.profiles.v1",
+    "havoc.profiles.v1",
     JSON.stringify({ profiles: [{ id: activeId, isPrimary: true }], activeId }),
   );
   const full = resolve("src/lib/resume.ts");
@@ -150,7 +150,7 @@ test("merged resume loop parses the unchanged profile roster and stored sources 
     assert.equal(h.api.readResumeMs("tt77", 1, 1), 2_000);
   }
   assert.equal(h.parses, 3, "one roster and two source stores, not one roster parse per read");
-  h.data.set("harbor.profiles.v1", JSON.stringify({ activeId: "b", profiles: [{ id: "b", isPrimary: true }] }));
+  h.data.set("havoc.profiles.v1", JSON.stringify({ activeId: "b", profiles: [{ id: "b", isPrimary: true }] }));
   assert.equal(h.api.readResumeMs("tt77", 1, 1), 1_000);
   assert.equal(h.parses, 4, "roster cache invalidates when the active profile changes");
 });

@@ -70,7 +70,7 @@ import { activeLayout } from "@/lib/theme";
 import { useThemePreview } from "@/lib/theme-preview";
 import { DevErrorTrigger } from "@/components/dev-error-trigger";
 import { ErrorView } from "@/components/error-view";
-import { HarborErrorBoundary } from "@/components/error-boundary";
+import { HavocErrorBoundary } from "@/components/error-boundary";
 import { ContextMenu } from "@/components/context-menu";
 import { WatchLocalModal } from "@/components/player/watch-local-modal";
 import { LocalEpisodesModal } from "@/components/player/local-episodes-modal";
@@ -132,8 +132,8 @@ import { PlayOnModal } from "@/components/play-on-modal";
 import { ControllerConnectedToast } from "@/components/controller-connected-toast";
 import { GamepadRunner } from "@/components/gamepad-runner";
 import { ProfileIdentitySync } from "@/lib/profile-identity-sync";
-import { HarborAvatarSync } from "@/components/harbor-avatar-sync";
-import { HarborNameSync } from "@/components/harbor-name-sync";
+import { HavocAvatarSync } from "@/components/havoc-avatar-sync";
+import { HavocNameSync } from "@/components/havoc-name-sync";
 import { SettingsProfileBridge } from "@/lib/settings-profile-bridge";
 import { TrackerProfileBridge } from "@/lib/tracker-profile-bridge";
 import { ProfilePickerModal } from "@/components/profile-picker/picker-modal";
@@ -158,7 +158,7 @@ import { CharacterFavoritesProvider } from "@/lib/character-favorites";
 import { MangaFavoritesProvider } from "@/lib/manga-favorites";
 import { LocalWatchlistProvider } from "@/lib/local-watchlist";
 import { useSettings } from "@/lib/settings";
-import { mountHarborCursor } from "@/lib/harbor-cursor";
+import { mountHavocCursor } from "@/lib/havoc-cursor";
 import { ensureIdentityPack, installIdentityDebug, setIdentityFlags } from "@/lib/identity";
 import {
   flushPendingTorrentRemovals,
@@ -237,7 +237,7 @@ class ThemeErrorBoundary extends Component<
   }
   componentDidCatch(err: unknown, info: ErrorInfo) {
     console.error(
-      "[Harbor] Theme render failed, falling back to default chrome",
+      "[Havoc Cine] Theme render failed, falling back to default chrome",
       err,
       info.componentStack,
     );
@@ -451,7 +451,7 @@ const PRESSURE_EVICT_MS = 1500;
 const UI_SCALE_MIN = 0.8;
 const UI_SCALE_MAX = 1.6;
 const UI_SCALE_STEP = 0.05;
-const UI_SCALE_ACTIVITY_EVENT = "harbor:ui-scale-activity";
+const UI_SCALE_ACTIVITY_EVENT = "havoc:ui-scale-activity";
 
 function clampUiScale(scale: number): number {
   return Math.max(UI_SCALE_MIN, Math.min(UI_SCALE_MAX, Math.round(scale * 100) / 100));
@@ -519,21 +519,21 @@ function useIdleEvict(active: boolean, pin = false, keepInactive = true): boolea
   return active || pin || (keepInactive && alive);
 }
 
-function HarborMouseCursor() {
+function HavocMouseCursor() {
   const { settings } = useSettings();
-  const cursor = useRef<ReturnType<typeof mountHarborCursor> | null>(null);
+  const cursor = useRef<ReturnType<typeof mountHavocCursor> | null>(null);
   useLayoutEffect(() => {
-    if (!settings.harborCursor) return;
-    const session = mountHarborCursor(window);
+    if (!settings.havocCursor) return;
+    const session = mountHavocCursor(window);
     cursor.current = session;
     return () => {
       session.dispose();
       cursor.current = null;
     };
-  }, [settings.harborCursor]);
+  }, [settings.havocCursor]);
   useLayoutEffect(() => {
-    if (settings.harborCursor) cursor.current?.setScale(settings.harborCursorScale);
-  }, [settings.harborCursor, settings.harborCursorScale]);
+    if (settings.havocCursor) cursor.current?.setScale(settings.havocCursorScale);
+  }, [settings.havocCursor, settings.havocCursorScale]);
   return null;
 }
 
@@ -546,7 +546,7 @@ export function App({ onReady }: { onReady?: () => void }) {
   }, []);
   return (
     <SettingsProvider syncTorrentEnginePolicy>
-      {!isMobileWeb() && !isRemoteRoute() && <HarborMouseCursor />}
+      {!isMobileWeb() && !isRemoteRoute() && <HavocMouseCursor />}
       <ProfilesProvider>
         <ParentalProvider>
           <TraktProvider>
@@ -570,10 +570,10 @@ export function App({ onReady }: { onReady?: () => void }) {
                                               <LocalWatchlistProvider>
                                                 <ContextMenuProvider>
                                                   <TopRankModalProvider>
-                                                    <HarborErrorBoundary>
+                                                    <HavocErrorBoundary>
                                                       <ProfileIdentitySync />
-                                                      <HarborAvatarSync />
-                                                      <HarborNameSync />
+                                                      <HavocAvatarSync />
+                                                      <HavocNameSync />
                                                       <SettingsProfileBridge />
                                                       <TrackerProfileBridge />
                                                       <AnilistAvatarSync />
@@ -670,7 +670,7 @@ export function App({ onReady }: { onReady?: () => void }) {
                                                       <UpdateRoot />
                                                       <VoyageRoot />
                                                       <ScreensaverRoot />
-                                                    </HarborErrorBoundary>
+                                                    </HavocErrorBoundary>
                                                     <ErrorView />
                                                     <DevErrorTrigger />
                                                   </TopRankModalProvider>
@@ -817,14 +817,14 @@ function MediaServerSyncRunner() {
       launchSynced.clear();
       void refresh();
     };
-    window.addEventListener("harbor:active-profile-changed", onProfile);
+    window.addEventListener("havoc:active-profile-changed", onProfile);
     window.addEventListener("online", refresh);
     document.addEventListener("visibilitychange", onWake);
     return () => {
       cancelled = true;
       if (timer !== undefined) window.clearTimeout(timer);
       window.clearTimeout(initial);
-      window.removeEventListener("harbor:active-profile-changed", onProfile);
+      window.removeEventListener("havoc:active-profile-changed", onProfile);
       window.removeEventListener("online", refresh);
       document.removeEventListener("visibilitychange", onWake);
     };
@@ -1134,7 +1134,7 @@ function Shell({ onReady }: { onReady?: () => void }) {
       kidProfileActive: kid !== null,
     });
     if (!go) return;
-    // Move Harbor onto the chosen monitor before entering Big Picture, so the
+    // Move Havoc Cine onto the chosen monitor before entering Big Picture, so the
     // fullscreen that follows binds to that display. Automatic skips the move
     // and leaves the window where the window-state plugin restored it.
     const display = settings.bigPictureDisplay;
@@ -1225,10 +1225,10 @@ function Shell({ onReady }: { onReady?: () => void }) {
       const isCloseAction =
         (btn.getAttribute("aria-label") || "").toLowerCase().includes("back") ||
         btn.matches(
-          "[data-harbor-back], [data-back], [data-close], [data-tv-modal-close], .close-btn, .back-btn",
+          "[data-havoc-back], [data-back], [data-close], [data-tv-modal-close], .close-btn, .back-btn",
         ) ||
         !!btn.closest(
-          "[data-harbor-back], [data-back], [data-close], [data-tv-modal-close], .close-btn, .back-btn",
+          "[data-havoc-back], [data-back], [data-close], [data-tv-modal-close], .close-btn, .back-btn",
         );
 
       const isMovieCard =
@@ -1383,7 +1383,7 @@ function Shell({ onReady }: { onReady?: () => void }) {
       if (!shouldHandleGlobalKeyboardEvent(e)) return;
       if (findHotkeyMatch(e, settings.hotkeys ?? {}, "Global") !== "globalSettingsOpen") return;
       e.preventDefault();
-      if (player || document.querySelector('[data-harbor-multiview-active="true"]')) return;
+      if (player || document.querySelector('[data-havoc-multiview-active="true"]')) return;
       e.stopPropagation();
       if (e.repeat) return;
       openSettings();
@@ -1416,14 +1416,14 @@ function Shell({ onReady }: { onReady?: () => void }) {
     let unlisten: (() => void) | undefined;
     let cancelled = false;
     void import("@tauri-apps/api/event").then(({ listen }) =>
-      listen("harbor://app-closing", async () => {
+      listen("havoc://app-closing", async () => {
         await Promise.all([
           flushCloudSync().catch(() => {}),
           flushPendingTorrentRemovals().catch(() => {}),
           flushDurableStore(),
         ]);
         const { invoke } = await import("@tauri-apps/api/core");
-        await invoke("harbor_flush_done").catch(() => {});
+        await invoke("havoc_flush_done").catch(() => {});
       }).then((rawUnlisten) => {
         const u = makeSafeTauriUnlisten(rawUnlisten);
         if (cancelled) u();
@@ -1437,15 +1437,15 @@ function Shell({ onReady }: { onReady?: () => void }) {
   }, []);
 
   useEffect(() => {
-    const w = window as unknown as { harbor?: Record<string, unknown> };
+    const w = window as unknown as { havoc?: Record<string, unknown> };
     const tryViewMyProfile = () => {
       const handle = currentAuthor()?.handle?.trim();
       if (!handle) return false;
       requestOpenProfile(handle);
       return true;
     };
-    w.harbor = {
-      ...w.harbor,
+    w.havoc = {
+      ...w.havoc,
       navigate: (v: string) => setView(v as View),
       back: () => goBack(),
       search: () => setSearchOpen(true),
@@ -1499,7 +1499,7 @@ function Shell({ onReady }: { onReady?: () => void }) {
       }) => {
         void startDeepLinkBridge().then((stopBridge) => {
           const stopListener = onDeepLinkInstall((rawUrl) => {
-            if (window.__harborInstallerOpen) return;
+            if (window.__havocInstallerOpen) return;
             if (isProfileEditUrl(rawUrl)) return;
             setView("addons");
           });
@@ -1663,7 +1663,7 @@ function Shell({ onReady }: { onReady?: () => void }) {
     if ((!pluginCatalogues || !installFeatures.plugins) && topKind === "plugins") setView("home");
   }, [pluginCatalogues, installFeatures.plugins, topKind, setView]);
   // A feature the installer was told to leave out hides its tab and cannot be reached by deep
-  // links or search results either; the choice lives in harbor-install.json, not here.
+  // links or search results either; the choice lives in havoc-install.json, not here.
   useEffect(() => {
     if (!installFeatures.music && topKind === "music") setView("home");
     if (!installFeatures.games && topKind === "games") setView("home");
@@ -1690,8 +1690,8 @@ function Shell({ onReady }: { onReady?: () => void }) {
   const [immersive, setImmersive] = useState(false);
   useEffect(() => {
     const onImm = (e: Event) => setImmersive((e as CustomEvent<boolean>).detail === true);
-    window.addEventListener("harbor:immersive", onImm);
-    return () => window.removeEventListener("harbor:immersive", onImm);
+    window.addEventListener("havoc:immersive", onImm);
+    return () => window.removeEventListener("havoc:immersive", onImm);
   }, []);
   useEffect(() => {
     if (!liveTop && immersive) setImmersive(false);
@@ -1705,15 +1705,15 @@ function Shell({ onReady }: { onReady?: () => void }) {
   }, [playerActive, pickerTop, immersive, settingsTop, chromeHidden]);
 
   useEffect(() => {
-    document.querySelectorAll("[data-harbor-nav]").forEach((el) => {
-      el.toggleAttribute("data-active", el.getAttribute("data-harbor-nav") === topKind);
+    document.querySelectorAll("[data-havoc-nav]").forEach((el) => {
+      el.toggleAttribute("data-active", el.getAttribute("data-havoc-nav") === topKind);
     });
   }, [topKind]);
 
-  const layer = (top: boolean) => (top ? "contents harbor-layer-active" : "hidden");
+  const layer = (top: boolean) => (top ? "contents havoc-layer-active" : "hidden");
   const parkLayer = (top: boolean) =>
     top
-      ? "harbor-layer-active flex min-h-0 min-w-0 flex-1 flex-col"
+      ? "havoc-layer-active flex min-h-0 min-w-0 flex-1 flex-col"
       : "flex min-h-0 min-w-0 flex-1 flex-col absolute inset-0 invisible pointer-events-none [content-visibility:hidden]";
 
   const layerProps = (top: boolean) => ({
@@ -1836,7 +1836,7 @@ function Shell({ onReady }: { onReady?: () => void }) {
       onLeave={goBack}
     >
       <div
-        data-harbor-shell
+        data-havoc-shell
         data-sidebar-rail={
           sidebarShown && settings.sidebarCollapsed && !chromeHidden ? "" : undefined
         }
@@ -1847,7 +1847,7 @@ function Shell({ onReady }: { onReady?: () => void }) {
           if (
             gamesTop &&
             gamesNavigationOpen &&
-            (event.target as Element).closest('[data-harbor-nav="games"]')
+            (event.target as Element).closest('[data-havoc-nav="games"]')
           ) {
             event.preventDefault();
             event.stopPropagation();
@@ -1864,7 +1864,7 @@ function Shell({ onReady }: { onReady?: () => void }) {
         data-kids={kidsTop || kid ? "on" : undefined}
         className="relative flex h-full"
       >
-        <div data-harbor-native-backdrop className="relative flex h-full min-w-0 flex-1">
+        <div data-havoc-native-backdrop className="relative flex h-full min-w-0 flex-1">
           {sidebarShown && <Sidebar />}
           {!settingsTop &&
             !playerActive &&
@@ -2075,8 +2075,8 @@ function Shell({ onReady }: { onReady?: () => void }) {
                     eligible={gamesTop && quickLibraryVisible && !gamesNavigationOpen}
                   />
                   <GamesView
-                    harborNavigationOpen={gamesNavigationOpen}
-                    onHarborNavigationChange={setGamesNavigationOpen}
+                    havocNavigationOpen={gamesNavigationOpen}
+                    onHavocNavigationChange={setGamesNavigationOpen}
                     shellBackAvailable={
                       canGoBack &&
                       !chromeHidden &&
@@ -2445,12 +2445,12 @@ function Shell({ onReady }: { onReady?: () => void }) {
                 <Topbar />
               )}
             {!immersive && !playerActive && !pickerTop && layout === "custom" && (
-              <div aria-hidden className="harbor-chrome-proxy fixed end-3 top-3 z-[40]">
+              <div aria-hidden className="havoc-chrome-proxy fixed end-3 top-3 z-[40]">
                 <TogetherButton />
               </div>
             )}
             {!immersive && !playerActive && !pickerTop && !bigPicture && layout === "custom" && (
-              <div className="harbor-bp-proxy">
+              <div className="havoc-bp-proxy">
                 <BigPictureEntryButton hidden={chromeHidden} />
               </div>
             )}

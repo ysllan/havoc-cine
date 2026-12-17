@@ -9,15 +9,15 @@ function nativeFetch(status: number, body = "") {
   const functions = ast.statements.filter(
     (node) =>
       ts.isFunctionDeclaration(node) &&
-      ["tauriHarborFetch", "base64ToBytes"].includes(node.name?.text ?? ""),
+      ["tauriHavocFetch", "base64ToBytes"].includes(node.name?.text ?? ""),
   );
   assert.equal(functions.length, 2);
   const code = ts.transpileModule(functions.map((node) => node.getText(ast)).join("\n"), {
     compilerOptions: { target: ts.ScriptTarget.ES2022 },
   }).outputText;
-  return new Function("invokeHarborFetch", "FINAL_URL_HEADER", `${code}; return tauriHarborFetch;`)(
+  return new Function("invokeHavocFetch", "FINAL_URL_HEADER", `${code}; return tauriHavocFetch;`)(
     async () => ({ status, body, headers: { "x-fixture": "native" }, url: "https://example.com" }),
-    "x-harbor-final-url",
+    "x-havoc-final-url",
   );
 }
 

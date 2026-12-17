@@ -60,7 +60,7 @@ pub struct MpvStartArgs {
     pub disk_cache_max_bytes: Option<u64>,
     pub headers: Option<HashMap<String, String>>,
     pub extra_options: Option<String>,
-    /// The user's Advanced (mpv.conf) text alone; `extra_options` also holds Harbor's preset lines.
+    /// The user's Advanced (mpv.conf) text alone; `extra_options` also holds Havoc Cine's preset lines.
     pub advanced_options: Option<String>,
     pub renderer: Option<String>,
     pub force_yuv420p: Option<bool>,
@@ -198,7 +198,7 @@ struct MpvSession {
     #[cfg(windows)]
     hdr_monitor: Option<isize>,
     /// Set once a display script (hdr-mode.lua with display-info) reported the
-    /// display's HDR state to this session. Harbor never turns Windows HDR on
+    /// display's HDR state to this session. Havoc Cine never turns Windows HDR on
     /// itself, so without such a script an off->on change came from the user
     /// and is not undone at teardown.
     #[cfg(windows)]
@@ -559,11 +559,11 @@ fn fallback_missing_audio_device(mpv: &Mpv) {
     if !audio_device_unavailable(&selected, &available) {
         return;
     }
-    // Do not overwrite Harbor's saved preference. The device can be used again
+    // Do not overwrite Havoc Cine's saved preference. The device can be used again
     // after it reconnects; only this mpv session falls back to system default.
     match mpv.set_property("audio-device", "auto") {
-        Ok(()) => eprintln!("[harbor::mpv] configured audio device unavailable; using system default for this session"),
-        Err(err) => eprintln!("[harbor::mpv] failed to fall back to system audio device: {err}"),
+        Ok(()) => eprintln!("[havoc::mpv] configured audio device unavailable; using system default for this session"),
+        Err(err) => eprintln!("[havoc::mpv] failed to fall back to system audio device: {err}"),
     }
 }
 
@@ -601,13 +601,13 @@ pub(crate) fn audio_client_name() -> &'static str {
     use std::sync::OnceLock;
 
     static NAME: OnceLock<String> = OnceLock::new();
-    NAME.get_or_init(|| format!("Harbor {}", uuid::Uuid::new_v4().simple()))
+    NAME.get_or_init(|| format!("Havoc Cine {}", uuid::Uuid::new_v4().simple()))
         .as_str()
 }
 
 #[cfg(not(target_os = "linux"))]
 pub(crate) fn audio_client_name() -> &'static str {
-    "Harbor"
+    "Havoc Cine"
 }
 
 fn apply_pre_init(
@@ -628,7 +628,7 @@ fn apply_pre_init(
     // PROPERTY_NOT_FOUND as non-fatal so the player still initializes.
     let set = |k: &str, v: &str| {
         if let Err(e) = init.set_property(k, v) {
-            eprintln!("[harbor::mpv] pre-init skip {}: {}", k, e);
+            eprintln!("[havoc::mpv] pre-init skip {}: {}", k, e);
         }
     };
     // Scripts and script options must be applied before mpv initializes; they
@@ -640,7 +640,7 @@ fn apply_pre_init(
         .map(split_extra_option_pairs)
         .unwrap_or_default();
     let joined_init_only = join_init_only_pairs(&init_only_pairs);
-    set("title", "Harbor");
+    set("title", "Havoc Cine");
     set("audio-client-name", audio_client_name());
     set("terminal", "no");
     set("log-file", "");
@@ -707,7 +707,7 @@ fn apply_pre_init(
             // gpu-next is required for native HDR; keep legacy GPU as a
             // video-output fallback for builds without gpu-next.
             if let Err(error) = init.set_property("vo", "gpu-next,gpu") {
-                eprintln!("[harbor::mpv] HDR VO priority unsupported: {error}; using gpu");
+                eprintln!("[havoc::mpv] HDR VO priority unsupported: {error}; using gpu");
                 set("vo", "gpu");
             }
         } else {
@@ -732,9 +732,9 @@ fn apply_pre_init(
     set("input-cursor", "no");
     // osc is provided by mpv's optional on-screen-controller script. Some
     // libmpv builds, including the Flatpak build, do not ship that script, so
-    // its option is unavailable. Harbor supplies its own controls either way.
+    // its option is unavailable. Havoc Cine supplies its own controls either way.
     let _ = set("osc", "no");
-    // Keep native MPV OSD completely hidden so Harbor's styled HUD exclusively renders
+    // Keep native MPV OSD completely hidden so Havoc Cine's styled HUD exclusively renders
     set("osd-level", "0");
     set("osd-bar", "no");
     set("osd-color", "#00000000");
@@ -793,7 +793,7 @@ fn apply_pre_init(
     // than vanish into a discarded Result.
     let opt = |k: &str, v: &str| {
         if let Err(e) = init.set_property(k, v) {
-            eprintln!("[harbor::mpv] pre-init option {k} rejected: {e}");
+            eprintln!("[havoc::mpv] pre-init option {k} rejected: {e}");
         }
     };
     // libmpv has no user cache directory, so mpv's `gpu-shader-cache-dir`
@@ -810,7 +810,7 @@ fn apply_pre_init(
             // reject it; keep their automatic context selection rather than
             // pinning a Vulkan context that might not initialize.
             if let Err(error) = init.set_property("gpu-context", "waylandvk,wayland,x11egl,x11vk") {
-                eprintln!("[harbor::mpv] HDR context priority unsupported: {error}; using auto");
+                eprintln!("[havoc::mpv] HDR context priority unsupported: {error}; using auto");
                 opt("gpu-context", "auto");
             }
             opt("target-colorspace-hint", "auto");
@@ -818,11 +818,11 @@ fn apply_pre_init(
             opt("target-trc", "auto");
             opt("target-prim", "auto");
             opt("target-peak", "auto");
-            eprintln!("[harbor::mpv] Linux separate-window HDR: Wayland automatic color management requested");
+            eprintln!("[havoc::mpv] Linux separate-window HDR: Wayland automatic color management requested");
         }
         crate::linux_hdr::LinuxHdrOutput::SdrFallback => {
             opt("target-colorspace-hint", "no");
-            eprintln!("[harbor::mpv] Linux separate-window HDR: no Wayland session; using SDR tone mapping");
+            eprintln!("[havoc::mpv] Linux separate-window HDR: no Wayland session; using SDR tone mapping");
         }
         crate::linux_hdr::LinuxHdrOutput::Unchanged => {}
     }
@@ -946,7 +946,7 @@ fn parse_extra_option_lines(raw: &str) -> Vec<(String, String)> {
     options
 }
 
-/// Keys the user set in Settings > mpv > Advanced; Harbor's runtime passes leave them alone.
+/// Keys the user set in Settings > mpv > Advanced; Havoc Cine's runtime passes leave them alone.
 fn advanced_option_keys(raw: Option<&str>) -> HashSet<String> {
     parse_extra_option_lines(raw.unwrap_or_default())
         .into_iter()
@@ -1165,7 +1165,7 @@ fn apply_disk_cache(mpv: &Mpv, plan: Option<&DiskCachePlan>) {
             mpv.set_property(key, value.as_str())
         };
         if let Err(error) = result {
-            eprintln!("[harbor::mpv] disk cache {key} rejected: {error:?}");
+            eprintln!("[havoc::mpv] disk cache {key} rejected: {error:?}");
             if key == "demuxer-cache-dir" {
                 let _ = mpv.set_property("cache-on-disk", "no");
                 return;
@@ -1177,25 +1177,25 @@ fn apply_disk_cache(mpv: &Mpv, plan: Option<&DiskCachePlan>) {
 fn apply_extra_mpv_options(mpv: &Mpv, raw: &str) {
     for (key, value) in parse_extra_option_lines(raw) {
         if is_init_only_key(&key) {
-            eprintln!("[harbor::mpv] extra option {} skipped (init-only)", key);
+            eprintln!("[havoc::mpv] extra option {} skipped (init-only)", key);
             continue;
         }
         if is_disk_cache_option(&key) {
             eprintln!(
-                "[harbor::mpv] extra option {} skipped (disk caching is disabled)",
+                "[havoc::mpv] extra option {} skipped (disk caching is disabled)",
                 key
             );
             continue;
         }
         if key == "glsl-shaders-append" || key == "glsl-shader" {
             if let Err(e) = mpv_argv_command(mpv, &["change-list", "glsl-shaders", "append", value.as_str()]) {
-                eprintln!("[harbor::mpv] glsl-shader append failed: {}", e);
+                eprintln!("[havoc::mpv] glsl-shader append failed: {}", e);
             }
             continue;
         }
         match mpv.set_property(&key, value.as_str()) {
-            Ok(()) => eprintln!("[harbor::mpv] extra option set {}", key),
-            Err(e) => eprintln!("[harbor::mpv] extra option {} rejected: {:?}", key, e),
+            Ok(()) => eprintln!("[havoc::mpv] extra option set {}", key),
+            Err(e) => eprintln!("[havoc::mpv] extra option {} rejected: {:?}", key, e),
         }
     }
 }
@@ -1313,7 +1313,7 @@ pub async fn mpv_start(
     let separate_screen_size_for_init = None;
     #[cfg(feature = "music")]
     if let Err(error) = crate::music::pause_for_video(&app).await {
-        eprintln!("[harbor::music] could not pause for video: {error}");
+        eprintln!("[havoc::music] could not pause for video: {error}");
     }
     let mut g = state.inner.lock().await;
     let prev = g.take();
@@ -1377,7 +1377,7 @@ pub async fn mpv_start(
         None
     };
     eprintln!(
-        "[harbor::mpv] start source_kind={} want_embed={} embed_hwnd={:?}",
+        "[havoc::mpv] start source_kind={} want_embed={} embed_hwnd={:?}",
         source_kind(&args.url),
         want_embed,
         embed_hwnd
@@ -1396,7 +1396,7 @@ pub async fn mpv_start(
         None => Ok(None),
     })
     .unwrap_or_else(|error| {
-        eprintln!("[harbor::mpv] disk cache unavailable, buffering in RAM: {error}");
+        eprintln!("[havoc::mpv] disk cache unavailable, buffering in RAM: {error}");
         None
     });
     let embed_hwnd_for_init = embed_hwnd.clone();
@@ -1408,7 +1408,7 @@ pub async fn mpv_start(
         .map(|dir| dir.join("mpv-shader-cache"))
         .filter(|dir| {
             if let Err(error) = std::fs::create_dir_all(dir) {
-                eprintln!("[harbor::mpv] shader cache unavailable: {error}");
+                eprintln!("[havoc::mpv] shader cache unavailable: {error}");
                 return false;
             }
             true
@@ -1426,7 +1426,7 @@ pub async fn mpv_start(
             separate_screen_size_for_init,
             shader_cache_dir.as_deref(),
         ) {
-            eprintln!("[harbor::mpv] pre-init failed: {}", e);
+            eprintln!("[havoc::mpv] pre-init failed: {}", e);
             if let Ok(mut g) = init_err_cap.lock() {
                 *g = Some(e);
             }
@@ -1440,7 +1440,7 @@ pub async fn mpv_start(
         } else {
             format!("mpv init: {}", e)
         };
-        eprintln!("[harbor::mpv] init error: {}", msg);
+        eprintln!("[havoc::mpv] init error: {}", msg);
         msg
     })?;
 
@@ -1459,12 +1459,12 @@ pub async fn mpv_start(
     if !use_render_api {
         if args.force_yuv420p.unwrap_or(false) {
             if let Err(e) = mpv.set_property("vf-append", "format=yuv420p") {
-                eprintln!("[harbor::mpv] vf yuv420p rejected: {:?}", e);
+                eprintln!("[havoc::mpv] vf yuv420p rejected: {:?}", e);
             }
         }
     } else {
         if let Err(e) = mpv.set_property("vo", "libmpv") {
-            eprintln!("[harbor::mpv] vo=libmpv FAILED: {:?}", e);
+            eprintln!("[havoc::mpv] vo=libmpv FAILED: {:?}", e);
         }
         let _ = mpv.set_property("force-window", "no");
     }
@@ -1482,11 +1482,11 @@ pub async fn mpv_start(
             let y = separate_screen_pos_for_init.map(|p| p.1).unwrap_or(0);
             match size_separate_mpv_window(x, y, w as i32, h as i32) {
                 Some(()) => eprintln!(
-                    "[harbor::mpv] separate window sized via SetWindowPos {}x{}+{}+{}",
+                    "[havoc::mpv] separate window sized via SetWindowPos {}x{}+{}+{}",
                     w, h, x, y
                 ),
                 None => eprintln!(
-                    "[harbor::mpv] separate window VO not found yet; relying on mpv geometry"
+                    "[havoc::mpv] separate window VO not found yet; relying on mpv geometry"
                 ),
             }
         }
@@ -1520,10 +1520,10 @@ pub async fn mpv_start(
             .await
             .map_err(|_| "mac render install cancelled".to_string())?
             .map_err(|e| format!("mac render install: {e}"))?;
-        eprintln!("[harbor::mpv_mac] install OK renderer={renderer}");
+        eprintln!("[havoc::mpv_mac] install OK renderer={renderer}");
         let _ = mpv_argv_command(
             &mpv,
-            &["print-text", &format!("harbor: mac embedded renderer={renderer}")],
+            &["print-text", &format!("havoc: mac embedded renderer={renderer}")],
         );
     }
 
@@ -1550,13 +1550,13 @@ pub async fn mpv_start(
             let _ = tx.send(res);
         });
         match rx.recv_timeout(std::time::Duration::from_millis(3000)) {
-            Ok(Ok(())) => eprintln!("[harbor::mpv_linux] install OK"),
+            Ok(Ok(())) => eprintln!("[havoc::mpv_linux] install OK"),
             Ok(Err(e)) => {
-                eprintln!("[harbor::mpv_linux] install failed: {}", e);
+                eprintln!("[havoc::mpv_linux] install failed: {}", e);
                 return Err(format!("linux render install: {}", e));
             }
             Err(e) => {
-                eprintln!("[harbor::mpv_linux] install timed out: {:?}", e);
+                eprintln!("[havoc::mpv_linux] install timed out: {:?}", e);
                 return Err("linux render install timeout".into());
             }
         }
@@ -1603,8 +1603,8 @@ pub async fn mpv_start(
         // backoff per 100s with the flag, 94 segments and 0s without it.
         let reconnect_opts = "reconnect=1,reconnect_on_network_error=1,reconnect_on_http_error=429,reconnect_delay_max=10,reconnect_delay_total_max=60";
         match mpv.set_property("stream-lavf-o", reconnect_opts) {
-            Ok(()) => eprintln!("[harbor::mpv] stream-lavf-o set {}", reconnect_opts),
-            Err(e) => eprintln!("[harbor::mpv] stream-lavf-o rejected: {:?}", e),
+            Ok(()) => eprintln!("[havoc::mpv] stream-lavf-o set {}", reconnect_opts),
+            Err(e) => eprintln!("[havoc::mpv] stream-lavf-o rejected: {:?}", e),
         }
         let _ = mpv.set_property(
             "stream-buffer-size",
@@ -1612,7 +1612,7 @@ pub async fn mpv_start(
         );
     }
     // mpv may auto-select an embedded subtitle as soon as loadfile runs. Keep
-    // both subtitle slots empty until Harbor applies the user's language choice.
+    // both subtitle slots empty until Havoc Cine applies the user's language choice.
     // Still discover sidecars beside local files so they are available in the
     // track picker even for libraries indexed before sidecars were persisted.
     let _ = mpv.set_property("sub-auto", "all");
@@ -1716,11 +1716,11 @@ pub async fn mpv_start(
     );
 
     eprintln!(
-        "[harbor::mpv] loadfile source_kind={}",
+        "[havoc::mpv] loadfile source_kind={}",
         source_kind(&args.url)
     );
     if let Err(e) = mpv_argv_command(&*mpv_arc, &["loadfile", &args.url, "replace"]) {
-        eprintln!("[harbor::mpv] loadfile FAILED: {}", e);
+        eprintln!("[havoc::mpv] loadfile FAILED: {}", e);
         #[cfg(target_os = "linux")]
         if native_hdr_library.is_some() {
             detach_native_hdr(&app).await?;
@@ -1728,7 +1728,7 @@ pub async fn mpv_start(
         }
         return Err(format!("loadfile: {}", e));
     }
-    eprintln!("[harbor::mpv] loadfile OK");
+    eprintln!("[havoc::mpv] loadfile OK");
 
     // `loadfile replace` clears tracks added to the previous playlist entry,
     // so explicit sidecars must be attached after the video is loaded.
@@ -1739,7 +1739,7 @@ pub async fn mpv_start(
             let url = subtitle.url.replace('\\', "/");
             if let Err(error) = mpv_argv_command(&mpv_arc, &["sub-add", &url, "auto"]) {
                 eprintln!(
-                    "[harbor::mpv] sub-add failed for {}: {}",
+                    "[havoc::mpv] sub-add failed for {}: {}",
                     crate::log_privacy::scrub(&url),
                     error
                 );
@@ -1781,7 +1781,7 @@ fn reassert_hdr_colorspace(mpv: &Arc<Mpv>) {
 
 /// Whether this session may have turned Windows HDR on: the display was SDR
 /// when it started and a display script reported to it. Without the script
-/// nothing of Harbor's turns HDR on, so HDR that is on at teardown was the
+/// nothing of Havoc Cine's turns HDR on, so HDR that is on at teardown was the
 /// user's own choice and stays.
 #[cfg(windows)]
 fn script_flipped_display(baseline_on: bool, script_seen: &std::sync::atomic::AtomicBool) -> bool {
@@ -1791,13 +1791,13 @@ fn script_flipped_display(baseline_on: bool, script_seen: &std::sync::atomic::At
 /// Confident HDR-to-SDR restore after mpv quit. The user script's own
 /// shutdown toggle (hdr-mode.lua's `toggle-hdr-display off`) runs while the
 /// vo window is already being destroyed and can be cut off before the display
-/// flip lands, so Harbor re-applies the flip itself once mpv is gone. Only
+/// flip lands, so Havoc Cine re-applies the flip itself once mpv is gone. Only
 /// acts when this session flipped HDR off->on (baseline was SDR and a display
 /// script was at work, see `script_flipped_display`); a session on an
 /// always-HDR display keeps that mode untouched, and so does HDR the user
-/// turned on in Windows while Harbor was playing.
+/// turned on in Windows while Havoc Cine was playing.
 ///
-/// The display is the one Harbor's own window sits on, which matches the
+/// The display is the one Havoc Cine's own window sits on, which matches the
 /// embedded player (mpv is a child of "main"). The separate-window player is
 /// opened on the same display (via the `screen` option), so the same monitor
 /// check works for both modes.
@@ -1808,7 +1808,7 @@ async fn restore_display_sdr_if_flipped(
     hdr_monitor: Option<isize>,
 ) {
     if !flipped {
-        eprintln!("[harbor::mpv] skip display restore (HDR was on at start, or no display script)");
+        eprintln!("[havoc::mpv] skip display restore (HDR was on at start, or no display script)");
         return;
     }
     tokio::time::sleep(Duration::from_millis(150)).await;
@@ -1827,9 +1827,9 @@ async fn restore_display_sdr_if_flipped(
     .await
     .unwrap_or(None);
     match restored {
-        None => eprintln!("[harbor::mpv] display already SDR after quit"),
-        Some(true) => eprintln!("[harbor::mpv] display restored to SDR via DisplayConfig"),
-        Some(false) => eprintln!("[harbor::mpv] DisplayConfig SDR restore failed"),
+        None => eprintln!("[havoc::mpv] display already SDR after quit"),
+        Some(true) => eprintln!("[havoc::mpv] display restored to SDR via DisplayConfig"),
+        Some(false) => eprintln!("[havoc::mpv] DisplayConfig SDR restore failed"),
     }
 }
 
@@ -2393,7 +2393,7 @@ impl ResumeProgress {
             "partial-progress"
         };
         Some(format!(
-            "[harbor/resume] info: progress wall_ms={} elapsed_ms={} media_delta_s={media_delta:.3} \
+            "[havoc/resume] info: progress wall_ms={} elapsed_ms={} media_delta_s={media_delta:.3} \
              audio_delta_s={audio_delta:.3} vo_drop_delta={} decoder_drop_delta={} \
              avsync={} cache_sec={} cache_pause={} seeking={} state={state} source=observed",
             resume_wall_ms(), (elapsed * 1000.0).round() as u64,
@@ -2414,7 +2414,7 @@ fn trace_resume_fast_sample(
     age: Duration,
 ) {
     let _ = log.try_send(format!(
-        "[harbor/resume] info: tick wall_ms={} t_ms={} avsync={} audio_pts={} \
+        "[havoc/resume] info: tick wall_ms={} t_ms={} avsync={} audio_pts={} \
          time_pos={} cache_sec={} cache_rate={} position_age_ms={} audio_position_age_ms={} source=observed",
         resume_wall_ms(),
         age.as_millis(),
@@ -2437,7 +2437,7 @@ fn trace_resume_sample(
     embedded: bool,
 ) {
     let _ = log.try_send(format!(
-        "[harbor/resume] info: {phase} wall_ms={} t_ms={} embedded={} \
+        "[havoc/resume] info: {phase} wall_ms={} t_ms={} embedded={} \
          avsync={} avsync_total={} audio_pts={} time_pos={} \
          cache_sec={} cache_end={} cache_rate={} cache_fw_bytes={} buffering_pct={} \
          cache_pause={} cache_idle={} core_idle={} seeking={} \
@@ -2536,7 +2536,7 @@ fn spawn_event_loop(
     std::thread::spawn(move || {
         let log = app.path().app_data_dir().ok().and_then(|dir| {
             std::fs::create_dir_all(&dir).ok()?;
-            crate::log_privacy::start_log(&dir.join("harbor-mpv.log")).ok()
+            crate::log_privacy::start_log(&dir.join("havoc-mpv.log")).ok()
         });
         let mut last_timepos: Option<std::time::Instant> = None;
         // Report the negotiated VO output, not just the source HDR transfer.
@@ -2596,7 +2596,7 @@ fn spawn_event_loop(
                                 .as_millis()
                                 .saturating_sub(resumed.load(std::sync::atomic::Ordering::Relaxed) as u128);
                             let _ = log.try_send(format!(
-                                "[harbor/resume] warn: event-loop-stall wall_ms={} no_poll_ms={lag_ms} since_resume_ms={since_resume_ms} phase={}",
+                                "[havoc/resume] warn: event-loop-stall wall_ms={} no_poll_ms={lag_ms} since_resume_ms={since_resume_ms} phase={}",
                                 resume_wall_ms(),
                                 resume_event_loop_phase(phase.load(std::sync::atomic::Ordering::Relaxed))
                             ));
@@ -2672,7 +2672,7 @@ fn spawn_event_loop(
                     {
                         if let Some(log) = &log {
                             let _ = log.try_send(format!(
-                                "[harbor/resume] warn: clock-stall wall_ms={} stationary_ms={}                                  cache_paused=0 seeking=0 core_idle=0",
+                                "[havoc/resume] warn: clock-stall wall_ms={} stationary_ms={}                                  cache_paused=0 seeking=0 core_idle=0",
                                 resume_wall_ms(),
                                 stalled_for.as_millis(),
                             ));
@@ -2715,7 +2715,7 @@ fn spawn_event_loop(
                                         Err(err) => format!("failed:{err}"),
                                     };
                                     let _ = log.try_send(format!(
-                                        "[harbor/resume] warn: recovery wall_ms={} step={step} status={status} media={} audio={} cache_sec={} since_resume_ms={}",
+                                        "[havoc/resume] warn: recovery wall_ms={} step={step} status={status} media={} audio={} cache_sec={} since_resume_ms={}",
                                         resume_wall_ms(),
                                         resume_observed.value("time-pos"),
                                         resume_observed.value("audio-pts"),
@@ -2729,7 +2729,7 @@ fn spawn_event_loop(
                             ResumeRecoveryDecision::Recovered(step) => {
                                 if let Some(log) = &log {
                                     let _ = log.try_send(format!(
-                                        "[harbor/resume] info: recovery-result wall_ms={} status=recovered step={step} media={} audio={}",
+                                        "[havoc/resume] info: recovery-result wall_ms={} status=recovered step={step} media={} audio={}",
                                         resume_wall_ms(),
                                         resume_observed.value("time-pos"),
                                         resume_observed.value("audio-pts"),
@@ -2739,7 +2739,7 @@ fn spawn_event_loop(
                             ResumeRecoveryDecision::Exhausted => {
                                 if let Some(log) = &log {
                                     let _ = log.try_send(format!(
-                                        "[harbor/resume] warn: recovery-result wall_ms={} status=exhausted",
+                                        "[havoc/resume] warn: recovery-result wall_ms={} status=exhausted",
                                         resume_wall_ms(),
                                     ));
                                 }
@@ -2781,7 +2781,7 @@ fn spawn_event_loop(
             {
                 if let Some(log) = &log {
                     let _ = log.try_send(format!(
-                        "[harbor/resume] warn: event-poll-delay wall_ms={} wait_ms={}",
+                        "[havoc/resume] warn: event-poll-delay wall_ms={} wait_ms={}",
                         resume_wall_ms(),
                         poll_started.elapsed().as_millis(),
                     ));
@@ -2805,7 +2805,7 @@ fn spawn_event_loop(
                                     "resync-seek"
                                 };
                                 let _ = log.try_send(format!(
-                                    "[harbor/resume] info: recovery-reply wall_ms={} step={step} status=complete",
+                                    "[havoc/resume] info: recovery-reply wall_ms={} step={step} status=complete",
                                     resume_wall_ms(),
                                 ));
                             }
@@ -2861,7 +2861,7 @@ fn spawn_event_loop(
                                     .unwrap_or_default()
                                     .as_millis();
                                 let _ = log.try_send(format!(
-                                    "[harbor/resume] info: warning wall_ms={wall_ms} since_resume_ms={} kind={kind} paused={}",
+                                    "[havoc/resume] info: warning wall_ms={wall_ms} since_resume_ms={} kind={kind} paused={}",
                                     now.saturating_duration_since(resumed_at).as_millis(),
                                     resume_trace.paused_at.is_some(),
                                 ));
@@ -2870,7 +2870,7 @@ fn spawn_event_loop(
                                     "audio-underrun" | "wasapi-underrun" | "av-desync"
                                 ) {
                                     let _ = log.try_send(format!(
-                                        "[harbor/resume] info: warning-clocks wall_ms={wall_ms} kind={kind} \
+                                        "[havoc/resume] info: warning-clocks wall_ms={wall_ms} kind={kind} \
                                          media={} audio={} avsync={} media_age_ms={} audio_age_ms={} \
                                          vo_drops={} decoder_drops={} cache_sec={} hwdec={} ao={} source=observed",
                                         resume_observed.value("time-pos"),
@@ -2914,7 +2914,7 @@ fn spawn_event_loop(
                         shutdown = true;
                     }
                     if let Event::EndFile(reason) = &event {
-                        eprintln!("[harbor::mpv] end-file reason={:?}", reason);
+                        eprintln!("[havoc::mpv] end-file reason={:?}", reason);
                         if let Some(p) = pending_timepos.take() {
                             let _ = app.emit("mpv://event", p);
                         }
@@ -2932,7 +2932,7 @@ fn spawn_event_loop(
                         if let Some(stage) = stage {
                             if let Some(log) = &log {
                                 let _ = log.try_send(format!(
-                                    "[harbor/resume] info: transition wall_ms={} event={stage}",
+                                    "[havoc/resume] info: transition wall_ms={} event={stage}",
                                     resume_wall_ms(),
                                 ));
                             }
@@ -2972,13 +2972,13 @@ fn spawn_event_loop(
                             );
                             if let Some(log) = &log {
                                 let _ = log.try_send(format!(
-                                    "[harbor/resume] info: pause-state wall_ms={} paused={}",
+                                    "[havoc/resume] info: pause-state wall_ms={} paused={}",
                                     resume_wall_ms(),
                                     u8::from(*paused),
                                 ));
                                 if let Some(paused_for) = paused_for {
                                     let _ = log.try_send(format!(
-                                        "[harbor/resume] info: begin wall_ms={} paused_ms={}",
+                                        "[havoc/resume] info: begin wall_ms={} paused_ms={}",
                                         resume_wall_ms(),
                                         paused_for.as_millis()
                                     ));
@@ -3005,7 +3005,7 @@ fn spawn_event_loop(
                             }
                             if let Some(log) = &log {
                                 let _ = log.try_send(format!(
-                                    "[harbor/resume] info: cache-pause-change wall_ms={} paused={}",
+                                    "[havoc/resume] info: cache-pause-change wall_ms={} paused={}",
                                     resume_wall_ms(),
                                     u8::from(*paused_for_cache),
                                 ));
@@ -3035,7 +3035,7 @@ fn spawn_event_loop(
                                     .unwrap_or_else(|_| "unknown".into())
                             };
                             let message = format!(
-                                "[harbor/linux-hdr] info: vo={} context={} source_gamma={} target_gamma={} target_primaries={}",
+                                "[havoc/linux-hdr] info: vo={} context={} source_gamma={} target_gamma={} target_primaries={}",
                                 read("current-vo"),
                                 read("current-gpu-context"),
                                 read("video-params/gamma"),
@@ -3105,7 +3105,7 @@ fn spawn_event_loop(
                                 PropertyData::OsdStr(s) => s.to_string(),
                                 _ => String::new(),
                             };
-                            let _ = app.emit_to("harbor-captions", "captions://text", text);
+                            let _ = app.emit_to("havoc-captions", "captions://text", text);
                         }
                     }
                     #[cfg(windows)]
@@ -3129,7 +3129,7 @@ fn spawn_event_loop(
                     #[cfg(windows)]
                     if let Some(log) = &log {
                         let _ = log.try_send(format!(
-                            "[harbor/resume] warn: event-error wall_ms={} consecutive={} retry_ms={}",
+                            "[havoc/resume] warn: event-error wall_ms={} consecutive={} retry_ms={}",
                             resume_wall_ms(),
                             error_backoff.consecutive,
                             delay.map(|value| value.as_millis()).unwrap_or(0),
@@ -3343,7 +3343,7 @@ fn attach_local_sidecars(mpv: &Mpv, url: &str) {
         let normalized = subtitle.replace('\\', "/");
         if let Err(error) = mpv_argv_command(mpv, &["sub-add", &normalized, "auto"]) {
             eprintln!(
-                "[harbor::mpv] adjacent sub-add failed for {}: {}",
+                "[havoc::mpv] adjacent sub-add failed for {}: {}",
                 normalized, error
             );
         }
@@ -3696,7 +3696,7 @@ pub async fn mpv_write_input_conf(app: AppHandle, content: String) -> Result<Str
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let sanitized = sanitize_input_conf_content(&content);
     let hash = fnv1a_64(sanitized.as_bytes());
-    let filename = format!("harbor-input-{:016x}.conf", hash);
+    let filename = format!("havoc-input-{:016x}.conf", hash);
     let path = dir.join(&filename);
     if path.is_file() {
         if let Ok(f) = std::fs::OpenOptions::new().write(true).open(&path) {
@@ -3739,7 +3739,7 @@ pub async fn mpv_write_input_conf(app: AppHandle, content: String) -> Result<Str
             .flatten()
             .filter_map(|e| {
                 let name = e.file_name().to_str()?.to_string();
-                if name.starts_with("harbor-input") && name.ends_with(".conf") && name != filename {
+                if name.starts_with("havoc-input") && name.ends_with(".conf") && name != filename {
                     let mtime = e.metadata().ok()?.modified().ok()?;
                     Some((mtime, e.path()))
                 } else {
@@ -3840,7 +3840,7 @@ pub async fn mpv_write_custom_file(
     let seq = SEQ.fetch_add(1, Ordering::Relaxed);
     let tmp_name = format!(
         ".{}.{}.{}.tmp",
-        canon.file_name().and_then(|n| n.to_str()).unwrap_or("harbor"),
+        canon.file_name().and_then(|n| n.to_str()).unwrap_or("havoc"),
         std::process::id(),
         seq
     );
@@ -3942,7 +3942,7 @@ pub async fn mpv_set_property(
         && mpv.get_property::<String>("aid").ok().as_deref() != Some(str_val.as_str());
     mpv.set_property(&name, str_val.as_str())
         .map_err(|e| format!("set {}: {}", name, e))?;
-    // With a large demuxer readahead (Harbor's steady-state buffer), mpv holds
+    // With a large demuxer readahead (Havoc Cine's steady-state buffer), mpv holds
     // the newly selected audio until the cache drains when its refresh seek
     // cannot be issued (mpv-player/mpv#18371), leaving minutes of silence. The
     // same-position seek a viewer uses to recover restarts the demuxer at the
@@ -4157,7 +4157,7 @@ pub async fn mpv_set_geometry(
     geom: MpvGeometry,
 ) -> Result<(), String> {
     // The detached window owns the live surface and resizes it through its own
-    // fit command. Late geometry updates from Harbor must not move that surface.
+    // fit command. Late geometry updates from Havoc Cine must not move that surface.
     if app
         .state::<crate::pip_window::PipWindowState>()
         .active
@@ -4189,7 +4189,7 @@ pub async fn mpv_set_geometry(
     {
         app.run_on_main_thread(move || {
             if let Err(error) = crate::mpv_render_mac::resize_to(geom) {
-                eprintln!("[harbor::mpv] macOS resize rejected: {error}");
+                eprintln!("[havoc::mpv] macOS resize rejected: {error}");
             }
         })
         .map_err(|error| format!("failed to schedule macOS mpv resize: {error}"))?;
@@ -4215,7 +4215,7 @@ pub async fn mpv_set_geometry(
     let _ = app;
 
     // Separate window: mpv owns its own placement. The `geom` here is the embed
-    // rect measured inside Harbor's layout, which must never be pushed onto the
+    // rect measured inside Havoc Cine's layout, which must never be pushed onto the
     // standalone VO window (it sized it to a fraction of the chosen monitor).
     // The window is fixed on its display via the pre-init `screen` option instead.
     #[cfg(any(windows, target_os = "linux"))]
@@ -4256,12 +4256,12 @@ pub fn mpv_export_log(app: AppHandle) -> Result<String, String> {
         .path()
         .app_data_dir()
         .map_err(|e| e.to_string())?
-        .join("harbor-mpv.log");
+        .join("havoc-mpv.log");
     if !src.exists() {
         return Err("No player log yet. Play something first, then export.".into());
     }
     let dl = app.path().download_dir().map_err(|e| e.to_string())?;
-    let dst = dl.join("harbor-mpv-log.txt");
+    let dst = dl.join("havoc-mpv-log.txt");
     let raw = std::fs::read(&src).map_err(|e| format!("read: {}", e))?;
     let scrubbed = crate::log_privacy::scrub(&String::from_utf8_lossy(&raw));
     std::fs::write(&dst, scrubbed).map_err(|e| format!("write: {}", e))?;
@@ -4366,7 +4366,7 @@ fn session_target_monitor(
 }
 
 /// Whether HDR is turned on for the display a session's video lands on. With no
-/// arguments that is the display of Harbor's own window.
+/// arguments that is the display of Havoc Cine's own window.
 #[tauri::command]
 pub async fn display_hdr_active(
     _app: AppHandle,
@@ -4527,7 +4527,7 @@ fn monitor_hdr_active(hmon: windows::Win32::Graphics::Gdi::HMONITOR) -> bool {
 
 /// Flips the display that `hwnd` sits on into or out of advanced color (HDR)
 /// mode via the DisplayConfig set-advanced-color state packet. Same mechanism
-/// Windows Settings and display-info.dll use; Harbor calls it as an
+/// Windows Settings and display-info.dll use; Havoc Cine calls it as an
 /// authoritative restore after mpv teardown.
 #[cfg(windows)]
 fn set_monitor_advanced_color(hmon: windows::Win32::Graphics::Gdi::HMONITOR, enable: bool) -> bool {
@@ -4686,7 +4686,7 @@ pub async fn mpv_gif_start(state: State<'_, MpvState>) -> Result<(), String> {
             return Err("already recording".into());
         }
     }
-    let dir = std::env::temp_dir().join(format!("harbor-gif-{}", Uuid::new_v4()));
+    let dir = std::env::temp_dir().join(format!("havoc-gif-{}", Uuid::new_v4()));
     std::fs::create_dir_all(&dir).map_err(|e| format!("create temp dir: {}", e))?;
     let stop = Arc::new(std::sync::atomic::AtomicBool::new(false));
     let stop_task = stop.clone();
@@ -4998,7 +4998,7 @@ pub async fn mpv_screenshot_data_url(state: State<'_, MpvState>) -> Result<Strin
             .map(|s| s.mpv.clone())
             .ok_or_else(|| "mpv not started".to_string())?
     };
-    let temp = std::env::temp_dir().join(format!("harbor-cw-{}.jpg", Uuid::new_v4()));
+    let temp = std::env::temp_dir().join(format!("havoc-cw-{}.jpg", Uuid::new_v4()));
     let path_str = temp.to_string_lossy().to_string();
     let _ = mpv.set_property("screenshot-format", "jpg");
     let _ = mpv.set_property("screenshot-jpeg-quality", "72");
@@ -5129,7 +5129,7 @@ pub async fn mpv_sub_remove(state: State<'_, MpvState>, id: String) -> Result<()
 }
 
 fn sub_cache_dir() -> PathBuf {
-    let dir = std::env::temp_dir().join("harbor-subs");
+    let dir = std::env::temp_dir().join("havoc-subs");
     let _ = std::fs::create_dir_all(&dir);
     dir
 }
@@ -5677,7 +5677,7 @@ fn get_main_hwnd_str(app: &AppHandle) -> Option<String> {
         .ok()?;
     let v = rx.recv_timeout(Duration::from_millis(2000)).ok()?;
     let _ = MAC_NSVIEW_CACHE.set(v);
-    eprintln!("[harbor::mpv] mac: captured NSView wid={:#x}", v);
+    eprintln!("[havoc::mpv] mac: captured NSView wid={:#x}", v);
     if v == 0 {
         return None;
     }
@@ -5690,12 +5690,12 @@ fn get_main_hwnd_str(_app: &AppHandle) -> Option<String> {
 }
 
 #[cfg(windows)]
-const HARBOR_MPV_SUBCLASS_ID: usize = 0xA1B2C3D4;
+const HAVOC_MPV_SUBCLASS_ID: usize = 0xA1B2C3D4;
 
 #[cfg(windows)]
-const HARBOR_MPV_SIZE_GUARD_ID: usize = 0xA1B2C3D5;
+const HAVOC_MPV_SIZE_GUARD_ID: usize = 0xA1B2C3D5;
 #[cfg(windows)]
-const HARBOR_MPV_INSTALL_GUARD: u32 = 0x8000 + 0x374;
+const HAVOC_MPV_INSTALL_GUARD: u32 = 0x8000 + 0x374;
 #[cfg(windows)]
 static MPV_BLOCKED_ICONIC_RESIZES: std::sync::atomic::AtomicUsize =
     std::sync::atomic::AtomicUsize::new(0);
@@ -5715,7 +5715,7 @@ fn embedded_surface_trace(app: &AppHandle) -> Option<String> {
         GetClientRect(child, &mut child_rect).ok()?;
     }
     let line = format!(
-        "harbor: native-surface parent={}x{} child={}x{} minimized={} visible={} blocked-resizes={}",
+        "havoc: native-surface parent={}x{} child={}x{} minimized={} visible={} blocked-resizes={}",
         parent_rect.right, parent_rect.bottom, child_rect.right, child_rect.bottom,
         unsafe { IsIconic(parent).as_bool() }, unsafe { IsWindowVisible(parent).as_bool() },
         MPV_BLOCKED_ICONIC_RESIZES.load(std::sync::atomic::Ordering::Relaxed),
@@ -5742,7 +5742,7 @@ unsafe extern "system" fn mpv_size_guard_proc(
     use windows::Win32::UI::WindowsAndMessaging::{
         GetClientRect, GetParent, IsIconic, WM_NCDESTROY, WM_SIZE,
     };
-    if msg == HARBOR_MPV_INSTALL_GUARD {
+    if msg == HAVOC_MPV_INSTALL_GUARD {
         return LRESULT(1);
     }
     // mpv's parent hook uses SWP_NOSENDCHANGING, bypassing
@@ -5760,7 +5760,7 @@ unsafe extern "system" fn mpv_size_guard_proc(
         }
     }
     if msg == WM_NCDESTROY {
-        let _ = RemoveWindowSubclass(hwnd, Some(mpv_size_guard_proc), HARBOR_MPV_SIZE_GUARD_ID);
+        let _ = RemoveWindowSubclass(hwnd, Some(mpv_size_guard_proc), HAVOC_MPV_SIZE_GUARD_ID);
     }
     DefSubclassProc(hwnd, msg, wparam, lparam)
 }
@@ -5784,7 +5784,7 @@ fn ensure_mpv_size_guard(hwnd: windows::Win32::Foundation::HWND) {
     }
     let installed = install_mpv_size_guard(hwnd);
     if let Err(error) = &installed {
-        eprintln!("[harbor::mpv] {error}");
+        eprintln!("[havoc::mpv] {error}");
     }
     if let Ok(mut state) = MPV_SIZE_GUARD_STATE.lock() {
         *state = Some((key, installed.is_ok()));
@@ -5802,11 +5802,11 @@ fn install_mpv_size_guard(hwnd: windows::Win32::Foundation::HWND) -> Result<(), 
     unsafe extern "system" fn install_hook(code: i32, w: WPARAM, l: LPARAM) -> LRESULT {
         if code >= 0 {
             let message = &*(l.0 as *const CWPSTRUCT);
-            if message.message == HARBOR_MPV_INSTALL_GUARD {
+            if message.message == HAVOC_MPV_INSTALL_GUARD {
                 let _ = SetWindowSubclass(
                     message.hwnd,
                     Some(mpv_size_guard_proc),
-                    HARBOR_MPV_SIZE_GUARD_ID,
+                    HAVOC_MPV_SIZE_GUARD_ID,
                     0,
                 );
             }
@@ -5814,13 +5814,13 @@ fn install_mpv_size_guard(hwnd: windows::Win32::Foundation::HWND) -> Result<(), 
         CallNextHookEx(None, code, w, l)
     }
     unsafe {
-        if SendMessageW(hwnd, HARBOR_MPV_INSTALL_GUARD, None, None).0 == 1 {
+        if SendMessageW(hwnd, HAVOC_MPV_INSTALL_GUARD, None, None).0 == 1 {
             return Ok(());
         }
         let thread = GetWindowThreadProcessId(hwnd, None);
         let hook = SetWindowsHookExW(WH_CALLWNDPROC, Some(install_hook), None, thread)
             .map_err(|e| format!("mpv size guard hook: {e}"))?;
-        let installed = SendMessageW(hwnd, HARBOR_MPV_INSTALL_GUARD, None, None).0 == 1;
+        let installed = SendMessageW(hwnd, HAVOC_MPV_INSTALL_GUARD, None, None).0 == 1;
         let _ = UnhookWindowsHookEx(hook);
         if !installed {
             return Err("mpv size guard installation failed".to_string());
@@ -5886,7 +5886,7 @@ fn set_embedded_mpv_children_visible(app: &AppHandle, visible: bool) -> Result<(
         let title = String::from_utf16_lossy(&title_buf[..title_len as usize]);
         let is_mpv = class_name == "mpv"
             || class_name.starts_with("mpv ")
-            || (class_name.is_empty() && title.starts_with("Harbor"));
+            || (class_name.is_empty() && title.starts_with("Havoc Cine"));
         if is_mpv {
             (*(lparam.0 as *mut Vec<isize>)).push(hwnd.0 as isize);
         }
@@ -5940,7 +5940,7 @@ fn position_embedded_mpv_child(app: &AppHandle, css: MpvGeometry) -> Result<(), 
         let mut rc = RECT::default();
         let ok = unsafe { GetClientRect(parent_hwnd, &mut rc).is_ok() };
         let (cw, ch) = if ok { (rc.right, rc.bottom) } else { (0, 0) };
-        // Keep iconic/transient dimensions out of Harbor's positioning path.
+        // Keep iconic/transient dimensions out of Havoc Cine's positioning path.
         // The child subclass separately guards mpv's own parent-window hook.
         if surface_is_hidden(minimized, cw, ch) {
             return Ok(());
@@ -5976,7 +5976,7 @@ fn position_embedded_mpv_child(app: &AppHandle, css: MpvGeometry) -> Result<(), 
             .push((hwnd.0 as isize, class_name.clone(), title.clone()));
         let is_mpv = class_name == "mpv"
             || class_name.starts_with("mpv ")
-            || (class_name.is_empty() && title.starts_with("Harbor"));
+            || (class_name.is_empty() && title.starts_with("Havoc Cine"));
         if is_mpv {
             (*s).mpv_hwnds.push(hwnd.0 as isize);
         }
@@ -5995,19 +5995,19 @@ fn position_embedded_mpv_child(app: &AppHandle, css: MpvGeometry) -> Result<(), 
         MPV_POS_LAST_COUNT.swap(state.mpv_hwnds.len(), std::sync::atomic::Ordering::Relaxed);
     if prev_count != state.mpv_hwnds.len() {
         eprintln!(
-            "[harbor::mpv] enumerated {} children of main hwnd:",
+            "[havoc::mpv] enumerated {} children of main hwnd:",
             state.all_classes.len()
         );
         for (h, cls, title) in &state.all_classes {
             eprintln!("  hwnd={:#x} class={:?} title={:?}", h, cls, title);
         }
         eprintln!(
-            "[harbor::mpv] mpv child matches found: {} (was {})",
+            "[havoc::mpv] mpv child matches found: {} (was {})",
             state.mpv_hwnds.len(),
             prev_count
         );
         eprintln!(
-            "[harbor::mpv] requested rect x={} y={} w={} h={}",
+            "[havoc::mpv] requested rect x={} y={} w={} h={}",
             x, y, w, h
         );
     }
@@ -6016,7 +6016,7 @@ fn position_embedded_mpv_child(app: &AppHandle, css: MpvGeometry) -> Result<(), 
     // A silent no-op here looks identical to a video that is playing but hidden, so say when
     // there was nothing to position at all.
     if found.is_empty() {
-        eprintln!("[harbor::mpv] no mpv child window to position");
+        eprintln!("[havoc::mpv] no mpv child window to position");
         return Err("Native video window is not ready".to_string());
     }
     if let Some(&first) = found.first() {
@@ -6062,13 +6062,13 @@ fn position_embedded_mpv_child(app: &AppHandle, css: MpvGeometry) -> Result<(), 
                     let _ = RemoveWindowSubclass(
                         target,
                         Some(mpv_subclass_proc),
-                        HARBOR_MPV_SUBCLASS_ID,
+                        HAVOC_MPV_SUBCLASS_ID,
                     );
                 } else {
                     let _ = SetWindowSubclass(
                         target,
                         Some(mpv_subclass_proc),
-                        HARBOR_MPV_SUBCLASS_ID,
+                        HAVOC_MPV_SUBCLASS_ID,
                         0,
                     );
                 }
@@ -6186,7 +6186,7 @@ mod geometry_tests {
     }
 
     // Requires a Windows desktop and the bundled libmpv. Exercises mpv's own
-    // parent hook, not just Harbor's geometry predicate.
+    // parent hook, not just Havoc Cine's geometry predicate.
     #[cfg(windows)]
     #[test]
     #[ignore = "opens a native window and plays a generated test pattern"]
@@ -6215,7 +6215,7 @@ mod geometry_tests {
             let parent = CreateWindowExW(
                 Default::default(),
                 w!("STATIC"),
-                w!("Harbor mpv minimize regression"),
+                w!("Havoc Cine mpv minimize regression"),
                 WS_OVERLAPPEDWINDOW,
                 100,
                 100,
@@ -6383,14 +6383,14 @@ mod extra_option_parser_tests {
     fn disk_cache_on_passes_folder_and_cap() {
         use super::{disk_cache_plan, disk_cache_properties};
         let base = std::env::temp_dir();
-        let custom = base.join("harbor-disk-cache-custom");
+        let custom = base.join("havoc-disk-cache-custom");
         let args = start_args(serde_json::json!({
             "diskCache": true,
             "diskCacheDir": custom.to_string_lossy(),
             "diskCacheMaxBytes": 8u64 * 1024 * 1024 * 1024,
         }));
         let plan = disk_cache_plan(&args, &base).unwrap().unwrap();
-        assert_eq!(plan.dir, custom.join("harbor-playback-cache"));
+        assert_eq!(plan.dir, custom.join("havoc-playback-cache"));
         let props = disk_cache_properties(Some(&plan));
         let get = |key: &str| {
             props
@@ -6403,7 +6403,7 @@ mod extra_option_parser_tests {
             get("demuxer-cache-dir"),
             Some(
                 custom
-                    .join("harbor-playback-cache")
+                    .join("havoc-playback-cache")
                     .to_string_lossy()
                     .into_owned()
             )

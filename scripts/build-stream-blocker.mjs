@@ -5,7 +5,7 @@ import ts from "typescript";
 
 const blocklistUrl = new URL("../src/lib/privacy/blocklist.ts", import.meta.url);
 const rulesUrl = new URL(
-  "../src-tauri/resources/harbor-stream-blocker/rules.json",
+  "../src-tauri/resources/havoc-cine-stream-blocker/rules.json",
   import.meta.url,
 );
 const PROVIDERS = ["twitch.tv", "kick.com"];
@@ -60,7 +60,7 @@ export function buildStreamBlockerRules(source) {
   };
   visit(file);
   if (found.size !== 2 || !domains.size)
-    throw new Error("Harbor privacy domain lists were not found");
+    throw new Error("Havoc Cine privacy domain lists were not found");
   return [...domains].sort().map((domain, index) => ({
     id: index + 1,
     priority: 1,

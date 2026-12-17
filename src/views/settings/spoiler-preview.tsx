@@ -20,7 +20,7 @@ export function SpoilerPreview() {
   return (
     <div className="flex flex-col gap-4 rounded-[12px] bg-elevated p-4">
       <div className="flex items-center justify-between gap-2">
-        <span className="harbor-settings-label">{t("Unwatched episodes")}</span>
+        <span className="havoc-settings-label">{t("Unwatched episodes")}</span>
         {active && (
           <span className="flex items-center gap-2 text-[15.5px] leading-[22px] text-ink-subtle">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />

@@ -1,7 +1,7 @@
-package com.harbor.capstan.bridge
+package com.havoc.capstan.bridge
 
 import com.google.gson.JsonObject
-import harbor.compat.host.HostChannel
+import havoc.compat.host.HostChannel
 import java.util.concurrent.ArrayBlockingQueue
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit

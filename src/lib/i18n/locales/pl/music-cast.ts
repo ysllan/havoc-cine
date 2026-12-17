@@ -1,12 +1,12 @@
 const musicCast: Record<string, string> = {
   "music.cast.title": "Głośniki sieciowe",
-  "music.cast.body": "Głośnik musi być aktywny i połączony z tą samą siecią co Harbor.",
+  "music.cast.body": "Głośnik musi być aktywny i połączony z tą samą siecią co Havoc Cine.",
   "music.cast.discover": "Wyszukaj głośniki",
   "music.cast.discovering": "Wyszukiwanie głośników…",
   "music.cast.empty": "Nie znaleziono zgodnych głośników. Sprawdź sieć i wyszukaj ponownie.",
   "music.cast.compatibility":
     "Obsługa Sonos i Marantz zależy od modelu. HAVOC CINE używa DLNA lub Chromecasta; AirPlay 2 nie jest obsługiwany.",
-  "music.cast.airplay": "Dźwięk AirPlay 2 nie jest obsługiwany w Harbor.",
+  "music.cast.airplay": "Dźwięk AirPlay 2 nie jest obsługiwany w Havoc Cine.",
   "music.cast.unsupportedDevice": "Protokół tego urządzenia nie jest obsługiwany w Muzyce.",
   "music.cast.invalidDevice": "Dane urządzenia są niepełne. Wyszukaj ponownie.",
   "music.cast.noTrack": "Wybierz utwór przed wysłaniem go do głośnika.",

@@ -181,7 +181,7 @@ export function useNuvioScrobble({
       window.removeEventListener("pagehide", unload);
       window.removeEventListener("beforeunload", unload);
       push(true);
-      window.dispatchEvent(new CustomEvent("harbor:playback-session-ended"));
+      window.dispatchEvent(new CustomEvent("havoc:playback-session-ended"));
     };
   }, [viewing]);
 }

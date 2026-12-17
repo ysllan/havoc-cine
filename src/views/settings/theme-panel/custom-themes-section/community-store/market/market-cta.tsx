@@ -103,7 +103,7 @@ export function MarketCta({
       {state === "loading" ? (
         <Loader2 size={18} className="animate-spin" />
       ) : state === "done" ? (
-        <Check size={18} className="harbor-pop" />
+        <Check size={18} className="havoc-pop" />
       ) : state === "error" ? (
         <AlertCircle size={18} />
       ) : (

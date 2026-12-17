@@ -5,7 +5,7 @@ fn main() {
     if std::env::args_os().nth(1).as_deref()
         == Some(std::ffi::OsStr::new("--verify-linux-hdr-runtime"))
     {
-        match harbor_lib::verify_linux_hdr_runtime() {
+        match havoc_cine_lib::verify_linux_hdr_runtime() {
             Ok(message) => println!("{message}"),
             Err(error) => {
                 eprintln!("{error}");
@@ -14,5 +14,5 @@ fn main() {
         }
         return;
     }
-    harbor_lib::run()
+    havoc_cine_lib::run()
 }

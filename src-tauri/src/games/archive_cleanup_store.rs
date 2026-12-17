@@ -16,7 +16,7 @@ use std::{
 };
 type Result<T> = std::result::Result<T, &'static str>;
 const MAX_STORE: usize = 4 * 1024 * 1024;
-const MARKER: &str = ".harbor-source-cleanup";
+const MARKER: &str = ".havoc-source-cleanup";
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Phase {
@@ -83,7 +83,7 @@ fn valid(record: &Record) -> bool {
         && absolute(&record.destination)
         && absolute(&record.stage)
         && Path::new(&record.stage)
-            == Path::new(&record.parent).join(format!(".harbor-archive-cleanup-{}", record.id))
+            == Path::new(&record.parent).join(format!(".havoc-archive-cleanup-{}", record.id))
         && !record.files.is_empty()
         && record.files.len() <= 1024
         && record.files.iter().all(|file| {
@@ -228,7 +228,7 @@ impl Store {
             destination: review.destination,
             parent_identity: io::identity(&parent)?,
             stage: parent
-                .join(format!(".harbor-archive-cleanup-{id}"))
+                .join(format!(".havoc-archive-cleanup-{id}"))
                 .to_string_lossy()
                 .into_owned(),
             parent: parent.to_string_lossy().into_owned(),

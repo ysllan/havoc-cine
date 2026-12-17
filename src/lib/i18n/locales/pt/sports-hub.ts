@@ -123,7 +123,7 @@ export default {
   Constructors: "Construtores",
   "Coverage varies by league. Streams depend on your available sources.":
     "A cobertura varia por liga. As transmissões dependem das suas fontes disponíveis.",
-  "Delivery failed. Retrying while Harbor is open.":
+  "Delivery failed. Retrying while Havoc Cine is open.":
     "Falha na entrega. Tentaremos novamente enquanto o HAVOC CINE estiver aberto.",
   Driver: "Piloto",
   Drivers: "Pilotos",
@@ -159,7 +159,7 @@ export default {
     "Das maiores ligas ao seu novo esporte favorito.",
   "Inside the paddock": "Dentro do paddock",
   "Jump to today": "Ir para hoje",
-  "Keep Harbor open to deliver reminders.": "Mantenha o HAVOC CINE aberto para enviar lembretes.",
+  "Keep Havoc Cine open to deliver reminders.": "Mantenha o HAVOC CINE aberto para enviar lembretes.",
   "Last saved score": "Último placar salvo",
   "Last update": "Última atualização",
   "Latest saved scores": "Últimos placares salvos",
@@ -284,9 +284,9 @@ export default {
     "Tente outro esporte ou data. Os calendários salvos aparecerão aqui se uma fonte estiver indisponível.",
   "Up to date": "Atualizado",
   "Updating schedules…": "Atualizando calendários…",
-  "Use only sources you are authorized to access. Harbor does not bypass subscriptions or access restrictions.":
+  "Use only sources you are authorized to access. Havoc Cine does not bypass subscriptions or access restrictions.":
     "Use apenas fontes às quais você tem acesso autorizado. O HAVOC CINE não contorna assinaturas nem restrições de acesso.",
-  "Use streams, M3U playlists and Xtream accounts you are authorized to access. Harbor does not provide subscriptions or bypass paywalls, DRM or access restrictions.":
+  "Use streams, M3U playlists and Xtream accounts you are authorized to access. Havoc Cine does not provide subscriptions or bypass paywalls, DRM or access restrictions.":
     "Use transmissões, listas M3U e contas Xtream às quais você tem acesso autorizado. O HAVOC CINE não fornece assinaturas nem contorna paywalls, DRM ou restrições de acesso.",
   "View match statistics": "Ver estatísticas da partida",
   "Watch with your sources": "Assista com suas fontes",

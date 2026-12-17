@@ -11,7 +11,7 @@ export function GameSteamStatus({ active }: { active: boolean }) {
     [day, setDay] = useState(() => steamMaintenanceDay(Date.now()));
   const [dismissed, setDismissed] = useState(() => {
     try {
-      return sessionStorage.getItem("harbor.games.steam-notice") ?? "";
+      return sessionStorage.getItem("havoc.games.steam-notice") ?? "";
     } catch {
       return "";
     }
@@ -70,7 +70,7 @@ export function GameSteamStatus({ active }: { active: boolean }) {
         onClick={() => {
           setDismissed(key);
           try {
-            sessionStorage.setItem("harbor.games.steam-notice", key);
+            sessionStorage.setItem("havoc.games.steam-notice", key);
           } catch {}
         }}
       >

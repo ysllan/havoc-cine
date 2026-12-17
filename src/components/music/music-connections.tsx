@@ -54,7 +54,7 @@ const MusicConnectionsContext = createContext<MusicConnectionsContextValue | nul
 let pendingConnection: string | null = null;
 export function requestMusicConnection(focusId: string) {
   pendingConnection = focusId;
-  window.dispatchEvent(new Event("harbor:music-connect"));
+  window.dispatchEvent(new Event("havoc:music-connect"));
 }
 
 export function MusicConnectionsProvider({
@@ -83,8 +83,8 @@ export function MusicConnectionsProvider({
       }
     };
     consume();
-    window.addEventListener("harbor:music-connect", consume);
-    return () => window.removeEventListener("harbor:music-connect", consume);
+    window.addEventListener("havoc:music-connect", consume);
+    return () => window.removeEventListener("havoc:music-connect", consume);
   }, [active, onOpenConnections]);
 
   const reload = useCallback(() => {

@@ -93,7 +93,7 @@ test("both PiP surfaces share the resize handles and detached window has geometr
   assert.match(read("../src/components/player/transport/pip-chrome.tsx"), /<PipResizeHandles\b/);
   assert.match(read("../src/views/video-pip.tsx"), /!fullscreen && <PipResizeHandles\b/);
   const cap = JSON.parse(read("../src-tauri/capabilities/video-pip.json"));
-  assert.deepEqual(cap.windows, ["harbor-video-pip"]);
+  assert.deepEqual(cap.windows, ["havoc-video-pip"]);
   for (const command of [
     "outer-position",
     "inner-size",

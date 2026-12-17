@@ -6,7 +6,7 @@ import { getUiLanguage, LANGUAGES, useT, type UiLanguage } from "@/lib/i18n";
 import { translateReviews, type ReviewTranslationAi } from "@/lib/review-translation";
 import { useSettings } from "@/lib/settings";
 
-const TARGET_KEY = "harbor.reviews.translate-to.v1";
+const TARGET_KEY = "havoc.reviews.translate-to.v1";
 
 function savedTarget(): UiLanguage {
   try {

@@ -391,15 +391,15 @@ const ko: Record<string, string> = {
   ...liveWeb,
   ...seekSteps,
   "Refract sync": "Refract 동기화",
-  "Sync watched history and Harbor watchlist changes with Refract.":
+  "Sync watched history and Havoc Cine watchlist changes with Refract.":
     "시청 기록과 HAVOC CINE 시청 목록의 변경 사항을 Refract와 동기화합니다.",
   "Refract personal API key": "Refract 개인 API 키",
   "Verifying...": "확인 중…",
   "Connect Refract": "Refract 연결",
-  "Refract key saved in Harbor's secret store":
+  "Refract key saved in Havoc Cine's secret store":
     "Refract 키가 HAVOC CINE의 보안 저장소에 저장되어 있습니다",
   "Sync watched history and watchlist": "시청 기록 및 시청 목록 동기화",
-  "Send watched history and watchlist changes from Harbor to Refract. Only the primary Harbor profile is synced.":
+  "Send watched history and watchlist changes from Havoc Cine to Refract. Only the primary Havoc Cine profile is synced.":
     "HAVOC CINE의 시청 기록과 시청 목록 변경 사항을 Refract로 전송합니다. HAVOC CINE의 기본 프로필만 동기화됩니다.",
   "Retry pending watches": "대기 중인 시청 기록 다시 전송",
   "Disconnect Refract": "Refract 연결 해제",
@@ -413,9 +413,9 @@ const ko: Record<string, string> = {
   "Automatic watch threshold": "자동 시청 기록 기준",
   "After {count} minutes": "{count}분 후",
   "{count}% (default)": "{count}% (기본값)",
-  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Harbor's own completion threshold is unchanged.":
+  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Havoc Cine's own completion threshold is unchanged.":
     "재생 시간이 선택한 시간 또는 비율에 도달하면 영화나 에피소드를 Refract에 기록합니다. 재생 위치를 기준 이후로 이동해도 기록됩니다. 조기 기록은 부분 시청이 아닌 시청 완료로 처리됩니다. HAVOC CINE 자체의 시청 완료 기준은 변경되지 않습니다.",
-  "Harbor → Refract Plan to Watch": "HAVOC CINE → Refract 시청 예정",
+  "Havoc Cine → Refract Plan to Watch": "HAVOC CINE → Refract 시청 예정",
   "New watchlist additions and removals are sent automatically while sync is enabled. Requires library:write; reconnect with an updated key if needed. Existing Refract history and other library statuses are preserved.":
     "동기화가 활성화된 동안 시청 목록의 추가 및 삭제가 자동으로 전송됩니다. library:write 권한이 필요하며, 필요하면 갱신된 키로 다시 연결하세요. 기존 Refract 기록과 다른 라이브러리 상태는 유지됩니다.",
   "{sent} sent · {pending} pending · {failed} unmatched":

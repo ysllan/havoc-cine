@@ -59,7 +59,7 @@ import { lastPlayedEpisode, readResumeEntry, saveResumeMs } from "@/lib/resume";
 import { advancePastFinished } from "@/lib/detail-resume-advance";
 import { localCwEntry, localCwVersion, subscribeLocalCw } from "@/lib/local-cw";
 import { omdbPrefetch, omdbScores, type OmdbScores } from "@/lib/providers/omdb";
-import { harborImdbTitle } from "@/lib/providers/harbor-imdb";
+import { havocImdbTitle } from "@/lib/providers/havoc-imdb";
 import { awardSummary, pickHeroAwards, useAwards } from "@/lib/providers/wikidata";
 import { mergeBundledAwards } from "@/lib/awards-history";
 import {
@@ -223,7 +223,7 @@ import {
   type ManualWatchedKeys,
 } from "./detail/episode-heatmap-utils";
 import type { HeatmapJump } from "./detail/episode-heatmap-jump";
-import { useHarborEpisodeRatings } from "./detail/use-episode-imdb-ratings";
+import { useHavocEpisodeRatings } from "./detail/use-episode-imdb-ratings";
 import type { SeasonArt, SeasonArtSelection } from "./detail/anime-episodes/anime-season-art";
 import { EpisodeGridSkeleton } from "./detail/episode-grid-skeleton";
 import { MovieEntrySkeleton } from "./detail/movie-entry-skeleton";
@@ -279,18 +279,18 @@ async function kitsuYearVerdict(
 }
 
 if (typeof document !== "undefined") {
-  const __id = "harbor-fade-in-up-style";
+  const __id = "havoc-fade-in-up-style";
   if (!document.getElementById(__id)) {
     const __el = document.createElement("style");
     __el.id = __id;
     __el.textContent =
-      "@keyframes harborFadeInUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.harbor-fade-in-up{animation:harborFadeInUp .4s ease-out both}";
+      "@keyframes havocFadeInUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.havoc-fade-in-up{animation:havocFadeInUp .4s ease-out both}";
     document.head.appendChild(__el);
   }
 }
 
 function FadeInUp({ children }: { children: ReactNode }) {
-  return <div className="relative z-[1] harbor-fade-in-up">{children}</div>;
+  return <div className="relative z-[1] havoc-fade-in-up">{children}</div>;
 }
 
 type DetailViewProps = {
@@ -433,25 +433,25 @@ function DetailContent({
   const [profileTick, setProfileTick] = useState(0);
   useEffect(() => {
     const onProfile = () => setProfileTick((t) => t + 1);
-    window.addEventListener("harbor:active-profile-changed", onProfile);
-    window.addEventListener("harbor:nuvio-profile-changed", onProfile);
+    window.addEventListener("havoc:active-profile-changed", onProfile);
+    window.addEventListener("havoc:nuvio-profile-changed", onProfile);
     return () => {
-      window.removeEventListener("harbor:active-profile-changed", onProfile);
-      window.removeEventListener("harbor:nuvio-profile-changed", onProfile);
+      window.removeEventListener("havoc:active-profile-changed", onProfile);
+      window.removeEventListener("havoc:nuvio-profile-changed", onProfile);
     };
   }, []);
   const [nuvioWatchedTick, setNuvioWatchedTick] = useState(0);
   useEffect(() => {
     const onWatchedUpdated = () => setNuvioWatchedTick((t) => t + 1);
-    window.addEventListener("harbor:nuvio-watched-reconciled", onWatchedUpdated);
-    window.addEventListener("harbor:series-watched-changed", onWatchedUpdated);
-    window.addEventListener("harbor:manual-watched-changed", onWatchedUpdated);
-    window.addEventListener("harbor:continue-watching-updated", onWatchedUpdated);
+    window.addEventListener("havoc:nuvio-watched-reconciled", onWatchedUpdated);
+    window.addEventListener("havoc:series-watched-changed", onWatchedUpdated);
+    window.addEventListener("havoc:manual-watched-changed", onWatchedUpdated);
+    window.addEventListener("havoc:continue-watching-updated", onWatchedUpdated);
     return () => {
-      window.removeEventListener("harbor:nuvio-watched-reconciled", onWatchedUpdated);
-      window.removeEventListener("harbor:series-watched-changed", onWatchedUpdated);
-      window.removeEventListener("harbor:manual-watched-changed", onWatchedUpdated);
-      window.removeEventListener("harbor:continue-watching-updated", onWatchedUpdated);
+      window.removeEventListener("havoc:nuvio-watched-reconciled", onWatchedUpdated);
+      window.removeEventListener("havoc:series-watched-changed", onWatchedUpdated);
+      window.removeEventListener("havoc:manual-watched-changed", onWatchedUpdated);
+      window.removeEventListener("havoc:continue-watching-updated", onWatchedUpdated);
     };
   }, []);
   const [nuvioEpisodeProgress, setNuvioEpisodeProgress] = useState<{
@@ -470,7 +470,7 @@ function DetailContent({
   const localVersions = useSyncExternalStore(subscribeLocalVersions, getLocalVersions);
   const [scores, setScores] = useState<OmdbScores | null>(null);
   const [cinemetaRating, setCinemetaRating] = useState<string | null>(null);
-  const [harborImdbRating, setHarborImdbRating] = useState<string | null>(null);
+  const [havocImdbRating, setHavocImdbRating] = useState<string | null>(null);
   const [watchProviders, setWatchProviders] = useState<WatchProvider[]>([]);
   const ratingChain = settings.addonOnlyMetadata
     ? (sourceText.chains?.ratings ?? settings.metadataSources?.ratings)
@@ -647,13 +647,13 @@ function DetailContent({
     stickyAwardName.current = null;
   }, [meta.id]);
   useEffect(() => {
-    setHarborImdbRating(null);
+    setHavocImdbRating(null);
     const tt = detail?.imdbId ?? (meta.id.startsWith("tt") ? meta.id : null);
     if (!tt || !tt.startsWith("tt")) return;
     let cancelled = false;
-    harborImdbTitle(tt)
+    havocImdbTitle(tt)
       .then((r) => {
-        if (!cancelled && r != null) setHarborImdbRating(r.toFixed(1));
+        if (!cancelled && r != null) setHavocImdbRating(r.toFixed(1));
       })
       .catch(() => {});
     return () => {
@@ -1814,7 +1814,7 @@ function DetailContent({
     detailSource: detail?.ratingSource,
     cinemeta: cinemetaRating,
     omdb: scores?.imdbRating,
-    harbor: harborImdbRating,
+    havoc: havocImdbRating,
   });
   const malRating = useMalRating(
     isAnime
@@ -1919,7 +1919,7 @@ function DetailContent({
     detail?.imdbId ??
     animeEpisodes.find((episode) => episode.imdbId)?.imdbId ??
     (meta.id.startsWith("tt") ? meta.id : null);
-  const episodeHeatmapRatings = useHarborEpisodeRatings(heatmapImdbId);
+  const episodeHeatmapRatings = useHavocEpisodeRatings(heatmapImdbId);
   const embeddedAnimeHeatmapRatings = useMemo(() => {
     const ratings = new Map<string, number>();
     for (const episode of animeEpisodes) {
@@ -1942,7 +1942,7 @@ function DetailContent({
     return ratings;
   }, [animeEpisodes]);
   // Anime parts can have separate IMDb entries. The episode view already
-  // resolves those ratings through Harbor, so retain its verified coordinates
+  // resolves those ratings through Havoc Cine, so retain its verified coordinates
   // instead of asking a different source or guessing a season mapping.
   const animeHeatmapRatings =
     animeHeatmapRatingState.scope === meta.id ? animeHeatmapRatingState.ratings : EMPTY_RATINGS_MAP;
@@ -1969,7 +1969,7 @@ function DetailContent({
       for (const key of manual.unwatched) watched.delete(key);
       return watched;
     }
-    // Anime rows are marked under their own Harbor entry and the provider's numbering, while the
+    // Anime rows are marked under their own Havoc Cine entry and the provider's numbering, while the
     // heatmap cells use IMDb numbering. Report each loaded row under its IMDb coordinate instead
     // of reading the raw keys, which also hold a `1:<number>` compatibility key per marked row.
     const manualByOwner = new Map<string, ManualWatchedKeys>();
@@ -2172,7 +2172,7 @@ function DetailContent({
     }
     if (
       !result.outcomes.some(
-        (outcome) => outcome.provider === "Harbor" && outcome.status === "updated",
+        (outcome) => outcome.provider === "Havoc Cine" && outcome.status === "updated",
       )
     )
       revert();
@@ -2890,7 +2890,7 @@ function DetailContent({
         mediaType={meta.type === "movie" ? "movie" : "show"}
         ratingChain={ratingChain}
         ratingSource={primaryRating.source}
-        animeImdbRating={harborImdbRating}
+        animeImdbRating={havocImdbRating}
         onOpenUrl={openUrl}
       />
       {runtime && (
@@ -2974,13 +2974,13 @@ function DetailContent({
   return (
     <main
       ref={scrollRef}
-      className="harbor-detail-enter absolute inset-0 z-30 overflow-y-auto bg-canvas"
+      className="havoc-detail-enter absolute inset-0 z-30 overflow-y-auto bg-canvas"
     >
       <section className="relative" data-scroll-anchor="detail-hero">
         <div
           data-tauri-drag-region
           data-tv-hero-zone
-          className="harbor-bleed-stremio relative h-[78vh] min-h-[640px] overflow-hidden"
+          className="havoc-bleed-stremio relative h-[78vh] min-h-[640px] overflow-hidden"
         >
           {carouselOn ? (
             backdropPool.map((b, i) => (
@@ -3093,7 +3093,7 @@ function DetailContent({
                         e.preventDefault();
                         void trackPlaybackLaunch(() => smartPlay(true));
                       }}
-                      className="flex h-12 items-center gap-2.5 rounded-full bg-accent px-7 text-[15px] font-semibold text-white shadow-[0_12px_30px_-8px_rgba(225,29,46,0.55)] transition-all duration-300 hover:scale-[1.03] hover:brightness-110 active:scale-[0.98]"
+                      className="flex h-12 items-center gap-2.5 rounded-full bg-accent px-7 text-[15px] font-semibold text-white shadow-[0_12px_30px_-8px_rgba(0,255,135,0.55)] transition-all duration-300 hover:scale-[1.03] hover:brightness-110 active:scale-[0.98]"
                     >
                       <Play size={18} fill="currentColor" />
                       <span
@@ -3139,21 +3139,21 @@ function DetailContent({
                 {actionStage < 2 && animeIdentity && animeTrackerId && (
                   <AddToAnilistButton
                     key={`anilist:${animeTrackerId}`}
-                    harborId={animeTrackerId}
+                    havocId={animeTrackerId}
                     title={title || meta.name}
                   />
                 )}
                 {actionStage < 2 && animeIdentity && animeTrackerId && (
                   <AddToMalButton
                     key={`mal:${animeTrackerId}`}
-                    harborId={animeTrackerId}
+                    havocId={animeTrackerId}
                     title={title || meta.name}
                   />
                 )}
                 {actionStage < 2 && listTrackerId && (
                   <AddToSimklButton
                     key={`simkl:${listTrackerId}`}
-                    harborId={listTrackerId}
+                    havocId={listTrackerId}
                     title={title || meta.name}
                     type={meta.type === "movie" ? "movie" : "series"}
                   />
@@ -3161,7 +3161,7 @@ function DetailContent({
                 {actionStage < 2 && listTrackerId && (
                   <AddToPmdbButton
                     key={`pmdb:${listTrackerId}`}
-                    harborId={listTrackerId}
+                    havocId={listTrackerId}
                     title={title || meta.name}
                     type={meta.type === "movie" ? "movie" : "series"}
                   />
@@ -3201,17 +3201,17 @@ function DetailContent({
                     simkl={
                       listTrackerId
                         ? {
-                            harborId: listTrackerId,
+                            havocId: listTrackerId,
                             type: meta.type === "movie" ? "movie" : "series",
                           }
                         : null
                     }
-                    anilist={isAnime && animeTrackerId ? { harborId: animeTrackerId } : null}
-                    mal={animeIdentity && animeTrackerId ? { harborId: animeTrackerId } : null}
+                    anilist={isAnime && animeTrackerId ? { havocId: animeTrackerId } : null}
+                    mal={animeIdentity && animeTrackerId ? { havocId: animeTrackerId } : null}
                     pmdb={
                       listTrackerId
                         ? {
-                            harborId: listTrackerId,
+                            havocId: listTrackerId,
                             type: meta.type === "movie" ? "movie" : "series",
                           }
                         : null
@@ -3807,7 +3807,7 @@ function DetailContent({
               key: "anilistComments",
               label: t("AniList Comments"),
               minHeight: 120,
-              node: <AnilistComments harborId={animeCanonicalId ?? meta.id} />,
+              node: <AnilistComments havocId={animeCanonicalId ?? meta.id} />,
             });
           }
           if (!isAnime) {

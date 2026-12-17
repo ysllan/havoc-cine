@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { Captions, Check, Gauge, Languages, LoaderCircle } from "lucide-react";
-import { AllAddonsIcon } from "@/components/icons/harbor-glyphs";
+import { AllAddonsIcon } from "@/components/icons/havoc-glyphs";
 import type { SubtitleMenuProps } from "@/components/player/subtitle-menu/types";
 import type { PlayerBridge, PlayerSnapshot } from "@/lib/player/bridge";
 import { writePlayerPrefs } from "@/lib/player-prefs";

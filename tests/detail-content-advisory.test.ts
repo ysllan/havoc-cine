@@ -62,7 +62,7 @@ test("layout ordering: custom ordering explicitly saved by user is strictly pres
   ]);
 });
 
-test("severityColorStyle: monochrome theme (Harbor default) matches in-player toast styles", () => {
+test("severityColorStyle: monochrome theme (Havoc Cine default) matches in-player toast styles", () => {
   const severe = severityColorStyle("Severe", "monochrome");
   assert.match(severe.textClass, /text-white\/90/);
   assert.equal(severe.barClass, "bg-white/90");
@@ -202,7 +202,7 @@ test("imdb advisory cache: genuinely unavailable data (404 or empty categories) 
 });
 
 test("parents guide panel: keep-expanded preference defaults to collapsed and respects localStorage flag", () => {
-  const STORAGE_KEY = "harbor.content-advisory.keep-expanded";
+  const STORAGE_KEY = "havoc.content-advisory.keep-expanded";
 
   // Simulate missing preference -> defaults to collapsed
   assert.equal(localStorage.getItem(STORAGE_KEY), null);
@@ -467,16 +467,16 @@ test("arabic locale: content advisory description uses full key including detail
   );
 });
 
-test("safe-fetch: app.harborstremio.com proxies IMDb GraphQL requests with narrowly scoped rule", () => {
+test("safe-fetch: gg.havoc.cinestremio.com proxies IMDb GraphQL requests with narrowly scoped rule", () => {
   const safeFetch = read("src/lib/safe-fetch.ts");
 
   assert.match(
     safeFetch,
-    /const isHarborStremio = \/\(\^\|\\\.\)harborstremio\\\.com\$\/i\.test\(window\.location\.hostname\);/,
+    /const isHavocStremio = \/\(\^\|\\\.\)havocstremio\\\.com\$\/i\.test\(window\.location\.hostname\);/,
   );
   assert.match(
     safeFetch,
     /const isImdbGraphql =\s*parsed\.hostname === "api\.graphql\.imdb\.com" \|\| parsed\.hostname === "graphql\.imdb\.com";/,
   );
-  assert.match(safeFetch, /\(isHarborStremio && isImdbGraphql\)/);
+  assert.match(safeFetch, /\(isHavocStremio && isImdbGraphql\)/);
 });

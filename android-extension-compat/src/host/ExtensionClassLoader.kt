@@ -1,4 +1,4 @@
-package com.harbor.capstan
+package com.havoc.capstan
 
 import java.io.File
 import java.net.URL

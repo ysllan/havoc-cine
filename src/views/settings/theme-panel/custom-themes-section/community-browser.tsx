@@ -139,7 +139,7 @@ function CommunityCard({ theme, onOpen }: { theme: StoreTheme; onOpen: () => voi
   const shownRating = myRating || Math.round(t.ratingAvg);
 
   return (
-    <div className="group relative flex cursor-pointer flex-col overflow-hidden rounded-[10px] bg-surface text-start transition hover:bg-elevated hover:harbor-float">
+    <div className="group relative flex cursor-pointer flex-col overflow-hidden rounded-[10px] bg-surface text-start transition hover:bg-elevated hover:havoc-float">
       <button
         type="button"
         onClick={onOpen}
@@ -198,7 +198,7 @@ function CommunityCard({ theme, onOpen }: { theme: StoreTheme; onOpen: () => voi
             {state === "loading" ? (
               <Loader2 size={18} className="animate-spin" />
             ) : state === "done" ? (
-              <Check key="done" size={18} className="harbor-pop" />
+              <Check key="done" size={18} className="havoc-pop" />
             ) : state === "error" ? (
               <AlertCircle size={18} />
             ) : (

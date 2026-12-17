@@ -1,7 +1,7 @@
 import { Search } from "@/components/icons/search-icon";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Dropdown } from "@/components/dropdown";
-import { type PeopleDept } from "@/lib/harbor-rank";
+import { type PeopleDept } from "@/lib/havoc-rank";
 import { useT } from "@/lib/i18n";
 
 const DEPTS: Array<{ id: PeopleDept; label: string }> = [

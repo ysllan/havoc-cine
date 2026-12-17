@@ -17,7 +17,7 @@ import {loadFreshReleases} from './fresh-releases.js?v=fd2831878e';
 import {loadHalloweenNight,isHalloweenNight,HALLOWEEN_NIGHT_SECTION} from './halloween-night.js?v=21842b1d69';
 import {initShudderArt} from './shudder-art.js?v=4f8a5e3ec3';
 import {mountEncounter} from './encounter.js?v=01a1931711';
-import {isHarborEmbedded,initHarborBridge,hostOpenItem,hostOpenPlaylist,notifyHarborReady} from './harbor-bridge.js?v=b5675d7b97';
+import {isHavocEmbedded,initHavocBridge,hostOpenItem,hostOpenPlaylist,notifyHavocReady} from './havoc-bridge.js?v=b5675d7b97';
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -32,11 +32,11 @@ const art = name => `assets/art/${name}.svg`;
 let screening={features:[],shudder:[],videos:[]};
 let musicUnavailable=false, catalogView, directorContext=null, playlistContext=null, collectionContext=null, dialogFromCatalog=false;
 let items = [], saved = new Set(), lastTrigger = null;
-try { const data=JSON.parse(localStorage.getItem('harbor-spookfest-list')||'[]'); if(Array.isArray(data)) saved=new Set(data.filter(x=>typeof x==='string')); } catch {}
+try { const data=JSON.parse(localStorage.getItem('havoc-spookfest-list')||'[]'); if(Array.isArray(data)) saved=new Set(data.filter(x=>typeof x==='string')); } catch {}
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let motion = !reduced.matches;
 let hostPaused=false;
-try { motion = !reduced.matches && localStorage.getItem('harbor-spookfest-motion') !== 'off'; } catch {}
+try { motion = !reduced.matches && localStorage.getItem('havoc-spookfest-motion') !== 'off'; } catch {}
 const sectionDefinitions = [
   ['classics','01','THE OLD GROUNDS','Halloween classics','Essential horror films.'],
   ['new','02','FRESHLY UNEARTHED','New & coming soon','2026 releases.'],
@@ -73,7 +73,7 @@ function shelf(def) {
  const scenery=id==='new'?`<div class="shelf-garden" aria-hidden="true"><img class="garden-tree" src="${art('foreground-tree')}" alt=""><img class="garden-ghost" src="${art('ghost-float')}" alt=""><img class="garden-stone-front" src="${art('headstone-ornate')}" alt=""><img class="garden-grass" src="${art('grass-clump')}" alt=""></div>`:id==='books'?`<div class="reading-stone" aria-hidden="true"><img src="${art('headstone-cross')}" alt=""><img src="${art('grass-clump')}" alt=""></div>`:'';
  return `<section id="section-${id}" class="shelf scene ${id==='cozy'?'cozy-shelf':''}" data-section="${id}" tabindex="-1" aria-labelledby="heading-${id}">
    
-   <div class="section-top"><div class="section-heading"><img class="collection-icon" src="assets/icons/${({classics:'midnight-film',new:'candle',series:'ghost-tv',books:'haunted-book',manga:'ink-eye',cozy:'candy',modern:'moon',anime:'anime-spirit',international:'ink-eye',music:'haunted-record','true-crime':'case-file',gotham:'moon'})[id]}.svg" alt=""><div><h2 id="heading-${id}">${title}</h2><p>${id==='music'?selected.length+(isHarborEmbedded?' songs. Play in Harbor.':' songs. Listen to previews.'):id==='manga'?selected.length+' titles to discover.':id==='true-crime'?selected.length+' documentaries and docuseries.':id==='anime'?selected.length+' anime series &amp; films.':description}</p></div></div>${sectionAction(id)}</div></div>
+   <div class="section-top"><div class="section-heading"><img class="collection-icon" src="assets/icons/${({classics:'midnight-film',new:'candle',series:'ghost-tv',books:'haunted-book',manga:'ink-eye',cozy:'candy',modern:'moon',anime:'anime-spirit',international:'ink-eye',music:'haunted-record','true-crime':'case-file',gotham:'moon'})[id]}.svg" alt=""><div><h2 id="heading-${id}">${title}</h2><p>${id==='music'?selected.length+(isHavocEmbedded?' songs. Play in Havoc Cine.':' songs. Listen to previews.'):id==='manga'?selected.length+' titles to discover.':id==='true-crime'?selected.length+' documentaries and docuseries.':id==='anime'?selected.length+' anime series &amp; films.':description}</p></div></div>${sectionAction(id)}</div></div>
    ${id==='new'?'<div class="new-release-layout">':''}${railMarkup(selected.map(i=>card(i,true)).join(''),title,'media-row',id==='new'?'garden-rail':'')}
    ${scenery}${id==='new'?'</div>':''}
  </section>`;
@@ -103,7 +103,7 @@ document.addEventListener('click',e=>{
  const load=e.target.closest('[data-load-video]');if(load){const v=screening.videos.find(x=>x.id===load.dataset.loadVideo);if(v)playOfficialVideo(v,load);return}
  const browse=e.target.closest('[data-browse]');if(browse){browseFormat(browse.dataset.browse);return}
  const item=e.target.closest('[data-item]');if(item){openItem(item.dataset.item,item);return}
- const direction=e.target.closest('[data-direction]');if(direction){scrollRail($('.rail-track',direction.closest('.harbor-rail')),Number(direction.dataset.direction));return}
+ const direction=e.target.closest('[data-direction]');if(direction){scrollRail($('.rail-track',direction.closest('.havoc-rail')),Number(direction.dataset.direction));return}
  const director=e.target.closest('[data-director]');if(director)openDirector(director.dataset.director,director);
 });
 document.addEventListener('keydown',e=>{
@@ -158,17 +158,17 @@ function openCollection(id,trigger,filter='all'){
  showDialog(collectionDialog(c,card),trigger);directorContext=null;playlistContext=null;collectionContext={id,trigger,filter,scroll:0};filterCollection(filter);
 }
 function syncFeatureSaves(){$$('[data-feature-save]').forEach(b=>{const active=saved.has(b.dataset.featureSave);b.setAttribute('aria-pressed',String(active));$('span',b).textContent=active?'Saved':'Save'})}
-function persist(){syncFeatureSaves();catalogView?.refreshSaved();try{localStorage.setItem('harbor-spookfest-list',JSON.stringify([...saved]))}catch{toast('Your list is available for this visit.')}}
+function persist(){syncFeatureSaves();catalogView?.refreshSaved();try{localStorage.setItem('havoc-spookfest-list',JSON.stringify([...saved]))}catch{toast('Your list is available for this visit.')}}
 $('.dialog-close').onclick=()=>$('#detail').close();
 $('#detail').addEventListener('close',()=>{directorContext=null;playlistContext=null;collectionContext=null;$('#song-audio')?.pause();stopOfficialVideo();if(lastTrigger?.isConnected)lastTrigger.focus({preventScroll:true});else if(dialogFromCatalog&&$('#saved-only'))$('#saved-only').focus({preventScroll:true});else $('#about-button').focus({preventScroll:true})});
 
 let toastTimer;function toast(message){clearTimeout(toastTimer);$('#toast').textContent=message;$('#toast').classList.add('visible');toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),2800)}
-$('#about-button').onclick=e=>showDialog(`<div class="list-content"><p class="eyebrow">HARBOR SPOOKTOBER</p><h2 id="dialog-title" style="margin-top:16px">About Spooktober</h2><p>${isHarborEmbedded?'Explore Halloween films, shows, books, manga and music in Harbor. Films and shows open their Harbor details; songs and playlists use your music player.':'A standalone design preview using Harbor’s original vector artwork. The opening 2026 films follow Cinemeta’s horror popularity feed checked September 28, 2026. Seasonal, upcoming and service picks follow; this preview is a dated snapshot. Your list stays in this browser. '+items.filter(i=>i.type==='Music'&&i.preview).length+' song previews, curated playlists and '+screening.videos.length+' official YouTube videos are available; full films and the Harbor library are not connected.'}</p><p style="margin-top:18px">Recent release details checked September 28, 2026. Dates refer to the U.S. release where shown; availability varies by region. Cover art belongs to its respective owners.</p><div class="about-links"><a href="credits.html" target="_blank" rel="noopener">Artwork &amp; sources ↗</a><a href="assets/art/Harbor-Spookfest-Original.svg" target="_blank">Original illustration ↗</a></div></div>`,e.currentTarget);
+$('#about-button').onclick=e=>showDialog(`<div class="list-content"><p class="eyebrow">HAVOC CINE SPOOKTOBER</p><h2 id="dialog-title" style="margin-top:16px">About Spooktober</h2><p>${isHavocEmbedded?'Explore Halloween films, shows, books, manga and music in Havoc Cine. Films and shows open their Havoc Cine details; songs and playlists use your music player.':'A standalone design preview using Havoc Cine’s original vector artwork. The opening 2026 films follow Cinemeta’s horror popularity feed checked September 28, 2026. Seasonal, upcoming and service picks follow; this preview is a dated snapshot. Your list stays in this browser. '+items.filter(i=>i.type==='Music'&&i.preview).length+' song previews, curated playlists and '+screening.videos.length+' official YouTube videos are available; full films and the Havoc Cine library are not connected.'}</p><p style="margin-top:18px">Recent release details checked September 28, 2026. Dates refer to the U.S. release where shown; availability varies by region. Cover art belongs to its respective owners.</p><div class="about-links"><a href="credits.html" target="_blank" rel="noopener">Artwork &amp; sources ↗</a><a href="assets/art/HavocCine-Spookfest-Original.svg" target="_blank">Original illustration ↗</a></div></div>`,e.currentTarget);
 let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>$$('.rail-track').forEach(updateRail),100)},{passive:true});
 async function init(){try{const response=await fetch('content.json?v=ec8991e26f');if(!response.ok)throw Error('content');items=await response.json();try{const songs=await fetch('music.json?v=4cf8c17c53');if(!songs.ok)throw Error('songs');items.push(...await songs.json())}catch{musicUnavailable=true}try{const r=await fetch('screening.json?v=5c41a4b956');if(!r.ok)throw Error('screening');screening=await r.json();for(const i of [...screening.features,...screening.shudder]){const found=items.find(x=>x.id===i.id);if(found)Object.assign(found,i,{section:found.section});else items.push(i)}$('#cinema-root').innerHTML=heroMarkup(screening,railMarkup)}catch{$('#cinema-root').innerHTML='<p class="cinema-error">Featured films couldn’t load. <button id="retry-feature">Try again</button></p>';$('#retry-feature').onclick=()=>location.reload()}try{const r=await fetch('playlist-data.json?v=7e7943d45e');if(r.ok)setMusicCollections(await r.json())}catch{}
 try{const r=await fetch('alt-collections.json?v=c8ce825689');if(r.ok){const c=await r.json();setEditorialCollections(c);const known=new Set(items.map(i=>i.id));for(const i of c.flatMap(c=>c.items||[])){if(!known.has(i.id)){items.push(i);known.add(i.id)}}}}catch{}
 for(const [file,assign] of [['twilight-data.json?v=3fc0f22c45',data=>twilightData=data],['spotlight-data.json?v=5ede2e3c17',data=>spotlightData=data]]){try{const r=await fetch(file);if(!r.ok)continue;const data=await r.json();assign(data);const records=Array.isArray(data)?data.flatMap(c=>c.items||[]):data.items||[];for(const i of records){const existing=items.find(x=>x.id===i.id);if(existing)Object.assign(existing,i,{section:existing.section});else items.push(i)}}catch{}}
-await loadExpandedShelves();try{await loadFreshReleases(items,expandedShelves)}catch{}try{await loadHalloweenNight(items)}catch{}persist();render();initHeroDepth();initSceneLife();initCinema(screening);await initCatalog();initBackToTop();catalogView?.refreshSaved();restorePageRoute();notifyHarborReady()}catch{$('#collections').innerHTML='<div class="collection-error"><p>The collection couldn’t load.</p><button class="primary-button" id="retry">Try again</button></div>';$('#retry').onclick=init}}
+await loadExpandedShelves();try{await loadFreshReleases(items,expandedShelves)}catch{}try{await loadHalloweenNight(items)}catch{}persist();render();initHeroDepth();initSceneLife();initCinema(screening);await initCatalog();initBackToTop();catalogView?.refreshSaved();restorePageRoute();notifyHavocReady()}catch{$('#collections').innerHTML='<div class="collection-error"><p>The collection couldn’t load.</p><button class="primary-button" id="retry">Try again</button></div>';$('#retry').onclick=init}}
 init();
 
 async function loadExpandedShelves(){
@@ -258,7 +258,7 @@ function scheduleEye(s,first=false){
 }
 function syncWatchers(){eyeStates.forEach(s=>scheduleEye(s,true))}
 
-initHarborBridge({onVisibilityChange(paused){
+initHavocBridge({onVisibilityChange(paused){
  hostPaused=paused;setMotion();syncWatchers();
  if(paused){$$('audio,video').forEach(media=>{media.dispatchEvent(new Event('spook:pause'));media.pause()});stopOfficialVideo()}
 }});

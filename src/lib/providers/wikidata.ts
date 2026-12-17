@@ -38,7 +38,7 @@ export type AwardEntry = {
   workImdb?: string;
 };
 
-const CACHE_KEY = "harbor.awards.wikidata.v10";
+const CACHE_KEY = "havoc.awards.wikidata.v10";
 const STALE_MS = 30 * 24 * 60 * 60 * 1000;
 
 type Cached = { entries: AwardEntry[]; fetchedAt: number; complete: boolean };
@@ -53,8 +53,8 @@ function load() {
   if (loaded) return;
   loaded = true;
   try {
-    localStorage.removeItem("harbor.awards.wikidata.v8");
-    localStorage.removeItem("harbor.awards.wikidata.v9");
+    localStorage.removeItem("havoc.awards.wikidata.v8");
+    localStorage.removeItem("havoc.awards.wikidata.v9");
   } catch {
     /* ignore */
   }

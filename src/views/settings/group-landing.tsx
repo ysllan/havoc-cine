@@ -15,11 +15,11 @@ export function GroupLanding({
 }) {
   const t = useT();
   return (
-    <section className="harbor-settings-section flex flex-col gap-[11px]">
+    <section className="havoc-settings-section flex flex-col gap-[11px]">
       <div className="flex items-center gap-2 px-0.5">
-        <h2 className="harbor-settings-label">{t(group.section)}</h2>
+        <h2 className="havoc-settings-label">{t(group.section)}</h2>
       </div>
-      <div className="harbor-settings-group">
+      <div className="havoc-settings-group">
         {group.children.map((id) => (
           <SRow
             key={id}

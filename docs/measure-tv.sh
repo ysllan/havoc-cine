@@ -1,5 +1,5 @@
 #!/bin/sh
-# Harbor TV measurement harness. Run from anywhere with adb on PATH.
+# Havoc Cine TV measurement harness. Run from anywhere with adb on PATH.
 #
 #   ./measure-tv.sh boot [n]     cold-boot appCreate, n times (default 6)
 #   ./measure-tv.sh mem  [n]     idle-Home PSS and Graphics, n times (default 3)
@@ -9,7 +9,7 @@
 # information. Measured variance across identical idle launches is 44 to 67 percent.
 # Six separate times in one night a single reading showed a win that vanished on repeat.
 
-PKG=com.harbor.tv
+PKG=com.havoc.tv
 ACT=$PKG/.MainActivity
 
 stats() {  # reads numbers on stdin, prints n / mean / min / max / spread
@@ -25,7 +25,7 @@ boot() {
     adb shell "am force-stop $PKG" >/dev/null 2>&1; sleep 2
     adb shell "logcat -c" >/dev/null 2>&1
     adb shell "am start -n $ACT" >/dev/null 2>&1; sleep 16
-    L=$(adb shell "logcat -d -s HarborBoot" 2>/dev/null)
+    L=$(adb shell "logcat -d -s HavocBoot" 2>/dev/null)
     v=$(echo "$L" | grep -oE 'appCreate=[0-9]+' | head -1 | tr -dc 0-9)
     f=$(adb shell "logcat -d -b crash,main" 2>/dev/null | grep -c 'FATAL EXCEPTION' | tr -dc 0-9)
     echo "  run $((i+1)): appCreate=${v:-no-cold-line} ms   FATAL=${f:-?}"

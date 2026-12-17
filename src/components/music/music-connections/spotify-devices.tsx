@@ -43,7 +43,7 @@ export function SpotifyLibrespotPairing({ onPaired }: { onPaired?: () => void })
   const paired = () => {
     setLocalReady(true);
     onPaired?.();
-    window.dispatchEvent(new Event("harbor:spotify-local-paired"));
+    window.dispatchEvent(new Event("havoc:spotify-local-paired"));
   };
 
   return (
@@ -95,12 +95,12 @@ export function SpotifyPlaybackTarget() {
     // Spotify Web API. Still show the correct target if device discovery fails.
     Promise.allSettled([spotifyDevices(), spotifyPlaybackTarget(), soloistStatus()])
       .then(([found, chosen, soloist]) => {
-        // Harbor's own Soloist is a local engine, not a second remote output.
-        // Hide it from Connect choices whenever its setup belongs to Harbor.
+        // Havoc Cine's own Soloist is a local engine, not a second remote output.
+        // Hide it from Connect choices whenever its setup belongs to Havoc Cine.
         const managedName =
           soloist.status === "fulfilled" &&
           (soloist.value.running || (soloist.value.keyConfigured && !!soloist.value.executablePath))
-            ? "Harbor Soloist"
+            ? "Havoc Cine Soloist"
             : null;
         if (found.status === "fulfilled") setDevices(selectableSpotifyDevices(found.value, managedName));
         else setError(describe(found.reason));
@@ -119,8 +119,8 @@ export function SpotifyPlaybackTarget() {
 
   useEffect(() => load(), [load]);
   useEffect(() => {
-    window.addEventListener("harbor:spotify-playback-target-changed", load);
-    return () => window.removeEventListener("harbor:spotify-playback-target-changed", load);
+    window.addEventListener("havoc:spotify-playback-target-changed", load);
+    return () => window.removeEventListener("havoc:spotify-playback-target-changed", load);
   }, [load]);
   useEffect(() => {
     let current = true;
@@ -132,10 +132,10 @@ export function SpotifyPlaybackTarget() {
         .catch(() => {});
     };
     update();
-    window.addEventListener("harbor:spotify-local-paired", update);
+    window.addEventListener("havoc:spotify-local-paired", update);
     return () => {
       current = false;
-      window.removeEventListener("harbor:spotify-local-paired", update);
+      window.removeEventListener("havoc:spotify-local-paired", update);
     };
   }, []);
 
@@ -174,10 +174,10 @@ export function SpotifyPlaybackTarget() {
           <p className="text-[13px] leading-5 text-ink-muted">{t("music.spotifyDevices.body")}</p>
           {legacySoloistTarget && (
             <p role="status" className="mt-2 text-[12px] leading-5 text-ink-muted">
-              Harbor Soloist was previously saved as a remote device. It's now
-              controlled directly by Harbor's Soloist engine, and the saved
+              Havoc Cine Soloist was previously saved as a remote device. It's now
+              controlled directly by Havoc Cine's Soloist engine, and the saved
               selection will be corrected when the next song starts. Select
-              Harbor below to switch sooner (which may pause this song).
+              Havoc Cine below to switch sooner (which may pause this song).
             </p>
           )}
           <p className="mt-1 text-[12px] font-medium text-ink-muted" role="status">
@@ -219,7 +219,7 @@ export function SpotifyPlaybackTarget() {
           >
             <Speaker size={17} aria-hidden="true" className="shrink-0 text-ink-muted" />
             <span className="min-w-0 flex-1 truncate text-[13px] text-ink">
-              {t("music.spotifyDevices.harbor")}
+              {t("music.spotifyDevices.havoc")}
             </span>
             {target === null && (
               <Check size={17} aria-hidden="true" className="shrink-0 text-ink" />

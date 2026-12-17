@@ -13,7 +13,7 @@ export default {
   "games.cleanup.uncertainNote":
     "O HAVOC CINE não conseguiu confirmar o resultado. Confira a pasta original e a lixeira antes de continuar.",
   "games.cleanup.recoveryNote":
-    "Algumas partes podem estar na pasta temporária do Harbor. Continue a limpeza ou restaure-as sem substituir arquivos existentes.",
+    "Algumas partes podem estar na pasta temporária do Havoc Cine. Continue a limpeza ou restaure-as sem substituir arquivos existentes.",
   "games.cleanup.working": "Verificando arquivos",
   "games.cleanup.restore": "Restaurar arquivos preservados",
   "games.cleanup.resume": "Continuar limpeza",
@@ -118,7 +118,7 @@ export default {
   "games.archive.openFolder": "Mostrar pasta",
   "games.archive.localLibrary": "Jogos locais",
   "games.archive.archive_profile":
-    "Não foi possível identificar este perfil do Harbor. Abra Jogos novamente e tente outra vez.",
+    "Não foi possível identificar este perfil do Havoc Cine. Abra Jogos novamente e tente outra vez.",
   "games.archive.archive_busy":
     "Outra operação com arquivos compactados está em andamento. Conclua ou cancele primeiro.",
   "games.archive.archive_canceled": "Extração cancelada. O arquivo original continua disponível.",
@@ -126,7 +126,7 @@ export default {
     "Não foi possível ler o arquivo compactado. Verifique se ele ainda está disponível e tente novamente.",
   "games.archive.archive_links":
     "Este arquivo contém links ou arquivos especiais. Siga as instruções de instalação do projeto.",
-  "games.archive.archive_limit": "Este arquivo excede os limites de extração atuais do Harbor.",
+  "games.archive.archive_limit": "Este arquivo excede os limites de extração atuais do Havoc Cine.",
   "games.archive.archive_changed":
     "O arquivo mudou após a revisão. Revise novamente antes de extrair.",
   "games.archive.archive_path":
@@ -195,7 +195,7 @@ export default {
   "games.archive.continueSetup": "Preparar jogo",
   "games.archive.dismissRecord": "Remover registro · manter arquivos",
   "games.archive.archive_multipart":
-    "Este formato de arquivo dividido ainda não é compatível. Extraia-o com um aplicativo de arquivos e abra a pasta extraída no Harbor.",
+    "Este formato de arquivo dividido ainda não é compatível. Extraia-o com um aplicativo de arquivos e abra a pasta extraída no Havoc Cine.",
   "games.archive.partsCount": "{count} partes do arquivo",
   "games.archive.partsNote": "Mantenha todas as partes na mesma pasta. O HAVOC CINE as extrai juntas.",
   "games.archive.partsMore": "Mostrar mais partes",

@@ -1,11 +1,11 @@
 import { useId, useState } from "react";
-import { HarborMark } from "@/components/icons/harbor-mark";
-import { useHarborLogo } from "@/lib/harbor-logo";
+import { HavocMark } from "@/components/icons/havoc-mark";
+import { useHavocLogo } from "@/lib/havoc-logo";
 import "./menu-brand-footer.css";
 
 /** Decorative identity for the root context menu, never a menu item. */
 export function MenuBrandFooter() {
-  const { mark, wordmark } = useHarborLogo();
+  const { mark, wordmark } = useHavocLogo();
   const tintId = useId();
   const [failedMark, setFailedMark] = useState<string | null>(null);
   const [failedWordmark, setFailedWordmark] = useState<string | null>(null);
@@ -16,7 +16,7 @@ export function MenuBrandFooter() {
           <svg aria-hidden className="context-menu-brand-filter">
             <defs>
               <filter id={tintId} colorInterpolationFilters="sRGB">
-                <feFlood floodColor="#E11D2E" />
+                <feFlood floodColor="#00ff87" />
                 <feComposite in2="SourceAlpha" operator="in" />
               </filter>
             </defs>
@@ -31,7 +31,7 @@ export function MenuBrandFooter() {
           />
         </>
       ) : (
-        <HarborMark className="context-menu-brand-mark" />
+        <HavocMark className="context-menu-brand-mark" />
       )}
       {wordmark && wordmark !== failedWordmark && (
         <img

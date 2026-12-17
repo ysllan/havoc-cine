@@ -8,7 +8,7 @@ export default {
   "games.searchUi.settings": "Настройки ИИ",
   "games.searchUi.setup": "Подключите провайдера ИИ",
   "games.searchUi.setupNote":
-    "Используйте ту же учётную запись OpenRouter или Groq и модель, что и в Harbor.",
+    "Используйте ту же учётную запись OpenRouter или Groq и модель, что и в Havoc Cine.",
   "games.searchUi.aiHint": "Нажмите Enter. Выбранные фильтры применяются и к результатам ИИ.",
   "games.searchUi.thinking": "Поиск игр и проверка в Steam…",
   "games.searchUi.verified": "Совпадений в Steam: {count} · Предложения ИИ",

@@ -1,11 +1,11 @@
 import { isListenRoomCode } from "@/lib/listen-together/room";
 import { ROOM_CODE_LENGTH } from "./protocol";
-import { HARBOR_RELAY_BASE } from "@/lib/config/endpoints";
+import { HAVOC_RELAY_BASE } from "@/lib/config/endpoints";
 import { migratePublicRelayUrl } from "./relay-version";
 
-const RELAY_PARAM = "harbor-relay";
-const SESSION_PARAM = "harbor-session";
-const ROOM_PARAM = "harbor-room";
+const RELAY_PARAM = "havoc-relay";
+const SESSION_PARAM = "havoc-session";
+const ROOM_PARAM = "havoc-room";
 
 export type ParsedInvite = {
   relayUrl: string;
@@ -13,7 +13,7 @@ export type ParsedInvite = {
   sessionId?: string;
 };
 
-export const WEB_JOIN_BASE = HARBOR_RELAY_BASE;
+export const WEB_JOIN_BASE = HAVOC_RELAY_BASE;
 
 // Native launch URLs can arrive before the Together provider has mounted.
 function inviteChannel() {
@@ -84,7 +84,7 @@ export function parseTogetherDeepLink(input: string): ParsedInvite | null {
   try {
     const url = new URL(input);
     if (
-      url.protocol !== "harbor:" ||
+      url.protocol !== "havoc:" ||
       url.hostname !== "together" ||
       (url.pathname && url.pathname !== "/")
     )

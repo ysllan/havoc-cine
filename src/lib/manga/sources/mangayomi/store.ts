@@ -1,6 +1,6 @@
 import type { MangayomiSourceRecord } from "./types";
 
-const DB_NAME = "harbor-manga-mangayomi";
+const DB_NAME = "havoc-manga-mangayomi";
 const STORE = "sources";
 const VERSION = 1;
 

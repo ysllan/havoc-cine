@@ -4,12 +4,12 @@ const SENSITIVE_HEADERS = new Set([
   "x-api-key",
   "api-key",
   "x-auth-token",
-  "x-harbor-auth",
-  "x-harbor-subtitle-credential",
+  "x-havoc-auth",
+  "x-havoc-subtitle-credential",
   "cookie",
 ]);
 
-const HARBOR_POLICY_ERROR =
+const HAVOC_POLICY_ERROR =
   /blocked internal target|too many redirects|redirect(?: url| bad scheme| from https| cannot| cross-origin)|cross-origin redirect|response size limit exceeded|subtitle credential/i;
 
 export function hasSensitiveRequestHeaders(headers: HeadersInit | undefined): boolean {
@@ -31,7 +31,7 @@ export function hasSensitiveRequestHeaders(headers: HeadersInit | undefined): bo
   }
 }
 
-export function isHarborFetchPolicyError(error: unknown): boolean {
+export function isHavocFetchPolicyError(error: unknown): boolean {
   let message: string;
   if (error instanceof Error) message = `${error.name}: ${error.message}`;
   else if (typeof error === "string") message = error;
@@ -42,9 +42,9 @@ export function isHarborFetchPolicyError(error: unknown): boolean {
       message = String(error);
     }
   }
-  return HARBOR_POLICY_ERROR.test(message);
+  return HAVOC_POLICY_ERROR.test(message);
 }
 
 export function shouldFallbackToPluginHttp(error: unknown, init?: RequestInit): boolean {
-  return !hasSensitiveRequestHeaders(init?.headers) && !isHarborFetchPolicyError(error);
+  return !hasSensitiveRequestHeaders(init?.headers) && !isHavocFetchPolicyError(error);
 }

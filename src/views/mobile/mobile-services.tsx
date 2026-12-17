@@ -9,22 +9,22 @@ const FORCE_WHITE = "brightness(0) invert(1)";
 const SERVICE_KEYS = Object.keys(SERVICES) as StreamingService[];
 
 const SERVICES_MOTION_CSS = `
-.harbor-services-enter {
-  animation: harbor-services-enter 320ms var(--ease-out) both;
+.havoc-services-enter {
+  animation: havoc-services-enter 320ms var(--ease-out) both;
 }
-.harbor-services-swap {
-  animation: harbor-services-swap 240ms var(--ease-out) both;
+.havoc-services-swap {
+  animation: havoc-services-swap 240ms var(--ease-out) both;
 }
-@keyframes harbor-services-enter {
+@keyframes havoc-services-enter {
   from { opacity: 0; transform: translate3d(0, 16px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
-@keyframes harbor-services-swap {
+@keyframes havoc-services-swap {
   from { opacity: 0; transform: translate3d(0, 8px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .harbor-services-enter, .harbor-services-swap { animation: none; }
+  .havoc-services-enter, .havoc-services-swap { animation: none; }
 }
 `;
 
@@ -52,7 +52,7 @@ export function MobileServices({
     );
   }
 
-  const viewAnim = hasNavigated ? "harbor-services-swap" : "harbor-services-enter";
+  const viewAnim = hasNavigated ? "havoc-services-swap" : "havoc-services-enter";
   return (
     <div
       className={`flex flex-col gap-7 px-4 ${viewAnim}`}

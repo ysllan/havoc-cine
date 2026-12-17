@@ -62,7 +62,7 @@ export function initShudderArt(){
  shelf.querySelector('.shudder-splatter-scene')?.remove();
  shelf.insertAdjacentHTML('afterbegin','<div class="shudder-knife-scene" aria-hidden="true"><div class="shudder-figure"><div class="slasher-body-lean"><img class="shudder-figure-body" src="assets/art/shudder-figure-body.svg?v=1" alt="" loading="lazy" width="280" height="520"><div class="slasher-head"><img src="assets/art/shudder-figure-head.svg?v=1" alt="" loading="lazy" width="280" height="520"></div>'+ARM+'</div></div></div>');
  shelf.insertAdjacentHTML('afterbegin','<div class="shudder-splatter-scene" aria-hidden="true"><div class="shudder-blood-hit blood-near">'+SPLATTER+'</div><div class="shudder-blood-hit blood-far">'+SPLATTER+'</div><div class="shudder-blood-hit blood-crown">'+SPLATTER+'</div></div>');
- const rail=shelf.querySelector('.harbor-rail'),poster=shelf.querySelector('.poster-wrap');
+ const rail=shelf.querySelector('.havoc-rail'),poster=shelf.querySelector('.poster-wrap');
  function measureBlood(){
   if(!rail||!poster)return;
   const bounds=shelf.getBoundingClientRect(),card=poster.getBoundingClientRect();

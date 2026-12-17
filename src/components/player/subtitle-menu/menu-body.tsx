@@ -54,7 +54,7 @@ export function MenuBody(props: SubtitleMenuProps & { onClose: () => void }) {
   );
   const search = useSubtitleSearch();
   const streamHints = search?.hints ?? null;
-  // Harbor can't see which subtitles the user's own mpv has, so this panel never lists them.
+  // Havoc Cine can't see which subtitles the user's own mpv has, so this panel never lists them.
   const externalMpv = externalMpvEnabled(useSettings().settings);
   // Lasts while the panel is open: the language setting itself is changed in Settings.
   const [showOtherLanguages, setShowOtherLanguages] = useState(false);
@@ -432,7 +432,7 @@ export function MenuBody(props: SubtitleMenuProps & { onClose: () => void }) {
               <span className="min-w-0 flex-1">
                 {externalMpv
                   ? tr(
-                      "Harbor sends its subtitles to your mpv. Pick one in mpv's own subtitle menu.",
+                      "Havoc Cine sends its subtitles to your mpv. Pick one in mpv's own subtitle menu.",
                     )
                   : totalEmbedded > 0
                     ? tr("Only embedded subtitles are available right now.")

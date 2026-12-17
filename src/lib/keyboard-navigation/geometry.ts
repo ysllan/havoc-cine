@@ -134,7 +134,7 @@ export function isOnScreen(el: HTMLElement, margin = ONSCREEN_MARGIN): boolean {
 }
 
 export function isInNav(el: HTMLElement): boolean {
-  return !!el.closest("[data-harbor-nav], [data-tv-nav-zone]");
+  return !!el.closest("[data-havoc-nav], [data-tv-nav-zone]");
 }
 
 export function isRangeInput(el: HTMLElement | null): el is HTMLInputElement {
@@ -184,7 +184,7 @@ export function getNavCandidates(root: ParentNode = document): HTMLElement[] {
 }
 
 const NAV_FOCUS_SELECTOR =
-  "[data-harbor-nav], [data-tv-nav-zone] button, [data-harbor-sidebar] button, [data-tv-nav-zone] a[href], [data-harbor-sidebar] a[href], [data-tv-nav-zone] [data-focusable='true'], [data-harbor-sidebar] [data-focusable='true']";
+  "[data-havoc-nav], [data-tv-nav-zone] button, [data-havoc-sidebar] button, [data-tv-nav-zone] a[href], [data-havoc-sidebar] a[href], [data-tv-nav-zone] [data-focusable='true'], [data-havoc-sidebar] [data-focusable='true']";
 
 export function getNavFocusTarget(): HTMLElement | null {
   const navItems = Array.from(document.querySelectorAll<HTMLElement>(NAV_FOCUS_SELECTOR)).filter(
@@ -206,7 +206,7 @@ export function scrollNavItemIntoView(
   mode: "center" | "nearest" = "center",
 ): boolean {
   const sidebarRoot =
-    el.closest<HTMLElement>("[data-harbor-sidebar]") ??
+    el.closest<HTMLElement>("[data-havoc-sidebar]") ??
     el.closest<HTMLElement>("[data-tv-nav-zone]");
   if (!sidebarRoot) return false;
 

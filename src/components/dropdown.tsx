@@ -281,7 +281,7 @@ export function Dropdown({
             aria-multiselectable={selectedValues ? true : undefined}
             aria-label={ariaLabel}
             data-dropdown-menu
-            data-settings-menu={btnRef.current?.closest(".harbor-settings-shell") ? "" : undefined}
+            data-settings-menu={btnRef.current?.closest(".havoc-settings-shell") ? "" : undefined}
             onKeyDown={onMenuKeyDown}
             style={{
               position: "fixed",

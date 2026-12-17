@@ -74,7 +74,7 @@ pub async fn download_delete_file(
 }
 
 #[tauri::command]
-pub fn harbor_download_dir(app: tauri::AppHandle) -> Result<String, String> {
+pub fn havoc_download_dir(app: tauri::AppHandle) -> Result<String, String> {
     let directory = app
         .path()
         .download_dir()

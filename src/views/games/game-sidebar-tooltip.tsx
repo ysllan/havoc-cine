@@ -5,7 +5,7 @@ import { sidebarStatus, type SidebarStatusIcon } from "@/lib/games/sidebar-statu
 import type { QuickGame } from "@/lib/games/quick-library";
 import "./game-sidebar-tooltip.css";
 
-/** One small, unboxed glyph per state, using Harbor's 24-unit stroke weight. */
+/** One small, unboxed glyph per state, using Havoc Cine's 24-unit stroke weight. */
 export function GameSidebarStatusIcon({ state }: { state: SidebarStatusIcon }) {
   return (
     <svg

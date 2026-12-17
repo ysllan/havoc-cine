@@ -18,7 +18,7 @@ export type FeaturedState = {
 };
 export const FEATURED_LIMIT = 2;
 export const featuredStorageKey = (profile: string) =>
-  "harbor.games.featured-downloads.v1:" + encodeURIComponent(profile);
+  "havoc.games.featured-downloads.v1:" + encodeURIComponent(profile);
 
 export function emptyFeaturedState(): FeaturedState {
   return { slots: [null, null], seen: {}, order: 0, initialized: false, lastSeenCreatedAt: null };

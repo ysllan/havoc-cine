@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { showHarborError } from "./error-view";
+import { showHavocError } from "./error-view";
 import { effectiveBinding, eventToBinding } from "@/lib/hotkeys";
 import { useSettings } from "@/lib/settings";
 
@@ -10,7 +10,7 @@ export function DevErrorTrigger() {
     const onKey = (e: KeyboardEvent) => {
       if (triggerKey && eventToBinding(e) === triggerKey) {
         e.preventDefault();
-        showHarborError({
+        showHavocError({
           code: "404",
           title: "404",
           message:

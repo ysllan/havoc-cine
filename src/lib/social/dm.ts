@@ -40,7 +40,7 @@ export type DmSender = {
 
 export type DmReaction = { emoji: string; count: number; mine: boolean };
 
-/** A reference to Harbor content. The client renders it; the server validated it. */
+/** A reference to Havoc Cine content. The client renders it; the server validated it. */
 export type DmShare = {
   type: "profile" | "group" | "title" | "review" | "list";
   id: string;

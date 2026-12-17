@@ -121,13 +121,13 @@ test("platform preference survives hide/undo and profile reload; legacy and inva
   assert.equal(readRecommendationPreferences("separate-profile").platform, "all");
   for (const platform of [undefined, {}, "", "x".repeat(97), "Windows\nLinux"]) {
     memory.set(
-      "harbor.games.recommendations.v1:legacy-platform",
+      "havoc.games.recommendations.v1:legacy-platform",
       JSON.stringify({ version: 1, platform }),
     );
     assert.equal(readRecommendationPreferences("legacy-platform").platform, "all");
   }
   memory.set(
-    "harbor.games.recommendations.v1:legacy-platform",
+    "havoc.games.recommendations.v1:legacy-platform",
     JSON.stringify({ version: 1, platform: "PC (Microsoft Windows)" }),
   );
   assert.equal(readRecommendationPreferences("legacy-platform").platform, "Windows");
@@ -310,7 +310,7 @@ test("legacy exclusions remain restorable by ID and new named choices survive pr
     setItem: (key, value) => memory.set(key, value),
   } as Storage;
   memory.set(
-    "harbor.games.recommendations.v1:old",
+    "havoc.games.recommendations.v1:old",
     JSON.stringify({ version: 1, saved: false, recent: true, hidden: ["igdb:123", "steam:456"] }),
   );
   const legacy = readRecommendationPreferences("old");
@@ -343,7 +343,7 @@ test("untrusted preference metadata is bounded and unsafe images and identities 
     image: "javascript:alert(1)",
   };
   memory.set(
-    "harbor.games.recommendations.v1:bounded",
+    "havoc.games.recommendations.v1:bounded",
     JSON.stringify({
       version: 1,
       hidden: ["steam:12"],
@@ -582,7 +582,7 @@ test("legacy preferences retain both exclusions and new filter choices stay prof
     setItem: (key, value) => memory.set(key, value),
   } as Storage;
   memory.set(
-    "harbor.games.recommendations.v1:legacy",
+    "havoc.games.recommendations.v1:legacy",
     JSON.stringify({ version: 1, saved: true, recent: false, hidden: [] }),
   );
   const old = readRecommendationPreferences("legacy");

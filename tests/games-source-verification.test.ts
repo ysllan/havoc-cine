@@ -92,7 +92,7 @@ test("verified fetch returns bounded UTF-8 bytes and final URL without passing c
     100,
   );
   assert.equal(await response?.text(), '{"name":"日本語"}');
-  assert.equal(response?.headers.get("x-harbor-final-url"), "https://catalog.example/feed");
+  assert.equal(response?.headers.get("x-havoc-final-url"), "https://catalog.example/feed");
   assert.deepEqual(calls[0].args, {
     profile: "one",
     url: "https://catalog.example/feed",

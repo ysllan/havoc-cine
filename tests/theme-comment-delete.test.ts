@@ -64,7 +64,7 @@ beforeEach(() => {
   });
   values = new Map([
     [
-      "harbor.profiles.v1",
+      "havoc.profiles.v1",
       JSON.stringify({ activeId: "a", profiles: [{ id: "a", settingsLinked: false }] }),
     ],
   ]);
@@ -116,7 +116,7 @@ test("theme comment deletion propagates failure and rejects a changed profile or
   globalThis.fixtureToken = "fixture";
   beforeReply = () =>
     values.set(
-      "harbor.profiles.v1",
+      "havoc.profiles.v1",
       JSON.stringify({ activeId: "b", profiles: [{ id: "b", settingsLinked: false }] }),
     );
   await assert.rejects(remove(), /account|profile/i);

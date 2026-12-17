@@ -23,7 +23,7 @@ test("watching queue stays between the top chrome and bottom dock", () => {
   const dialog = rule(".queue-basket-dialog");
 
   assert.match(dialog, /--queue-basket-top-clearance:\s*max\(80px,/);
-  assert.match(dialog, /--queue-basket-bottom-clearance:[\s\S]*--harbor-dock-gap/);
+  assert.match(dialog, /--queue-basket-bottom-clearance:[\s\S]*--havoc-dock-gap/);
   assert.match(
     dialog,
     /100dvh\s*-\s*var\(--queue-basket-top-clearance\)\s*-\s*var\(--queue-basket-bottom-clearance\)/,

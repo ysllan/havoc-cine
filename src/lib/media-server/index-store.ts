@@ -1,6 +1,6 @@
 import type { MediaIdentity, MediaServerItem, MediaServerSyncSummary } from "./types";
 
-const DB = "harbor-media-servers";
+const DB = "havoc-media-servers";
 const VERSION = 2;
 const ITEMS = "items";
 const MAPPINGS = "mappings";

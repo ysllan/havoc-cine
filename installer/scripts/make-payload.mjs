@@ -21,24 +21,24 @@ const SETUP = join(INSTALLER, "src-tauri");
 const UI = join(INSTALLER, "ui");
 const STAGE = join(INSTALLER, "payload-stage");
 const OUT_DIR = join(SETUP, "payload");
-const OUT = join(OUT_DIR, "harbor-payload.zip");
+const OUT = join(OUT_DIR, "havoc-payload.zip");
 
-const UNINSTALLER = join(SETUP, "target", "release", "harbor-uninstall.exe");
+const UNINSTALLER = join(SETUP, "target", "release", "havoc-cine-uninstall.exe");
 const UNINSTALLER_CEILING = 60 * 1048576;
 const BUILD_UNINSTALLER =
-  "cd installer/src-tauri && cargo build --release --no-default-features --bin harbor-uninstall";
+  "cd installer/src-tauri && cargo build --release --no-default-features --bin havoc-cine-uninstall";
 
-const experimentalCore = process.env.HARBOR_MUSIC_CORE_EXE;
-const skipPlugins = process.env.HARBOR_SKIP_PLUGINS === "1";
-const skipGames = process.env.HARBOR_SKIP_GAMES === "1";
-const skipMusic = process.env.HARBOR_SKIP_MUSIC === "1";
-if (experimentalCore && process.env.HARBOR_MUSIC_MODULE_EXPERIMENTAL !== "1") {
-  throw new Error("Alternate Harbor Music Core is allowed only in experimental module packaging");
+const experimentalCore = process.env.HAVOC_MUSIC_CORE_EXE;
+const skipPlugins = process.env.HAVOC_SKIP_PLUGINS === "1";
+const skipGames = process.env.HAVOC_SKIP_GAMES === "1";
+const skipMusic = process.env.HAVOC_SKIP_MUSIC === "1";
+if (experimentalCore && process.env.HAVOC_MUSIC_MODULE_EXPERIMENTAL !== "1") {
+  throw new Error("Alternate Havoc Cine Music Core is allowed only in experimental module packaging");
 }
 const FILES = [
   [
-    experimentalCore ? resolve(experimentalCore) : join(APP, "target", "release", "harbor.exe"),
-    "harbor.exe",
+    experimentalCore ? resolve(experimentalCore) : join(APP, "target", "release", "havoc.exe"),
+    "havoc.exe",
   ],
   [join(APP, "THIRD-PARTY-NOTICES.txt"), "notices"],
   [join(APP, "binaries", "mpv-x86_64-pc-windows-msvc.exe"), "mpv.exe"],
@@ -46,7 +46,7 @@ const FILES = [
   [join(APP, "binaries", "ffprobe-x86_64-pc-windows-msvc.exe"), "ffprobe.exe"],
   [join(APP, "binaries", "yt-dlp-x86_64-pc-windows-msvc.exe"), "yt-dlp.exe"],
   [join(APP, "libmpv", "libmpv-2.dll"), "libmpv-2.dll"],
-  // harbor.exe imports MSVCP140.dll; app-local copies let it start without the VC++ redistributable.
+  // havoc.exe imports MSVCP140.dll; app-local copies let it start without the VC++ redistributable.
   [join(APP, "vcruntime", "msvcp140.dll"), "msvcp140.dll"],
   [join(APP, "vcruntime", "vcruntime140.dll"), "vcruntime140.dll"],
   [join(APP, "vcruntime", "vcruntime140_1.dll"), "vcruntime140_1.dll"],
@@ -54,7 +54,7 @@ const FILES = [
 ];
 
 // ONNX Runtime is statically linked by the pinned Windows ort-sys archive.
-// DirectML.dll is a runtime dependency of harbor.exe and must be packaged.
+// DirectML.dll is a runtime dependency of havoc.exe and must be packaged.
 // Optional ONNX DLLs from other supported archive layouts are preserved.
 if (experimentalCore) {
   const coreReleaseDir = dirname(resolve(experimentalCore));
@@ -70,13 +70,13 @@ if (capstanStaged) {
   const problems = extensionsModuleProblems(CAPSTAN, "x86_64-pc-windows-msvc");
   if (problems.length) throw new Error(problems.join("\n"));
 }
-if (!capstanStaged && !skipPlugins && !process.env.HARBOR_CAPSTAN_OPTIONAL) {
+if (!capstanStaged && !skipPlugins && !process.env.HAVOC_CAPSTAN_OPTIONAL) {
   console.error(
     "No extension runtime is staged, so this installer would ship broken extensions.\n",
   );
   console.error("  " + CAPSTAN + "\n");
   console.error(
-    'Run "pnpm run setup:capstan" first, or set HARBOR_CAPSTAN_OPTIONAL=1 to ship without it.',
+    'Run "pnpm run setup:capstan" first, or set HAVOC_CAPSTAN_OPTIONAL=1 to ship without it.',
   );
   process.exit(1);
 }
@@ -86,17 +86,17 @@ if (!capstanStaged && !skipPlugins && !process.env.HARBOR_CAPSTAN_OPTIONAL) {
 const POKEMON = join(APP, "resources", "pokemon-engine");
 const MOONSHINE = join(APP, "resources", "moonshine");
 const moonshineStaged = existsSync(join(MOONSHINE, "moonshine-worker.exe"));
-if (!moonshineStaged && process.env.HARBOR_MOONSHINE_OPTIONAL !== "1") {
+if (!moonshineStaged && process.env.HAVOC_MOONSHINE_OPTIONAL !== "1") {
   throw new Error(
-    "The self-contained Moonshine worker is not staged. Run scripts/build-moonshine-worker.ps1 or explicitly set HARBOR_MOONSHINE_OPTIONAL=1 for a developer-only build.",
+    "The self-contained Moonshine worker is not staged. Run scripts/build-moonshine-worker.ps1 or explicitly set HAVOC_MOONSHINE_OPTIONAL=1 for a developer-only build.",
   );
 }
-const pokemonStaged = !skipGames && existsSync(join(POKEMON, "Harbor.PokemonEngine.exe"));
-if (!pokemonStaged && !skipGames && !process.env.HARBOR_POKEMON_OPTIONAL) {
+const pokemonStaged = !skipGames && existsSync(join(POKEMON, "Havoc Cine.PokemonEngine.exe"));
+if (!pokemonStaged && !skipGames && !process.env.HAVOC_POKEMON_OPTIONAL) {
   console.error("No game engine is staged, so this installer would ship tab-only games.\n");
   console.error("  " + POKEMON + "\n");
   console.error(
-    "Build tools/pokemon-engine first, or set HARBOR_POKEMON_OPTIONAL=1 to ship without it.",
+    "Build tools/pokemon-engine first, or set HAVOC_POKEMON_OPTIONAL=1 to ship without it.",
   );
   process.exit(1);
 }
@@ -208,9 +208,9 @@ if (moonshineStaged) {
 }
 
 // A genuine Music module will be staged here once its native interface is
-// extracted from the core. Never package a placeholder or another Harbor build.
-const musicModule = process.env.HARBOR_MUSIC_MODULE_DIR
-  ? resolve(process.env.HARBOR_MUSIC_MODULE_DIR)
+// extracted from the core. Never package a placeholder or another Havoc Cine build.
+const musicModule = process.env.HAVOC_MUSIC_MODULE_DIR
+  ? resolve(process.env.HAVOC_MUSIC_MODULE_DIR)
   : join(APP, "resources", "music-module");
 const appVersion = JSON.parse(readFileSync(join(APP, "tauri.conf.json"), "utf8")).version;
 if (!skipMusic && existsSync(musicModule)) {
@@ -219,25 +219,25 @@ if (!skipMusic && existsSync(musicModule)) {
   if (!experimentalCore) {
     console.error(
       "IGNORING STAGED MUSIC MODULE: the default core already includes legacy Music. " +
-        "Set HARBOR_MUSIC_CORE_EXE for a sidecar core to package it.",
+        "Set HAVOC_MUSIC_CORE_EXE for a sidecar core to package it.",
     );
   } else {
-    // The component host is not wired into harbor.exe yet. Refuse accidental
+    // The component host is not wired into havoc.exe yet. Refuse accidental
     // release of a seemingly installable but non-functional DLL.
-    if (process.env.HARBOR_MUSIC_MODULE_EXPERIMENTAL !== "1") {
+    if (process.env.HAVOC_MUSIC_MODULE_EXPERIMENTAL !== "1") {
       throw new Error(
         "Music runtime loading is not implemented; refusing to ship the staged module",
       );
     }
     const manifestPath = join(musicModule, "music-module.json");
-    const libraryPath = join(musicModule, "harbor-music-module.exe");
+    const libraryPath = join(musicModule, "havoc-music-module.exe");
     if (!existsSync(manifestPath) || !existsSync(libraryPath)) {
       throw new Error(
-        "Music module is incomplete; expected music-module.json and harbor-music-module.exe",
+        "Music module is incomplete; expected music-module.json and havoc-music-module.exe",
       );
     }
     const manifest = JSON.parse(readFileSync(manifestPath, "utf8").replace(/^\uFEFF/, ""));
-    if (manifest.version !== appVersion || manifest.abi !== 1 || manifest.kind !== "harbor-music") {
+    if (manifest.version !== appVersion || manifest.abi !== 1 || manifest.kind !== "havoc-music") {
       throw new Error("Music module has an incompatible version, ABI or type");
     }
     const staged = join(STAGE, "components", "music");

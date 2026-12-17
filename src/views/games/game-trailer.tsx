@@ -6,7 +6,7 @@ import { effectiveBinding, eventToBinding } from "@/lib/hotkeys";
 import { useSettings } from "@/lib/settings";
 import "./game-detail-media.css";
 
-const VOLUME_KEY = "harbor.games.trailer-volume.v1";
+const VOLUME_KEY = "havoc.games.trailer-volume.v1";
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 function initialVolume() {
   try {

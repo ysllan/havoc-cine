@@ -104,7 +104,7 @@ export default {
   "games.sims.mtsCatMisc": "Lainnya",
   "games.sims.mtsCatTools": "Alat",
   "games.sims.mtsIntro":
-    "Impor mod atau konten kustom ke Harbor. Tempel halaman The Sims 4-nya, lalu pilih file yang diinginkan.",
+    "Impor mod atau konten kustom ke Havoc Cine. Tempel halaman The Sims 4-nya, lalu pilih file yang diinginkan.",
   "games.sims.mtsPage": "Halaman unduhan",
   "games.sims.mtsLoad": "Cari file",
   "games.sims.mtsBrowse": "Jelajahi Mod The Sims",

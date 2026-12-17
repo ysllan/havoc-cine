@@ -1,8 +1,8 @@
-//! Plays videos in the user's own mpv instead of the mpv built into Harbor.
+//! Plays videos in the user's own mpv instead of the mpv built into Havoc Cine.
 //!
-//! Harbor starts the user's mpv with a pipe it can listen to, and a background thread
+//! Havoc Cine starts the user's mpv with a pipe it can listen to, and a background thread
 //! follows it. The time, length and pause state go to the player screen as
-//! `external-player://state`, so Harbor keeps saving progress and marking episodes
+//! `external-player://state`, so Havoc Cine keeps saving progress and marking episodes
 //! watched, just like with its built-in player. `external-player://exit` is sent once
 //! when that mpv closes.
 
@@ -55,7 +55,7 @@ struct PlayerState {
     height: i64,
     /// The video stream itself could not be opened.
     error: Option<String>,
-    /// mpv could not start or Harbor could not listen to it, so trying the source again
+    /// mpv could not start or Havoc Cine could not listen to it, so trying the source again
     /// won't help.
     launch_error: Option<String>,
 }
@@ -63,10 +63,10 @@ struct PlayerState {
 fn ipc_path(session: u64) -> String {
     let pid = std::process::id();
     if cfg!(windows) {
-        format!(r"\\.\pipe\harbor-external-mpv-{pid}-{session}")
+        format!(r"\\.\pipe\havoc-external-mpv-{pid}-{session}")
     } else {
         std::env::temp_dir()
-            .join(format!("harbor-external-mpv-{pid}-{session}.sock"))
+            .join(format!("havoc-external-mpv-{pid}-{session}.sock"))
             .to_string_lossy()
             .into_owned()
     }
@@ -119,7 +119,7 @@ fn session_pid(session: u64) -> Option<u32> {
 }
 
 /// Brings the mpv window to the front, so the user doesn't have to Alt+Tab to it.
-/// Windows only allows this because Harbor is usually the active window right now.
+/// Windows only allows this because Havoc Cine is usually the active window right now.
 /// Returns false while the mpv window isn't open yet.
 #[cfg(windows)]
 fn bring_to_front(pid: u32) -> bool {
@@ -156,7 +156,7 @@ fn bring_to_front(pid: u32) -> bool {
         if IsIconic(hwnd).as_bool() {
             let _ = ShowWindow(hwnd, SW_RESTORE);
         }
-        // Briefly pin it "always on top" and unpin it, so it lands above Harbor even if
+        // Briefly pin it "always on top" and unpin it, so it lands above Havoc Cine even if
         // Windows refuses to switch the focus.
         let flags = SWP_NOMOVE | SWP_NOSIZE;
         let _ = SetWindowPos(hwnd, Some(HWND_TOPMOST), 0, 0, 0, 0, flags);
@@ -236,13 +236,13 @@ fn follow(app: AppHandle, session: u64, path: String) {
     let mut state = PlayerState { session, ..Default::default() };
     let Some((reader, mut writer)) = connect_when_ready(session, &path) else {
         state.launch_error = Some(if session_alive(session) {
-            "Harbor could not connect to mpv to follow playback.".into()
+            "Havoc Cine could not connect to mpv to follow playback.".into()
         } else {
             "mpv closed right after it started. Check the mpv location and mpv options in \
-             Harbor's player settings."
+             Havoc Cine's player settings."
                 .into()
         });
-        // If Harbor can't listen to mpv, nothing would save the progress, so close it.
+        // If Havoc Cine can't listen to mpv, nothing would save the progress, so close it.
         kill_matching(|id| id == session);
         let _ = app.emit("external-player://exit", &state);
         return;
@@ -275,7 +275,7 @@ fn follow(app: AppHandle, session: u64, path: String) {
                 let name = msg.get("name").and_then(Value::as_str).unwrap_or("");
                 let was_loaded = state.loaded;
                 apply_property(&mut state, name, msg.get("data").unwrap_or(&Value::Null));
-                // Harbor's player screen can take the focus back while the video
+                // Havoc Cine's player screen can take the focus back while the video
                 // loads, so bring mpv to the front again.
                 if state.loaded && !was_loaded {
                     bring_to_front_when_shown(session);
@@ -313,7 +313,7 @@ fn follow(app: AppHandle, session: u64, path: String) {
     let _ = app.emit("external-player://exit", &state);
 }
 
-/// Starts the user's mpv for `url`, closing any external mpv Harbor started before.
+/// Starts the user's mpv for `url`, closing any external mpv Havoc Cine started before.
 /// Returns the ticket number (session id) that every update and the exit message carry.
 #[tauri::command]
 pub async fn external_player_start(
@@ -369,7 +369,7 @@ pub async fn external_player_start(
         .spawn()
         .map_err(|e| {
             format!(
-                "Could not start mpv at \"{binary}\": {e}. Check the mpv location in Harbor's \
+                "Could not start mpv at \"{binary}\": {e}. Check the mpv location in Havoc Cine's \
                  player settings."
             )
         })?;

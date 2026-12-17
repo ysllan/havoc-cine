@@ -178,7 +178,7 @@ pub fn install(
             .take()
     };
     if let Some(stale) = stale {
-        eprintln!("[harbor::mpv_mac] replacing stale embed on the main thread");
+        eprintln!("[havoc::mpv_mac] replacing stale embed on the main thread");
         teardown_embed(stale);
     }
 
@@ -190,7 +190,7 @@ pub fn install(
             .ok_or_else(|| "NSWindow has no contentView".to_string())?;
         let bounds = content_view.bounds();
         eprintln!(
-            "[harbor::mpv_mac] contentView bounds: {}x{}",
+            "[havoc::mpv_mac] contentView bounds: {}x{}",
             bounds.size.width, bounds.size.height
         );
 
@@ -344,20 +344,20 @@ pub fn install(
         };
         refresh_compositing(&embed);
         eprintln!(
-            "[harbor::mpv_mac] video backing clear, child window={}",
+            "[havoc::mpv_mac] video backing clear, child window={}",
             edr
         );
         *slot().lock().map_err(|e| format!("slot lock: {}", e))? = Some(embed);
 
         schedule_redraw();
-        eprintln!("[harbor::mpv_mac] installed renderer={backend} float_surface={float_surface}");
+        eprintln!("[havoc::mpv_mac] installed renderer={backend} float_surface={float_surface}");
         Ok(backend)
     }
 }
 
 pub fn set_hdr_active(active: bool, bt2020: bool) {
     if MainThreadMarker::new().is_none() {
-        eprintln!("[harbor::mpv_mac] ignored HDR update off the main thread");
+        eprintln!("[havoc::mpv_mac] ignored HDR update off the main thread");
         return;
     }
     let Ok(guard) = slot().lock() else {
@@ -543,7 +543,7 @@ pub fn render_now() -> Result<(), String> {
         }
         if resized {
             eprintln!(
-                "[harbor::mpv_mac] render surface {}x{} px (bounds {}x{} pt)",
+                "[havoc::mpv_mac] render surface {}x{} px (bounds {}x{} pt)",
                 w, h, bounds.size.width as i32, bounds.size.height as i32
             );
         }
@@ -573,7 +573,7 @@ pub fn uninstall() -> Result<(), String> {
         return Ok(());
     };
     teardown_embed(embed);
-    eprintln!("[harbor::mpv_mac] uninstalled");
+    eprintln!("[havoc::mpv_mac] uninstalled");
     Ok(())
 }
 
@@ -607,7 +607,7 @@ fn teardown_embed(embed: Embed) {
             }
         }
         set_content_backing(&embed.ns_window, false);
-        eprintln!("[harbor::mpv_mac] video backing restored");
+        eprintln!("[havoc::mpv_mac] video backing restored");
     }
 }
 
@@ -683,13 +683,13 @@ impl MacRenderContext {
                 let context = NonNull::new(raw)
                     .ok_or_else(|| "libmpv returned a null render context".to_string())?;
                 eprintln!(
-                    "[harbor::mpv_mac] renderer={name} client_api={}.{}",
+                    "[havoc::mpv_mac] renderer={name} client_api={}.{}",
                     version >> 16,
                     version & 0xffff
                 );
                 return Ok((Self(context), name));
             }
-            eprintln!("[harbor::mpv_mac] renderer={name} init failed ({status})");
+            eprintln!("[havoc::mpv_mac] renderer={name} init failed ({status})");
             errors.push(format!("{name}: {status}"));
         }
         Err(format!("render init: {}", errors.join(", ")))

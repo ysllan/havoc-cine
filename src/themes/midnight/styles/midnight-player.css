@@ -10,7 +10,7 @@
    Colour choices follow the theme's grammar: pure black scrims that fade long and slowly, one
    accent (the palette the user picked in the account menu), and hairlines instead of borders. */
 
-html[data-theme-layout="midnight"] [data-harbor-player] {
+html[data-theme-layout="midnight"] [data-havoc-player] {
   --midnight-player-hairline: rgba(255, 255, 255, 0.08);
   --midnight-player-hairline-soft: rgba(255, 255, 255, 0.05);
 }
@@ -19,7 +19,7 @@ html[data-theme-layout="midnight"] [data-harbor-player] {
 /* Harbour's scrims are short and even. Midnight's run deeper and fade further, so the writing
    sits on black while the top of the frame stays clean. */
 html[data-theme-layout="midnight"]
-  [data-harbor-player]
+  [data-havoc-player]
   [class~="bg-gradient-to-t"][class~="from-black/70"] {
   background-image: linear-gradient(
     to top,
@@ -32,7 +32,7 @@ html[data-theme-layout="midnight"]
 }
 
 html[data-theme-layout="midnight"]
-  [data-harbor-player]
+  [data-havoc-player]
   [class~="bg-gradient-to-b"][class~="from-black/55"] {
   background-image: linear-gradient(
     to bottom,
@@ -47,11 +47,11 @@ html[data-theme-layout="midnight"]
 /* Only the two transport bands are reached: the top row (back, title, window buttons) and the
    bottom row (transport, menus, fullscreen). Popups keep their own controls. */
 html[data-theme-layout="midnight"]
-  [data-harbor-player]
+  [data-havoc-player]
   > div[class~="inset-x-0"][class~="top-0"]
   button,
 html[data-theme-layout="midnight"]
-  [data-harbor-player]
+  [data-havoc-player]
   > div[class~="inset-x-0"][class~="bottom-0"]
   button {
   color: #e9eff6;
@@ -62,11 +62,11 @@ html[data-theme-layout="midnight"]
 }
 
 html[data-theme-layout="midnight"]
-  [data-harbor-player]
+  [data-havoc-player]
   > div[class~="inset-x-0"][class~="top-0"]
   button:hover,
 html[data-theme-layout="midnight"]
-  [data-harbor-player]
+  [data-havoc-player]
   > div[class~="inset-x-0"][class~="bottom-0"]
   button:hover {
   color: #ffffff;
@@ -75,11 +75,11 @@ html[data-theme-layout="midnight"]
 /* Keyboard and remote focus is the theme's accent everywhere else, and the player is where a
    viewer navigates blind, so the ring has to be unmistakable. */
 html[data-theme-layout="midnight"]
-  [data-harbor-player]
+  [data-havoc-player]
   > div[class~="inset-x-0"][class~="top-0"]
   button:focus-visible,
 html[data-theme-layout="midnight"]
-  [data-harbor-player]
+  [data-havoc-player]
   > div[class~="inset-x-0"][class~="bottom-0"]
   button:focus-visible {
   outline: 2px solid color-mix(in srgb, var(--color-accent) 88%, transparent);
@@ -88,7 +88,7 @@ html[data-theme-layout="midnight"]
 
 /* Play / pause is the one control that carries the glass. A disc that only appears once the
    chrome wakes should read as the island's plate, not as a bare glyph. */
-html[data-theme-layout="midnight"] [data-harbor-player] [data-player-play-pause] {
+html[data-theme-layout="midnight"] [data-havoc-player] [data-player-play-pause] {
   background-color: rgba(255, 255, 255, 0.05);
   background-image: linear-gradient(
     180deg,
@@ -103,7 +103,7 @@ html[data-theme-layout="midnight"] [data-harbor-player] [data-player-play-pause]
   -webkit-backdrop-filter: blur(16px) saturate(1.35);
 }
 
-html[data-theme-layout="midnight"] [data-harbor-player] [data-player-play-pause]:hover {
+html[data-theme-layout="midnight"] [data-havoc-player] [data-player-play-pause]:hover {
   background-image: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.24) 0%,
@@ -117,7 +117,7 @@ html[data-theme-layout="midnight"] [data-harbor-player] [data-player-play-pause]
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  html[data-theme-layout="midnight"] [data-harbor-player] [data-player-play-pause] {
+  html[data-theme-layout="midnight"] [data-havoc-player] [data-player-play-pause] {
     background-image: none;
     background-color: rgba(10, 14, 19, 0.72);
   }
@@ -127,7 +127,7 @@ html[data-theme-layout="midnight"] [data-harbor-player] [data-player-play-pause]
 /* The fill stays exactly the colour the viewer chose in Settings; the theme only gives the rail
    and the buffered run the depth they were missing. */
 html[data-theme-layout="midnight"]
-  [data-harbor-player]
+  [data-havoc-player]
   [data-player-seekbar]
   > div[class~="bg-white/15"] {
   background-color: rgba(255, 255, 255, 0.1);
@@ -135,7 +135,7 @@ html[data-theme-layout="midnight"]
 }
 
 html[data-theme-layout="midnight"]
-  [data-harbor-player]
+  [data-havoc-player]
   [data-player-seekbar]
   > div[class~="bg-white/15"]
   > div[class~="bg-white"] {
@@ -144,7 +144,7 @@ html[data-theme-layout="midnight"]
 
 /* Chapter marks are the only place the accent earns a spot at rest. */
 html[data-theme-layout="midnight"]
-  [data-harbor-player]
+  [data-havoc-player]
   [data-player-seekbar]
   > span[class~="bg-white/90"] {
   background-color: color-mix(in srgb, var(--color-accent) 82%, transparent);
@@ -155,11 +155,11 @@ html[data-theme-layout="midnight"]
 /* The scrub preview is a popup like any other, so it wears the same plate. Harbour draws two
    of them: a time chip, and the trickplay card with its label underneath. */
 html[data-theme-layout="midnight"]
-  [data-harbor-player]
+  [data-havoc-player]
   [data-player-seekbar]
   div[class~="bg-black/90"],
 html[data-theme-layout="midnight"]
-  [data-harbor-player]
+  [data-havoc-player]
   [data-player-seekbar]
   span[class~="bg-black/85"] {
   background-color: rgba(7, 9, 12, 0.9);
@@ -171,7 +171,7 @@ html[data-theme-layout="midnight"]
 }
 
 html[data-theme-layout="midnight"]
-  [data-harbor-player]
+  [data-havoc-player]
   [data-player-seekbar]
   div[class~="bg-black/85"][class~="border-white/10"] {
   border-color: var(--midnight-player-hairline);
@@ -183,7 +183,7 @@ html[data-theme-layout="midnight"]
 /* The volume rail has no colour setting of its own, so it is the second place the palette
    shows: groove, hairline, and an accent fill that matches the theme that is active. */
 html[data-theme-layout="midnight"]
-  [data-harbor-player]
+  [data-havoc-player]
   > div[class~="inset-x-0"][class~="bottom-0"]
   div[class~="bg-white/[0.18]"] {
   background-color: rgba(255, 255, 255, 0.1);
@@ -191,7 +191,7 @@ html[data-theme-layout="midnight"]
 }
 
 html[data-theme-layout="midnight"]
-  [data-harbor-player]
+  [data-havoc-player]
   > div[class~="inset-x-0"][class~="bottom-0"]
   div[class~="bg-white/[0.18]"]
   > div[class~="rounded-full"]:first-child {
@@ -203,10 +203,10 @@ html[data-theme-layout="midnight"]
    rows, only the surface becomes the theme's glass. Every one of them is mounted with
    `animate-menu-pop`, either on the surface itself or on the wrapper above it. */
 html[data-theme-layout="midnight"]
-  [data-harbor-player]
+  [data-havoc-player]
   [class~="animate-menu-pop"][class~="bg-elevated"],
 html[data-theme-layout="midnight"]
-  [data-harbor-player]
+  [data-havoc-player]
   [class~="animate-menu-pop"]
   > div[class~="bg-elevated"] {
   border-radius: 1.05rem;
@@ -226,10 +226,10 @@ html[data-theme-layout="midnight"]
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   html[data-theme-layout="midnight"]
-    [data-harbor-player]
+    [data-havoc-player]
     [class~="animate-menu-pop"][class~="bg-elevated"],
   html[data-theme-layout="midnight"]
-    [data-harbor-player]
+    [data-havoc-player]
     [class~="animate-menu-pop"]
     > div[class~="bg-elevated"] {
     background-color: #0a0e13;
@@ -239,7 +239,7 @@ html[data-theme-layout="midnight"]
 /* A menu that scrolls gets a hairline under its header instead of the flat band Harbour draws,
    so the list keeps the same edge language as the account menu. */
 html[data-theme-layout="midnight"]
-  [data-harbor-player]
+  [data-havoc-player]
   [class~="animate-menu-pop"]
   [class~="sticky"][class~="top-0"] {
   border-block-end-color: var(--midnight-player-hairline-soft);
@@ -249,13 +249,13 @@ html[data-theme-layout="midnight"]
 /* Titles and time codes are the only text on the chrome, and both read better slightly tighter
    with the tabular figures the theme uses everywhere else. */
 html[data-theme-layout="midnight"]
-  [data-harbor-player]
+  [data-havoc-player]
   > div[class~="inset-x-0"][class~="top-0"]
   [class~="flex-col"] {
   letter-spacing: -0.01em;
 }
 
-html[data-theme-layout="midnight"] [data-harbor-player] [class~="tabular-nums"] {
+html[data-theme-layout="midnight"] [data-havoc-player] [class~="tabular-nums"] {
   font-feature-settings: "tnum" 1;
   letter-spacing: 0.01em;
 }

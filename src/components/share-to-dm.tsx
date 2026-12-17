@@ -155,7 +155,7 @@ export function ShareToDmHost() {
         aria-modal="true"
         aria-label={t("Send to a friend")}
         onClick={(e) => e.stopPropagation()}
-        className="harbor-together-surface animate-panel-in absolute end-4 top-1/2 flex max-h-[70vh] w-[min(360px,calc(100vw-2rem))] -translate-y-1/2 flex-col overflow-hidden rounded-xl shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)]"
+        className="havoc-together-surface animate-panel-in absolute end-4 top-1/2 flex max-h-[70vh] w-[min(360px,calc(100vw-2rem))] -translate-y-1/2 flex-col overflow-hidden rounded-xl shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)]"
       >
         <div className="flex items-center justify-between px-4 py-3">
           <span className="text-[14px] font-semibold tracking-tight text-ink">

@@ -1,4 +1,4 @@
-//! Experimental MPV music decks hosted outside of harbor.exe.
+//! Experimental MPV music decks hosted outside of havoc.exe.
 //! The Tauri command facade remains in the application until event transport and
 //! audio settings parity are validated. Shared libmpv stays in the installer.
 use libmpv2::{Mpv, Format};
@@ -192,7 +192,7 @@ fn new_player(label: &str) -> Result<Mpv, String> {
             init.set_property(key, value)?;
         }
         // Automated functional probes must never seize the user's audio output.
-        if std::env::var("HARBOR_MUSIC_TEST_NO_AUDIO").as_deref() == Ok("1") {
+        if std::env::var("HAVOC_MUSIC_TEST_NO_AUDIO").as_deref() == Ok("1") {
             init.set_property("ao", "null")?;
         }
         Ok(())
@@ -254,7 +254,7 @@ impl MusicMpvEngine {
             retire_player(deck)?;
         }
         let generation = self.decks[index].generation.load(Ordering::SeqCst);
-        let player = new_player(if index == 0 { "Harbor Music" } else { "Harbor Music B" })?;
+        let player = new_player(if index == 0 { "Havoc Cine Music" } else { "Havoc Cine Music B" })?;
         apply_audio(&player,&self.settings)?;
         apply_stream_headers(&player,headers)?;
         meter::request_logs(&player, false);
@@ -347,7 +347,7 @@ impl MusicMpvEngine {
         let connector=self.decks[0].connector_id.clone();
         if let (Some(source),Some(track))=(source,track) {
             retire_player(&mut self.decks[1])?;
-            let player=new_player("Harbor Music Broadcast")?;
+            let player=new_player("Havoc Cine Music Broadcast")?;
             let mut settings=self.settings.clone();
             settings.device=device.to_owned();
             settings.exclusive=false;

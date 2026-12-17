@@ -1,7 +1,7 @@
 import type { Meta } from "@/lib/cinemeta";
 import type { HomeRow } from "@/views/home/home-types";
 
-const DB_NAME = "harbor-bp-home";
+const DB_NAME = "havoc-bp-home";
 const STORE = "home";
 const VERSION = 1;
 const SLOT = "rows";

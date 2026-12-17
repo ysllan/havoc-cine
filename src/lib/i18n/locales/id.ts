@@ -395,15 +395,15 @@ const id: Record<string, string> = {
   ...liveWeb,
   ...seekSteps,
   "Refract sync": "Sinkronisasi Refract",
-  "Sync watched history and Harbor watchlist changes with Refract.":
+  "Sync watched history and Havoc Cine watchlist changes with Refract.":
     "Sinkronkan riwayat tontonan dan perubahan daftar tontonan HAVOC CINE dengan Refract.",
   "Refract personal API key": "Kunci API pribadi Refract",
   "Verifying...": "Memverifikasi…",
   "Connect Refract": "Hubungkan Refract",
-  "Refract key saved in Harbor's secret store":
+  "Refract key saved in Havoc Cine's secret store":
     "Kunci Refract tersimpan di penyimpanan rahasia HAVOC CINE",
   "Sync watched history and watchlist": "Sinkronkan riwayat dan daftar tontonan",
-  "Send watched history and watchlist changes from Harbor to Refract. Only the primary Harbor profile is synced.":
+  "Send watched history and watchlist changes from Havoc Cine to Refract. Only the primary Havoc Cine profile is synced.":
     "Kirim riwayat dan perubahan daftar tontonan dari HAVOC CINE ke Refract. Hanya profil utama HAVOC CINE yang disinkronkan.",
   "Retry pending watches": "Coba lagi tontonan yang tertunda",
   "Disconnect Refract": "Putuskan koneksi Refract",
@@ -417,9 +417,9 @@ const id: Record<string, string> = {
   "Automatic watch threshold": "Ambang pencatatan tontonan otomatis",
   "After {count} minutes": "Setelah {count} menit",
   "{count}% (default)": "{count}% (bawaan)",
-  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Harbor's own completion threshold is unchanged.":
+  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Havoc Cine's own completion threshold is unchanged.":
     "Catat film atau episode di Refract saat pemutaran mencapai waktu atau persentase pilihan. Melompat melewati ambang juga dihitung. Pencatatan awal menandai konten sebagai sudah ditonton, bukan sebagian ditonton. Ambang penyelesaian HAVOC CINE tidak berubah.",
-  "Harbor → Refract Plan to Watch": "HAVOC CINE → Refract: rencana tontonan",
+  "Havoc Cine → Refract Plan to Watch": "HAVOC CINE → Refract: rencana tontonan",
   "New watchlist additions and removals are sent automatically while sync is enabled. Requires library:write; reconnect with an updated key if needed. Existing Refract history and other library statuses are preserved.":
     "Penambahan dan penghapusan dalam daftar tontonan dikirim otomatis saat sinkronisasi aktif. Memerlukan library:write; hubungkan kembali dengan kunci terbaru jika perlu. Riwayat Refract dan status pustaka lainnya tetap tersimpan.",
   "{sent} sent · {pending} pending · {failed} unmatched":

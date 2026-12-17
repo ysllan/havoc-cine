@@ -195,8 +195,8 @@ export function MusicDock() {
       setSourceOpen(true);
       setLyricsMode(null);
     };
-    window.addEventListener("harbor:music-playback-source-required", recover);
-    return () => window.removeEventListener("harbor:music-playback-source-required", recover);
+    window.addEventListener("havoc:music-playback-source-required", recover);
+    return () => window.removeEventListener("havoc:music-playback-source-required", recover);
   }, []);
   const closeExpanded = useCallback(() => setExpanded(false), []);
   const nowExit = useModalExit(closeExpanded, expanded);
@@ -461,15 +461,15 @@ export function MusicDock() {
       const fallback = collapsed ? TAB_HEIGHT : DOCK_HEIGHT;
       const publish = (height: number) => {
         root.style.setProperty(
-          "--harbor-music-dock",
+          "--havoc-music-dock",
           `${autoHidden ? 0 : Math.max(0, Math.round(height))}px`,
         );
         // Minimised, the tab floats over the page instead of shortening it.
         root.style.setProperty(
-          "--harbor-dock-gap",
+          "--havoc-dock-gap",
           collapsed || autoHidden
-            ? "var(--harbor-viewport-bottom, 0px)"
-            : `calc(var(--harbor-music-dock, 0px) + var(--harbor-viewport-bottom, 0px))`,
+            ? "var(--havoc-viewport-bottom, 0px)"
+            : `calc(var(--havoc-music-dock, 0px) + var(--havoc-viewport-bottom, 0px))`,
         );
       };
       publish(fallback);
@@ -486,8 +486,8 @@ export function MusicDock() {
         return () => {
           observer.disconnect();
           delete root.dataset.musicDockActive;
-          root.style.removeProperty("--harbor-music-dock");
-          root.style.removeProperty("--harbor-dock-gap");
+          root.style.removeProperty("--havoc-music-dock");
+          root.style.removeProperty("--havoc-dock-gap");
         };
       }
     } else {
@@ -497,13 +497,13 @@ export function MusicDock() {
       setLyricsMode(null);
       setLyricsMenuOpen(false);
       delete root.dataset.musicDockActive;
-      root.style.removeProperty("--harbor-music-dock");
-      root.style.removeProperty("--harbor-dock-gap");
+      root.style.removeProperty("--havoc-music-dock");
+      root.style.removeProperty("--havoc-dock-gap");
     }
     return () => {
       delete root.dataset.musicDockActive;
-      root.style.removeProperty("--harbor-music-dock");
-      root.style.removeProperty("--harbor-dock-gap");
+      root.style.removeProperty("--havoc-music-dock");
+      root.style.removeProperty("--havoc-dock-gap");
     };
   }, [visible, collapsed, autoHidden]);
 
@@ -636,7 +636,7 @@ export function MusicDock() {
             insetInlineStart: inset,
             insetInlineEnd: 0,
             height: TAB_HEIGHT,
-            bottom: "var(--harbor-viewport-bottom, 0px)",
+            bottom: "var(--havoc-viewport-bottom, 0px)",
             ...(artworkColor
               ? { "--music-art-accent": artworkColor.color, "--music-art-ink": artworkColor.ink }
               : {}),
@@ -721,7 +721,7 @@ export function MusicDock() {
             insetInlineStart: inset,
             insetInlineEnd: 0,
             height: MUSIC_DOCK_REVEAL_ZONE_PX,
-            bottom: "var(--harbor-viewport-bottom, 0px)",
+            bottom: "var(--havoc-viewport-bottom, 0px)",
           }}
           onPointerEnter={showAutoHiddenDock}
           onPointerMove={showAutoHiddenDock}
@@ -766,7 +766,7 @@ export function MusicDock() {
             insetInlineStart: inset,
             insetInlineEnd: 0,
             height: DOCK_HEIGHT,
-            bottom: "var(--harbor-viewport-bottom, 0px)",
+            bottom: "var(--havoc-viewport-bottom, 0px)",
             ...(artworkColor
               ? { "--music-art-accent": artworkColor.color, "--music-art-ink": artworkColor.ink }
               : {}),

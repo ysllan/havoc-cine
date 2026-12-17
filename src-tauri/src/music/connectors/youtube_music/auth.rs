@@ -82,7 +82,7 @@ const RETRY_COOLDOWN: u64 = 60;
 static LAST_FAILED_AT: AtomicU64 = AtomicU64::new(0);
 
 /// The listener connected an account at least once. Without this marker a signed-in YouTube
-/// Music tab is just a tab, and Harbor keeps browsing anonymously.
+/// Music tab is just a tab, and Havoc Cine keeps browsing anonymously.
 fn marker(app: &tauri::AppHandle) -> Option<std::path::PathBuf> {
     app.path()
         .app_data_dir()

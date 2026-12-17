@@ -80,8 +80,8 @@ export function TitlePanel({
   const queued = useIsQueued(meta);
   const imdbId = detail?.imdbId ?? (meta.id.startsWith("tt") ? meta.id : null);
   const mediaType: "movie" | "show" = isSeries ? "show" : "movie";
-  const { scores, mdblist, harborImdb } = useModalRatings(imdbId, mediaType);
-  const imdbRating = harborImdb ?? scores?.imdbRating ?? null;
+  const { scores, mdblist, havocImdb } = useModalRatings(imdbId, mediaType);
+  const imdbRating = havocImdb ?? scores?.imdbRating ?? null;
   const primaryRating = anime ? rating : (imdbRating ?? rating);
   const ratingSource: "imdb" | "tmdb" = imdbRating ? "imdb" : "tmdb";
   const tmdbRating = !anime && detail?.rating ? detail.rating : null;

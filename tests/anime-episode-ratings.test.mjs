@@ -39,15 +39,15 @@ function fixture() {
   const timers = new Map();
   let evict;
   const provider = load(
-    "src/lib/providers/harbor-imdb.ts",
+    "src/lib/providers/havoc-imdb.ts",
     {
       "@/lib/cache": { lruSet },
       "@/lib/maintenance": {
         registerEvictable: (name, fn) => {
-          if (name === "harbor-imdb-episodes") evict = fn;
+          if (name === "havoc-imdb-episodes") evict = fn;
         },
       },
-      "@/lib/config/endpoints": { HARBOR_API_BASE: "https://fixture.invalid" },
+      "@/lib/config/endpoints": { HAVOC_API_BASE: "https://fixture.invalid" },
       "@/lib/safe-fetch": {
         safeFetch: (url) => {
           const request = { url, ...deferred() };
@@ -59,11 +59,11 @@ function fixture() {
     },
     { Date: { now: () => now } },
   );
-  const { useHarborEpisodeRatings } = load(
+  const { useHavocEpisodeRatings } = load(
     "src/views/detail/use-episode-imdb-ratings.ts",
     {
       react: React,
-      "@/lib/providers/harbor-imdb": provider,
+      "@/lib/providers/havoc-imdb": provider,
       "@/lib/providers/omdb": {},
       "@/lib/search": { searchCinemeta: async () => ({ series: [] }) },
       "@/lib/omdb-season-queue": {
@@ -82,7 +82,7 @@ function fixture() {
   );
   return {
     ...provider,
-    useHarborEpisodeRatings,
+    useHavocEpisodeRatings,
     requests,
     timers,
     evict: () => evict(true),
@@ -105,7 +105,7 @@ function fixture() {
 
 const { withEpisodeImdbRatings } = load("src/lib/providers/anime-episode-enrich.ts", {
   "@/lib/providers/anime-mapping": {},
-  "@/lib/providers/harbor-imdb": {},
+  "@/lib/providers/havoc-imdb": {},
   "@/lib/anime-fillers": {},
   "@/lib/providers/anime-tvdb-thumbs": {},
   "@/lib/cinemeta": {},
@@ -151,14 +151,14 @@ test("ratings reach a mounted episode view without any metadata or franchise upd
     const episodes = [episode()];
     let rows;
     function View() {
-      const ratings = f.useHarborEpisodeRatings("tt1");
+      const ratings = f.useHavocEpisodeRatings("tt1");
       rows = withEpisodeImdbRatings(episodes, ratings);
       return rows[0].rating ?? "waiting";
     }
     await React.act(() => root.render(React.createElement(View)));
     assert.equal(rows, episodes);
     assert.equal(f.requests.length, 1);
-    const duplicate = f.harborImdbEpisodes("tt1");
+    const duplicate = f.havocImdbEpisodes("tt1");
     assert.equal(f.requests.length, 1);
     await React.act(async () => {
       f.respond(0, { "2:1": 8.2 });
@@ -174,7 +174,7 @@ test("changing titles isolates late responses and unsubscribes the old cache", a
   await withRoot(async (root) => {
     const f = fixture();
     function View({ id }) {
-      return f.useHarborEpisodeRatings(id).get("2:1") ?? "waiting";
+      return f.useHavocEpisodeRatings(id).get("2:1") ?? "waiting";
     }
     await React.act(() => root.render(React.createElement(View, { id: "tt1" })));
     await React.act(() => root.render(React.createElement(View, { id: "tt2" })));
@@ -191,7 +191,7 @@ test("empty responses retry once after backoff, and title changes cancel retries
   await withRoot(async (root) => {
     const f = fixture();
     function View({ id }) {
-      return f.useHarborEpisodeRatings(id).get("2:1") ?? "waiting";
+      return f.useHavocEpisodeRatings(id).get("2:1") ?? "waiting";
     }
     await React.act(() => root.render(React.createElement(View, { id: "tt1" })));
     await React.act(async () => f.respond(0, {}));
@@ -212,7 +212,7 @@ test("a successful retry updates badges without leaving the view", async () => {
   await withRoot(async (root) => {
     const f = fixture();
     function View() {
-      return f.useHarborEpisodeRatings("tt1").get("2:1") ?? "waiting";
+      return f.useHavocEpisodeRatings("tt1").get("2:1") ?? "waiting";
     }
     await React.act(() => root.render(React.createElement(View)));
     await React.act(async () => f.respond(0, {}));
@@ -285,14 +285,14 @@ test("franchise rows never receive the anchor series' ratings", () => {
 test("subscribers are notified after publication and stop receiving updates after unsubscribe", async () => {
   const f = fixture();
   const seen = [];
-  const unsubscribe = f.subscribeHarborImdbEpisodes("tt1", () => {
-    seen.push(f.harborImdbEpisodesCached("tt1")?.get("2:1"));
+  const unsubscribe = f.subscribeHavocImdbEpisodes("tt1", () => {
+    seen.push(f.havocImdbEpisodesCached("tt1")?.get("2:1"));
   });
-  const work = f.harborImdbEpisodes("tt1");
+  const work = f.havocImdbEpisodes("tt1");
   f.respond(0, { "2:1": 8.2, "2:2": 11 });
   await work;
   assert.deepEqual(seen, [8.2]);
-  assert.equal(f.harborImdbEpisodesCached("tt1").has("2:2"), false);
+  assert.equal(f.havocImdbEpisodesCached("tt1").has("2:2"), false);
   unsubscribe();
   f.evict();
   assert.deepEqual(seen, [8.2]);

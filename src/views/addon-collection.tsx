@@ -67,7 +67,7 @@ export function AddonCollectionView({ meta }: { meta: Meta }) {
 
     (async () => {
       const base = meta.addonOrigin?.base;
-      console.log("[harbor:collection] open", {
+      console.log("[havoc:collection] open", {
         id: meta.id,
         type: meta.type,
         base,
@@ -78,11 +78,11 @@ export function AddonCollectionView({ meta }: { meta: Meta }) {
       let full: Meta | null = null;
       if (found.length === 0 && base) {
         full = await fetchAddonMeta(base, meta.type, meta.id).catch((e) => {
-          console.log("[harbor:collection] meta fetch threw", e);
+          console.log("[havoc:collection] meta fetch threw", e);
           return null;
         });
         if (cancelled) return;
-        console.log("[harbor:collection] fetched full meta", {
+        console.log("[havoc:collection] fetched full meta", {
           ok: !!full,
           type: full?.type,
           videoCount: full?.videos?.length ?? 0,
@@ -94,24 +94,24 @@ export function AddonCollectionView({ meta }: { meta: Meta }) {
         if (full?.description) setHeroDesc(full.description);
         found = dedupe(fromVideos(full), meta.id);
         console.log(
-          "[harbor:collection] members mapped from videos:",
+          "[havoc:collection] members mapped from videos:",
           found.length,
           found.slice(0, 4),
         );
         if (found.length === 0) {
           const catalog = await fetchAddonCatalogPage(base, meta.type, meta.id, 0).catch((e) => {
-            console.log("[harbor:collection] catalog fetch threw", e);
+            console.log("[havoc:collection] catalog fetch threw", e);
             return [];
           });
           if (cancelled) return;
-          console.log("[harbor:collection] catalog fallback:", catalog.length, catalog.slice(0, 4));
+          console.log("[havoc:collection] catalog fallback:", catalog.length, catalog.slice(0, 4));
           found = dedupe(catalog, meta.id);
         }
       }
       if (cancelled) return;
       if (found.length === 0) {
         console.log(
-          "[harbor:collection] NO MEMBERS -> falling back to normal detail. Raw full meta:",
+          "[havoc:collection] NO MEMBERS -> falling back to normal detail. Raw full meta:",
           full ? JSON.stringify(full).slice(0, 4000) : "null",
         );
         setNavStack((s) => {
@@ -121,11 +121,11 @@ export function AddonCollectionView({ meta }: { meta: Meta }) {
         });
         return;
       }
-      console.log("[harbor:collection] SUCCESS", found.length, "members");
+      console.log("[havoc:collection] SUCCESS", found.length, "members");
       setMembers(found);
       setLoading(false);
     })().catch((e) => {
-      console.log("[harbor:collection] fatal", e);
+      console.log("[havoc:collection] fatal", e);
       if (!cancelled) setLoading(false);
     });
     return () => {
@@ -145,7 +145,7 @@ export function AddonCollectionView({ meta }: { meta: Meta }) {
       {(heroBg || meta.poster) && (
         <div
           aria-hidden
-          className="harbor-bleed-stremio pointer-events-none absolute inset-x-0 top-0 -z-10 h-[82vh] min-h-[600px] overflow-hidden"
+          className="havoc-bleed-stremio pointer-events-none absolute inset-x-0 top-0 -z-10 h-[82vh] min-h-[600px] overflow-hidden"
         >
           {heroBg ? (
             <img src={heroBg} alt="" className="h-full w-full scale-105 object-cover" />

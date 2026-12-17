@@ -26,7 +26,7 @@ import { BundleListingPreview } from "./bundle-upload/bundle-listing-preview";
 import type { BundleKind } from "./bundle-upload/icon-keys";
 
 const STEPS = ["Icons", "Cover", "Details"];
-const AUTHOR_KEY = "harbor.bundle-author";
+const AUTHOR_KEY = "havoc.bundle-author";
 
 export function BundleUploadFlow({
   initialKind = "badge",
@@ -209,7 +209,7 @@ export function BundleUploadFlow({
             <div className="grid min-h-0 flex-1 gap-10 lg:grid-cols-[1fr_300px]">
               <div
                 key={step}
-                className="harbor-step min-h-0 overflow-y-auto pe-1 [scrollbar-width:thin]"
+                className="havoc-step min-h-0 overflow-y-auto pe-1 [scrollbar-width:thin]"
               >
                 {step === 0 && (
                   <IconAssignStep
@@ -363,7 +363,7 @@ function SuccessView({
   const t = useT();
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-5 px-10 text-center">
-      <span className="harbor-step flex h-16 w-16 items-center justify-center rounded-full bg-accent-soft text-accent">
+      <span className="havoc-step flex h-16 w-16 items-center justify-center rounded-full bg-accent-soft text-accent">
         <Check size={32} strokeWidth={2.5} />
       </span>
       <div className="flex flex-col gap-1.5">

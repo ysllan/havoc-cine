@@ -164,7 +164,7 @@ function HomePreview({ mode }: { mode: Settings["homeMode"] }) {
   return (
     <Screen>
       <span className="absolute inset-0 flex flex-col gap-[6px] p-[5%]">
-        {mode === "harbor" ? (
+        {mode === "havoc" ? (
           <>
             <span
               className="w-full flex-1 rounded-[4px]"

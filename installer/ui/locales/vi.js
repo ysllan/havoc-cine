@@ -3,8 +3,8 @@ export const VI = {
   "Choose your language": "Chọn ngôn ngữ của bạn",
   "Terms of service": "Điều khoản dịch vụ",
   "What gets installed": "Những gì được cài đặt",
-  "Installing Harbor": "Cài đặt bến cảng",
-  "Harbor is ready": "Bến cảng đã sẵn sàng",
+  "Installing Havoc Cine": "Cài đặt bến cảng",
+  "Havoc Cine is ready": "Bến cảng đã sẵn sàng",
   Back: "Quay lại",
   Continue: "Tiếp tục",
   Install: "cài đặt",
@@ -13,12 +13,12 @@ export const VI = {
   Downgrade: "Hạ cấp",
   Cancel: "Hủy bỏ",
   Close: "Đóng",
-  "Launch Harbor": "Cảng phóng",
+  "Launch Havoc Cine": "Cảng phóng",
   "MIT License": "Giấy phép MIT",
   "Free and open source": "Nguồn mở và miễn phí",
-  "Harbor contributors": "Những người đóng góp cho bến cảng",
-  "The licence file ships alongside Harbor in the install folder.":
-    "Tệp giấy phép được gửi cùng với Harbor trong thư mục cài đặt.",
+  "Havoc Cine contributors": "Những người đóng góp cho bến cảng",
+  "The licence file ships alongside Havoc Cine in the install folder.":
+    "Tệp giấy phép được gửi cùng với Havoc Cine trong thư mục cài đặt.",
   Download: "Tải xuống",
   "Saved to Downloads": "Đã lưu vào mục tải xuống",
   "{size} on disk": "{size} trên đĩa",
@@ -29,7 +29,7 @@ export const VI = {
   Repair: "sửa chữa",
   "Only broken files are replaced": "Chỉ những tập tin bị hỏng mới được thay thế",
   "Your data is left alone": "Dữ liệu của bạn được để yên",
-  "Repairing Harbor": "Sửa chữa bến cảng",
+  "Repairing Havoc Cine": "Sửa chữa bến cảng",
   "Install failed: {error}": "Cài đặt không thành công: {error}",
   "Repair failed: {error}": "Sửa chữa không thành công: {error}",
   Preparing: "chuẩn bị",
@@ -42,7 +42,7 @@ export const VI = {
   "Checking shortcuts": "Kiểm tra phím tắt",
   "Checking the uninstall entry": "Kiểm tra mục gỡ cài đặt",
   Finished: "Đã hoàn thành",
-  "Harbor is repaired": "Bến cảng được sửa chữa",
+  "Havoc Cine is repaired": "Bến cảng được sửa chữa",
   "Checked {total} files and restored {count}.":
     "Đã kiểm tra các tệp {total} và khôi phục {count}.",
   "Checked {total} files. Nothing needed repair.":
@@ -50,14 +50,14 @@ export const VI = {
   "The Start Menu shortcut was put back.": "Phím tắt Start Menu đã được đặt trở lại.",
   "The uninstall entry was rewritten.": "Mục gỡ cài đặt đã được viết lại.",
   "Your library and settings were not touched.": "Thư viện và cài đặt của bạn chưa được chạm vào.",
-  "Uninstall Harbor": "Gỡ cài đặt Harbor",
-  "Harbor has been removed": "Bến cảng đã bị dỡ bỏ",
-  "Uninstalling Harbor": "Gỡ cài đặt Harbor",
-  "This removes the Harbor app from this computer. Nothing else is touched.":
-    "Thao tác này sẽ xóa ứng dụng Harbor khỏi máy tính này. Không có gì khác được chạm vào.",
+  "Uninstall Havoc Cine": "Gỡ cài đặt Havoc Cine",
+  "Havoc Cine has been removed": "Bến cảng đã bị dỡ bỏ",
+  "Uninstalling Havoc Cine": "Gỡ cài đặt Havoc Cine",
+  "This removes the Havoc Cine app from this computer. Nothing else is touched.":
+    "Thao tác này sẽ xóa ứng dụng Havoc Cine khỏi máy tính này. Không có gì khác được chạm vào.",
   "What gets removed": "Những gì được loại bỏ",
   "What stays": "Những gì ở lại",
-  "Harbor {version} and its player files": "Harbor {version} và các tệp trình phát của nó",
+  "Havoc Cine {version} and its player files": "Havoc Cine {version} và các tệp trình phát của nó",
   "{size} in {path}": "{size} trong {path}",
   "Start Menu and desktop shortcuts": "Menu Bắt đầu và các phím tắt trên màn hình",
   "Your library, watch history and continue watching":
@@ -66,17 +66,17 @@ export const VI = {
   "Downloaded manga and subtitle caches": "Bộ đệm manga và phụ đề đã tải xuống",
   "Remove my data too": "Xóa cả dữ liệu của tôi",
   "Remove my data too ({size})": "Xóa cả dữ liệu của tôi ({size})",
-  "If Harbor was not for you": "Nếu Cảng không dành cho bạn",
-  "Keep Harbor": "Giữ bến cảng",
+  "If Havoc Cine was not for you": "Nếu Cảng không dành cho bạn",
+  "Keep Havoc Cine": "Giữ bến cảng",
   Uninstall: "Gỡ cài đặt",
   "This takes a moment.": "Việc này mất một lúc.",
   "Your data was removed as well.": "Dữ liệu của bạn cũng đã bị xóa.",
   "Thanks for giving it a run.": "Cảm ơn bạn đã cho nó chạy.",
   "Your library and settings are still on this computer, so reinstalling picks up exactly where you left off.":
     "Thư viện và cài đặt của bạn vẫn còn trên máy tính này, vì vậy việc cài đặt lại sẽ tiếp tục chính xác ở nơi bạn đã dừng lại.",
-  "Download Harbor again": "Tải xuống lại Harbor",
-  "Harbor could not be removed": "Không thể gỡ bỏ bến cảng",
-  "Close Harbor if it is running, then try again.": "Đóng Harbor nếu nó đang chạy rồi thử lại.",
+  "Download Havoc Cine again": "Tải xuống lại Havoc Cine",
+  "Havoc Cine could not be removed": "Không thể gỡ bỏ bến cảng",
+  "Close Havoc Cine if it is running, then try again.": "Đóng Havoc Cine nếu nó đang chạy rồi thử lại.",
   "The original. Addons, catalogs, its own player.":
     "Bản gốc. Addons, danh mục, trình phát riêng của nó.",
   "Stremio with community themes and plugins.": "Stremio với các chủ đề và plugin cộng đồng.",
@@ -87,14 +87,14 @@ export const VI = {
   Maximize: "Tối đa hóa",
   "Close installer": "Đóng trình cài đặt",
   "Change the install location": "Thay đổi vị trí cài đặt",
-  "Choose where Harbor is installed": "Chọn nơi cài đặt Harbor",
-  "Harbor is a media client that runs on your own computer. This installer sets it up for your account only, and needs no administrator rights.":
-    "Harbor là một ứng dụng đa phương tiện chạy trên máy tính của bạn. Trình cài đặt này chỉ thiết lập cho tài khoản của bạn và không cần quyền quản trị viên.",
+  "Choose where Havoc Cine is installed": "Chọn nơi cài đặt Havoc Cine",
+  "Havoc Cine is a media client that runs on your own computer. This installer sets it up for your account only, and needs no administrator rights.":
+    "Havoc Cine là một ứng dụng đa phương tiện chạy trên máy tính của bạn. Trình cài đặt này chỉ thiết lập cho tài khoản của bạn và không cần quyền quản trị viên.",
   "What happens next": "Điều gì xảy ra tiếp theo",
-  "Pick the language Harbor opens in": "Chọn ngôn ngữ Harbor mở ra",
+  "Pick the language Havoc Cine opens in": "Chọn ngôn ngữ Havoc Cine mở ra",
   "Read the terms and accept them": "Đọc các điều khoản và chấp nhận chúng",
   "Review every component before it lands": "Xem lại mọi thành phần trước khi nó hạ cánh",
-  "Install, then launch Harbor": "Cài đặt, sau đó khởi chạy Harbor",
+  "Install, then launch Havoc Cine": "Cài đặt, sau đó khởi chạy Havoc Cine",
   Website: "Trang web",
   Source: "Nguồn",
   Bugs: "Lỗi",
@@ -107,49 +107,49 @@ export const VI = {
   "No {channel} releases listed yet.": "Chưa có bản phát hành {channel} nào được liệt kê.",
   beta: "phiên bản beta",
   stable: "ổn định",
-  "Harbor will open in {name}.": "Bến cảng sẽ mở ở {name}.",
-  "Last updated 12 August 2026. These terms cover the Harbor application and the installer you are running now. They are short on purpose. Read them before you continue.":
-    "Cập nhật lần cuối vào ngày 12 tháng 8 năm 2026. Các điều khoản này bao gồm ứng dụng Harbor và trình cài đặt mà bạn hiện đang chạy. Họ cố tình ngắn gọn. Đọc chúng trước khi bạn tiếp tục.",
-  "Harbor is a media client": "Harbor là một khách hàng truyền thông",
-  "Harbor is a media client that runs on your own computer. It plays video, remembers what you have watched, and organizes the libraries you point it at.":
-    "Harbor là một ứng dụng đa phương tiện chạy trên máy tính của bạn. Nó phát video, ghi nhớ những gì bạn đã xem và sắp xếp các thư viện mà bạn trỏ đến.",
-  "Harbor is not a streaming service, not a subscription, and not a catalog. Freshly installed and left alone, it has nothing to play.":
-    "Harbor không phải là dịch vụ phát trực tuyến, không phải dịch vụ đăng ký và không phải là danh mục. Mới cài xong để nguyên, chả có gì để chơi.",
+  "Havoc Cine will open in {name}.": "Bến cảng sẽ mở ở {name}.",
+  "Last updated 12 August 2026. These terms cover the Havoc Cine application and the installer you are running now. They are short on purpose. Read them before you continue.":
+    "Cập nhật lần cuối vào ngày 12 tháng 8 năm 2026. Các điều khoản này bao gồm ứng dụng Havoc Cine và trình cài đặt mà bạn hiện đang chạy. Họ cố tình ngắn gọn. Đọc chúng trước khi bạn tiếp tục.",
+  "Havoc Cine is a media client": "Havoc Cine là một khách hàng truyền thông",
+  "Havoc Cine is a media client that runs on your own computer. It plays video, remembers what you have watched, and organizes the libraries you point it at.":
+    "Havoc Cine là một ứng dụng đa phương tiện chạy trên máy tính của bạn. Nó phát video, ghi nhớ những gì bạn đã xem và sắp xếp các thư viện mà bạn trỏ đến.",
+  "Havoc Cine is not a streaming service, not a subscription, and not a catalog. Freshly installed and left alone, it has nothing to play.":
+    "Havoc Cine không phải là dịch vụ phát trực tuyến, không phải dịch vụ đăng ký và không phải là danh mục. Mới cài xong để nguyên, chả có gì để chơi.",
   "You supply the sources": "Bạn cung cấp nguồn",
-  "Every catalog, stream, subtitle and piece of artwork that Harbor shows you arrives from an addon. You choose which addons to install and you supply the address of each one. Harbor ships with none of its own.":
-    "Mọi danh mục, luồng, phụ đề và tác phẩm nghệ thuật mà Harbor cho bạn xem đều đến từ một tiện ích bổ sung. Bạn chọn những tiện ích bổ sung để cài đặt và bạn cung cấp địa chỉ của từng tiện ích bổ sung. Bến cảng không có con tàu nào của riêng mình.",
-  "Harbor does not curate, rank, endorse or verify addons, and it has no relationship with the people who write them. An addon you install can answer any request Harbor makes on your behalf, so install only the ones you trust.":
-    "Harbor không quản lý, xếp hạng, xác nhận hoặc xác minh các tiện ích bổ sung và không có mối quan hệ nào với những người viết chúng. Tiện ích bổ sung bạn cài đặt có thể trả lời bất kỳ yêu cầu nào mà Harbor thay mặt bạn đưa ra, vì vậy chỉ cài đặt những tiện ích bạn tin cậy.",
+  "Every catalog, stream, subtitle and piece of artwork that Havoc Cine shows you arrives from an addon. You choose which addons to install and you supply the address of each one. Havoc Cine ships with none of its own.":
+    "Mọi danh mục, luồng, phụ đề và tác phẩm nghệ thuật mà Havoc Cine cho bạn xem đều đến từ một tiện ích bổ sung. Bạn chọn những tiện ích bổ sung để cài đặt và bạn cung cấp địa chỉ của từng tiện ích bổ sung. Bến cảng không có con tàu nào của riêng mình.",
+  "Havoc Cine does not curate, rank, endorse or verify addons, and it has no relationship with the people who write them. An addon you install can answer any request Havoc Cine makes on your behalf, so install only the ones you trust.":
+    "Havoc Cine không quản lý, xếp hạng, xác nhận hoặc xác minh các tiện ích bổ sung và không có mối quan hệ nào với những người viết chúng. Tiện ích bổ sung bạn cài đặt có thể trả lời bất kỳ yêu cầu nào mà Havoc Cine thay mặt bạn đưa ra, vì vậy chỉ cài đặt những tiện ích bạn tin cậy.",
   "No content is hosted or provided": "Không có nội dung nào được lưu trữ hoặc cung cấp",
-  "Harbor hosts no media, stores no media and indexes no media. Harbor operates no source, no tracker, no index and no debrid service. Nothing you watch is served by us.":
-    "Harbor không lưu trữ phương tiện, không lưu trữ phương tiện và lập chỉ mục không có phương tiện. Harbor hoạt động không có nguồn, không có trình theo dõi, không có chỉ mục và không có dịch vụ thu thập thông tin. Không có gì bạn xem được phục vụ bởi chúng tôi.",
+  "Havoc Cine hosts no media, stores no media and indexes no media. Havoc Cine operates no source, no tracker, no index and no debrid service. Nothing you watch is served by us.":
+    "Havoc Cine không lưu trữ phương tiện, không lưu trữ phương tiện và lập chỉ mục không có phương tiện. Havoc Cine hoạt động không có nguồn, không có trình theo dõi, không có chỉ mục và không có dịch vụ thu thập thông tin. Không có gì bạn xem được phục vụ bởi chúng tôi.",
   "When you press play, the request goes to a service you chose and configured, and the response comes back from that service. What it makes available, and whether you are entitled to reach it, is a matter between you and them.":
     "Khi bạn nhấn play, yêu cầu sẽ chuyển đến dịch vụ bạn đã chọn và định cấu hình và phản hồi sẽ quay lại từ dịch vụ đó. Những gì nó cung cấp và liệu bạn có quyền tiếp cận nó hay không là vấn đề giữa bạn và họ.",
   "Your responsibility": "Trách nhiệm của bạn",
-  "You are responsible for the addons you install, the accounts you connect, and the material you reach through them. You agree to use Harbor only in ways that are lawful where you live, and to respect the rights of the people who made the work you are watching. If you cannot tell whether a source is legitimate, do not use it.":
-    "Bạn chịu trách nhiệm về các tiện ích bổ sung mà bạn cài đặt, các tài khoản bạn kết nối và tài liệu bạn tiếp cận thông qua chúng. Bạn đồng ý chỉ sử dụng Harbor theo những cách hợp pháp ở nơi bạn sống và tôn trọng quyền của những người thực hiện tác phẩm mà bạn đang xem. Nếu bạn không thể biết liệu một nguồn có hợp pháp hay không thì đừng sử dụng nó.",
+  "You are responsible for the addons you install, the accounts you connect, and the material you reach through them. You agree to use Havoc Cine only in ways that are lawful where you live, and to respect the rights of the people who made the work you are watching. If you cannot tell whether a source is legitimate, do not use it.":
+    "Bạn chịu trách nhiệm về các tiện ích bổ sung mà bạn cài đặt, các tài khoản bạn kết nối và tài liệu bạn tiếp cận thông qua chúng. Bạn đồng ý chỉ sử dụng Havoc Cine theo những cách hợp pháp ở nơi bạn sống và tôn trọng quyền của những người thực hiện tác phẩm mà bạn đang xem. Nếu bạn không thể biết liệu một nguồn có hợp pháp hay không thì đừng sử dụng nó.",
   "Your data": "Dữ liệu của bạn",
-  "Your settings, your library and your playback history stay on this computer. If you create a Harbor account and turn on sync, the data you choose to sync is also held on Harbor servers so that your devices can share it. Credentials for the services you connect are kept on your machine and are never sent to us.":
-    "Cài đặt, thư viện và lịch sử phát lại của bạn vẫn còn trên máy tính này. Nếu bạn tạo tài khoản Harbor và bật đồng bộ hóa, dữ liệu bạn chọn đồng bộ hóa cũng được lưu giữ trên máy chủ Harbor để thiết bị của bạn có thể chia sẻ dữ liệu đó. Thông tin xác thực cho các dịch vụ bạn kết nối sẽ được lưu trên máy của bạn và không bao giờ được gửi cho chúng tôi.",
+  "Your settings, your library and your playback history stay on this computer. If you create a Havoc Cine account and turn on sync, the data you choose to sync is also held on Havoc Cine servers so that your devices can share it. Credentials for the services you connect are kept on your machine and are never sent to us.":
+    "Cài đặt, thư viện và lịch sử phát lại của bạn vẫn còn trên máy tính này. Nếu bạn tạo tài khoản Havoc Cine và bật đồng bộ hóa, dữ liệu bạn chọn đồng bộ hóa cũng được lưu giữ trên máy chủ Havoc Cine để thiết bị của bạn có thể chia sẻ dữ liệu đó. Thông tin xác thực cho các dịch vụ bạn kết nối sẽ được lưu trên máy của bạn và không bao giờ được gửi cho chúng tôi.",
   Updates: "Cập nhật",
-  "Harbor checks for updates and can install them for you. A later release may carry revised terms, and the current text always travels with the application. If you keep using Harbor after an update, you accept the terms that came with it.":
-    "Harbor kiểm tra các bản cập nhật và có thể cài đặt chúng cho bạn. Bản phát hành sau này có thể chứa các điều khoản đã sửa đổi và văn bản hiện tại luôn đi kèm với ứng dụng. Nếu bạn tiếp tục sử dụng Harbor sau khi cập nhật, bạn chấp nhận các điều khoản đi kèm với nó.",
+  "Havoc Cine checks for updates and can install them for you. A later release may carry revised terms, and the current text always travels with the application. If you keep using Havoc Cine after an update, you accept the terms that came with it.":
+    "Havoc Cine kiểm tra các bản cập nhật và có thể cài đặt chúng cho bạn. Bản phát hành sau này có thể chứa các điều khoản đã sửa đổi và văn bản hiện tại luôn đi kèm với ứng dụng. Nếu bạn tiếp tục sử dụng Havoc Cine sau khi cập nhật, bạn chấp nhận các điều khoản đi kèm với nó.",
   "No warranty": "Không có bảo hành",
-  "Harbor is provided as is and as available, without warranty of any kind, whether express or implied, including the implied warranties of merchantability, fitness for a particular purpose, and noninfringement. We do not warrant that playback will be uninterrupted, that any addon will keep working, or that the software is free of defects.":
+  "Havoc Cine is provided as is and as available, without warranty of any kind, whether express or implied, including the implied warranties of merchantability, fitness for a particular purpose, and noninfringement. We do not warrant that playback will be uninterrupted, that any addon will keep working, or that the software is free of defects.":
     "Cảng được cung cấp nguyên trạng và sẵn có, không có bảo hành dưới bất kỳ hình thức nào, dù rõ ràng hay ngụ ý, bao gồm các bảo đảm ngụ ý về khả năng bán được, sự phù hợp cho một mục đích cụ thể và không vi phạm. Chúng tôi không đảm bảo rằng quá trình phát lại sẽ không bị gián đoạn, bất kỳ tiện ích bổ sung nào sẽ tiếp tục hoạt động hoặc phần mềm không có lỗi.",
   "Limitation of liability": "Giới hạn trách nhiệm pháp lý",
-  "To the fullest extent permitted by law, the Harbor authors and contributors are not liable for any claim, damage, loss of data, lost profit, or other liability arising out of the software or the use of it, whether in an action of contract, tort or otherwise. Where a limitation of this kind is not permitted, our liability is limited to the smallest amount the law allows.":
-    "Trong phạm vi tối đa được pháp luật cho phép, các tác giả và người đóng góp của Harbor không chịu trách nhiệm về bất kỳ khiếu nại, thiệt hại, mất dữ liệu, mất lợi nhuận hoặc trách nhiệm pháp lý nào khác phát sinh từ phần mềm hoặc việc sử dụng phần mềm, cho dù là một hành động theo hợp đồng, ngoài hợp đồng hay cách khác. Trong trường hợp không cho phép loại giới hạn này, trách nhiệm pháp lý của chúng tôi được giới hạn ở mức nhỏ nhất mà luật pháp cho phép.",
+  "To the fullest extent permitted by law, the Havoc Cine authors and contributors are not liable for any claim, damage, loss of data, lost profit, or other liability arising out of the software or the use of it, whether in an action of contract, tort or otherwise. Where a limitation of this kind is not permitted, our liability is limited to the smallest amount the law allows.":
+    "Trong phạm vi tối đa được pháp luật cho phép, các tác giả và người đóng góp của Havoc Cine không chịu trách nhiệm về bất kỳ khiếu nại, thiệt hại, mất dữ liệu, mất lợi nhuận hoặc trách nhiệm pháp lý nào khác phát sinh từ phần mềm hoặc việc sử dụng phần mềm, cho dù là một hành động theo hợp đồng, ngoài hợp đồng hay cách khác. Trong trường hợp không cho phép loại giới hạn này, trách nhiệm pháp lý của chúng tôi được giới hạn ở mức nhỏ nhất mà luật pháp cho phép.",
   License: "Giấy phép",
-  "Harbor is open source. The license file that ships with the application governs the source code itself, and nothing written here reduces the rights that license grants you.":
+  "Havoc Cine is open source. The license file that ships with the application governs the source code itself, and nothing written here reduces the rights that license grants you.":
     "Cảng là nguồn mở. Tệp giấy phép đi kèm với ứng dụng sẽ tự quản lý mã nguồn và không có nội dung nào được viết ở đây làm giảm các quyền mà giấy phép cấp cho bạn.",
   "Accepting these terms": "Chấp nhận các điều khoản này",
   "Ticking the box below records that you have read these terms and that you accept them. If you do not accept them, close this installer and nothing will be written to your computer.":
     "Đánh dấu vào ô bên dưới để ghi lại rằng bạn đã đọc các điều khoản này và bạn chấp nhận chúng. Nếu bạn không chấp nhận chúng, hãy đóng trình cài đặt này và sẽ không có gì được ghi vào máy tính của bạn.",
-  "I accept the Harbor Terms of Service": "Tôi chấp nhận Điều khoản dịch vụ của Harbor",
+  "I accept the Havoc Cine Terms of Service": "Tôi chấp nhận Điều khoản dịch vụ của Havoc Cine",
   "Continue to choose what gets installed.": "Tiếp tục chọn những gì sẽ được cài đặt.",
   "Accept the terms to continue.": "Chấp nhận các điều khoản để tiếp tục.",
-  Harbor: "Bến cảng",
+  Havoc Cine: "Bến cảng",
   "Player, library, torrent engine": "Trình phát, thư viện, công cụ torrent",
   "mpv playback engine": "công cụ phát lại mpv",
   "Hardware decoding, HDR, subtitles": "Giải mã phần cứng, HDR, phụ đề",
@@ -170,8 +170,8 @@ export const VI = {
   "Free space unknown": "Dung lượng trống không xác định",
   "Your own sources": "Nguồn của riêng bạn",
   "Bring the addons you already trust": "Mang theo các tiện ích bổ sung mà bạn đã tin tưởng",
-  "Harbor never decides where your streams come from.":
-    "Harbor không bao giờ quyết định luồng của bạn đến từ đâu.",
+  "Havoc Cine never decides where your streams come from.":
+    "Havoc Cine không bao giờ quyết định luồng của bạn đến từ đâu.",
   Playback: "Phát lại",
   "Real mpv, not a browser video tag": "Mpv thực, không phải thẻ video trình duyệt",
   "Hardware decoding, HDR, and subtitles that hold their timing.":
@@ -196,25 +196,25 @@ export const VI = {
   "Copying application files": "Sao chép tập tin ứng dụng",
   "Registering file associations": "Đăng ký liên kết tập tin",
   "Writing configuration": "Viết cấu hình",
-  "Harbor is installed": "Bến cảng được cài đặt",
-  "Launch Harbor now": "Ra mắt Harbor ngay bây giờ",
+  "Havoc Cine is installed": "Bến cảng được cài đặt",
+  "Launch Havoc Cine now": "Ra mắt Havoc Cine ngay bây giờ",
   "Create a desktop shortcut": "Tạo lối tắt trên màn hình",
-  "Harbor will open when this window closes.": "Cảng sẽ mở khi cửa sổ này đóng lại.",
-  "Harbor will not open now.": "Cảng sẽ không mở bây giờ.",
+  "Havoc Cine will open when this window closes.": "Cảng sẽ mở khi cửa sổ này đóng lại.",
+  "Havoc Cine will not open now.": "Cảng sẽ không mở bây giờ.",
   "Version {version}, {size}": "Phiên bản {version}, {size}",
   "Installed to {path}": "Đã cài đặt vào {path}",
 };
 
 Object.assign(VI, {
   "Clean install": "Cài đặt sạch",
-  "Permanently removes Harbor settings, accounts, library, add-ons and cached data before reinstalling. Starts fresh with first-run setup.":
-    "Xóa vĩnh viễn cài đặt Harbor, tài khoản, thư viện, tiện ích bổ sung và dữ liệu được lưu trong bộ nhớ đệm trước khi cài đặt lại. Bắt đầu mới với thiết lập lần chạy đầu tiên.",
-  "Erase old Harbor data?": "Xóa dữ liệu Harbor cũ?",
-  "Clean install permanently deletes your local Harbor settings, sign-ins, library, add-ons, cached data and saves stored in Harbor's data folders. This cannot be undone. Harbor will start with first-run setup after installation.":
-    "Cài đặt sạch sẽ xóa vĩnh viễn cài đặt Harbor, thông tin đăng nhập, thư viện, tiện ích bổ sung, dữ liệu được lưu trong bộ nhớ đệm và các bản lưu được lưu trữ trong thư mục dữ liệu của Harbor. Điều này không thể hoàn tác được. Harbor sẽ bắt đầu với quá trình thiết lập lần chạy đầu tiên sau khi cài đặt.",
+  "Permanently removes Havoc Cine settings, accounts, library, add-ons and cached data before reinstalling. Starts fresh with first-run setup.":
+    "Xóa vĩnh viễn cài đặt Havoc Cine, tài khoản, thư viện, tiện ích bổ sung và dữ liệu được lưu trong bộ nhớ đệm trước khi cài đặt lại. Bắt đầu mới với thiết lập lần chạy đầu tiên.",
+  "Erase old Havoc Cine data?": "Xóa dữ liệu Havoc Cine cũ?",
+  "Clean install permanently deletes your local Havoc Cine settings, sign-ins, library, add-ons, cached data and saves stored in Havoc Cine's data folders. This cannot be undone. Havoc Cine will start with first-run setup after installation.":
+    "Cài đặt sạch sẽ xóa vĩnh viễn cài đặt Havoc Cine, thông tin đăng nhập, thư viện, tiện ích bổ sung, dữ liệu được lưu trong bộ nhớ đệm và các bản lưu được lưu trữ trong thư mục dữ liệu của Havoc Cine. Điều này không thể hoàn tác được. Havoc Cine sẽ bắt đầu với quá trình thiết lập lần chạy đầu tiên sau khi cài đặt.",
   "Confirm clean install": "Xác nhận cài đặt sạch",
-  "All local Harbor data will be permanently removed":
-    "Tất cả dữ liệu Harbor cục bộ sẽ bị xóa vĩnh viễn",
+  "All local Havoc Cine data will be permanently removed":
+    "Tất cả dữ liệu Havoc Cine cục bộ sẽ bị xóa vĩnh viễn",
   "Not in this build": "Không có trong bản dựng này",
   "Plugins tab only; the extension runtime is not part of this build":
     "Chỉ tab plugin; thời gian chạy tiện ích mở rộng không phải là một phần của bản dựng này",

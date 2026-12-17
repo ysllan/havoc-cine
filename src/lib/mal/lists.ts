@@ -3,7 +3,7 @@ import { malRequest } from "./client";
 import { getSession } from "./session";
 import type { MalListEntry, MalListGroup, MalListStatus } from "./types";
 
-const LEGACY_CACHE_KEY = "harbor.mal.list.v1";
+const LEGACY_CACHE_KEY = "havoc.mal.list.v1";
 let legacyCleared = false;
 // Sessions are per profile, so the list cache is keyed by profile and MAL account too.
 function cacheKey(): string | null {

@@ -2,7 +2,7 @@ import { mangaUpdatesById, mangaUpdatesFor, type MangaUpdatesInfo } from "./mang
 import type { MangaSummary } from "./model";
 import { setItemWithRecovery } from "@/lib/storage-recovery";
 
-const KEY = "harbor.manga.shared-titles.v1";
+const KEY = "havoc.manga.shared-titles.v1";
 const seeds = new Map<string, { title: string; cover?: string }>();
 let hydrated = false;
 export const isPortableMangaId = (id: string) =>

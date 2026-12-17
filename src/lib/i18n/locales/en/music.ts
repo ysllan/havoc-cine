@@ -88,7 +88,7 @@ const music: Record<string, string> = {
   "music.home.discover": "Discover something worth keeping",
   "music.home.title": "Your music. A world beyond it.",
   "music.home.body":
-    "Bring your collection, find your next favorite, and keep listening wherever you go in Harbor.",
+    "Bring your collection, find your next favorite, and keep listening wherever you go in Havoc Cine.",
   "music.home.exploreRelease": "Explore release",
   "music.home.addFolder": "Add music folder",
   "music.home.yourFiles": "Your files, front and center",
@@ -236,7 +236,7 @@ const music: Record<string, string> = {
   "music.cable.mac.restartNeeded":
     "The virtual microphone is installed, but Core Audio has not picked it up yet. Restart your Mac to finish.",
   "music.cable.mac.updateAvailable":
-    "A newer virtual microphone ships with this version of Harbor. Install it to keep the cable working.",
+    "A newer virtual microphone ships with this version of Havoc Cine. Install it to keep the cable working.",
   "music.cable.title": "HAVOC CINE virtual mic",
   "music.cable.blurb":
     "HAVOC CINE sets the virtual microphone up itself. Nothing to download, nothing to install.",
@@ -595,7 +595,7 @@ const music: Record<string, string> = {
     "Sign in to YouTube Music to see your playlists, liked songs and artists here.",
   "music.ytLibrary.empty": "Your YouTube Music library is empty.",
   "music.footer.setup": "Setup",
-  "music.footer.harbor": "HAVOC CINE",
+  "music.footer.havoc": "HAVOC CINE",
   "music.footer.connections": "Connections",
   "music.footer.community": "Community",
   "music.footer.sources": "Supported sources",
@@ -715,7 +715,7 @@ const music: Record<string, string> = {
   "music.spotifyDevices.title": "Play on",
   "music.spotifyDevices.body":
     "HAVOC CINE plays Spotify through its own output. Pick another device to hear it there instead.",
-  "music.spotifyDevices.harbor": "HAVOC CINE",
+  "music.spotifyDevices.havoc": "HAVOC CINE",
   "music.spotifyDevices.refresh": "Refresh",
   "music.spotifyDevices.empty":
     "No other Spotify devices are awake. Open Spotify on a phone, speaker or desktop and refresh.",
@@ -746,7 +746,7 @@ const music: Record<string, string> = {
   "music.spotifySetup.pairBody":
     "Play Spotify directly in HAVOC CINE with Premium. Enter the pairing code at spotify.com/pair and approve it. No Developer app or Client ID is required.",
   "music.spotifySetup.intro":
-    "Pair Spotify to stream music in Harbor. Spotify Premium is required. A separate Developer app is recommended for browsing.",
+    "Pair Spotify to stream music in Havoc Cine. Spotify Premium is required. A separate Developer app is recommended for browsing.",
   "music.spotifySetup.browseOptional": "Optional",
   "music.spotify.browsingLabel": "Browsing",
   "music.spotify.browsingOwnApp": "Own app authorized",

@@ -243,13 +243,13 @@ function refusalReason(o: PipelineOutcome): string {
   )
     return "After the proposed adjustment, the subtitle lines still did not line up reliably with speech. No timing change was applied.";
   if (o.decision.bindingRule === "promotion")
-    return "Harbor found a possible timing change, but the evidence was too weak to suggest it. Try Sync from playback during a scene with clear dialogue.";
+    return "Havoc Cine found a possible timing change, but the evidence was too weak to suggest it. Try Sync from playback during a scene with clear dialogue.";
   if (o.decision.bindingRule === "quality-measurement") {
     if (/insufficient data/i.test(o.decision.reason)) {
-      return "Harbor couldn't read the audio needed to check the sync. If this is a torrent, let more of the video download; otherwise try a different source.";
+      return "Havoc Cine couldn't read the audio needed to check the sync. If this is a torrent, let more of the video download; otherwise try a different source.";
     }
     if (/timeout|audio-unavailable|ffmpeg-unavailable/i.test(o.decision.reason)) {
-      return "Harbor couldn't finish verifying the subtitle timing through a separate audio read. Playback can still be fine. Try Sync from playback to analyze buffered audio, or use Manual offset.";
+      return "Havoc Cine couldn't finish verifying the subtitle timing through a separate audio read. Playback can still be fine. Try Sync from playback to analyze buffered audio, or use Manual offset.";
     }
   }
   return o.decision.reason;
@@ -464,7 +464,7 @@ export function useAutoSync(params: {
       progressiveRef.current = null;
       const code = phase === "analyzing" ? "analysis-watchdog" : "playback-watchdog";
       void invoke("mpv_command", {
-        cmd: ["print-text", `[harbor/autosync] failure=${code}`],
+        cmd: ["print-text", `[havoc/autosync] failure=${code}`],
       }).catch(() => {});
       setReason(
         phase === "analyzing"
@@ -647,7 +647,7 @@ export function useAutoSync(params: {
       void invoke("mpv_command", {
         cmd: [
           "print-text",
-          `[harbor/autosync] result=${dec} gate=${o.decision.bindingRule} candidate=${o.candidate ? o.candidate.kind : "none"}`,
+          `[havoc/autosync] result=${dec} gate=${o.decision.bindingRule} candidate=${o.candidate ? o.candidate.kind : "none"}`,
         ],
       }).catch(() => {});
       dwarn(
@@ -683,7 +683,7 @@ export function useAutoSync(params: {
       if (automaticSwap) {
         const os = defaultOsConfig(settingsRef.current) ?? {
           apiKey: "",
-          userAgent: "Harbor autosync",
+          userAgent: "Havoc Cine autosync",
         };
         void runWithSubtitleFpsReset(
           async () => {
@@ -845,7 +845,7 @@ export function useAutoSync(params: {
           void invoke("mpv_command", {
             cmd: [
               "print-text",
-              `[harbor/autosync] failure=analysis-deadline phase=${phase} run=${runLabel}`,
+              `[havoc/autosync] failure=analysis-deadline phase=${phase} run=${runLabel}`,
             ],
           }).catch(() => {});
           progressiveRef.current?.stop();
@@ -878,7 +878,7 @@ export function useAutoSync(params: {
               : phase === "embedded"
                 ? "Reading embedded subtitles took too long. This source may not support reliable subtitle seeking."
                 : reference +
-                  "Harbor couldn't finish verifying the separate audio. No correction was applied.",
+                  "Havoc Cine couldn't finish verifying the separate audio. No correction was applied.",
           );
           setStatus("error");
         }, timeoutMs);
@@ -963,7 +963,7 @@ export function useAutoSync(params: {
                   void invoke("mpv_command", {
                     cmd: [
                       "print-text",
-                      `[harbor/autosync] embedded-ref=${fit ? "verified" : "unverified"} extraction=${reference.extraction} requested-windows=${reference.requestedWindows} windows=${reference.windows} raw-cues=${reference.rawCueCount} dialogue-cues=${reference.dialogueCueCount} usable-windows=${reference.usableWindows} matches=${fit?.matchCount ?? 0} regions=${fit?.regionCount ?? 0} local-only=${fit?.localOnly === true} cues=${diagnostic?.cueCounts.join(",") ?? "none"} usable-dialogue=${diagnostic?.usableDialogueCounts.join(",") ?? "none"} text-overlap=${diagnostic?.textMatches.join(",") ?? "none"} grouped-matches=${diagnostic?.groupedMatches.join(",") ?? "none"} plausible=${diagnostic?.plausibleMatches.join(",") ?? "none"} repeated-seeks=${diagnostic?.repeatedWindows ?? 0} unique-anchors=${trace?.anchorCount ?? 0} region-anchors=${trace?.regionAnchorCounts.join(",") ?? "none"} timing-windows=${JSON.stringify(trace?.timingWindows ?? [])} rejection=${trace?.reason ?? "unknown"} median-deltas=${values(diagnostic?.windowMedianOffsets)} delta-mad=${values(diagnostic?.windowOffsetMad)} heldout-med=${trace?.heldOutMedianSec?.toFixed(2) ?? "na"} heldout-p90=${trace?.heldOutP90Sec?.toFixed(2) ?? "na"} offset=${fit?.transform.offsetSec.toFixed(3) ?? trace?.candidateOffsetSec?.toFixed(3) ?? "na"} ratio=${fit?.transform.ratio.toFixed(6) ?? trace?.candidateRatio?.toFixed(6) ?? "na"} max-shift=${fit?.maximumChangeSec.toFixed(3) ?? "na"} playhead-shift=${fit ? (fit.transform.offsetSec + (fit.transform.ratio - 1) * activeSnap.positionSec).toFixed(3) : "na"} run=${runLabel}`,
+                      `[havoc/autosync] embedded-ref=${fit ? "verified" : "unverified"} extraction=${reference.extraction} requested-windows=${reference.requestedWindows} windows=${reference.windows} raw-cues=${reference.rawCueCount} dialogue-cues=${reference.dialogueCueCount} usable-windows=${reference.usableWindows} matches=${fit?.matchCount ?? 0} regions=${fit?.regionCount ?? 0} local-only=${fit?.localOnly === true} cues=${diagnostic?.cueCounts.join(",") ?? "none"} usable-dialogue=${diagnostic?.usableDialogueCounts.join(",") ?? "none"} text-overlap=${diagnostic?.textMatches.join(",") ?? "none"} grouped-matches=${diagnostic?.groupedMatches.join(",") ?? "none"} plausible=${diagnostic?.plausibleMatches.join(",") ?? "none"} repeated-seeks=${diagnostic?.repeatedWindows ?? 0} unique-anchors=${trace?.anchorCount ?? 0} region-anchors=${trace?.regionAnchorCounts.join(",") ?? "none"} timing-windows=${JSON.stringify(trace?.timingWindows ?? [])} rejection=${trace?.reason ?? "unknown"} median-deltas=${values(diagnostic?.windowMedianOffsets)} delta-mad=${values(diagnostic?.windowOffsetMad)} heldout-med=${trace?.heldOutMedianSec?.toFixed(2) ?? "na"} heldout-p90=${trace?.heldOutP90Sec?.toFixed(2) ?? "na"} offset=${fit?.transform.offsetSec.toFixed(3) ?? trace?.candidateOffsetSec?.toFixed(3) ?? "na"} ratio=${fit?.transform.ratio.toFixed(6) ?? trace?.candidateRatio?.toFixed(6) ?? "na"} max-shift=${fit?.maximumChangeSec.toFixed(3) ?? "na"} playhead-shift=${fit ? (fit.transform.offsetSec + (fit.transform.ratio - 1) * activeSnap.positionSec).toFixed(3) : "na"} run=${runLabel}`,
                     ],
                   }).catch(() => {});
                 }
@@ -1012,7 +1012,7 @@ export function useAutoSync(params: {
                 void invoke("mpv_command", {
                   cmd: [
                     "print-text",
-                    `[harbor/autosync] embedded-ref=extraction-error code=${failureCode}`,
+                    `[havoc/autosync] embedded-ref=extraction-error code=${failureCode}`,
                   ],
                 }).catch(() => {});
               }
@@ -1072,7 +1072,7 @@ export function useAutoSync(params: {
                 void invoke("mpv_command", {
                   cmd: [
                     "print-text",
-                    `[harbor/autosync] independent-audio=refused gate=${o.decision.bindingRule} embedded=${embeddedReferenceFailure}`,
+                    `[havoc/autosync] independent-audio=refused gate=${o.decision.bindingRule} embedded=${embeddedReferenceFailure}`,
                   ],
                 }).catch(() => {});
               }
@@ -1168,7 +1168,7 @@ export function useAutoSync(params: {
                   void invoke("mpv_command", {
                     cmd: [
                       "print-text",
-                      `[harbor/autosync] failure=${failure} stages=${notes} kind=${ctx.sourceKind} cues=${ctx.cues.length} lang-match=${ctx.audioLanguage === ctx.subtitleLanguage}${candidate} run=${runLabel}`,
+                      `[havoc/autosync] failure=${failure} stages=${notes} kind=${ctx.sourceKind} cues=${ctx.cues.length} lang-match=${ctx.audioLanguage === ctx.subtitleLanguage}${candidate} run=${runLabel}`,
                     ],
                   }).catch(() => {});
                 }
@@ -1188,7 +1188,7 @@ export function useAutoSync(params: {
                   void invoke("mpv_command", {
                     cmd: [
                       "print-text",
-                      `[harbor/autosync] fallback=${preferBufferedAudio ? "playback-cache" : "nearby-audio"} reason=audio-candidate-needs-recheck`,
+                      `[havoc/autosync] fallback=${preferBufferedAudio ? "playback-cache" : "nearby-audio"} reason=audio-candidate-needs-recheck`,
                     ],
                   }).catch(() => {});
                   playbackFallbackRef.current(preferBufferedAudio);
@@ -1225,7 +1225,7 @@ export function useAutoSync(params: {
         // that cleared the deadline without resolving the spinner.
         if (statusScopeRef.current === statusScope && statusRef.current === "analyzing") {
           void invoke("mpv_command", {
-            cmd: ["print-text", "[harbor/autosync] failure=cancelled-before-result"],
+            cmd: ["print-text", "[havoc/autosync] failure=cancelled-before-result"],
           }).catch(() => {});
           setReason(null);
           setStatus("idle");
@@ -1435,7 +1435,7 @@ export function useAutoSync(params: {
             void invoke("mpv_command", {
               cmd: [
                 "print-text",
-                `[harbor/autosync] restored scope=${saved.scope} verified=${saved.verified}`,
+                `[havoc/autosync] restored scope=${saved.scope} verified=${saved.verified}`,
               ],
             }).catch(() => {});
           },
@@ -1571,7 +1571,7 @@ export function useAutoSync(params: {
         if (o.subSwap) {
           const os = defaultOsConfig(settingsRef.current) ?? {
             apiKey: "",
-            userAgent: "Harbor autosync",
+            userAgent: "Havoc Cine autosync",
           };
           const swap = o.subSwap;
           const applied = await applySwap(b, swap, os, isCurrent);
@@ -1617,7 +1617,7 @@ export function useAutoSync(params: {
             );
             setStatus("declined");
             void invoke("mpv_command", {
-              cmd: ["print-text", "[harbor/autosync] offer-rejected=no-perceptible-timing-change"],
+              cmd: ["print-text", "[havoc/autosync] offer-rejected=no-perceptible-timing-change"],
             }).catch(() => {});
             return;
           }
@@ -1664,7 +1664,7 @@ export function useAutoSync(params: {
           void invoke("mpv_command", {
             cmd: [
               "print-text",
-              `[harbor/autosync] offer-applied=${o.decision.bindingRule} offset=${t.offsetSec.toFixed(3)} ratio=${t.ratio.toFixed(6)} playhead-shift=${(t.offsetSec + (t.ratio - 1) * liveSnapRef.current.positionSec).toFixed(3)}`,
+              `[havoc/autosync] offer-applied=${o.decision.bindingRule} offset=${t.offsetSec.toFixed(3)} ratio=${t.ratio.toFixed(6)} playhead-shift=${(t.offsetSec + (t.ratio - 1) * liveSnapRef.current.positionSec).toFixed(3)}`,
             ],
           }).catch(() => {});
         }
@@ -1756,7 +1756,7 @@ export function useAutoSync(params: {
             import("@tauri-apps/api/path"),
             import("@tauri-apps/plugin-fs"),
           ]);
-          const dir = await join(await tempDir(), "harbor-subs", "live");
+          const dir = await join(await tempDir(), "havoc-subs", "live");
           await fs.mkdir(dir, { recursive: true, mode: 0o700 });
           recordPath = await join(dir, `tap-${Date.now()}.mkv`);
           cleanupFiles.push(() => fs.remove(recordPath as string));
@@ -1808,7 +1808,7 @@ export function useAutoSync(params: {
             void invoke("mpv_command", {
               cmd: [
                 "print-text",
-                "[harbor/subsync] scene-read=skipped reason=buffered-playback-selected",
+                "[havoc/subsync] scene-read=skipped reason=buffered-playback-selected",
               ],
             }).catch(() => {});
           }
@@ -1836,7 +1836,7 @@ export function useAutoSync(params: {
               activeSceneSessionId = sceneSessionId;
               setReason("Checking nearby audio from the source");
               void invoke("mpv_command", {
-                cmd: ["print-text", "[harbor/subsync] scene-read=start method=selected-audio"],
+                cmd: ["print-text", "[havoc/subsync] scene-read=start method=selected-audio"],
               }).catch(() => {});
               const probeStartedAt = Date.now();
               try {
@@ -1867,7 +1867,7 @@ export function useAutoSync(params: {
                   Math.abs(sceneResult.offsetSec) <= 60
                 ) {
                   void invoke("mpv_command", {
-                    cmd: ["print-text", "[harbor/subsync] scene-read=matched"],
+                    cmd: ["print-text", "[havoc/subsync] scene-read=matched"],
                   }).catch(() => {});
                   const transform: SyncTransform = {
                     kind: "affine",
@@ -1903,7 +1903,7 @@ export function useAutoSync(params: {
                 void invoke("mpv_command", {
                   cmd: [
                     "print-text",
-                    `[harbor/subsync] scene-read=failed reason=${code} elapsed-ms=${elapsedMs} interval-start=${startAt.toFixed(1)} interval-length=${clipSec}`,
+                    `[havoc/subsync] scene-read=failed reason=${code} elapsed-ms=${elapsedMs} interval-start=${startAt.toFixed(1)} interval-length=${clipSec}`,
                   ],
                 }).catch(() => {});
               } finally {
@@ -1929,7 +1929,7 @@ export function useAutoSync(params: {
             // for the separate buffered-audio recovery, not the old source timer.
             setAnalysisRevision((revision) => revision + 1);
             void invoke("mpv_command", {
-              cmd: ["print-text", `[harbor/subsync] fallback=playback-cache reason=source-${kind}`],
+              cmd: ["print-text", `[havoc/subsync] fallback=playback-cache reason=source-${kind}`],
             }).catch(() => {});
           }
           // Use a contiguous *actual* cached excerpt, including audio that is
@@ -1994,7 +1994,7 @@ export function useAutoSync(params: {
                 throw new Error(
                   paused
                     ? "Playback is paused. Resume playback and try Sync from playback again."
-                    : "Harbor could not capture a complete dialogue scene near your playback position.",
+                    : "Havoc Cine could not capture a complete dialogue scene near your playback position.",
                 );
               }
               await sleep(500);
@@ -2081,7 +2081,7 @@ export function useAutoSync(params: {
                   void invoke("mpv_command", {
                     cmd: [
                       "print-text",
-                      `[harbor/subsync] cache-capture=verified attempt=${attempt}`,
+                      `[havoc/subsync] cache-capture=verified attempt=${attempt}`,
                     ],
                   }).catch(() => {});
                   break;
@@ -2092,7 +2092,7 @@ export function useAutoSync(params: {
                   void invoke("mpv_command", {
                     cmd: [
                       "print-text",
-                      `[harbor/subsync] cache-capture=${retry ? "retry" : "rejected"} attempt=${attempt} reason=${transientCode ?? playbackTimelineFailure(error)?.code ?? "other"}`,
+                      `[havoc/subsync] cache-capture=${retry ? "retry" : "rejected"} attempt=${attempt} reason=${transientCode ?? playbackTimelineFailure(error)?.code ?? "other"}`,
                     ],
                   }).catch(() => {});
                   if (!retry) throw error;
@@ -2121,7 +2121,7 @@ export function useAutoSync(params: {
               void invoke("mpv_command", {
                 cmd: [
                   "print-text",
-                  `[harbor/subsync] playback-origin requested=${requestedStartSec.toFixed(3)} verified=${startAt.toFixed(3)} duration=${prepared.durationSec.toFixed(3)}`,
+                  `[havoc/subsync] playback-origin requested=${requestedStartSec.toFixed(3)} verified=${startAt.toFixed(3)} duration=${prepared.durationSec.toFixed(3)}`,
                 ],
               }).catch(() => {});
               cacheAudioReady = true;
@@ -2149,7 +2149,7 @@ export function useAutoSync(params: {
                         void invoke("mpv_command", {
                           cmd: [
                             "print-text",
-                            `[harbor/subsync] silero-fit ${JSON.stringify({
+                            `[havoc/subsync] silero-fit ${JSON.stringify({
                               ...diagnostic,
                               requestedStartSec: startAt,
                               playbackSec: position,
@@ -2163,7 +2163,7 @@ export function useAutoSync(params: {
                     void invoke("mpv_command", {
                       cmd: [
                         "print-text",
-                        `[harbor/subsync] playback-silero=${detected === undefined ? "unsupported" : detected === null ? "no-match" : "matched"}`,
+                        `[havoc/subsync] playback-silero=${detected === undefined ? "unsupported" : detected === null ? "no-match" : "matched"}`,
                       ],
                     }).catch(() => {});
                     if (detected !== undefined) {
@@ -2185,7 +2185,7 @@ export function useAutoSync(params: {
                         mapSpec: "0:a:0",
                         sessionId: comparisonSessionId,
                         playbackClip: true,
-                        // The prepared WAV starts at zero; use Harbor's speech VAD.
+                        // The prepared WAV starts at zero; use Havoc Cine's speech VAD.
                         fromStart: false,
                         reportFailures: true,
                       },
@@ -2209,7 +2209,7 @@ export function useAutoSync(params: {
                 retryAfterStartSec = startAt;
                 setReason("Checking another buffered dialogue excerpt");
                 void invoke("mpv_command", {
-                  cmd: ["print-text", "[harbor/subsync] playback-silero=retry-nearby-excerpt"],
+                  cmd: ["print-text", "[havoc/subsync] playback-silero=retry-nearby-excerpt"],
                 }).catch(() => {});
                 continue;
               }
@@ -2261,7 +2261,7 @@ export function useAutoSync(params: {
                           void invoke("mpv_command", {
                             cmd: [
                               "print-text",
-                              `[harbor/subsync] playback-moonshine=${message.startsWith("Recognizing") ? "started" : "transcribed"}`,
+                              `[havoc/subsync] playback-moonshine=${message.startsWith("Recognizing") ? "started" : "transcribed"}`,
                             ],
                           }).catch(() => {});
                         },
@@ -2270,7 +2270,7 @@ export function useAutoSync(params: {
                           void invoke("mpv_command", {
                             cmd: [
                               "print-text",
-                              `[harbor/subsync] moonshine-timing ${JSON.stringify(diagnostic)}`,
+                              `[havoc/subsync] moonshine-timing ${JSON.stringify(diagnostic)}`,
                             ],
                           }).catch(() => {});
                         },
@@ -2278,7 +2278,7 @@ export function useAutoSync(params: {
                           void invoke("mpv_command", {
                             cmd: [
                               "print-text",
-                              `[harbor/subsync] moonshine-fit ${JSON.stringify(diagnostic)}`,
+                              `[havoc/subsync] moonshine-fit ${JSON.stringify(diagnostic)}`,
                             ],
                           }).catch(() => {});
                         },
@@ -2287,7 +2287,7 @@ export function useAutoSync(params: {
                           void invoke("mpv_command", {
                             cmd: [
                               "print-text",
-                              `[harbor/subsync] moonshine-lexical ${JSON.stringify(diagnostic)}`,
+                              `[havoc/subsync] moonshine-lexical ${JSON.stringify(diagnostic)}`,
                             ],
                           }).catch(() => {});
                         },
@@ -2326,7 +2326,7 @@ export function useAutoSync(params: {
               const timelineFailure = playbackTimelineFailure(error);
               if (timelineFailure) {
                 void invoke("mpv_command", {
-                  cmd: ["print-text", `[harbor/subsync] playback-timeline=${timelineFailure.code}`],
+                  cmd: ["print-text", `[havoc/subsync] playback-timeline=${timelineFailure.code}`],
                 }).catch(() => {});
                 throw new Error(timelineFailure.message);
               }
@@ -2355,7 +2355,7 @@ export function useAutoSync(params: {
             void invoke("mpv_command", {
               cmd: [
                 "print-text",
-                `[harbor/subsync] live failed cache=${reportCode(cacheError)} direct=${reportCode(directError)} attempted=${directAttempted} decoded=${cacheAudioReady} moonshine=${moonshineFailureCode}`,
+                `[havoc/subsync] live failed cache=${reportCode(cacheError)} direct=${reportCode(directError)} attempted=${directAttempted} decoded=${cacheAudioReady} moonshine=${moonshineFailureCode}`,
               ],
             }).catch(() => {});
             throw new Error(
@@ -2527,7 +2527,7 @@ async function writeSyncedTrack(
 ): Promise<boolean> {
   if (!isCurrent()) return false;
   const pathMod = await import("@tauri-apps/api/path");
-  const dir = await pathMod.join(await pathMod.tempDir(), "harbor-subs");
+  const dir = await pathMod.join(await pathMod.tempDir(), "havoc-subs");
   const filePath = await pathMod.join(dir, `autosync-${Date.now()}.${fmt}`);
   await invoke("save_text_file", { path: filePath, contents: text });
   if (!isCurrent()) return false;

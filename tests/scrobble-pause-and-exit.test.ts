@@ -47,11 +47,11 @@ test("the Simkl exit send uses a transport that survives teardown", () => {
   assert.match(safeFetch, /timeoutMs: 30000,/);
   assert.doesNotMatch(
     safeFetch.slice(
-      safeFetch.indexOf('invoke<HarborFetchResponse>("harbor_fetch"'),
-      safeFetch.indexOf('invoke<HarborFetchResponse>("harbor_fetch"') + 320,
+      safeFetch.indexOf('invoke<HavocFetchResponse>("havoc_fetch"'),
+      safeFetch.indexOf('invoke<HavocFetchResponse>("havoc_fetch"') + 320,
     ),
     /keepalive/,
-    "if harbor_fetch ever forwards keepalive, revisit whether the beacon still needs native fetch",
+    "if havoc_fetch ever forwards keepalive, revisit whether the beacon still needs native fetch",
   );
 });
 

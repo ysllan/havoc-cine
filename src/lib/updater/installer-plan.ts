@@ -36,8 +36,8 @@ export function installerFileName(url: string): string {
   try {
     const name = decodeURIComponent(new URL(url).pathname.split("/").pop() ?? "");
     const safe = name.replace(/[^\w.\-() ]+/g, "_").replace(/^\.+/, "");
-    return safe || "harbor-installer";
+    return safe || "havoc-installer";
   } catch {
-    return "harbor-installer";
+    return "havoc-installer";
   }
 }

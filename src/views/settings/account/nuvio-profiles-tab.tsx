@@ -50,18 +50,18 @@ export function NuvioProfilesTab() {
   useEffect(() => {
     refresh();
     const handleProfileChange = () => setNuvioState(loadNuvioState());
-    window.addEventListener("harbor:nuvio-state-changed", handleProfileChange);
-    window.addEventListener("harbor:nuvio-profile-changed", handleProfileChange);
-    window.addEventListener("harbor:nuvio-profiles-updated", handleProfileChange);
-    window.addEventListener("harbor:secondary-privileges-changed", handleProfileChange);
-    window.addEventListener("harbor:settings-changed", handleProfileChange);
+    window.addEventListener("havoc:nuvio-state-changed", handleProfileChange);
+    window.addEventListener("havoc:nuvio-profile-changed", handleProfileChange);
+    window.addEventListener("havoc:nuvio-profiles-updated", handleProfileChange);
+    window.addEventListener("havoc:secondary-privileges-changed", handleProfileChange);
+    window.addEventListener("havoc:settings-changed", handleProfileChange);
 
     return () => {
-      window.removeEventListener("harbor:secondary-privileges-changed", handleProfileChange);
-      window.removeEventListener("harbor:settings-changed", handleProfileChange);
-      window.removeEventListener("harbor:nuvio-state-changed", handleProfileChange);
-      window.removeEventListener("harbor:nuvio-profile-changed", handleProfileChange);
-      window.removeEventListener("harbor:nuvio-profiles-updated", handleProfileChange);
+      window.removeEventListener("havoc:secondary-privileges-changed", handleProfileChange);
+      window.removeEventListener("havoc:settings-changed", handleProfileChange);
+      window.removeEventListener("havoc:nuvio-state-changed", handleProfileChange);
+      window.removeEventListener("havoc:nuvio-profile-changed", handleProfileChange);
+      window.removeEventListener("havoc:nuvio-profiles-updated", handleProfileChange);
     };
   }, []);
 
@@ -85,7 +85,7 @@ export function NuvioProfilesTab() {
       <Section
         title={t("Profiles")}
         subtitle={t(
-          "Create profiles for the people who use Harbor. Each can have its own appearance, settings, and PIN.",
+          "Create profiles for the people who use Havoc Cine. Each can have its own appearance, settings, and PIN.",
         )}
       >
         <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-edge-soft p-12 text-center">
@@ -127,10 +127,10 @@ export function NuvioProfilesTab() {
     <Section
       title={t("Profiles")}
       subtitle={t(
-        "Create profiles for the people who use Harbor. Each can have its own appearance, settings, and PIN.",
+        "Create profiles for the people who use Havoc Cine. Each can have its own appearance, settings, and PIN.",
       )}
     >
-      <SettingGroup label={t("Everyone on this Harbor")}>
+      <SettingGroup label={t("Everyone on this Havoc Cine")}>
         <div className="flex items-center justify-between">
           <p className={`max-w-[70ch] ${ROW_DESC}`}>
             {isPrimary

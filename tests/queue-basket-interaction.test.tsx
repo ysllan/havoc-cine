@@ -625,7 +625,7 @@ test("auto-add subscriptions do not create a floating trigger and management ope
     assert.equal(document.querySelector(".queue-basket-trigger"), null);
     assert.equal(document.querySelector("dialog"), null);
     await React.act(() =>
-      window.dispatchEvent(new window.Event("harbor:queue-subscriptions-open")),
+      window.dispatchEvent(new window.Event("havoc:queue-subscriptions-open")),
     );
     const dialog = document.querySelector<HTMLDialogElement>("dialog");
     assert.ok(dialog?.open);

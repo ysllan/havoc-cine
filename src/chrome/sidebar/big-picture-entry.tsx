@@ -39,12 +39,12 @@ export function SidebarBigPictureEntry({
         collapsed ? "w-9" : "w-full lg:justify-start lg:px-3"
       }`}
     >
-      <span data-harbor-sidebar-icon className="inline-flex shrink-0">
+      <span data-havoc-sidebar-icon className="inline-flex shrink-0">
         <Monitor size={17} strokeWidth={1.8} className="shrink-0" />
       </span>
       {(!collapsed || retainLabels) && (
         <span
-          data-harbor-sidebar-label
+          data-havoc-sidebar-label
           aria-hidden={collapsed || undefined}
           className="hidden text-[13px] font-medium lg:inline"
         >

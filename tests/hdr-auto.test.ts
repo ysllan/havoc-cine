@@ -290,7 +290,7 @@ test("the display read follows the session's monitor, as mpv_start does", () => 
     mpvRs,
     /pub async fn display_hdr_active\(\s*_app: AppHandle,\s*embed: Option<bool>,\s*separate_display: Option<crate::monitors::MonitorInfo>,\s*\)/,
   );
-  // Callers that pass nothing keep reading Harbor's own window, as before.
+  // Callers that pass nothing keep reading Havoc Cine's own window, as before.
   assert.match(mpvRs, /session_target_monitor\(&_app, embed\.unwrap_or\(true\), /);
 });
 

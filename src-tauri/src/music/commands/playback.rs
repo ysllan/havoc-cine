@@ -74,7 +74,7 @@ async fn play_track(
             spotify::soloist::playback::stop(&app, false).await?;
             state.set_active_engine(ACTIVE_NONE);
         }
-        let sidecar_enabled = std::env::var("HARBOR_EXPERIMENTAL_MUSIC_SPOTIFY").as_deref()==Ok("1")
+        let sidecar_enabled = std::env::var("HAVOC_EXPERIMENTAL_MUSIC_SPOTIFY").as_deref()==Ok("1")
             && m3u::experimental_local_playback(&MusicTrack {
                 connector_id: Some("local".into()), ..track.clone()
             })
@@ -88,10 +88,10 @@ async fn play_track(
             })).await?;
             if snapshot["connected"]!=true {
                 let stored=crate::settings_store::secret_value(&app,
-                    "harbor.spotify.v1.credentials")?
+                    "havoc.spotify.v1.credentials")?
                     .ok_or_else(||"Connect Spotify Premium before playing".to_string())?;
                 let device_id=crate::settings_store::secret_value(&app,
-                    "harbor.spotify.v1.deviceId")?.unwrap_or_default();
+                    "havoc.spotify.v1.deviceId")?.unwrap_or_default();
                 let folder=app.path().app_data_dir().map_err(|e|e.to_string())?.join("spotify");
                 m3u::module_request_async(serde_json::json!({
                     "command":"spotify_connect","credentials":stored,

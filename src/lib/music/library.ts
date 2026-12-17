@@ -54,14 +54,14 @@ export async function createMusicPlaylist(name: string): Promise<MusicPlaylist> 
 
 export function renameMusicPlaylist(playlistId: string, name: string): Promise<MusicPlaylist> {
   return invoke<MusicPlaylist>("music_rename_playlist", { playlistId, name }).then((playlist) => {
-    window.dispatchEvent(new Event("harbor:music-library-changed"));
+    window.dispatchEvent(new Event("havoc:music-library-changed"));
     return playlist;
   });
 }
 
 export function deleteMusicPlaylist(playlistId: string): Promise<void> {
   return invoke("music_delete_playlist", { playlistId }).then(() => {
-    window.dispatchEvent(new Event("harbor:music-library-changed"));
+    window.dispatchEvent(new Event("havoc:music-library-changed"));
   });
 }
 
@@ -80,7 +80,7 @@ async function linkedPlaylistCommand(
   }
   if (command === "music_sync_linked_playlist")
     renamePinnedMusicPlaylist(playlist.id, playlist.name);
-  window.dispatchEvent(new Event("harbor:music-library-changed"));
+  window.dispatchEvent(new Event("havoc:music-library-changed"));
   return playlist;
 }
 

@@ -69,7 +69,7 @@ export function DownloadRow({
           source,
         );
       }}
-      className={`harbor-download-select-row group flex items-center gap-4 rounded-2xl border bg-elevated/40 p-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent ${onToggleSelection ? "cursor-pointer " : ""}${selected ? "border-accent bg-accent/10 hover:bg-accent/15" : "border-edge-soft hover:bg-elevated/70"}`}
+      className={`havoc-download-select-row group flex items-center gap-4 rounded-2xl border bg-elevated/40 p-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent ${onToggleSelection ? "cursor-pointer " : ""}${selected ? "border-accent bg-accent/10 hover:bg-accent/15" : "border-edge-soft hover:bg-elevated/70"}`}
     >
       <div
         className={`${compact ? "h-[44px] w-[30px]" : "h-[68px] w-[46px]"} shrink-0 overflow-hidden rounded-lg`}
@@ -134,9 +134,9 @@ export function DownloadRow({
           </span>
         )}
       </div>
-      <div className="harbor-download-row-trailing flex shrink-0 items-center">
+      <div className="havoc-download-row-trailing flex shrink-0 items-center">
         <div
-          className={`harbor-download-row-actions ${onToggleSelection ? "is-collapsed" : ""}`}
+          className={`havoc-download-row-actions ${onToggleSelection ? "is-collapsed" : ""}`}
           aria-hidden={!!onToggleSelection}
           inert={!!onToggleSelection}
         >
@@ -234,10 +234,10 @@ export function DownloadRow({
           </div>
         </div>
         <div
-          className={`harbor-download-selection-slot ${onToggleSelection ? "is-visible" : ""}`}
+          className={`havoc-download-selection-slot ${onToggleSelection ? "is-visible" : ""}`}
           aria-hidden={!onToggleSelection}
         >
-          <div className="harbor-download-selection-slot-inner">
+          <div className="havoc-download-selection-slot-inner">
             {onToggleSelection && (
               <DownloadSelectionCheck checked={selected} delayMs={compact ? 70 : 25} />
             )}

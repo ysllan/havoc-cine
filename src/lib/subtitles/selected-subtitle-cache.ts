@@ -97,7 +97,7 @@ export async function cacheSelectedSubtitle(input: CacheInput): Promise<SubChoic
       import("@tauri-apps/api/path"),
       import("@tauri-apps/plugin-fs"),
     ]);
-    const dir = await join(await appDataDir(), "harbor-subs", "selected");
+    const dir = await join(await appDataDir(), "havoc-subs", "selected");
     await mkdir(dir, { recursive: true, mode: 0o700 });
     const path = await join(
       dir,

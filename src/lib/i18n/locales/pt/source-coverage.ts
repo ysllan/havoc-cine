@@ -13,14 +13,14 @@ const sourceCoverage: Record<string, string> = {
   "101+": "101+",
   "14s": "14 s",
   "20s": "20 s",
-  "Changing the metadata language reloads Harbor so the new language takes effect. Apply when you're done with the options above.":
+  "Changing the metadata language reloads Havoc Cine so the new language takes effect. Apply when you're done with the options above.":
     "Alterar o idioma dos metadados recarrega o HAVOC CINE para aplicar o novo idioma. Faça a alteração depois de concluir as opções acima.",
   Colored: "Colorido",
   "Content advisory style": "Estilo do aviso de conteúdo",
   "Cursor speed": "Velocidade do cursor",
-  "Export your Harbor setup to a single file — pick exactly what goes in. Restore brings back only what the file contains. Your Stremio sign-in is always left out.":
+  "Export your Havoc Cine setup to a single file — pick exactly what goes in. Restore brings back only what the file contains. Your Stremio sign-in is always left out.":
     "Exporte a configuração do HAVOC CINE para um único arquivo e escolha exatamente o que incluir. A restauração recupera apenas o conteúdo desse arquivo. O login do Stremio nunca é incluído.",
-  "How quickly the Harbor cursor moves with the right stick.":
+  "How quickly the Havoc Cine cursor moves with the right stick.":
     "Define a velocidade do cursor do HAVOC CINE ao usar o analógico direito.",
   "Keyboard size": "Tamanho do teclado",
   "Monochrome (White)": "Monocromático (branco)",
@@ -136,14 +136,14 @@ const sourceCoverage: Record<string, string> = {
   "Fill in the details, then Subscribe": "Preencha os dados e pressione Inscrever-se",
   "This is the part people get stuck on. None of it is checked and nothing is billed. Give the app any name, any URL, pick a type of use, and write a sentence for the summary. The contact fields can be anything real enough to look sensible. Tick the agreement and press Subscribe.":
     "Esta é a parte que costuma causar dúvidas. Nenhum dado é verificado e não há cobrança. Dê qualquer nome e URL ao aplicativo, escolha um tipo de uso e escreva uma frase no resumo. Preencha os campos de contato com dados plausíveis, marque o aceite e pressione Inscrever-se.",
-  "For Application URL anything works, for example https://harborcommunity.site. TMDB never visits it.":
+  "For Application URL anything works, for example https://havoc.gg. TMDB never visits it.":
     "Qualquer endereço funciona como URL do aplicativo, por exemplo https://harborcommunity.site. O TMDB não acessa esse endereço.",
   "That was the hard part": "A parte difícil terminou",
   "TMDB confirms the key is created. Follow the link it gives you to see your API key details.":
     "O TMDB confirma a criação da chave. Siga o link exibido para ver os detalhes da sua chave de API.",
   "Copy your API Key": "Copie sua chave de API",
-  "Back on the API page, scroll to the bottom. Copy the value under API Key and paste it into Harbor. Harbor saves it on its own.":
-    "De volta à página da API, role até o fim. Copie o valor em API Key e cole no Harbor. O HAVOC CINE salva automaticamente.",
+  "Back on the API page, scroll to the bottom. Copy the value under API Key and paste it into Havoc Cine. Havoc Cine saves it on its own.":
+    "De volta à página da API, role até o fim. Copie o valor em API Key e cole no Havoc Cine. O HAVOC CINE salva automaticamente.",
   "Take the short API Key at the very bottom, not the long API Read Access Token above it.":
     "Use a chave curta no fim da página, não o longo API Read Access Token exibido acima.",
   "Get your free TMDB key": "Obtenha sua chave gratuita do TMDB",
@@ -151,7 +151,7 @@ const sourceCoverage: Record<string, string> = {
     "Gratuita para sempre no uso pessoal. Nenhuma cobrança.",
   "Bring your own keys": "Use suas próprias chaves",
   "Where you watch from": "De onde você assiste",
-  "Sets streaming availability and the Now Playing release window. Pick a country and Harbor offers to match the interface, metadata, subtitle, and audio languages to it.":
+  "Sets streaming availability and the Now Playing release window. Pick a country and Havoc Cine offers to match the interface, metadata, subtitle, and audio languages to it.":
     "Define a disponibilidade de streaming e a janela de lançamentos Em cartaz. Escolha um país e o HAVOC CINE poderá ajustar os idiomas da interface, dos metadados, das legendas e do áudio.",
   "repo.json identifies and versions the plugin. Filtering, title cleanup, volumes, chapters, dates, and views are returned by example.plugin.js.":
     "O repo.json identifica e controla a versão do plugin. Filtros, limpeza de títulos, volumes, capítulos, datas e visualizações são retornados por example.plugin.js.",
@@ -164,7 +164,7 @@ const sourceCoverage: Record<string, string> = {
   // Targeted terminology and variant repairs that must win over broad sweep layers.
   "No correction (default)": "Sem correção (padrão)",
   "Theme preset": "Tema predefinido",
-  "No metadata addon detected. Harbor is falling back to Cinemeta so titles still load, but turn this back on unless you are installing one.":
+  "No metadata addon detected. Havoc Cine is falling back to Cinemeta so titles still load, but turn this back on unless you are installing one.":
     "Nenhum addon de metadados foi detectado. O HAVOC CINE está usando o Cinemeta para continuar carregando os títulos, mas reative esta opção a menos que esteja instalando outro addon.",
   "Auto sync": "Sincronização automática",
   "Cancel sync": "Cancelar sincronização",
@@ -359,13 +359,13 @@ const sourceCoverage: Record<string, string> = {
 };
 
 const pluralForms: Record<string, readonly [string, string]> = {
-  "Add {n} titles from your Harbor watchlist to Trakt? Trakt skips any it already has.": [
-    "Adicionar {n} título da sua lista do Harbor ao Trakt? O Trakt ignora o que já tiver.",
-    "Adicionar {n} títulos da sua lista do Harbor ao Trakt? O Trakt ignora os que já tiver.",
+  "Add {n} titles from your Havoc Cine watchlist to Trakt? Trakt skips any it already has.": [
+    "Adicionar {n} título da sua lista do Havoc Cine ao Trakt? O Trakt ignora o que já tiver.",
+    "Adicionar {n} títulos da sua lista do Havoc Cine ao Trakt? O Trakt ignora os que já tiver.",
   ],
-  "Add {n} titles from your Trakt watchlist to Harbor?": [
-    "Adicionar {n} título da sua lista do Trakt ao Harbor?",
-    "Adicionar {n} títulos da sua lista do Trakt ao Harbor?",
+  "Add {n} titles from your Trakt watchlist to Havoc Cine?": [
+    "Adicionar {n} título da sua lista do Trakt ao Havoc Cine?",
+    "Adicionar {n} títulos da sua lista do Trakt ao Havoc Cine?",
   ],
   "After {n} episodes": ["Após {n} episódio", "Após {n} episódios"],
   "All {n} channels loaded": ["{n} canal carregado", "Todos os {n} canais carregados"],
@@ -408,9 +408,9 @@ const pluralForms: Record<string, readonly [string, string]> = {
     "Em alta · +{n} estrela em 24 h",
     "Em alta · +{n} estrelas em 24 h",
   ],
-  "Saved harbor-anime-diagnostics.txt ({n} entries). Send us that file.": [
-    "harbor-anime-diagnostics.txt salvo ({n} entrada). Envie esse arquivo para nós.",
-    "harbor-anime-diagnostics.txt salvo ({n} entradas). Envie esse arquivo para nós.",
+  "Saved havoc-anime-diagnostics.txt ({n} entries). Send us that file.": [
+    "havoc-anime-diagnostics.txt salvo ({n} entrada). Envie esse arquivo para nós.",
+    "havoc-anime-diagnostics.txt salvo ({n} entradas). Envie esse arquivo para nós.",
   ],
   "Saved {n} entries to {path}. Send us that file.": [
     "{n} entrada salva em {path}. Envie esse arquivo para nós.",
@@ -521,9 +521,9 @@ const pluralForms: Record<string, readonly [string, string]> = {
     "{n} títulos precisam de revisão. Ajude-nos a identificá-los.",
   ],
   "{n} titles together": ["{n} título junto", "{n} títulos juntos"],
-  "{n} tracker request blocked this session. Harbor itself sends zero telemetry.": [
-    "{n} solicitação de rastreador bloqueada nesta sessão. O Harbor não envia telemetria.",
-    "{n} solicitações de rastreador bloqueadas nesta sessão. O Harbor não envia telemetria.",
+  "{n} tracker request blocked this session. Havoc Cine itself sends zero telemetry.": [
+    "{n} solicitação de rastreador bloqueada nesta sessão. O Havoc Cine não envia telemetria.",
+    "{n} solicitações de rastreador bloqueadas nesta sessão. O Havoc Cine não envia telemetria.",
   ],
   "{n} votes": ["{n} voto", "{n} votos"],
   "{n} winner": ["{n} vencedor", "{n} vencedores"],

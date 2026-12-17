@@ -9,7 +9,7 @@ import {
   isAnimeId,
 } from "@/lib/series-episodes";
 import { useSettings } from "@/lib/settings";
-import { harborImdbEpisodes } from "@/lib/providers/harbor-imdb";
+import { havocImdbEpisodes } from "@/lib/providers/havoc-imdb";
 import {
   applyTmdbEpisodeNames,
   needsTmdbEpisodeDetails,
@@ -51,7 +51,7 @@ export function useSeasonBrowser(
     if (!open) return;
     let cancelled = false;
     setImdbRatings(new Map());
-    void harborImdbEpisodes(effMeta.id).then((map) => {
+    void havocImdbEpisodes(effMeta.id).then((map) => {
       if (!cancelled && map.size > 0) setImdbRatings(map);
     });
     return () => {

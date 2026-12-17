@@ -1,6 +1,6 @@
 # Experimental → beta: explicit, recoverable return
 
-> Note: the managed installer was renamed from Harbor Setup to Harbor Shipyard on
+> Note: the managed installer was renamed from Havoc Cine Setup to Havoc Cine Installer on
 > 2026-10-16. References below keep the name that was in use when they were written.
 
 ## Status and scope
@@ -16,10 +16,10 @@ release gates, not assumed successes.
 
 1. Enable experimental in Settings → Updates & backup → Experimental builds.
 2. An experimental build is installable only when its manifest approves at least
-   one compatible beta and declares recovery protocol 1 for Harbor Setup.
-3. Download, then approve installation. Harbor saves a local `.harbx` backup and
+   one compatible beta and declares recovery protocol 1 for Havoc Cine Setup.
+3. Download, then approve installation. Havoc Cine saves a local `.harbx` backup and
    the source build's approved return choices. If this copy originally came from
-   NSIS, Harbor creates its recovery marker only after verifying the signed Setup
+   NSIS, Havoc Cine creates its recovery marker only after verifying the signed Setup
    executable and immediately before launch. The installer keeps the previous
    application directory until the new main UI acknowledges successful startup.
 4. To finish testing, choose **Return to beta**, select an approved version,
@@ -33,7 +33,7 @@ installs or downgrades the app. Stable/beta background comparisons are unchanged
 ## Approval contract and publishing
 
 Use `deploy/scripts/experimental-release.mjs --return-plan FILE` in the sibling
-`harbor-hosted-experimental` checkout, along with the existing command/options.
+`havoc-hosted-experimental` checkout, along with the existing command/options.
 Pass the same file to plan/upload/preview/publish. Upload still never publishes.
 
 The JSON file has this shape (illustrative only; none of these values approves
@@ -51,7 +51,7 @@ an actual build):
       "dataCompatible": true,
       "recoveryProtocol": 1,
       "payloadVersion": 9122,
-      "url": "https://downloads.example/updates/Harbor_0.9.122_x64-installer.exe",
+      "url": "https://downloads.example/updates/Havoc Cine_0.9.122_x64-installer.exe",
       "signature": "REAL_SIGNATURE_FROM_THIS_EXACT_INSTALLER",
       "size": 123456789,
       "evidence": "Reference to the completed disposable-Windows return test"
@@ -97,17 +97,17 @@ before allowing affected experimental builds to ship.
   and a recovery executable remain available for manual recovery.
 - A power cut between directory renames may leave the normal shortcut unusable.
   This is recoverable, **not guaranteed power-loss atomic**. Use the retained
-  `Recover-Harbor.exe --recover-only --target-dir "FULL_INSTALL_DIRECTORY"`
+  `Recover-Havoc Cine.exe --recover-only --target-dir "FULL_INSTALL_DIRECTORY"`
   command documented in the transaction's `RECOVERY.txt`. Never substitute a
   broad directory, delete a recovery folder mid-install or run uninstall.
-- The active transaction is the sibling `.Harbor.harbor-transition` for an
-  installation named `Harbor` (custom directory names use the same pattern).
+- The active transaction is the sibling `.Havoc Cine.havoc-transition` for an
+  installation named `Havoc Cine` (custom directory names use the same pattern).
   Completed/failed transaction folders gain `-retained-<timestamp>`. These copies
   are deliberately not automatically deleted; account for their disk usage and
   inspect before manual cleanup. Extraction-failure folders may contain only a
   partial stage; the original app remains usable.
 - Profile backups are under the app-data `update-recovery/<id>/profile.harbx`.
-  They use the existing Harbor backup format, not a full browser/database image.
+  They use the existing Havoc Cine backup format, not a full browser/database image.
   They may contain service credentials and must remain private. Stremio sign-in
   remains excluded by the existing backup contract. Cloud changes are not undone.
 - Never auto-import an older profile snapshot: that would lose testing-period

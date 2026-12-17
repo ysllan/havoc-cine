@@ -188,7 +188,7 @@ export class Takeover {
     try {
       const context = new AudioContext();
       await context.audioWorklet.addModule(workletUrl);
-      const node = new AudioWorkletNode(context, "harbor-scratch", {
+      const node = new AudioWorkletNode(context, "havoc-scratch", {
         numberOfInputs: 0,
         numberOfOutputs: 1,
         outputChannelCount: [2],

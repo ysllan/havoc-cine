@@ -5,20 +5,20 @@ import { useSessionState } from "@/lib/session-state";
 import { useScrollMemory, useView } from "@/lib/view";
 import {
   fetchRankManifest,
-  type HarborRankExplanation,
+  type HavocRankExplanation,
   type PeopleDept,
   type PersonRankEntry,
   type RankManifest,
   type RankSource,
-} from "@/lib/harbor-rank";
-import { isHarborExplanation, usePeopleRankings } from "@/lib/people-rankings";
+} from "@/lib/havoc-rank";
+import { isHavocExplanation, usePeopleRankings } from "@/lib/people-rankings";
 import { BornToday } from "./people/born-today";
 import { PeopleSourceSwitch } from "./people/people-source-switch";
 import { PeopleFilterBar } from "./people/people-filter-bar";
 import { PeopleRankList } from "./people/people-rank-list";
 import { PeopleHero } from "./people/people-hero";
 import { PeopleJumpIndex, presentBands } from "./people/people-tier-band";
-import { HowHarborRankWorks } from "./people/how-harbor-rank-works";
+import { HowHavocRankWorks } from "./people/how-havoc-rank-works";
 
 type Country = {
   iso: string;
@@ -28,7 +28,7 @@ type Country = {
   file?: boolean;
   enough?: boolean;
 };
-type Person = HarborRankExplanation | PersonRankEntry;
+type Person = HavocRankExplanation | PersonRankEntry;
 
 type PeopleInit = {
   source?: RankSource;
@@ -38,7 +38,7 @@ type PeopleInit = {
 } | null;
 
 function heroHasArt(person: Person, source: RankSource): boolean {
-  if (source === "harbor") return true;
+  if (source === "havoc") return true;
   if (person.profilePath) return true;
   return "knownFor" in person && (person.knownFor?.length ?? 0) > 0;
 }
@@ -50,7 +50,7 @@ export function PeopleView({ init }: { init: PeopleInit }) {
 
   const [source, setSource] = useSessionState<RankSource>(
     "people.source",
-    init?.source ?? "harbor",
+    init?.source ?? "havoc",
   );
   const [dept, setDept] = useSessionState<PeopleDept>("people.department", init?.dept ?? "Acting");
   const [country, setCountry] = useSessionState<string | null>("people.country", null);
@@ -122,7 +122,7 @@ export function PeopleView({ init }: { init: PeopleInit }) {
   const { status, people } = usePeopleRankings({
     source,
     dept,
-    country: source === "harbor" ? serverCountry : null,
+    country: source === "havoc" ? serverCountry : null,
     nonce: reloadNonce,
   });
 
@@ -152,13 +152,13 @@ export function PeopleView({ init }: { init: PeopleInit }) {
   const heroShown = heroEligible && !!heroCandidate && heroHasArt(heroCandidate, source);
 
   const topScore = useMemo(() => {
-    if (source !== "harbor") return null;
-    for (const p of filtered) if (isHarborExplanation(p) && p.score !== null) return p.score;
+    if (source !== "havoc") return null;
+    for (const p of filtered) if (isHavocExplanation(p) && p.score !== null) return p.score;
     return null;
   }, [filtered, source]);
 
   const bands = useMemo(() => {
-    const explained = source === "harbor" ? (filtered as HarborRankExplanation[]) : null;
+    const explained = source === "havoc" ? (filtered as HavocRankExplanation[]) : null;
     const rankedAll: Person[] = explained ? explained.filter((p) => p.score !== null) : filtered;
     const body =
       heroShown && heroCandidate ? rankedAll.filter((p) => p.id !== heroCandidate.id) : rankedAll;
@@ -253,7 +253,7 @@ export function PeopleView({ init }: { init: PeopleInit }) {
         </div>
       </div>
 
-      <HowHarborRankWorks open={explainOpen} onClose={() => setExplainOpen(false)} />
+      <HowHavocRankWorks open={explainOpen} onClose={() => setExplainOpen(false)} />
       <BackToTop scrollRef={scrollRef} />
     </main>
   );

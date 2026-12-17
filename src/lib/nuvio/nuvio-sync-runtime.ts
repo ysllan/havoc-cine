@@ -40,17 +40,17 @@ export function useNuvioSyncLoop(enabled = true): void {
 
     window.addEventListener("focus", onFocus);
     document.addEventListener("visibilitychange", onFocus);
-    window.addEventListener("harbor:nuvio-profile-changed", onNuvioEvent);
-    window.addEventListener("harbor:nuvio-state-changed", onNuvioEvent);
-    window.addEventListener("harbor:account-provider-changed", onNuvioEvent);
+    window.addEventListener("havoc:nuvio-profile-changed", onNuvioEvent);
+    window.addEventListener("havoc:nuvio-state-changed", onNuvioEvent);
+    window.addEventListener("havoc:account-provider-changed", onNuvioEvent);
 
     return () => {
       window.clearInterval(timer);
       window.removeEventListener("focus", onFocus);
       document.removeEventListener("visibilitychange", onFocus);
-      window.removeEventListener("harbor:nuvio-profile-changed", onNuvioEvent);
-      window.removeEventListener("harbor:nuvio-state-changed", onNuvioEvent);
-      window.removeEventListener("harbor:account-provider-changed", onNuvioEvent);
+      window.removeEventListener("havoc:nuvio-profile-changed", onNuvioEvent);
+      window.removeEventListener("havoc:nuvio-state-changed", onNuvioEvent);
+      window.removeEventListener("havoc:account-provider-changed", onNuvioEvent);
     };
   }, [enabled]);
 }

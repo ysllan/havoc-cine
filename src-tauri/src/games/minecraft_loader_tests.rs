@@ -4,7 +4,7 @@ use std::{fs, path::PathBuf};
 
 struct Fixture { base: PathBuf, root: PathBuf }
 impl Fixture {
-    fn new() -> Self { let base = std::env::var_os("HARBOR_GAME_TEST_ROOT").map(PathBuf::from).unwrap_or_else(std::env::temp_dir); fs::create_dir_all(&base).unwrap(); let root = base.join(format!("minecraft-loader-{}", uuid::Uuid::new_v4())); fs::create_dir(&root).unwrap(); Self { base, root } }
+    fn new() -> Self { let base = std::env::var_os("HAVOC_GAME_TEST_ROOT").map(PathBuf::from).unwrap_or_else(std::env::temp_dir); fs::create_dir_all(&base).unwrap(); let root = base.join(format!("minecraft-loader-{}", uuid::Uuid::new_v4())); fs::create_dir(&root).unwrap(); Self { base, root } }
 }
 impl Drop for Fixture { fn drop(&mut self) { let root = self.root.canonicalize().unwrap(); assert!(root.starts_with(self.base.canonicalize().unwrap())); assert!(root.file_name().unwrap().to_string_lossy().starts_with("minecraft-loader-")); fs::remove_dir_all(root).unwrap(); } }
 

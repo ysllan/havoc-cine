@@ -1,8 +1,8 @@
 import { authenticatedFetch } from "./authenticated-fetch";
 import { authToken, currentAuthor } from "@/lib/theme-auth";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 
-const SOCIAL_BASE = `${HARBOR_API_BASE}/themes/api/social`;
+const SOCIAL_BASE = `${HAVOC_API_BASE}/themes/api/social`;
 const PROFILE_ENDPOINT = `${SOCIAL_BASE}/me/profile`;
 
 export function nameEquals(a: string | null | undefined, b: string | null | undefined): boolean {

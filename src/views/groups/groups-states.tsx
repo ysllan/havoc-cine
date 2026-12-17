@@ -7,7 +7,7 @@ export function GroupsSkeleton({ count = 8 }: { count?: number }) {
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={i}
-          className="harbor-shimmer relative flex h-[148px] flex-col gap-3 rounded-lg p-4 ring-1 ring-edge-soft"
+          className="havoc-shimmer relative flex h-[148px] flex-col gap-3 rounded-lg p-4 ring-1 ring-edge-soft"
           style={{ ["--ai-delay" as string]: `${i * 90}ms` }}
         >
           <div className="flex items-center gap-3">

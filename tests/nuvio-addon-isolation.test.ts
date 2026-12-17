@@ -94,7 +94,7 @@ import { installAddon, uninstallAddon, loadInstalled } from "@/lib/addon-store";
 
 test("Nuvio multi-profile addon isolation and syncing", async (t) => {
   localStorage.clear();
-  localStorage.setItem("harbor.account-provider", "nuvio");
+  localStorage.setItem("havoc.account-provider", "nuvio");
 
   saveNuvioState({
     activeProfileIndex: 2,
@@ -226,7 +226,7 @@ test("Nuvio multi-profile addon isolation and syncing", async (t) => {
       assert.ok(slot2Cache.some((a) => a.url === "https://addon3.nuvio.tv/manifest.json"));
 
       // Stremio storage must not have this installed addon
-      assert.equal(localStorage.getItem("harbor.installed-addons.default"), null);
+      assert.equal(localStorage.getItem("havoc.installed-addons.default"), null);
 
       // Now uninstall it
       await uninstallAddon("com.test.nuvioaddon", "https://addon3.nuvio.tv/manifest.json");
@@ -241,12 +241,12 @@ test("Nuvio multi-profile addon isolation and syncing", async (t) => {
     "saveNuvioState purges private addons and dismissals across account switches",
     () => {
       localStorage.setItem(
-        "harbor.installed-addons.nuvio-1",
+        "havoc.installed-addons.nuvio-1",
         JSON.stringify([{ transportUrl: "secret-a" }]),
       );
-      localStorage.setItem("harbor.cw.dismissed.private.v1.nuvio-1", JSON.stringify(["tt12345"]));
+      localStorage.setItem("havoc.cw.dismissed.private.v1.nuvio-1", JSON.stringify(["tt12345"]));
       localStorage.setItem(
-        "harbor.installed-addons.default",
+        "havoc.installed-addons.default",
         JSON.stringify([{ transportUrl: "stremio-addon" }]),
       );
 
@@ -265,11 +265,11 @@ test("Nuvio multi-profile addon isolation and syncing", async (t) => {
       });
 
       // Nuvio slot caches must be wiped
-      assert.equal(localStorage.getItem("harbor.installed-addons.nuvio-1"), null);
-      assert.equal(localStorage.getItem("harbor.cw.dismissed.private.v1.nuvio-1"), null);
+      assert.equal(localStorage.getItem("havoc.installed-addons.nuvio-1"), null);
+      assert.equal(localStorage.getItem("havoc.cw.dismissed.private.v1.nuvio-1"), null);
 
       // Stremio addons must be untouched
-      assert.notEqual(localStorage.getItem("harbor.installed-addons.default"), null);
+      assert.notEqual(localStorage.getItem("havoc.installed-addons.default"), null);
     },
   );
 
@@ -277,25 +277,25 @@ test("Nuvio multi-profile addon isolation and syncing", async (t) => {
     "signOutNuvio purges Nuvio manual watched and slot caches without touching Stremio manual watched",
     async () => {
       localStorage.setItem(
-        "harbor.manualwatched.v1.stremio-profile-xyz",
+        "havoc.manualwatched.v1.stremio-profile-xyz",
         JSON.stringify(["tt1234:1:1"]),
       );
-      localStorage.setItem("harbor.manualwatched.v1.nuvio.1", JSON.stringify(["tt1234:1:1"]));
+      localStorage.setItem("havoc.manualwatched.v1.nuvio.1", JSON.stringify(["tt1234:1:1"]));
       localStorage.setItem(
-        "harbor.installed-addons.nuvio-1",
+        "havoc.installed-addons.nuvio-1",
         JSON.stringify([{ transportUrl: "debrid-key" }]),
       );
-      localStorage.setItem("harbor.cw.dismissed.private.v1.nuvio-1", JSON.stringify(["tt999"]));
+      localStorage.setItem("havoc.cw.dismissed.private.v1.nuvio-1", JSON.stringify(["tt999"]));
 
       await signOutNuvio();
 
       // Nuvio keys must be cleared
-      assert.equal(localStorage.getItem("harbor.manualwatched.v1.nuvio.1"), null);
-      assert.equal(localStorage.getItem("harbor.installed-addons.nuvio-1"), null);
-      assert.equal(localStorage.getItem("harbor.cw.dismissed.private.v1.nuvio-1"), null);
+      assert.equal(localStorage.getItem("havoc.manualwatched.v1.nuvio.1"), null);
+      assert.equal(localStorage.getItem("havoc.installed-addons.nuvio-1"), null);
+      assert.equal(localStorage.getItem("havoc.cw.dismissed.private.v1.nuvio-1"), null);
 
       // Stremio manual watched key MUST be intact
-      assert.notEqual(localStorage.getItem("harbor.manualwatched.v1.stremio-profile-xyz"), null);
+      assert.notEqual(localStorage.getItem("havoc.manualwatched.v1.stremio-profile-xyz"), null);
     },
   );
 });

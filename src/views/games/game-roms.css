@@ -1643,7 +1643,7 @@
   margin-top: 14px;
 }
 
-/* Match the scale of Harbor's film heroes without a second navigation strip. */
+/* Match the scale of Havoc Cine's film heroes without a second navigation strip. */
 .games-rom-hero {
   min-height: calc(570px + var(--games-chrome-inset));
   justify-content: center;

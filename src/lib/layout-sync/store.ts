@@ -36,7 +36,7 @@ export function readSettingsFor(profileId: string): Settings | null {
 }
 
 /**
- * A LINKED profile resolves to harbor.settings.shared, so its layout genuinely belongs
+ * A LINKED profile resolves to havoc.settings.shared, so its layout genuinely belongs
  * to every other linked profile too. That is not a bug to route around here: it is what
  * settingsLinked means, and two linked profiles converging on one layout is correct.
  * Per-profile layouts only diverge once a profile is unlinked.

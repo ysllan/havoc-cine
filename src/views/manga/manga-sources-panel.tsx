@@ -168,7 +168,7 @@ function CustomRow({
           </p>
         )}
         {editing && (
-          <div className="harbor-rise border-t border-edge-soft p-5">
+          <div className="havoc-rise border-t border-edge-soft p-5">
             <SourceEditor source={source} onDone={() => setEditing(false)} />
           </div>
         )}
@@ -263,7 +263,7 @@ function ByosOption({
         {row}
       </button>
       {open && (
-        <div className="harbor-rise flex flex-col gap-2.5 border-t border-edge-soft p-5">
+        <div className="havoc-rise flex flex-col gap-2.5 border-t border-edge-soft p-5">
           <input
             value={url}
             autoFocus
@@ -330,7 +330,7 @@ export function MangaSourcesView({
   return (
     <div
       className="mx-auto flex w-full max-w-2xl flex-col gap-6"
-      style={{ animation: "harbor-view-in 0.4s cubic-bezier(0.32,0.72,0.24,1) both" }}
+      style={{ animation: "havoc-view-in 0.4s cubic-bezier(0.32,0.72,0.24,1) both" }}
     >
       <div className="flex items-center justify-between gap-3">
         <button
@@ -359,7 +359,7 @@ export function MangaSourcesView({
         </h1>
         <p className="max-w-xl text-[15.5px] leading-relaxed text-ink-muted">
           {t(
-            "Harbor does not host any manga or any sources. Connect your own server or open a folder you already have, and mix as many as you like.",
+            "Havoc Cine does not host any manga or any sources. Connect your own server or open a folder you already have, and mix as many as you like.",
           )}
         </p>
       </div>

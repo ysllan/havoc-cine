@@ -44,7 +44,7 @@ export default {
   "games.stardew.dependentsError":
     "Un mod activé nécessite cette version. Désactivez-le d’abord ou choisissez une version compatible.",
   "games.stardew.unmanagedError":
-    "Ce mod existe déjà hors des registres de Harbor. Déplacez la copie existante avant l’importation.",
+    "Ce mod existe déjà hors des registres de Havoc Cine. Déplacez la copie existante avant l’importation.",
   "games.stardew.archiveError":
     "Choisissez un ZIP contenant un seul dossier de mod prêt à l’emploi, jusqu’à 32 Mo (128 Mo décompressés). Le code source n’est pas un mod installable.",
   "games.stardew.moreFiles": "{count} fichiers supplémentaires",

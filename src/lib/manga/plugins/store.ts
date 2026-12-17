@@ -1,7 +1,7 @@
 import type { InstalledPlugin } from "./types";
 import { createPluginStore } from "./store-factory";
 
-const store = createPluginStore<InstalledPlugin>("harbor-manga-plugins");
+const store = createPluginStore<InstalledPlugin>("havoc-manga-plugins");
 
 export const subscribePlugins = store.subscribe;
 export const installedPluginsSync = store.pluginsSync;

@@ -3,10 +3,10 @@ const plugins: Record<string, string> = {
   Repositories: "Repositorys",
   "Installed plugins": "Installierte Plugins",
   "Plugin repositories": "Plugin-Repositorys",
-  "Plugins run in the desktop app. Open Harbor on your computer to add and manage them.":
+  "Plugins run in the desktop app. Open Havoc Cine on your computer to add and manage them.":
     "Plugins laufen in der Desktop-App. Öffne HAVOC CINE auf deinem Computer, um sie hinzuzufügen und zu verwalten.",
   "Use plugins": "Plugins verwenden",
-  "Plugins are small scripts that look for streams on sites Harbor does not know about. Everything here was installed by you, from repositories you chose.":
+  "Plugins are small scripts that look for streams on sites Havoc Cine does not know about. Everything here was installed by you, from repositories you chose.":
     "Plugins sind kleine Skripte, die auf Seiten nach Streams suchen, die HAVOC CINE nicht kennt. Alles hier hast du selbst installiert, aus Repositorys, die du ausgewählt hast.",
   "Ask every enabled plugin for streams when you press Play. Turn this off to pause them all without removing anything.":
     "Fragt beim Drücken von Abspielen jedes aktivierte Plugin nach Streams. Ausschalten pausiert alle Plugins, ohne etwas zu entfernen.",
@@ -38,7 +38,7 @@ const plugins: Record<string, string> = {
     "Nach {n} Fehlern pausiert. Schalte es wieder ein, um es erneut zu versuchen.",
   "Paused after {n} failures. Turn it back on to try again.#one":
     "Nach {n} Fehler pausiert. Schalte es wieder ein, um es erneut zu versuchen.",
-  "Needs Harbor {version} or newer.": "Benötigt HAVOC CINE {version} oder neuer.",
+  "Needs Havoc Cine {version} or newer.": "Benötigt HAVOC CINE {version} oder neuer.",
   "This file is not a stream plugin.": "Diese Datei ist kein Stream-Plugin.",
   "Turned off by its repository.": "Vom Repository deaktiviert.",
   "Plugin files changed on disk. Reinstall it from its repository.":
@@ -85,14 +85,14 @@ const plugins: Record<string, string> = {
   "Removed {name}.": "{name} entfernt.",
   "Updated {name} to v{version}.": "{name} auf v{version} aktualisiert.",
   "Reverted {name} to v{version}.": "{name} auf v{version} zurückgesetzt.",
-  "Paste the manifest link of a repository you trust. Harbor reads its own plugin repositories and provider-script repositories as they are, and installs nothing until you choose to.":
+  "Paste the manifest link of a repository you trust. Havoc Cine reads its own plugin repositories and provider-script repositories as they are, and installs nothing until you choose to.":
     "Füge den Manifest-Link eines Repositorys ein, dem du vertraust. HAVOC CINE liest eigene Plugin-Repositorys und Provider-Skript-Repositorys so, wie sie sind, und installiert nichts, bevor du es entscheidest.",
   "Repository link": "Repository-Link",
-  "Any GitHub link works, raw or not. Harbor adds /manifest.json when it is missing. Paste several to add them all.":
+  "Any GitHub link works, raw or not. Havoc Cine adds /manifest.json when it is missing. Paste several to add them all.":
     "Jeder GitHub-Link funktioniert, raw oder nicht. HAVOC CINE ergänzt /manifest.json, wenn es fehlt. Füge mehrere ein, um alle hinzuzufügen.",
   "Only https links are accepted.": "Nur https-Links werden akzeptiert.",
   "That link did not answer.": "Dieser Link hat nicht geantwortet.",
-  "This does not look like a plugin repository. Harbor expects { name, plugins } or a provider-script manifest with scrapers.":
+  "This does not look like a plugin repository. Havoc Cine expects { name, plugins } or a provider-script manifest with scrapers.":
     "Das sieht nicht nach einem Plugin-Repository aus. HAVOC CINE erwartet { name, plugins } oder ein Provider-Skript-Manifest mit scrapers.",
   "This is a manga repository. Add it from the Manga page.":
     "Das ist ein Manga-Repository. Füge es auf der Manga-Seite hinzu.",
@@ -121,7 +121,7 @@ const plugins: Record<string, string> = {
   "Checksum did not match the manifest.": "Die Prüfsumme stimmt nicht mit dem Manifest überein.",
   "Checking for updates": "Nach Updates suchen",
   "Check repositories daily": "Repositorys täglich prüfen",
-  "Once a day, look for newer versions and show an Update button here. Harbor never installs an update by itself.":
+  "Once a day, look for newer versions and show an Update button here. Havoc Cine never installs an update by itself.":
     "Sucht einmal am Tag nach neueren Versionen und zeigt hier einen Aktualisieren-Button. HAVOC CINE installiert nie von selbst ein Update.",
   "Settings this plugin asked for. Stored on this computer only.":
     "Einstellungen, die dieses Plugin angefragt hat. Nur auf diesem Computer gespeichert.",
@@ -130,7 +130,7 @@ const plugins: Record<string, string> = {
   "{n} of {m} answered, {k} failed": "{n} von {m} geantwortet, {k} fehlgeschlagen",
   "Install all": "Alle installieren",
   "Installing {done} of {total}": "{done} von {total} wird installiert",
-  "Small scripts that find streams, manga and books on sites Harbor does not know about, installed from repositories you choose.":
+  "Small scripts that find streams, manga and books on sites Havoc Cine does not know about, installed from repositories you choose.":
     "Kleine Skripte, die Streams, Manga und Bücher auf Seiten finden, die HAVOC CINE nicht kennt, installiert aus Repositorys, die du auswählst.",
   "Remove all": "Alle entfernen",
 };

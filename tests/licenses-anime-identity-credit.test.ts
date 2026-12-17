@@ -30,5 +30,5 @@ test("The download notice is registered and distinguishes data licenses from app
   assert.match(panel, /import\.meta\.glob\("\.\.\/\.\.\/assets\/licenses\/\*\.txt"/);
   assert.match(notice, /Open Database License \(ODbL\) v1\.0/);
   assert.match(notice, /Database Contents License \(DbCL\) v1\.0/);
-  assert.match(notice, /separately licensed from Harbor's MIT-licensed software/);
+  assert.match(notice, /separately licensed from Havoc Cine's MIT-licensed software/);
 });

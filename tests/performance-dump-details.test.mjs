@@ -21,7 +21,7 @@ test("SIMKL diagnostic exports retain timing fields without unrelated detail val
         imgs: 0,
         vids: 0,
         detail: {
-          store: "harbor-stream-plugins",
+          store: "havoc-stream-plugins",
           subscriber: 2,
           durationMs: 17,
           source: "must-not-export",
@@ -42,7 +42,7 @@ test("SIMKL diagnostic exports retain timing fields without unrelated detail val
     caches: [],
     cacheHistory: new Map(),
     renderReport: [],
-    nativeMem: { harborRss: 0, webviewRss: 0, total: 0 },
+    nativeMem: { havocRss: 0, webviewRss: 0, total: 0 },
     ramTier: "high",
     capabilities: { jsHeap: true, longTasks: true, nativeRss: false },
     drift: { ticks: 0, maxDriftMs: 0, stalls: 0, hiddenTicks: 0 },
@@ -50,5 +50,5 @@ test("SIMKL diagnostic exports retain timing fields without unrelated detail val
   });
   assert.match(text, /simkl:response-json \{"path":"\/sync\/activities","durationMs":42\}/);
   assert.doesNotMatch(text, /must-not-export|privateField/);
-  assert.match(text, /plugin-store:subscriber .*"store":"harbor-stream-plugins","subscriber":2/);
+  assert.match(text, /plugin-store:subscriber .*"store":"havoc-stream-plugins","subscriber":2/);
 });

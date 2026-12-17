@@ -1,8 +1,8 @@
 import { authToken } from "@/lib/theme-auth";
 import type { ProfileSummary } from "@/views/profile/profile-types";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 
-const API = `${HARBOR_API_BASE}/themes/api`;
+const API = `${HAVOC_API_BASE}/themes/api`;
 const WIDTH = 1500;
 const HEIGHT = 500;
 

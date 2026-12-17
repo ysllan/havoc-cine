@@ -5,7 +5,7 @@ struct Fixture(PathBuf);
 impl Fixture {
     fn new() -> Self {
         let root =
-            PathBuf::from(std::env::var("HARBOR_GAME_TEST_ROOT").expect("data-drive fixture root"))
+            PathBuf::from(std::env::var("HAVOC_GAME_TEST_ROOT").expect("data-drive fixture root"))
                 .join(format!("download-queue-{}", uuid::Uuid::new_v4()));
         fs::create_dir_all(&root).unwrap();
         Self(root)
@@ -16,7 +16,7 @@ impl Fixture {
 }
 impl Drop for Fixture {
     fn drop(&mut self) {
-        let parent = fs::canonicalize(std::env::var("HARBOR_GAME_TEST_ROOT").unwrap()).unwrap();
+        let parent = fs::canonicalize(std::env::var("HAVOC_GAME_TEST_ROOT").unwrap()).unwrap();
         let path = fs::canonicalize(&self.0).unwrap();
         assert_eq!(path.parent(), Some(parent.as_path()));
         assert!(path

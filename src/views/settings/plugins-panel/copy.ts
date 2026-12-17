@@ -5,11 +5,11 @@ type T = (key: string, vars?: Record<string, string | number>) => string;
 
 // The layer that runs Android extensions answers with its own sentence when it cannot start.
 // Recognising it keeps a missing runtime from reading as a plugin fault.
-const RUNTIME_GONE = /java runtime|HARBOR_JAVA|extension runtime is missing|extension bridge/i;
+const RUNTIME_GONE = /java runtime|HAVOC_JAVA|extension runtime is missing|extension bridge/i;
 
 function runtimeMissingText(t: T): string {
   return t(
-    "Harbor could not start the runtime that Android extensions need. Reinstall Harbor, or install Java 17 or newer, then try again.",
+    "Havoc Cine could not start the runtime that Android extensions need. Reinstall Havoc Cine, or install Java 17 or newer, then try again.",
   );
 }
 
@@ -30,7 +30,7 @@ export function errorText(t: T, e: unknown): string {
     case "not-a-repo":
     case "ebook-repo":
       return t(
-        "This does not look like a plugin repository. Harbor reads its own plugin manifests, provider-script manifests and Android extension repositories.",
+        "This does not look like a plugin repository. Havoc Cine reads its own plugin manifests, provider-script manifests and Android extension repositories.",
       );
     case "manga-repo":
       return t("This is a manga repository. Add it from the Manga page.");
@@ -89,7 +89,7 @@ export function stateCopy(t: T, p: PluginView): StateCopy {
         desc: null,
         warn: null,
         lock: (p.error ?? "").startsWith("min:")
-          ? t("Needs Harbor {version} or newer.", { version: (p.error ?? "").slice(4) })
+          ? t("Needs Havoc Cine {version} or newer.", { version: (p.error ?? "").slice(4) })
           : t("This file is not a stream plugin."),
       };
     case "repo-disabled":
@@ -107,7 +107,7 @@ export function stateCopy(t: T, p: PluginView): StateCopy {
     case "auto-paused":
       return {
         desc: null,
-        // The plugin is still switched on: the pause is Harbor standing it down. The row offers the
+        // The plugin is still switched on: the pause is Havoc Cine standing it down. The row offers the
         // retry, so this says what happened and leaves the action to the button beside it.
         warn: t("Stopped after {n} failures.", { n: 3 }),
         lock: null,

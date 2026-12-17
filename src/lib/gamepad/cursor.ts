@@ -1,10 +1,10 @@
-export type ControllerCursorId = "dot" | "ring" | "arrow" | "harbor" | "custom";
+export type ControllerCursorId = "dot" | "ring" | "arrow" | "havoc" | "custom";
 
 export const CONTROLLER_CURSOR_PRESETS: ReadonlyArray<ControllerCursorId> = [
   "dot",
   "ring",
   "arrow",
-  "harbor",
+  "havoc",
 ];
 
 export const CONTROLLER_CURSOR_SIZE_MIN = 16;

@@ -8,8 +8,8 @@ use std::{
     time::{Duration, Instant},
 };
 use tokio_util::sync::CancellationToken;
-pub(super) const ARG: &str = "--harbor-hydra-review-v1";
-const MAGIC: &[u8] = b"HARBOR-HYDRA-1\n";
+pub(super) const ARG: &str = "--havoc-hydra-review-v1";
+const MAGIC: &[u8] = b"HAVOC CINE-HYDRA-1\n";
 const MAX: usize = 8 * 1024 * 1024;
 #[derive(serde::Serialize, serde::Deserialize)]
 #[serde(deny_unknown_fields)]

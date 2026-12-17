@@ -17,7 +17,7 @@ export default {
     "Pertahankan file terpasang. HAVOC CINE memeriksa paket pembuat dan menyimpan versi sebelumnya sebelum pembaruan atau penghapusan berikutnya.",
   "games.wow.manager.keepVersion": "Pertahankan versi terpasang {version}",
   "games.wow.manager.keep": "Pertahankan",
-  "games.wow.manager.importSuccess": "Addon ini kini dikelola oleh Harbor.",
+  "games.wow.manager.importSuccess": "Addon ini kini dikelola oleh Havoc Cine.",
 
   "games.wow.manager.browse": "Cari addon",
   "games.wow.manager.managed": "Dikelola HAVOC CINE",
@@ -39,7 +39,7 @@ export default {
     "Kategori tidak tersedia. Anda tetap dapat mencari semua addon.",
   "games.wow.manager.partial":
     "Sebagian data penyedia tidak tersedia. Hasil mungkin tidak lengkap.",
-  "games.wow.manager.emptyManaged": "Belum ada addon yang dikelola Harbor.",
+  "games.wow.manager.emptyManaged": "Belum ada addon yang dikelola Havoc Cine.",
   "games.wow.manager.emptyBackups": "Belum ada versi sebelumnya yang disimpan.",
   "games.wow.manager.reviewNote":
     "Tinjau paket dan perubahan folder terlebih dahulu. Tutup WoW sebelum meninjau atau menerapkan perubahan.",

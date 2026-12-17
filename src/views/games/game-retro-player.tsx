@@ -80,12 +80,12 @@ export function GameRetroPlayer({
   const [bindings, setBindings] = useState<RetroBindings>({});
   const [selection, setSelection] = useState<string[]>([]);
   const controlsRestored = useRef(false);
-  const controlsKey = `harbor.retro.controls.${encodeURIComponent(game.profile)}.${game.system}`;
-  const sessionKey = "harbor.retro.active-session";
+  const controlsKey = `havoc.retro.controls.${encodeURIComponent(game.profile)}.${game.system}`;
+  const sessionKey = "havoc.retro.active-session";
   const send = (type: string, extra = {}) => {
     if (session)
       frame.current?.contentWindow?.postMessage(
-        { channel: "harbor-retro", id: game.sessionId, type, ...extra },
+        { channel: "havoc-retro", id: game.sessionId, type, ...extra },
         new URL(session.url).origin,
       );
   };
@@ -235,7 +235,7 @@ export function GameRetroPlayer({
       if (
         event.source !== frame.current?.contentWindow ||
         event.origin !== new URL(session.url).origin ||
-        event.data?.channel !== "harbor-retro"
+        event.data?.channel !== "havoc-retro"
       )
         return;
       if (event.data.id !== game.sessionId && event.data.type !== "load-error") return;

@@ -291,7 +291,7 @@ const music: Record<string, string> = {
   "music.home.discover": "Temukan musik yang ingin Anda simpan",
   "music.home.title": "Musik Anda. Dunia untuk dijelajahi.",
   "music.home.body":
-    "Bawa koleksi Anda, temukan favorit berikutnya, dan terus dengarkan di mana saja dalam Harbor.",
+    "Bawa koleksi Anda, temukan favorit berikutnya, dan terus dengarkan di mana saja dalam Havoc Cine.",
   "music.home.exploreRelease": "Jelajahi rilisan",
   "music.home.addFolder": "Tambah folder musik",
   "music.home.yourFiles": "Berkas Anda diutamakan",
@@ -525,7 +525,7 @@ const music: Record<string, string> = {
   "music.transport.repeatAll": "Ulangi semua",
   "music.transport.repeat": "Ulangi",
   "music.footer.connections": "Koneksi",
-  "music.footer.harbor": "HAVOC CINE",
+  "music.footer.havoc": "HAVOC CINE",
   "music.footer.setup": "Penyiapan",
   "music.hero.resumeAt": "{artist} di {source}, dijeda pada {time}",
   "music.hero.pausedAt": "Dijeda pada {time}",

@@ -23,7 +23,7 @@ test("app-managed bbcode links do not request native blank-window navigation", (
 
 test("bbcode link safety policy remains unchanged", () => {
   assert.doesNotMatch(renderBbcode("[url=javascript:alert(1)]unsafe[/url]"), /<a /);
-  assert.doesNotMatch(renderBbcode("https://bit.ly/harbor-test"), /<a /);
+  assert.doesNotMatch(renderBbcode("https://bit.ly/havoc-test"), /<a /);
 });
 
 test("external link routing accepts only HTTP(S) destinations", () => {
@@ -125,7 +125,7 @@ test("the global confirmation owns back navigation and modal focus", () => {
   assert.match(interstitialSource, /pushBackHandler\(/);
   assert.match(interstitialSource, /isBackKey\(e\)/);
   assert.match(interstitialSource, /addEventListener\("keydown", onKey, true\)/);
-  assert.match(interstitialSource, /addEventListener\("harbor:local-back", onLocalBack, true\)/);
+  assert.match(interstitialSource, /addEventListener\("havoc:local-back", onLocalBack, true\)/);
   assert.match(interstitialSource, /role="dialog"/);
   assert.match(interstitialSource, /aria-modal="true"/);
 });

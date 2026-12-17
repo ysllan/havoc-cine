@@ -12,7 +12,7 @@ const isTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window
  */
 export function tracePlayback(line: string): void {
   if (!isTauri) return;
-  void invoke("mpv_command", { cmd: ["print-text", `harbor: ${line}`] }).catch(() => {});
+  void invoke("mpv_command", { cmd: ["print-text", `havoc: ${line}`] }).catch(() => {});
 }
 
 /**

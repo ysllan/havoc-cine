@@ -7,7 +7,7 @@ import { createRoot } from "react-dom/client";
 import { JSDOM } from "jsdom";
 import ts from "typescript";
 import { ImdbIcon } from "../src/components/icons/imdb-icon.tsx";
-import { HarborMark } from "../src/components/icons/harbor-mark.tsx";
+import { HavocMark } from "../src/components/icons/havoc-mark.tsx";
 
 const output = ts.transpileModule(
   readFileSync(new URL("../src/components/shared-title-card.tsx", import.meta.url), "utf8"),
@@ -106,7 +106,7 @@ async function fixture(title, friends = []) {
     },
     "@/lib/i18n": { useT: () => t },
     "@/components/icons/imdb-icon": { ImdbIcon },
-    "@/components/icons/harbor-mark": { HarborMark },
+    "@/components/icons/havoc-mark": { HavocMark },
     "@/views/profile/profile-bits": {
       Avatar: ({ src, alias }) => React.createElement("img", { src, alt: alias }),
     },
@@ -149,7 +149,7 @@ for (const mediaType of ["movie", "series", "anime", "manga"]) {
     });
     try {
       assert.match(document.body.textContent, /قصة English طويلة 😭/);
-      assert.ok(document.querySelector('[aria-label="Harbor users average score 7.5/10"]'));
+      assert.ok(document.querySelector('[aria-label="Havoc Cine users average score 7.5/10"]'));
       if (mediaType === "manga") assert.match(document.body.textContent, /Chapter 123/);
       else assert.ok(document.querySelector('[aria-label="IMDb 8.4/10"] svg[role="img"]'));
       assert.doesNotMatch(document.body.textContent, /undefined|NaN/);
@@ -193,7 +193,7 @@ test("rating sources use icons and the card shows up to three friends with the r
     assert.match(score.firstElementChild.getAttribute("class"), /size-3[.]5.*eba018/);
     assert.match(row.textContent, /\+1/);
     assert.equal(
-      document.querySelector('[aria-label="Harbor users average score 7.5/10"]').textContent,
+      document.querySelector('[aria-label="Havoc Cine users average score 7.5/10"]').textContent,
       "7.5",
     );
     assert.equal(document.querySelector('[aria-label="IMDb 8.4/10"]').textContent, "IMDb8.4");

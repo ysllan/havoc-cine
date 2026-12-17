@@ -16,12 +16,12 @@ class SignatureTests(unittest.TestCase):
     def verify(self, entitlements, flags="adhoc,runtime"):
         def run(*args):
             if "--entitlements" in args:
-                return "Executable=/Applications/Harbor.app\n" + plistlib.dumps(entitlements).decode()
+                return "Executable=/Applications/Havoc Cine.app\n" + plistlib.dumps(entitlements).decode()
             return f"CodeDirectory v=20500 size=123 flags=0x10002({flags}) hashes=1\nTeamIdentifier=not set"
         with patch.object(signature, "run", run), patch.dict(os.environ, {
             "APPLE_SIGNING_IDENTITY": "", "APPLE_CERTIFICATE": ""
         }):
-            signature.verify(Path("Harbor.app"))
+            signature.verify(Path("Havoc Cine.app"))
 
     def test_stripped_or_false_entitlements_fail(self):
         for value in ({}, {"com.apple.security.cs.disable-library-validation": False}):

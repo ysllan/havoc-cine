@@ -50,7 +50,7 @@ export function TraktPanel() {
   };
 
   useEffect(() => {
-    if (settings.useTraktAvatar && traktAvatar && settings.harborAvatar !== traktAvatar) {
+    if (settings.useTraktAvatar && traktAvatar && settings.havocAvatar !== traktAvatar) {
       pushAvatar(traktAvatar);
     }
   }, [settings.useTraktAvatar, traktAvatar]);
@@ -61,7 +61,7 @@ export function TraktPanel() {
       update({ useTraktAvatar: true });
     } else {
       update({ useTraktAvatar: false });
-      if (settings.harborAvatar === traktAvatar) pushAvatar(null);
+      if (settings.havocAvatar === traktAvatar) pushAvatar(null);
     }
   };
 
@@ -82,7 +82,7 @@ export function TraktPanel() {
       ) : (
         <Section
           title={t("Your Trakt account")}
-          subtitle={t("Harbor scrobbles your playback to Trakt and keeps your watchlist in sync.")}
+          subtitle={t("Havoc Cine scrobbles your playback to Trakt and keeps your watchlist in sync.")}
         >
           <TrackerIdentity
             logo={traktLogo}
@@ -97,8 +97,8 @@ export function TraktPanel() {
           />
           {traktAvatar && (
             <ToggleRow
-              label={t("Use my Trakt avatar as my Harbor avatar")}
-              sub={t("Wear your Trakt profile picture across Harbor instead of the default.")}
+              label={t("Use my Trakt avatar as my Havoc Cine avatar")}
+              sub={t("Wear your Trakt profile picture across Havoc Cine instead of the default.")}
               value={settings.useTraktAvatar}
               onChange={toggleTraktAvatar}
             />
@@ -115,7 +115,7 @@ export function TraktPanel() {
                 <button
                   type="button"
                   onClick={() => {
-                    if (settings.useTraktAvatar && settings.harborAvatar === traktAvatar) {
+                    if (settings.useTraktAvatar && settings.havocAvatar === traktAvatar) {
                       pushAvatar(null);
                     }
                     update({ useTraktAvatar: false });
@@ -141,7 +141,7 @@ export function TraktPanel() {
         <Section
           title={t("Move your watchlist")}
           subtitle={t(
-            "Copy your Harbor watchlist over to Trakt, or pull your Trakt watchlist into Harbor.",
+            "Copy your Havoc Cine watchlist over to Trakt, or pull your Trakt watchlist into Havoc Cine.",
           )}
         >
           <WatchlistSync />

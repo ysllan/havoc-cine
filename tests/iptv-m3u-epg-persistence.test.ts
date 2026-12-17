@@ -77,7 +77,7 @@ test("marks a header-less list as checked without inventing a guide URL", () => 
   assert.equal(a.epgUrl, undefined);
   assert.equal(a.epgHeaderChecked, true);
   assert.equal(
-    globalThis.localStorage.getItem("harbor.iptv.playlists.v1"),
+    globalThis.localStorage.getItem("havoc.iptv.playlists.v1"),
     JSON.stringify([
       {
         id: "a",

@@ -44,9 +44,9 @@ export function FloatingBack({
   useEffect(() => {
     if (!shown) return;
     const root = document.documentElement;
-    root.style.setProperty("--harbor-floating-back-space", `${offsetTop + 56}px`);
+    root.style.setProperty("--havoc-floating-back-space", `${offsetTop + 56}px`);
     return () => {
-      root.style.removeProperty("--harbor-floating-back-space");
+      root.style.removeProperty("--havoc-floating-back-space");
     };
   }, [shown, offsetTop]);
 

@@ -30,7 +30,7 @@ export type TeamOutcome = "win" | "draw" | "loss";
 
 export type TeamRef = { name: string; abbr: string };
 
-const STORAGE_KEY = "harbor.sports.favourites.v1";
+const STORAGE_KEY = "havoc.sports.favourites.v1";
 const BASE = "https://site.api.espn.com/apis/site/v2/sports";
 const EMPTY: SportsFavourites = { leagues: [], teams: [], home: {} };
 
@@ -301,7 +301,7 @@ const teamCatalog = createTeamCatalog({
     if (!response.ok) throw new Error(`Team catalog HTTP ${response.status}`);
     return response.json();
   },
-  read: () => localStorage.getItem("harbor.sports.team-catalog.v1"),
+  read: () => localStorage.getItem("havoc.sports.team-catalog.v1"),
   readAsync: readTeamCatalogDisk,
   write: (json) => {
     void writeTeamCatalogDisk(json);

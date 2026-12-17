@@ -28,8 +28,8 @@ const { pickTvdbImage } = load("src/lib/providers/tvdb-proxy.ts", {
   "@/lib/safe-fetch": { safeFetch: async () => ({ ok: false }) },
   "./anime-mapping": { kitsuToTvdb: async () => null },
   "@/lib/config/endpoints": {
-    HARBOR_TVDB_BASE: "https://fixture",
-    HARBOR_API_BASE: "https://fixture",
+    HAVOC_TVDB_BASE: "https://fixture",
+    HAVOC_API_BASE: "https://fixture",
   },
 });
 

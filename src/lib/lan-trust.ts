@@ -5,7 +5,7 @@ import { setItemWithRecovery } from "@/lib/storage-recovery";
 export const LAN_TRUST_PROTO = REMOTE_PROTO;
 export const PAIR_CODE_LEN = 8;
 
-const TRUST_KEY = "harbor.lan.trust.v1";
+const TRUST_KEY = "havoc.lan.trust.v1";
 const TOKEN_MIN = 8;
 const TOKEN_MAX = 64;
 const TOKEN_RE = /^[0-9A-Za-z._~+/=-]+$/;
@@ -17,7 +17,7 @@ export type LanSelf = { id: string; name: string; platform: string; version: str
 
 export type TrustPeerRef = { id: string; host: string; port: number };
 
-export type PairedHarbor = {
+export type PairedHavocCine = {
   peerId: string;
   token: string;
   name: string;
@@ -44,14 +44,14 @@ export type LanTrustAck = {
 export type LanTrustServerFrame = LanTrustHello | LanTrustAck;
 
 export type PairBegin = { ok: true; expiresAt: number; len: number } | { ok: false; code: string };
-export type PairFinish = { ok: true; peer: PairedHarbor } | { ok: false; code: string };
+export type PairFinish = { ok: true; peer: PairedHavocCine } | { ok: false; code: string };
 
-const paired = new Map<string, PairedHarbor>();
+const paired = new Map<string, PairedHavocCine>();
 const listeners = new Set<() => void>();
-let snapshot: PairedHarbor[] = [];
+let snapshot: PairedHavocCine[] = [];
 let loaded = false;
 
-function sane(row: unknown): PairedHarbor | null {
+function sane(row: unknown): PairedHavocCine | null {
   if (!row || typeof row !== "object") return null;
   const r = row as Record<string, unknown>;
   const peerId = typeof r.peerId === "string" ? r.peerId : "";
@@ -106,21 +106,21 @@ export function validToken(token: string): boolean {
   return TOKEN_RE.test(token);
 }
 
-export function pairedHarbors(): PairedHarbor[] {
+export function pairedHavocCines(): PairedHavocCine[] {
   load();
   return snapshot;
 }
 
-export function pairedHarbor(peerId: string): PairedHarbor | null {
+export function pairedHavocCine(peerId: string): PairedHavocCine | null {
   load();
   return paired.get(peerId) ?? null;
 }
 
 export function trustTokenFor(peerId: string): string | null {
-  return pairedHarbor(peerId)?.token ?? null;
+  return pairedHavocCine(peerId)?.token ?? null;
 }
 
-export function rememberPairing(record: PairedHarbor): void {
+export function rememberPairing(record: PairedHavocCine): void {
   load();
   const clean = sane(record);
   if (!clean) return;
@@ -142,12 +142,12 @@ function subscribe(fn: () => void): () => void {
   };
 }
 
-export function usePairedHarbors(): PairedHarbor[] {
-  return useSyncExternalStore(subscribe, pairedHarbors, () => snapshot);
+export function usePairedHavocCines(): PairedHavocCine[] {
+  return useSyncExternalStore(subscribe, pairedHavocCines, () => snapshot);
 }
 
 export function useIsPaired(peerId: string): boolean {
-  const rows = usePairedHarbors();
+  const rows = usePairedHavocCines();
   return rows.some((row) => row.peerId === peerId);
 }
 
@@ -195,18 +195,18 @@ const PAIR_TEXT: Record<string, string> = {
   badCode: "That code did not match. Read it off the television again.",
   expired: "That code has expired. Ask the television for a fresh one.",
   alreadyPaired:
-    "That Harbor already trusts a computer under this name. Forget it on the television, then pair again.",
-  busy: "That Harbor is already pairing with something else. Finish that first.",
-  gone: "That Harbor dropped off mid-pair. Wake it and make sure it is on this network.",
-  "no-response": "That Harbor did not answer.",
-  unreachable: "Could not reach that Harbor.",
-  "too-old": "That Harbor does not know how to pair yet. Update Harbor on it first.",
-  mismatch: "That Harbor answered with a different identity. Scan again before pairing.",
-  off: "Remote control is switched off on that Harbor.",
+    "That Havoc Cine already trusts a computer under this name. Forget it on the television, then pair again.",
+  busy: "That Havoc Cine is already pairing with something else. Finish that first.",
+  gone: "That Havoc Cine dropped off mid-pair. Wake it and make sure it is on this network.",
+  "no-response": "That Havoc Cine did not answer.",
+  unreachable: "Could not reach that Havoc Cine.",
+  "too-old": "That Havoc Cine does not know how to pair yet. Update Havoc Cine on it first.",
+  mismatch: "That Havoc Cine answered with a different identity. Scan again before pairing.",
+  off: "Remote control is switched off on that Havoc Cine.",
 };
 
 export function pairFailureText(code: string): string {
-  return PAIR_TEXT[code] ?? "That Harbor refused to pair.";
+  return PAIR_TEXT[code] ?? "That Havoc Cine refused to pair.";
 }
 
 let nonceSeq = 0;
@@ -285,7 +285,7 @@ export class LanPairSession {
       if (claimed && claimed !== this.target.id) return { ok: false, code: "mismatch" };
       const token = pairTokenFromAck(ack, proposed);
       if (!validToken(token)) return { ok: false, code: "refused" };
-      const record: PairedHarbor = {
+      const record: PairedHavocCine = {
         peerId: this.target.id,
         token,
         name: typeof ack.peer?.name === "string" ? ack.peer.name : "",
@@ -337,7 +337,7 @@ export class LanPairSession {
       };
       socket.onopen = () => {
         socket.send(
-          JSON.stringify({ t: "hello", client: "harbor-remote", proto: LAN_TRUST_PROTO }),
+          JSON.stringify({ t: "hello", client: "havoc-remote", proto: LAN_TRUST_PROTO }),
         );
       };
       socket.onmessage = (event) => {

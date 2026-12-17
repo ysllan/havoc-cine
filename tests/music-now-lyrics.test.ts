@@ -135,7 +135,7 @@ test("the shared lyrics language is selectable and remembered", () => {
     "src/components/music/music-lyric-translation-controls.tsx",
     "utf8",
   );
-  assert.match(controller, /const LYRIC_TARGET_KEY = "harbor\.lyrics\.translate-to\.v1"/);
+  assert.match(controller, /const LYRIC_TARGET_KEY = "havoc\.lyrics\.translate-to\.v1"/);
   assert.match(controls, /<Dropdown/);
   assert.match(controls, /LANGUAGES\.map/);
   assert.match(controller, /writeMusicPreference\(LYRIC_TARGET_KEY, next\)/);

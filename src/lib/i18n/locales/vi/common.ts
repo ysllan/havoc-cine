@@ -72,12 +72,12 @@ const common: Record<string, string> = {
     "Chưa đúng. Hãy thử bộ câu hỏi mới sau giây lát.",
   "Chinese (Simplified)": "Tiếng Trung (Giản thể)",
   Indonesian: "Tiếng Indonesia",
-  "Finish updating Harbor": "Hoàn tất cập nhật HAVOC CINE",
+  "Finish updating Havoc Cine": "Hoàn tất cập nhật HAVOC CINE",
   "Download and run the installer to finish updating. If it keeps failing, run it as administrator once.":
     "Tải xuống và chạy trình cài đặt để hoàn tất cập nhật. Nếu vẫn không thành công, hãy thử chạy một lần với quyền quản trị viên.",
   "Restart to update": "Khởi động lại để cập nhật",
   "Update ready": "Bản cập nhật đã sẵn sàng",
-  "Harbor {version} downloaded but did not install on its own.":
+  "Havoc Cine {version} downloaded but did not install on its own.":
     "HAVOC CINE {version} đã được tải xuống nhưng không tự cài đặt.",
 };
 

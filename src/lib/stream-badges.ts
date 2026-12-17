@@ -1,9 +1,9 @@
 import { useSyncExternalStore } from "react";
 import { setItemWithRecovery } from "@/lib/storage-recovery";
 import type { BadgeKind } from "@/components/format-badge";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 
-const KEY = "harbor.streamBadges.v1";
+const KEY = "havoc.streamBadges.v1";
 
 export type BadgeOverride = { image?: string; hidden?: boolean };
 
@@ -420,7 +420,7 @@ export function parsePackText(raw: string): unknown {
 
 export function exportBadgesJson(): string {
   return JSON.stringify(
-    { app: "harbor", version: 1, overrides: state.overrides, rules: state.rules },
+    { app: "havoc", version: 1, overrides: state.overrides, rules: state.rules },
     null,
     2,
   );
@@ -475,17 +475,17 @@ const ELITE = "https://raw.githubusercontent.com/leonevz/Elite-Badges/main/Badge
 const NSVG =
   "https://raw.githubusercontent.com/dwivedisankalp97/nuvio-svg-badges/main/dist/v17/svg";
 const NARD = "https://raw.githubusercontent.com/vowl313/NardBadges/refs/heads/main";
-const MINIMAL = `${HARBOR_API_BASE}/badges/minimal`;
-const ABSTRACT = `${HARBOR_API_BASE}/badges/abstract`;
-const HARBORLIGHT = `${HARBOR_API_BASE}/badges/harbor-light`;
-const HARBORCOLOR = `${HARBOR_API_BASE}/badges/harbor-color`;
+const MINIMAL = `${HAVOC_API_BASE}/badges/minimal`;
+const ABSTRACT = `${HAVOC_API_BASE}/badges/abstract`;
+const HAVOCLIGHT = `${HAVOC_API_BASE}/badges/harbor-light`;
+const HAVOCCOLOR = `${HAVOC_API_BASE}/badges/harbor-color`;
 
 export const COMMUNITY_PACKS: CommunityPack[] = [
   {
     id: "minimal",
     kind: "nuvio",
     name: "Minimal",
-    author: "Harbor",
+    author: "Havoc Cine",
     description: "Clean minimal icons for common tags",
     count: "101 badges",
     previews: [
@@ -499,7 +499,7 @@ export const COMMUNITY_PACKS: CommunityPack[] = [
     id: "abstract",
     kind: "nuvio",
     name: "Abstract",
-    author: "Harbor",
+    author: "Havoc Cine",
     description: "Sleek abstract icons for common tags",
     count: "67 badges",
     previews: [
@@ -510,34 +510,34 @@ export const COMMUNITY_PACKS: CommunityPack[] = [
     url: `${ABSTRACT}.json`,
   },
   {
-    id: "harbor-light",
+    id: "havoc-light",
     kind: "nuvio",
-    name: "Harbor Light",
-    author: "Harbor",
+    name: "Havoc Cine Light",
+    author: "Havoc Cine",
     description:
       "Premium light set spanning resolutions, audio, HDR, release tiers, torrent groups, quality ranks and languages.",
     count: "206 badges",
     previews: [
-      `${HARBORLIGHT}/res-4k.webp`,
-      `${HARBORLIGHT}/aud-atmos.webp`,
-      `${HARBORLIGHT}/vis-dv.webp`,
+      `${HAVOCLIGHT}/res-4k.webp`,
+      `${HAVOCLIGHT}/aud-atmos.webp`,
+      `${HAVOCLIGHT}/vis-dv.webp`,
     ],
-    url: `${HARBORLIGHT}.json`,
+    url: `${HAVOCLIGHT}.json`,
   },
   {
-    id: "harbor-color",
+    id: "havoc-color",
     kind: "nuvio",
-    name: "Harbor Color",
-    author: "Harbor",
+    name: "Havoc Cine Color",
+    author: "Havoc Cine",
     description:
       "Full-color edition of the premium set: vivid resolution, audio, HDR, release tier and streaming marks.",
     count: "206 badges",
     previews: [
-      `${HARBORCOLOR}/res-4k.webp`,
-      `${HARBORCOLOR}/aud-atmos.webp`,
-      `${HARBORCOLOR}/stream-netflix.webp`,
+      `${HAVOCCOLOR}/res-4k.webp`,
+      `${HAVOCCOLOR}/aud-atmos.webp`,
+      `${HAVOCCOLOR}/stream-netflix.webp`,
     ],
-    url: `${HARBORCOLOR}.json`,
+    url: `${HAVOCCOLOR}.json`,
   },
   {
     id: "nardbadges",
@@ -608,7 +608,7 @@ export const COMMUNITY_PACKS: CommunityPack[] = [
     name: "BetterFormatter Colored",
     author: "9mousaa",
     description:
-      "Swaps Harbor's built-in badge art for BetterFormatter's colored set. No rules, pure art remap.",
+      "Swaps Havoc Cine's built-in badge art for BetterFormatter's colored set. No rules, pure art remap.",
     count: "21 remaps",
     previews: [`${BF}/colored-remux.png`, `${BF}/4k.png`, `${BF}/vision.png`],
     art: {

@@ -14,9 +14,9 @@ int main(int argc, char **argv) {
         fprintf(stderr, "%s\n", dlerror());
         return 1;
     }
-    unsigned (*abi)(void) = (unsigned (*)(void))dlsym(library, "harbor_hdr_abi");
+    unsigned (*abi)(void) = (unsigned (*)(void))dlsym(library, "havoc_hdr_abi");
     int ok = abi && abi() == 1 &&
-        dlsym(library, "harbor_hdr_attach") && dlsym(library, "harbor_hdr_detach") && dlsym(library, "harbor_hdr_supported") &&
+        dlsym(library, "havoc_hdr_attach") && dlsym(library, "havoc_hdr_detach") && dlsym(library, "havoc_hdr_supported") &&
         dlsym(library, "mpv_client_api_version") == (void *)mpv_client_api_version;
     dlclose(library);
     if (!ok) {

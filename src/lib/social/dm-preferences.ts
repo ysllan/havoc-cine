@@ -5,12 +5,12 @@ import { socialGet, socialPatch } from "./client";
 export type DmPolicy = "everyone" | "friends";
 export type DmNotifyMode = "sound" | "preview" | "silent";
 
-const POLICY_KEY = "harbor.dm.policy";
-const LEGACY_MODE_KEY = "harbor.dm.notify-mode";
-const TOAST_KEY = "harbor.dm.toast-enabled";
-const SOUND_KEY = "harbor.dm.sound-enabled";
-const CUSTOM_SOUND_KEY = "harbor.dm.custom-sound";
-const CUSTOM_SOUND_VOLUME_KEY = "harbor.dm.custom-sound-volume";
+const POLICY_KEY = "havoc.dm.policy";
+const LEGACY_MODE_KEY = "havoc.dm.notify-mode";
+const TOAST_KEY = "havoc.dm.toast-enabled";
+const SOUND_KEY = "havoc.dm.sound-enabled";
+const CUSTOM_SOUND_KEY = "havoc.dm.custom-sound";
+const CUSTOM_SOUND_VOLUME_KEY = "havoc.dm.custom-sound-volume";
 
 type CustomAlertSound = { dataUrl: string; name: string } | null;
 type DmPrefs = {

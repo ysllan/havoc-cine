@@ -1,9 +1,9 @@
 import { safeFetch } from "@/lib/safe-fetch";
 import { kitsuToTvdb } from "./anime-mapping";
 import type { CastEntry } from "./tmdb/tmdb-details";
-import { HARBOR_TVDB_BASE } from "@/lib/config/endpoints";
+import { HAVOC_TVDB_BASE } from "@/lib/config/endpoints";
 
-const V4 = `${HARBOR_TVDB_BASE}/api/tvdb/v4`;
+const V4 = `${HAVOC_TVDB_BASE}/api/tvdb/v4`;
 
 type TvdbCharacter = {
   name?: string | null;

@@ -1,6 +1,6 @@
 package com.lagradost.cloudstream3.extractors
 
-import com.harbor.capstan.startNewPipe
+import com.havoc.capstan.startNewPipe
 import com.lagradost.cloudstream3.SubtitleFile
 import com.lagradost.cloudstream3.app
 import com.lagradost.cloudstream3.utils.ExtractorApi

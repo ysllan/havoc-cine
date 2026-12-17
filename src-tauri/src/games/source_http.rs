@@ -1,6 +1,6 @@
 //! Source-only cancellation wraps the existing ordinary and verified HTTP paths.
 use super::{source_http_requests::{Requests, DEADLINE}, source_verification, source_verification_policy};
-use crate::http_fetch::{harbor_fetch, HarborFetchArgs, HarborFetchResponse};
+use crate::http_fetch::{havoc_fetch, HavocFetchArgs, HavocFetchResponse};
 use std::{collections::HashMap, sync::OnceLock};
 
 fn requests() -> &'static Requests {
@@ -11,7 +11,7 @@ fn requests() -> &'static Requests {
 pub(super) fn cancel(profile: Option<&str>, session: &str) { requests().cancel(profile, session); }
 
 pub(super) async fn fetch(app: tauri::AppHandle, profile: Option<String>, session: String,
-    url: String, max_bytes: usize) -> Result<HarborFetchResponse, String> {
+    url: String, max_bytes: usize) -> Result<HavocFetchResponse, String> {
     if max_bytes == 0 || max_bytes > source_verification_policy::MAX_BYTES { return Err("source_limit".into()); }
     let parsed = reqwest::Url::parse(&url).map_err(|_| "source_url")?;
     if url.len() > 8192 || !matches!(parsed.scheme(), "http" | "https") || parsed.host_str().is_none()
@@ -25,7 +25,7 @@ pub(super) async fn fetch(app: tauri::AppHandle, profile: Option<String>, sessio
         }
         // Keep the established target/redirect/body guards and no automatic browser
         // challenge solving for capped base64 responses. No new HTTP adapter.
-        harbor_fetch(app, HarborFetchArgs {
+        havoc_fetch(app, HavocFetchArgs {
             url, method: Some("GET".into()), headers: Some(HashMap::from([
                 ("Accept".into(), "application/json, text/html;q=0.8".into()),
             ])), body: None, body_base64: None, timeout_ms: Some(DEADLINE.as_millis() as u64),

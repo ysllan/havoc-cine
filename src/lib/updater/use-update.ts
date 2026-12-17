@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { check } from "@tauri-apps/plugin-updater";
 import { isContextReview } from "@/lib/context-review";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 import { t } from "@/lib/i18n";
 import {
   normalUpdateChannel,
@@ -37,8 +37,8 @@ import { readLatestRelease, type LatestRelease } from "./latest-release";
 import { RELEASES_URL } from "./release-links";
 
 const IS_TAURI = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-const DISMISS_KEY = "harbor.update.dismissed";
-const PENDING_KEY = "harbor.update.pending";
+const DISMISS_KEY = "havoc.update.dismissed";
+const PENDING_KEY = "havoc.update.pending";
 const CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
 
 export type UpdateStatus =
@@ -194,7 +194,7 @@ async function verifyExperimentalAction(
   if (access === "unavailable") {
     set({
       status: "error",
-      error: t("Couldn't verify your Harbor account access. Check your connection and try again."),
+      error: t("Couldn't verify your Havoc Cine account access. Check your connection and try again."),
     });
     return false;
   }
@@ -225,7 +225,7 @@ async function readExperimentalManifest(path = "latest-experimental.json"): Prom
     // for that recheck without changing normal-channel routes or proxying it.
     const manifestFetch =
       path === "latest-experimental.json" ? fetch : (await import("@tauri-apps/plugin-http")).fetch;
-    const response = await manifestFetch(`${HARBOR_API_BASE}/updates/${path}`, {
+    const response = await manifestFetch(`${HAVOC_API_BASE}/updates/${path}`, {
       cache: "no-store",
       signal: controller.signal,
     });
@@ -260,7 +260,7 @@ async function checkLatestRelease(
 export async function checkForUpdate(manual = false): Promise<void> {
   if (isContextReview()) return;
   if (!IS_TAURI) return;
-  // The downloaded update package always installs to the real Harbor install
+  // The downloaded update package always installs to the real Havoc Cine install
   // location regardless of this build's identifier, so in dev it would silently
   // update and relaunch the user's separately installed release build instead
   // of this one. Never check for updates from a dev build.
@@ -706,7 +706,7 @@ export async function openHandoffDownload(): Promise<void> {
   }
   const url = state.handoff?.url;
   const { openUrl } = await import("@/lib/window");
-  openUrl(url || HARBOR_API_BASE);
+  openUrl(url || HAVOC_API_BASE);
 }
 
 function clearPending(): void {
@@ -775,7 +775,7 @@ async function detectFailedHandoff(pending: {
     version: pending.version ?? null,
     experimentalVersion: pending.experimentalVersion ?? null,
     handoff: plan,
-    error: t("Harbor Shipyard did not finish updating Harbor. Check for updates to try again."),
+    error: t("Havoc Cine Installer did not finish updating Havoc Cine. Check for updates to try again."),
     channel: pending.channel ?? selectedUpdateChannel(),
     panelOpen: true,
   });
@@ -820,7 +820,7 @@ async function detectFailedUpdate(): Promise<boolean> {
     installFailed: true,
     version: pending.version,
     channel: pending.channel ?? selectedUpdateChannel(),
-    error: t("Harbor {version} downloaded but did not install on its own.", {
+    error: t("Havoc Cine {version} downloaded but did not install on its own.", {
       version: pending.version,
     }),
     panelOpen: true,

@@ -38,8 +38,8 @@ export type EBookSource = {
   config?: EBookHtmlSourceConfig;
 };
 
-const KEY = "harbor.ebook.sources.v1";
-const LEGACY_KEY = "harbor.novel.sources.v1";
+const KEY = "havoc.ebook.sources.v1";
+const LEGACY_KEY = "havoc.novel.sources.v1";
 const listeners = new Set<() => void>();
 
 function read(): EBookSource[] {

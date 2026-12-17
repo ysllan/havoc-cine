@@ -1,4 +1,4 @@
-// The Harbor Modern picker look.
+// The Havoc Cine Modern picker look.
 const pickerModern: Record<string, string> = {
   "Single episode": "单集",
   Batch: "合集",
@@ -12,13 +12,13 @@ const pickerModern: Record<string, string> = {
   "{ready} ready to start at once": "{ready} 个可立即播放",
   "No source matches these filters.": "没有片源符合这些筛选条件。",
   "None of the {n} sources match these filters.": "{n} 个片源均不符合这些筛选条件。",
-  "Harbor's pick is {name} in {resolution}, {size}.":
+  "Havoc Cine's pick is {name} in {resolution}, {size}.":
     "HAVOC CINE 首选是 {name}，{resolution}，{size}。",
-  "With these filters, Harbor's pick is {name} in {resolution}, {size}.":
+  "With these filters, Havoc Cine's pick is {name} in {resolution}, {size}.":
     "按这些筛选条件，HAVOC CINE 首选是 {name}，{resolution}，{size}。",
-  "Harbor's pick comes from {addon}, in {resolution}, {size}.":
+  "Havoc Cine's pick comes from {addon}, in {resolution}, {size}.":
     "HAVOC CINE 首选来自 {addon}，{resolution}，{size}。",
-  "With these filters, Harbor's pick comes from {addon}, in {resolution}, {size}.":
+  "With these filters, Havoc Cine's pick comes from {addon}, in {resolution}, {size}.":
     "按这些筛选条件，HAVOC CINE 首选来自 {addon}，{resolution}，{size}。",
   "unknown quality": "画质未知",
   "size unknown": "大小未知",
@@ -34,7 +34,7 @@ const pickerModern: Record<string, string> = {
   "A batch.": "合集。",
   "With {first} and {second}.": "带 {first} 和 {second}。",
   "With {format}.": "带 {format}。",
-  "In Harbor ranking order.": "按 HAVOC CINE 排序。",
+  "In Havoc Cine ranking order.": "按 HAVOC CINE 排序。",
   "In addon order.": "按插件顺序。",
   "In Watch Together order, the host's source first.": "按“一起看”顺序，房主的来源在前。",
   "Click a heading to sort by it.": "点击列标题即可按该列排序。",
@@ -46,19 +46,19 @@ const pickerModern: Record<string, string> = {
   "Sorted by seeders, fewest first.": "按做种者排序，最少在前。",
   "Sorted by size, largest first.": "按大小排序，最大在前。",
   "Sorted by size, smallest first.": "按大小排序，最小在前。",
-  "Back to Harbor ranking": "返回 HAVOC CINE 排序",
+  "Back to Havoc Cine ranking": "返回 HAVOC CINE 排序",
   "Back to addon order": "返回插件顺序",
   "Back to Watch Together order": "返回“一起看”顺序",
   "The list has changed.": "列表有变化。",
   Seeders: "做种者",
-  "Harbor's pick": "HAVOC CINE 首选",
-  "Harbor Modern": "HAVOC CINE Modern",
-  "Harbor Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
+  "Havoc Cine's pick": "HAVOC CINE 首选",
+  "Havoc Cine Modern": "HAVOC CINE Modern",
+  "Havoc Cine Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
     "“HAVOC CINE Modern”将图片和筛选条件放在侧边，所有来源放在一个列表中，可通过列标题排序。",
-  "In Harbor Modern it shows file names in full, and the addon's whole description where there is no file name.":
+  "In Havoc Cine Modern it shows file names in full, and the addon's whole description where there is no file name.":
     "在“HAVOC CINE Modern”中，会完整显示文件名；没有文件名时，显示插件的完整描述。",
   "Artwork behind the picker": "选择器背景图",
-  "Fades the title's artwork in behind the whole picker. Harbor Modern only.":
+  "Fades the title's artwork in behind the whole picker. Havoc Cine Modern only.":
     "让影片的图片淡入整个选择器的背景。仅限“HAVOC CINE Modern”。",
 };
 

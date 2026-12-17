@@ -20,5 +20,5 @@ export function runBpBack(): boolean {
 }
 
 if (typeof window !== "undefined") {
-  (window as unknown as { __harborBack?: () => boolean }).__harborBack = runBpBack;
+  (window as unknown as { __havocBack?: () => boolean }).__havocBack = runBpBack;
 }

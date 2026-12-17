@@ -59,8 +59,8 @@ import { saveNuvioState } from "../src/lib/nuvio/nuvio-client.ts";
 test("Profile navigation and handle update on account provider change", async () => {
   localStorage.clear();
 
-  // 1. Setup Nuvio state with primary profile and Harbor session
-  localStorage.setItem("harbor.account-provider", "nuvio");
+  // 1. Setup Nuvio state with primary profile and Havoc Cine session
+  localStorage.setItem("havoc.account-provider", "nuvio");
   saveNuvioState({
     activeProfileIndex: 1,
     profiles: [
@@ -72,15 +72,15 @@ test("Profile navigation and handle update on account provider change", async ()
       refresh_token: "ref_nuvio",
       expires_at: Date.now() + 3600,
       token_type: "bearer",
-      user: { id: "u_nuvio", email: "nuvio@harbor.local" },
+      user: { id: "u_nuvio", email: "nuvio@havoc.local" },
     },
     lastSyncedAt: Date.now(),
   });
   localStorage.setItem(
-    "harbor.theme-session.nuvio",
+    "havoc.theme-session.nuvio",
     JSON.stringify({
-      token: "tok_nuvio_harbor",
-      user: { id: "u_nuvio_harbor", username: "NuvioHarbor", handle: "nuvio_harbor_handle" },
+      token: "tok_nuvio_havoc",
+      user: { id: "u_nuvio_havoc", username: "NuvioHavocCine", handle: "nuvio_havoc_handle" },
     }),
   );
 
@@ -91,17 +91,17 @@ test("Profile navigation and handle update on account provider change", async ()
     opened = { handle: h, options: opts };
   });
 
-  // In Nuvio mode, openMyProfile must open the Harbor authorized handle ("nuvio_harbor_handle")
+  // In Nuvio mode, openMyProfile must open the Havoc Cine authorized handle ("nuvio_havoc_handle")
   // and mark isMyProfile: true
   const okNuvio = await openMyProfile();
   assert.equal(okNuvio, true);
-  assert.equal(opened?.handle, "nuvio_harbor_handle");
+  assert.equal(opened?.handle, "nuvio_havoc_handle");
   assert.equal(opened?.options?.isMyProfile, true);
 
-  // 2. Setup Stremio state with primary profile and separate Harbor session
-  localStorage.setItem("harbor.account-provider", "stremio");
+  // 2. Setup Stremio state with primary profile and separate Havoc Cine session
+  localStorage.setItem("havoc.account-provider", "stremio");
   localStorage.setItem(
-    "harbor.profiles.v1",
+    "havoc.profiles.v1",
     JSON.stringify({
       activeId: "p_stremio_1",
       profiles: [
@@ -111,19 +111,19 @@ test("Profile navigation and handle update on account provider change", async ()
     }),
   );
   localStorage.setItem(
-    "harbor.theme-session.p_stremio_1",
+    "havoc.theme-session.p_stremio_1",
     JSON.stringify({
-      token: "tok_stremio_harbor",
-      user: { id: "u_stremio_harbor", username: "StremioHarbor", handle: "stremio_harbor_handle" },
+      token: "tok_stremio_havoc",
+      user: { id: "u_stremio_havoc", username: "StremioHavocCine", handle: "stremio_havoc_handle" },
     }),
   );
 
   reloadSession(true);
 
-  // In Stremio mode, openMyProfile must open Stremio's Harbor authorized handle ("stremio_harbor_handle")
+  // In Stremio mode, openMyProfile must open Stremio's Havoc Cine authorized handle ("stremio_havoc_handle")
   const okStremio = await openMyProfile();
   assert.equal(okStremio, true);
-  assert.equal(opened?.handle, "stremio_harbor_handle");
+  assert.equal(opened?.handle, "stremio_havoc_handle");
   assert.equal(opened?.options?.isMyProfile, true);
 
   unsub();

@@ -66,7 +66,7 @@ export function FeaturedBanner({ items }: { items: Meta[] }) {
         {t("Recommended")}
       </h2>
 
-      <div className="harbor-step grid grid-cols-[minmax(0,1fr)_320px] gap-4 motion-reduce:animate-none">
+      <div className="havoc-step grid grid-cols-[minmax(0,1fr)_320px] gap-4 motion-reduce:animate-none">
         <BigCardStack items={items} active={safeActive} onPrev={goPrev} onNext={goNext} />
         <SidePanel
           meta={current}
@@ -76,7 +76,7 @@ export function FeaturedBanner({ items }: { items: Meta[] }) {
         />
       </div>
 
-      <div className="harbor-step motion-reduce:animate-none">
+      <div className="havoc-step motion-reduce:animate-none">
         <Dots count={items.length} active={safeActive} onJump={setActive} />
       </div>
 

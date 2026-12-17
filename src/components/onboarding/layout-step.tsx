@@ -1,4 +1,4 @@
-import harborStyleImg from "@/assets/onboarding/harborstyle.webp";
+import havocStyleImg from "@/assets/onboarding/havocstyle.webp";
 import traditionalStyleImg from "@/assets/onboarding/traditional.webp";
 import { useT } from "@/lib/i18n";
 import { useSettings } from "@/lib/settings";
@@ -9,24 +9,24 @@ export function LayoutStep() {
   const t = useT();
   const choice = settings.homeMode;
   const options: Array<{
-    id: "harbor" | "classic";
+    id: "havoc" | "classic";
     label: string;
     sub: string;
     img: string;
   }> = [
     {
-      id: "harbor",
-      label: t("Harbor curated"),
+      id: "havoc",
+      label: t("Havoc Cine curated"),
       sub: t(
         "Hero, Top 10, Trending, In Theaters, per-service rails. Your addons append underneath.",
       ),
-      img: harborStyleImg,
+      img: havocStyleImg,
     },
     {
       id: "classic",
       label: t("Classic Stremio"),
       sub: t(
-        "Continue Watching, then your addon catalogs in install order. No hero, no Harbor rails.",
+        "Continue Watching, then your addon catalogs in install order. No hero, no Havoc Cine rails.",
       ),
       img: traditionalStyleImg,
     },

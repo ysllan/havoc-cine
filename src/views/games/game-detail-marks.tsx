@@ -1,4 +1,4 @@
-/** Harbor's activity mark: two players gathered around one controller. */
+/** Havoc Cine's activity mark: two players gathered around one controller. */
 export function PlayersActiveMark() {
   return (
     <svg

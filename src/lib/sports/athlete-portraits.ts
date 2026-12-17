@@ -259,7 +259,7 @@ type Job = {
   resolve: (value: AthletePortrait | null) => void;
   reject: (reason: unknown) => void;
 };
-const STORE_KEY = "harbor.sports.athlete-portraits.v1";
+const STORE_KEY = "havoc.sports.athlete-portraits.v1";
 const SOURCES_VERSION = 2;
 const POSITIVE_TTL = 7 * 86400000,
   NEGATIVE_TTL = 15 * 60000;

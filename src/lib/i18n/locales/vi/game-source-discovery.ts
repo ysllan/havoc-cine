@@ -41,12 +41,12 @@ export default {
 
   "games.sources.site.title": "Mở một trang",
   "games.sources.site.note":
-    "Dán trang tải xuống từ bất kỳ trang nào. HAVOC CINE mở nó trong cửa sổ riêng, bạn chọn tệp ở đó, và nó tải về Harbor.",
+    "Dán trang tải xuống từ bất kỳ trang nào. HAVOC CINE mở nó trong cửa sổ riêng, bạn chọn tệp ở đó, và nó tải về Havoc Cine.",
   "games.sources.site.url": "Liên kết trang",
   "games.sources.site.open": "Mở trang",
   "games.sources.site.invalid": "Cần là một liên kết https công khai.",
   "games.sources.browser.intro":
-    "Không cần tài khoản debrid. Chọn tệp trên {host}, rồi chọn nơi lưu trong Harbor.",
+    "Không cần tài khoản debrid. Chọn tệp trên {host}, rồi chọn nơi lưu trong Havoc Cine.",
   "games.sources.browser.fallback":
     "Nếu quá trình tải không tự bắt đầu, hãy dùng liên kết dự phòng mà {host} hiển thị trên trang. HAVOC CINE vẫn nhận được tệp.",
 
@@ -59,7 +59,7 @@ export default {
   "games.sources.browser.another": "Chọn tệp khác",
 
   "games.sources.browser.failed":
-    "{host} không thể chuyển tệp này sang Harbor. Thử lại hoặc mở trên {host}.",
+    "{host} không thể chuyển tệp này sang Havoc Cine. Thử lại hoặc mở trên {host}.",
 
   "games.sources.browser.timeout": "Hết thời gian chọn tệp. Mở lại {host} để chọn tệp.",
 
@@ -187,7 +187,7 @@ export default {
 
   "games.sources.discovery.change": "Đổi liên kết",
 
-  "games.sources.discovery.harbor": "Danh mục HAVOC CINE",
+  "games.sources.discovery.havoc": "Danh mục HAVOC CINE",
 
   "games.sources.discovery.community": "Danh mục tương thích với Hydra",
 

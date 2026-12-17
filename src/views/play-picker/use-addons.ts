@@ -50,15 +50,15 @@ export function useAddons(
   const [nuvioTick, setNuvioTick] = useState(0);
   useEffect(() => {
     const onNuvioChange = () => setNuvioTick((n) => n + 1);
-    window.addEventListener("harbor:nuvio-profile-changed", onNuvioChange);
-    window.addEventListener("harbor:nuvio-state-changed", onNuvioChange);
-    window.addEventListener("harbor:nuvio-addons-changed", onNuvioChange);
-    window.addEventListener("harbor:account-provider-changed", onNuvioChange);
+    window.addEventListener("havoc:nuvio-profile-changed", onNuvioChange);
+    window.addEventListener("havoc:nuvio-state-changed", onNuvioChange);
+    window.addEventListener("havoc:nuvio-addons-changed", onNuvioChange);
+    window.addEventListener("havoc:account-provider-changed", onNuvioChange);
     return () => {
-      window.removeEventListener("harbor:nuvio-profile-changed", onNuvioChange);
-      window.removeEventListener("harbor:nuvio-state-changed", onNuvioChange);
-      window.removeEventListener("harbor:nuvio-addons-changed", onNuvioChange);
-      window.removeEventListener("harbor:account-provider-changed", onNuvioChange);
+      window.removeEventListener("havoc:nuvio-profile-changed", onNuvioChange);
+      window.removeEventListener("havoc:nuvio-state-changed", onNuvioChange);
+      window.removeEventListener("havoc:nuvio-addons-changed", onNuvioChange);
+      window.removeEventListener("havoc:account-provider-changed", onNuvioChange);
     };
   }, []);
   useEffect(() => {

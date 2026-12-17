@@ -324,7 +324,7 @@ function getSeeds(awardType: AwardType): ReturnType<typeof buildSeeds> {
 }
 
 function peopleCacheKey(awardType: AwardType): string {
-  return `harbor.award.people.v1.${awardType}`;
+  return `havoc.award.people.v1.${awardType}`;
 }
 
 function readPeopleCache(awardType: AwardType): AwardPeople | null {

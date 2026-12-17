@@ -11,7 +11,7 @@
 // control and arm A/B/A/B, pairs them, and rank-tests the pairs, so any drift
 // that is slower than one pair cancels.
 //
-// Usage from D:\harbor-beta:
+// Usage from D:\havoc-beta:
 //   node tools/tv-ablate.mjs --list
 //   node tools/tv-ablate.mjs --arm=heroImg --pairs=6
 //   node tools/tv-ablate.mjs --arm=heroImg --pairs=6 --drive=vertical
@@ -22,7 +22,7 @@
 import http from "node:http";
 import { execSync } from "node:child_process";
 
-const PKG = "app.harbor";
+const PKG = "gg.havoc.cine";
 const PORT = 9333;
 
 const argv = Object.fromEntries(

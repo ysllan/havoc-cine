@@ -67,7 +67,7 @@ export function MyListSubmenu({
       },
       onCreateList: () => {
         createRoot.current = document.querySelector<HTMLElement>(
-          "[data-harbor-menu-panel]:not([data-context-submenu])",
+          "[data-havoc-menu-panel]:not([data-context-submenu])",
         );
         creatingRef.current = true;
         createdRef.current = null;

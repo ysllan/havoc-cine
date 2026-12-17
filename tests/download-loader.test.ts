@@ -9,14 +9,14 @@ const downloadsPopoverSource = readFileSync(
   new URL("../src/components/downloads-popover.tsx", import.meta.url),
   "utf8",
 );
-const harborLoaderSource = readFileSync(
-  new URL("../src/components/harbor-loader.tsx", import.meta.url),
+const havocLoaderSource = readFileSync(
+  new URL("../src/components/havoc-loader.tsx", import.meta.url),
   "utf8",
 );
 
-test("active downloads reuse the shared Harbor loader at compact size", () => {
-  assert.match(downloadsPopoverSource, /import \{ HarborLoader \}/);
-  assert.match(downloadsPopoverSource, /downloadingCount > 0[\s\S]*?<HarborLoader size="xs"/);
-  assert.match(harborLoaderSource, /xs: "h-7 w-7"/);
-  assert.doesNotMatch(downloadsPopoverSource, /DownloadActivityIcon|download-harbor-/);
+test("active downloads reuse the shared Havoc Cine loader at compact size", () => {
+  assert.match(downloadsPopoverSource, /import \{ HavocLoader \}/);
+  assert.match(downloadsPopoverSource, /downloadingCount > 0[\s\S]*?<HavocLoader size="xs"/);
+  assert.match(havocLoaderSource, /xs: "h-7 w-7"/);
+  assert.doesNotMatch(downloadsPopoverSource, /DownloadActivityIcon|download-havoc-/);
 });

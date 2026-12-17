@@ -17,7 +17,7 @@ import { SAMPLE_TITLE, StreamRowPreview } from "./stream-row-preview";
 const FIELD =
   "h-11 min-w-0 rounded-[10px] border border-edge-soft bg-elevated px-4 text-[16.5px] text-ink outline-none placeholder:text-ink-subtle/55 focus-visible:border-edge focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-const COUNT_TAG = "harbor-settings-label tabular-nums";
+const COUNT_TAG = "havoc-settings-label tabular-nums";
 
 function Callout({ children }: { children: React.ReactNode }) {
   return (
@@ -226,7 +226,7 @@ export function RulesTab() {
         <SettingRow
           wide
           label={t("Rule name")}
-          desc={t("The text Harbor prints on the badge, for example REMUX.")}
+          desc={t("The text Havoc Cine prints on the badge, for example REMUX.")}
         >
           <input
             ref={nameRef}
@@ -241,7 +241,7 @@ export function RulesTab() {
           wide
           label={t("Pattern to match")}
           desc={t(
-            "A regular expression Harbor tests against each stream title. Every stream that matches gets this badge.",
+            "A regular expression Havoc Cine tests against each stream title. Every stream that matches gets this badge.",
           )}
         >
           <input
@@ -289,7 +289,7 @@ export function RulesTab() {
         <SettingRow
           wide
           label={t("Sample title")}
-          desc={t("Type any release name here to see what Harbor would badge it with.")}
+          desc={t("Type any release name here to see what Havoc Cine would badge it with.")}
         >
           <input
             value={sample}

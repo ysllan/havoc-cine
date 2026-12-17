@@ -17,7 +17,7 @@ import "./game-ffxiv-companion.css";
 
 function rememberedCenter(profile: string) {
   try {
-    return localStorage.getItem(`harbor.games.ffxiv.center:${profile}`) ?? "";
+    return localStorage.getItem(`havoc.games.ffxiv.center:${profile}`) ?? "";
   } catch {
     return "";
   }
@@ -113,7 +113,7 @@ export function GameFfxivCompanion({ active, profile }: { active: boolean; profi
   const chooseCenter = (name: string) => {
     setCenterName(name);
     try {
-      localStorage.setItem(`harbor.games.ffxiv.center:${profile}`, name);
+      localStorage.setItem(`havoc.games.ffxiv.center:${profile}`, name);
     } catch {
       /* A session selection remains usable without persistent storage. */
     }

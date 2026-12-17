@@ -135,7 +135,7 @@ test("a live recorder survives a same-owner CW privacy change and ignores obsole
   });
   const profile = (activeId: string) =>
     values.set(
-      "harbor.profiles.v1",
+      "havoc.profiles.v1",
       JSON.stringify({
         activeId,
         profiles: [
@@ -145,7 +145,7 @@ test("a live recorder survives a same-owner CW privacy change and ignores obsole
       }),
     );
   profile("one");
-  values.set("harbor.auth.one", JSON.stringify({ user: { _id: "fixture-account" } }));
+  values.set("havoc.auth.one", JSON.stringify({ user: { _id: "fixture-account" } }));
   let position = 0;
   const clock = new Set<() => void>();
   const dependencies: Record<string, unknown> = {
@@ -206,14 +206,14 @@ test("a live recorder survives a same-owner CW privacy change and ignores obsole
     await tick(3);
     const first = history.readLastActualPlayback()!;
     assert.equal(first.positionMs, 3000);
-    values.set("harbor.settings.shared", JSON.stringify({ cwPerProfile: true }));
+    values.set("havoc.settings.shared", JSON.stringify({ cwPerProfile: true }));
     await tick(5);
     await render({ ...ready, status: "paused", audioDelaySec: 0.7 });
     const continued = history.readLastActualPlayback()!;
     assert.equal(continued.id, first.id);
     assert.equal(continued.positionMs, 5000);
     assert.equal(continued.audioDelaySec, 0.7);
-    const key = "harbor.playback-history.v1.one";
+    const key = "havoc.playback-history.v1.one";
     const stored = JSON.parse(values.get(key)!);
     stored["local:fixture"].dismissedActualId = continued.id;
     stored["local:fixture"].actualByProfile.one.dismissedActualId = continued.id;
@@ -233,9 +233,9 @@ test("a live recorder survives a same-owner CW privacy change and ignores obsole
     );
     profile("one");
     assert.equal(history.readActualPlaybackFor(src)?.positionMs, 5000);
-    values.set("harbor.account-provider", "nuvio");
+    values.set("havoc.account-provider", "nuvio");
     values.set(
-      "harbor.nuvio.state.v1",
+      "havoc.nuvio.state.v1",
       JSON.stringify({ activeProfileIndex: 1, session: { user: { id: "fixture-nuvio" } } }),
     );
     await render({ ...ready, status: "paused", subDelaySec: 4 });

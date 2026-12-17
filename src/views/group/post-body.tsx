@@ -28,9 +28,9 @@ import {
 
 function mentionAt(target: EventTarget | null): { el: HTMLElement; handle: string } | null {
   const el = (target as HTMLElement | null)?.closest?.(
-    "[data-harbor-mention]",
+    "[data-havoc-mention]",
   ) as HTMLElement | null;
-  const handle = el?.getAttribute("data-harbor-mention");
+  const handle = el?.getAttribute("data-havoc-mention");
   return el && handle ? { el, handle } : null;
 }
 
@@ -58,15 +58,15 @@ export function PostBody({
   );
   const markup = useMemo(() => ({ __html: html }), [html]);
   useLayoutEffect(() => {
-    const nodes = bodyRef.current?.querySelectorAll<HTMLElement>("[data-harbor-media]") ?? [];
+    const nodes = bodyRef.current?.querySelectorAll<HTMLElement>("[data-havoc-media]") ?? [];
     const cards = Array.from(nodes)
       .slice(0, 8)
       .map((target) => {
         const title = {
-          id: target.dataset.harborMedia!,
-          mediaType: target.dataset.harborMediaKind,
-          title: target.dataset.harborMediaTitle,
-          poster: target.dataset.harborMediaPoster,
+          id: target.dataset.havocMedia!,
+          mediaType: target.dataset.havocMediaKind,
+          title: target.dataset.havocMediaTitle,
+          poster: target.dataset.havocMediaPoster,
         };
         target.replaceChildren();
         target.removeAttribute("style");
@@ -130,21 +130,21 @@ export function PostBody({
       return;
     }
     const el = e.target as HTMLElement;
-    const embedEl = el.closest?.("[data-harbor-youtube]");
-    const embedId = embedEl?.getAttribute("data-harbor-youtube");
-    const embedFrame = embedEl?.closest("[data-harbor-youtube-frame]");
+    const embedEl = el.closest?.("[data-havoc-youtube]");
+    const embedId = embedEl?.getAttribute("data-havoc-youtube");
+    const embedFrame = embedEl?.closest("[data-havoc-youtube-frame]");
     if (embedId && embedFrame instanceof HTMLElement) {
       e.preventDefault();
       setVideo({ id: embedId, target: embedFrame });
       return;
     }
-    const cardEl = el.closest?.("[data-harbor-media]");
-    const mediaId = cardEl?.getAttribute("data-harbor-media");
+    const cardEl = el.closest?.("[data-havoc-media]");
+    const mediaId = cardEl?.getAttribute("data-havoc-media");
     if (mediaId) {
       e.preventDefault();
-      const kind = cardEl?.getAttribute("data-harbor-media-kind") ?? "movie";
-      const name = cardEl?.getAttribute("data-harbor-media-title") ?? "";
-      const poster = cardEl?.getAttribute("data-harbor-media-poster") || undefined;
+      const kind = cardEl?.getAttribute("data-havoc-media-kind") ?? "movie";
+      const name = cardEl?.getAttribute("data-havoc-media-title") ?? "";
+      const poster = cardEl?.getAttribute("data-havoc-media-poster") || undefined;
       if (kind === "manga") openManga(mediaId);
       else
         openMeta({

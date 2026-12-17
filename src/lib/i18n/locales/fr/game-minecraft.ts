@@ -311,7 +311,7 @@ export default {
   "games.minecraft.instances.phase.overrides": "Application de la configuration…",
   "games.minecraft.instances.phase.done": "Fichiers installés",
   "games.minecraft.instances.folderError":
-    "Choisissez un dossier local accessible pour ce profil Harbor.",
+    "Choisissez un dossier local accessible pour ce profil Havoc Cine.",
   "games.minecraft.instances.writeError":
     "Impossible d’écrire l’instance. Vérifiez les autorisations du dossier et l’espace disponible.",
   "games.minecraft.instances.readError":
@@ -329,7 +329,7 @@ export default {
   "games.minecraft.instances.loaderError":
     "Ce pack utilise un chargeur inconnu ou des chargeurs incompatibles.",
   "games.minecraft.instances.sourceError":
-    "Ce pack nécessite une source de téléchargement non prise en charge par Harbor.",
+    "Ce pack nécessite une source de téléchargement non prise en charge par Havoc Cine.",
   "games.minecraft.instances.limitError":
     "Ce pack ou cette bibliothèque dépasse la taille maximale prise en charge.",
   "games.minecraft.instances.busyError":
@@ -387,7 +387,7 @@ export default {
   "games.minecraft.account.desktop":
     "Ouvrez HAVOC CINE pour ordinateur afin de connecter votre compte Minecraft.",
   "games.minecraft.account.setup":
-    "La connexion Microsoft n’est pas encore configurée pour cette version de Harbor. Vous pouvez modifier les skins localement.",
+    "La connexion Microsoft n’est pas encore configurée pour cette version de Havoc Cine. Vous pouvez modifier les skins localement.",
   "games.minecraft.account.codeNote": "Saisissez ce code sur la page de connexion Microsoft.",
   "games.minecraft.account.copy": "Copier le code",
   "games.minecraft.account.openMicrosoft": "Continuer chez Microsoft",
@@ -451,7 +451,7 @@ export default {
   "games.minecraft.previewHint": "Glissez pour tourner · Faites défiler pour zoomer",
   "games.minecraft.editHint": "Les flèches déplacent le curseur. Entrée peint. Ctrl / ⌘ Z annule.",
   "games.minecraft.library": "Vos skins",
-  "games.minecraft.localNote": "Enregistrés sur cet appareil pour ce profil Harbor.",
+  "games.minecraft.localNote": "Enregistrés sur cet appareil pour ce profil Havoc Cine.",
   "games.minecraft.new": "Nouveau skin",
   "games.minecraft.empty":
     "Importez un skin ou commencez à peindre. Les modifications sont enregistrées automatiquement.",

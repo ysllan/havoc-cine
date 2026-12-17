@@ -85,7 +85,7 @@ export function InvitePanel({
           "Anyone who opens this link gets the relay URL and room code set automatically. Works in the browser too: no install required for the joiner.",
         )}
       </p>
-      {/* Friends first, link second: an invitation in Harbor notifies one person and
+      {/* Friends first, link second: an invitation in Havoc Cine notifies one person and
           can be accepted from inside the app, which a pasted URL cannot. */}
       {relayUrl && <FriendInvitePicker room={room} relayUrl={relayUrl} mediaTitle={mediaTitle} />}
     </div>

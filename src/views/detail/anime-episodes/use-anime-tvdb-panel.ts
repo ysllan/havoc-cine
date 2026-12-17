@@ -16,7 +16,7 @@ import {
 import { tmdbLanguageIso } from "@/lib/providers/tmdb/tmdb-client";
 import { pickPreferredEpisodeOverview, pickPreferredEpisodeTitle } from "@/lib/localized-text";
 import { isUpcomingDate } from "@/lib/dates";
-import { harborImdbEpisodesCached } from "@/lib/providers/harbor-imdb";
+import { havocImdbEpisodesCached } from "@/lib/providers/havoc-imdb";
 import {
   fetchTvdbOrderBySeriesId,
   waitForTvdbSeasonNames,
@@ -272,7 +272,7 @@ export function useAnimeTvdbPanel(
     const publish = (type: TvdbOrderType, order: TvdbOrder) => {
       if (cancelled) return;
       if (typeof window !== "undefined")
-        window.__harborProfiler?.mark("season-selector:metadata-ready", {
+        window.__havocProfiler?.mark("season-selector:metadata-ready", {
           elapsedMs: Math.round(performance.now() - started),
           seasons: order.seasons.length,
           order: type,
@@ -396,7 +396,7 @@ export function useAnimeTvdbPanel(
     const matchedIds = new Set<number>();
     const claimed = new Set<number>();
     const claimedExtras = new Set<string>();
-    const imdbMap = imdbId ? harborImdbEpisodesCached(imdbId) : undefined;
+    const imdbMap = imdbId ? havocImdbEpisodesCached(imdbId) : undefined;
     for (const s of ordering.seasons) {
       if (s.seasonNumber < 0) continue;
       if (foreignSeasons?.has(s.seasonNumber)) continue;

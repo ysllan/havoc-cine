@@ -3,7 +3,7 @@ import auroraPreview from "@/assets/theme-previews/aurora.png";
 import crunchPreview from "@/assets/theme-previews/crunchy.png";
 import draculaPreview from "@/assets/theme-previews/dracula.png";
 import forestPreview from "@/assets/theme-previews/forest.png";
-import harborPreview from "@/assets/theme-previews/harbor.png";
+import havocPreview from "@/assets/theme-previews/havoc.png";
 import kawaiiPreview from "@/assets/theme-previews/kawaii.jpg";
 import minuiPreview from "@/assets/theme-previews/minui.png";
 import minuiDarkPreview from "@/assets/theme-previews/minui-dark.png";
@@ -95,8 +95,8 @@ export type ThemeCredit = {
   name: string;
   /** GitHub handle, without the owner segment. */
   github?: string;
-  /** Harbor community handle, used against the configured base URL. */
-  harbor?: string;
+  /** Havoc Cine community handle, used against the configured base URL. */
+  havoc?: string;
 };
 
 export type ThemePreset = {
@@ -138,8 +138,8 @@ export const THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
     id: "cool-grey",
     name: "HAVOC CINE",
     blurb: "Deep black, graphite surfaces, and intense crimson highlights.",
-    previewImage: harborPreview,
-    swatch: ["#070709", "#16171d", "#e11d2e"],
+    previewImage: havocPreview,
+    swatch: ["#070709", "#16171d", "#00ff87"],
     tokens: {
       "--color-canvas": "#070709",
       "--color-surface": "#0f1014",
@@ -150,10 +150,10 @@ export const THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
       "--color-ink-subtle": "#686c7a",
       "--color-edge": "rgba(255, 255, 255, 0.11)",
       "--color-edge-soft": "rgba(255, 255, 255, 0.055)",
-      "--color-accent": "#e11d2e",
-      "--color-accent-deep": "#8b0f1b",
-      "--color-accent-soft": "rgba(225, 29, 46, 0.16)",
-      "--color-accent-glow": "rgba(225, 29, 46, 0.28)",
+      "--color-accent": "#00ff87",
+      "--color-accent-deep": "#7c3aed",
+      "--color-accent-soft": "rgba(0, 255, 135, 0.16)",
+      "--color-accent-glow": "rgba(0, 255, 135, 0.28)",
       "--color-danger": "#ef4444",
     },
   },
@@ -336,10 +336,10 @@ export const THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
 const elegantFinCss = `@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
 
 /* ==========================================================================
-   ElegantFin for Harbor  (after lscambo13's ElegantFin Jellyfin theme)
+   ElegantFin for Havoc Cine  (after lscambo13's ElegantFin Jellyfin theme)
    Dark navy glass, one purple accent, 1em rounded cards, white shine-sweep,
    Inter 425 body / 600 headings, calm 125ms motion, hairline + blur structure.
-   Injected raw into <style id="harbor-theme-css"> so !important + any selector wins.
+   Injected raw into <style id="havoc-theme-css"> so !important + any selector wins.
    ========================================================================== */
 
 :root {
@@ -393,7 +393,7 @@ body {
 /* ==========================================================================
    SIDEBAR / LEFT DRAWER  (glass rgba(30,40,54,.9)+blur10, right hairline, no radius)
    ========================================================================== */
-aside[data-harbor-sidebar] {
+aside[data-havoc-sidebar] {
   background-color: var(--ef-drawer-glass) !important;
   background-image: none !important;
   backdrop-filter: blur(14px) saturate(120%);
@@ -414,18 +414,18 @@ aside[data-harbor-sidebar] {
     visibility 0s linear var(--duration-fast) !important;
   box-shadow: 0.5em 0 2.5em rgba(0, 0, 0, 0.5);
 }
-html[dir="rtl"] aside[data-harbor-sidebar] {
+html[dir="rtl"] aside[data-havoc-sidebar] {
   transform: translateX(103%);
 }
-html.ef-drawer-open aside[data-harbor-sidebar],
-html[dir="rtl"].ef-drawer-open aside[data-harbor-sidebar] {
+html.ef-drawer-open aside[data-havoc-sidebar],
+html[dir="rtl"].ef-drawer-open aside[data-havoc-sidebar] {
   transform: translateX(0);
   visibility: visible;
   pointer-events: auto;
   transition-duration: var(--duration-base), var(--duration-base), var(--duration-fast), 0s !important;
   transition-delay: 0s !important;
 }
-aside[data-harbor-sidebar][data-collapsed="true"]:not([aria-hidden="true"]) {
+aside[data-havoc-sidebar][data-collapsed="true"]:not([aria-hidden="true"]) {
   width: var(--ef-rail-width) !important;
   transform: translateX(0) !important;
   visibility: visible;
@@ -440,32 +440,32 @@ html.ef-sidebar-shown:not(.ef-games) {
   --ef-header-inset: 4.25rem;
 }
 /* The rail is on screen without the theme script, so its room does not wait for the script either. */
-[data-harbor-shell][data-sidebar-rail]:not([data-games-library]) {
+[data-havoc-shell][data-sidebar-rail]:not([data-games-library]) {
   --ef-rail-space: var(--ef-rail-width);
   --ef-header-inset: calc(var(--ef-rail-width) + 1rem);
 }
-[data-harbor-shell]::before {
+[data-havoc-shell]::before {
   content: "";
   flex: none;
   width: var(--ef-rail-space);
   pointer-events: none;
   transition: width var(--duration-base) var(--ease-in-out);
 }
-aside[data-harbor-sidebar] [data-harbor-sidebar-brand] {
+aside[data-havoc-sidebar] [data-havoc-sidebar-brand] {
   justify-content: flex-start !important;
   padding-inline: 12px !important;
   gap: 4px !important;
 }
-aside[data-harbor-sidebar] [data-harbor-sidebar-mark] {
+aside[data-havoc-sidebar] [data-havoc-sidebar-mark] {
   flex: none;
   width: 48px;
   justify-content: center;
 }
-aside[data-harbor-sidebar] [data-harbor-sidebar-mark] > :is(svg, img) {
+aside[data-havoc-sidebar] [data-havoc-sidebar-mark] > :is(svg, img) {
   width: 36px !important;
   height: 36px !important;
 }
-aside[data-harbor-sidebar] [data-harbor-sidebar-label] {
+aside[data-havoc-sidebar] [data-havoc-sidebar-label] {
   display: block !important;
   flex-shrink: 0;
   white-space: nowrap;
@@ -474,55 +474,55 @@ aside[data-harbor-sidebar] [data-harbor-sidebar-label] {
   transition: opacity var(--duration-fast) var(--ease-out), visibility 0s;
   transition-delay: calc(var(--duration-base) - var(--duration-fast)), 0s;
 }
-aside[data-harbor-sidebar][data-collapsed="true"] [data-harbor-sidebar-label] {
+aside[data-havoc-sidebar][data-collapsed="true"] [data-havoc-sidebar-label] {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transition-delay: 0s, var(--duration-fast);
 }
-aside[data-harbor-sidebar] [data-harbor-sidebar-brand] [data-harbor-sidebar-label] {
+aside[data-havoc-sidebar] [data-havoc-sidebar-brand] [data-havoc-sidebar-label] {
   min-width: 0;
   flex-shrink: 1;
   overflow: hidden;
 }
-aside[data-harbor-sidebar] [data-harbor-nav] {
+aside[data-havoc-sidebar] [data-havoc-nav] {
   justify-content: flex-start !important;
   padding-inline: 0 !important;
   gap: 0 !important;
   overflow: hidden;
 }
-aside[data-harbor-sidebar] [data-harbor-sidebar-icon] {
+aside[data-havoc-sidebar] [data-havoc-sidebar-icon] {
   display: inline-flex;
   flex: none;
   width: 40px;
   justify-content: center;
 }
-aside[data-harbor-sidebar] [data-harbor-sidebar-footer] {
+aside[data-havoc-sidebar] [data-havoc-sidebar-footer] {
   padding-inline: 8px !important;
 }
-aside[data-harbor-sidebar] [data-harbor-sidebar-footer] > .flex {
+aside[data-havoc-sidebar] [data-havoc-sidebar-footer] > .flex {
   align-items: stretch !important;
 }
-aside[data-harbor-sidebar] [data-harbor-sidebar-footer] > .flex > button {
+aside[data-havoc-sidebar] [data-havoc-sidebar-footer] > .flex > button {
   width: 100% !important;
   justify-content: flex-start !important;
   padding-inline: 0 !important;
   gap: 0 !important;
   overflow: hidden;
 }
-aside[data-harbor-sidebar] [data-harbor-sidebar-footer] [data-harbor-sidebar-icon] {
+aside[data-havoc-sidebar] [data-havoc-sidebar-footer] [data-havoc-sidebar-icon] {
   width: 56px;
 }
-aside[data-harbor-sidebar] [data-harbor-sidebar-footer] > .relative > button {
+aside[data-havoc-sidebar] [data-havoc-sidebar-footer] > .relative > button {
   justify-content: flex-start !important;
   padding-inline: 4px !important;
 }
-aside[data-harbor-sidebar] [data-harbor-sidebar-footer] > .relative > button [data-harbor-sidebar-label] {
+aside[data-havoc-sidebar] [data-havoc-sidebar-footer] > .relative > button [data-havoc-sidebar-label] {
   min-width: 0;
   flex-shrink: 1;
   overflow: hidden;
 }
-aside[data-harbor-sidebar] [data-tauri-drag-region] > span {
+aside[data-havoc-sidebar] [data-tauri-drag-region] > span {
   font-family: "Inter", system-ui, sans-serif !important;
   font-size: 26px !important;
   font-weight: 600 !important;
@@ -530,35 +530,35 @@ aside[data-harbor-sidebar] [data-tauri-drag-region] > span {
   transform: translateY(0) !important;
   color: var(--color-ink) !important;
 }
-aside[data-harbor-sidebar] [data-tauri-drag-region] > span > span {
+aside[data-havoc-sidebar] [data-tauri-drag-region] > span > span {
   transform: none !important;
   transform-origin: center !important;
 }
-[data-harbor-nav] {
+[data-havoc-nav] {
   border-radius: var(--largeRadius, 0.6em) !important;
   font-weight: 500 !important;
   letter-spacing: -0.005em;
   color: var(--color-ink-muted);
   transition: background-color 125ms ease, color 125ms ease, box-shadow 125ms ease !important;
 }
-[data-harbor-nav]:hover {
+[data-havoc-nav]:hover {
   background-color: color-mix(in srgb, var(--color-raised) 42%, transparent) !important;
   color: var(--color-ink) !important;
 }
-[data-harbor-nav][data-active] {
+[data-havoc-nav][data-active] {
   background-color: var(--color-accent-soft) !important;
   color: var(--color-accent) !important;
   box-shadow: inset 0 0 0 var(--ef-border-w) color-mix(in srgb, var(--color-accent) 55%, transparent) !important;
 }
-[data-harbor-nav][data-active]:hover {
+[data-havoc-nav][data-active]:hover {
   background-color: color-mix(in srgb, var(--color-accent) 24%, transparent) !important;
   color: var(--color-accent) !important;
 }
-aside[data-harbor-sidebar][data-collapsed="true"] [data-harbor-nav][data-active],
-html:not(.lg) [data-harbor-nav][data-active] {
+aside[data-havoc-sidebar][data-collapsed="true"] [data-havoc-nav][data-active],
+html:not(.lg) [data-havoc-nav][data-active] {
   box-shadow: inset 0 0 0 var(--ef-border-w) color-mix(in srgb, var(--color-accent) 55%, transparent) !important;
 }
-aside[data-harbor-sidebar] .h-px.bg-gradient-to-r {
+aside[data-havoc-sidebar] .h-px.bg-gradient-to-r {
   background-image: linear-gradient(
     to right,
     transparent,
@@ -566,8 +566,8 @@ aside[data-harbor-sidebar] .h-px.bg-gradient-to-r {
     transparent
   ) !important;
 }
-aside[data-harbor-sidebar] > div:last-child .rounded-full.border,
-aside[data-harbor-sidebar] > div:last-child .bg-elevated/50 {
+aside[data-havoc-sidebar] > div:last-child .rounded-full.border,
+aside[data-havoc-sidebar] > div:last-child .bg-elevated/50 {
   background-color: color-mix(in srgb, var(--color-raised) 40%, transparent) !important;
   border-color: color-mix(in srgb, var(--ef-hairline) 80%, transparent) !important;
 }
@@ -575,7 +575,7 @@ aside[data-harbor-sidebar] > div:last-child .bg-elevated/50 {
 /* ==========================================================================
    TOP HEADER BAR  (glass it: blur10 + bottom hairline on the inner grid)
    ========================================================================== */
-[data-harbor-topbar-content] {
+[data-havoc-topbar-content] {
   background-color: transparent !important;
   background-image: none !important;
   backdrop-filter: none !important;
@@ -584,10 +584,10 @@ aside[data-harbor-sidebar] > div:last-child .bg-elevated/50 {
   padding-inline-start: var(--ef-header-inset) !important;
   transition: padding-inline-start var(--duration-base) var(--ease-in-out);
 }
-[data-harbor-topbar-leading] {
+[data-havoc-topbar-leading] {
   padding-inline-start: 0 !important;
 }
-.harbor-search-pill {
+.havoc-search-pill {
   background-color: color-mix(in srgb, var(--color-raised) 45%, transparent) !important;
   background-image: none !important;
   border: var(--ef-border-w) solid color-mix(in srgb, #ffffff 16%, transparent) !important;
@@ -597,15 +597,15 @@ aside[data-harbor-sidebar] > div:last-child .bg-elevated/50 {
   opacity: 1 !important;
   transition: background-color 125ms ease, border-color 125ms ease !important;
 }
-.harbor-search-pill:hover {
+.havoc-search-pill:hover {
   background-color: color-mix(in srgb, var(--color-raised) 62%, transparent) !important;
   border-color: color-mix(in srgb, #ffffff 26%, transparent) !important;
 }
-.harbor-search-pill kbd {
+.havoc-search-pill kbd {
   border-color: color-mix(in srgb, var(--ef-hairline) 70%, transparent) !important;
   background-color: color-mix(in srgb, var(--color-canvas) 55%, transparent) !important;
 }
-.harbor-win-control {
+.havoc-win-control {
   background-color: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
@@ -613,15 +613,15 @@ aside[data-harbor-sidebar] > div:last-child .bg-elevated/50 {
   color: var(--color-ink-muted) !important;
   transition: background-color 125ms ease, color 125ms ease !important;
 }
-.harbor-win-control:hover {
+.havoc-win-control:hover {
   background-color: rgba(255, 255, 255, 0.1) !important;
   color: var(--color-ink) !important;
 }
-.harbor-win-close:hover {
+.havoc-win-close:hover {
   background-color: var(--color-danger) !important;
   color: #ffffff !important;
 }
-.harbor-together-btn:not(.harbor-wt-tab) {
+.havoc-together-btn:not(.havoc-wt-tab) {
   background-color: transparent !important;
   background-image: none !important;
   border: 0 !important;
@@ -630,23 +630,23 @@ aside[data-harbor-sidebar] > div:last-child .bg-elevated/50 {
   color: var(--color-ink-muted) !important;
   transition: background-color 125ms ease, color 125ms ease !important;
 }
-.harbor-together-btn:not(.harbor-wt-tab):hover {
+.havoc-together-btn:not(.havoc-wt-tab):hover {
   background-color: rgba(255, 255, 255, 0.1) !important;
   color: var(--color-ink) !important;
 }
-.harbor-together-surface {
+.havoc-together-surface {
   background-color: var(--ef-panel-glass) !important;
   background-image: none !important;
   border-color: color-mix(in srgb, var(--ef-hairline) 90%, transparent) !important;
   backdrop-filter: blur(24px) saturate(130%);
   -webkit-backdrop-filter: blur(24px) saturate(130%);
 }
-.harbor-wt-tab {
+.havoc-wt-tab {
   background-color: var(--ef-panel-glass) !important;
   color: var(--color-ink) !important;
 }
-.harbor-wt-modal .modal-panel,
-.harbor-wt-modal > div {
+.havoc-wt-modal .modal-panel,
+.havoc-wt-modal > div {
   background-color: var(--ef-panel-glass) !important;
   backdrop-filter: blur(24px) saturate(130%);
   -webkit-backdrop-filter: blur(24px) saturate(130%);
@@ -675,7 +675,7 @@ h3.truncate.font-medium.tracking-tight {
 .group/va:hover {
   color: var(--color-accent) !important;
 }
-.harbor-row-arrow {
+.havoc-row-arrow {
   background-color: color-mix(in srgb, var(--color-canvas) 82%, transparent) !important;
   border: var(--ef-border-w) solid color-mix(in srgb, var(--ef-hairline) 70%, transparent) !important;
   box-shadow: var(--ef-shadow) !important;
@@ -683,18 +683,18 @@ h3.truncate.font-medium.tracking-tight {
   -webkit-backdrop-filter: blur(10px) saturate(120%);
   transition: transform 125ms ease, background-color 125ms ease !important;
 }
-.harbor-row-arrow:hover {
+.havoc-row-arrow:hover {
   background-color: color-mix(in srgb, var(--color-canvas) 96%, transparent) !important;
   transform: scale(1.06) !important;
 }
-.harbor-service-tile {
+.havoc-service-tile {
   background-color: color-mix(in srgb, var(--color-raised) 34%, transparent) !important;
   border: var(--ef-border-w) solid color-mix(in srgb, var(--ef-hairline) 55%, transparent) !important;
   border-radius: var(--largeRadius, 0.75em) !important;
   box-shadow: var(--ef-shadow);
   transition: background-color 125ms ease, border-color 125ms ease, transform 125ms ease !important;
 }
-.harbor-service-tile:hover {
+.havoc-service-tile:hover {
   background-color: color-mix(in srgb, var(--color-raised) 55%, transparent) !important;
   border-color: color-mix(in srgb, var(--ef-hairline) 90%, transparent) !important;
   transform: translateY(-1px);
@@ -714,26 +714,26 @@ button.group:hover > div.relative.w-full.transition-transform,
 button.group:hover > div.relative[class*="translate3d"] {
   --tw-translate-y: 0 !important;
 }
-.harbor-poster,
+.havoc-poster,
 .your-card {
   border-radius: var(--poster-radius, 1em) !important;
   overflow: hidden !important;
 }
-button.group .harbor-poster {
+button.group .havoc-poster {
   box-shadow:
     var(--ef-shadow),
     inset 0 0 0 var(--ef-border-w) color-mix(in srgb, #ffffff 8%, transparent) !important;
   transition: box-shadow 125ms ease !important;
 }
-button.group:hover .harbor-poster {
+button.group:hover .havoc-poster {
   box-shadow:
     0.15em 0.2em 0.35em rgba(0, 0, 0, 0.4),
     inset 0 0 0 var(--ef-border-w) color-mix(in srgb, #ffffff 12%, transparent) !important;
 }
-.harbor-poster::before {
+.havoc-poster::before {
   content: none;
 }
-button.group:not([data-no-card-ring]):hover .harbor-card-ring::after {
+button.group:not([data-no-card-ring]):hover .havoc-card-ring::after {
   box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-accent) 70%, transparent) !important;
 }
 button.group > p.line-clamp-2 {
@@ -741,30 +741,30 @@ button.group > p.line-clamp-2 {
   font-weight: 500 !important;
   color: var(--color-ink) !important;
 }
-.harbor-poster > .absolute.rounded-md.bg-canvas/95 {
+.havoc-poster > .absolute.rounded-md.bg-canvas/95 {
   background-color: color-mix(in srgb, var(--ef-panel-glass) 95%, transparent) !important;
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
 }
-.harbor-cinema-badge {
+.havoc-cinema-badge {
   color: var(--color-accent) !important;
   border: var(--ef-border-w) solid color-mix(in srgb, var(--color-accent) 45%, transparent) !important;
 }
-.harbor-poster .rounded-full.bg-canvas/85 {
+.havoc-poster .rounded-full.bg-canvas/85 {
   background-color: color-mix(in srgb, var(--ef-panel-glass) 85%, transparent) !important;
 }
 
 /* ==========================================================================
    DETAIL PAGE  (Inter title, glass pills, green Play, flat-glass secondaries)
    ========================================================================== */
-.harbor-bleed-stremio h1,
-.harbor-bleed-stremio .font-display,
+.havoc-bleed-stremio h1,
+.havoc-bleed-stremio .font-display,
 main.absolute .font-display {
   font-family: "Inter", system-ui, sans-serif !important;
   font-weight: 600 !important;
   letter-spacing: -0.02em !important;
 }
-.harbor-bleed-stremio ~ * .rounded-full.border,
+.havoc-bleed-stremio ~ * .rounded-full.border,
 main.absolute .mt-6 .rounded-full,
 main.absolute .mt-6 .rounded-md {
   border-color: color-mix(in srgb, var(--ef-hairline) 80%, transparent) !important;
@@ -854,20 +854,20 @@ main.absolute .border-b {
 [data-dropdown-menu].bg-elevated:not(button),
 .modal-panel.bg-surface:not(button),
 .modal-panel.bg-elevated:not(button),
-.harbor-wt-modal .modal-panel,
-.harbor-wt-modal > div {
+.havoc-wt-modal .modal-panel,
+.havoc-wt-modal > div {
   background-color: var(--ef-popup-surface) !important;
   background-image: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
-.harbor-search-backdrop {
+.havoc-search-backdrop {
   background: color-mix(in srgb, var(--ef-drawer-glass) 90%, transparent) !important;
   backdrop-filter: blur(20px) saturate(130%) !important;
   -webkit-backdrop-filter: blur(20px) saturate(130%) !important;
 }
-.harbor-chat-toast,
-.harbor-together-pill {
+.havoc-chat-toast,
+.havoc-together-pill {
   background-color: color-mix(in srgb, var(--ef-panel-glass) 90%, transparent) !important;
   background-image: none !important;
   border-color: color-mix(in srgb, var(--ef-hairline) 80%, transparent) !important;
@@ -878,10 +878,10 @@ main.absolute .border-b {
 /* ==========================================================================
    PLAYER  (recolor progress to the single purple)
    ========================================================================== */
-[data-harbor-player] .player-progress-fill {
+[data-havoc-player] .player-progress-fill {
   background-color: var(--color-accent) !important;
 }
-[data-harbor-player] [role="slider"] {
+[data-havoc-player] [role="slider"] {
   accent-color: var(--color-accent);
 }
 
@@ -929,13 +929,13 @@ textarea {
   color: var(--color-ink);
   opacity: 0.82;
   transition: opacity 125ms ease, background-color 125ms ease;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
 }
 #ef-topleft button:hover {
   opacity: 1;
   background-color: rgba(255, 255, 255, 0.08);
 }
-.harbor-search-pill {
+.havoc-search-pill {
   display: none !important;
 }
 #ef-search {
@@ -951,7 +951,7 @@ textarea {
   border-radius: 999px;
   background: transparent;
   color: var(--color-ink-muted);
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
   transition: background-color 125ms ease, color 125ms ease;
 }
 #ef-search:hover {
@@ -971,7 +971,7 @@ textarea {
   overflow: hidden;
   border: var(--ef-border-w) solid color-mix(in srgb, #ffffff 22%, transparent);
   background-color: color-mix(in srgb, var(--color-raised) 40%, transparent);
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
   transition: border-color 125ms ease;
 }
 #ef-profile:hover {
@@ -1009,12 +1009,12 @@ html:not(.ef-sidebar) #ef-scrim {
   display: none !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  aside[data-harbor-sidebar],
-  aside[data-harbor-sidebar] [data-harbor-sidebar-label],
-  html.ef-drawer-open aside[data-harbor-sidebar],
-  html[dir="rtl"].ef-drawer-open aside[data-harbor-sidebar],
-  [data-harbor-shell]::before,
-  [data-harbor-topbar-content],
+  aside[data-havoc-sidebar],
+  aside[data-havoc-sidebar] [data-havoc-sidebar-label],
+  html.ef-drawer-open aside[data-havoc-sidebar],
+  html[dir="rtl"].ef-drawer-open aside[data-havoc-sidebar],
+  [data-havoc-shell]::before,
+  [data-havoc-topbar-content],
   #ef-topleft,
   #ef-scrim {
     transition-duration: 0.01ms !important;
@@ -1032,7 +1032,7 @@ html.ef-games #ef-topleft {
 }
 /* The Games menu reveals the shell navigation. Show the same drawer without
    requiring ef-drawer-open, so no scrim is involved. */
-[data-games-library][data-games-navigation] [data-harbor-native-backdrop] > aside[data-harbor-sidebar] {
+[data-games-library][data-games-navigation] [data-havoc-native-backdrop] > aside[data-havoc-sidebar] {
   transform: translateX(0) !important;
   translate: 0 !important;
   opacity: 1 !important;
@@ -1041,7 +1041,7 @@ html.ef-games #ef-topleft {
   transition-delay: 0s !important;
 }
 /* The themed drawer (for example the profile fallback) still shows inside Games. */
-html.ef-drawer-open [data-games-library]:not([data-games-navigation]) [data-harbor-native-backdrop] > aside[data-harbor-sidebar] {
+html.ef-drawer-open [data-games-library]:not([data-games-navigation]) [data-havoc-native-backdrop] > aside[data-havoc-sidebar] {
   translate: 0 !important;
   opacity: 1 !important;
   visibility: visible !important;
@@ -1051,27 +1051,27 @@ html.ef-drawer-open [data-games-library]:not([data-games-navigation]) [data-harb
 /* ==========================================================================
    DETAIL HERO
    ========================================================================== */
-.harbor-bleed-stremio {
+.havoc-bleed-stremio {
   height: 88vh !important;
   min-height: 700px !important;
 }
-.harbor-bleed-stremio > div.absolute.inset-x-0.bottom-0 > div {
+.havoc-bleed-stremio > div.absolute.inset-x-0.bottom-0 > div {
   margin-inline: auto;
   text-align: center;
 }
-.harbor-bleed-stremio > div.absolute.inset-x-0.bottom-0 > div > .flex:not(.flex-col),
-.harbor-bleed-stremio > div.absolute.inset-x-0.bottom-0 > div .flex.flex-wrap {
+.havoc-bleed-stremio > div.absolute.inset-x-0.bottom-0 > div > .flex:not(.flex-col),
+.havoc-bleed-stremio > div.absolute.inset-x-0.bottom-0 > div .flex.flex-wrap {
   justify-content: center;
 }
-.harbor-bleed-stremio > div.absolute.inset-x-0.bottom-0 > div img {
+.havoc-bleed-stremio > div.absolute.inset-x-0.bottom-0 > div img {
   margin-inline: auto;
 }
-.harbor-bleed-stremio > div.absolute.inset-x-0.bottom-0 img.absolute {
+.havoc-bleed-stremio > div.absolute.inset-x-0.bottom-0 img.absolute {
   inset-inline: 0 !important;
   margin-inline: auto !important;
   object-position: center bottom !important;
 }
-.harbor-bleed-stremio > div.absolute.inset-0.bg-gradient-to-r {
+.havoc-bleed-stremio > div.absolute.inset-0.bg-gradient-to-r {
   background-image: linear-gradient(
     to top,
     color-mix(in srgb, var(--color-canvas) 55%, transparent),
@@ -1082,31 +1082,31 @@ html.ef-drawer-open [data-games-library]:not([data-games-navigation]) [data-harb
 /* ==========================================================================
    DETAIL HERO FLAT META + ACTIONS
    ========================================================================== */
-.harbor-bleed-stremio > div.absolute.inset-x-0.bottom-0 .rounded-full.border,
-.harbor-bleed-stremio > div.absolute.inset-x-0.bottom-0 .inline-flex.rounded-full {
+.havoc-bleed-stremio > div.absolute.inset-x-0.bottom-0 .rounded-full.border,
+.havoc-bleed-stremio > div.absolute.inset-x-0.bottom-0 .inline-flex.rounded-full {
   background-color: transparent !important;
   border-color: transparent !important;
   box-shadow: none !important;
 }
-.harbor-bleed-stremio > div.absolute.inset-x-0.bottom-0 > div > .flex:not(.flex-col) button:not(.bg-accent):not(.bg-ink) {
+.havoc-bleed-stremio > div.absolute.inset-x-0.bottom-0 > div > .flex:not(.flex-col) button:not(.bg-accent):not(.bg-ink) {
   background-color: transparent !important;
   border: 0 !important;
   border-color: transparent !important;
   box-shadow: none !important;
   color: var(--color-ink) !important;
 }
-.harbor-bleed-stremio > div.absolute.inset-x-0.bottom-0 > div > .flex:not(.flex-col) button:not(.bg-accent):not(.bg-ink):hover {
+.havoc-bleed-stremio > div.absolute.inset-x-0.bottom-0 > div > .flex:not(.flex-col) button:not(.bg-accent):not(.bg-ink):hover {
   background-color: rgba(255, 255, 255, 0.08) !important;
   border-radius: 999px;
 }
-.harbor-bleed-stremio > div.absolute.inset-x-0.bottom-0 > div > .flex:not(.flex-col) > :first-child button,
-.harbor-bleed-stremio > div.absolute.inset-x-0.bottom-0 > div > .flex:not(.flex-col) > :first-child button:not(.bg-accent):not(.bg-ink) {
+.havoc-bleed-stremio > div.absolute.inset-x-0.bottom-0 > div > .flex:not(.flex-col) > :first-child button,
+.havoc-bleed-stremio > div.absolute.inset-x-0.bottom-0 > div > .flex:not(.flex-col) > :first-child button:not(.bg-accent):not(.bg-ink) {
   background-color: #f3f4f6 !important;
   color: #111827 !important;
   border-radius: 999px !important;
   box-shadow: 0.1em 0.15em 0.4em rgba(0, 0, 0, 0.35) !important;
 }
-.harbor-bleed-stremio > div.absolute.inset-x-0.bottom-0 > div > .flex:not(.flex-col) > :first-child button:not(.bg-accent):not(.bg-ink):hover {
+.havoc-bleed-stremio > div.absolute.inset-x-0.bottom-0 > div > .flex:not(.flex-col) > :first-child button:not(.bg-accent):not(.bg-ink):hover {
   background-color: #ffffff !important;
   color: #111827 !important;
 }
@@ -1137,14 +1137,14 @@ main.absolute.inset-0 .rounded-xl.border.bg-elevated\\/70 {
 [data-scroll-anchor="hero"] .overflow-hidden {
   border-radius: 0 !important;
 }
-[data-scroll-anchor="hero"]:not(.harbor-anime-hero) .harbor-hero-stage > img.object-cover,
-[data-scroll-anchor="hero"]:not(.harbor-anime-hero) .harbor-hero-stage > .pointer-events-none.overflow-hidden {
+[data-scroll-anchor="hero"]:not(.havoc-anime-hero) .havoc-hero-stage > img.object-cover,
+[data-scroll-anchor="hero"]:not(.havoc-anime-hero) .havoc-hero-stage > .pointer-events-none.overflow-hidden {
   inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
   border-radius: 0 !important;
 }
-[data-scroll-anchor="hero"].harbor-anime-hero {
+[data-scroll-anchor="hero"].havoc-anime-hero {
   margin: 0 !important;
 }
 
@@ -1182,10 +1182,10 @@ function buildElegantFinJs(): string {
   // browser re-check, and then restyle, the whole document for every node that scrolls in.
   var facts = [
     ["ef-games", "[data-games-library]"],
-    ["ef-sidebar", "aside[data-harbor-sidebar]"],
-    ["ef-sidebar-shown", 'aside[data-harbor-sidebar]:not([aria-hidden="true"])'],
-    ["ef-sidebar-collapsed", 'aside[data-harbor-sidebar][data-collapsed="true"]'],
-    ["ef-sidebar-expanded", 'aside[data-harbor-sidebar][data-collapsed="false"]:not([aria-hidden="true"])'],
+    ["ef-sidebar", "aside[data-havoc-sidebar]"],
+    ["ef-sidebar-shown", 'aside[data-havoc-sidebar]:not([aria-hidden="true"])'],
+    ["ef-sidebar-collapsed", 'aside[data-havoc-sidebar][data-collapsed="true"]'],
+    ["ef-sidebar-expanded", 'aside[data-havoc-sidebar][data-collapsed="false"]:not([aria-hidden="true"])'],
     ["ef-topbar", "header.fixed.inset-x-0.top-0"]
   ];
   var factSources = "aside, header, [data-games-library]";
@@ -1219,12 +1219,12 @@ function buildElegantFinJs(): string {
   });
   function gamesWorkspaceActive() {
     if (!sidebar) return false;
-    var shell = sidebar.closest("[data-harbor-shell]");
+    var shell = sidebar.closest("[data-havoc-shell]");
     return !!shell && shell.hasAttribute("data-games-library");
   }
   function gamesNavigationOpen() {
     if (!sidebar) return false;
-    var shell = sidebar.closest("[data-harbor-shell]");
+    var shell = sidebar.closest("[data-havoc-shell]");
     return !!shell && shell.hasAttribute("data-games-navigation");
   }
   function syncAccess() {
@@ -1242,7 +1242,7 @@ function buildElegantFinJs(): string {
     syncAccess();
   }
   function syncSidebar() {
-    var next = document.querySelector("aside[data-harbor-sidebar]");
+    var next = document.querySelector("aside[data-havoc-sidebar]");
     if (next !== sidebar) {
       if (sidebar) sidebar.inert = originalInert;
       observer.disconnect();
@@ -1252,7 +1252,7 @@ function buildElegantFinJs(): string {
       if (sidebar) sidebarParent = sidebar.parentElement;
       if (sidebarParent) observer.observe(sidebarParent, { childList: true });
       if (sidebar) observer.observe(sidebar, { attributes: true, attributeFilter: ["data-collapsed", "aria-hidden"] });
-      var shell = sidebar && sidebar.closest("[data-harbor-shell]");
+      var shell = sidebar && sidebar.closest("[data-havoc-shell]");
       if (shell) observer.observe(shell, { attributes: true, attributeFilter: ["data-games-navigation"] });
       setOpen(false);
     }
@@ -1275,12 +1275,12 @@ function buildElegantFinJs(): string {
       setOpen();
       return;
     }
-    if (t.closest("[data-harbor-sidebar-toggle]")) {
+    if (t.closest("[data-havoc-sidebar-toggle]")) {
       // React owns the saved preference; the observer follows its committed state.
       return;
     }
     if (t.closest("#ef-search")) {
-      var pill = document.querySelector("[data-harbor-search]");
+      var pill = document.querySelector("[data-havoc-search]");
       if (pill) pill.click();
       return;
     }
@@ -1291,18 +1291,18 @@ function buildElegantFinJs(): string {
     if (t.closest("#ef-profile")) {
       var opened = false;
       try {
-        if (w.harbor && typeof w.harbor.tryViewMyProfile === "function") {
-          opened = w.harbor.tryViewMyProfile() === true;
+        if (w.havoc && typeof w.havoc.tryViewMyProfile === "function") {
+          opened = w.havoc.tryViewMyProfile() === true;
         }
       } catch (e) {}
       if (!opened && sidebar && sidebar.getAttribute("data-collapsed") === "true") {
-        var expand = sidebar.querySelector("[data-harbor-sidebar-toggle]");
+        var expand = sidebar.querySelector("[data-havoc-sidebar-toggle]");
         if (expand) expand.click();
       }
       setOpen(!opened);
       return;
     }
-    if (t.closest("aside[data-harbor-sidebar] [data-harbor-nav]")) {
+    if (t.closest("aside[data-havoc-sidebar] [data-havoc-nav]")) {
       setOpen(false);
       return;
     }
@@ -1316,7 +1316,7 @@ function buildElegantFinJs(): string {
   }
   function tick() {
     syncSidebar();
-    var cluster = document.querySelector("[data-harbor-topbar-actions]");
+    var cluster = document.querySelector("[data-havoc-topbar-actions]");
     var prof = document.getElementById("ef-profile");
     if (!cluster) return;
     var search = document.getElementById("ef-search");
@@ -1344,8 +1344,8 @@ function buildElegantFinJs(): string {
       else cluster.appendChild(prof);
     }
     if (search.nextElementSibling !== prof) cluster.insertBefore(search, prof);
-    var img = document.querySelector('aside[data-harbor-sidebar] > div:last-child .h-12.w-12.rounded-full > img');
-    if (!img) img = document.querySelector('aside[data-harbor-sidebar] > div:last-child .rounded-full > img');
+    var img = document.querySelector('aside[data-havoc-sidebar] > div:last-child .h-12.w-12.rounded-full > img');
+    if (!img) img = document.querySelector('aside[data-havoc-sidebar] > div:last-child .rounded-full > img');
     var src = img && img.getAttribute("src") ? img.getAttribute("src") : "";
     var slot = prof.querySelector("img");
     if (src) {
@@ -1385,12 +1385,12 @@ function buildElegantFinJs(): string {
     w.__efChromeCleanup = undefined;
   };
   w.__efChromeCleanup = cleanup;
-  w.__harborThemeCleanup = cleanup;
+  w.__havocThemeCleanup = cleanup;
 })();`;
 }
 
-const feishinCss = `/* ===== FEISHIN THEME FOR HARBOR ===== */
-/* Retoken Harbor's @theme palette to Feishin's near-black ladder + electric blue */
+const feishinCss = `/* ===== FEISHIN THEME FOR HAVOC CINE ===== */
+/* Retoken Havoc Cine's @theme palette to Feishin's near-black ladder + electric blue */
 :root {
   --color-canvas: #0C0C0C;
   --color-surface: #141414;
@@ -1458,7 +1458,7 @@ html[data-theme-layout="custom"] .fsh-search {
   background: #141414;
   color: #969696;
   font-size: 13px;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
   transition: background 0.15s ease;
 }
 html[data-theme-layout="custom"] .fsh-search:hover { background: #1c1c1c; }
@@ -1475,7 +1475,7 @@ html[data-theme-layout="custom"] .fsh-iconbtn {
   border-radius: 3px;
   background: #141414;
   color: #E1E1E1;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
   transition: background 0.15s ease;
 }
 html[data-theme-layout="custom"] .fsh-iconbtn:hover { background: #1f1f1f; }
@@ -1525,7 +1525,7 @@ html[data-theme-layout="custom"] .fsh-nav button {
   font-size: 14px;
   font-weight: 500;
   text-align: left;
-  cursor: var(--harbor-cursor-default, default);
+  cursor: var(--havoc-cursor-default, default);
   transition: color 0.2s ease-in-out, background 0.15s ease;
   white-space: nowrap;
   overflow: hidden;
@@ -1550,31 +1550,31 @@ html[data-theme-layout="custom"]:not([data-chrome-hidden]) main {
 html:not([data-theme-layout="custom"]) .fsh-rail,
 html[data-chrome-hidden] .fsh-rail { display: none !important; }
 
-/* Hide Harbor's floating-back + retint window controls (rail carries nav) */
-html[data-theme-layout="custom"]:not([data-chrome-hidden]) .harbor-win-control,
-html[data-theme-layout="custom"]:not([data-chrome-hidden]) .harbor-win-close {
+/* Hide Havoc Cine's floating-back + retint window controls (rail carries nav) */
+html[data-theme-layout="custom"]:not([data-chrome-hidden]) .havoc-win-control,
+html[data-theme-layout="custom"]:not([data-chrome-hidden]) .havoc-win-close {
   background: #141414 !important;
   color: #E1E1E1 !important;
 }
 
 /* ===== CARDS: square-ish, 5px corners, flat, Feishin hover ===== */
-html[data-theme-layout="custom"] .harbor-poster,
+html[data-theme-layout="custom"] .havoc-poster,
 html[data-theme-layout="custom"] .your-card { border-radius: 5px !important; }
-html[data-theme-layout="custom"] .harbor-card-ring {
+html[data-theme-layout="custom"] .havoc-card-ring {
   border-radius: 5px !important;
   box-shadow: none !important;
 }
-html[data-theme-layout="custom"] .group:hover .harbor-card-ring {
+html[data-theme-layout="custom"] .group:hover .havoc-card-ring {
   box-shadow: 0 0 0 1px rgba(255,255,255,0.06) !important;
 }
 /* Card title row: 500 weight foreground, muted meta */
-html[data-theme-layout="custom"] .harbor-row-track p { font-weight: 500; }
+html[data-theme-layout="custom"] .havoc-row-track p { font-weight: 500; }
 
 /* ===== ROWS: Feishin carousel look, 700 titles ===== */
-html[data-theme-layout="custom"] .harbor-row-track h3,
+html[data-theme-layout="custom"] .havoc-row-track h3,
 html[data-theme-layout="custom"] main h3 { font-weight: 700 !important; color: #E1E1E1; }
 /* Row scroll arrows: flat surface discs, no shadow */
-html[data-theme-layout="custom"] .harbor-row-arrow {
+html[data-theme-layout="custom"] .havoc-row-arrow {
   background: #181818 !important;
   border: 1px solid rgba(255,255,255,0.08) !important;
   box-shadow: none !important;
@@ -1583,10 +1583,10 @@ html[data-theme-layout="custom"] .harbor-row-arrow {
 }
 
 /* Continue-watching progress + cinema chip retint to blue */
-html[data-theme-layout="custom"] .harbor-cinema-badge { background: rgba(53,116,252,0.16) !important; color: #3574FC !important; }
+html[data-theme-layout="custom"] .havoc-cinema-badge { background: rgba(53,116,252,0.16) !important; color: #3574FC !important; }
 
 /* ===== DETAIL HERO: flat scrims, blue play disc already white in Feishin ===== */
-html[data-theme-layout="custom"] .harbor-bleed-stremio { border-radius: 0 !important; }
+html[data-theme-layout="custom"] .havoc-bleed-stremio { border-radius: 0 !important; }
 /* Detail action Play button: Feishin white circular disc */
 html[data-theme-layout="custom"] main.absolute .max-w-3xl button.rounded-full.bg-ink {
   background: #ffffff !important;
@@ -1602,18 +1602,18 @@ html[data-theme-layout="custom"] ::selection { background: rgba(53,116,252,0.35)
 function buildFeishinHtml(): string {
   return `<aside class="fsh-rail" data-tv-nav-zone data-tauri-drag-region>
   <div class="fsh-actionbar" data-tauri-drag-region="deep">
-    <button class="fsh-search" type="button" onclick="window.harbor.search()" aria-label="${escapeGeneratedHtml(t("Search"))}" title="${escapeGeneratedHtml(t("Search"))}">
+    <button class="fsh-search" type="button" onclick="window.havoc.search()" aria-label="${escapeGeneratedHtml(t("Search"))}" title="${escapeGeneratedHtml(t("Search"))}">
       <svg class="fsh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
       <span class="fsh-search-ph">${escapeGeneratedHtml(t("Search"))}</span>
     </button>
     <div class="fsh-actionbtns">
-      <button class="fsh-iconbtn" type="button" onclick="window.harbor.navigate('settings')" aria-label="${escapeGeneratedHtml(t("Menu"))}" title="${escapeGeneratedHtml(t("Menu"))}">
+      <button class="fsh-iconbtn" type="button" onclick="window.havoc.navigate('settings')" aria-label="${escapeGeneratedHtml(t("Menu"))}" title="${escapeGeneratedHtml(t("Menu"))}">
         <svg class="fsh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
-      <button class="fsh-iconbtn" type="button" onclick="window.harbor.back()" aria-label="${escapeGeneratedHtml(t("Back"))}" title="${escapeGeneratedHtml(t("Back"))}">
+      <button class="fsh-iconbtn" type="button" onclick="window.havoc.back()" aria-label="${escapeGeneratedHtml(t("Back"))}" title="${escapeGeneratedHtml(t("Back"))}">
         <svg class="fsh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
       </button>
-      <button class="fsh-iconbtn" type="button" onclick="window.harbor.navigate('home')" aria-label="${escapeGeneratedHtml(t("Forward"))}" title="${escapeGeneratedHtml(t("Home"))}">
+      <button class="fsh-iconbtn" type="button" onclick="window.havoc.navigate('home')" aria-label="${escapeGeneratedHtml(t("Forward"))}" title="${escapeGeneratedHtml(t("Home"))}">
         <svg class="fsh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
       </button>
     </div>
@@ -1623,31 +1623,31 @@ function buildFeishinHtml(): string {
     <div class="fsh-section">
       <div class="fsh-section-head">${escapeGeneratedHtml(t("My Library"))}</div>
       <nav class="fsh-nav">
-        <button data-harbor-nav="home" onclick="window.harbor.navigate('home')">
+        <button data-havoc-nav="home" onclick="window.havoc.navigate('home')">
           <svg class="fsh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path></svg>
           <span>${escapeGeneratedHtml(t("Home"))}</span>
         </button>
-        <button data-harbor-nav="discover" onclick="window.harbor.navigate('discover')">
+        <button data-havoc-nav="discover" onclick="window.havoc.navigate('discover')">
           <svg class="fsh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2.2 5.3-5.3 2.2 2.2-5.3z"></path></svg>
           <span>${escapeGeneratedHtml(t("Discover"))}</span>
         </button>
-        <button data-harbor-nav="movies" onclick="window.harbor.navigate('movies')">
+        <button data-havoc-nav="movies" onclick="window.havoc.navigate('movies')">
           <svg class="fsh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M7 4v16M17 4v16M3 9h4M17 9h4M3 15h4M17 15h4"></path></svg>
           <span>${escapeGeneratedHtml(t("Movies"))}</span>
         </button>
-        <button data-harbor-nav="shows" onclick="window.harbor.navigate('shows')">
+        <button data-havoc-nav="shows" onclick="window.havoc.navigate('shows')">
           <svg class="fsh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="13" rx="2"></rect><path d="m8 3 4 4 4-4"></path></svg>
           <span>${escapeGeneratedHtml(t("Shows"))}</span>
         </button>
-        <button data-harbor-nav="anime" onclick="window.harbor.navigate('anime')">
+        <button data-havoc-nav="anime" onclick="window.havoc.navigate('anime')">
           <svg class="fsh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4.5 0 8 3 8 7 0 3-2 5-5 6l1 4-4-2.5L8 20l1-4c-3-1-5-3-5-6 0-4 3.5-7 8-7z"></path></svg>
           <span>${escapeGeneratedHtml(t("Anime"))}</span>
         </button>
-        <button data-harbor-nav="live" onclick="window.harbor.navigate('live')">
+        <button data-havoc-nav="live" onclick="window.havoc.navigate('live')">
           <svg class="fsh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="m8 7 4-4 4 4"></path></svg>
           <span>${escapeGeneratedHtml(t("Live TV"))}</span>
         </button>
-        <button data-harbor-nav="vod" onclick="window.harbor.navigate('vod')">
+        <button data-havoc-nav="vod" onclick="window.havoc.navigate('vod')">
           <svg class="fsh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11M4 12h11M4 18h7"></path><path d="m17 9 4 3-4 3z"></path></svg>
           <span>${escapeGeneratedHtml(t("Playlists"))}</span>
         </button>
@@ -1657,23 +1657,23 @@ function buildFeishinHtml(): string {
     <div class="fsh-section">
       <div class="fsh-section-head">${escapeGeneratedHtml(t("Collections"))}</div>
       <nav class="fsh-nav">
-        <button data-harbor-nav="library" onclick="window.harbor.navigate('library')">
+        <button data-havoc-nav="library" onclick="window.havoc.navigate('library')">
           <svg class="fsh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4z"></path><path d="m17 5 3.5 1-3 14-3.4-1z"></path></svg>
           <span>${escapeGeneratedHtml(t("Library"))}</span>
         </button>
-        <button data-harbor-nav="calendar" onclick="window.harbor.navigate('calendar')">
+        <button data-havoc-nav="calendar" onclick="window.havoc.navigate('calendar')">
           <svg class="fsh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
           <span>${escapeGeneratedHtml(t("Calendar"))}</span>
         </button>
-        <button data-harbor-nav="downloads" onclick="window.harbor.navigate('downloads')">
+        <button data-havoc-nav="downloads" onclick="window.havoc.navigate('downloads')">
           <svg class="fsh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 11 5 5 5-5"></path><path d="M4 20h16"></path></svg>
           <span>${escapeGeneratedHtml(t("Downloads"))}</span>
         </button>
-        <button data-harbor-nav="addons" onclick="window.harbor.navigate('addons')">
+        <button data-havoc-nav="addons" onclick="window.havoc.navigate('addons')">
           <svg class="fsh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"></rect><rect x="13" y="3" width="8" height="8" rx="1.5"></rect><rect x="3" y="13" width="8" height="8" rx="1.5"></rect><path d="M17 13v8M13 17h8"></path></svg>
           <span>${escapeGeneratedHtml(t("Addons"))}</span>
         </button>
-        <button data-harbor-nav="settings" onclick="window.harbor.navigate('settings')">
+        <button data-havoc-nav="settings" onclick="window.havoc.navigate('settings')">
           <svg class="fsh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>
           <span>${escapeGeneratedHtml(t("Settings"))}</span>
         </button>
@@ -1689,16 +1689,16 @@ function buildFeishinJs(): string {
   var root = document.documentElement;
   function syncActive() {
     var kind = "";
-    document.querySelectorAll("[data-harbor-nav][data-active]").forEach(function (el) {
-      kind = el.getAttribute("data-harbor-nav") || kind;
+    document.querySelectorAll("[data-havoc-nav][data-active]").forEach(function (el) {
+      kind = el.getAttribute("data-havoc-nav") || kind;
     });
   }
   var obs = new MutationObserver(syncActive);
-  document.querySelectorAll(".fsh-rail [data-harbor-nav]").forEach(function (el) {
+  document.querySelectorAll(".fsh-rail [data-havoc-nav]").forEach(function (el) {
     obs.observe(el, { attributes: true, attributeFilter: ["data-active"] });
   });
   syncActive();
-  window.__harborThemeCleanup = function () { obs.disconnect(); };
+  window.__havocThemeCleanup = function () { obs.disconnect(); };
 })();`;
 }
 
@@ -2017,7 +2017,7 @@ export const DEFAULT_CUSTOM_COLORS: CustomColors = {
   inkMuted: "#a3a6b3",
   inkSubtle: "#686c7a",
   edge: "#363844",
-  accent: "#e11d2e",
+  accent: "#00ff87",
   danger: "#ef4444",
 };
 
@@ -2136,7 +2136,7 @@ export function applyTheme(theme: ThemeSettings): void {
   const fontPairId = preset?.fontPair ?? theme.fontPair;
   const pair = FONT_PAIRS[fontPairId] ?? FONT_PAIRS["sentient-switzer"];
   if (theme.customFontId) {
-    const custom = `"harbor-font-${theme.customFontId}"`;
+    const custom = `"havoc-font-${theme.customFontId}"`;
     root.style.setProperty("--font-display", `${custom}, ${pair.display}`);
     root.style.setProperty("--font-sans", `${custom}, ${pair.sans}`);
   } else {

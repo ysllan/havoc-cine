@@ -34,14 +34,14 @@ test("only transient cache capture errors are eligible for one fresh attempt", (
 });
 
 test("fresh captures receive distinct paths while respecting the native tap path contract", () => {
-  const first = "C:/tmp/harbor-subs/live/tap-456.mkv";
+  const first = "C:/tmp/havoc-subs/live/tap-456.mkv";
   const second = cacheCaptureAttemptPath(first, 2);
   assert.equal(cacheCaptureAttemptPath(first, 1), first);
-  assert.equal(second, "C:/tmp/harbor-subs/live/tap-456-retry-2.mkv");
+  assert.equal(second, "C:/tmp/havoc-subs/live/tap-456-retry-2.mkv");
   assert.notEqual(second, first);
   assert.equal(
     second.replace(/\.mkv$/, "-anchor.mkv"),
-    "C:/tmp/harbor-subs/live/tap-456-retry-2-anchor.mkv",
+    "C:/tmp/havoc-subs/live/tap-456-retry-2-anchor.mkv",
   );
   assert.throws(() => cacheCaptureAttemptPath(first, 3), RangeError);
   assert.throws(
@@ -51,14 +51,14 @@ test("fresh captures receive distinct paths while respecting the native tap path
 });
 
 test("retrying a different dialogue scene never reuses the first scene's cache or anchor", () => {
-  const first = "C:/tmp/harbor-subs/live/tap-456.mkv";
+  const first = "C:/tmp/havoc-subs/live/tap-456.mkv";
   const second = cacheCaptureScenePath(first, 2);
   assert.equal(cacheCaptureScenePath(first, 1), first);
-  assert.equal(second, "C:/tmp/harbor-subs/live/tap-456-scene-2.mkv");
+  assert.equal(second, "C:/tmp/havoc-subs/live/tap-456-scene-2.mkv");
   assert.notEqual(second, first);
   assert.equal(
     second.replace(/\.mkv$/, "-anchor.mkv"),
-    "C:/tmp/harbor-subs/live/tap-456-scene-2-anchor.mkv",
+    "C:/tmp/havoc-subs/live/tap-456-scene-2-anchor.mkv",
   );
   assert.notEqual(cacheCaptureAttemptPath(first, 2), cacheCaptureAttemptPath(second, 2));
   assert.throws(() => cacheCaptureScenePath(first, 3), RangeError);

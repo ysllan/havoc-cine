@@ -1,4 +1,4 @@
-export const VIEWPORT_BOTTOM_VAR = "--harbor-viewport-bottom";
+export const VIEWPORT_BOTTOM_VAR = "--havoc-viewport-bottom";
 
 const KEYBOARD_FLOOR = 24;
 

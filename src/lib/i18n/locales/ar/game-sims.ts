@@ -92,7 +92,7 @@ export default {
   "games.sims.mtsCatMisc": "متنوعات",
   "games.sims.mtsCatTools": "الأدوات",
   "games.sims.mtsIntro":
-    "استورد تعديلًا أو محتوى مخصصًا إلى Harbor. الصق رابط صفحته الخاصة بـ The Sims 4، ثم اختر الملف الذي تريده.",
+    "استورد تعديلًا أو محتوى مخصصًا إلى Havoc Cine. الصق رابط صفحته الخاصة بـ The Sims 4، ثم اختر الملف الذي تريده.",
   "games.sims.mtsPage": "صفحة التنزيل",
   "games.sims.mtsLoad": "العثور على الملفات",
   "games.sims.mtsBrowse": "تصفح Mod The Sims",

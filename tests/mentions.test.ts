@@ -17,17 +17,17 @@ const linked = (body: string) =>
     .map((s) => s.text);
 
 test("a plain mention resolves", () => {
-  assert.deepEqual(handles("@harbor"), ["harbor"]);
-  assert.deepEqual(linked("@harbor"), ["@harbor"]);
+  assert.deepEqual(handles("@havoc"), ["havoc"]);
+  assert.deepEqual(linked("@havoc"), ["@havoc"]);
 });
 
 test("a mention mid sentence resolves and keeps the surrounding text", () => {
-  const segments = segmentMentions("hey @harbor look at this");
+  const segments = segmentMentions("hey @havoc look at this");
   assert.deepEqual(
     segments.map((s) => [s.text, s.handle]),
     [
       ["hey ", null],
-      ["@harbor", "harbor"],
+      ["@havoc", "havoc"],
       [" look at this", null],
     ],
   );
@@ -39,7 +39,7 @@ test("an email address produces no mention", () => {
 });
 
 test("a url path produces no mention", () => {
-  assert.deepEqual(handles("https://harbor.gg/@bob"), []);
+  assert.deepEqual(handles("https://havoc.gg/@bob"), []);
   assert.deepEqual(handles("see /u/@bob"), []);
 });
 
@@ -134,7 +134,7 @@ test("an allowed set keeps a fragment from resolving more than the whole body di
 
 test("bbcode marks a mention with a data attribute the view can delegate from", () => {
   const html = withMentions("hi @bob-smith");
-  assert.match(html, /<span data-harbor-mention="bob-smith"[^>]*>@bob-smith<\/span>/);
+  assert.match(html, /<span data-havoc-mention="bob-smith"[^>]*>@bob-smith<\/span>/);
   assert.match(html, /var\(--color-accent\)/);
 });
 
@@ -150,8 +150,8 @@ test("bbcode never emits an unescaped mention body", () => {
 });
 
 test("bbcode does not link a mention inside code or a url path", () => {
-  assert.equal(withMentions("[code]@bob-smith[/code]").includes("data-harbor-mention"), false);
-  assert.equal(withMentions("https://harbor.gg/@bob-smith").includes("data-harbor-mention"), false);
+  assert.equal(withMentions("[code]@bob-smith[/code]").includes("data-havoc-mention"), false);
+  assert.equal(withMentions("https://havoc.gg/@bob-smith").includes("data-havoc-mention"), false);
 });
 
 test("the composer token follows the same preceding character rule", () => {

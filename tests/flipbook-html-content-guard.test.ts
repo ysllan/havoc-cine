@@ -18,7 +18,7 @@ const VENDOR = readFileSync(
 
 function installDom(): { dom: JSDOM; restore: () => void } {
   const dom = new JSDOM("<!doctype html><html><body></body></html>", {
-    url: "https://harbor.test/",
+    url: "https://havoc.test/",
     runScripts: "dangerously",
     pretendToBeVisual: true,
   });
@@ -162,7 +162,7 @@ test("preserves callback this, page number, extra arguments, and invocation coun
     guardPageLoaded();
     assert.equal(proto.loadPageHTML, first, "the guard is idempotent");
     assert.equal(
-      (proto as { __harborPageHtmlContentGuard?: boolean }).__harborPageHtmlContentGuard,
+      (proto as { __havocPageHtmlContentGuard?: boolean }).__havocPageHtmlContentGuard,
       true,
     );
   } finally {

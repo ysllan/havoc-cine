@@ -7,7 +7,7 @@
  * downstream is public. Nothing here that travels downstream is a secret.
  */
 
-export const HANDOFF_MSG = "harborSetup";
+export const HANDOFF_MSG = "havocSetup";
 export const HANDOFF_PROTO = 1;
 
 /** Matches the Trakt device flow's shape: long enough to finish, short enough to be safe. */
@@ -22,9 +22,9 @@ export const HANDOFF_MAX_FAILED_CLAIMS = 8;
 /** Query parameter the phone page reads the code from. */
 export const HANDOFF_PARAM = "setup";
 
-export type HandoffStepId = "tmdb" | "stremio" | "harbor";
+export type HandoffStepId = "tmdb" | "stremio" | "havoc";
 
-export const HANDOFF_STEPS: readonly HandoffStepId[] = ["tmdb", "stremio", "harbor"];
+export const HANDOFF_STEPS: readonly HandoffStepId[] = ["tmdb", "stremio", "havoc"];
 
 /**
  * Phone to TV only. These carry credentials and must never appear in an
@@ -33,7 +33,7 @@ export const HANDOFF_STEPS: readonly HandoffStepId[] = ["tmdb", "stremio", "harb
 export type HandoffPayload =
   | { step: "tmdb"; key: string }
   | { step: "stremio"; authKey: string; label?: string | null }
-  | { step: "harbor"; session: string; handle: string; refresh?: string | null };
+  | { step: "havoc"; session: string; handle: string; refresh?: string | null };
 
 export type HandoffOfferState = "open" | "claimed" | "complete" | "expired";
 
@@ -99,7 +99,7 @@ const ID_RE = /^[0-9A-Za-z]{4,32}$/;
 const TMDB_KEY_RE = /^[A-Za-z0-9]{8,128}$/;
 const AUTH_KEY_RE = /^[A-Za-z0-9._~+/=-]{8,512}$/;
 const SESSION_RE = /^[A-Za-z0-9._~+/=-]{8,4096}$/;
-/** Wider than a username field: existing Harbor handles carry dots and dashes. */
+/** Wider than a username field: existing Havoc Cine handles carry dots and dashes. */
 const HANDLE_RE = /^[a-zA-Z0-9._-]{2,40}$/;
 const LABEL_MAX = 64;
 
@@ -124,11 +124,11 @@ export function parseHandoffPayload(v: unknown): HandoffPayload | null {
     const label = typeof v.label === "string" && v.label.length <= LABEL_MAX ? v.label : null;
     return { step: "stremio", authKey, label };
   }
-  if (v.step === "harbor") {
+  if (v.step === "havoc") {
     const session = str(v.session, SESSION_RE);
     const handle = str(v.handle, HANDLE_RE);
     if (!session || !handle) return null;
-    return { step: "harbor", session, handle, refresh: str(v.refresh, SESSION_RE) };
+    return { step: "havoc", session, handle, refresh: str(v.refresh, SESSION_RE) };
   }
   return null;
 }

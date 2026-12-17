@@ -79,7 +79,7 @@ function cleanInline(text: string): string {
 }
 
 function looksLikeReleaseTitle(text: string): boolean {
-  return /^harbor\s+v?\d+(?:\.\d+){1,2}\b/i.test(text);
+  return /^havoc\s+v?\d+(?:\.\d+){1,2}\b/i.test(text);
 }
 
 function isPatchNotesHeading(text: string): boolean {
@@ -164,7 +164,7 @@ export function parseGithubRelease(raw: GithubRelease): ParsedRelease | null {
   const win = pickInstaller(
     assets,
     (name) => /\.exe$/i.test(name) && !/uninstall/i.test(name),
-    (name) => /shipyard/i.test(name),
+    (name) => /installer/i.test(name),
   );
   const winSig = win ? (assets.find((asset) => asset.name === `${win.name}.sig`) ?? null) : null;
   const mac = pickInstaller(

@@ -170,7 +170,7 @@ function harness(t, options = {}) {
   );
   function findBackdrop(tree) {
     if (!tree || typeof tree !== "object") return null;
-    if (tree.props?.className?.includes("harbor-search-backdrop")) return tree;
+    if (tree.props?.className?.includes("havoc-search-backdrop")) return tree;
     for (const child of [tree.props?.children].flat()) {
       const found = findBackdrop(child);
       if (found) return found;

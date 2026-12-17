@@ -26,7 +26,7 @@ export function takeMangaChapterIntent(mangaId: string): MangaChapterIntent | nu
   return p && p.mangaId === mangaId ? p : null;
 }
 
-export const MANGA_READ_CHAPTER_EVENT = "harbor:read-chapter";
+export const MANGA_READ_CHAPTER_EVENT = "havoc:read-chapter";
 
 export function requestMangaChapterRead(mangaId: string, chapterId: string): void {
   setMangaChapterIntent({ mangaId, chapterId });

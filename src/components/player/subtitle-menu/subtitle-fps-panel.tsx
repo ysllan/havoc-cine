@@ -230,7 +230,7 @@ export function SubtitleFpsPanel({
               type="submit"
               disabled={!availability.enabled || saving}
               aria-label={tr("Apply custom subtitle FPS")}
-              className="harbor-press-pop flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-ink text-canvas transition-transform disabled:cursor-not-allowed disabled:opacity-45"
+              className="havoc-press-pop flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-ink text-canvas transition-transform disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Check size={15} strokeWidth={2.5} />
             </button>

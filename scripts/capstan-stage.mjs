@@ -55,15 +55,15 @@ import { buildExtensionsModule } from "./build-extensions-module.mjs";
  * live gate 10/13 matching the full JDK row for row, bridge test 38 checks 0 failed.
  *
  * Env overrides:
- *   HARBOR_CAPSTAN_JDK       JDK 17+ with jmods/ and bin/jlink. Default: JAVA_HOME, then the
+ *   HAVOC_CAPSTAN_JDK       JDK 17+ with jmods/ and bin/jlink. Default: JAVA_HOME, then the
  *                            JDK behind java on PATH, and when none fits, a Temurin build
  *                            fetched once and cached.
- *   HARBOR_CAPSTAN_JDK_TARGET, HARBOR_CAPSTAN_JDK_VERSION, HARBOR_CAPSTAN_CACHE: capstan-jdk.mjs.
- *   HARBOR_CAPSTAN_SRC       the compat layer checkout. Default: ../android-extension-compat.
- *   HARBOR_CAPSTAN_COMPRESS  jlink --compress. Default 2, which is 56.4 MB on disk and
+ *   HAVOC_CAPSTAN_JDK_TARGET, HAVOC_CAPSTAN_JDK_VERSION, HAVOC_CAPSTAN_CACHE: capstan-jdk.mjs.
+ *   HAVOC_CAPSTAN_SRC       the compat layer checkout. Default: ../android-extension-compat.
+ *   HAVOC_CAPSTAN_COMPRESS  jlink --compress. Default 2, which is 56.4 MB on disk and
  *                            40.4 MB once the installer packs it. 0 is 85.5 MB on disk
  *                            and 28.0 MB packed, because LZMA beats jlink's own scheme.
- *   HARBOR_CAPSTAN_OPTIONAL  declares this build to have no extension support. Only a
+ *   HAVOC_CAPSTAN_OPTIONAL  declares this build to have no extension support. Only a
  *                            checkout with no layer at all is excused; a layer that is
  *                            present and broken still stops the build.
  */
@@ -128,9 +128,9 @@ let hostJdk = "";
 let targetJdk = "";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const src = process.env.HARBOR_CAPSTAN_SRC ?? join(root, "android-extension-compat");
-const compress = process.env.HARBOR_CAPSTAN_COMPRESS ?? "2";
-const optional = !!process.env.HARBOR_CAPSTAN_OPTIONAL;
+const src = process.env.HAVOC_CAPSTAN_SRC ?? join(root, "android-extension-compat");
+const compress = process.env.HAVOC_CAPSTAN_COMPRESS ?? "2";
+const optional = !!process.env.HAVOC_CAPSTAN_OPTIONAL;
 const jar = join(src, "out", "capstan.jar");
 const libs = join(src, "libs");
 const dexLib = join(src, "tools", "dex-tools", "lib");
@@ -194,7 +194,7 @@ function buildLayer() {
       "Run: cd android-extension-compat && sh tools/build.sh",
     );
   }
-  if (!hostJdk) die("no JDK to build the compat layer with. Set HARBOR_CAPSTAN_JDK or JAVA_HOME.");
+  if (!hostJdk) die("no JDK to build the compat layer with. Set HAVOC_CAPSTAN_JDK or JAVA_HOME.");
   log("compat layer is older than its sources, running tools/build.sh");
   runLayerScript("tools/build.sh", { JAVA_HOME: hostJdk });
   if (!existsSync(jar)) die("tools/build.sh reported success but produced no out/capstan.jar");
@@ -349,7 +349,7 @@ function devPreflight() {
     !existsSync(
       join(
         dest,
-        target.includes("windows") ? "harbor-extensions-module.exe" : "harbor-extensions-module",
+        target.includes("windows") ? "havoc-extensions-module.exe" : "havoc-extensions-module",
       ),
     )
   ) {
@@ -378,10 +378,10 @@ function devPreflight() {
     return;
   }
   const staged = existsSync(stagedJava());
-  if (!staged && !process.env.HARBOR_JAVA && !process.env.JAVA_HOME) {
+  if (!staged && !process.env.HAVOC_JAVA && !process.env.JAVA_HOME) {
     off(
       "The layer is built but no Java runtime is configured for it.",
-      "Set JAVA_HOME or HARBOR_JAVA to a Java 17 or newer install, or run: pnpm run setup:capstan",
+      "Set JAVA_HOME or HAVOC_JAVA to a Java 17 or newer install, or run: pnpm run setup:capstan",
     );
     return;
   }
@@ -404,7 +404,7 @@ async function withoutSources() {
   if (!optional) {
     die(
       `no compat layer at ${src}, so this build would ship no extension support at all.`,
-      "Put the layer in this checkout, or set HARBOR_CAPSTAN_OPTIONAL=1 to build deliberately without it.",
+      "Put the layer in this checkout, or set HAVOC_CAPSTAN_OPTIONAL=1 to build deliberately without it.",
     );
   }
   // tauri.conf.json names resources/capstan/ unconditionally. The bundler skips an empty
@@ -413,7 +413,7 @@ async function withoutSources() {
   mkdirSync(dest, { recursive: true });
   keepStageMarker();
   warn(
-    "BUILDING WITHOUT EXTENSION SUPPORT. HARBOR_CAPSTAN_OPTIONAL is set and this checkout has no",
+    "BUILDING WITHOUT EXTENSION SUPPORT. HAVOC_CAPSTAN_OPTIONAL is set and this checkout has no",
     "compat layer, so nothing is staged and installed extensions will not run in this build.",
   );
 }

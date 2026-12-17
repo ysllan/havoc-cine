@@ -17,7 +17,7 @@ export function AnilistMangaRows({ onOpen }: { onOpen: (item: MangaSummary) => v
 
   return (
     <CollapsibleSection
-      storageKey="harbor.manga.anilistRowOpen"
+      storageKey="havoc.manga.anilistRowOpen"
       className="mt-8"
       hideKey="anilist"
       title={t("Your AniList")}
@@ -53,7 +53,7 @@ export function AnilistMangaRows({ onOpen }: { onOpen: (item: MangaSummary) => v
         </div>
       )}
       {current ? (
-        <div key={current.key} className="harbor-rise">
+        <div key={current.key} className="havoc-rise">
           <MangaPosterRow items={current.items} onOpen={onOpen} />
         </div>
       ) : (

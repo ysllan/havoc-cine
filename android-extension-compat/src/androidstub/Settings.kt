@@ -1,7 +1,7 @@
 package android.provider
 
 import android.content.ContentResolver
-import harbor.compat.host.PlatformHost
+import havoc.compat.host.PlatformHost
 import java.io.File
 import java.security.SecureRandom
 

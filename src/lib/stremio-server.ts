@@ -19,7 +19,7 @@ export function bundledServerUrl(): string {
 
 export function remoteStreamServerUrl(): string {
   try {
-    const raw = localStorage.getItem("harbor.settings");
+    const raw = localStorage.getItem("havoc.settings");
     if (!raw) return "";
     const url = (JSON.parse(raw) as { remoteStreamServerUrl?: string }).remoteStreamServerUrl;
     return typeof url === "string" ? url.trim().replace(/\/+$/, "") : "";
@@ -31,7 +31,7 @@ export function remoteStreamServerUrl(): string {
 export function remoteStreamServerStrict(): boolean {
   if (!remoteStreamServerUrl()) return false;
   try {
-    const raw = localStorage.getItem("harbor.settings");
+    const raw = localStorage.getItem("havoc.settings");
     if (!raw) return false;
     return (
       (JSON.parse(raw) as { remoteStreamServerStrict?: boolean }).remoteStreamServerStrict === true
@@ -83,7 +83,7 @@ export async function getCastServerStatus(): Promise<CastServerStatus | null> {
 }
 
 export async function restartCastServer(): Promise<string | null> {
-  if (!isTauri) return "Harbor's streaming server only runs in the desktop app.";
+  if (!isTauri) return "Havoc Cine's streaming server only runs in the desktop app.";
   try {
     await invoke("cast_server_restart");
     probeCache = null;

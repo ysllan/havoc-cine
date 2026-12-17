@@ -136,7 +136,7 @@ export function buildMembershipActionSource(options: Options): ActionSource {
         if (
           !event.key ||
           event.key.startsWith(listStore.storageKey) ||
-          /^(harbor\.(collections|customlists|localwatchlist)\.|harbor\.profiles\.v1$)/.test(
+          /^(havoc\.(collections|customlists|localwatchlist)\.|havoc\.profiles\.v1$)/.test(
             event.key,
           )
         )
@@ -144,13 +144,13 @@ export function buildMembershipActionSource(options: Options): ActionSource {
       };
       if (typeof window !== "undefined") {
         window.addEventListener("storage", onStorage);
-        window.addEventListener("harbor:profiles-updated", listener);
+        window.addEventListener("havoc:profiles-updated", listener);
       }
       return () => {
         stop.forEach((unsubscribe) => unsubscribe());
         if (typeof window !== "undefined") {
           window.removeEventListener("storage", onStorage);
-          window.removeEventListener("harbor:profiles-updated", listener);
+          window.removeEventListener("havoc:profiles-updated", listener);
         }
       };
     },

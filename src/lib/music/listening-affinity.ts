@@ -33,7 +33,7 @@ export async function hydrateListeningAffinity(profile: string): Promise<void> {
   const stored = await readLocalJson<ListeningAffinity>(affinityStore(profile));
   let legacy: ListeningAffinity = {};
   try {
-    legacy = sane(JSON.parse(readMusicPreference(`harbor.music.affinity.${profile}.v1`) ?? "{}"));
+    legacy = sane(JSON.parse(readMusicPreference(`havoc.music.affinity.${profile}.v1`) ?? "{}"));
   } catch {}
   if (!stored && !Object.keys(legacy).length) return;
   writeLocalJson(affinityStore(profile), { ...sane(stored), ...legacy });
@@ -43,7 +43,7 @@ export function readListeningAffinity(profile: string): ListeningAffinity {
   const onDisk = cachedLocalJson<ListeningAffinity>(affinityStore(profile));
   if (onDisk) return sane(onDisk);
   try {
-    return sane(JSON.parse(readMusicPreference(`harbor.music.affinity.${profile}.v1`) ?? "{}"));
+    return sane(JSON.parse(readMusicPreference(`havoc.music.affinity.${profile}.v1`) ?? "{}"));
   } catch {
     return {};
   }

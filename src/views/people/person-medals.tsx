@@ -1,5 +1,5 @@
 import { AwardLogo, laurelColorFor } from "@/components/icons/award-logo";
-import type { PersonAward } from "@/lib/harbor-rank";
+import type { PersonAward } from "@/lib/havoc-rank";
 import { useT } from "@/lib/i18n";
 
 const AWARD_NOUN: Record<string, string> = {

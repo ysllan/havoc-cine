@@ -101,7 +101,7 @@ function pluginViews(): PluginView[] {
     icon: p.icon,
     repoUrl: p.repoUrl,
     repoName: repoTitle(cache.get(p.repoUrl)?.repo?.name, p.repoUrl),
-    format: "harbor",
+    format: "havoc",
     enabled: p.enabled,
     hasSettings: false,
     state: p.enabled ? "ok" : "off",
@@ -160,7 +160,7 @@ function repoViews(): RepoView[] {
     const c = cache.get(url);
     const repo = c?.repo ?? null;
     let entries: EntryView[] = [];
-    let format = "harbor";
+    let format = "havoc";
     let foreign: RepoView["foreign"] = null;
     if (repo && repo.plugins.length > 0) {
       entries = repo.plugins.map((m) => {
@@ -172,7 +172,7 @@ function repoViews(): RepoView[] {
           lang: m.lang ? [m.lang] : [],
           nsfw: m.nsfw,
           icon: m.icon,
-          format: "harbor",
+          format: "havoc",
           installed: !!cur,
           installedId: cur?.id ?? null,
           installedVersion: cur?.version ?? null,

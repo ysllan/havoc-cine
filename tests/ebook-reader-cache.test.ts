@@ -56,7 +56,7 @@ test("storage recovery never classifies AI translations as disposable", async ()
     source.indexOf("const PRUNABLE_PREFIXES"),
     source.indexOf("function isPrunable"),
   );
-  assert.doesNotMatch(prunable, /harbor\.ebook\.translation\.cache/);
+  assert.doesNotMatch(prunable, /havoc\.ebook\.translation\.cache/);
 });
 
 test("opening a chapter never starts a fresh AI translation", async () => {
@@ -75,7 +75,7 @@ test("opening a chapter never starts a fresh AI translation", async () => {
   assert.doesNotMatch(body, /translationPending/);
 
   const reader = await readFile(
-    new URL("../src/views/ebook/harbor-reader.tsx", import.meta.url),
+    new URL("../src/views/ebook/havoc-reader.tsx", import.meta.url),
     "utf8",
   );
   const translateStart = reader.indexOf("const translateChapter = async () =>");
@@ -95,7 +95,7 @@ test("Book Mode generation is cached and cancellable", async () => {
 
 test("the line tracker marks every completed line with the tracker color", async () => {
   const reader = await readFile(
-    new URL("../src/views/ebook/harbor-reader.tsx", import.meta.url),
+    new URL("../src/views/ebook/havoc-reader.tsx", import.meta.url),
     "utf8",
   );
   assert.match(reader, /index < current \? "reader-read"/);
@@ -105,7 +105,7 @@ test("the line tracker marks every completed line with the tracker color", async
 
 test("narrator voices exist only in the reader controller, not Reading settings", async () => {
   const reader = await readFile(
-    new URL("../src/views/ebook/harbor-reader.tsx", import.meta.url),
+    new URL("../src/views/ebook/havoc-reader.tsx", import.meta.url),
     "utf8",
   );
   const settingsStart = reader.indexOf("function Settings(");
@@ -118,7 +118,7 @@ test("narrator voices exist only in the reader controller, not Reading settings"
 
 test("Book Mode keeps the current pages visible while settings regenerate replacements", async () => {
   const reader = await readFile(
-    new URL("../src/views/ebook/harbor-reader.tsx", import.meta.url),
+    new URL("../src/views/ebook/havoc-reader.tsx", import.meta.url),
     "utf8",
   );
   const effectStart = reader.indexOf('if (readingMode !== "book") return;');
@@ -132,7 +132,7 @@ test("Book Mode keeps the current pages visible while settings regenerate replac
 
 test("Book Mode double-buffers the WebGL book until replacement pages are ready", async () => {
   const reader = await readFile(
-    new URL("../src/views/ebook/harbor-reader.tsx", import.meta.url),
+    new URL("../src/views/ebook/havoc-reader.tsx", import.meta.url),
     "utf8",
   );
   const bookView = await readFile(
@@ -160,7 +160,7 @@ test("Book Mode double-buffers the WebGL book until replacement pages are ready"
 
 test("Book Mode cannot stay stuck on the preparing screen", async () => {
   const reader = await readFile(
-    new URL("../src/views/ebook/harbor-reader.tsx", import.meta.url),
+    new URL("../src/views/ebook/havoc-reader.tsx", import.meta.url),
     "utf8",
   );
   const bookView = await readFile(
@@ -177,15 +177,15 @@ test("Book Mode cannot stay stuck on the preparing screen", async () => {
   assert.match(reader, /This chapter could not be loaded\./);
 });
 
-test("returning from Book Mode remounts and restores the Harbor line tracker", async () => {
+test("returning from Book Mode remounts and restores the Havoc Cine line tracker", async () => {
   const reader = await readFile(
-    new URL("../src/views/ebook/harbor-reader.tsx", import.meta.url),
+    new URL("../src/views/ebook/havoc-reader.tsx", import.meta.url),
     "utf8",
   );
 
   assert.match(
     reader,
-    /if \(readingMode !== "harbor"\) return;[\s\S]*traceY\.current = null;[\s\S]*updateTrace\(\)/,
+    /if \(readingMode !== "havoc"\) return;[\s\S]*traceY\.current = null;[\s\S]*updateTrace\(\)/,
   );
   assert.match(reader, /\[readingMode, updateTrace\]/);
 });

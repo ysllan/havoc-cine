@@ -7,7 +7,7 @@ fn report(modern: &str, classic: &str) -> Report {
     .unwrap()
 }
 fn root() -> Option<std::path::PathBuf> {
-    let root = std::path::PathBuf::from(std::env::var_os("HARBOR_BATTLENET_TEST_ROOT")?);
+    let root = std::path::PathBuf::from(std::env::var_os("HAVOC_BATTLENET_TEST_ROOT")?);
     let root = root.join(uuid::Uuid::new_v4().to_string());
     std::fs::create_dir_all(&root).unwrap();
     Some(root)
@@ -135,7 +135,7 @@ fn projection_rejects_secrets_malformed_and_oversized_payloads() {
 #[test]
 fn persistence_preferences_and_profile_isolation_survive_reopen() {
     let Some(root) = root() else {
-        eprintln!("HARBOR_BATTLENET_TEST_ROOT is not set; skipping");
+        eprintln!("HAVOC_BATTLENET_TEST_ROOT is not set; skipping");
         return;
     };
     let a = begin(&root, "one", &uuid::Uuid::new_v4().to_string(), true).unwrap();
@@ -157,7 +157,7 @@ fn persistence_preferences_and_profile_isolation_survive_reopen() {
 #[test]
 fn cancellation_and_disconnect_win_over_late_results() {
     let Some(root) = root() else {
-        eprintln!("HARBOR_BATTLENET_TEST_ROOT is not set; skipping");
+        eprintln!("HAVOC_BATTLENET_TEST_ROOT is not set; skipping");
         return;
     };
     let request = uuid::Uuid::new_v4().to_string();
@@ -178,7 +178,7 @@ fn cancellation_and_disconnect_win_over_late_results() {
 #[test]
 fn failed_refresh_keeps_persisted_library_and_releases_operation() {
     let Some(root) = root() else {
-        eprintln!("HARBOR_BATTLENET_TEST_ROOT is not set; skipping");
+        eprintln!("HAVOC_BATTLENET_TEST_ROOT is not set; skipping");
         return;
     };
     let a = begin(&root, "one", &uuid::Uuid::new_v4().to_string(), true).unwrap();

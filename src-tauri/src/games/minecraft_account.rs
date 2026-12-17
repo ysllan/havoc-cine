@@ -8,7 +8,7 @@ const DEVICE_ENDPOINT: &str = "https://login.microsoftonline.com/consumers/oauth
 const TOKEN_ENDPOINT: &str = "https://login.microsoftonline.com/consumers/oauth2/v2.0/token";
 const PROFILE_ENDPOINT: &str = "https://api.minecraftservices.com/minecraft/profile";
 const SCOPE: &str = "XboxLive.SignIn XboxLive.offline_access";
-static CLIENT: LazyLock<Client> = LazyLock::new(|| Client::builder().timeout(Duration::from_secs(25)).connect_timeout(Duration::from_secs(10)).redirect(reqwest::redirect::Policy::none()).user_agent("Harbor/0.9 Minecraft integration").build().expect("Minecraft HTTP client"));
+static CLIENT: LazyLock<Client> = LazyLock::new(|| Client::builder().timeout(Duration::from_secs(25)).connect_timeout(Duration::from_secs(10)).redirect(reqwest::redirect::Policy::none()).user_agent("Havoc Cine/0.9 Minecraft integration").build().expect("Minecraft HTTP client"));
 static FLOWS: LazyLock<Mutex<HashMap<String, Arc<DeviceFlow>>>> = LazyLock::new(|| Mutex::new(HashMap::new()));
 static ACCOUNT_WRITE: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 
@@ -26,7 +26,7 @@ pub struct Challenge { pub flow: String, pub user_code: String, pub verification
 pub struct Poll { pub pending: bool, pub interval: u64, pub status: Option<Status> }
 
 pub fn client_id() -> Option<String> {
-    let value = std::env::var("HARBOR_MICROSOFT_CLIENT_ID").ok().or_else(|| option_env!("HARBOR_MICROSOFT_CLIENT_ID").map(String::from))?;
+    let value = std::env::var("HAVOC_MICROSOFT_CLIENT_ID").ok().or_else(|| option_env!("HAVOC_MICROSOFT_CLIENT_ID").map(String::from))?;
     uuid::Uuid::parse_str(value.trim()).ok().map(|v| v.hyphenated().to_string())
 }
 fn status_for(account: Option<Account>) -> Status {
@@ -92,7 +92,7 @@ async fn minecraft_session(msa: &str, flow: Option<&DeviceFlow>, launch: bool) -
     let xsts_token = data::text(&xsts, "Token", 131_072)?;
     let hash = xsts["DisplayClaims"]["xui"][0]["uhs"].as_str().filter(|s| !s.is_empty() && s.len() <= 40 && s.bytes().all(|c| c.is_ascii_digit())).ok_or("minecraft_response")?;
     if user["DisplayClaims"]["xui"][0]["uhs"].as_str() != Some(hash) { return Err("minecraft_response"); }
-    // XUID is launch-only. Do not add it to Harbor's persisted account record.
+    // XUID is launch-only. Do not add it to Havoc Cine's persisted account record.
     let xuid = if launch {
         let claims = if xsts["DisplayClaims"]["xui"][0]["xid"].is_string() { xsts.clone() } else {
             checked(CLIENT.post("https://xsts.auth.xboxlive.com/xsts/authorize").header("x-xbl-contract-version", "1").json(&json!({"Properties":{"SandboxId":"RETAIL","UserTokens":[user_token]},"RelyingParty":"https://xboxlive.com","TokenType":"JWT"}))).await?
@@ -131,7 +131,7 @@ pub async fn poll(root: &Path, profile: &str, flow_id: &str) -> Result<Poll, &'s
         let msa = data::text(&token, "access_token", 131_072)?;
         let refresh_token = data::text(&token, "refresh_token", 131_072)?.to_owned();
         let (access_token, expires_at, minecraft, _) = minecraft_session(msa, Some(&flow), false).await?;
-        let account = Account { schema: 1, harbor_profile: profile.into(), client_id: flow.client_id.clone(), refresh_token, access_token, expires_at, updated_at: data::now(), minecraft };
+        let account = Account { schema: 1, havoc_profile: profile.into(), client_id: flow.client_id.clone(), refresh_token, access_token, expires_at, updated_at: data::now(), minecraft };
         let _write = ACCOUNT_WRITE.lock().await; require_active(&flow)?;
         store::write(root, &account)?;
         Ok(Poll { pending: false, interval: 0, status: Some(status_for(Some(account))) })

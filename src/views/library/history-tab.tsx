@@ -132,22 +132,22 @@ export function HistoryTab() {
   const merged = useMemo(() => mergeHistory(stremio, trakt), [stremio, trakt]);
   const [type, setType] = useSessionState<TypeKey>("library.history.type", "all");
   const [query, setQuery] = useSessionState<string>("library.history.query", "");
-  const [flat, setFlat] = useState(() => localStorage.getItem("harbor.history.flat") === "1");
+  const [flat, setFlat] = useState(() => localStorage.getItem("havoc.history.flat") === "1");
   useEffect(() => {
     try {
-      localStorage.setItem("harbor.history.flat", flat ? "1" : "0");
+      localStorage.setItem("havoc.history.flat", flat ? "1" : "0");
     } catch {}
   }, [flat]);
   const toggleFlat = useCallback(() => {
     setFlat((v) => !v);
   }, []);
   const [view, setView] = useSessionState<HistoryView>("library.history.view", () =>
-    localStorage.getItem("harbor.history.view") === "episodes" ? "episodes" : "posters",
+    localStorage.getItem("havoc.history.view") === "episodes" ? "episodes" : "posters",
   );
   const setViewPersist = useCallback((next: HistoryView) => {
     setView(next);
     try {
-      localStorage.setItem("harbor.history.view", next);
+      localStorage.setItem("havoc.history.view", next);
     } catch {}
   }, []);
   const counts = useMemo(() => countByType(merged), [merged]);
@@ -226,7 +226,7 @@ export function HistoryTab() {
           {t("No matches for these filters.")}
         </p>
       ) : (
-        <div key={view} className="harbor-hist-in">
+        <div key={view} className="havoc-hist-in">
           {view === "episodes" ? (
             <EpisodesGrid groups={groups} onRemove={handleRemove} />
           ) : (
@@ -362,16 +362,16 @@ function HistorySkeleton() {
     <div className="flex flex-col gap-7" aria-hidden>
       {[14, 8].map((count, gi) => (
         <div key={gi} className="flex flex-col gap-3">
-          <div className="harbor-skel h-3 w-24 rounded bg-elevated/25" />
+          <div className="havoc-skel h-3 w-24 rounded bg-elevated/25" />
           <Grid>
             {Array.from({ length: count }).map((_, i) => (
               <div
                 key={i}
-                className="harbor-hist-in flex flex-col gap-2"
+                className="havoc-hist-in flex flex-col gap-2"
                 style={{ animationDelay: `${Math.min(i, 12) * 35}ms` }}
               >
-                <div className="harbor-skel aspect-[2/3] rounded-xl bg-elevated/30" />
-                <div className="harbor-skel h-2.5 w-3/4 rounded bg-elevated/25" />
+                <div className="havoc-skel aspect-[2/3] rounded-xl bg-elevated/30" />
+                <div className="havoc-skel h-2.5 w-3/4 rounded bg-elevated/25" />
               </div>
             ))}
           </Grid>

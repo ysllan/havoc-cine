@@ -3,16 +3,16 @@
  * observers and persistence are opt-in so normal launches stay unaffected.
  *
  * Baseline collection:
- *   localStorage.setItem("harbor.startupTrace", "1")
+ *   localStorage.setItem("havoc.startupTrace", "1")
  *   ...launch cold and warm several times...
- *   copy(__harborStartup.export())
+ *   copy(__havocStartup.export())
  *   node scripts/startup-trace-summary.mjs trace.json
  *
  * `?startupTrace=1` enables the same output for a single launch.
  *
  * Focusability is opt-in separately with `?startupProbe=1` or
- * `harbor.startupProbe=1`. Automated interaction tests should click a primary
- * nav control and then call `__harborStartup.mark("navigation.interactive")`.
+ * `havoc.startupProbe=1`. Automated interaction tests should click a primary
+ * nav control and then call `__havocStartup.mark("navigation.interactive")`.
  */
 export type NativeStartupTimeline = {
   processStartUnixMs: number;
@@ -52,8 +52,8 @@ export type StartupTraceSnapshot = {
   stalled?: boolean;
 };
 
-const MARK_PREFIX = "harbor:startup:";
-const HISTORY_KEY = "harbor.startup.traces.v1";
+const MARK_PREFIX = "havoc:startup:";
+const HISTORY_KEY = "havoc.startup.traces.v1";
 const HISTORY_MAX = 20;
 const POST_REVEAL_CAPTURE_MS = 15_000;
 const STALLED_STARTUP_MS = 20_000;
@@ -325,7 +325,7 @@ export function startupTraceEnabled(): boolean {
   }
   try {
     return (
-      typeof localStorage !== "undefined" && localStorage.getItem("harbor.startupTrace") === "1"
+      typeof localStorage !== "undefined" && localStorage.getItem("havoc.startupTrace") === "1"
     );
   } catch {
     return false;
@@ -346,7 +346,7 @@ export function startupProbeEnabled(): boolean {
   }
   try {
     return (
-      typeof localStorage !== "undefined" && localStorage.getItem("harbor.startupProbe") === "1"
+      typeof localStorage !== "undefined" && localStorage.getItem("havoc.startupProbe") === "1"
     );
   } catch {
     return false;
@@ -427,7 +427,7 @@ export function armStalledStartupTrace(): void {
     snapshot.stalled = true;
     persistSnapshot(snapshot);
     try {
-      console.warn(`[harbor] startup trace: still incomplete after ${STALLED_STARTUP_MS}ms`);
+      console.warn(`[havoc] startup trace: still incomplete after ${STALLED_STARTUP_MS}ms`);
     } catch {
       /* Diagnostics must not affect startup. */
     }
@@ -477,9 +477,9 @@ export function stopStartupPerformanceObservation(): void {
 
 /**
  * Focusable is not the same as interactive. This probe is opt-in with
- * `?startupProbe=1` (or `harbor.startupProbe=1`) and is meant for automated
+ * `?startupProbe=1` (or `havoc.startupProbe=1`) and is meant for automated
  * testing, never for ordinary traced launches. Automated interaction probes can
- * click a nav control and then call `__harborStartup.mark("navigation.interactive")`.
+ * click a nav control and then call `__havocStartup.mark("navigation.interactive")`.
  */
 export function probeNavigationFocusable(): void {
   if (!startupProbeEnabled() || typeof document === "undefined") return;
@@ -487,7 +487,7 @@ export function probeNavigationFocusable(): void {
     [...document.querySelectorAll<HTMLElement>(selector)].find(
       (element) => element.getClientRects().length > 0,
     );
-  const element = visible('[data-harbor-nav="home"]') ?? visible("[data-harbor-nav]");
+  const element = visible('[data-havoc-nav="home"]') ?? visible("[data-havoc-nav]");
   if (!element) return;
   element.focus({ preventScroll: true });
   requestAnimationFrame(() =>
@@ -525,7 +525,7 @@ export async function startupFinish(): Promise<void> {
       /* Console output is optional. */
     }
     try {
-      console.info("[harbor] startup trace", snapshot);
+      console.info("[havoc] startup trace", snapshot);
     } catch {
       /* Console output is optional. */
     }
@@ -588,10 +588,10 @@ const api = {
 
 declare global {
   interface Window {
-    __harborStartup?: typeof api;
+    __havocStartup?: typeof api;
   }
 }
 
 if (typeof window !== "undefined") {
-  window.__harborStartup = api;
+  window.__havocStartup = api;
 }

@@ -133,10 +133,10 @@ export function useMarkSeason({
                 clearLocalCw(meta.id, `nuvio-${slot}`);
               }
             }
-            window.dispatchEvent(new CustomEvent("harbor:continue-watching-updated"));
-            window.dispatchEvent(new CustomEvent("harbor:watched-changed"));
-            window.dispatchEvent(new CustomEvent("harbor:manual-watched-changed"));
-            window.dispatchEvent(new CustomEvent("harbor:series-watched-changed"));
+            window.dispatchEvent(new CustomEvent("havoc:continue-watching-updated"));
+            window.dispatchEvent(new CustomEvent("havoc:watched-changed"));
+            window.dispatchEvent(new CustomEvent("havoc:manual-watched-changed"));
+            window.dispatchEvent(new CustomEvent("havoc:series-watched-changed"));
           })();
         } else {
           const keys = airedEpisodes.flatMap((e) =>
@@ -198,10 +198,10 @@ export function useMarkSeason({
               "nuvio",
               `nuvio-${slot}`,
             );
-            window.dispatchEvent(new CustomEvent("harbor:continue-watching-updated"));
-            window.dispatchEvent(new CustomEvent("harbor:watched-changed"));
-            window.dispatchEvent(new CustomEvent("harbor:manual-watched-changed"));
-            window.dispatchEvent(new CustomEvent("harbor:series-watched-changed"));
+            window.dispatchEvent(new CustomEvent("havoc:continue-watching-updated"));
+            window.dispatchEvent(new CustomEvent("havoc:watched-changed"));
+            window.dispatchEvent(new CustomEvent("havoc:manual-watched-changed"));
+            window.dispatchEvent(new CustomEvent("havoc:series-watched-changed"));
           })();
         }
       }

@@ -7,7 +7,7 @@ const IS_TAURI = typeof window !== "undefined" && "__TAURI_INTERNALS__" in windo
 // Discord strips buttons that link to its own invites: discord.gg makes it
 // reject the whole activity (presence vanishes), discord.com/invite is dropped
 // silently. A community-invite button needs a redirect on a domain we own.
-const STATIC_BUTTONS = [{ label: "Harbor Website", url: "https://harborcommunity.site" }];
+const STATIC_BUTTONS = [{ label: "Havoc Cine Website", url: "https://harborcommunity.site" }];
 /** How long a paused song keeps its presence before it clears. */
 const MUSIC_PAUSED_HIDE_MS = 3500;
 
@@ -107,7 +107,7 @@ async function call(cmd: string, args?: Record<string, unknown>): Promise<void> 
 type Computed = { payload: Record<string, unknown> | null; key: string };
 type Base = { payload: Record<string, unknown>; key: string } | null;
 
-// Artwork is optional: the native side falls back to the Harbor Discord asset when no
+// Artwork is optional: the native side falls back to the Havoc Cine Discord asset when no
 // poster is supplied, so a presence without an image still carries the logo.
 function clipPresence(value: string, limit: number): string {
   const chars = Array.from(value);
@@ -178,7 +178,7 @@ function computeBase(): Base {
     const buttons = joinUrl
       ? [{ label: "Listen Along", url: joinUrl }, ...STATIC_BUTTONS]
       : music.trackUrl
-        ? [{ label: "Listen in Harbor", url: music.trackUrl }, ...STATIC_BUTTONS]
+        ? [{ label: "Listen in Havoc Cine", url: music.trackUrl }, ...STATIC_BUTTONS]
         : STATIC_BUTTONS;
     const details = combinedDetails(title, music.title);
     const state = clipPresence(
@@ -246,7 +246,7 @@ function computeBase(): Base {
     const buttons = joinUrl
       ? [{ label: "Listen Along", url: joinUrl }, ...STATIC_BUTTONS]
       : music.trackUrl
-        ? [{ label: "Listen in Harbor", url: music.trackUrl }, ...STATIC_BUTTONS]
+        ? [{ label: "Listen in Havoc Cine", url: music.trackUrl }, ...STATIC_BUTTONS]
         : STATIC_BUTTONS;
     return {
       payload: {
@@ -297,13 +297,13 @@ function computeBase(): Base {
   if (browse && config.showWhenBrowsing) {
     if (config.hideTitle)
       return {
-        payload: { details: "Browsing Harbor" },
+        payload: { details: "Browsing Havoc Cine" },
         key: "browse:hide",
       };
     const isManga = browse.kind === "manga";
     const details = isManga
-      ? stripColorTag(browse.details ?? "Browsing Harbor")
-      : (browse.details ?? "Browsing Harbor");
+      ? stripColorTag(browse.details ?? "Browsing Havoc Cine")
+      : (browse.details ?? "Browsing Havoc Cine");
     const largeText = isManga
       ? stripColorTag(browse.largeText ?? browse.details ?? "")
       : (browse.largeText ?? browse.details);
@@ -336,7 +336,7 @@ function compute(): Computed {
     const headcount = Math.max(1, party.size);
     const payload: Record<string, unknown> = base ? { ...base.payload } : {};
     let context = base && !config.hideTitle ? (payload.details as string | undefined) : undefined;
-    if (context && context.startsWith("Browsing Harbor")) context = undefined;
+    if (context && context.startsWith("Browsing Havoc Cine")) context = undefined;
     if (context && playback && !config.hideTitle) {
       const sub = payload.state as string | undefined;
       if (sub) context = `${context} · ${sub}`;

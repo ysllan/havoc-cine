@@ -211,7 +211,7 @@ export function HoverTooltip({
           <div
             ref={tipRef}
             className="pointer-events-none fixed z-[2000]"
-            data-harbor-context-layer={contextMenu || undefined}
+            data-havoc-context-layer={contextMenu || undefined}
             style={
               placed
                 ? {
@@ -223,13 +223,13 @@ export function HoverTooltip({
             }
           >
             <div
-              className="harbor-tip-pop"
+              className="havoc-tip-pop"
               style={{ transformOrigin: `${originX} ${shown === "top" ? "100%" : "0%"}` }}
             >
               <div
                 role="tooltip"
                 id={tooltipId}
-                className={`harbor-float relative w-max rounded-md bg-raised leading-snug font-medium text-ink ring-1 ring-edge ${
+                className={`havoc-float relative w-max rounded-md bg-raised leading-snug font-medium text-ink ring-1 ring-edge ${
                   contextMenu
                     ? "max-w-[280px] px-2 py-1 text-[11.5px]"
                     : large

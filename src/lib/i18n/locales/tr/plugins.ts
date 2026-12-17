@@ -3,10 +3,10 @@ const plugins: Record<string, string> = {
   Repositories: "Depolar",
   "Installed plugins": "Yüklü uzantılar",
   "Plugin repositories": "Uzantı depoları",
-  "Plugins run in the desktop app. Open Harbor on your computer to add and manage them.":
+  "Plugins run in the desktop app. Open Havoc Cine on your computer to add and manage them.":
     "Uzantılar masaüstü uygulamasında çalışır. Eklemek ve yönetmek için bilgisayarınızda HAVOC CINE'ı açın.",
   "Use plugins": "Uzantıları kullan",
-  "Plugins are small scripts that look for streams on sites Harbor does not know about. Everything here was installed by you, from repositories you chose.":
+  "Plugins are small scripts that look for streams on sites Havoc Cine does not know about. Everything here was installed by you, from repositories you chose.":
     "Uzantılar, HAVOC CINE'ın bilmediği sitelerde yayın arayan küçük betiklerdir. Buradaki her şeyi seçtiğiniz depolardan kendiniz yüklediniz.",
   "Ask every enabled plugin for streams when you press Play. Turn this off to pause them all without removing anything.":
     "Oynat'a bastığınızda etkin her uzantıdan yayın ister. Kapatırsanız hiçbir şey kaldırılmadan tümü duraklatılır.",
@@ -34,7 +34,7 @@ const plugins: Record<string, string> = {
   "v{version} available": "v{version} mevcut",
   "Paused after {n} failures. Turn it back on to try again.":
     "{n} hatadan sonra duraklatıldı. Yeniden denemek için tekrar açın.",
-  "Needs Harbor {version} or newer.": "HAVOC CINE {version} veya daha yenisi gerekir.",
+  "Needs Havoc Cine {version} or newer.": "HAVOC CINE {version} veya daha yenisi gerekir.",
   "This file is not a stream plugin.": "Bu dosya bir yayın uzantısı değil.",
   "Turned off by its repository.": "Deposu tarafından kapatıldı.",
   "Plugin files changed on disk. Reinstall it from its repository.":
@@ -76,14 +76,14 @@ const plugins: Record<string, string> = {
   "Removed {name}.": "{name} kaldırıldı.",
   "Updated {name} to v{version}.": "{name}, v{version} sürümüne güncellendi.",
   "Reverted {name} to v{version}.": "{name}, v{version} sürümüne geri alındı.",
-  "Paste the manifest link of a repository you trust. Harbor reads its own plugin repositories and provider-script repositories as they are, and installs nothing until you choose to.":
+  "Paste the manifest link of a repository you trust. Havoc Cine reads its own plugin repositories and provider-script repositories as they are, and installs nothing until you choose to.":
     "Güvendiğiniz bir deponun manifest bağlantısını yapıştırın. HAVOC CINE kendi uzantı depolarını ve sağlayıcı betiği depolarını olduğu gibi okur ve siz seçmeden hiçbir şey yüklemez.",
   "Repository link": "Depo bağlantısı",
-  "Any GitHub link works, raw or not. Harbor adds /manifest.json when it is missing. Paste several to add them all.":
+  "Any GitHub link works, raw or not. Havoc Cine adds /manifest.json when it is missing. Paste several to add them all.":
     "Raw olsun olmasın her GitHub bağlantısı çalışır. Eksikse HAVOC CINE /manifest.json ekler. Tümünü eklemek için birkaçını birden yapıştırın.",
   "Only https links are accepted.": "Yalnızca https bağlantıları kabul edilir.",
   "That link did not answer.": "Bu bağlantı yanıt vermedi.",
-  "This does not look like a plugin repository. Harbor expects { name, plugins } or a provider-script manifest with scrapers.":
+  "This does not look like a plugin repository. Havoc Cine expects { name, plugins } or a provider-script manifest with scrapers.":
     "Bu bir uzantı deposuna benzemiyor. HAVOC CINE { name, plugins } ya da scrapers içeren bir sağlayıcı betiği manifest'i bekler.",
   "This is a manga repository. Add it from the Manga page.":
     "Bu bir manga deposu. Manga sayfasından ekleyin.",
@@ -109,7 +109,7 @@ const plugins: Record<string, string> = {
   "Checksum did not match the manifest.": "Sağlama toplamı manifest ile eşleşmedi.",
   "Checking for updates": "Güncellemeleri denetleme",
   "Check repositories daily": "Depoları her gün denetle",
-  "Once a day, look for newer versions and show an Update button here. Harbor never installs an update by itself.":
+  "Once a day, look for newer versions and show an Update button here. Havoc Cine never installs an update by itself.":
     "Günde bir kez daha yeni sürümleri arar ve burada bir Güncelle düğmesi gösterir. HAVOC CINE hiçbir güncellemeyi kendiliğinden yüklemez.",
   "Settings this plugin asked for. Stored on this computer only.":
     "Bu uzantının istediği ayarlar. Yalnızca bu bilgisayarda saklanır.",
@@ -118,7 +118,7 @@ const plugins: Record<string, string> = {
   "{n} of {m} answered, {k} failed": "{m} kaynaktan {n} tanesi yanıt verdi, {k} tanesi başarısız",
   "Install all": "Tümünü yükle",
   "Installing {done} of {total}": "{total} içinden {done} yükleniyor",
-  "Small scripts that find streams, manga and books on sites Harbor does not know about, installed from repositories you choose.":
+  "Small scripts that find streams, manga and books on sites Havoc Cine does not know about, installed from repositories you choose.":
     "HAVOC CINE'ın bilmediği sitelerde yayın, manga ve kitap bulan, seçtiğiniz depolardan yüklenen küçük betikler.",
   "Remove all": "Tümünü kaldır",
 };

@@ -36,15 +36,15 @@ pub fn ensure_dir(app: &AppHandle) -> Result<PathBuf, String> {
 }
 
 pub fn db_path(app: &AppHandle) -> Result<PathBuf, String> {
-    Ok(data_dir(app)?.join("harbor-identity.db"))
+    Ok(data_dir(app)?.join("havoc-identity.db"))
 }
 
 pub fn tmp_path(app: &AppHandle) -> Result<PathBuf, String> {
-    Ok(data_dir(app)?.join("harbor-identity.db.tmp"))
+    Ok(data_dir(app)?.join("havoc-identity.db.tmp"))
 }
 
 pub fn prev_path(app: &AppHandle) -> Result<PathBuf, String> {
-    Ok(data_dir(app)?.join("harbor-identity.db.prev"))
+    Ok(data_dir(app)?.join("havoc-identity.db.prev"))
 }
 
 /// Restore the previous pack if a weekly swap was interrupted between renames.

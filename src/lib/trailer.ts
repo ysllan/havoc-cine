@@ -123,13 +123,13 @@ export function fetchTrailer(
   }
   const extract = invoke<TrailerInfo>("fetch_trailer", { videoId, quality }).catch(
     (error: unknown) => {
-      console.error("[harbor::trailer] fetch failed", { videoId, quality, error });
+      console.error("[havoc::trailer] fetch failed", { videoId, quality, error });
       return null;
     },
   );
   const p = new Promise<TrailerInfo | null>((resolve) => {
     const timeout = setTimeout(() => {
-      console.error("[harbor::trailer] fetch timed out", {
+      console.error("[havoc::trailer] fetch timed out", {
         videoId,
         quality,
         timeoutMs: TRAILER_FETCH_TIMEOUT_MS,

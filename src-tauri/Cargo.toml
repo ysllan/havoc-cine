@@ -1,11 +1,11 @@
 [package]
-name = "harbor"
+name = "havoc-cine"
 version = "1.0.4"
-description = "A Stremio client built for adventure"
+description = "Havoc Cine - cliente de streaming da HAVOC (baseado no Harbor, licenca MIT)"
 edition = "2021"
 
 [lib]
-name = "harbor_lib"
+name = "havoc_cine_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
@@ -33,7 +33,7 @@ music = [
   "dep:parking_lot",
 ]
 # Legacy Lofty tag reader remains for existing installs until the separate Music
-# runtime is required and shipped by Shipyard.
+# runtime is required and shipped by Installer.
 music-legacy-metadata = ["music", "dep:lofty"]
 # Experimental build: retain Music commands and databases but use the external MPV runtime.
 music-sidecar = ["music"]
@@ -119,8 +119,8 @@ rustls = { version = "0.23", default-features = false, features = [
   "tls12",
   "logging",
 ] }
-harbor-core = { path = "../harbor-core" }
-harbor-install-recovery = { path = "../harbor-install-recovery" }
+havoc-cine-core = { path = "../havoc-cine-core" }
+havoc-cine-install-recovery = { path = "../havoc-cine-install-recovery" }
 librqbit = { version = "=8.1.1", default-features = false, features = ["rust-tls"] }
 url = "2"
 realfft = "3"
@@ -228,10 +228,10 @@ tauri = { version = "2.12.0", features = ["test"] }
 
 [profile.dev]
 debug = "line-tables-only"
-# The harbor crate itself, not just its dependencies. It sat at 0 to keep
+# The havoc crate itself, not just its dependencies. It sat at 0 to keep
 # incremental rebuilds cheap, which is the right trade on a desktop dev loop and
 # the wrong one for Android: every measurement taken against an Android debug
-# build was measuring unoptimised Harbor code, so the numbers described a binary
+# build was measuring unoptimised Havoc Cine code, so the numbers described a binary
 # nobody ships. Release is not an option for measuring either, because it turns
 # off the debuggable webview and with it every CDP probe in tools/tv-bench.mjs.
 # opt-level 2 rather than 3: 3 buys little here and costs noticeably more build
@@ -242,7 +242,7 @@ opt-level = 2
 # every asset request (tauri-utils/src/assets.rs). At opt-level 0 that path served
 # 3,360 KB in 4,512 ms and 2,895 KB in 5,818 ms on a Fire TV Stick 4K Max, and it does
 # not parallelise, which is most of the 11.8s to first paint. Optimising dependencies
-# while leaving the harbor crate at 0 keeps incremental rebuilds cheap. Not target
+# while leaving the havoc crate at 0 keeps incremental rebuilds cheap. Not target
 # scoped, so the first dev build on EVERY target rebuilds its whole graph, desktop
 # included, and desktop dev gains nothing because it loads from devUrl. Delete to revert.
 [profile.dev.package."*"]

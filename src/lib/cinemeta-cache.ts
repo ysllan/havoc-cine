@@ -9,7 +9,7 @@ import {
   mediaCacheGeneration,
 } from "./media-cache";
 
-const LEGACY_KEY = "harbor.cinemeta.meta.v1";
+const LEGACY_KEY = "havoc.cinemeta.meta.v1";
 export type MetaLoad = { value: Meta | null; cacheable: boolean };
 
 onMediaCacheClear(() => {

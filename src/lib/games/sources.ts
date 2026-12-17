@@ -8,7 +8,7 @@ import { uniqueSourceFiles } from "./source-files";
 import { sourceByteSize } from "./source-byte-size";
 import { validSourceHttpHost } from "./source-host";
 
-export const SOURCE_SCHEMA = "harbor.games.sources.v1";
+export const SOURCE_SCHEMA = "havoc.games.sources.v1";
 export const SOURCE_METADATA_VERSION = 1;
 export const SOURCE_MAX_BYTES = 64 * 1024 * 1024;
 export const SOURCE_MAX_ENTRIES = 150_000;
@@ -46,7 +46,7 @@ export type SourceManifest = {
   metadataVersion?: number;
   homepage?: string;
   icon?: string;
-  format: "harbor" | "community" | "website";
+  format: "havoc" | "community" | "website";
   website?: SourceWebsite;
   entries: SourceRelease[];
   skipped: number;
@@ -242,7 +242,7 @@ function sourceManifest(value: unknown, stored: boolean): SourceManifest {
     metadataVersion: SOURCE_METADATA_VERSION,
     homepage: sourceUrl(root.homepage),
     icon: sourceIconUrl(root.icon, sourceUrl(root.homepage)),
-    format: community ? "community" : "harbor",
+    format: community ? "community" : "havoc",
     entries,
     skipped: raw.length - entries.length,
   };

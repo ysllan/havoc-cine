@@ -641,8 +641,8 @@ export function createMpvBridge(mpvOptions?: MpvOptions): PlayerBridge {
       frame = null;
     };
     window.addEventListener("resize", geomKickHandler);
-    window.addEventListener("harbor:mpv-refresh-geom", geomKickHandler);
-    window.addEventListener("harbor:mpv-force-geom", geomForceHandler);
+    window.addEventListener("havoc:mpv-refresh-geom", geomKickHandler);
+    window.addEventListener("havoc:mpv-force-geom", geomForceHandler);
     if (host && typeof ResizeObserver !== "undefined") {
       try {
         geomResizeObserver = new ResizeObserver(schedule);
@@ -675,9 +675,9 @@ export function createMpvBridge(mpvOptions?: MpvOptions): PlayerBridge {
     if (svpFilterFailed) return;
     if (!(mpvOptions?.extraOptions ?? "").includes("vapoursynth")) return;
     svpFilterFailed = true;
-    invoke("mpv_command", { cmd: ["vf", "remove", "@harbor-svp"] }).catch(() => {});
+    invoke("mpv_command", { cmd: ["vf", "remove", "@havoc-svp"] }).catch(() => {});
     if (typeof window !== "undefined") {
-      window.dispatchEvent(new CustomEvent("harbor:svp-failed"));
+      window.dispatchEvent(new CustomEvent("havoc:svp-failed"));
     }
   };
 
@@ -1392,7 +1392,7 @@ export function createMpvBridge(mpvOptions?: MpvOptions): PlayerBridge {
             await invoke("mpv_restore_media_surface");
             await ensureGeometryTracking(opts);
             queueSeedSubtitles(src.subtitles, activeLoadId);
-            window.dispatchEvent(new Event("harbor:mpv-refresh-geom"));
+            window.dispatchEvent(new Event("havoc:mpv-refresh-geom"));
             return;
           } catch (err) {
             markPlaybackTrace(loadTraceId, "reuse-fallback");
@@ -1529,7 +1529,7 @@ export function createMpvBridge(mpvOptions?: MpvOptions): PlayerBridge {
       const requestMediaRevision = mediaRevision;
       mainSubtitleSelection.begin(
         requestMediaRevision,
-        id ?? "__harbor-subtitles-off__",
+        id ?? "__havoc-subtitles-off__",
         snap.subtitleTracks.find((track) => track.selected)?.id ?? null,
       );
       if (pendingSubtitlePick?.id === id && pendingSubtitlePick.origin === origin) return;
@@ -1578,7 +1578,7 @@ export function createMpvBridge(mpvOptions?: MpvOptions): PlayerBridge {
       const previousSecondarySid = secondarySid;
       const request = secondarySubtitleSelection.begin(
         requestMediaRevision,
-        id ?? "__harbor-secondary-subtitles-off__",
+        id ?? "__havoc-secondary-subtitles-off__",
         previousSecondarySid,
       );
       snap.secondarySubText = "";
@@ -1824,11 +1824,11 @@ export function createMpvBridge(mpvOptions?: MpvOptions): PlayerBridge {
       }
       if (geomKickHandler) {
         window.removeEventListener("resize", geomKickHandler);
-        window.removeEventListener("harbor:mpv-refresh-geom", geomKickHandler);
+        window.removeEventListener("havoc:mpv-refresh-geom", geomKickHandler);
         geomKickHandler = null;
       }
       if (geomForceHandler) {
-        window.removeEventListener("harbor:mpv-force-geom", geomForceHandler);
+        window.removeEventListener("havoc:mpv-force-geom", geomForceHandler);
         geomForceHandler = null;
       }
       if (geomResizeObserver) {
@@ -1900,7 +1900,7 @@ export function createMpvBridge(mpvOptions?: MpvOptions): PlayerBridge {
     const selectionRequest = wantsSelection
       ? mainSubtitleSelection.begin(
           mediaRevision,
-          `__harbor-added-subtitle-${++subtitleAddSelectionId}__`,
+          `__havoc-added-subtitle-${++subtitleAddSelectionId}__`,
           snap.subtitleTracks.find((track) => track.selected)?.id ?? null,
         )
       : null;

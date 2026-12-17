@@ -1,4 +1,4 @@
-const PREFIX = "harbor.manga.art.";
+const PREFIX = "havoc.manga.art.";
 const MAX_AGE = 30 * 24 * 60 * 60 * 1000;
 
 export function readArt(ns: string, key: string): string | null {

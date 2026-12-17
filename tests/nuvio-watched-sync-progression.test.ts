@@ -28,8 +28,8 @@ test("watchedProviderWrites connects Nuvio cloud sync for both movies and series
     mediaProviderActions,
     /deleteEpisodeWatchProgressFromNuvio\(slot, primaryId, ep\.season, ep\.episode\)/,
   );
-  assert.match(mediaProviderActions, /harbor:continue-watching-updated/);
-  assert.match(mediaProviderActions, /harbor:watched-changed/);
+  assert.match(mediaProviderActions, /havoc:continue-watching-updated/);
+  assert.match(mediaProviderActions, /havoc:watched-changed/);
 });
 
 test("mark-watched functions sync to Nuvio for movies and shows", () => {
@@ -104,7 +104,7 @@ test("detail and episode lists infer prior episodes as watched up to current pro
 
 test("Nuvio authentication automatically activates account provider and populates CW", () => {
   assert.match(nuvioAuth, /export function activateNuvioAccountProvider\(\)/);
-  assert.match(nuvioAuth, /localStorage\.setItem\("harbor\.account-provider", "nuvio"\)/);
+  assert.match(nuvioAuth, /localStorage\.setItem\("havoc\.account-provider", "nuvio"\)/);
   assert.match(nuvioAuth, /activateNuvioAccountProvider\(\);/);
 });
 
@@ -166,7 +166,7 @@ test("SignedOutHero adapts to active provider with Nuvio branding and link", () 
 });
 
 test("ProfilesProvider synthesizes Nuvio activeProfile with avatar, color ring and slot", () => {
-  assert.match(profilesModule, /nuvioProfileToHarborProfile/);
+  assert.match(profilesModule, /nuvioProfileToHavocProfile/);
   assert.match(profilesModule, /resolveNuvioAvatar\(p\)/);
   assert.match(profilesModule, /effectiveActiveProfile/);
   assert.match(accountMenuParts, /profile\.name\.slice\(0, 2\)/);

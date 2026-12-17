@@ -1,6 +1,6 @@
 import { durableSetItem } from "@/lib/durable-store";
 
-const KEY = "harbor.custom-hover.v1";
+const KEY = "havoc.custom-hover.v1";
 
 export type CustomHoverConfig = {
   id: string;
@@ -91,11 +91,11 @@ export function newCustomHoverId(name: string, count: number): string {
 
 export function scopeHoverCss(css: string, scopeClass: string): string {
   return css
-    .split(".group:hover .harbor-custom-hover")
+    .split(".group:hover .havoc-custom-hover")
     .join(`.${scopeClass}`)
-    .split(".group:focus-within .harbor-custom-hover")
+    .split(".group:focus-within .havoc-custom-hover")
     .join(`.${scopeClass}`)
-    .split(".harbor-custom-hover")
+    .split(".havoc-custom-hover")
     .join(`.${scopeClass}`);
 }
 

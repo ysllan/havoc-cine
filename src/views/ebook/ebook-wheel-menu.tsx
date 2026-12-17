@@ -129,7 +129,7 @@ export function EBookWheelMenu({
     const onKey = (event: KeyboardEvent) => {
       if (
         event.defaultPrevented ||
-        document.querySelector("[data-harbor-context-layer],[data-harbor-image-viewer]")
+        document.querySelector("[data-havoc-context-layer],[data-havoc-image-viewer]")
       )
         return;
       if (event.key === "Escape") {

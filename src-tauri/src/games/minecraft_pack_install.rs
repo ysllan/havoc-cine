@@ -34,7 +34,7 @@ fn start_with(profile: &str, id: &str, cancel: Option<Arc<AtomicBool>>) -> Resul
 pub fn cancel(profile: &str, id: &str) { if let Ok(job) = jobs().lock() { if let Some(job) = job.as_ref().filter(|j| j.profile == profile && j.id == id) { job.cancel.store(true, Ordering::Relaxed); } } }
 pub fn discard(profile: &str, token: &str) { if let Ok(mut plans) = plans().lock() { if plans.get(token).is_some_and(|p| p.profile == profile) { plans.remove(token); } } }
 pub(super) fn client() -> Result<reqwest::Client> {
-    reqwest::Client::builder().user_agent("Harbor-Games/0.9 (https://harborcommunity.site)").connect_timeout(Duration::from_secs(10)).read_timeout(Duration::from_secs(25)).timeout(Duration::from_secs(300))
+    reqwest::Client::builder().user_agent("Havoc Cine-Games/0.9 (https://harborcommunity.site)").connect_timeout(Duration::from_secs(10)).read_timeout(Duration::from_secs(25)).timeout(Duration::from_secs(300))
         .redirect(reqwest::redirect::Policy::custom(|attempt| { if attempt.previous().len() >= 4 || pack::download_url(attempt.url().as_str()).is_err() { attempt.error("unsupported pack redirect") } else { attempt.follow() } }))
         .build().map_err(|_| "instance_network")
 }
@@ -157,7 +157,7 @@ pub async fn install(app: tauri::AppHandle, profile: String, token: String, titl
     #[tokio::test]
     #[ignore = "Requires explicitly supplied primary-provider fixture metadata; performs bounded live HTTP requests"]
     async fn minecraft_download_verifies_real_provider_bytes_hashes_and_cancellation() {
-        let path = PathBuf::from(std::env::var_os("HARBOR_MINECRAFT_PACK_FIXTURE").expect("fixture archive"));
+        let path = PathBuf::from(std::env::var_os("HAVOC_MINECRAFT_PACK_FIXTURE").expect("fixture archive"));
         let value: serde_json::Value = instances::read(&path.with_extension("json")).unwrap();
         let url = value["source"].as_str().unwrap().to_string(); let bytes = value["bytes"].as_u64().filter(|v| *v <= 1024 * 1024).unwrap(); let hash = value["sha512"].as_str().unwrap();
         let base = instances::directory(path.parent().unwrap()).unwrap(); let root = base.join(format!("minecraft-download-{}", uuid::Uuid::new_v4())); fs::create_dir(&root).unwrap();

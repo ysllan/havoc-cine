@@ -1,12 +1,12 @@
-package com.harbor.capstan.bridge
+package com.havoc.capstan.bridge
 
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
-import com.harbor.capstan.ExtensionLoader
-import com.harbor.capstan.LoadedExtension
-import com.harbor.capstan.Provider
-import com.harbor.capstan.providerSlug
+import com.havoc.capstan.ExtensionLoader
+import com.havoc.capstan.LoadedExtension
+import com.havoc.capstan.Provider
+import com.havoc.capstan.providerSlug
 import java.io.File
 
 class ExtensionEntry(

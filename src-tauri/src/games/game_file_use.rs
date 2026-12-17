@@ -110,7 +110,7 @@ mod tests {
     use super::*;
     #[test]
     fn source_lease_excludes_tree_use_but_not_neighboring_files_and_releases_on_drop() {
-        let base = PathBuf::from(std::env::var_os("HARBOR_GAME_TEST_ROOT").unwrap())
+        let base = PathBuf::from(std::env::var_os("HAVOC_GAME_TEST_ROOT").unwrap())
             .join(uuid::Uuid::new_v4().to_string());
         let first = base.join("Game.zip");
         let guard = cleanup(&[first.clone()]).unwrap();

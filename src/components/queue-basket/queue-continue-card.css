@@ -1,4 +1,4 @@
-.home-cw-with-queue .harbor-row-track {
+.home-cw-with-queue .havoc-row-track {
   grid-template-columns: 160px;
 }
 
@@ -21,7 +21,7 @@
   padding: 0;
   color: white;
   text-align: start;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
 }
 
 .queue-continue-card__posters {
@@ -147,7 +147,7 @@
   border-radius: 7px;
   background: rgb(0 0 0 / 75%);
   color: #fca5a5;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
 }
 
 .queue-continue-card__clear > svg {

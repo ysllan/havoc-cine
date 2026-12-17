@@ -35,7 +35,7 @@ import { animeRecommendations } from "./anime-recommendations";
 import { enrichEpisodes } from "@/lib/providers/anime-episode-enrich";
 import { isSharedSplitTvdb } from "@/lib/providers/anime-tvdb-source";
 import { splitFranchiseDisplaySeason } from "@/lib/streams/anime-identity-core";
-import { harborImdbEpisodes } from "@/lib/providers/harbor-imdb";
+import { havocImdbEpisodes } from "@/lib/providers/havoc-imdb";
 import { fanartMovie, fanartTv } from "@/lib/providers/fanart";
 import { fetchTvdbArtwork } from "@/lib/providers/tvdb-proxy";
 import { tvdbEpisodesByType, tvdbEpisodesAbsolute, tvdbLangFromIso1 } from "@/lib/providers/tvdb";
@@ -770,7 +770,7 @@ async function loadAnimeDetails(
   let seriesImdb = aniZip?.mappings?.imdb_id ?? episodes.find((e) => e.imdbId)?.imdbId ?? null;
   if (!seriesImdb) seriesImdb = await kitsuToImdb(kitsuId).catch(() => null);
   // Fetch ratings independently of translations, title fallbacks and artwork.
-  if (seriesImdb) void harborImdbEpisodes(seriesImdb).catch(() => {});
+  if (seriesImdb) void havocImdbEpisodes(seriesImdb).catch(() => {});
   if (seriesImdb?.startsWith("tt")) {
     for (const ep of episodes) {
       if (ep.thumbnailFallback) continue;

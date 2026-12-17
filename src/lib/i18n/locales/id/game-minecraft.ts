@@ -235,7 +235,7 @@ export default {
   "games.minecraft.runtime.metadataError":
     "Berkas game ini tidak dapat diverifikasi. Coba lagi nanti.",
   "games.minecraft.runtime.legacyError":
-    "Versi ini menggunakan format pemasangan atau peluncuran yang belum didukung Harbor.",
+    "Versi ini menggunakan format pemasangan atau peluncuran yang belum didukung Havoc Cine.",
   "games.minecraft.runtime.loaderError": "Format pemasangan loader ini belum didukung.",
   "games.minecraft.runtime.platformError": "Penyiapan game belum didukung pada sistem ini.",
   "games.minecraft.runtime.versionError": "Versi Minecraft ini tidak ditemukan di katalog resmi.",
@@ -309,7 +309,7 @@ export default {
   "games.minecraft.instances.loaderError":
     "Paket ini menggunakan pemuat game yang tidak dikenali atau bertentangan.",
   "games.minecraft.instances.sourceError":
-    "Paket ini membutuhkan sumber unduhan yang tidak didukung Harbor.",
+    "Paket ini membutuhkan sumber unduhan yang tidak didukung Havoc Cine.",
   "games.minecraft.instances.limitError":
     "Paket atau pustaka ini melebihi batas ukuran yang didukung.",
   "games.minecraft.instances.busyError":

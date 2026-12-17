@@ -16,7 +16,7 @@ manifest = {"generator": "pycdlib 1.14.0", "payloadBytes": len(payload),
             "payloadSha256": hashlib.sha256(payload).hexdigest(), "images": []}
 for name, options in [("recovery-iso", {}), ("recovery-udf", {"udf": "2.60"})]:
     disc = pycdlib.PyCdlib()
-    disc.new(interchange_level=3, joliet=3, vol_ident="HARBOR_RECOVERY", **options)
+    disc.new(interchange_level=3, joliet=3, vol_ident="HAVOC_RECOVERY", **options)
     paths = {"iso_path": "/PAYLOAD.BIN;1", "joliet_path": "/Payload 雨.bin"}
     if options:
         paths["udf_path"] = "/Payload 雨.bin"

@@ -24,8 +24,8 @@ const controllerSource = readFileSync(
 );
 const appSource = readFileSync(new URL("../src/App.tsx", import.meta.url), "utf8");
 
-test("viewer uses Harbor identity and the fixed remote-content boundary", () => {
-  assert.match(source, /<HarborLoader/);
+test("viewer uses Havoc Cine identity and the fixed remote-content boundary", () => {
+  assert.match(source, /<HavocLoader/);
   assert.match(source, /caption=\{t\("Loading \{hostname\}"/);
   assert.match(source, /sandbox={EXTERNAL_LINK_FRAME_SANDBOX}/);
   assert.match(source, /allow={EXTERNAL_LINK_FRAME_PERMISSIONS}/);
@@ -41,7 +41,7 @@ test("viewer uses Harbor identity and the fixed remote-content boundary", () => 
 
 test("viewer uses truthful slow-loading copy", () => {
   assert.match(source, /Still loading\?/);
-  assert.match(source, /may not support Harbor(?:'|&apos;)s temporary viewer/);
+  assert.match(source, /may not support Havoc Cine(?:'|&apos;)s temporary viewer/);
   assert.doesNotMatch(source, /definitely|X-Frame-Options|blocks embedding/);
 });
 
@@ -58,9 +58,9 @@ test("warning uses a direct main action and an alternate-only menu", () => {
   assert.match(splitSource, /aria-expanded={menuOpen}/);
   assert.match(splitSource, /role="menu"/);
   assert.match(splitSource, /role="menuitem"/);
-  assert.match(splitSource, /<HarborMark/);
+  assert.match(splitSource, /<HavocMark/);
   assert.match(splitSource, /Continue in browser/);
-  assert.match(splitSource, /Continue in Harbor/);
+  assert.match(splitSource, /Continue in Havoc Cine/);
   assert.match(splitSource, /window\.addEventListener\("pointerdown"/);
   assert.match(interstitialSource, /handleExternalLinkBack\(menuOpenRef\.current/);
   assert.match(splitSource, /dismissExternalLinkMenu\("outside"/);

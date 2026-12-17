@@ -4,13 +4,13 @@ from pathlib import Path
 from queue import Queue, Empty
 
 ROOT = Path(__file__).resolve().parent.parent
-BIN = Path(os.environ.get("HARBOR_MUSIC_TEST_BINARY", str(ROOT / "src-tauri/music-module/target/debug/harbor-music-module.exe")))
+BIN = Path(os.environ.get("HAVOC_MUSIC_TEST_BINARY", str(ROOT / "src-tauri/music-module/target/debug/havoc-music-module.exe")))
 MPV_DLL = ROOT / "src-tauri/libmpv/libmpv-2.dll"
 assert BIN.is_file(), f"Build the Music module before testing: {BIN}"
 if not (BIN.parent / "libmpv-2.dll").exists():
     shutil.copy2(MPV_DLL, BIN.parent / "libmpv-2.dll")
 
-with tempfile.TemporaryDirectory(prefix="Harbor Music IPC ") as temp:
+with tempfile.TemporaryDirectory(prefix="Havoc Cine Music IPC ") as temp:
     path = Path(temp) / "Silent File With Spaces.wav"
     with wave.open(str(path), "wb") as out:
         out.setnchannels(1)
@@ -19,7 +19,7 @@ with tempfile.TemporaryDirectory(prefix="Harbor Music IPC ") as temp:
         out.writeframes(b"\0\0" * (2 * 44100))
 
     env = os.environ.copy()
-    env["HARBOR_MUSIC_TEST_NO_AUDIO"] = "1"
+    env["HAVOC_MUSIC_TEST_NO_AUDIO"] = "1"
     p = subprocess.Popen(
         [str(BIN), "--serve"], stdin=subprocess.PIPE,
         stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -43,7 +43,7 @@ with tempfile.TemporaryDirectory(prefix="Harbor Music IPC ") as temp:
         return response["data"]
 
     try:
-        assert request("handshake")["kind"] == "harbor-music"
+        assert request("handshake")["kind"] == "havoc-music"
         original = request("mpv_audio_settings_get")
         assert original["eqEnabled"] is False
         changed = dict(original)
@@ -59,7 +59,7 @@ with tempfile.TemporaryDirectory(prefix="Harbor Music IPC ") as temp:
         assert request("mpv_audio_settings_get") == applied
         request("mpv_audio_settings_set", settings=original)
         # Spotify IPC smoke checks use fake credentials only. No account sign-in
-        # or modification of Harbor's existing secrets and Spotify cache.
+        # or modification of Havoc Cine's existing secrets and Spotify cache.
         spotify = request("spotify_state")
         assert spotify["connected"] is False and spotify["live"] is False
         p.stdin.write(json.dumps({

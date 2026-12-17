@@ -6,11 +6,11 @@ import { scanTheme } from "@/lib/theme-scan";
 import { subscribeCustomThemes, type CustomTheme } from "@/lib/custom-themes";
 import { canRunThemeJs, subscribeThemeJsConsent } from "@/lib/theme-js-consent";
 
-const STYLE_ID = "harbor-custom-css";
-const THEME_STYLE_ID = "harbor-theme-css";
-const OVERLAY_ID = "harbor-custom-overlay";
+const STYLE_ID = "havoc-custom-css";
+const THEME_STYLE_ID = "havoc-theme-css";
+const OVERLAY_ID = "havoc-custom-overlay";
 
-function runThemeCleanup(key: "__harborCustomCleanup" | "__harborThemeCleanup") {
+function runThemeCleanup(key: "__havocCustomCleanup" | "__havocThemeCleanup") {
   const w = window as unknown as Record<string, unknown>;
   const fn = w[key];
   if (typeof fn === "function") {
@@ -40,7 +40,7 @@ export function CustomCodeMount() {
     const scan = scanTheme(payload);
     if (scan.verdict === "block") {
       console.warn(
-        "[harbor-theme] blocked unsafe theme code:",
+        "[havoc-theme] blocked unsafe theme code:",
         scan.findings.map((f) => `${f.category}:${f.rule}`).join(", "),
       );
       return { css: "", js: "", html: "" };
@@ -63,8 +63,8 @@ export function CustomCodeMount() {
   // change. Declared before the script effects, so a script finds the mark when it starts.
   useEffect(() => {
     const overlay = document.getElementById(OVERLAY_ID);
-    overlay?.querySelectorAll("[data-harbor-nav]").forEach((el) => {
-      el.toggleAttribute("data-active", el.getAttribute("data-harbor-nav") === topKind);
+    overlay?.querySelectorAll("[data-havoc-nav]").forEach((el) => {
+      el.toggleAttribute("data-active", el.getAttribute("data-havoc-nav") === topKind);
     });
   }, [overlayHtml, topKind]);
 
@@ -100,9 +100,9 @@ export function CustomCodeMount() {
     try {
       new Function(code)();
     } catch (err) {
-      console.warn("[harbor-custom-js] error:", err);
+      console.warn("[havoc-custom-js] error:", err);
     }
-    return () => runThemeCleanup("__harborCustomCleanup");
+    return () => runThemeCleanup("__havocCustomCleanup");
   }, [settings.customJs]);
 
   // Another theme with the very same script starts it again, because its nodes are new.
@@ -113,9 +113,9 @@ export function CustomCodeMount() {
     try {
       new Function(code)();
     } catch (err) {
-      console.warn("[harbor-theme-js] error:", err);
+      console.warn("[havoc-theme-js] error:", err);
     }
-    return () => runThemeCleanup("__harborThemeCleanup");
+    return () => runThemeCleanup("__havocThemeCleanup");
   }, [themeJs, codeOwner]);
 
   return (

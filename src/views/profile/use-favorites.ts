@@ -4,7 +4,7 @@ import { useT } from "@/lib/i18n";
 import { authToken, currentAuthor } from "@/lib/theme-auth";
 import { activeProfileId } from "@/lib/active-profile-id";
 import { appendProfileFavorite, readOwnFavoriteSnapshot } from "@/lib/profile-favorite-actions";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 import {
   searchFavorites,
   type FavoriteKind,
@@ -15,7 +15,7 @@ import type { ProfileSummary } from "./profile-types";
 
 export type { FavoriteKind, FavoriteMedia } from "@/lib/providers/favorites-types";
 
-const BASE = `${HARBOR_API_BASE}/themes/api/social`;
+const BASE = `${HAVOC_API_BASE}/themes/api/social`;
 
 export const FAVORITE_DISPLAY_CAP = 12;
 export const FAVORITE_STORE_CAP = 12;
@@ -58,7 +58,7 @@ async function changeOwnFavorites(
   const profile = activeProfileId();
   const key = ownKey();
   const token = authToken();
-  if (!handle) throw new Error("Sign in to Harbor to add items to your profile.");
+  if (!handle) throw new Error("Sign in to Havoc Cine to add items to your profile.");
   if (changingFavorites) throw new Error("A profile update is already in progress.");
   changingFavorites = true;
   try {

@@ -3,7 +3,7 @@ import type { SportsGame } from "./espn-types";
 import type { SportsReminder } from "./reminder-state";
 import { durableSetItem } from "@/lib/durable-store";
 export type { SportsReminder } from "./reminder-state";
-const KEY = "harbor.sports.reminders.v1";
+const KEY = "havoc.sports.reminders.v1";
 const subscribers = new Set<() => void>();
 function read(): SportsReminder[] {
   try {

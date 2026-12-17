@@ -2,9 +2,9 @@
 
 use std::io::{Read,Write,BufRead,BufReader};
 use serde::{Serialize,Deserialize};
-use harbor_music_module::{parse_file,render,MusicTrack};
-use harbor_music_module::mpv_engine::MusicMpvEngine;
-use harbor_music_module::spotify_engine::SpotifyEngine;
+use havoc_music_module::{parse_file,render,MusicTrack};
+use havoc_music_module::mpv_engine::MusicMpvEngine;
+use havoc_music_module::spotify_engine::SpotifyEngine;
 use std::cell::RefCell;
 thread_local! { static ENGINE: RefCell<MusicMpvEngine> = RefCell::new(MusicMpvEngine::default()); }
 thread_local! { static SPOTIFY: RefCell<SpotifyEngine> = RefCell::new(SpotifyEngine::new().expect("start Spotify runtime")); }
@@ -12,7 +12,7 @@ const ABI:u32=1;
 #[derive(Deserialize)]
 #[serde(tag="command",rename_all="snake_case")]
 enum Request{Handshake,ParseM3u{path:String},RenderM3u{tracks:Vec<(MusicTrack,String)>},ReadTags{path:String,covers:String},BatchReadTags{paths:Vec<String>,covers:String},ReadAudioProperties{path:String},MpvPlay{deck:u8,url:String,track_id:String,connector_id:Option<String>,volume:f64,
-        #[serde(default)]headers:std::collections::BTreeMap<String,String>},MpvPause{deck:u8,paused:bool},MpvSeek{deck:u8,seconds:f64},MpvVolume{deck:u8,volume:f64},MpvStop{deck:u8},MpvCrossfade{position:f64},MpvState{deck:u8},MpvLoop{deck:u8,start:Option<f64>,end:Option<f64>},MpvScratch{deck:u8,position:f64,rate:f64,holding:bool},MpvMute{deck:u8,muted:bool},MpvAudioSettingsGet,MpvAudioSettingsSet{settings:harbor_music_module::audio::MusicAudioSettings},MpvMeterSet{enabled:bool},MpvMeterSnapshot{deck:u8},MpvBroadcastStart{device:String},MpvBroadcastStop,MpvBroadcastStatus,
+        #[serde(default)]headers:std::collections::BTreeMap<String,String>},MpvPause{deck:u8,paused:bool},MpvSeek{deck:u8,seconds:f64},MpvVolume{deck:u8,volume:f64},MpvStop{deck:u8},MpvCrossfade{position:f64},MpvState{deck:u8},MpvLoop{deck:u8,start:Option<f64>,end:Option<f64>},MpvScratch{deck:u8,position:f64,rate:f64,holding:bool},MpvMute{deck:u8,muted:bool},MpvAudioSettingsGet,MpvAudioSettingsSet{settings:havoc_music_module::audio::MusicAudioSettings},MpvMeterSet{enabled:bool},MpvMeterSnapshot{deck:u8},MpvBroadcastStart{device:String},MpvBroadcastStop,MpvBroadcastStatus,
     SpotifyConnect{credentials:String,cache_path:String,device_id:String},
     SpotifyPlay{source_id:String,track_id:String,volume:f64},
     SpotifyPreload{source_id:String},
@@ -24,11 +24,11 @@ enum Request{Handshake,ParseM3u{path:String},RenderM3u{tracks:Vec<(MusicTrack,St
 struct Reply{abi:u32,version:&'static str,ok:bool,data:Option<serde_json::Value>,error:Option<String>}
 fn handle(req:Request)->Result<serde_json::Value,String>{
  match req{
-  Request::Handshake=>Ok(serde_json::json!({"kind":"harbor-music","abi":ABI,"version":env!("CARGO_PKG_VERSION")})),
+  Request::Handshake=>Ok(serde_json::json!({"kind":"havoc-music","abi":ABI,"version":env!("CARGO_PKG_VERSION")})),
   Request::ParseM3u{path}=>serde_json::to_value(parse_file(&path)?).map_err(|e|e.to_string()),
   Request::RenderM3u{tracks}=>Ok(serde_json::json!(render(&tracks)?)),
-  Request::ReadTags{path,covers}=>serde_json::to_value(harbor_music_module::tags::read(std::path::Path::new(&path),std::path::Path::new(&covers))?).map_err(|e|e.to_string()),
-  Request::ReadAudioProperties{path}=>Ok(serde_json::json!(harbor_music_module::local_audio_properties(std::path::Path::new(&path)))),
+  Request::ReadTags{path,covers}=>serde_json::to_value(havoc_music_module::tags::read(std::path::Path::new(&path),std::path::Path::new(&covers))?).map_err(|e|e.to_string()),
+  Request::ReadAudioProperties{path}=>Ok(serde_json::json!(havoc_music_module::local_audio_properties(std::path::Path::new(&path)))),
   Request::MpvPlay{deck,url,track_id,connector_id,volume,headers}=>ENGINE.with(|host|host.borrow_mut().play(deck,&url,&track_id,connector_id.as_deref(),volume,&headers).map(|()|serde_json::Value::Null)),
   Request::MpvPause{deck,paused}=>ENGINE.with(|host|host.borrow_mut().paused(deck,paused).map(|()|serde_json::Value::Null)),
   Request::MpvSeek{deck,seconds}=>ENGINE.with(|host|host.borrow_mut().seek(deck,seconds).map(|()|serde_json::Value::Null)),
@@ -60,8 +60,8 @@ fn handle(req:Request)->Result<serde_json::Value,String>{
   Request::BatchReadTags{paths,covers}=>{
    if paths.len()>64 {return Err("Music tag batch exceeds 64 tracks".into());}
    let covers=std::path::Path::new(&covers);
-   let tracks:Vec<Option<harbor_music_module::tags::ScannedTrack>>=paths.iter()
-    .map(|path|harbor_music_module::tags::read(std::path::Path::new(path),covers).ok())
+   let tracks:Vec<Option<havoc_music_module::tags::ScannedTrack>>=paths.iter()
+    .map(|path|havoc_music_module::tags::read(std::path::Path::new(path),covers).ok())
     .collect();
    serde_json::to_value(tracks).map_err(|e|e.to_string())
   }

@@ -117,7 +117,7 @@ const AVATAR_COLORS = ["oklch(0.70 0.19 42)", "oklch(0.79 0.14 212)", "oklch(0.7
 function AvatarDockBody() {
   const t = useT();
   return (
-    <div className="pointer-events-none flex flex-col items-end gap-1.5 rounded-md border border-white/12 bg-black/35 p-2 backdrop-blur-xl harbor-float">
+    <div className="pointer-events-none flex flex-col items-end gap-1.5 rounded-md border border-white/12 bg-black/35 p-2 backdrop-blur-xl havoc-float">
       {AVATAR_COLORS.map((c, i) => (
         <span
           key={i}
@@ -143,7 +143,7 @@ function EpisodesTabBody({ side }: { side: "left" | "right" }) {
   const t = useT();
   return (
     <div
-      className={`pointer-events-none flex h-32 flex-col items-center justify-center gap-2.5 bg-canvas/90 text-ink ring-1 ring-edge-soft harbor-float ${
+      className={`pointer-events-none flex h-32 flex-col items-center justify-center gap-2.5 bg-canvas/90 text-ink ring-1 ring-edge-soft havoc-float ${
         side === "right" ? "rounded-l-md px-2.5" : "rounded-r-md px-2.5"
       }`}
     >
@@ -169,7 +169,7 @@ function EpisodesTabBody({ side }: { side: "left" | "right" }) {
 function ChatPanelBody() {
   const t = useT();
   return (
-    <div className="pointer-events-none flex w-[320px] flex-col gap-2 rounded-md border border-white/12 bg-black/45 p-3 backdrop-blur-xl harbor-float">
+    <div className="pointer-events-none flex w-[320px] flex-col gap-2 rounded-md border border-white/12 bg-black/45 p-3 backdrop-blur-xl havoc-float">
       <div className="flex flex-col gap-1.5 text-[15.5px] leading-[22px]">
         <p>
           <span className="font-semibold" style={{ color: AVATAR_COLORS[0] }}>

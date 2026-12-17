@@ -3,9 +3,9 @@ import { getRefractKey, refractEnabled } from "./refract/client";
 import type { RefractHint } from "./refract/sync";
 import { durableSetItem, syncDurableStore } from "./durable-store";
 
-const KEY_PREFIX = "harbor.watchevents.v1.";
-const LEGACY_KEY = "harbor.watchevents.v1";
-const PROFILES_KEY = "harbor.profiles.v1";
+const KEY_PREFIX = "havoc.watchevents.v1.";
+const LEGACY_KEY = "havoc.watchevents.v1";
+const PROFILES_KEY = "havoc.profiles.v1";
 const MAX = 40;
 const subs = new Set<() => void>();
 
@@ -90,7 +90,7 @@ export function listWatchEvents(): WatchEvent[] {
   return load();
 }
 
-/** Send an explicit Refract watch without changing Harbor's own watched state. */
+/** Send an explicit Refract watch without changing Havoc Cine's own watched state. */
 export function recordRefractWatch(e: WatchEvent, hint: RefractHint = {}): void {
   if (!e.id || !e.name || !refractEnabled() || !activeProfileIsPrimary()) return;
   const key = getRefractKey();

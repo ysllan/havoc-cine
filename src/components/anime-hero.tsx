@@ -97,7 +97,7 @@ export function AnimeHero({
     <section
       id="anime-hero-section"
       onContextMenu={onContextMenu}
-      className={`group relative harbor-hero-bleed ${topBleed ? "harbor-hero-bleed-top" : ""}`}
+      className={`group relative havoc-hero-bleed ${topBleed ? "havoc-hero-bleed-top" : ""}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >

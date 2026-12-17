@@ -12,7 +12,7 @@ export default {
   "games.playtime.note":
     "Добавьте время, проведённое в игре в другом месте, или исправьте общее время. HAVOC CINE сохраняет записанные сеансы и прибавляет будущие к этому итогу.",
   "games.playtime.localNote":
-    "Применяется к этой локальной копии в вашем профиле Harbor. Данные в Steam и других аккаунтах остаются без изменений.",
+    "Применяется к этой локальной копии в вашем профиле Havoc Cine. Данные в Steam и других аккаунтах остаются без изменений.",
   "games.playtime.running": "Закройте эту игру, прежде чем корректировать время в ней.",
   "games.playtime.save": "Сохранить время в игре",
   "games.playtime.finishEdit":
@@ -20,7 +20,7 @@ export default {
   "games.playtime.reset": "Использовать записанное время",
   "games.playtime.invalid": "Введите целое число часов от 0 до 999 999 и минуты от 0 до 59.",
   "games.playtime.saved": "Время в игре сохранено.",
-  "games.playtime.resetDone": "Используется время, записанное Harbor.",
+  "games.playtime.resetDone": "Используется время, записанное Havoc Cine.",
   "games.custom.launch_playtime":
     "Не удалось сохранить это время в игре. Проверьте часы и минуты и попробуйте снова.",
 } satisfies Record<string, string>;

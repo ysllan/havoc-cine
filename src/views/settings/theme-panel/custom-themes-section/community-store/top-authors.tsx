@@ -44,7 +44,7 @@ export function TopAuthors({
             <button
               type="button"
               onClick={() => onSelect(a.author)}
-              className="group flex w-full items-center gap-3 rounded-md bg-surface p-3 text-start outline-none ring-1 ring-edge-soft transition-[transform,box-shadow] duration-200 hover:harbor-float hover:ring-edge focus-visible:ring-2 focus-visible:ring-accent active:translate-y-0 motion-reduce:transform-none"
+              className="group flex w-full items-center gap-3 rounded-md bg-surface p-3 text-start outline-none ring-1 ring-edge-soft transition-[transform,box-shadow] duration-200 hover:havoc-float hover:ring-edge focus-visible:ring-2 focus-visible:ring-accent active:translate-y-0 motion-reduce:transform-none"
             >
               <span className="w-5 shrink-0 text-center text-[15.5px] font-bold tabular-nums text-ink-subtle">
                 {i + 1}

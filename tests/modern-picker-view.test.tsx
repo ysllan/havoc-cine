@@ -32,7 +32,7 @@ test("no part of the look takes the place of the app's own navigation bar", asyn
   const view = await renderModern({ streams: three() });
   try {
     assert.ok(
-      !document.querySelector("aside, [data-tv-nav-zone], [data-harbor-nav]"),
+      !document.querySelector("aside, [data-tv-nav-zone], [data-havoc-nav]"),
       "keyboard-navigation.ts treats everything inside an aside as the navigation bar",
     );
   } finally {
@@ -136,7 +136,7 @@ test("what was filtered, sorted and opened is still so after a Play attempt", as
   }
 });
 
-test("what sticks to the top keeps clear of Harbor's own title bar, which lies over the page", async () => {
+test("what sticks to the top keeps clear of Havoc Cine's own title bar, which lies over the page", async () => {
   const room = () =>
     document
       .querySelector("h1")!

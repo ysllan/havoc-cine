@@ -25,7 +25,7 @@ const plugin: Addon = {
     types: ["movie"],
     idPrefixes: ["tt", "capstan:"],
   },
-  transportUrl: "harbor-plugin://plugin:k3j4.uhdmovies",
+  transportUrl: "havoc-plugin://plugin:k3j4.uhdmovies",
 };
 
 test("a plugin addon in the list keeps the other addons' streams", async () => {
@@ -73,8 +73,8 @@ test("a plugin addon in the list keeps a saved origin resolvable", () => {
     addonBasesForOrigin([plugin], {
       id: "plugin:k3j4.uhdmovies",
       name: "UHDMovies",
-      base: "harbor-plugin://plugin:k3j4.uhdmovies/provider",
+      base: "havoc-plugin://plugin:k3j4.uhdmovies/provider",
     }),
-    ["harbor-plugin://plugin:k3j4.uhdmovies/provider", plugin.transportUrl],
+    ["havoc-plugin://plugin:k3j4.uhdmovies/provider", plugin.transportUrl],
   );
 });

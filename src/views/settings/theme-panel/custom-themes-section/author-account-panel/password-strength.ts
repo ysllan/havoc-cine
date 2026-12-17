@@ -13,7 +13,7 @@ const COMMON = new Set([
   "iloveyou",
   "admin123",
   "welcome1",
-  "harbor123",
+  "havoc123",
 ]);
 
 export function passwordStrength(pw: string): PasswordStrength {

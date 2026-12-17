@@ -8,7 +8,7 @@
  * reorders (mirrors the lang-filter module's shape).
  */
 
-const STORAGE_KEY = "harbor.manga.suwayomi-source-order.v1";
+const STORAGE_KEY = "havoc.manga.suwayomi-source-order.v1";
 
 let revision = 0;
 const listeners = new Set<() => void>();

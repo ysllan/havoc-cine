@@ -103,7 +103,7 @@ export default {
   "games.sims.mtsCatMisc": "Miscellaneous",
   "games.sims.mtsCatTools": "Tools",
   "games.sims.mtsIntro":
-    "Bring a mod or custom-content download into Harbor. Paste its Sims 4 page, then choose the file you want.",
+    "Bring a mod or custom-content download into Havoc Cine. Paste its Sims 4 page, then choose the file you want.",
   "games.sims.mtsPage": "Download page",
   "games.sims.mtsLoad": "Find files",
   "games.sims.mtsBrowse": "Browse Mod The Sims",
@@ -274,7 +274,7 @@ export default {
   "games.sims.adoptTo": "Move to",
   "games.sims.adoptFolder": "Choose related files from one folder inside Mods.",
   "games.sims.adoptManaged":
-    "Choose files outside Harbor-managed folders and leave Resource.cfg in place.",
+    "Choose files outside Havoc Cine-managed folders and leave Resource.cfg in place.",
   "games.sims.adoptScan":
     "Some mod folders could not be scanned. Resolve that before managing these files.",
 

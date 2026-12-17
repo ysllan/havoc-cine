@@ -2,7 +2,7 @@ import { readSharedSecret, subscribeSecretsReady, writeSharedSecret } from "@/li
 import { clearPendingWatches } from "./pending-sync";
 import type { SimklSession } from "./types";
 
-const BASE_KEY = "harbor.simkl.session.v1";
+const BASE_KEY = "havoc.simkl.session.v1";
 
 const subscribers = new Set<() => void>();
 let cached: SimklSession | null = null;

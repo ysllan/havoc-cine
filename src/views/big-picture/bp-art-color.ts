@@ -113,7 +113,7 @@ function sampleElement(src: string): Promise<string | null> {
   });
 }
 
-// bpPlatform().fetchImageBytes goes out through harbor_fetch, which is reqwest
+// bpPlatform().fetchImageBytes goes out through havoc_fetch, which is reqwest
 // in src-tauri/src/http_fetch.rs with no response cache at any layer, on mobile
 // too (src-tauri/src/mobile.rs registers the same command). It shares nothing
 // with the WebView that already painted the poster, so every call there is a

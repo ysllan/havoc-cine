@@ -7,11 +7,11 @@ import {
   subscribeBundledAwards,
   type CategoryHistory,
 } from "@/lib/awards-history";
-import { peekRankSnapshot } from "@/lib/harbor-rank";
+import { peekRankSnapshot } from "@/lib/havoc-rank";
 import type { Meta } from "@/lib/cinemeta";
 import { getStore } from "@/lib/discover/store";
 import { fetchGenreSample, selectDailyRows } from "@/lib/feed";
-import { fetchRankList, type HarborRankExplanation } from "@/lib/harbor-rank";
+import { fetchRankList, type HavocRankExplanation } from "@/lib/havoc-rank";
 import { CATALOG_REQUEST_TIMEOUT_MS, withTimeout } from "@/lib/progressive-rows";
 import type { AwardType } from "@/lib/providers/wikidata";
 import { useSettings } from "@/lib/settings";
@@ -284,21 +284,21 @@ export function useBpDiscoverRails(count: number): BpDiscoverRail[] {
   return useHideAnimeRows(rails);
 }
 
-export function useBpTopPeople(limit: number): HarborRankExplanation[] {
+export function useBpTopPeople(limit: number): HavocRankExplanation[] {
   // Seeded from the snapshot fetchRankList already writes, so the row paints on
   // the first frame instead of after a harborcommunity.site round trip. Desktop has done
   // this since top-people-cta; Big Picture wrote the snapshot and never read it,
   // so a television opened Discover to an empty People row every single time.
-  const [people, setPeople] = useState<HarborRankExplanation[]>(() => {
-    const snap = peekRankSnapshot("harbor", "Acting", null);
-    return snap && snap.source === "harbor" ? snap.list.slice(0, limit) : [];
+  const [people, setPeople] = useState<HavocRankExplanation[]>(() => {
+    const snap = peekRankSnapshot("havoc", "Acting", null);
+    return snap && snap.source === "havoc" ? snap.list.slice(0, limit) : [];
   });
 
   useEffect(() => {
     let dead = false;
-    fetchRankList("harbor", "Acting", null)
+    fetchRankList("havoc", "Acting", null)
       .then((res) => {
-        if (dead || !res || res.source !== "harbor") return;
+        if (dead || !res || res.source !== "havoc") return;
         setPeople(res.list.slice(0, limit));
       })
       .catch(() => {});

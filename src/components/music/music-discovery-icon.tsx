@@ -326,7 +326,7 @@ const bodies = Object.fromEntries(
   ]),
 );
 
-/** Original genre drawings sharing Harbor's rounded instrument stroke. */
+/** Original genre drawings sharing Havoc Cine's rounded instrument stroke. */
 export function MusicDiscoveryIcon({
   genreId,
   className,

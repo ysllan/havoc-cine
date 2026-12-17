@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { boatBuilt } from "./setup-boat";
-import { SetupHarbor, type HarborSession } from "./setup-harbor";
+import { SetupHavocCine, type HavocSession } from "./setup-havoc";
 import { SetupRecovery } from "./setup-recovery";
 import {
   SetupConnecting,
@@ -16,7 +16,7 @@ import { STEP_ORDER, clearSetupToken, setupToken, type SetupStepId } from "./set
 import type { SetupChrome } from "./setup-shell";
 import { useSetupLink } from "./use-setup-link";
 
-type Pending = { code: string; session: HarborSession };
+type Pending = { code: string; session: HavocSession };
 
 export function MobileOnboard({ onExit }: { onExit: () => void }) {
   const token = useMemo(() => setupToken(), []);
@@ -114,7 +114,7 @@ function OnboardFlow({ token, onExit }: { token: string; onExit: () => void }) {
         code={recovery.code}
         onContinue={() => {
           link.deliver({
-            step: "harbor",
+            step: "havoc",
             session: recovery.session.session,
             handle: recovery.session.handle,
             refresh: recovery.session.refresh,
@@ -153,24 +153,24 @@ function OnboardFlow({ token, onExit }: { token: string; onExit: () => void }) {
     );
   }
 
-  if (active === "harbor") {
+  if (active === "havoc") {
     return (
-      <SetupHarbor
+      <SetupHavocCine
         chrome={chrome}
-        delivery={link.deliveryOf("harbor")}
-        reject={link.rejectOf("harbor")}
+        delivery={link.deliveryOf("havoc")}
+        reject={link.rejectOf("havoc")}
         onDeliver={(s) =>
           link.deliver({
-            step: "harbor",
+            step: "havoc",
             session: s.session,
             handle: s.handle,
             refresh: s.refresh,
           })
         }
         onRecovery={(code, session) => setRecovery({ code, session })}
-        onRetry={() => link.resetDelivery("harbor")}
-        onSkip={() => pass("harbor")}
-        onContinue={() => pass("harbor")}
+        onRetry={() => link.resetDelivery("havoc")}
+        onSkip={() => pass("havoc")}
+        onContinue={() => pass("havoc")}
       />
     );
   }

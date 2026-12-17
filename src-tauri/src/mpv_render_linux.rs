@@ -222,12 +222,12 @@ pub fn configure_linux_graphics() {
     // compositor (WebKit bug 192305), and with compositing off every layer the
     // player promotes via transform/opacity/position:fixed collapses into
     // document order, which is what puts the subtitle modal behind the seek
-    // bar. Harbor must therefore NOT disable compositing. WebKit checks these
+    // bar. Havoc Cine must therefore NOT disable compositing. WebKit checks these
     // variables for presence and ignores the value, so "=0" cannot undo it;
-    // only never setting it works. HARBOR_LINUX_LEGACY_GFX=1 restores the old
+    // only never setting it works. HAVOC_LINUX_LEGACY_GFX=1 restores the old
     // behaviour for A/B testing without a rebuild.
-    if std::env::var("HARBOR_LINUX_LEGACY_GFX").as_deref() == Ok("1") {
-        eprintln!("[harbor::mpv_linux] HARBOR_LINUX_LEGACY_GFX=1: disabling WebKit accelerated compositing (legacy behaviour)");
+    if std::env::var("HAVOC_LINUX_LEGACY_GFX").as_deref() == Ok("1") {
+        eprintln!("[havoc::mpv_linux] HAVOC_LINUX_LEGACY_GFX=1: disabling WebKit accelerated compositing (legacy behaviour)");
         std::env::set_var("WEBKIT_DISABLE_COMPOSITING_MODE", "1");
     }
     if !std::path::Path::new("/proc/driver/nvidia/version").exists() {
@@ -241,7 +241,7 @@ pub fn configure_linux_graphics() {
             .unwrap_or(false);
     if wayland && std::env::var("__NV_DISABLE_EXPLICIT_SYNC").is_err() {
         eprintln!(
-            "[harbor::mpv_linux] NVIDIA + Wayland detected; setting __NV_DISABLE_EXPLICIT_SYNC=1"
+            "[havoc::mpv_linux] NVIDIA + Wayland detected; setting __NV_DISABLE_EXPLICIT_SYNC=1"
         );
         std::env::set_var("__NV_DISABLE_EXPLICIT_SYNC", "1");
     }
@@ -300,8 +300,8 @@ pub fn install(gtk_window: &gtk::ApplicationWindow, vbox: &gtk::Box) -> Result<(
     overlay.set_overlay_pass_through(&web_view, false);
     gtk_window.add(&overlay);
 
-    if probe("HARBOR_LINUX_OPAQUE_WEBVIEW") {
-        eprintln!("[harbor::mpv_linux] probe: webview left opaque; video will be hidden, ghosting result is what matters");
+    if probe("HAVOC_LINUX_OPAQUE_WEBVIEW") {
+        eprintln!("[havoc::mpv_linux] probe: webview left opaque; video will be hidden, ghosting result is what matters");
         set_webview_opaque(&web_view);
     } else {
         set_webview_transparent(&web_view);
@@ -332,7 +332,7 @@ pub fn install(gtk_window: &gtk::ApplicationWindow, vbox: &gtk::Box) -> Result<(
                     *slot = Some(rc);
                 }
                 Err(e) => {
-                    eprintln!("[harbor::mpv_linux] render ctx init failed: {}", e);
+                    eprintln!("[havoc::mpv_linux] render ctx init failed: {}", e);
                     return glib::Propagation::Proceed;
                 }
             }
@@ -359,12 +359,12 @@ pub fn install(gtk_window: &gtk::ApplicationWindow, vbox: &gtk::Box) -> Result<(
                 *render_slot.borrow_mut() = Some(rc);
             }
             Err(e) => eprintln!(
-                "[harbor::mpv_linux] eager render ctx init failed, deferring to first paint: {}",
+                "[havoc::mpv_linux] eager render ctx init failed, deferring to first paint: {}",
                 e
             ),
         }
     } else {
-        eprintln!("[harbor::mpv_linux] GLArea not realized after show_all, deferring render ctx to first paint");
+        eprintln!("[havoc::mpv_linux] GLArea not realized after show_all, deferring render ctx to first paint");
     }
 
     EMBED.with(|slot| {
@@ -381,7 +381,7 @@ pub fn install(gtk_window: &gtk::ApplicationWindow, vbox: &gtk::Box) -> Result<(
 
     area.queue_render();
     eprintln!(
-        "[harbor::mpv_linux] installed backend={}",
+        "[havoc::mpv_linux] installed backend={}",
         backend_label(backend)
     );
     Ok(())
@@ -434,10 +434,10 @@ fn do_render(rc: &RenderContext, area: &gtk::GLArea) {
 
     let packed = ((w as u64) << 32) | (h as u32 as u64);
     if LAST_SURFACE.swap(packed, Ordering::Relaxed) != packed {
-        eprintln!("[harbor::mpv_linux] render surface {}x{} px", w, h,);
+        eprintln!("[havoc::mpv_linux] render surface {}x{} px", w, h,);
     }
     if fbo == 0 && !FBO_ZERO_WARNED.swap(true, Ordering::Relaxed) {
-        eprintln!("[harbor::mpv_linux] WARNING: GtkGLArea FBO query returned 0; mpv will render to the default framebuffer and the video region will stay BLACK. glGetIntegerv or the GL proc loader likely failed to resolve.");
+        eprintln!("[havoc::mpv_linux] WARNING: GtkGLArea FBO query returned 0; mpv will render to the default framebuffer and the video region will stay BLACK. glGetIntegerv or the GL proc loader likely failed to resolve.");
     }
     let _ = rc.render::<()>(fbo, w, h, true);
     restore_gdk_gl_state(w, h);
@@ -491,7 +491,7 @@ pub fn uninstall() -> Result<(), String> {
         return Ok(());
     };
     restore_webview(embed);
-    eprintln!("[harbor::mpv_linux] uninstalled");
+    eprintln!("[havoc::mpv_linux] uninstalled");
     Ok(())
 }
 
@@ -537,9 +537,9 @@ fn schedule_redraw() {
                 // GTK3 only adds a GdkWindow to the update area when its
                 // user_data matches the widget being invalidated, and the
                 // WebView owns its own child GdkWindow, so an mpv frame never
-                // damages the UI layer. HARBOR_LINUX_DAMAGE_UI=1 forces it, at
+                // damages the UI layer. HAVOC_LINUX_DAMAGE_UI=1 forces it, at
                 // the cost of a full WebKit repaint per frame.
-                if probe("HARBOR_LINUX_DAMAGE_UI") {
+                if probe("HAVOC_LINUX_DAMAGE_UI") {
                     embed.web_view.queue_draw();
                 }
             }
@@ -561,11 +561,11 @@ fn apply_rgba_visual(window: &gtk::ApplicationWindow) {
             // mapped Tauri window. set_app_paintable DOES apply, and it removes
             // GtkWindow's background painter. WebKitGTK documents app-paintable
             // as a precondition for a transparent webview background, so this
-            // stays on by default; HARBOR_LINUX_NO_APP_PAINTABLE=1 turns it off
+            // stays on by default; HAVOC_LINUX_NO_APP_PAINTABLE=1 turns it off
             // to test whether the missing per-frame clear is the ghosting cause.
-            if probe("HARBOR_LINUX_NO_APP_PAINTABLE") {
+            if probe("HAVOC_LINUX_NO_APP_PAINTABLE") {
                 eprintln!(
-                    "[harbor::mpv_linux] probe: leaving GtkWindow background painter enabled"
+                    "[havoc::mpv_linux] probe: leaving GtkWindow background painter enabled"
                 );
             } else {
                 window.set_app_paintable(true);

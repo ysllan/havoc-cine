@@ -2,7 +2,7 @@ import { Plus } from "lucide-react";
 import { useEffect, useReducer } from "react";
 import { useT } from "@/lib/i18n";
 
-const KEY = "harbor.manga.hiddenRows";
+const KEY = "havoc.manga.hiddenRows";
 
 export const MANGA_HIDEABLE_ROWS: Array<{ key: string; label: string }> = [
   { key: "anilist", label: "Your AniList" },

@@ -292,7 +292,7 @@ mod tests {
         let client = EdgeTtsClient::new().expect("client");
         let result = client
             .synthesize(
-                "Harbor Edge text to speech test.",
+                "Havoc Cine Edge text to speech test.",
                 live_options("en-US-AvaNeural"),
             )
             .await

@@ -114,11 +114,11 @@ export function usePlayerWatched(params: {
       setNuvioWatched(set);
     };
     updateNuvio();
-    window.addEventListener("harbor:nuvio-progress-pushed", updateNuvio);
-    window.addEventListener("harbor:nuvio-watched-updated", updateNuvio);
+    window.addEventListener("havoc:nuvio-progress-pushed", updateNuvio);
+    window.addEventListener("havoc:nuvio-watched-updated", updateNuvio);
     return () => {
-      window.removeEventListener("harbor:nuvio-progress-pushed", updateNuvio);
-      window.removeEventListener("harbor:nuvio-watched-updated", updateNuvio);
+      window.removeEventListener("havoc:nuvio-progress-pushed", updateNuvio);
+      window.removeEventListener("havoc:nuvio-watched-updated", updateNuvio);
     };
   }, [enabled, meta.id, imdbId, watchedThresholdRatio]);
 

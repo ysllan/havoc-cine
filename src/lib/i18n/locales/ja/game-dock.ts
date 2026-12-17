@@ -33,7 +33,7 @@ export default {
   "games.dock.client": "{launcher} で開く",
   "games.dock.openClient": "{launcher} で {name} を開く",
   "games.sidebar.menu": "HAVOC CINEメニュー",
-  "games.sidebar.harbor": "HAVOC CINE に戻る",
+  "games.sidebar.havoc": "HAVOC CINE に戻る",
   "games.sidebar.shelf": "ライブラリのセクション",
   "games.sidebar.allGames": "すべてのゲーム",
   "games.sidebar.expand": "ゲーム一覧を展開",

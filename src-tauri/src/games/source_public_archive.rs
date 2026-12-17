@@ -233,7 +233,7 @@ impl Api {
         let client = Client::builder()
             .timeout(Duration::from_secs(20))
             .redirect(reqwest::redirect::Policy::none())
-            .user_agent("Harbor/0.9 (public-file review)")
+            .user_agent("Havoc Cine/0.9 (public-file review)")
             .build()
             .map_err(|_| "public_network")?;
         Ok(Self {

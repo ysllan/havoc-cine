@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { setItemWithRecovery, freeStorageSpace } from "@/lib/storage-recovery";
 import type { MyRating } from "./types";
 
-const KEY = "harbor.ratings.v1";
-const PROFILES_KEY = "harbor.profiles.v1";
+const KEY = "havoc.ratings.v1";
+const PROFILES_KEY = "havoc.profiles.v1";
 const subs = new Set<() => void>();
 
 type RatingMap = Record<string, MyRating>;
@@ -22,14 +22,14 @@ function activeRatingsKey(): string {
     if (!id) return KEY;
     const p = s.profiles?.find((x) => x.id === id);
     if (!p || p.settingsLinked !== false) return KEY;
-    return `harbor.ratings.${id}`;
+    return `havoc.ratings.${id}`;
   } catch {
     return KEY;
   }
 }
 
 if (typeof window !== "undefined") {
-  window.addEventListener("harbor:profiles-updated", () => {
+  window.addEventListener("havoc:profiles-updated", () => {
     memoryFallback = null;
     for (const s of subs) s();
   });

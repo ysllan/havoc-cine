@@ -118,8 +118,8 @@ mod tests {
     use super::*;
     use std::time::{Duration, Instant};
 
-    const CHILD_ENV: &str = "HARBOR_CHILD_STDIO_TEST";
-    const CANCEL_PID_FILE_ENV: &str = "HARBOR_CHILD_CANCEL_PID_FILE";
+    const CHILD_ENV: &str = "HAVOC_CHILD_STDIO_TEST";
+    const CANCEL_PID_FILE_ENV: &str = "HAVOC_CHILD_CANCEL_PID_FILE";
     const PROCESS_TERMINATE_AND_SYNCHRONIZE: u32 = 0x0010_0001;
     const WAIT_OBJECT_0: u32 = 0;
     const STD_OUTPUT_HANDLE: u32 = -11i32 as u32;
@@ -188,7 +188,7 @@ mod tests {
     #[tokio::test]
     async fn kills_child_when_awaiting_task_is_cancelled() {
         let pid_file = std::env::temp_dir().join(format!(
-            "harbor-process-output-cancel-{}.pid",
+            "havoc-process-output-cancel-{}.pid",
             std::process::id()
         ));
         let _ = std::fs::remove_file(&pid_file);

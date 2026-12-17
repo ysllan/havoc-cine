@@ -69,13 +69,13 @@ fn show_main(app: &AppHandle) -> Result<(), String> {
         .ok_or("main window unavailable")?;
     window
         .show()
-        .map_err(|error| format!("show Harbor: {error}"))?;
+        .map_err(|error| format!("show Havoc Cine: {error}"))?;
     window
         .unminimize()
-        .map_err(|error| format!("restore Harbor: {error}"))?;
+        .map_err(|error| format!("restore Havoc Cine: {error}"))?;
     window
         .set_focus()
-        .map_err(|error| format!("focus Harbor: {error}"))?;
+        .map_err(|error| format!("focus Havoc Cine: {error}"))?;
     #[cfg(windows)]
     crate::force_show_foreground(&window);
     Ok(())
@@ -112,7 +112,7 @@ fn toggle(app: &AppHandle, pref: Pref) -> Result<(), String> {
         if let Err(error) = apply_always_on_top(app, next) {
             if let Some(items) = app.try_state::<TrayItems>() {
                 if let Err(rollback) = items.always_on_top.set_checked(!next) {
-                    eprintln!("[harbor::tray] restore checkmark: {rollback}");
+                    eprintln!("[havoc::tray] restore checkmark: {rollback}");
                 }
             }
             return Err(error);
@@ -129,7 +129,7 @@ fn toggle(app: &AppHandle, pref: Pref) -> Result<(), String> {
         Pref::PauseMinimized => serde_json::json!({ "pauseMinimized": next }),
         Pref::PauseUnfocused => serde_json::json!({ "pauseUnfocused": next }),
     };
-    app.emit("harbor://tray-prefs", patch)
+    app.emit("havoc://tray-prefs", patch)
         .map_err(|error| error.to_string())?;
     #[cfg(windows)]
     crate::tray_popup::prefs_changed(app)?;
@@ -163,13 +163,13 @@ pub(crate) fn dispatch(app: &AppHandle, id: &str) -> Result<(), String> {
         "tray_ctt" => return toggle(app, Pref::CloseToTray),
         _ if id.starts_with("tray_theme_") => {
             let theme = id.strip_prefix("tray_theme_").unwrap_or_default();
-            app.emit("harbor://set-theme", theme)
+            app.emit("havoc://set-theme", theme)
                 .map_err(|error| error.to_string())?;
         }
         "tray_quit" => {
             if let Some(w) = app.get_webview_window("main") {
                 crate::CLOSE_FLUSH_DONE.store(false, Ordering::SeqCst);
-                w.emit("harbor://app-closing", ())
+                w.emit("havoc://app-closing", ())
                     .map_err(|error| error.to_string())?;
                 for _ in 0..16 {
                     if crate::CLOSE_FLUSH_DONE.load(Ordering::SeqCst) {
@@ -222,9 +222,9 @@ pub fn tray_set_custom_themes(app: AppHandle, themes: Vec<CustomThemeEntry>) {
 }
 
 pub fn build(app: &AppHandle) -> tauri::Result<()> {
-    let show = MenuItem::with_id(app, "tray_show", "Show Harbor", true, None::<&str>)?;
+    let show = MenuItem::with_id(app, "tray_show", "Show Havoc Cine", true, None::<&str>)?;
     let themes: [(&str, &str); 14] = [
-        ("cool-grey", "Harbor default"),
+        ("cool-grey", "Havoc Cine default"),
         ("nord", "Nord"),
         ("stremio", "Stremio"),
         ("crunch", "Crunchy"),
@@ -291,7 +291,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
         None::<&str>,
     )?;
     let sep = PredefinedMenuItem::separator(app)?;
-    let quit = MenuItem::with_id(app, "tray_quit", "Quit Harbor", true, None::<&str>)?;
+    let quit = MenuItem::with_id(app, "tray_quit", "Quit Havoc Cine", true, None::<&str>)?;
     let menu = Menu::with_items(
         app,
         &[
@@ -313,13 +313,13 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
         close_to_tray: close_to_tray.clone(),
     });
 
-    let mut builder = TrayIconBuilder::with_id("harbor-tray")
-        .tooltip("Harbor")
+    let mut builder = TrayIconBuilder::with_id("havoc-tray")
+        .tooltip("Havoc Cine")
         .menu(&menu)
         .show_menu_on_left_click(false)
         .on_menu_event(|app, event| {
             if let Err(error) = dispatch(app, event.id.as_ref()) {
-                eprintln!("[harbor::tray] action failed: {error}");
+                eprintln!("[havoc::tray] action failed: {error}");
             }
         })
         .on_tray_icon_event(|tray, event| {
@@ -347,7 +347,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
             );
             if restore {
                 if let Err(error) = show_main(tray.app_handle()) {
-                    eprintln!("[harbor::tray] restore failed: {error}");
+                    eprintln!("[havoc::tray] restore failed: {error}");
                 }
             }
         });
@@ -367,27 +367,27 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
                 }
                 Err(error) => {
                     eprintln!(
-                        "[harbor::tray] could not create host-readable Linux tray icon directory {}: {error}",
+                        "[havoc::tray] could not create host-readable Linux tray icon directory {}: {error}",
                         icon_dir.display()
                     );
                 }
             }
         }
         Err(error) => {
-            eprintln!("[harbor::tray] could not resolve Linux tray icon cache directory: {error}");
+            eprintln!("[havoc::tray] could not resolve Linux tray icon cache directory: {error}");
         }
     }
 
     if let Some(icon) = app.default_window_icon().cloned() {
         builder = builder.icon(icon);
     } else {
-        eprintln!("[harbor::tray] default window icon missing; tray may be invisible");
+        eprintln!("[havoc::tray] default window icon missing; tray may be invisible");
     }
 
     let tray = builder.build(app)?;
     #[cfg(windows)]
     if let Err(error) = crate::tray_popup::initialize(app, &tray) {
-        eprintln!("[harbor::tray] custom menu unavailable: {error}");
+        eprintln!("[havoc::tray] custom menu unavailable: {error}");
     }
     #[cfg(not(windows))]
     let _ = tray;

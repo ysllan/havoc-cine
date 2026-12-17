@@ -240,15 +240,15 @@ export function usePlayerMedia(params: {
     prepareLiveSync,
   ]);
 
-  // Whether the video actually renders inside Harbor's webview. This mirrors the
+  // Whether the video actually renders inside Havoc Cine's webview. This mirrors the
   // `embedActive` value the player bridge sends to mpv (use-player-bridge.ts):
   // embedded only when mpv is set to embed AND HDR is not forcing its own opaque
   // window. "True HDR, separate window" keeps playerMpvEmbed on but moves the
   // video to a separate VO window, so keying only off playerMpvEmbed drew the
-  // HTML subtitle overlay on the Harbor window while mpv played elsewhere.
-  const videoInHarborWebview = engine === "mpv" && params.embedActive;
-  const subEmbed = engine === "mpv" && videoInHarborWebview;
-  const mpvNativeWindow = engine === "mpv" && !videoInHarborWebview;
+  // HTML subtitle overlay on the Havoc Cine window while mpv played elsewhere.
+  const videoInHavocWebview = engine === "mpv" && params.embedActive;
+  const subEmbed = engine === "mpv" && videoInHavocWebview;
+  const mpvNativeWindow = engine === "mpv" && !videoInHavocWebview;
   const hdrNativeSurface =
     engine === "mpv" &&
     isWindowsDesktop() &&
@@ -261,7 +261,7 @@ export function usePlayerMedia(params: {
   const selectedAssSub = isAssTrack(selectedSubTrack);
   const selectedImageSub = isImageSubTrack(selectedSubTrack);
   // Addon ASS subtitles render in mpv like embedded ones, so "Use my style" keeps signs in place.
-  // Harbor's HTML overlay only has their plain text and would move every sign to the bottom.
+  // Havoc Cine's HTML overlay only has their plain text and would move every sign to the bottom.
   const subAssNative = subEmbed && selectedAssSub;
   // Advanced mpv.conf subtitle styling needs libmpv's native renderer:
   // the HTML cue overlay cannot interpret those options.
@@ -395,7 +395,7 @@ export function usePlayerMedia(params: {
       const message = subtitleDownloadError(res.reason);
       if (engine === "mpv") {
         void invoke("mpv_command", {
-          cmd: ["print-text", `[harbor/subtitle-export] ${message}`],
+          cmd: ["print-text", `[havoc/subtitle-export] ${message}`],
         }).catch(() => {});
       }
       throw new Error(message);

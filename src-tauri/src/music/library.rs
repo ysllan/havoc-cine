@@ -714,7 +714,7 @@ mod tests {
 
     impl ProfileDatabases {
         fn new() -> Self {
-            Self(std::env::temp_dir().join(format!("harbor-music-profiles-{}", Uuid::new_v4())))
+            Self(std::env::temp_dir().join(format!("havoc-music-profiles-{}", Uuid::new_v4())))
         }
 
         fn path(&self, profile: &str) -> std::path::PathBuf {

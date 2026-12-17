@@ -1,13 +1,13 @@
 const musicCast: Record<string, string> = {
   "music.cast.title": "Altoparlanti di rete",
-  "music.cast.body": "Mantieni l’altoparlante attivo e sulla stessa rete di Harbor.",
+  "music.cast.body": "Mantieni l’altoparlante attivo e sulla stessa rete di Havoc Cine.",
   "music.cast.discover": "Cerca altoparlanti",
   "music.cast.discovering": "Ricerca degli altoparlanti…",
   "music.cast.empty":
     "Nessun altoparlante compatibile trovato. Controlla la rete e ripeti la ricerca.",
   "music.cast.compatibility":
     "Il supporto per Sonos e Marantz dipende dal modello. HAVOC CINE usa DLNA o Chromecast; AirPlay 2 non è supportato.",
-  "music.cast.airplay": "L’audio AirPlay 2 non è supportato in Harbor.",
+  "music.cast.airplay": "L’audio AirPlay 2 non è supportato in Havoc Cine.",
   "music.cast.unsupportedDevice":
     "Il protocollo di questo dispositivo non è supportato per la musica.",
   "music.cast.invalidDevice": "I dati del dispositivo sono incompleti. Ripeti la ricerca.",

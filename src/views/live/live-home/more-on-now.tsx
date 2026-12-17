@@ -73,7 +73,7 @@ function Pick({
           onError={poster.src ? poster.onError : () => setProgrammeFailed(true)}
           seed={channel.id}
           ratio="portrait"
-          className="harbor-card-ring rounded-lg shadow-[0_2px_8px_-2px_rgba(0,0,0,0.4)]"
+          className="havoc-card-ring rounded-lg shadow-[0_2px_8px_-2px_rgba(0,0,0,0.4)]"
         />
         {!art && logo && (
           <span className="pointer-events-none absolute inset-0 grid place-items-center p-5">

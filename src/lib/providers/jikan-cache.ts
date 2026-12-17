@@ -6,7 +6,7 @@ import { safeFetch } from "@/lib/safe-fetch";
 
 const ARM = "https://relations.yuna.moe/api/ids";
 
-const ARM_KEY = "harbor.armcache";
+const ARM_KEY = "havoc.armcache";
 // 30 days, and it must stay there. A warm armcache is what keeps a full page of
 // per-card relations.yuna.moe lookups off every profile that is not brand new.
 const ARM_TTL_MS = 30 * 24 * 60 * 60 * 1000;
@@ -93,7 +93,7 @@ export const JIKAN_CACHE_TTL = 6 * 60 * 60 * 1000;
 
 type CatalogEntry = { metas: Meta[]; t: number };
 
-const CATALOG_KEY = "harbor.jikancatalog2";
+const CATALOG_KEY = "havoc.jikancatalog2";
 const CATALOG_MAX = 40;
 const PERSIST_DESC_MAX = 500;
 

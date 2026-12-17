@@ -174,7 +174,7 @@ export function SearchOverlay() {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (document.activeElement?.closest("[data-harbor-context-layer]")) return;
+      if (document.activeElement?.closest("[data-havoc-context-layer]")) return;
       if (e.key !== "Escape") return;
       e.preventDefault();
       e.stopPropagation();
@@ -363,8 +363,8 @@ export function SearchOverlay() {
         tabIndex={-1}
         aria-label={t("Close search")}
         onMouseDown={beginDragOrClose}
-        className={`harbor-search-backdrop no-press absolute -inset-6 cursor-default ${
-          closing ? "harbor-search-scrim-out" : "harbor-search-scrim-in"
+        className={`havoc-search-backdrop no-press absolute -inset-6 cursor-default ${
+          closing ? "havoc-search-scrim-out" : "havoc-search-scrim-in"
         }`}
       />
 
@@ -374,7 +374,7 @@ export function SearchOverlay() {
       >
         <div
           className={`modal-panel relative flex max-h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-transparent bg-elevated/70 shadow-[0_24px_80px_-30px_rgba(0,0,0,0.7)] ${
-            closing ? "harbor-search-panel-out" : "harbor-search-panel-in"
+            closing ? "havoc-search-panel-out" : "havoc-search-panel-in"
           }`}
         >
           <div
@@ -488,7 +488,7 @@ export function SearchOverlay() {
                 scrollMemory.current.top = event.currentTarget.scrollTop;
               }
             }}
-            className="harbor-search-body relative isolate min-h-0 overflow-x-hidden overflow-y-auto px-7 py-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="havoc-search-body relative isolate min-h-0 overflow-x-hidden overflow-y-auto px-7 py-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {storeQuery !== null ? (
               <Suspense fallback={<p role="status">{t("common.loading")}</p>}>
@@ -529,13 +529,13 @@ export function SearchOverlay() {
                 {!trimmed && <EmptyState onClose={close} onOpenGuide={() => setGuideOpen(true)} />}
 
                 {magnetInput && (
-                  <div className="harbor-search-section mb-5">
+                  <div className="havoc-search-section mb-5">
                     <MagnetCard raw={trimmed} onClose={commit} />
                   </div>
                 )}
 
                 {urlInput && (
-                  <div className="harbor-search-section mb-5">
+                  <div className="havoc-search-section mb-5">
                     <UrlCard raw={trimmed} onClose={commit} />
                   </div>
                 )}
@@ -543,7 +543,7 @@ export function SearchOverlay() {
                 {trimmed && !directInput && !aiMode && currentResults?.intent && (
                   <button
                     onClick={onIntent}
-                    className="harbor-search-section mb-5 flex h-14 w-full items-center gap-3 rounded-2xl border border-accent/40 bg-accent/10 px-5 text-start transition-colors hover:bg-accent/15"
+                    className="havoc-search-section mb-5 flex h-14 w-full items-center gap-3 rounded-2xl border border-accent/40 bg-accent/10 px-5 text-start transition-colors hover:bg-accent/15"
                   >
                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent/20 text-accent">
                       {currentResults.intent.kind === "year" ? (
@@ -565,7 +565,7 @@ export function SearchOverlay() {
                 )}
 
                 {tmdbUnavailable && !directInput && !aiActive && !aiMode && (
-                  <div className="harbor-search-section mb-5 rounded-2xl border border-edge-soft bg-elevated/60 px-5 py-4 text-[13px] text-ink-muted">
+                  <div className="havoc-search-section mb-5 rounded-2xl border border-edge-soft bg-elevated/60 px-5 py-4 text-[13px] text-ink-muted">
                     {hasResults
                       ? t("TMDB is temporarily unavailable, so these results may be incomplete.")
                       : t("TMDB is temporarily unavailable. Try your search again shortly.")}
@@ -588,7 +588,7 @@ export function SearchOverlay() {
                   !aiActive &&
                   !aiMode &&
                   currentResults && (
-                    <div className="harbor-search-section flex flex-col gap-6 pb-2">
+                    <div className="havoc-search-section flex flex-col gap-6 pb-2">
                       <SearchFilterBar
                         counts={filterCounts}
                         addons={addonPills}
@@ -705,7 +705,7 @@ export function SearchOverlay() {
                   )}
 
                 {noResults && !directInput && !aiActive && !aiMode && (
-                  <div className="harbor-search-section flex flex-col items-center gap-3 py-12 text-center">
+                  <div className="havoc-search-section flex flex-col items-center gap-3 py-12 text-center">
                     <span className="text-[17px] font-semibold text-ink">
                       {t('No matches for "{query}"', { query: trimmed })}
                     </span>
@@ -733,7 +733,7 @@ export function SearchOverlay() {
 
 function LoadingRows() {
   return (
-    <div className="harbor-search-section flex flex-col gap-3">
+    <div className="havoc-search-section flex flex-col gap-3">
       <div className="h-[128px] animate-pulse rounded-2xl bg-raised/50 ring-1 ring-edge-soft/40" />
       {[0, 1, 2, 3].map((i) => (
         <div

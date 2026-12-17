@@ -1,4 +1,4 @@
-// Generated from src-tauri/src/stream_proxy.rs; do not edit. Regenerate: HARBOR_WRITE_BINDINGS=1 cargo test export_bindings
+// Generated from src-tauri/src/stream_proxy.rs; do not edit. Regenerate: HAVOC_WRITE_BINDINGS=1 cargo test export_bindings
 
 export type RegisterArgs = { url: string, audioUrl?: string, headers?: { [key in string]: string }, transcode?: boolean, prebufferBytes?: number, profile?: TranscodeProfile, targetHost?: string, burnSubPath?: string, burnSubStyle?: string, };
 

@@ -133,12 +133,12 @@ function LocaleConfirm({
         role="dialog"
         aria-modal="true"
         dir={rtl ? "rtl" : undefined}
-        className={`${closing ? "animate-dialog-out" : "animate-dialog-in"} flex max-h-[86vh] w-[min(640px,100%)] flex-col overflow-hidden rounded-md bg-surface harbor-float`}
+        className={`${closing ? "animate-dialog-out" : "animate-dialog-in"} flex max-h-[86vh] w-[min(640px,100%)] flex-col overflow-hidden rounded-md bg-surface havoc-float`}
         onMouseDown={(e) => e.stopPropagation()}
       >
         <div className="flex shrink-0 items-start justify-between gap-4 px-6 pt-5">
           <h2 className="min-w-0 text-[19px] font-semibold leading-[26px] tracking-tight text-ink">
-            {t("Switch Harbor to {language}?", { language: label })}
+            {t("Switch Havoc Cine to {language}?", { language: label })}
           </h2>
           <button
             onClick={close}

@@ -1,9 +1,9 @@
 #Requires -Version 5.1
 <#
-  Build, verify and sign a Harbor Shipyard installer locally, for testing a release before tagging.
+  Build, verify and sign a Havoc Cine Installer installer locally, for testing a release before tagging.
 
     pwsh -File scripts/release-beta.ps1                  # build + verify + sign + stage
-    pwsh -File scripts/release-beta.ps1 -SkipApp         # reuse the existing harbor.exe
+    pwsh -File scripts/release-beta.ps1 -SkipApp         # reuse the existing havoc.exe
     pwsh -File scripts/release-beta.ps1 -Channel stable  # stamp the build as stable
 
   Or through pnpm:  pnpm release:beta  /  pnpm release:stable.
@@ -13,7 +13,7 @@
   If the updater key is protected by a password, set TAURI_SIGNING_PRIVATE_KEY_PASSWORD
   first; without it the signer stops and prompts interactively, which hangs a script.
 
-  The Shipyard installer is staged as harbor-shipyard-v<version>-<channel>-windows.exe, the
+  The Installer installer is staged as havoc-cine-installer-v<version>-<channel>-windows.exe, the
   name the release workflow publishes, with its updater signature beside it.
   installer/changelog/<version>-changelog.json must exist with this channel's notes, or the
   script refuses to build the release.
@@ -21,7 +21,7 @@
 param(
   [switch]$SkipApp,
   [string]$Channel = 'beta',
-  [string]$StageRoot = 'D:\harbor-release'
+  [string]$StageRoot = 'D:\havoc-release'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -33,20 +33,20 @@ Set-Location $repo
 # broken" to capstan-stage and it stops when sh cannot fetch the jars. Point it at a path that
 # does not exist so the build takes the documented no-layer path instead.
 if (-not (Test-Path -LiteralPath 'src-tauri/resources/capstan/capstan.jar')) {
-  if (-not $env:HARBOR_CAPSTAN_OPTIONAL) {
-    Write-Host 'No extension runtime staged; building without extension support (HARBOR_CAPSTAN_OPTIONAL=1).' -ForegroundColor Yellow
-    $env:HARBOR_CAPSTAN_OPTIONAL = '1'
+  if (-not $env:HAVOC_CAPSTAN_OPTIONAL) {
+    Write-Host 'No extension runtime staged; building without extension support (HAVOC_CAPSTAN_OPTIONAL=1).' -ForegroundColor Yellow
+    $env:HAVOC_CAPSTAN_OPTIONAL = '1'
   }
-  $noLayer = Join-Path $env:TEMP 'harbor-no-capstan-layer'
+  $noLayer = Join-Path $env:TEMP 'havoc-no-capstan-layer'
   Remove-Item -LiteralPath $noLayer -Recurse -Force -ErrorAction SilentlyContinue
-  $env:HARBOR_CAPSTAN_SRC = $noLayer
+  $env:HAVOC_CAPSTAN_SRC = $noLayer
 }
 
 # No staged game engine means this build ships tab-only games, which the payload script would
 # otherwise refuse. Mirror the capstan fallback.
-if (-not (Test-Path -LiteralPath 'src-tauri/resources/pokemon-engine/Harbor.PokemonEngine.exe') -and -not $env:HARBOR_POKEMON_OPTIONAL) {
-  Write-Host 'No game engine staged; shipping tab-only games (HARBOR_POKEMON_OPTIONAL=1).' -ForegroundColor Yellow
-  $env:HARBOR_POKEMON_OPTIONAL = '1'
+if (-not (Test-Path -LiteralPath 'src-tauri/resources/pokemon-engine/Havoc Cine.PokemonEngine.exe') -and -not $env:HAVOC_POKEMON_OPTIONAL) {
+  Write-Host 'No game engine staged; shipping tab-only games (HAVOC_POKEMON_OPTIONAL=1).' -ForegroundColor Yellow
+  $env:HAVOC_POKEMON_OPTIONAL = '1'
 }
 
 function Step($text) { Write-Host "`n=== $text ===" -ForegroundColor Cyan }
@@ -59,7 +59,7 @@ function Run($file, $arguments) {
 $version = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
 if ($version -notmatch '^\d+\.\d+\.\d+$') { Fail "Bad version in tauri.conf.json: $version" }
 $nameChannel = if ($Channel -eq 'stable') { 'stable' } else { 'beta' }
-Step "Harbor $version -> $Channel"
+Step "Havoc Cine $version -> $Channel"
 
 Step 'Version consistency'
 $checks = @(
@@ -77,7 +77,7 @@ foreach ($check in $checks) {
   if ($found.Groups[1].Value -ne $version) { Fail "$($check.File) is $($found.Groups[1].Value), expected $version" }
   Write-Host "  ok  $($check.File)"
 }
-foreach ($lock in @(@{ File = 'src-tauri/Cargo.lock'; Name = 'harbor' }, @{ File = 'installer/src-tauri/Cargo.lock'; Name = 'harbor-shipyard' })) {
+foreach ($lock in @(@{ File = 'src-tauri/Cargo.lock'; Name = 'havoc' }, @{ File = 'installer/src-tauri/Cargo.lock'; Name = 'havoc-cine-installer' })) {
   $raw = Get-Content $lock.File -Raw
   $found = [regex]::Match($raw, "(?ms)name\s*=\s*""$($lock.Name)""\s*\r?\nversion\s*=\s*""([^""]+)""")
   if (-not $found.Success) { Fail "No $($lock.Name) entry in $($lock.File)" }
@@ -100,9 +100,9 @@ Write-Host "  ok  $changelogFile"
 
 if (-not $SkipApp) {
   Step 'App build'
-  # The frontend reads HARBOR_CHANNEL at build time; only "stable" clears the Beta label the
+  # The frontend reads HAVOC_CHANNEL at build time; only "stable" clears the Beta label the
   # app shows in About. Tie the stamp to the channel this release is cut for.
-  $env:HARBOR_CHANNEL = $Channel
+  $env:HAVOC_CHANNEL = $Channel
   Write-Host "  channel stamp: $Channel"
   . (Join-Path $PSScriptRoot 'whisper-build-env.ps1')
   Run 'pnpm' @('tauri', 'build', '--no-bundle', '--features', 'asr-whisper')
@@ -112,7 +112,7 @@ if (-not $SkipApp) {
 
 Step 'Uninstaller'
 Run 'cargo' @('build', '--manifest-path', 'installer/src-tauri/Cargo.toml', '--release',
-  '--no-default-features', '--features', 'tauri/custom-protocol', '--bin', 'harbor-uninstall', '--locked')
+  '--no-default-features', '--features', 'tauri/custom-protocol', '--bin', 'havoc-cine-uninstall', '--locked')
 
 Step 'Moonshine runtime'
 Run 'powershell' @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'scripts/build-moonshine-worker.ps1')
@@ -123,19 +123,19 @@ Run 'node' @('scripts/verify-managed-payload.mjs')
 
 Step 'Managed installer'
 Run 'cargo' @('build', '--manifest-path', 'installer/src-tauri/Cargo.toml', '--release',
-  '--features', 'tauri/custom-protocol', '--bin', 'harbor-shipyard', '--locked')
+  '--features', 'tauri/custom-protocol', '--bin', 'havoc-cine-installer', '--locked')
 Run 'node' @('scripts/verify-managed-payload.mjs', '--embedded')
 
 Step 'Name the build'
-$namedShipyard = "installer/src-tauri/target/release/harbor-shipyard-v${version}-${nameChannel}-windows.exe"
-Copy-Item -LiteralPath 'installer/src-tauri/target/release/harbor-shipyard.exe' -Destination $namedShipyard -Force
-Write-Host "  $namedShipyard"
+$namedInstaller = "installer/src-tauri/target/release/havoc-cine-installer-v${version}-${nameChannel}-windows.exe"
+Copy-Item -LiteralPath 'installer/src-tauri/target/release/havoc-cine-installer.exe' -Destination $namedInstaller -Force
+Write-Host "  $namedInstaller"
 
 Step 'Executable versions'
 $exes = @(
-  'src-tauri/target/release/harbor.exe',
-  'installer/src-tauri/target/release/harbor-uninstall.exe',
-  'installer/src-tauri/target/release/harbor-shipyard.exe'
+  'src-tauri/target/release/havoc.exe',
+  'installer/src-tauri/target/release/havoc-cine-uninstall.exe',
+  'installer/src-tauri/target/release/havoc-cine-installer.exe'
 )
 foreach ($exe in $exes) {
   if (-not (Test-Path -LiteralPath $exe)) { Fail "Missing $exe" }
@@ -147,10 +147,10 @@ foreach ($exe in $exes) {
 Step 'Stage artifacts'
 $stage = Join-Path $StageRoot $version
 New-Item -ItemType Directory -Force -Path $stage | Out-Null
-$shipyard = 'installer/src-tauri/target/release/harbor-shipyard.exe'
-if (-not (Test-Path -LiteralPath $shipyard)) { Fail "Missing $shipyard" }
+$installer = 'installer/src-tauri/target/release/havoc-cine-installer.exe'
+if (-not (Test-Path -LiteralPath $installer)) { Fail "Missing $installer" }
 $staged = @{
-  "harbor-shipyard-v${version}-${nameChannel}-windows.exe" = $namedShipyard
+  "havoc-cine-installer-v${version}-${nameChannel}-windows.exe" = $namedInstaller
 }
 foreach ($name in $staged.Keys) {
   Copy-Item -LiteralPath $staged[$name] -Destination (Join-Path $stage $name) -Force
@@ -158,7 +158,7 @@ foreach ($name in $staged.Keys) {
 }
 
 Step 'Sign (each exe gets its own signature)'
-$keyPath = Join-Path $env:USERPROFILE '.tauri\harbor-updater.key'
+$keyPath = Join-Path $env:USERPROFILE '.tauri\havoc-updater.key'
 if (-not (Test-Path -LiteralPath $keyPath)) { Fail "No updater signing key at $keyPath" }
 $env:TAURI_SIGNING_PRIVATE_KEY = (Get-Content -LiteralPath $keyPath -Raw).Trim()
 # PowerShell 5.1 drops empty arguments and removes empty environment variables, so a

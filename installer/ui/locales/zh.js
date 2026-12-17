@@ -3,8 +3,8 @@ export const ZH = {
   "Choose your language": "选择您的语言",
   "Terms of service": "服务条款",
   "What gets installed": "安装了什么",
-  "Installing Harbor": "安装Harbor",
-  "Harbor is ready": "港口已准备就绪",
+  "Installing Havoc Cine": "安装Havoc Cine",
+  "Havoc Cine is ready": "港口已准备就绪",
   Back: "返回",
   Continue: "继续",
   Install: "安装",
@@ -13,12 +13,12 @@ export const ZH = {
   Downgrade: "降级",
   Cancel: "取消",
   Close: "关闭",
-  "Launch Harbor": "发射港",
+  "Launch Havoc Cine": "发射港",
   "MIT License": "麻省理工学院许可证",
   "Free and open source": "免费和开源",
-  "Harbor contributors": "港口贡献者",
-  "The licence file ships alongside Harbor in the install folder.":
-    "许可证文件与 Harbor 一起发布在安装文件夹中。",
+  "Havoc Cine contributors": "港口贡献者",
+  "The licence file ships alongside Havoc Cine in the install folder.":
+    "许可证文件与 Havoc Cine 一起发布在安装文件夹中。",
   Download: "下载",
   "Saved to Downloads": "保存到下载",
   "{size} on disk": "磁盘上的 {size}",
@@ -29,7 +29,7 @@ export const ZH = {
   Repair: "修复",
   "Only broken files are replaced": "仅替换损坏的文件",
   "Your data is left alone": "您的数据将被保留",
-  "Repairing Harbor": "修复港口",
+  "Repairing Havoc Cine": "修复港口",
   "Install failed: {error}": "安装失败：{error}",
   "Repair failed: {error}": "修复失败：{error}",
   Preparing: "准备中",
@@ -42,20 +42,20 @@ export const ZH = {
   "Checking shortcuts": "检查快捷方式",
   "Checking the uninstall entry": "检查卸载条目",
   Finished: "完成",
-  "Harbor is repaired": "港口修好了",
+  "Havoc Cine is repaired": "港口修好了",
   "Checked {total} files and restored {count}.": "检查了 {total} 文件并恢复了 {count}。",
   "Checked {total} files. Nothing needed repair.": "检查了 {total} 文件。没有什么需要修理的。",
   "The Start Menu shortcut was put back.": "开始菜单快捷方式已恢复。",
   "The uninstall entry was rewritten.": "卸载条目被重写。",
   "Your library and settings were not touched.": "您的库和设置没有受到影响。",
-  "Uninstall Harbor": "卸载Harbor",
-  "Harbor has been removed": "港口已被移除",
-  "Uninstalling Harbor": "卸载Harbor",
-  "This removes the Harbor app from this computer. Nothing else is touched.":
-    "这将从该计算机中删除 Harbor 应用程序。其他什么都没碰。",
+  "Uninstall Havoc Cine": "卸载Havoc Cine",
+  "Havoc Cine has been removed": "港口已被移除",
+  "Uninstalling Havoc Cine": "卸载Havoc Cine",
+  "This removes the Havoc Cine app from this computer. Nothing else is touched.":
+    "这将从该计算机中删除 Havoc Cine 应用程序。其他什么都没碰。",
   "What gets removed": "什么被删除",
   "What stays": "留下什么",
-  "Harbor {version} and its player files": "Harbor {version} 及其播放器文件",
+  "Havoc Cine {version} and its player files": "Havoc Cine {version} 及其播放器文件",
   "{size} in {path}": "{path} 中的 {size}",
   "Start Menu and desktop shortcuts": "开始菜单和桌面快捷方式",
   "Your library, watch history and continue watching": "您的图书馆、观看历史并继续观看",
@@ -63,17 +63,17 @@ export const ZH = {
   "Downloaded manga and subtitle caches": "下载的漫画和字幕缓存",
   "Remove my data too": "也删除我的数据",
   "Remove my data too ({size})": "也删除我的数据 ({size})",
-  "If Harbor was not for you": "如果Harbor不适合你",
-  "Keep Harbor": "守住港口",
+  "If Havoc Cine was not for you": "如果Havoc Cine不适合你",
+  "Keep Havoc Cine": "守住港口",
   Uninstall: "卸载",
   "This takes a moment.": "这需要一些时间。",
   "Your data was removed as well.": "您的数据也已被删除。",
   "Thanks for giving it a run.": "感谢您尝试一下。",
   "Your library and settings are still on this computer, so reinstalling picks up exactly where you left off.":
     "您的库和设置仍在这台计算机上，因此重新安装会从您上次中断的位置继续进行。",
-  "Download Harbor again": "再次下载Harbor",
-  "Harbor could not be removed": "港口无法移除",
-  "Close Harbor if it is running, then try again.": "如果 Harbor 正在运行，请将其关闭，然后重试。",
+  "Download Havoc Cine again": "再次下载Havoc Cine",
+  "Havoc Cine could not be removed": "港口无法移除",
+  "Close Havoc Cine if it is running, then try again.": "如果 Havoc Cine 正在运行，请将其关闭，然后重试。",
   "The original. Addons, catalogs, its own player.": "原来的。插件、目录、自己的播放器。",
   "Stremio with community themes and plugins.": "Stremio 具有社区主题和插件。",
   "A lighter client, strong on mobile.": "更轻量的客户端，在移动设备上强大。",
@@ -83,14 +83,14 @@ export const ZH = {
   Maximize: "最大化",
   "Close installer": "关闭安装程序",
   "Change the install location": "更改安装位置",
-  "Choose where Harbor is installed": "选择Harbor的安装位置",
-  "Harbor is a media client that runs on your own computer. This installer sets it up for your account only, and needs no administrator rights.":
-    "Harbor 是一个在您自己的计算机上运行的媒体客户端。此安装程序仅为您的帐户进行设置，不需要管理员权限。",
+  "Choose where Havoc Cine is installed": "选择Havoc Cine的安装位置",
+  "Havoc Cine is a media client that runs on your own computer. This installer sets it up for your account only, and needs no administrator rights.":
+    "Havoc Cine 是一个在您自己的计算机上运行的媒体客户端。此安装程序仅为您的帐户进行设置，不需要管理员权限。",
   "What happens next": "接下来会发生什么",
-  "Pick the language Harbor opens in": "选择 Harbor 打开的语言",
+  "Pick the language Havoc Cine opens in": "选择 Havoc Cine 打开的语言",
   "Read the terms and accept them": "阅读条款并接受",
   "Review every component before it lands": "在落地之前检查每个组件",
-  "Install, then launch Harbor": "安装，然后启动 Harbor",
+  "Install, then launch Havoc Cine": "安装，然后启动 Havoc Cine",
   Website: "网站",
   Source: "来源",
   Bugs: "虫子",
@@ -103,49 +103,49 @@ export const ZH = {
   "No {channel} releases listed yet.": "尚未列出 {channel} 版本。",
   beta: "贝塔",
   stable: "稳定",
-  "Harbor will open in {name}.": "港口将在 {name} 开放。",
-  "Last updated 12 August 2026. These terms cover the Harbor application and the installer you are running now. They are short on purpose. Read them before you continue.":
-    "最后更新于 2026 年 8 月 12 日。这些条款涵盖 Harbor 应用程序和您现在运行的安装程序。他们是故意缺货的。在继续之前请先阅读它们。",
-  "Harbor is a media client": "Harbor是媒体客户端",
-  "Harbor is a media client that runs on your own computer. It plays video, remembers what you have watched, and organizes the libraries you point it at.":
-    "Harbor 是一个在您自己的计算机上运行的媒体客户端。它播放视频，记住您观看过的内容，并组织您指向的库。",
-  "Harbor is not a streaming service, not a subscription, and not a catalog. Freshly installed and left alone, it has nothing to play.":
-    "Harbor 不是流媒体服务，不是订阅，也不是目录。刚安装好就不管了，没什么可玩的。",
+  "Havoc Cine will open in {name}.": "港口将在 {name} 开放。",
+  "Last updated 12 August 2026. These terms cover the Havoc Cine application and the installer you are running now. They are short on purpose. Read them before you continue.":
+    "最后更新于 2026 年 8 月 12 日。这些条款涵盖 Havoc Cine 应用程序和您现在运行的安装程序。他们是故意缺货的。在继续之前请先阅读它们。",
+  "Havoc Cine is a media client": "Havoc Cine是媒体客户端",
+  "Havoc Cine is a media client that runs on your own computer. It plays video, remembers what you have watched, and organizes the libraries you point it at.":
+    "Havoc Cine 是一个在您自己的计算机上运行的媒体客户端。它播放视频，记住您观看过的内容，并组织您指向的库。",
+  "Havoc Cine is not a streaming service, not a subscription, and not a catalog. Freshly installed and left alone, it has nothing to play.":
+    "Havoc Cine 不是流媒体服务，不是订阅，也不是目录。刚安装好就不管了，没什么可玩的。",
   "You supply the sources": "您提供来源",
-  "Every catalog, stream, subtitle and piece of artwork that Harbor shows you arrives from an addon. You choose which addons to install and you supply the address of each one. Harbor ships with none of its own.":
-    "Harbor 向您展示的每个目录、流、字幕和艺术品都来自插件。您选择要安装的插件并提供每个插件的地址。港口没有自己的船只。",
-  "Harbor does not curate, rank, endorse or verify addons, and it has no relationship with the people who write them. An addon you install can answer any request Harbor makes on your behalf, so install only the ones you trust.":
-    "Harbor 不策划、排名、认可或验证插件，并且与编写插件的人没有任何关系。您安装的插件可以回答 Harbor 代表您提出的任何请求，因此仅安装您信任的插件。",
+  "Every catalog, stream, subtitle and piece of artwork that Havoc Cine shows you arrives from an addon. You choose which addons to install and you supply the address of each one. Havoc Cine ships with none of its own.":
+    "Havoc Cine 向您展示的每个目录、流、字幕和艺术品都来自插件。您选择要安装的插件并提供每个插件的地址。港口没有自己的船只。",
+  "Havoc Cine does not curate, rank, endorse or verify addons, and it has no relationship with the people who write them. An addon you install can answer any request Havoc Cine makes on your behalf, so install only the ones you trust.":
+    "Havoc Cine 不策划、排名、认可或验证插件，并且与编写插件的人没有任何关系。您安装的插件可以回答 Havoc Cine 代表您提出的任何请求，因此仅安装您信任的插件。",
   "No content is hosted or provided": "没有托管或提供任何内容",
-  "Harbor hosts no media, stores no media and indexes no media. Harbor operates no source, no tracker, no index and no debrid service. Nothing you watch is served by us.":
-    "Harbor 不托管任何媒体，不存储任何媒体，也不索引任何媒体。 Harbor 不运营任何来源、跟踪器、索引和清除服务。我们不为您观看的任何内容提供服务。",
+  "Havoc Cine hosts no media, stores no media and indexes no media. Havoc Cine operates no source, no tracker, no index and no debrid service. Nothing you watch is served by us.":
+    "Havoc Cine 不托管任何媒体，不存储任何媒体，也不索引任何媒体。 Havoc Cine 不运营任何来源、跟踪器、索引和清除服务。我们不为您观看的任何内容提供服务。",
   "When you press play, the request goes to a service you chose and configured, and the response comes back from that service. What it makes available, and whether you are entitled to reach it, is a matter between you and them.":
     "当您按下播放按钮时，请求将发送至您选择和配置的服务，然后从该服务返回响应。它提供什么，以及您是否有权获得它，是您和他们之间的问题。",
   "Your responsibility": "你的责任",
-  "You are responsible for the addons you install, the accounts you connect, and the material you reach through them. You agree to use Harbor only in ways that are lawful where you live, and to respect the rights of the people who made the work you are watching. If you cannot tell whether a source is legitimate, do not use it.":
-    "您对安装的插件、连接的帐户以及通过它们访问的材料负责。您同意仅以您居住地合法的方式使用 Harbor，并尊重制作您正在观看的作品的人的权利。如果您无法判断来源是否合法，请不要使用它。",
+  "You are responsible for the addons you install, the accounts you connect, and the material you reach through them. You agree to use Havoc Cine only in ways that are lawful where you live, and to respect the rights of the people who made the work you are watching. If you cannot tell whether a source is legitimate, do not use it.":
+    "您对安装的插件、连接的帐户以及通过它们访问的材料负责。您同意仅以您居住地合法的方式使用 Havoc Cine，并尊重制作您正在观看的作品的人的权利。如果您无法判断来源是否合法，请不要使用它。",
   "Your data": "您的数据",
-  "Your settings, your library and your playback history stay on this computer. If you create a Harbor account and turn on sync, the data you choose to sync is also held on Harbor servers so that your devices can share it. Credentials for the services you connect are kept on your machine and are never sent to us.":
-    "您的设置、资料库和播放历史记录都保留在这台计算机上。如果您创建 Harbor 帐户并打开同步，您选择同步的数据也会保存在 Harbor 服务器上，以便您的设备可以共享它。您连接的服务的凭据保存在您的计算机上，并且永远不会发送给我们。",
+  "Your settings, your library and your playback history stay on this computer. If you create a Havoc Cine account and turn on sync, the data you choose to sync is also held on Havoc Cine servers so that your devices can share it. Credentials for the services you connect are kept on your machine and are never sent to us.":
+    "您的设置、资料库和播放历史记录都保留在这台计算机上。如果您创建 Havoc Cine 帐户并打开同步，您选择同步的数据也会保存在 Havoc Cine 服务器上，以便您的设备可以共享它。您连接的服务的凭据保存在您的计算机上，并且永远不会发送给我们。",
   Updates: "更新",
-  "Harbor checks for updates and can install them for you. A later release may carry revised terms, and the current text always travels with the application. If you keep using Harbor after an update, you accept the terms that came with it.":
-    "Harbor 检查更新并可以为您安装它们。后续版本可能会包含修订后的条款，并且当前文本始终随应用程序一起发布。如果您在更新后继续使用 Harbor，则表示您接受更新附带的条款。",
+  "Havoc Cine checks for updates and can install them for you. A later release may carry revised terms, and the current text always travels with the application. If you keep using Havoc Cine after an update, you accept the terms that came with it.":
+    "Havoc Cine 检查更新并可以为您安装它们。后续版本可能会包含修订后的条款，并且当前文本始终随应用程序一起发布。如果您在更新后继续使用 Havoc Cine，则表示您接受更新附带的条款。",
   "No warranty": "无保修",
-  "Harbor is provided as is and as available, without warranty of any kind, whether express or implied, including the implied warranties of merchantability, fitness for a particular purpose, and noninfringement. We do not warrant that playback will be uninterrupted, that any addon will keep working, or that the software is free of defects.":
-    "Harbor 按原样和可用状态提供，不提供任何形式的明示或默示保证，包括适销性、特定用途适用性和不侵权的默示保证。我们不保证播放不会中断、任何插件将继续工作或软件没有缺陷。",
+  "Havoc Cine is provided as is and as available, without warranty of any kind, whether express or implied, including the implied warranties of merchantability, fitness for a particular purpose, and noninfringement. We do not warrant that playback will be uninterrupted, that any addon will keep working, or that the software is free of defects.":
+    "Havoc Cine 按原样和可用状态提供，不提供任何形式的明示或默示保证，包括适销性、特定用途适用性和不侵权的默示保证。我们不保证播放不会中断、任何插件将继续工作或软件没有缺陷。",
   "Limitation of liability": "责任限制",
-  "To the fullest extent permitted by law, the Harbor authors and contributors are not liable for any claim, damage, loss of data, lost profit, or other liability arising out of the software or the use of it, whether in an action of contract, tort or otherwise. Where a limitation of this kind is not permitted, our liability is limited to the smallest amount the law allows.":
-    "在法律允许的最大范围内，Harbor 作者和贡献者不对因软件或使用软件而引起的任何索赔、损害、数据丢失、利润损失或其他责任负责，无论是合同诉讼、侵权诉讼还是其他诉讼。如果不允许此类限制，我们的责任仅限于法律允许的最小金额。",
+  "To the fullest extent permitted by law, the Havoc Cine authors and contributors are not liable for any claim, damage, loss of data, lost profit, or other liability arising out of the software or the use of it, whether in an action of contract, tort or otherwise. Where a limitation of this kind is not permitted, our liability is limited to the smallest amount the law allows.":
+    "在法律允许的最大范围内，Havoc Cine 作者和贡献者不对因软件或使用软件而引起的任何索赔、损害、数据丢失、利润损失或其他责任负责，无论是合同诉讼、侵权诉讼还是其他诉讼。如果不允许此类限制，我们的责任仅限于法律允许的最小金额。",
   License: "许可证",
-  "Harbor is open source. The license file that ships with the application governs the source code itself, and nothing written here reduces the rights that license grants you.":
+  "Havoc Cine is open source. The license file that ships with the application governs the source code itself, and nothing written here reduces the rights that license grants you.":
     "港口是开源的。应用程序附带的许可证文件管理源代码本身，此处编写的任何内容都不会减少许可证授予您的权利。",
   "Accepting these terms": "接受这些条款",
   "Ticking the box below records that you have read these terms and that you accept them. If you do not accept them, close this installer and nothing will be written to your computer.":
     "勾选下面的框即表示您已阅读这些条款并接受它们。如果您不接受它们，请关闭此安装程序，并且不会向您的计算机写入任何内容。",
-  "I accept the Harbor Terms of Service": "我接受 Harbor 服务条款",
+  "I accept the Havoc Cine Terms of Service": "我接受 Havoc Cine 服务条款",
   "Continue to choose what gets installed.": "继续选择要安装的内容。",
   "Accept the terms to continue.": "接受条款以继续。",
-  Harbor: "港口",
+  Havoc Cine: "港口",
   "Player, library, torrent engine": "播放器、库、Torrent 引擎",
   "mpv playback engine": "mpv播放引擎",
   "Hardware decoding, HDR, subtitles": "硬件解码、HDR、字幕",
@@ -166,7 +166,7 @@ export const ZH = {
   "Free space unknown": "可用空间未知",
   "Your own sources": "您自己的来源",
   "Bring the addons you already trust": "带上您已经信任的插件",
-  "Harbor never decides where your streams come from.": "Harbor 永远不会决定你的流来自哪里。",
+  "Havoc Cine never decides where your streams come from.": "Havoc Cine 永远不会决定你的流来自哪里。",
   Playback: "回放",
   "Real mpv, not a browser video tag": "真正的 mpv，不是浏览器视频标签",
   "Hardware decoding, HDR, and subtitles that hold their timing.":
@@ -191,24 +191,24 @@ export const ZH = {
   "Copying application files": "复制应用程序文件",
   "Registering file associations": "注册文件关联",
   "Writing configuration": "写入配置",
-  "Harbor is installed": "港口已安装",
-  "Launch Harbor now": "立即启动港口",
+  "Havoc Cine is installed": "港口已安装",
+  "Launch Havoc Cine now": "立即启动港口",
   "Create a desktop shortcut": "创建桌面快捷方式",
-  "Harbor will open when this window closes.": "当此窗口关闭时，港口将打开。",
-  "Harbor will not open now.": "港口现在不会开放。",
+  "Havoc Cine will open when this window closes.": "当此窗口关闭时，港口将打开。",
+  "Havoc Cine will not open now.": "港口现在不会开放。",
   "Version {version}, {size}": "版本 {version}、{size}",
   "Installed to {path}": "安装到 {path}",
 };
 
 Object.assign(ZH, {
   "Clean install": "全新安装",
-  "Permanently removes Harbor settings, accounts, library, add-ons and cached data before reinstalling. Starts fresh with first-run setup.":
-    "在重新安装之前永久删除 Harbor 设置、帐户、库、附加组件和缓存数据。从首次运行设置开始。",
-  "Erase old Harbor data?": "删除旧的 Harbor 数据？",
-  "Clean install permanently deletes your local Harbor settings, sign-ins, library, add-ons, cached data and saves stored in Harbor's data folders. This cannot be undone. Harbor will start with first-run setup after installation.":
-    "全新安装会永久删除您的本地 Harbor 设置、登录、库、附加组件、缓存数据以及存储在 Harbor 数据文件夹中的保存内容。此操作无法撤消。 Harbor 将在安装后启动首次运行设置。",
+  "Permanently removes Havoc Cine settings, accounts, library, add-ons and cached data before reinstalling. Starts fresh with first-run setup.":
+    "在重新安装之前永久删除 Havoc Cine 设置、帐户、库、附加组件和缓存数据。从首次运行设置开始。",
+  "Erase old Havoc Cine data?": "删除旧的 Havoc Cine 数据？",
+  "Clean install permanently deletes your local Havoc Cine settings, sign-ins, library, add-ons, cached data and saves stored in Havoc Cine's data folders. This cannot be undone. Havoc Cine will start with first-run setup after installation.":
+    "全新安装会永久删除您的本地 Havoc Cine 设置、登录、库、附加组件、缓存数据以及存储在 Havoc Cine 数据文件夹中的保存内容。此操作无法撤消。 Havoc Cine 将在安装后启动首次运行设置。",
   "Confirm clean install": "确认全新安装",
-  "All local Harbor data will be permanently removed": "所有本地港口数据将被永久删除",
+  "All local Havoc Cine data will be permanently removed": "所有本地港口数据将被永久删除",
   "Not in this build": "不在这个版本中",
   "Plugins tab only; the extension runtime is not part of this build":
     "仅插件选项卡；扩展运行时不是此构建的一部分",

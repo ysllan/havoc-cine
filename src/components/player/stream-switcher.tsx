@@ -130,8 +130,8 @@ export function StreamSwitcher({
       try {
         const raw =
           typeof localStorage !== "undefined"
-            ? localStorage.getItem("harbor.settings") ||
-              localStorage.getItem("harbor.settings.shared")
+            ? localStorage.getItem("havoc.settings") ||
+              localStorage.getItem("havoc.settings.shared")
             : null;
         if (raw) {
           const parsed = JSON.parse(raw);
@@ -395,7 +395,7 @@ export function StreamSwitcher({
 
   return (
     <div
-      data-harbor-stream-switcher
+      data-havoc-stream-switcher
       className="pointer-events-auto absolute inset-0 z-[60] flex items-center justify-center bg-black/72 backdrop-blur-md animate-in fade-in duration-200"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();

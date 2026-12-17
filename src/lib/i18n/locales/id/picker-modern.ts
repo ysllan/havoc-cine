@@ -1,4 +1,4 @@
-// The Harbor Modern picker look.
+// The Havoc Cine Modern picker look.
 const pickerModern: Record<string, string> = {
   "Single episode": "Satu episode",
   Batch: "Batch",
@@ -13,13 +13,13 @@ const pickerModern: Record<string, string> = {
   "No source matches these filters.": "Tidak ada sumber yang cocok dengan filter ini.",
   "None of the {n} sources match these filters.":
     "Tidak ada dari {n} sumber yang cocok dengan filter ini.",
-  "Harbor's pick is {name} in {resolution}, {size}.":
+  "Havoc Cine's pick is {name} in {resolution}, {size}.":
     "Pilihan HAVOC CINE adalah {name} dalam {resolution}, {size}.",
-  "With these filters, Harbor's pick is {name} in {resolution}, {size}.":
+  "With these filters, Havoc Cine's pick is {name} in {resolution}, {size}.":
     "Dengan filter ini, pilihan HAVOC CINE adalah {name} dalam {resolution}, {size}.",
-  "Harbor's pick comes from {addon}, in {resolution}, {size}.":
+  "Havoc Cine's pick comes from {addon}, in {resolution}, {size}.":
     "Pilihan HAVOC CINE berasal dari {addon}, dalam {resolution}, {size}.",
-  "With these filters, Harbor's pick comes from {addon}, in {resolution}, {size}.":
+  "With these filters, Havoc Cine's pick comes from {addon}, in {resolution}, {size}.":
     "Dengan filter ini, pilihan HAVOC CINE berasal dari {addon}, dalam {resolution}, {size}.",
   "unknown quality": "kualitas tidak diketahui",
   "size unknown": "ukuran tidak diketahui",
@@ -37,7 +37,7 @@ const pickerModern: Record<string, string> = {
   "A batch.": "Sebuah batch.",
   "With {first} and {second}.": "Dengan {first} dan {second}.",
   "With {format}.": "Dengan {format}.",
-  "In Harbor ranking order.": "Dalam urutan peringkat Harbor.",
+  "In Havoc Cine ranking order.": "Dalam urutan peringkat Havoc Cine.",
   "In addon order.": "Dalam urutan addon.",
   "In Watch Together order, the host's source first.":
     "Dalam urutan Nonton Bersama, sumber host lebih dulu.",
@@ -50,19 +50,19 @@ const pickerModern: Record<string, string> = {
   "Sorted by seeders, fewest first.": "Diurutkan berdasarkan seeder, tersedikit lebih dulu.",
   "Sorted by size, largest first.": "Diurutkan berdasarkan ukuran, terbesar lebih dulu.",
   "Sorted by size, smallest first.": "Diurutkan berdasarkan ukuran, terkecil lebih dulu.",
-  "Back to Harbor ranking": "Kembali ke peringkat HAVOC CINE",
+  "Back to Havoc Cine ranking": "Kembali ke peringkat HAVOC CINE",
   "Back to addon order": "Kembali ke urutan addon",
   "Back to Watch Together order": "Kembali ke urutan Nonton Bersama",
   "The list has changed.": "Daftar telah berubah.",
   Seeders: "Seeder",
-  "Harbor's pick": "Pilihan HAVOC CINE",
-  "Harbor Modern": "HAVOC CINE Modern",
-  "Harbor Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
+  "Havoc Cine's pick": "Pilihan HAVOC CINE",
+  "Havoc Cine Modern": "HAVOC CINE Modern",
+  "Havoc Cine Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
     "HAVOC CINE Modern menempatkan gambar dan filter di samping serta semua sumber dalam satu daftar yang Anda urutkan lewat judul kolomnya.",
-  "In Harbor Modern it shows file names in full, and the addon's whole description where there is no file name.":
+  "In Havoc Cine Modern it shows file names in full, and the addon's whole description where there is no file name.":
     "Di HAVOC CINE Modern, nama file ditampilkan lengkap, dan bila tidak ada nama file, seluruh deskripsi addon ditampilkan.",
   "Artwork behind the picker": "Gambar di belakang pemilih",
-  "Fades the title's artwork in behind the whole picker. Harbor Modern only.":
+  "Fades the title's artwork in behind the whole picker. Havoc Cine Modern only.":
     "Memunculkan gambar judul secara halus di belakang seluruh pemilih. Hanya HAVOC CINE Modern.",
 };
 

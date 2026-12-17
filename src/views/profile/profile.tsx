@@ -150,8 +150,8 @@ export function ProfileView({
         }
       }
     };
-    window.addEventListener("harbor:account-provider-changed", onProviderChange);
-    return () => window.removeEventListener("harbor:account-provider-changed", onProviderChange);
+    window.addEventListener("havoc:account-provider-changed", onProviderChange);
+    return () => window.removeEventListener("havoc:account-provider-changed", onProviderChange);
   }, [goBack, isNuvio]);
 
   const libWatched = useLibraryWatchedCount(authKey, isOwner);
@@ -238,7 +238,7 @@ export function ProfileView({
       ? isNuvio
         ? resolveNuvioAvatar(primaryNuvioProfile) || undefined
         : activeProfile?.avatar ||
-          settings.harborAvatar ||
+          settings.havocAvatar ||
           user?.avatar ||
           currentAuthor()?.avatar ||
           undefined
@@ -447,7 +447,7 @@ export function ProfileView({
     <ProfileThemeProvider theme={c.theme}>
       <div
         ref={scrollRef}
-        data-harbor-no-context-menu
+        data-havoc-no-context-menu
         data-profile-ui={theme.ui || undefined}
         className="h-full overflow-y-auto"
         style={{

@@ -19,7 +19,7 @@ import {
 import { useState } from "react";
 import cloudflareLogo from "@/assets/cloudflare.webp";
 import { deleteRelay } from "@/lib/together/cf-deploy";
-import { HARBOR_PUBLIC_RELAY, isPublicRelay } from "@/lib/together/relay-version";
+import { HAVOC_PUBLIC_RELAY, isPublicRelay } from "@/lib/together/relay-version";
 import { useSettings } from "@/lib/settings";
 import { useT } from "@/lib/i18n";
 import { downloadText } from "@/lib/download-text";
@@ -85,7 +85,7 @@ function BroadcastGlyph({ status }: { status: RelayStatus }) {
       {[0, 1].map((i) => (
         <span
           key={i}
-          className={`absolute start-1/2 top-1/2 block rounded-full border border-current ${quiet ? "" : "harbor-broadcast"}`}
+          className={`absolute start-1/2 top-1/2 block rounded-full border border-current ${quiet ? "" : "havoc-broadcast"}`}
           style={{
             width: 11 + i * 7,
             height: 11 + i * 7,
@@ -101,7 +101,7 @@ function BroadcastGlyph({ status }: { status: RelayStatus }) {
 }
 
 function PublicRelayMark() {
-  const { passive } = useRelayHealth(HARBOR_PUBLIC_RELAY);
+  const { passive } = useRelayHealth(HAVOC_PUBLIC_RELAY);
   const status: RelayStatus = !passive ? "checking" : passive.reachable ? "live" : "down";
   return <RelayStatusMark kind="public" status={status} passive={passive} />;
 }
@@ -204,11 +204,11 @@ function RelayUrlModal({
       actions={<ModalButton onClick={onCommit}>{t("Save")}</ModalButton>}
     >
       <div className="flex flex-col gap-2.5">
-        <label className={FIELD_LABEL} htmlFor="harbor-relay-url">
+        <label className={FIELD_LABEL} htmlFor="havoc-relay-url">
           {t("Enter an existing relay URL:")}
         </label>
         <input
-          id="harbor-relay-url"
+          id="havoc-relay-url"
           type="text"
           value={value}
           onChange={(e) => onValueChange(e.target.value)}
@@ -279,7 +279,7 @@ export function TogetherRelayPanel({
 
   const exportBackup = async () => {
     const payload = {
-      harbor: "relay-credentials",
+      havoc: "relay-credentials",
       version: 1,
       exportedAt: new Date().toISOString(),
       relayUrl: settings.togetherRelayUrl,
@@ -288,16 +288,16 @@ export function TogetherRelayPanel({
         apiToken: settings.togetherCfToken,
       },
       notes: [
-        "Keep this file safe and offline. Cloudflare shows API tokens only once at creation. Without this token, Harbor cannot stop, redeploy, or update this relay through its UI.",
-        "To restore: open Settings -> Harbor Relay, paste the relayUrl, and re-enter the API token if you plan to manage from Harbor.",
+        "Keep this file safe and offline. Cloudflare shows API tokens only once at creation. Without this token, Havoc Cine cannot stop, redeploy, or update this relay through its UI.",
+        "To restore: open Settings -> Havoc Cine Relay, paste the relayUrl, and re-enter the API token if you plan to manage from Havoc Cine.",
         "You can always delete the underlying Worker manually at dash.cloudflare.com -> Workers & Pages, even without this file.",
       ],
     };
     await downloadText(
-      `harbor-relay-backup-${new Date().toISOString().slice(0, 10)}.json`,
+      `havoc-relay-backup-${new Date().toISOString().slice(0, 10)}.json`,
       JSON.stringify(payload, null, 2),
       ["json"],
-      "Harbor relay backup",
+      "Havoc Cine relay backup",
     );
   };
 
@@ -342,7 +342,7 @@ export function TogetherRelayPanel({
               icon={<Power size={18} strokeWidth={1.9} />}
               label={t("Deploy a relay")}
               desc={t(
-                "Harbor creates a Cloudflare Worker on your own free account and saves the URL.",
+                "Havoc Cine creates a Cloudflare Worker on your own free account and saves the URL.",
               )}
               tip={t(
                 "Runs on Cloudflare's free Workers tier. Takes about two minutes, and you can stop it from here later.",
@@ -366,16 +366,16 @@ export function TogetherRelayPanel({
           <SettingRow
             wide
             icon={<PublicRelayMark />}
-            label={t("Harbor's public relay")}
+            label={t("Havoc Cine's public relay")}
             desc={t("A relay we run. Nothing to set up, and it stays current on its own.")}
-            tip={t("Hit your daily quota? Use Harbor's public relay, or host your own.")}
+            tip={t("Hit your daily quota? Use Havoc Cine's public relay, or host your own.")}
           >
             <button
-              onClick={() => update({ togetherRelayUrl: HARBOR_PUBLIC_RELAY })}
+              onClick={() => update({ togetherRelayUrl: HAVOC_PUBLIC_RELAY })}
               className={ROW_ACTION}
             >
               <Relay size={16} strokeWidth={1.9} />
-              {t("Use Harbor's public relay")}
+              {t("Use Havoc Cine's public relay")}
             </button>
           </SettingRow>
 
@@ -405,7 +405,7 @@ export function TogetherRelayPanel({
   }
 
   return (
-    <div key={tab} className="harbor-cascade">
+    <div key={tab} className="havoc-cascade">
       {tab === "status" && (
         <>
           <SettingGroup label={t("Connection")}>
@@ -450,7 +450,7 @@ export function TogetherRelayPanel({
                   passive.needsUpdate
                     ? isPubRelay
                       ? t(
-                          "Running version {version}. Harbor's public relay updates itself, so there is nothing for you to do.",
+                          "Running version {version}. Havoc Cine's public relay updates itself, so there is nothing for you to do.",
                           { version: relayVersion },
                         )
                       : t(
@@ -530,7 +530,7 @@ export function TogetherRelayPanel({
                 label={t("Backup credentials")}
                 desc={t("Saves the relay URL and your Cloudflare token to a file.")}
                 tip={t(
-                  "Cloudflare shows API tokens only once. Save a copy now or you'll lose the ability to stop or redeploy this relay from Harbor.",
+                  "Cloudflare shows API tokens only once. Save a copy now or you'll lose the ability to stop or redeploy this relay from Havoc Cine.",
                 )}
               >
                 <button onClick={exportBackup} className={ROW_ACTION}>
@@ -542,7 +542,7 @@ export function TogetherRelayPanel({
               <SettingRow
                 icon={<Link2 size={18} strokeWidth={1.9} />}
                 label={t("Forget URL")}
-                desc={t("Clears the URL from Harbor. The Worker keeps running on Cloudflare.")}
+                desc={t("Clears the URL from Havoc Cine. The Worker keeps running on Cloudflare.")}
               >
                 <button onClick={() => update({ togetherRelayUrl: "" })} className={ROW_ACTION}>
                   {t("Forget")}
@@ -574,7 +574,7 @@ export function TogetherRelayPanel({
               <SettingRow
                 icon={<Link2 size={18} strokeWidth={1.9} />}
                 label={t("Use a different URL")}
-                desc={t("Clears the saved URL so you can point Harbor at another relay.")}
+                desc={t("Clears the saved URL so you can point Havoc Cine at another relay.")}
               >
                 <button onClick={() => update({ togetherRelayUrl: "" })} className={ROW_ACTION}>
                   {t("Change")}

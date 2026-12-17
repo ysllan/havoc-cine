@@ -1,11 +1,11 @@
 const plurals: Record<string, string> = {
-  "Add {n} titles from your Harbor watchlist to Trakt? Trakt skips any it already has.#one":
+  "Add {n} titles from your Havoc Cine watchlist to Trakt? Trakt skips any it already has.#one":
     "Thêm {n} tựa phim từ danh sách xem HAVOC CINE vào Trakt? Trakt sẽ bỏ qua các tựa phim đã có.#one",
-  "Add {n} titles from your Harbor watchlist to Trakt? Trakt skips any it already has.#few":
+  "Add {n} titles from your Havoc Cine watchlist to Trakt? Trakt skips any it already has.#few":
     "Thêm {n} tựa phim từ danh sách xem HAVOC CINE vào Trakt? Trakt sẽ bỏ qua các tựa phim đã có.#few",
-  "Add {n} titles from your Trakt watchlist to Harbor?#one":
+  "Add {n} titles from your Trakt watchlist to Havoc Cine?#one":
     "Thêm {n} tựa phim từ danh sách xem Trakt vào HAVOC CINE?#one",
-  "Add {n} titles from your Trakt watchlist to Harbor?#few":
+  "Add {n} titles from your Trakt watchlist to Havoc Cine?#few":
     "Thêm {n} tựa phim từ danh sách xem Trakt vào HAVOC CINE?#few",
   "After {n} episodes#one": "Sau {n} tập#one",
   "After {n} episodes#few": "Sau {n} tập#few",
@@ -47,10 +47,10 @@ const plurals: Record<string, string> = {
   "Rising · +{n} star in 24h#few": "Đang lên · +{n} sao trong 24 giờ",
   "Rising · +{n} stars in 24h#one": "Đang lên · +{n} sao trong 24 giờ",
   "Rising · +{n} stars in 24h#few": "Đang lên · +{n} sao trong 24 giờ",
-  "Saved harbor-anime-diagnostics.txt ({n} entries). Send us that file.#one":
-    "Đã lưu harbor-anime-diagnostics.txt ({n} mục). Hãy gửi tệp đó cho chúng tôi.",
-  "Saved harbor-anime-diagnostics.txt ({n} entries). Send us that file.#few":
-    "Đã lưu harbor-anime-diagnostics.txt ({n} mục). Hãy gửi tệp đó cho chúng tôi.",
+  "Saved havoc-anime-diagnostics.txt ({n} entries). Send us that file.#one":
+    "Đã lưu havoc-anime-diagnostics.txt ({n} mục). Hãy gửi tệp đó cho chúng tôi.",
+  "Saved havoc-anime-diagnostics.txt ({n} entries). Send us that file.#few":
+    "Đã lưu havoc-anime-diagnostics.txt ({n} mục). Hãy gửi tệp đó cho chúng tôi.",
   "Saved {n} entries to {path}. Send us that file.#one":
     "Đã lưu {n} mục vào {path}. Hãy gửi tệp đó cho chúng tôi.",
   "Saved {n} entries to {path}. Send us that file.#few":
@@ -199,9 +199,9 @@ const plurals: Record<string, string> = {
     "{n} tựa phim cần xem lại - hãy giúp chúng tôi xác định.#few",
   "{n} titles together#one": "{n} tựa phim cùng nhau#one",
   "{n} titles together#few": "{n} tựa phim cùng nhau#few",
-  "{n} tracker request blocked this session. Harbor itself sends zero telemetry.#one":
+  "{n} tracker request blocked this session. Havoc Cine itself sends zero telemetry.#one":
     "Đã chặn {n} yêu cầu theo dõi trong phiên này. Bản thân HAVOC CINE không gửi dữ liệu đo từ xa.#one",
-  "{n} tracker request blocked this session. Harbor itself sends zero telemetry.#few":
+  "{n} tracker request blocked this session. Havoc Cine itself sends zero telemetry.#few":
     "Đã chặn {n} yêu cầu theo dõi trong phiên này. Bản thân HAVOC CINE không gửi dữ liệu đo từ xa.#few",
   "{n} votes#one": "{n} lượt bình chọn#one",
   "{n} votes#few": "{n} lượt bình chọn#few",

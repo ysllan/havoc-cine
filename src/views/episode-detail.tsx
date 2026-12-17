@@ -11,7 +11,7 @@ import { useScrollMemory, useView, type EpisodeDetailPlayback, type PlayEpisode 
 import { useT } from "@/lib/i18n";
 import { openUrl } from "@/lib/window";
 import { useOmdbScores, omdbScores as fetchOmdbScores } from "@/lib/providers/omdb";
-import { harborImdbEpisodes } from "@/lib/providers/harbor-imdb";
+import { havocImdbEpisodes } from "@/lib/providers/havoc-imdb";
 import { useTmdbImdbId } from "@/lib/providers/tmdb";
 import { HeroRatings } from "@/views/detail/hero-ratings";
 import { CastCard } from "@/views/detail/cast-card";
@@ -54,16 +54,16 @@ export function EpisodeDetailView({
   const omdbScores = useOmdbScores(imdbId ?? undefined);
   const episodeImdbId = episodeData?.imdbId ?? undefined;
   const episodeOmdbScores = useOmdbScores(episodeImdbId);
-  const [harborEpisodeRating, setHarborEpisodeRating] = useState<string | undefined>();
+  const [havocEpisodeRating, setHavocEpisodeRating] = useState<string | undefined>();
   useEffect(() => {
-    setHarborEpisodeRating(undefined);
+    setHavocEpisodeRating(undefined);
     if (!imdbId || !imdbId.startsWith("tt")) return;
     let cancelled = false;
-    void harborImdbEpisodes(imdbId)
+    void havocImdbEpisodes(imdbId)
       .then((map) => {
         if (cancelled) return;
         const r = map.get(`${season}:${episode}`);
-        if (r != null) setHarborEpisodeRating(r.toFixed(1));
+        if (r != null) setHavocEpisodeRating(r.toFixed(1));
       })
       .catch(() => {});
     return () => {
@@ -154,7 +154,7 @@ export function EpisodeDetailView({
 
   // Episode rating: hosted IMDb → OMDB (via episode IMDb ID) → TMDB vote_average → none
   const episodeRating =
-    harborEpisodeRating ??
+    havocEpisodeRating ??
     episodeOmdbScores?.imdbRating ??
     (episodeData?.voteAverage && episodeData.voteAverage > 0
       ? episodeData.voteAverage.toFixed(1)
@@ -241,7 +241,7 @@ export function EpisodeDetailView({
       <section className="relative">
         <div
           data-tauri-drag-region
-          className="harbor-bleed-stremio relative h-[78vh] min-h-[640px] overflow-hidden"
+          className="havoc-bleed-stremio relative h-[78vh] min-h-[640px] overflow-hidden"
         >
           {background && (
             <img

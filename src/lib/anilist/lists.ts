@@ -39,7 +39,7 @@ type RawGroup = {
 
 type CollectionResponse = { MediaListCollection: { lists: RawGroup[] } | null };
 
-const CACHE_PREFIX = "harbor.anilist.collection.v1.";
+const CACHE_PREFIX = "havoc.anilist.collection.v1.";
 const memCache = new Map<number, AnilistListGroup[]>();
 const inflight = new Map<number, Promise<AnilistListGroup[]>>();
 

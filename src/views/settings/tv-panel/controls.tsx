@@ -112,7 +112,7 @@ export function StepRow({
           aria-label={t(label)}
           aria-valuetext={`${value}${unit ?? ""}`}
           onChange={(e) => onChange(clamp(Number.parseInt(e.target.value, 10)))}
-          className="harbor-slider min-w-0 flex-1"
+          className="havoc-slider min-w-0 flex-1"
           style={fillStyle(value, min, max, step)}
         />
         <StepButton

@@ -148,7 +148,7 @@ export const ModernRow = memo(function ModernRow({
             )
           )}
           {isPick && (
-            <span className="text-[12.5px] font-semibold text-accent">{t("Harbor's pick")}</span>
+            <span className="text-[12.5px] font-semibold text-accent">{t("Havoc Cine's pick")}</span>
           )}
           {playedLast && <PlayedLastBadge />}
           <HostMatchChip match={match} />
@@ -240,7 +240,7 @@ export const ModernRow = memo(function ModernRow({
             />
           </span>
         )}
-        {/* no-press: Harbor scales a pressed button, and a scaled one no longer covers its row. */}
+        {/* no-press: Havoc Cine scales a pressed button, and a scaled one no longer covers its row. */}
         <button
           type="button"
           data-play=""

@@ -1,6 +1,6 @@
-// Host side of Harbor-to-Harbor trust: which computers may drive this Harbor with Play on.
+// Host side of Havoc Cine-to-Havoc Cine trust: which computers may drive this Havoc Cine with Play on.
 
-export const HOST_TRUST_KEY = "harbor.lan.hosttrust.v1";
+export const HOST_TRUST_KEY = "havoc.lan.hosttrust.v1";
 
 export const PLAY_ON_ACTIONS = ["playMeta", "queueMeta", "setConfig", "setTheme"] as const;
 export type PlayOnHostAction = (typeof PLAY_ON_ACTIONS)[number];

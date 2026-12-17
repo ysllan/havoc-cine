@@ -182,7 +182,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
   useEffect(() => {
     setAppChromeHidden(false);
     window.dispatchEvent(new Event("resize"));
-    window.dispatchEvent(new Event("harbor:mpv-refresh-geom"));
+    window.dispatchEvent(new Event("havoc:mpv-refresh-geom"));
   }, [docked, src.pipDocked, setAppChromeHidden]);
   const { settings, update } = useSettings();
   const bigPictureActive = useBigPicture().active;
@@ -240,7 +240,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
   } = useTogether();
   const stageRef = useRef<HTMLDivElement>(null);
   const refreshDockGeometry = useCallback(
-    () => window.dispatchEvent(new Event("harbor:mpv-refresh-geom")),
+    () => window.dispatchEvent(new Event("havoc:mpv-refresh-geom")),
     [],
   );
   const videoMountRef = useRef<HTMLDivElement>(null);
@@ -379,7 +379,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
     () => roomSnapshot.participants.find((p) => p.id === clientId)?.name ?? "You",
     [roomSnapshot.participants, clientId],
   );
-  const selfColor = settings.harborColor || nameColor(selfName);
+  const selfColor = settings.havocColor || nameColor(selfName);
   const playing = snap.status === "playing";
 
   const {
@@ -733,8 +733,8 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
       if (dismissChatHistory()) return;
       void backFromPlayer();
     };
-    window.addEventListener("harbor:local-back", onLocalBack);
-    return () => window.removeEventListener("harbor:local-back", onLocalBack);
+    window.addEventListener("havoc:local-back", onLocalBack);
+    return () => window.removeEventListener("havoc:local-back", onLocalBack);
   }, [backFromPlayer]);
 
   useKeyboardNavigation({
@@ -1269,7 +1269,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
   const restartStreamServer = useCallback(() => {
     if (serverRestartBusyRef.current) return;
     if (isWeb()) {
-      showSyncToast("error", t("Harbor's streaming server only runs in the desktop app."));
+      showSyncToast("error", t("Havoc Cine's streaming server only runs in the desktop app."));
       return;
     }
     serverRestartBusyRef.current = true;
@@ -1988,7 +1988,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
   return (
     <main
       ref={stageRef}
-      data-harbor-player
+      data-havoc-player
       data-detached={src.pipDocked || undefined}
       inert={src.pipDocked || undefined}
       data-docked={docked}
@@ -1998,7 +1998,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
       dir="ltr"
       className={`fixed z-[100] overflow-hidden ${docked ? "sports-player-dock" : "inset-0"} ${stageBg}`}
       style={{
-        ...(screenLocked ? { cursor: "var(--harbor-cursor-default, default)" } : cursorStyle),
+        ...(screenLocked ? { cursor: "var(--havoc-cursor-default, default)" } : cursorStyle),
         ...dockDrag.style,
         ...(src.pipDocked ? { visibility: "hidden", pointerEvents: "none" } : {}),
       }}

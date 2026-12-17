@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { HarborLoader } from "@/components/harbor-loader";
+import { HavocLoader } from "@/components/havoc-loader";
 import type { Meta } from "@/lib/cinemeta";
 import { consumeRecentStubEvent } from "@/lib/dead-streams";
 import { useActiveKid } from "@/lib/profiles";
@@ -79,7 +79,7 @@ export function AutoPlayTransition({
       : null;
   return (
     <main
-      className={`harbor-connecting fixed inset-0 z-[120] overflow-hidden ${kid ? "bg-[#0c4a6e]" : "bg-black"}`}
+      className={`havoc-connecting fixed inset-0 z-[120] overflow-hidden ${kid ? "bg-[#0c4a6e]" : "bg-black"}`}
     >
       <div data-tauri-drag-region className="absolute inset-x-0 top-0 z-20 h-16" />
       {backdrop && (
@@ -87,13 +87,13 @@ export function AutoPlayTransition({
           src={backdrop}
           alt=""
           aria-hidden
-          className={`harbor-connecting-art absolute inset-0 h-full w-full object-cover saturate-150 ${
+          className={`havoc-connecting-art absolute inset-0 h-full w-full object-cover saturate-150 ${
             kid ? "opacity-20 blur-[36px]" : "opacity-40 blur-[28px]"
           }`}
         />
       )}
       <div
-        className={`harbor-connecting-veil absolute inset-0 ${
+        className={`havoc-connecting-veil absolute inset-0 ${
           kid
             ? "bg-gradient-to-b from-[#3aa6c4]/85 via-[#1c789f]/88 to-[#0a3d5c]/94"
             : "bg-gradient-to-b from-black/65 via-black/55 to-black/85"
@@ -136,7 +136,7 @@ export function AutoPlayTransition({
           />
         </div>
       )}
-      <div className="harbor-connecting-body relative flex h-full flex-col items-center justify-center gap-7 px-8 text-center">
+      <div className="havoc-connecting-body relative flex h-full flex-col items-center justify-center gap-7 px-8 text-center">
         <LogoOrText
           logo={meta.logo ?? null}
           fallbackText={meta.name}
@@ -149,7 +149,7 @@ export function AutoPlayTransition({
             {episode.name ? ` · ${episode.name}` : ""}
           </p>
         )}
-        <HarborLoader size="md" caption={caption} />
+        <HavocLoader size="md" caption={caption} />
         {waitingFor && !download && (
           <p className="max-w-md text-[13px] leading-relaxed text-white/60" role="status">
             {t("Keeping the source you were watching.")}
@@ -166,7 +166,7 @@ export function AutoPlayTransition({
       </div>
       <button
         onClick={onCancel}
-        className="harbor-connecting-btn absolute bottom-10 left-1/2 z-10 flex h-11 -translate-x-1/2 cursor-pointer items-center gap-2 rounded-full bg-[#34343b] px-6 text-[13.5px] font-medium text-white/85 transition-colors hover:bg-[#41414a]"
+        className="havoc-connecting-btn absolute bottom-10 left-1/2 z-10 flex h-11 -translate-x-1/2 cursor-pointer items-center gap-2 rounded-full bg-[#34343b] px-6 text-[13.5px] font-medium text-white/85 transition-colors hover:bg-[#41414a]"
       >
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
           <path

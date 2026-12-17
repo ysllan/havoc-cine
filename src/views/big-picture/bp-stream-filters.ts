@@ -50,7 +50,7 @@ export type BpFacetChip = {
 };
 export type BpAddonOption = { id: string; name: string; count: number; logo: string | null };
 export type BpStreamMode = "both" | "addons" | "p2p";
-export type BpStreamSort = "harbor" | "addon";
+export type BpStreamSort = "havoc" | "addon";
 
 export type BpStreamFilters = {
   streams: ScoredStream[];

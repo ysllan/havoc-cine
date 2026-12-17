@@ -140,7 +140,7 @@ export function CinemaHero({
 
   if (slides.length === 0) {
     return (
-      <section className="harbor-bleed-stremio relative h-[78vh] min-h-[640px] animate-pulse bg-elevated/30" />
+      <section className="havoc-bleed-stremio relative h-[78vh] min-h-[640px] animate-pulse bg-elevated/30" />
     );
   }
 
@@ -149,7 +149,7 @@ export function CinemaHero({
   return (
     <section
       ref={ref}
-      className="harbor-bleed-stremio relative h-[78vh] min-h-[640px] overflow-hidden bg-canvas"
+      className="havoc-bleed-stremio relative h-[78vh] min-h-[640px] overflow-hidden bg-canvas"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -424,7 +424,7 @@ function CinemaTitlePlate({
       ) : resolved ? (
         <h2
           className="font-display text-[72px] font-medium leading-[0.95] tracking-tight text-ink"
-          style={{ animation: "harbor-fade-in 420ms cubic-bezier(0.32, 0.72, 0.24, 1) both" }}
+          style={{ animation: "havoc-fade-in 420ms cubic-bezier(0.32, 0.72, 0.24, 1) both" }}
         >
           {name}
         </h2>

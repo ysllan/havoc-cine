@@ -3,7 +3,7 @@ export default {
     "API-Sports menolak kunci ini. Periksa di dasbor API-Sports Anda.",
   "Your API-Sports request allowance is exhausted. Public feeds remain available.":
     "Kuota permintaan API-Sports Anda habis. Sumber data publik tetap tersedia.",
-  "API-Sports is limiting requests. Harbor will retry after the waiting period.":
+  "API-Sports is limiting requests. Havoc Cine will retry after the waiting period.":
     "API-Sports sedang membatasi permintaan. HAVOC CINE akan mencoba lagi setelah masa tunggu.",
   "API-Sports is unavailable right now. Public feeds remain available.":
     "API-Sports sedang tidak tersedia. Sumber data publik tetap tersedia.",

@@ -48,7 +48,7 @@ export function StreamRowPreview({
       className="flex flex-col gap-3 rounded-md border border-edge-soft bg-canvas/30 p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="harbor-settings-label">{t("Live preview")}</span>
+        <span className="havoc-settings-label">{t("Live preview")}</span>
         <span className="text-[15.5px] leading-[22px] text-ink-subtle">
           {t("A stream row in the play picker")}
         </span>

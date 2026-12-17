@@ -68,7 +68,7 @@ function useCachePath(customDir: string): string {
       }
     })();
   }, []);
-  return customDir ? `${customDir}/harbor-stream-cache` : defaultPath;
+  return customDir ? `${customDir}/havoc-stream-cache` : defaultPath;
 }
 
 export function StreamCacheSection() {
@@ -152,7 +152,7 @@ export function StreamCacheSection() {
           label={t("Keep at most")}
           desc={t("Over the cap, the oldest files are deleted first.")}
           tip={t(
-            "Cap how much disk the cache can use. When it goes over, Harbor deletes the oldest files first. Enforced on launch and as streams close.",
+            "Cap how much disk the cache can use. When it goes over, Havoc Cine deletes the oldest files first. Enforced on launch and as streams close.",
           )}
         >
           <Dropdown
@@ -317,7 +317,7 @@ export function P2PPowerToolsSection() {
       };
       const text = JSON.stringify(diag, null, 2);
       // macOS WebKit can reject navigator.clipboard after the async engine
-      // status lookup. Use Harbor's native Tauri clipboard path instead.
+      // status lookup. Use Havoc Cine's native Tauri clipboard path instead.
       if (!(await copyText(text))) {
         setManualDiagnostics(text);
         setCopyState("failed");
@@ -354,7 +354,7 @@ export function P2PPowerToolsSection() {
         <ToggleRow
           label={t("Disable P2P entirely")}
           sub={t(
-            "Harbor will not start the P2P engine, contact trackers, or run DHT. Use this if you only want debrid and direct links. Turn off to re-enable P2P streaming.",
+            "Havoc Cine will not start the P2P engine, contact trackers, or run DHT. Use this if you only want debrid and direct links. Turn off to re-enable P2P streaming.",
           )}
           leading={<Ban size={18} strokeWidth={2.2} />}
           value={settings.torrentsDisabled}
@@ -362,7 +362,7 @@ export function P2PPowerToolsSection() {
           note={torrentEnginePolicyPending ? t("Applying P2P setting…") : undefined}
           warn={
             torrentEnginePolicyError
-              ? t("Harbor could not apply the P2P setting. Reopen Harbor to try again.")
+              ? t("Havoc Cine could not apply the P2P setting. Reopen Havoc Cine to try again.")
               : settings.torrentsDisabled
                 ? t(
                     "P2P is disabled. Uncached streams will not play unless they come from a debrid service or a direct link. To use P2P, toggle this off.",
@@ -374,7 +374,7 @@ export function P2PPowerToolsSection() {
         <ToggleRow
           label={t("Local P2P streaming")}
           sub={t(
-            "Let Harbor stream over P2P from this device when a debrid link is unavailable. Turn off to prevent local P2P playback. A configured remote server can still stream them.",
+            "Let Havoc Cine stream over P2P from this device when a debrid link is unavailable. Turn off to prevent local P2P playback. A configured remote server can still stream them.",
           )}
           leading={<Zap size={18} strokeWidth={2.2} />}
           value={settings.directTorrentStream}

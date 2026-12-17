@@ -296,7 +296,7 @@ export function tftTraitReference(trait: TftTrait, count: number, stat: (key: st
   return { intro, levels, unresolved };
 }
 export const tftPlanKey = (profile: string, set: string) =>
-  `harbor.games.tft.teams:${encodeURIComponent(profile)}:${set}`;
+  `havoc.games.tft.teams:${encodeURIComponent(profile)}:${set}`;
 export function parseTftPlans(raw: unknown): TftPlans {
   const v = object(raw),
     units = (u: unknown): string[] =>

@@ -1,7 +1,7 @@
 /**
  * Pure matching/ordering helpers for user discovery.
  *
- * The Harbor social API exposes no user search route (GET /social/users/search is a 404),
+ * The Havoc Cine social API exposes no user search route (GET /social/users/search is a 404),
  * so partial-handle matching happens over the set of users this client can actually see:
  * public group members and friends-of-friends. Keeping the ranking free of network and
  * React imports lets it be unit-tested directly and reused by every surface.

@@ -25,7 +25,7 @@ export function useAccountMenu() {
   const [statusOpen, setStatusOpen] = useState(false);
   const [manageOpen, setManageOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
-  const [harborAuthOpen, setHarborAuthOpen] = useState(false);
+  const [havocAuthOpen, setHavocAuthOpen] = useState(false);
   const [pendingSwitch, setPendingSwitch] = useState<Profile | null>(null);
   const [pendingNuvioSwitch, setPendingNuvioSwitch] = useState<NuvioProfile | null>(null);
   const [nuvioPinTarget, setNuvioPinTarget] = useState<NuvioProfile | null>(null);
@@ -45,7 +45,7 @@ export function useAccountMenu() {
       if (
         target?.closest('[role="dialog"]') ||
         target?.closest("[data-portal]") ||
-        target?.closest(".harbor-portal")
+        target?.closest(".havoc-portal")
       ) {
         return;
       }
@@ -87,7 +87,7 @@ export function useAccountMenu() {
 
   const viewMyProfile = async () => {
     setMenuOpen(false);
-    if (!(await openMyProfile(author?.handle))) openHarborAuth();
+    if (!(await openMyProfile(author?.handle))) openHavocAuth();
   };
 
   const toggleStatus = () => {
@@ -105,7 +105,7 @@ export function useAccountMenu() {
     openNotificationCenter();
   };
 
-  const openHarborAuth = () => {
+  const openHavocAuth = () => {
     if (activeProfile?.kid) return;
     const focused = document.activeElement;
     const trigger = ref.current?.querySelector<HTMLButtonElement>("button[aria-haspopup='menu']");
@@ -114,7 +114,7 @@ export function useAccountMenu() {
     } else if (
       focused instanceof HTMLElement &&
       focused !== document.body &&
-      !focused.closest(".harbor-profile-dropdown")
+      !focused.closest(".havoc-profile-dropdown")
     ) {
       authReturnFocus.current = focused;
     }
@@ -123,7 +123,7 @@ export function useAccountMenu() {
     setAuthOpen(true);
   };
 
-  const signOutHarbor = () => {
+  const signOutHavocCine = () => {
     setMenuOpen(false);
     setStatusOpen(false);
     void logoutAuthor();
@@ -146,8 +146,8 @@ export function useAccountMenu() {
     setManageOpen,
     authOpen,
     setAuthOpen,
-    harborAuthOpen,
-    setHarborAuthOpen,
+    havocAuthOpen,
+    setHavocAuthOpen,
     pendingSwitch,
     setPendingSwitch,
     pendingNuvioSwitch,
@@ -162,8 +162,8 @@ export function useAccountMenu() {
     toggleStatus,
     pickStatus,
     openNotifications,
-    openHarborAuth,
-    signOutHarbor,
+    openHavocAuth,
+    signOutHavocCine,
   };
 }
 

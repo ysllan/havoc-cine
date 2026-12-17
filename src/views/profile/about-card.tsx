@@ -34,9 +34,9 @@ export function AboutCard({
   }, [description]);
 
   const onContentClick = (e: ReactMouseEvent<HTMLDivElement>) => {
-    const embed = (e.target as HTMLElement | null)?.closest?.("[data-harbor-youtube]");
-    const id = embed?.getAttribute("data-harbor-youtube");
-    const frame = embed?.closest("[data-harbor-youtube-frame]");
+    const embed = (e.target as HTMLElement | null)?.closest?.("[data-havoc-youtube]");
+    const id = embed?.getAttribute("data-havoc-youtube");
+    const frame = embed?.closest("[data-havoc-youtube-frame]");
     if (id && frame instanceof HTMLElement) {
       e.preventDefault();
       setVideo({ id, target: frame });

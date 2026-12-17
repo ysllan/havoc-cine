@@ -59,7 +59,7 @@ export function UpdateCard() {
     <div
       style={{
         bottom:
-          "calc(1.25rem + var(--harbor-music-dock, 0px) + var(--harbor-viewport-bottom, 0px))",
+          "calc(1.25rem + var(--havoc-music-dock, 0px) + var(--havoc-viewport-bottom, 0px))",
       }}
       className={`fixed bottom-5 end-5 z-[120] w-[372px] max-w-[calc(100vw-2.5rem)] transition-all duration-300 ${
         shown ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
@@ -86,7 +86,7 @@ export function UpdateCard() {
                       ? t("update.downloading")
                       : u.status === "error"
                         ? u.installFailed
-                          ? t("Finish updating Harbor")
+                          ? t("Finish updating Havoc Cine")
                           : t("update.failed")
                         : t("update.available")}
             </span>
@@ -98,7 +98,7 @@ export function UpdateCard() {
                         version: u.experimentalVersion,
                         buildId: u.buildId ?? "—",
                       })
-                    : t("update.harborVersion", { version: u.version })}
+                    : t("update.havocVersion", { version: u.version })}
                 </span>
                 {u.channel !== "experimental" && (
                   <span className="shrink-0 rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-semibold text-accent">
@@ -127,10 +127,10 @@ export function UpdateCard() {
           <p className="mx-5 mb-2 text-[12px] leading-relaxed text-ink-subtle">
             {u.handoff.verifiable
               ? t(
-                  "This one also replaces Harbor's bundled players and tools, so it installs through Harbor Shipyard. Harbor closes, the installer finishes, then Harbor reopens.",
+                  "This one also replaces Havoc Cine's bundled players and tools, so it installs through Havoc Cine Installer. Havoc Cine closes, the installer finishes, then Havoc Cine reopens.",
                 )
               : t(
-                  "This one installs through Harbor Shipyard, but the update manifest carries no signature for it. Harbor will not run an installer it cannot verify. Download it and run it yourself.",
+                  "This one installs through Havoc Cine Installer, but the update manifest carries no signature for it. Havoc Cine will not run an installer it cannot verify. Download it and run it yourself.",
                 )}
           </p>
         )}
@@ -210,7 +210,7 @@ export function UpdateCard() {
           {u.status === "installing" && (
             <span className="text-[12px] text-ink-subtle">
               {u.handoff
-                ? t("Harbor is closing. Harbor Shipyard will finish and reopen it.")
+                ? t("Havoc Cine is closing. Havoc Cine Installer will finish and reopen it.")
                 : t("update.restartAuto")}
             </span>
           )}

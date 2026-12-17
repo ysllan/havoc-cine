@@ -40,20 +40,20 @@ fn create(app: &tauri::AppHandle, root: &Path, ticket: &Ticket) -> Result<Webvie
     let loaded = permitted.clone();
     let script = include_str!("battlenet_account_script.js")
         .replace(
-            "__HARBOR_REQUEST__",
+            "__HAVOC_REQUEST__",
             &serde_json::to_string(&ticket.request).map_err(|_| "battlenet_account_data")?,
         )
         .replace(
-            "__HARBOR_CONNECTION__",
+            "__HAVOC_CONNECTION__",
             &serde_json::to_string(&ticket.connection).map_err(|_| "battlenet_account_data")?,
         )
-        .replace("__HARBOR_FRESH__", if fresh { "true" } else { "false" });
+        .replace("__HAVOC_FRESH__", if fresh { "true" } else { "false" });
     let builder = WebviewWindowBuilder::new(
         app,
         label(&ticket.request),
         WebviewUrl::External("about:blank".parse().unwrap()),
     )
-    .title("Battle.net · Harbor")
+    .title("Battle.net · Havoc Cine")
     .inner_size(960.0, 740.0)
     .min_inner_size(480.0, 420.0)
     .visible(false)
@@ -62,7 +62,7 @@ fn create(app: &tauri::AppHandle, root: &Path, ticket: &Ticket) -> Result<Webvie
     .on_new_window(|_, _| tauri::webview::NewWindowResponse::Deny)
     .on_download(|_, _| false)
     .on_navigation(move |url| {
-        if url.scheme() == "harbor-battlenet" {
+        if url.scheme() == "havoc-battlenet" {
             if permitted.swap(false, Ordering::AcqRel) {
                 answer(&request, result(url, &request));
             }

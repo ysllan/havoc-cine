@@ -7,7 +7,7 @@ export function AuthorIdentity({ account }: { account: Author }) {
   const initials = account.username.slice(0, 2).toUpperCase();
   return (
     <div className="flex flex-col gap-2">
-      <span className="harbor-settings-label">{t("Publishing as")}</span>
+      <span className="havoc-settings-label">{t("Publishing as")}</span>
       <div className="flex items-center gap-3">
         {account.avatar ? (
           <img

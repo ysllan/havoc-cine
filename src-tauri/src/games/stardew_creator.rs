@@ -174,7 +174,7 @@ mod tests {
     }
     #[test]
     fn stardew_creator_real_zip_identity_digest_and_version() {
-        let Some(path) = std::env::var_os("HARBOR_TEST_STARDEW_ZIP") else {
+        let Some(path) = std::env::var_os("HAVOC_TEST_STARDEW_ZIP") else {
             return;
         };
         let bytes = std::fs::read(path).unwrap();

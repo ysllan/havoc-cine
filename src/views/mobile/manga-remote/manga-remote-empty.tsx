@@ -1,13 +1,13 @@
 import { BookOpen } from "lucide-react";
 import { useT } from "@/lib/i18n";
-import { HarborLoader } from "@/components/harbor-loader";
+import { HavocLoader } from "@/components/havoc-loader";
 
 export function MangaRemoteEmpty({ variant }: { variant: "closed" | "reconnecting" }) {
   const t = useT();
   if (variant === "reconnecting") {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-4 px-8 text-center">
-        <HarborLoader size="lg" />
+        <HavocLoader size="lg" />
         <p className="text-[14px] font-medium text-ink-muted">
           {t("Reconnecting to your computer")}
         </p>
@@ -21,7 +21,7 @@ export function MangaRemoteEmpty({ variant }: { variant: "closed" | "reconnectin
       </span>
       <p className="text-[15px] font-semibold text-ink">{t("Reader closed on your computer")}</p>
       <p className="max-w-[240px] text-[13px] leading-relaxed text-ink-subtle">
-        {t("Open a manga on Harbor to control the reader from here.")}
+        {t("Open a manga on Havoc Cine to control the reader from here.")}
       </p>
     </div>
   );

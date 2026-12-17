@@ -27,7 +27,7 @@ function harness(position: { at: number }, settings: Record<string, unknown>) {
   };
   const document = {
     querySelector: (selector: string) =>
-      selector === "[data-harbor-player]" ? { getAttribute: () => null } : null,
+      selector === "[data-havoc-player]" ? { getAttribute: () => null } : null,
     hasFocus: () => true,
   };
   const h = hookHarness(

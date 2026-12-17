@@ -230,7 +230,7 @@ function SpotlightCard({
 
 function SpotlightSkeleton() {
   return (
-    <div className="harbor-skel relative min-h-[300px] overflow-hidden rounded-2xl border border-edge-soft bg-elevated/25">
+    <div className="havoc-skel relative min-h-[300px] overflow-hidden rounded-2xl border border-edge-soft bg-elevated/25">
       <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3.5 p-8 sm:p-10">
         <div className="h-5 w-40 rounded-full bg-elevated/60" />
         <div className="h-9 w-1/2 max-w-[380px] rounded-lg bg-elevated/60" />

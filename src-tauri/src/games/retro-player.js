@@ -2,7 +2,7 @@
 (async () => {
   const config = await (await fetch("config.json")).json();
   const send = (type, extra = {}) =>
-    parent.postMessage({ channel: "harbor-retro", id: config.id, type, ...extra }, "*");
+    parent.postMessage({ channel: "havoc-retro", id: config.id, type, ...extra }, "*");
   const read = async (name) => {
     const r = await fetch(name);
     if (r.status === 404) return null;
@@ -107,7 +107,7 @@
   };
   window.addEventListener("message", async (event) => {
     const message = event.data;
-    if (event.source !== parent || message?.channel !== "harbor-retro" || message.id !== config.id)
+    if (event.source !== parent || message?.channel !== "havoc-retro" || message.id !== config.id)
       return;
     try {
       if (message.type === "pause") {
@@ -247,7 +247,7 @@
   setInterval(() => {
     if (!exiting) void persist().catch(failure);
   }, 15000);
-  // Harbor installs a verified, pinned build. Suppress the runtime's localhost-only
+  // Havoc Cine installs a verified, pinned build. Suppress the runtime's localhost-only
   // update probe; the isolated player deliberately has no outbound network access.
   await Promise.all([
     new Promise((resolve, reject) => {
@@ -289,4 +289,4 @@
   setTimeout(() => {
     if (!started) send("load-error");
   }, 60000);
-})().catch(() => parent.postMessage({ channel: "harbor-retro", type: "load-error" }, "*"));
+})().catch(() => parent.postMessage({ channel: "havoc-retro", type: "load-error" }, "*"));

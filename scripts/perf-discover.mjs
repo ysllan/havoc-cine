@@ -12,7 +12,7 @@ import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync, spawnSync } from "node:child_process";
-import { Cdp, rss } from "./harbor-diag.mjs";
+import { Cdp, rss } from "./havoc-diag.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, ".diag", "perf");
@@ -35,7 +35,7 @@ const PROFILE = !!flag("profile", false);
 // a background view with `invisible absolute inset-0 [content-visibility:hidden]`,
 // which keeps its layout boxes, so it answers getClientRects() and querySelector alike.
 const TARGET = `(() => {
-  const active = document.querySelector(".harbor-layer-active");
+  const active = document.querySelector(".havoc-layer-active");
   if (!active) return null;
   const main = active.querySelector("main") || active.closest("main");
   if (!main || main.closest("[inert]")) return null;
@@ -44,7 +44,7 @@ const TARGET = `(() => {
 
 const CENSUS = `(() => {
   const main = ${TARGET};
-  const stack = document.querySelector(".harbor-layer-active")?.parentElement;
+  const stack = document.querySelector(".havoc-layer-active")?.parentElement;
   const decode = (el) => [...el.querySelectorAll("img")]
     .filter((i) => i.currentSrc && i.naturalWidth > 0)
     .reduce((s, i) => s + i.naturalWidth * i.naturalHeight * 4, 0) / 1048576;
@@ -52,7 +52,7 @@ const CENSUS = `(() => {
     const cs = getComputedStyle(c);
     return {
       i,
-      active: c.classList.contains("harbor-layer-active"),
+      active: c.classList.contains("havoc-layer-active"),
       parked: c.hasAttribute("inert"),
       visibility: cs.visibility,
       contentVisibility: cs.contentVisibility,
@@ -102,16 +102,16 @@ const CENSUS = `(() => {
   let lsBytes = 0, lsKeys = 0;
   try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); lsKeys++; lsBytes += (k.length + (localStorage.getItem(k) ?? "").length) * 2; } } catch {}
   return {
-    target: main ? { rows: main.querySelectorAll(".harbor-row-shell").length, nodes: main.querySelectorAll("*").length, imgs: main.querySelectorAll("img").length, imgsLoaded: [...main.querySelectorAll("img")].filter((x) => x.currentSrc && x.naturalWidth > 0).length, decodedMB: +decode(main).toFixed(1), scrollTop: Math.round(main.scrollTop), scrollHeight: main.scrollHeight } : null,
+    target: main ? { rows: main.querySelectorAll(".havoc-row-shell").length, nodes: main.querySelectorAll("*").length, imgs: main.querySelectorAll("img").length, imgsLoaded: [...main.querySelectorAll("img")].filter((x) => x.currentSrc && x.naturalWidth > 0).length, decodedMB: +decode(main).toFixed(1), scrollTop: Math.round(main.scrollTop), scrollHeight: main.scrollHeight } : null,
     layers,
     imageWasteByHost: Object.fromEntries(Object.entries(byHost).sort((a, b) => b[1].wastedMB - a[1].wastedMB).slice(0, 8)),
-    fetchCounts: window.__harborFetchCounts ? JSON.parse(JSON.stringify(window.__harborFetchCounts.total)) : null,
-    bridgeTop: (window.__harborBridges?.() ?? []).slice(0, 8),
+    fetchCounts: window.__havocFetchCounts ? JSON.parse(JSON.stringify(window.__havocFetchCounts.total)) : null,
+    bridgeTop: (window.__havocBridges?.() ?? []).slice(0, 8),
     resourceLanes: lanes,
     resourceEntries: res.length,
     resourceBufferFull: res.length >= 250,
     ipcTop,
-    caches: (window.__harborProfiler?.getCacheReports?.() ?? []).filter((c) => c.size > 0),
+    caches: (window.__havocProfiler?.getCacheReports?.() ?? []).filter((c) => c.size > 0),
     storage: { localStorageKeys: lsKeys, localStorageMB: +(lsBytes / 1048576).toFixed(2) },
     jsHeapMB: performance.memory ? +(performance.memory.usedJSHeapSize / 1048576).toFixed(1) : null,
   };
@@ -120,7 +120,7 @@ const CENSUS = `(() => {
 const PREFLIGHT = `(() => {
   const mains = [...document.querySelectorAll("main")];
   const target = ${TARGET};
-  const nav = document.querySelector('[data-harbor-nav="discover"]');
+  const nav = document.querySelector('[data-havoc-nav="discover"]');
   const r = nav?.getBoundingClientRect();
   return {
     focus: document.hasFocus(),
@@ -133,7 +133,7 @@ const PREFLIGHT = `(() => {
     pageAgeSec: Math.round(performance.now() / 1000),
     devServer: location.port === "1420" || !!document.querySelector('script[src*="/@vite/client"]'),
     bundle: [...document.querySelectorAll("script[src]")].map((s) => s.src.split("/").pop()).filter((n) => /^index-/.test(n))[0] ?? null,
-    profilerRunning: (window.__harborProfiler?.getSamples?.().length ?? 0) > 8,
+    profilerRunning: (window.__havocProfiler?.getSamples?.().length ?? 0) > 8,
     screensaverVisible: !!document.querySelector('[class*="screensaver"],[data-screensaver],[class*="ambient-overlay"]'),
     discoverNav: r ? { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) } : null,
     discoverActive: !!nav?.hasAttribute("data-active"),
@@ -217,7 +217,7 @@ const WINDOW = (bodySrc, settleSrc) => `new Promise(async (done) => {
 })`;
 
 const SETTLE_ROWS = `(async (main, t0) => {
-  const read = () => ({ rows: main.querySelectorAll(".harbor-row-shell").length, imgs: [...main.querySelectorAll("img")].filter((i) => i.currentSrc && i.naturalWidth > 0).length });
+  const read = () => ({ rows: main.querySelectorAll(".havoc-row-shell").length, imgs: [...main.querySelectorAll("img")].filter((i) => i.currentSrc && i.naturalWidth > 0).length });
   let last = read(), stable = 0;
   for (let i = 0; i < 80; i++) {
     await new Promise((r) => setTimeout(r, 250));
@@ -401,7 +401,7 @@ function gate(pre, box, version) {
     );
   if (pre.mainsInDocument > 1 && pre.targetIsFirstMain === false)
     WARN.push(
-      `${pre.mainsInDocument} <main> elements present, ${pre.mainsInDocument - 1} parked: using .harbor-layer-active main, not querySelector("main")`,
+      `${pre.mainsInDocument} <main> elements present, ${pre.mainsInDocument - 1} parked: using .havoc-layer-active main, not querySelector("main")`,
     );
   if (pre.profilerRunning)
     WARN.push(
@@ -455,7 +455,7 @@ function summarise(runs) {
 async function waitReady(cdp, ms = 25000) {
   const until = Date.now() + ms;
   while (Date.now() < until) {
-    const ok = await evalOn(cdp, `!!document.querySelector('[data-harbor-nav="discover"]')`).catch(
+    const ok = await evalOn(cdp, `!!document.querySelector('[data-havoc-nav="discover"]')`).catch(
       () => false,
     );
     if (ok) return true;
@@ -584,7 +584,7 @@ async function main() {
     };
 
     console.error(
-      `run ${runId}  harbor ${pkg.version}  ${pre.devServer ? "DEV" : "prod bundle"} ${pre.bundle ?? ""}`,
+      `run ${runId}  havoc ${pkg.version}  ${pre.devServer ? "DEV" : "prod bundle"} ${pre.bundle ?? ""}`,
     );
     if (g.warn.length) for (const w of g.warn) console.error(`  warn: ${w}`);
 

@@ -326,12 +326,12 @@ test("release URLs preserve file keys, folder selections and encoded fragments t
     links,
   );
   assert.equal(restored.url, "https://catalog.example/source.json");
-  const harbor = parseSourceManifest({
+  const havoc = parseSourceManifest({
     ...manifest,
     items: [{ ...release, files: links.map((url) => ({ url, kind: "page" })) }],
   });
   assert.deepEqual(
-    harbor.entries[0].files.map((file) => file.url),
+    havoc.entries[0].files.map((file) => file.url),
     links,
   );
   assert.equal(

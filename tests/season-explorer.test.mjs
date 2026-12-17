@@ -75,7 +75,7 @@ function providerFixture({
     "@/lib/episode-text-language": episodeTextLanguage,
     "@/lib/cache": { lruSet: (map, key, value) => map.set(key, value) },
     "@/lib/memory-profiler": { registerCache: () => {} },
-    "@/lib/config/endpoints": { HARBOR_TVDB_BASE: "https://mock.invalid" },
+    "@/lib/config/endpoints": { HAVOC_TVDB_BASE: "https://mock.invalid" },
     "@/lib/safe-fetch": {
       safeFetch: async (url, options) => {
         requests.push({ url, options });

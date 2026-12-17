@@ -308,7 +308,7 @@
 .games-atlas-top {
   position: fixed;
   inset-inline-end: 24px;
-  bottom: calc(24px + var(--harbor-music-dock, 0px) + var(--harbor-viewport-bottom, 0px));
+  bottom: calc(24px + var(--havoc-music-dock, 0px) + var(--havoc-viewport-bottom, 0px));
   z-index: 65;
   display: grid;
   place-items: center;

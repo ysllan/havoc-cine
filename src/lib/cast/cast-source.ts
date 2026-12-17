@@ -75,7 +75,7 @@ export function pictureNeedsConversion(
 }
 
 /**
- * Whether the cast goes through Harbor's converter. A copied stream plays its first audio track
+ * Whether the cast goes through Havoc Cine's converter. A copied stream plays its first audio track
  * untouched, so another track or any audio processing needs the conversion too, and so does any
  * picture setting that changes the video (`pictureNeedsConversion`).
  */

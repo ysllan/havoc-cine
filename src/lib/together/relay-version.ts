@@ -1,9 +1,9 @@
 export const REQUIRED_RELAY_VERSION = 11;
-export const HARBOR_PUBLIC_RELAY = "wss://pub.harborcommunity.site";
+export const HAVOC_PUBLIC_RELAY = "wss://pub.harborcommunity.site";
 
 export function migratePublicRelayUrl(url: string): string {
-  return /^(?:(?:wss?|https?):\/\/)?pub\.harbor\.site\/?$/i.test(url.trim())
-    ? HARBOR_PUBLIC_RELAY
+  return /^(?:(?:wss?|https?):\/\/)?pub\.havoc\.site\/?$/i.test(url.trim())
+    ? HAVOC_PUBLIC_RELAY
     : url;
 }
 

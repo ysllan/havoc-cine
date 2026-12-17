@@ -1,6 +1,6 @@
 import type { LetterboxdSession } from "./types";
 
-const STORAGE_KEY = "harbor.letterboxd.session.v1";
+const STORAGE_KEY = "havoc.letterboxd.session.v1";
 
 const subscribers = new Set<() => void>();
 let cached: LetterboxdSession | null = null;

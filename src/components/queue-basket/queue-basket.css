@@ -2,7 +2,7 @@
   position: fixed;
   z-index: 40;
   inset-inline-end: 24px;
-  bottom: calc(88px + var(--harbor-music-dock, 0px) + var(--harbor-viewport-bottom, 0px));
+  bottom: calc(88px + var(--havoc-music-dock, 0px) + var(--havoc-viewport-bottom, 0px));
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -15,7 +15,7 @@
   background: var(--color-raised);
   color: var(--color-ink);
   box-shadow: 0 10px 30px rgb(0 0 0 / 24%);
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
   transition:
     background-color 160ms ease,
     border-color 160ms ease;
@@ -97,7 +97,7 @@
   --queue-basket-bottom-clearance: max(
     calc(7rem + env(safe-area-inset-bottom, 0px)),
     calc(
-      var(--harbor-dock-gap, var(--harbor-viewport-bottom, 0px)) + 12px +
+      var(--havoc-dock-gap, var(--havoc-viewport-bottom, 0px)) + 12px +
         env(safe-area-inset-bottom, 0px)
     )
   );

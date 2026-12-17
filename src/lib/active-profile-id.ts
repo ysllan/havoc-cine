@@ -1,4 +1,4 @@
-const KEY = "harbor.profiles.v1";
+const KEY = "havoc.profiles.v1";
 
 type MinimalProfile = { id: string; isPrimary?: boolean; shareStremioWith?: string | null };
 type MinimalState = { profiles?: MinimalProfile[]; activeId?: string | null };
@@ -63,10 +63,10 @@ const cachedSettings = new Map<string, { raw: string; provider: unknown }>();
 export function isNuvioProviderActive(): boolean {
   try {
     const explicit =
-      typeof localStorage !== "undefined" ? localStorage.getItem("harbor.account-provider") : null;
+      typeof localStorage !== "undefined" ? localStorage.getItem("havoc.account-provider") : null;
     if (explicit === "nuvio") return true;
     if (explicit === "stremio") return false;
-    for (const key of ["harbor.settings.shared", "harbor.settings", "harbor.settings.v1"]) {
+    for (const key of ["havoc.settings.shared", "havoc.settings", "havoc.settings.v1"]) {
       const raw = typeof localStorage !== "undefined" ? localStorage.getItem(key) : null;
       if (raw) {
         let cached = cachedSettings.get(key);
@@ -98,7 +98,7 @@ let cachedNuvioSlot = 1;
 export function getNuvioActiveSlot(): number {
   try {
     const raw =
-      localStorage.getItem("harbor.nuvio.state.v1") || localStorage.getItem("harbor.nuvio.state");
+      localStorage.getItem("havoc.nuvio.state.v1") || localStorage.getItem("havoc.nuvio.state");
     if (raw === cachedNuvioSlotRaw) return cachedNuvioSlot;
     cachedNuvioSlotRaw = raw;
     if (raw) {
@@ -198,8 +198,8 @@ function resetWatchedOwnerCache(): void {
 }
 
 if (typeof window !== "undefined") {
-  window.addEventListener("harbor:nuvio-state-changed", resetWatchedOwnerCache);
-  window.addEventListener("harbor:account-provider-changed", resetWatchedOwnerCache);
+  window.addEventListener("havoc:nuvio-state-changed", resetWatchedOwnerCache);
+  window.addEventListener("havoc:account-provider-changed", resetWatchedOwnerCache);
 }
 
 /** Watched history belongs to a Nuvio account and slot, including while offline. */
@@ -208,7 +208,7 @@ export function nuvioWatchedScope(slot = getNuvioActiveSlot(), accountId?: strin
   if (id === undefined) {
     try {
       const raw =
-        localStorage.getItem("harbor.nuvio.state.v1") || localStorage.getItem("harbor.nuvio.state");
+        localStorage.getItem("havoc.nuvio.state.v1") || localStorage.getItem("havoc.nuvio.state");
       if (raw !== cachedWatchedOwnerRaw) {
         cachedWatchedOwnerRaw = raw;
         cachedWatchedOwner = undefined;

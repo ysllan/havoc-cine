@@ -42,7 +42,7 @@ test("visible and mouse Back use local handling before stack navigation without 
     event.preventDefault();
     local++;
   };
-  events.addEventListener("harbor:local-back", listener);
+  events.addEventListener("havoc:local-back", listener);
   assert.equal(
     requestAppBack(
       true,
@@ -55,7 +55,7 @@ test("visible and mouse Back use local handling before stack navigation without 
   );
   assert.equal(local, 1);
   assert.equal(pops, 0);
-  events.removeEventListener("harbor:local-back", listener);
+  events.removeEventListener("havoc:local-back", listener);
   assert.equal(
     requestAppBack(
       true,

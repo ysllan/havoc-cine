@@ -8,7 +8,7 @@ export type LatestRelease = {
   /** This platform's download, opened when the update cannot install in place. */
   url: string | null;
   handoff: HandoffPlan | null;
-  /** macOS and the Linux AppImage install the Tauri update directly; Windows goes through Shipyard. */
+  /** macOS and the Linux AppImage install the Tauri update directly; Windows goes through Installer. */
   inPlace: boolean;
 };
 

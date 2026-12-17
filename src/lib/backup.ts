@@ -20,7 +20,7 @@ import { localLibraryReady, readLocalLibrary, restoreLocalLibrary } from "@/lib/
 
 declare const __APP_VERSION__: string;
 
-const FORMAT = "harbor-backup";
+const FORMAT = "havoc-backup";
 const VERSION = 1;
 
 export type BackupSectionKey =
@@ -58,11 +58,11 @@ export const BACKUP_SECTIONS: readonly BackupSection[] = [
     label: "Theme & backgrounds",
     description: "Your chosen theme, custom themes, uploaded fonts, and the background image.",
     patterns: [
-      "harbor.theme",
-      "harbor.custom-themes.v1",
-      "harbor.theme-uploads.v1",
-      "harbor.theme-client-id",
-      "harbor.theme-unseen.v1",
+      "havoc.theme",
+      "havoc.custom-themes.v1",
+      "havoc.theme-uploads.v1",
+      "havoc.theme-client-id",
+      "havoc.theme-unseen.v1",
     ],
   },
   {
@@ -70,38 +70,38 @@ export const BACKUP_SECTIONS: readonly BackupSection[] = [
     label: "Home layout",
     description: "Home and detail view layout, page rows, pinned catalogs, and scroll memory.",
     patterns: [
-      "harbor.pageRows.",
-      "harbor.pagecollrows.v1",
-      "harbor.pinnedcatalogs.v1",
-      "harbor.discover.libImported",
-      "harbor.detailLayout",
-      "harbor.library.tab",
-      "harbor.scroll.v1",
+      "havoc.pageRows.",
+      "havoc.pagecollrows.v1",
+      "havoc.pinnedcatalogs.v1",
+      "havoc.discover.libImported",
+      "havoc.detailLayout",
+      "havoc.library.tab",
+      "havoc.scroll.v1",
     ],
   },
   {
     key: "settings",
     label: "Settings",
     description: "App settings and preferences, including parental controls.",
-    patterns: ["harbor.settings", "harbor.settingsNew.v1", "harbor.parental"],
+    patterns: ["havoc.settings", "havoc.settingsNew.v1", "havoc.parental"],
   },
   {
     key: "addons",
     label: "Addons",
     description: "Your installed addons, their order, and which ones are disabled.",
     patterns: [
-      "harbor.installed-addons",
-      "harbor.addons.",
-      "harbor.addonOrder",
-      "harbor.addonOrderBackups",
-      "harbor.sa.v1.",
+      "havoc.installed-addons",
+      "havoc.addons.",
+      "havoc.addonOrder",
+      "havoc.addonOrderBackups",
+      "havoc.sa.v1.",
     ],
   },
   {
     key: "profiles",
     label: "Profiles",
     description: "Your profiles, the active profile, and the profile picker.",
-    patterns: ["harbor.profiles.v1", "harbor.profile.lastSelectAt", "harbor.pickerShown"],
+    patterns: ["havoc.profiles.v1", "havoc.profile.lastSelectAt", "havoc.pickerShown"],
   },
   {
     key: "sessions",
@@ -109,11 +109,11 @@ export const BACKUP_SECTIONS: readonly BackupSection[] = [
     description: "Your saved Trakt, Simkl, MAL, AniList, and Letterboxd logins.",
     warning: true,
     patterns: [
-      "harbor.trakt.session.v1",
-      "harbor.simkl.session.v1",
-      "harbor.mal.session.v1",
-      "harbor.anilist.session.v1",
-      "harbor.letterboxd.session.v1",
+      "havoc.trakt.session.v1",
+      "havoc.simkl.session.v1",
+      "havoc.mal.session.v1",
+      "havoc.anilist.session.v1",
+      "havoc.letterboxd.session.v1",
     ],
   },
   {
@@ -121,15 +121,15 @@ export const BACKUP_SECTIONS: readonly BackupSection[] = [
     label: "Watchlist & favorites",
     description: "Your watchlist, local library, custom lists, collections, and favorites.",
     patterns: [
-      "harbor.watchlist.",
-      "harbor.localwatchlist.",
-      "harbor.localcw.",
-      "harbor.favorites.",
-      "harbor.charfavorites.",
-      "harbor.library.local.v1",
-      "harbor.library.local.removed.v1",
-      "harbor.customlists",
-      "harbor.collections",
+      "havoc.watchlist.",
+      "havoc.localwatchlist.",
+      "havoc.localcw.",
+      "havoc.favorites.",
+      "havoc.charfavorites.",
+      "havoc.library.local.v1",
+      "havoc.library.local.removed.v1",
+      "havoc.customlists",
+      "havoc.collections",
     ],
   },
   {
@@ -137,54 +137,54 @@ export const BACKUP_SECTIONS: readonly BackupSection[] = [
     label: "Watch progress & history",
     description: "Resume positions, watched flags, playback history, and manual watch marks.",
     patterns: [
-      "harbor.resume",
-      "harbor.watchedFlag.v1",
-      "harbor.watchedby.v1",
-      "harbor.watchevents.v1",
-      "harbor.moviewatched.v1",
-      "harbor.manualwatched",
-      "harbor.manualunwatched",
-      "harbor.hiddenepisodes.v1",
-      "harbor.lastseason.v1",
-      "harbor.playback-history.v1",
+      "havoc.resume",
+      "havoc.watchedFlag.v1",
+      "havoc.watchedby.v1",
+      "havoc.watchevents.v1",
+      "havoc.moviewatched.v1",
+      "havoc.manualwatched",
+      "havoc.manualunwatched",
+      "havoc.hiddenepisodes.v1",
+      "havoc.lastseason.v1",
+      "havoc.playback-history.v1",
     ],
   },
   {
     key: "searchHistory",
     label: "Search history",
     description: "Your recent search queries.",
-    patterns: ["harbor.search.recent"],
+    patterns: ["havoc.search.recent"],
   },
   {
     key: "playerLayouts",
     label: "Player layouts & prefs",
     description: "Player UI layout, volume, subtitle presets, and player preferences.",
-    patterns: ["harbor.player.", "harbor.sub.presets.v1"],
+    patterns: ["havoc.player.", "havoc.sub.presets.v1"],
   },
   {
     key: "iptv",
     label: "Live TV",
     description: "M3U URLs, favorites, the EPG guide style, and stats.",
-    patterns: ["harbor.iptv.", "harbor.guide.style"],
+    patterns: ["havoc.iptv.", "havoc.guide.style"],
   },
   {
     key: "iptvCredentials",
     label: "Xtream credentials",
     description: "Usernames and passwords for Xtream playlists.",
     warning: true,
-    patterns: ["harbor.iptv.credentials.v1"],
+    patterns: ["havoc.iptv.credentials.v1"],
   },
   {
     key: "feedDiscover",
     label: "Feed & Discover",
     description: "Feed preferences and Discover row state.",
-    patterns: ["harbor.feed", "harbor.discover."],
+    patterns: ["havoc.feed", "havoc.discover."],
   },
   {
     key: "manga",
     label: "Manga",
     description: "Manga library, reading progress, favorites, bookmarks, and reader prefs.",
-    patterns: ["harbor.manga.", "harbor.mangaread.", "harbor.mangafav.", "harbor.mangabookmarks."],
+    patterns: ["havoc.manga.", "havoc.mangaread.", "havoc.mangafav.", "havoc.mangabookmarks."],
   },
   {
     key: "miscState",
@@ -192,30 +192,30 @@ export const BACKUP_SECTIONS: readonly BackupSection[] = [
     description:
       "Onboarding flags, dismissed tips, reminders, the discovery queue, and watch party name.",
     patterns: [
-      "harbor.onboarding",
-      "harbor.hero-muted.v1",
-      "harbor.hero-known-audio.v1",
-      "harbor.surprise.recent.v1",
-      "harbor.voyage.v1",
-      "harbor.reminders.",
-      "harbor.auto-download.v1",
-      "harbor.queue.",
-      "harbor.custom-hover.v1",
-      "harbor.awardpacks.v1",
-      "harbor.cw.dismissed",
-      "harbor.advisory.ignored",
-      "harbor.calendar.filtersOpen",
-      "harbor.multiview.",
-      "harbor.memoryHud.open",
-      "harbor.webhook.lastTick",
-      "harbor.relayBannerDismissed",
-      "harbor.presence.status",
-      "harbor.kids.learn.v1",
-      "harbor.curfew.",
-      "harbor.avatar-synced.",
-      "harbor.libraryNameRepair.v1.",
-      "harbor.together.name",
-      "harbor.together.followHostExit",
+      "havoc.onboarding",
+      "havoc.hero-muted.v1",
+      "havoc.hero-known-audio.v1",
+      "havoc.surprise.recent.v1",
+      "havoc.voyage.v1",
+      "havoc.reminders.",
+      "havoc.auto-download.v1",
+      "havoc.queue.",
+      "havoc.custom-hover.v1",
+      "havoc.awardpacks.v1",
+      "havoc.cw.dismissed",
+      "havoc.advisory.ignored",
+      "havoc.calendar.filtersOpen",
+      "havoc.multiview.",
+      "havoc.memoryHud.open",
+      "havoc.webhook.lastTick",
+      "havoc.relayBannerDismissed",
+      "havoc.presence.status",
+      "havoc.kids.learn.v1",
+      "havoc.curfew.",
+      "havoc.avatar-synced.",
+      "havoc.libraryNameRepair.v1.",
+      "havoc.together.name",
+      "havoc.together.followHostExit",
     ],
   },
   {
@@ -275,14 +275,14 @@ export type Backup = {
 };
 
 function isPortable(key: string): boolean {
-  if (!key.startsWith("harbor.")) return false;
+  if (!key.startsWith("havoc.")) return false;
   // Update enrollment and staged-install state belong to this installation.
-  if (key.startsWith("harbor.update.")) return false;
-  if (key === "harbor.auth" || key.startsWith("harbor.auth.")) return false;
+  if (key.startsWith("havoc.update.")) return false;
+  if (key === "havoc.auth" || key.startsWith("havoc.auth.")) return false;
   if (key.startsWith(`${STREMIO_SESSION_SECRET_PREFIX}.`)) return false;
-  if (key === "harbor.together.clientId") return false;
+  if (key === "havoc.together.clientId") return false;
   // A link back to a watch party on this device, not something to restore elsewhere.
-  if (key === "harbor.together.lastRoom") return false;
+  if (key === "havoc.together.lastRoom") return false;
   return true;
 }
 
@@ -303,12 +303,12 @@ export async function buildBackup(selected?: BackupSectionKey[]): Promise<Backup
   }
   if (!sectionSet || sectionSet.has("watchlist")) {
     await localLibraryReady();
-    data["harbor.library.local.v1"] = JSON.stringify(readLocalLibrary());
+    data["havoc.library.local.v1"] = JSON.stringify(readLocalLibrary());
   }
   normalizeMangaHistory(data);
   // Without the credentials section, playlists that need a login (Xtream or a redacted typed URL) are left out entirely.
   if (sectionSet?.has("iptv") && !sectionSet.has("iptvCredentials")) {
-    const raw = data["harbor.iptv.playlists.v1"];
+    const raw = data["havoc.iptv.playlists.v1"];
     if (raw != null) {
       try {
         const parsed = JSON.parse(raw);
@@ -321,9 +321,9 @@ export async function buildBackup(selected?: BackupSectionKey[]): Promise<Backup
             (p: { kind?: string; url?: unknown; epgUrl?: unknown }) => !needsLogin(p),
           );
           if (filtered.length === 0) {
-            delete data["harbor.iptv.playlists.v1"];
+            delete data["havoc.iptv.playlists.v1"];
           } else {
-            data["harbor.iptv.playlists.v1"] = JSON.stringify(filtered);
+            data["havoc.iptv.playlists.v1"] = JSON.stringify(filtered);
           }
         }
       } catch {
@@ -357,7 +357,7 @@ export async function downloadBackup(selected?: BackupSectionKey[]): Promise<boo
   const backup = await buildBackup(selected);
   const text = JSON.stringify(backup, null, 2);
   const stamp = new Date().toISOString().slice(0, 10);
-  return downloadText(`harbor-backup-${stamp}.harbx`, text, ["harbx"], "Harbor backup");
+  return downloadText(`havoc-backup-${stamp}.harbx`, text, ["harbx"], "Havoc Cine backup");
 }
 
 /**
@@ -371,7 +371,7 @@ export async function pickBackupFile(): Promise<string | null> {
   const path = await open({
     multiple: false,
     directory: false,
-    filters: [{ name: "Harbor backup", extensions: ["harbx", "json"] }],
+    filters: [{ name: "Havoc Cine backup", extensions: ["harbx", "json"] }],
   });
   if (typeof path !== "string") return null;
   const { readTextFile } = await import("@tauri-apps/plugin-fs");
@@ -381,7 +381,7 @@ export async function pickBackupFile(): Promise<string | null> {
 export type BackupValidationError =
   | "That file is not valid JSON."
   | "Unrecognized file."
-  | "This is not a Harbor backup file."
+  | "This is not a Havoc Cine backup file."
   | "This backup has no data in it."
   | "This backup contained nothing restorable.";
 
@@ -401,7 +401,7 @@ export function parseBackup(text: string): ParsedBackup {
   }
   const b = json as Partial<Backup>;
   if (b.format !== FORMAT) {
-    return { ok: false, error: "This is not a Harbor backup file." };
+    return { ok: false, error: "This is not a Havoc Cine backup file." };
   }
   if (!b.data || typeof b.data !== "object") {
     return { ok: false, error: "This backup has no data in it." };
@@ -454,18 +454,18 @@ export function backupSections(backup: Backup): BackupSectionKey[] {
  * generated id like "p_mqxx2agk_ez1zro" (see createProfile in profiles.tsx).
  */
 const PROFILE_ID_RE = /^(?:default|p_[a-z0-9]+_[a-z0-9]+)$/;
-const PROFILES_STATE_KEY = "harbor.profiles.v1";
+const PROFILES_STATE_KEY = "havoc.profiles.v1";
 
 // Backups use the original portable history format, not internal bucket keys.
 // Flatten before retargeting, including backups produced by earlier builds.
 const MANGA_HISTORY_BASE =
-  /^harbor\.mangaread\.(?:chapters\.)?v1\.(?:default|p_[a-z0-9]+_[a-z0-9]+)$/;
+  /^havoc\.mangaread\.(?:chapters\.)?v1\.(?:default|p_[a-z0-9]+_[a-z0-9]+)$/;
 const MANGA_HISTORY_BUCKET =
-  /^(harbor\.mangaread\.(?:chapters\.)?v1\.(?:default|p_[a-z0-9]+_[a-z0-9]+))\.bucket\.([0-9]+)$/;
+  /^(havoc\.mangaread\.(?:chapters\.)?v1\.(?:default|p_[a-z0-9]+_[a-z0-9]+))\.bucket\.([0-9]+)$/;
 function normalizeMangaHistory(data: Record<string, string>): void {
   for (const [base, value] of Object.entries(data)) {
     if (!MANGA_HISTORY_BASE.test(base) || value !== '{"sharded":1}') continue;
-    const read = base.startsWith("harbor.mangaread.chapters.");
+    const read = base.startsWith("havoc.mangaread.chapters.");
     const progress: unknown[] = [];
     const chapters: Record<string, unknown> = Object.create(null);
     for (let i = 0; i < 32; i++) {
@@ -511,7 +511,7 @@ function profileSuffixOf(key: string): string | null {
  * per profile. A scoped restore maps either shape onto the active profile;
  * full backups retain their original profile layout.
  */
-const BARE_BASES = new Set(["harbor.watchlist.v1", "harbor.watchlist.aggregate.v1"]);
+const BARE_BASES = new Set(["havoc.watchlist.v1", "havoc.watchlist.aggregate.v1"]);
 
 function retargetProfileKeys(data: Record<string, string>): Record<string, string> {
   const target = activeProfileId();
@@ -547,10 +547,10 @@ export async function applyBackup(backup: Backup): Promise<void> {
   );
   normalizeMangaHistory(portable);
   const data = retargetProfileKeys(portable);
-  const localLibrary = data["harbor.library.local.v1"];
+  const localLibrary = data["havoc.library.local.v1"];
   if (localLibrary != null) {
     restoreLocalLibrary(localLibrary);
-    delete data["harbor.library.local.v1"];
+    delete data["havoc.library.local.v1"];
   }
 
   // Whole-domain wiping is reserved for legacy full backups (no sections

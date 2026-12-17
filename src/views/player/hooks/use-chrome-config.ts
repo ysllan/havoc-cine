@@ -15,7 +15,7 @@ export function useChromeConfig(chromeTheme: "stremio" | "default") {
     setChromeConfig(readPlayerChromeConfig(chromeTheme));
     const refresh = () => setChromeConfig(readPlayerChromeConfig(chromeTheme));
     const onStorage = (e: StorageEvent) => {
-      if (e.key === "harbor.player.chrome.profiles.v1") refresh();
+      if (e.key === "havoc.player.chrome.profiles.v1") refresh();
     };
     window.addEventListener(PLAYER_CHROME_CHANGED_EVENT, refresh);
     window.addEventListener("storage", onStorage);

@@ -5,9 +5,9 @@ import { uploadNuvioCustomAvatar } from "../src/lib/nuvio/nuvio-profiles";
 
 function setNuvioState() {
   localStorage.clear();
-  localStorage.setItem("harbor.account-provider", "nuvio");
+  localStorage.setItem("havoc.account-provider", "nuvio");
   localStorage.setItem(
-    "harbor.nuvio.state.v1",
+    "havoc.nuvio.state.v1",
     JSON.stringify({
       session: { access_token: "token", user: { id: "acc-avatar" } },
       profiles: [{ profile_index: 1, name: "Profile 1", pin_enabled: false }],

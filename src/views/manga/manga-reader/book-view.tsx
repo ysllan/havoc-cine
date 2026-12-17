@@ -18,7 +18,7 @@ import { mangaPaperOptions, paperReturnProgress, physicalBookTurn } from "@/lib/
 import { createBookLiveImages } from "./book-live-images";
 
 const BASE = "/flipbook";
-const NAME = "harborBook";
+const NAME = "havocBook";
 let bookGeneration = 0;
 const isTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 const hostOf = (u: string): string => {
@@ -53,15 +53,15 @@ const CHROME_HIDDEN = [
   ".flipbook-left-arrow",
   ".flipbook-right-arrow",
 ]
-  .map((c) => `.harbor-flipbook ${c}`)
+  .map((c) => `.havoc-flipbook ${c}`)
   .join(",");
 
 let loaded: Promise<void> | null = null;
 
 function ensureStyle() {
-  if (document.getElementById("harbor-flipbook-chrome")) return;
+  if (document.getElementById("havoc-flipbook-chrome")) return;
   const st = document.createElement("style");
-  st.id = "harbor-flipbook-chrome";
+  st.id = "havoc-flipbook-chrome";
   st.textContent = `${CHROME_HIDDEN}{display:none!important}`;
   document.head.appendChild(st);
 }
@@ -73,9 +73,9 @@ function loadFlipbook(): Promise<void> {
       resolve();
       return;
     }
-    if (!document.getElementById("harbor-flipbook-css")) {
+    if (!document.getElementById("havoc-flipbook-css")) {
       const css = document.createElement("link");
-      css.id = "harbor-flipbook-css";
+      css.id = "havoc-flipbook-css";
       css.rel = "stylesheet";
       css.href = `${BASE}/css/flipbook.min.css`;
       document.head.appendChild(css);
@@ -423,7 +423,7 @@ export function BookFlip({
       inst = new Ctor(ref.current, {
         name: eventName,
         pages: pages.map((src) => ({ src })),
-        // Harbor's Tauri/WebView origin can be http:. The vendor defaults to
+        // Havoc Cine's Tauri/WebView origin can be http:. The vendor defaults to
         // matchProtocol=true and silently rewrites https: chapter URLs to http:,
         // defeating verified image recovery and breaking signed image CDNs.
         matchProtocol: false,
@@ -636,7 +636,7 @@ export function BookFlip({
         className="h-full w-full"
         style={{ transformOrigin: "center center", willChange: "transform" }}
       >
-        <div ref={ref} data-manga-night-book className="harbor-flipbook h-full w-full" />
+        <div ref={ref} data-manga-night-book className="havoc-flipbook h-full w-full" />
       </div>
     </div>
   );

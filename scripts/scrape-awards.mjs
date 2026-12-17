@@ -587,7 +587,7 @@ async function fetchPageHtml(pageTitle) {
     const res = await fetch(`${ACTION_API}?${params}`, {
       headers: {
         Accept: "application/json",
-        "User-Agent": "harbor-awards-scraper/1.0 (https://harbor.local)",
+        "User-Agent": "havoc-awards-scraper/1.0 (https://havoc.local)",
       },
     });
     if (res.status === 429 || res.status === 503) {

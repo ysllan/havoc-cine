@@ -51,7 +51,7 @@ export const PROFILE_COLORS = [
 
 export type ProfileColor = string;
 
-export function defaultNuvioHarborProfile(slot = 1): Profile {
+export function defaultNuvioHavocProfile(slot = 1): Profile {
   return {
     id: `nuvio-${slot}`,
     name: slot === 1 ? "Primary" : `Profile ${slot}`,
@@ -67,10 +67,10 @@ export function defaultNuvioHarborProfile(slot = 1): Profile {
   };
 }
 
-function nuvioProfileToHarborProfile(p: NuvioProfile): Profile {
+function nuvioProfileToHavocProfile(p: NuvioProfile): Profile {
   let lockedTabs: HiddenTabs | null = null;
   try {
-    const raw = localStorage.getItem(`harbor.nuvio.locked-tabs.${p.profile_index}`);
+    const raw = localStorage.getItem(`havoc.nuvio.locked-tabs.${p.profile_index}`);
     if (raw) lockedTabs = JSON.parse(raw);
   } catch {
     /* ignore */
@@ -102,53 +102,53 @@ export const DEFAULT_KID: KidConfig = { age: 7, curfewMinutes: null, parentPinHa
 // sync roster apply both purge, and a key that only one of them knows about is a leak
 // that outlives the profile.
 const PROFILE_KEY_PREFIXES = [
-  "harbor.games.sims.folder:",
-  "harbor.games.ffxiv.center:",
-  "harbor.games.eve.route:",
-  "harbor.auth.",
-  "harbor.games.search-view:",
-  "harbor.games.download-notified.v1.",
-  "harbor.theme-session.",
-  "harbor.localcw.v1.",
-  "harbor.localcw.private.v1.",
-  "harbor.resume.private.v1.",
-  "harbor.cw.dismissed.private.v1.",
-  "harbor.favorites.v1.",
-  "harbor.charfavorites.v1.",
-  "harbor.mangafav.v1.",
-  "harbor.mangaread.v1.",
-  "harbor.mangaread.chapters.v1.",
-  "harbor.manga.match.mal.v1.",
-  "harbor.manga.match.anilist.v1.",
-  "harbor.localwatchlist.v1.",
-  "harbor.settings.",
-  "harbor.nuvio.profile-map.",
-  "harbor.trakt.session.v1.",
-  "harbor.simkl.session.v1.",
-  "harbor.anilist.session.v1.",
-  "harbor.mal.session.v1.",
-  "harbor.simkl.cache.v2.",
-  "harbor.anilist.synced.v1.",
-  "harbor.mal.synced.v1.",
-  "harbor.moviewatched.v1.",
-  "harbor.watchedFlag.v1.",
-  "harbor.manualwatched.v1.",
-  "harbor.manualunwatched.v1.",
-  "harbor.manualwatched.meta.v1.",
-  "harbor.manualwatched.dismissed.v1.",
-  "harbor.manualunwatched.at.v1.",
-  "harbor.manualwatched.fromremote.v1.",
-  "harbor.watchevents.v1.",
-  "harbor.playback-history.v1.",
-  "harbor.watchlist.v1.",
-  "harbor.watchlist.aggregate.v1.",
-  "harbor.customlists.v1.",
-  "harbor.customlists.",
-  "harbor.mangalists.v1.",
-  "harbor.collections.",
-  "harbor.installed-addons.",
-  "harbor.addons.disabled.",
-  "harbor.stremio.freshwatched.v1.",
+  "havoc.games.sims.folder:",
+  "havoc.games.ffxiv.center:",
+  "havoc.games.eve.route:",
+  "havoc.auth.",
+  "havoc.games.search-view:",
+  "havoc.games.download-notified.v1.",
+  "havoc.theme-session.",
+  "havoc.localcw.v1.",
+  "havoc.localcw.private.v1.",
+  "havoc.resume.private.v1.",
+  "havoc.cw.dismissed.private.v1.",
+  "havoc.favorites.v1.",
+  "havoc.charfavorites.v1.",
+  "havoc.mangafav.v1.",
+  "havoc.mangaread.v1.",
+  "havoc.mangaread.chapters.v1.",
+  "havoc.manga.match.mal.v1.",
+  "havoc.manga.match.anilist.v1.",
+  "havoc.localwatchlist.v1.",
+  "havoc.settings.",
+  "havoc.nuvio.profile-map.",
+  "havoc.trakt.session.v1.",
+  "havoc.simkl.session.v1.",
+  "havoc.anilist.session.v1.",
+  "havoc.mal.session.v1.",
+  "havoc.simkl.cache.v2.",
+  "havoc.anilist.synced.v1.",
+  "havoc.mal.synced.v1.",
+  "havoc.moviewatched.v1.",
+  "havoc.watchedFlag.v1.",
+  "havoc.manualwatched.v1.",
+  "havoc.manualunwatched.v1.",
+  "havoc.manualwatched.meta.v1.",
+  "havoc.manualwatched.dismissed.v1.",
+  "havoc.manualunwatched.at.v1.",
+  "havoc.manualwatched.fromremote.v1.",
+  "havoc.watchevents.v1.",
+  "havoc.playback-history.v1.",
+  "havoc.watchlist.v1.",
+  "havoc.watchlist.aggregate.v1.",
+  "havoc.customlists.v1.",
+  "havoc.customlists.",
+  "havoc.mangalists.v1.",
+  "havoc.collections.",
+  "havoc.installed-addons.",
+  "havoc.addons.disabled.",
+  "havoc.stremio.freshwatched.v1.",
 ];
 
 function purgeProfileStorage(id: string): void {
@@ -161,15 +161,15 @@ function purgeProfileStorage(id: string): void {
     // Also drops the session's secrets.json mirror, so a later WebView wipe cannot bring it back.
     writeStremioSession(id, null);
     for (const prefix of PROFILE_KEY_PREFIXES) localStorage.removeItem(`${prefix}${id}`);
-    localStorage.removeItem(`harbor.games.search-history.v1:${encodeURIComponent(id)}`);
-    localStorage.removeItem(`harbor.league.pool:${encodeURIComponent(id)}`);
-    const tftPrefix = `harbor.games.tft.teams:${encodeURIComponent(id)}:`;
+    localStorage.removeItem(`havoc.games.search-history.v1:${encodeURIComponent(id)}`);
+    localStorage.removeItem(`havoc.league.pool:${encodeURIComponent(id)}`);
+    const tftPrefix = `havoc.games.tft.teams:${encodeURIComponent(id)}:`;
     for (let index = localStorage.length - 1; index >= 0; index--) {
       const key = localStorage.key(index);
       if (
         key?.startsWith(tftPrefix) ||
-        key?.startsWith(`harbor.mangaread.v1.${id}.bucket.`) ||
-        key?.startsWith(`harbor.mangaread.chapters.v1.${id}.bucket.`)
+        key?.startsWith(`havoc.mangaread.v1.${id}.bucket.`) ||
+        key?.startsWith(`havoc.mangaread.chapters.v1.${id}.bucket.`)
       )
         localStorage.removeItem(key);
     }
@@ -268,11 +268,11 @@ type ProfilesValue = {
   clearSessionUnlocks: () => void;
 };
 
-const STORAGE_KEY = "harbor.profiles.v1";
-const TOGETHER_NAME_KEY = "harbor.together.name";
-const SETTINGS_KEY = "harbor.settings";
-const SHARED_SETTINGS_KEY = "harbor.settings.shared";
-const LEGACY_PARENTAL_KEY = "harbor.parental";
+const STORAGE_KEY = "havoc.profiles.v1";
+const TOGETHER_NAME_KEY = "havoc.together.name";
+const SETTINGS_KEY = "havoc.settings";
+const SHARED_SETTINGS_KEY = "havoc.settings.shared";
+const LEGACY_PARENTAL_KEY = "havoc.parental";
 
 function readLaunchSettingsRaw(): string | null {
   try {
@@ -336,14 +336,14 @@ function readSettingsIdentity(): { color: string | null; avatar: string | null }
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (!raw) return { color: null, avatar: null };
-    const parsed = JSON.parse(raw) as { harborColor?: unknown; harborAvatar?: unknown };
+    const parsed = JSON.parse(raw) as { havocColor?: unknown; havocAvatar?: unknown };
     const color =
-      typeof parsed.harborColor === "string" && /^#[0-9a-f]{6}$/i.test(parsed.harborColor)
-        ? parsed.harborColor
+      typeof parsed.havocColor === "string" && /^#[0-9a-f]{6}$/i.test(parsed.havocColor)
+        ? parsed.havocColor
         : null;
     const avatar =
-      typeof parsed.harborAvatar === "string" && parsed.harborAvatar.length > 0
-        ? parsed.harborAvatar
+      typeof parsed.havocAvatar === "string" && parsed.havocAvatar.length > 0
+        ? parsed.havocAvatar
         : null;
     return { color, avatar };
   } catch {
@@ -386,7 +386,7 @@ function launchDefault(profiles: Profile[]): Profile | null {
   const p = profiles.find((x) => x.id === id);
   return p && !p.passwordHash ? p : null;
 }
-const LAST_SELECT_KEY = "harbor.profile.lastSelectAt";
+const LAST_SELECT_KEY = "havoc.profile.lastSelectAt";
 function readLastProfileSelectAt(): number {
   try {
     return Number(localStorage.getItem(LAST_SELECT_KEY)) || 0;
@@ -608,9 +608,9 @@ function newId(): string {
 
 function migrateLegacyStremioAuth(profiles: Profile[]): void {
   try {
-    if (localStorage.getItem("harbor.auth.migrated.v1")) return;
+    if (localStorage.getItem("havoc.auth.migrated.v1")) return;
     const primary = profiles.find((p) => p.isPrimary) ?? profiles[0];
-    const legacy = localStorage.getItem("harbor.auth");
+    const legacy = localStorage.getItem("havoc.auth");
     if (primary && legacy && !localStorage.getItem(stremioSessionKey(primary.id))) {
       let valid = false;
       try {
@@ -621,7 +621,7 @@ function migrateLegacyStremioAuth(profiles: Profile[]): void {
       }
       if (valid) writeStremioSession(primary.id, legacy);
     }
-    localStorage.setItem("harbor.auth.migrated.v1", "1");
+    localStorage.setItem("havoc.auth.migrated.v1", "1");
   } catch {
     /* ignore */
   }
@@ -642,7 +642,7 @@ export function CompanionProfilesProvider({ children }: { children: ReactNode })
   }, []);
   const value = useMemo<ProfilesValue>(() => {
     const mainWindowOnly = (): never => {
-      throw new Error("Profile changes must be made in the main Harbor window");
+      throw new Error("Profile changes must be made in the main Havoc Cine window");
     };
     const isNuvio = isNuvioProviderActive();
     const nuvioState = isNuvio ? loadNuvioState() : null;
@@ -653,15 +653,15 @@ export function CompanionProfilesProvider({ children }: { children: ReactNode })
       : null;
     const effectiveActiveProfile = isNuvio
       ? activeNuvio
-        ? nuvioProfileToHarborProfile(activeNuvio)
-        : defaultNuvioHarborProfile(1)
+        ? nuvioProfileToHavocProfile(activeNuvio)
+        : defaultNuvioHavocProfile(1)
       : (state.profiles.find((p) => p.id === state.activeId) ?? null);
     const effectiveProfiles = isNuvio
       ? nuvioState && nuvioState.profiles.length > 0
         ? [...nuvioState.profiles]
             .sort((a, b) => a.profile_index - b.profile_index)
-            .map(nuvioProfileToHarborProfile)
-        : [defaultNuvioHarborProfile(1)]
+            .map(nuvioProfileToHavocProfile)
+        : [defaultNuvioHavocProfile(1)]
       : state.profiles;
     const effectiveActiveId = isNuvio
       ? activeNuvio
@@ -728,9 +728,9 @@ export function ProfilesProvider({ children }: { children: ReactNode }) {
     let defaultProfileId = "";
     let nuvioDefaultId = "";
     try {
-      const explicit = localStorage.getItem("harbor.account-provider");
+      const explicit = localStorage.getItem("havoc.account-provider");
       if (explicit) provider = explicit;
-      for (const key of ["harbor.settings.shared", "harbor.settings", "harbor.settings.v1"]) {
+      for (const key of ["havoc.settings.shared", "havoc.settings", "havoc.settings.v1"]) {
         const rawSettings = localStorage.getItem(key);
         if (rawSettings) {
           const s = JSON.parse(rawSettings);
@@ -793,7 +793,7 @@ export function ProfilesProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     writeState(state);
-    window.dispatchEvent(new CustomEvent("harbor:profiles-updated"));
+    window.dispatchEvent(new CustomEvent("havoc:profiles-updated"));
   }, [state]);
 
   const [nuvioState, setNuvioState] = useState(() => loadNuvioState());
@@ -807,15 +807,15 @@ export function ProfilesProvider({ children }: { children: ReactNode }) {
     const onNuvioSync = () => {
       setNuvioState(loadNuvioState());
     };
-    window.addEventListener("harbor:account-provider-changed", onProviderChange);
-    window.addEventListener("harbor:nuvio-state-changed", onNuvioSync);
-    window.addEventListener("harbor:nuvio-profile-changed", onNuvioSync);
-    window.addEventListener("harbor:nuvio-profiles-updated", onNuvioSync);
+    window.addEventListener("havoc:account-provider-changed", onProviderChange);
+    window.addEventListener("havoc:nuvio-state-changed", onNuvioSync);
+    window.addEventListener("havoc:nuvio-profile-changed", onNuvioSync);
+    window.addEventListener("havoc:nuvio-profiles-updated", onNuvioSync);
     return () => {
-      window.removeEventListener("harbor:account-provider-changed", onProviderChange);
-      window.removeEventListener("harbor:nuvio-state-changed", onNuvioSync);
-      window.removeEventListener("harbor:nuvio-profile-changed", onNuvioSync);
-      window.removeEventListener("harbor:nuvio-profiles-updated", onNuvioSync);
+      window.removeEventListener("havoc:account-provider-changed", onProviderChange);
+      window.removeEventListener("havoc:nuvio-state-changed", onNuvioSync);
+      window.removeEventListener("havoc:nuvio-profile-changed", onNuvioSync);
+      window.removeEventListener("havoc:nuvio-profiles-updated", onNuvioSync);
     };
   }, []);
 
@@ -829,7 +829,7 @@ export function ProfilesProvider({ children }: { children: ReactNode }) {
 
   const effectiveActiveProfile = useMemo(() => {
     if (isNuvio) {
-      return activeNuvio ? nuvioProfileToHarborProfile(activeNuvio) : defaultNuvioHarborProfile(1);
+      return activeNuvio ? nuvioProfileToHavocProfile(activeNuvio) : defaultNuvioHavocProfile(1);
     }
     return state.profiles.find((p) => p.id === state.activeId) ?? null;
   }, [isNuvio, activeNuvio, state.profiles, state.activeId]);
@@ -838,8 +838,8 @@ export function ProfilesProvider({ children }: { children: ReactNode }) {
     if (isNuvio) {
       const sorted = [...nuvioState.profiles].sort((a, b) => a.profile_index - b.profile_index);
       return sorted.length > 0
-        ? sorted.map(nuvioProfileToHarborProfile)
-        : [defaultNuvioHarborProfile(1)];
+        ? sorted.map(nuvioProfileToHavocProfile)
+        : [defaultNuvioHavocProfile(1)];
     }
     return state.profiles;
   }, [isNuvio, nuvioState.profiles, state.profiles]);
@@ -893,9 +893,9 @@ export function ProfilesProvider({ children }: { children: ReactNode }) {
         setPickerOpen(true);
       }, 150);
     };
-    window.addEventListener("harbor:account-provider-changed", onProviderChange);
+    window.addEventListener("havoc:account-provider-changed", onProviderChange);
     return () => {
-      window.removeEventListener("harbor:account-provider-changed", onProviderChange);
+      window.removeEventListener("havoc:account-provider-changed", onProviderChange);
       if (timer !== null) window.clearTimeout(timer);
     };
   }, [clearSessionUnlocks]);
@@ -911,7 +911,7 @@ export function ProfilesProvider({ children }: { children: ReactNode }) {
     }
     // THE GATE LIVES HERE, not in the UI. It used to be duplicated in picker-modal and
     // use-account-menu, and RemoteOpenBridge has neither: it calls selectProfile(id)
-    // straight off a harbor:remote-set-profile event, so a paired phone walked past
+    // straight off a havoc:remote-set-profile event, so a paired phone walked past
     // every profile PIN including a kid profile's parent PIN. Gated callers already
     // pass { unlocked: true } after verifying, so they are unaffected and the remote
     // now fails closed.
@@ -929,7 +929,7 @@ export function ProfilesProvider({ children }: { children: ReactNode }) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
       }
     } catch {}
-    window.dispatchEvent(new CustomEvent("harbor:active-profile-changed", { detail: { id } }));
+    window.dispatchEvent(new CustomEvent("havoc:active-profile-changed", { detail: { id } }));
     setState((s) => ({ ...s, activeId: id }));
     setPickerOpen(false);
     setPickerViewState({ kind: "list" });
@@ -943,10 +943,10 @@ export function ProfilesProvider({ children }: { children: ReactNode }) {
       if (mins <= 0) return;
       let provider = "stremio";
       try {
-        const explicit = localStorage.getItem("harbor.account-provider");
+        const explicit = localStorage.getItem("havoc.account-provider");
         if (explicit) provider = explicit;
         else {
-          for (const key of ["harbor.settings.shared", "harbor.settings", "harbor.settings.v1"]) {
+          for (const key of ["havoc.settings.shared", "havoc.settings", "havoc.settings.v1"]) {
             const raw = localStorage.getItem(key);
             if (raw) {
               const parsed = JSON.parse(raw);
@@ -1023,13 +1023,13 @@ export function ProfilesProvider({ children }: { children: ReactNode }) {
       if (patch.lockedTabs !== undefined) {
         if (patch.lockedTabs && anyTabLocked(patch.lockedTabs)) {
           localStorage.setItem(
-            `harbor.nuvio.locked-tabs.${slot}`,
+            `havoc.nuvio.locked-tabs.${slot}`,
             JSON.stringify(patch.lockedTabs),
           );
         } else {
-          localStorage.removeItem(`harbor.nuvio.locked-tabs.${slot}`);
+          localStorage.removeItem(`havoc.nuvio.locked-tabs.${slot}`);
         }
-        window.dispatchEvent(new Event("harbor:nuvio-profiles-updated"));
+        window.dispatchEvent(new Event("havoc:nuvio-profiles-updated"));
       }
       updateNuvioProfile(slot, nuvioPatch);
       return;
@@ -1038,11 +1038,11 @@ export function ProfilesProvider({ children }: { children: ReactNode }) {
       const isTargetPrimary = s.profiles.find((p) => p.id === id)?.isPrimary;
       if (isTargetPrimary && patch.avatar !== undefined) {
         try {
-          for (const key of ["harbor.settings.shared", "harbor.settings", "harbor.settings.v1"]) {
+          for (const key of ["havoc.settings.shared", "havoc.settings", "havoc.settings.v1"]) {
             const raw = localStorage.getItem(key);
             if (raw) {
               const parsed = JSON.parse(raw);
-              parsed.harborAvatar = patch.avatar;
+              parsed.havocAvatar = patch.avatar;
               localStorage.setItem(key, JSON.stringify(parsed));
             }
           }
@@ -1094,7 +1094,7 @@ export function ProfilesProvider({ children }: { children: ReactNode }) {
   );
 
   // The sync roster reads and applies through the provider, never through
-  // harbor.profiles.v1 directly: this component persists its own state on every change
+  // havoc.profiles.v1 directly: this component persists its own state on every change
   // and never reads that key back, so an external write is clobbered on the next render.
   useEffect(() => {
     configureRosterStore({
@@ -1139,9 +1139,9 @@ export function ProfilesProvider({ children }: { children: ReactNode }) {
       writeState(nextState);
       return nextState;
     });
-    window.dispatchEvent(new CustomEvent("harbor:profiles-updated"));
-    window.dispatchEvent(new CustomEvent("harbor:active-profile-changed"));
-    window.dispatchEvent(new CustomEvent("harbor:secondary-privileges-changed"));
+    window.dispatchEvent(new CustomEvent("havoc:profiles-updated"));
+    window.dispatchEvent(new CustomEvent("havoc:active-profile-changed"));
+    window.dispatchEvent(new CustomEvent("havoc:secondary-privileges-changed"));
   }, []);
 
   const value = useMemo<ProfilesValue>(
@@ -1199,10 +1199,10 @@ export function useActiveKid(): KidConfig | null {
       if (isNuvioProviderActive()) {
         const slot = loadNuvioState().activeProfileIndex || 1;
         if (slot === 1) {
-          localStorage.removeItem("harbor.nuvio.kid.1");
+          localStorage.removeItem("havoc.nuvio.kid.1");
           return null;
         }
-        const raw = localStorage.getItem(`harbor.nuvio.kid.${slot}`);
+        const raw = localStorage.getItem(`havoc.nuvio.kid.${slot}`);
         return raw ? JSON.parse(raw) : null;
       }
     } catch {}
@@ -1215,11 +1215,11 @@ export function useActiveKid(): KidConfig | null {
         if (isNuvioProviderActive()) {
           const slot = loadNuvioState().activeProfileIndex || 1;
           if (slot === 1) {
-            localStorage.removeItem("harbor.nuvio.kid.1");
+            localStorage.removeItem("havoc.nuvio.kid.1");
             setNuvioKid(null);
             return;
           }
-          const raw = localStorage.getItem(`harbor.nuvio.kid.${slot}`);
+          const raw = localStorage.getItem(`havoc.nuvio.kid.${slot}`);
           setNuvioKid(raw ? JSON.parse(raw) : null);
           return;
         }
@@ -1227,18 +1227,18 @@ export function useActiveKid(): KidConfig | null {
       setNuvioKid(null);
     };
 
-    window.addEventListener("harbor:nuvio-profile-changed", update);
-    window.addEventListener("harbor:nuvio-state-changed", update);
-    window.addEventListener("harbor:nuvio-profiles-updated", update);
-    window.addEventListener("harbor:account-provider-changed", update);
-    window.addEventListener("harbor:settings-changed", update);
+    window.addEventListener("havoc:nuvio-profile-changed", update);
+    window.addEventListener("havoc:nuvio-state-changed", update);
+    window.addEventListener("havoc:nuvio-profiles-updated", update);
+    window.addEventListener("havoc:account-provider-changed", update);
+    window.addEventListener("havoc:settings-changed", update);
     window.addEventListener("storage", update);
     return () => {
-      window.removeEventListener("harbor:nuvio-profile-changed", update);
-      window.removeEventListener("harbor:nuvio-state-changed", update);
-      window.removeEventListener("harbor:nuvio-profiles-updated", update);
-      window.removeEventListener("harbor:account-provider-changed", update);
-      window.removeEventListener("harbor:settings-changed", update);
+      window.removeEventListener("havoc:nuvio-profile-changed", update);
+      window.removeEventListener("havoc:nuvio-state-changed", update);
+      window.removeEventListener("havoc:nuvio-profiles-updated", update);
+      window.removeEventListener("havoc:account-provider-changed", update);
+      window.removeEventListener("havoc:settings-changed", update);
       window.removeEventListener("storage", update);
     };
   }, []);

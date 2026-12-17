@@ -65,7 +65,7 @@ fn lot_definition_group_is_unknown_and_model_group_is_exact() {
 #[test]
 #[ignore = "requires original creator package"]
 fn real_creator_furniture_has_matching_catalog_and_object_definition_identities() {
-    let bytes = std::fs::read(std::env::var("HARBOR_SIMS_OBJECT_FIXTURE").unwrap()).unwrap();
+    let bytes = std::fs::read(std::env::var("HAVOC_SIMS_OBJECT_FIXTURE").unwrap()).unwrap();
     // Actual MIT-licensed Caerfinon JacAudacityOfBacon furniture package.
     // These controlled creation references test matching, not an original lot.
     let definition = 0xae0bbb021ff73759;

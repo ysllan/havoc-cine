@@ -7,7 +7,7 @@ import type { ResolvedAddon } from "@/lib/addons-store/store";
 import { useT } from "@/lib/i18n";
 import { addonKey, idOf, nameOf, subtitleFromManifest } from "./addons-utils";
 
-const LAYOUT_KEY = "harbor.addons.installedLayout";
+const LAYOUT_KEY = "havoc.addons.installedLayout";
 
 type InstalledLayout = "columns" | "list";
 
@@ -199,7 +199,7 @@ function InstalledRow({
     setEnabled(next);
     setAddonEnabled(r.transportUrl, next);
     window.dispatchEvent(
-      new CustomEvent("harbor:addons-changed", { detail: { id: idOf(r), enabled: next } }),
+      new CustomEvent("havoc:addons-changed", { detail: { id: idOf(r), enabled: next } }),
     );
   };
 

@@ -4,10 +4,10 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import type { DeckAdoptRequest } from "./deck-primary";
 import type { MusicPlayerState } from "./types";
 
-const EVENT = "harbor://music-sync";
-const ASK = "harbor://music-sync-ask";
-const CMD = "harbor://music-command";
-const ADOPTED = "harbor://music-adopted";
+const EVENT = "havoc://music-sync";
+const ASK = "havoc://music-sync-ask";
+const CMD = "havoc://music-command";
+const ADOPTED = "havoc://music-adopted";
 const IS_TAURI = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
 export type DeckSnapshot = Pick<
@@ -32,7 +32,7 @@ function label(): string {
 }
 
 export function isDeckWindow(): boolean {
-  return label() === "harbor-dj";
+  return label() === "havoc-dj";
 }
 
 let lastKey = "";

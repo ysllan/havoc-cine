@@ -1,7 +1,7 @@
 import { Check, ChevronRight, Library, Sparkles, Star, TrendingUp } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AgeGateModal } from "@/components/age-gate-modal";
-import { HarborLoader } from "@/components/harbor-loader";
+import { HavocLoader } from "@/components/havoc-loader";
 import { useScrollMemory, useView } from "@/lib/view";
 import { useSessionState } from "@/lib/session-state";
 import { useSettings } from "@/lib/settings";
@@ -136,11 +136,11 @@ export function AddonsView({ active = true }: { active?: boolean }) {
     void import("@/lib/deep-link").then(
       ({ onDeepLinkInstall, consumePendingDeepLink, clearPendingDeepLink }) => {
         const pending = consumePendingDeepLink();
-        if (pending && !window.__harborInstallerOpen) {
+        if (pending && !window.__havocInstallerOpen) {
           setInstallModal({ kind: "install", url: pending });
         }
         unlisten = onDeepLinkInstall((rawUrl) => {
-          if (window.__harborInstallerOpen) return;
+          if (window.__havocInstallerOpen) return;
           clearPendingDeepLink();
           setInstallModal({ kind: "install", url: rawUrl });
         });
@@ -153,8 +153,8 @@ export function AddonsView({ active = true }: { active?: boolean }) {
 
   useEffect(() => {
     const onChange = () => refetch();
-    window.addEventListener("harbor:addons-changed", onChange);
-    return () => window.removeEventListener("harbor:addons-changed", onChange);
+    window.addEventListener("havoc:addons-changed", onChange);
+    return () => window.removeEventListener("havoc:addons-changed", onChange);
   }, [refetch]);
 
   const showToast = (
@@ -208,7 +208,7 @@ export function AddonsView({ active = true }: { active?: boolean }) {
         r.transportUrl,
       );
       window.dispatchEvent(
-        new CustomEvent("harbor:addons-changed", {
+        new CustomEvent("havoc:addons-changed", {
           detail: { id: addon.manifest.id, installed: true },
         }),
       );
@@ -228,7 +228,7 @@ export function AddonsView({ active = true }: { active?: boolean }) {
     try {
       const result = await installFromUrl(rawUrl);
       window.dispatchEvent(
-        new CustomEvent("harbor:addons-changed", {
+        new CustomEvent("havoc:addons-changed", {
           detail: { id: result.addon.manifest.id, installed: true },
         }),
       );
@@ -260,7 +260,7 @@ export function AddonsView({ active = true }: { active?: boolean }) {
     try {
       await uninstallAddon(id, r.transportUrl);
       window.dispatchEvent(
-        new CustomEvent("harbor:addons-changed", {
+        new CustomEvent("havoc:addons-changed", {
           detail: { id, installed: false },
         }),
       );
@@ -492,7 +492,7 @@ export function AddonsView({ active = true }: { active?: boolean }) {
       <div ref={scrollRef} className="flex-1 overflow-y-auto px-12 pb-20 pt-6">
         {loading && allAddons.length === 0 ? (
           <div className="flex h-full items-center justify-center py-24">
-            <HarborLoader size="lg" caption={t("Loading the catalog")} keyed />
+            <HavocLoader size="lg" caption={t("Loading the catalog")} keyed />
           </div>
         ) : tab === "discover" ? (
           <DiscoverPane
@@ -573,7 +573,7 @@ export function AddonsView({ active = true }: { active?: boolean }) {
           onSaved={(scope) => {
             setReorderOpen(false);
             window.dispatchEvent(
-              new CustomEvent("harbor:addons-changed", { detail: { reordered: true } }),
+              new CustomEvent("havoc:addons-changed", { detail: { reordered: true } }),
             );
             showToast(
               "ok",
@@ -685,7 +685,7 @@ function RemoteOrLocalDetail({
   if (!resolved) {
     return (
       <main className="flex h-full items-center justify-center bg-canvas">
-        <HarborLoader />
+        <HavocLoader />
       </main>
     );
   }

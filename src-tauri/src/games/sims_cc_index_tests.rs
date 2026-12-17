@@ -179,10 +179,10 @@ fn reads_only_header_and_index_from_virtual_five_gib_package() {
     assert_eq!(source.bytes_read, 96 + source.index.len());
 }
 #[test]
-#[ignore = "requires original public creator archive via HARBOR_SIMS_CC_FIXTURES"]
+#[ignore = "requires original public creator archive via HAVOC_SIMS_CC_FIXTURES"]
 fn public_creator_package_agrees_with_existing_production_inspector() {
     let base = PathBuf::from(
-        std::env::var("HARBOR_SIMS_CC_FIXTURES")
+        std::env::var("HAVOC_SIMS_CC_FIXTURES")
             .expect("Explicit public creator fixture directory is required"),
     );
     let bytes = std::fs::read(base.join("cc-HFO-shoulder-fixed.zip")).unwrap();

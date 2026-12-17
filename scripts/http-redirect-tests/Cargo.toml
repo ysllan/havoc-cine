@@ -1,5 +1,5 @@
 [package]
-name = "harbor-http-redirect-tests"
+name = "havoc-http-redirect-tests"
 version = "0.1.0"
 edition = "2021"
 publish = false

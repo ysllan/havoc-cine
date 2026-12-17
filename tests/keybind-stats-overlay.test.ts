@@ -312,7 +312,7 @@ test("OSD banner formatting and single instance deduplication invariants", () =>
 });
 
 test("HDR to SDR d3d11-flip safeguard invariant", () => {
-  // Preserves Harbor's invariant that flip model is disabled specifically when HDR-to-SDR tonemapping
+  // Preserves Havoc Cine's invariant that flip model is disabled specifically when HDR-to-SDR tonemapping
   // on Windows to avoid black screen / composition glitches in embedded HWND
   function resolveD3d11Flip(
     d3d11FlipOption: boolean | undefined,

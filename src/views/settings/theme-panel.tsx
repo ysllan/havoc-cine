@@ -94,7 +94,7 @@ export function ThemePanel() {
 
   return (
     <>
-      <div key={active} className="harbor-cascade flex flex-col gap-10">
+      <div key={active} className="havoc-cascade flex flex-col gap-10">
         {active === "theme" && <ThemeTab />}
         {active === "library" && <LibraryTab />}
         {active === "mylibrary" && <LibraryTab startOpenTab="library" />}
@@ -204,7 +204,7 @@ function TypographyTab() {
   return (
     <Section title={t("Typography")} bare>
       <p className={`mb-3 max-w-[70ch] ${ROW_DESC}`}>
-        {t("Pick a display and body pairing, or upload your own font to use across Harbor.")}
+        {t("Pick a display and body pairing, or upload your own font to use across Havoc Cine.")}
       </p>
       <FontGrid
         pairValue={theme.fontPair}
@@ -225,13 +225,13 @@ function WindowTab() {
         <Section
           title={t("Window title bar")}
           subtitle={t(
-            "Choose whether your operating system draws the title bar, or Harbor draws its own.",
+            "Choose whether your operating system draws the title bar, or Havoc Cine draws its own.",
           )}
         >
           <SettingGroup>
             <NativeTitleBarRow />
           </SettingGroup>
-          <SettingGroup label={t("Harbor's own bar")}>
+          <SettingGroup label={t("Havoc Cine's own bar")}>
             <HybridBarRow />
             <TopbarAppearanceRow />
             {settings.topbarAppearance !== "transparent" && <TopbarScrollBlurRow />}
@@ -242,7 +242,7 @@ function WindowTab() {
       {isTauri && (
         <Section
           title={t("Moving the window")}
-          subtitle={t("Choose where you can grab Harbor to drag it around your screen.")}
+          subtitle={t("Choose where you can grab Havoc Cine to drag it around your screen.")}
         >
           <SettingGroup>
             <DragAnywhereRow />
@@ -264,7 +264,7 @@ function ThemeCommunityCta() {
     <MarketCta
       variant="browse"
       label={t("Browse community themes")}
-      sublabel={t("Fresh looks shared by the Harbor community")}
+      sublabel={t("Fresh looks shared by the Havoc Cine community")}
       preview={COMMUNITY_PREVIEW}
       onClick={() => requestThemeLibrary({ tab: "community" })}
     />
@@ -274,7 +274,7 @@ function ThemeCommunityCta() {
 function ArtPreview({ caption, children }: { caption: string; children: ReactNode }) {
   return (
     <span className="flex flex-col gap-2.5">
-      <span className="harbor-settings-label">{caption}</span>
+      <span className="havoc-settings-label">{caption}</span>
       {children}
     </span>
   );
@@ -288,7 +288,7 @@ function NativeTitleBarRow() {
     <ToggleRow
       label={t("Use the native window title bar")}
       sub={t(
-        "Show your operating system's own title bar with its minimize, maximize, and close buttons. They stay reachable everywhere, including while a video is playing. Turn this off to use Harbor's built-in window buttons.",
+        "Show your operating system's own title bar with its minimize, maximize, and close buttons. They stay reachable everywhere, including while a video is playing. Turn this off to use Havoc Cine's built-in window buttons.",
       )}
       value={on}
       onChange={(useNativeTitleBar) => update({ useNativeTitleBar })}
@@ -311,11 +311,11 @@ function HybridBarRow() {
     <ToggleRow
       label={t("Native-style hybrid bar")}
       sub={t(
-        "Tuck clean, native-looking window buttons into the top corner, with hover labels. On macOS they become traffic-light dots. Blends into Harbor while feeling like your system's own title bar.",
+        "Tuck clean, native-looking window buttons into the top corner, with hover labels. On macOS they become traffic-light dots. Blends into Havoc Cine while feeling like your system's own title bar.",
       )}
       lockReason={
         nativeOn
-          ? t("Turn off the native window title bar above to use Harbor's hybrid bar instead.")
+          ? t("Turn off the native window title bar above to use Havoc Cine's hybrid bar instead.")
           : undefined
       }
       value={on}
@@ -353,7 +353,7 @@ function TopbarAppearanceRow() {
   const nativeOn = settings.useNativeTitleBar;
   const lockedNote = nativeOn
     ? t(
-        "The operating system draws native window controls, so Harbor cannot change their appearance.",
+        "The operating system draws native window controls, so Havoc Cine cannot change their appearance.",
       )
     : undefined;
   return (
@@ -396,7 +396,7 @@ function DragAnywhereRow() {
       label={t("Drag the window from anywhere")}
       newId="theme:drag-anywhere"
       sub={t(
-        "Move Harbor by dragging any empty space on a page, not just the top bar. Leave this off to keep clicks inside pages from nudging the window.",
+        "Move Havoc Cine by dragging any empty space on a page, not just the top bar. Leave this off to keep clicks inside pages from nudging the window.",
       )}
       value={on}
       onChange={(dragAnywhere) => update({ dragAnywhere })}

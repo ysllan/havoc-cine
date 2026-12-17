@@ -291,7 +291,7 @@ export function usePosterChain(
 // the 123.x runtime shipped on debloated Windows builds) fail to size `aspect-ratio`
 // grid items, collapsing every poster card to 0px height so artwork never shows.
 // The padding-top hack works identically on every engine.
-// https://github.com/harborstremio/harbor/issues/403
+// https://github.com/havocstremio/havoc/issues/403
 const ASPECT_PAD: Record<Ratio, string> = {
   portrait: "150%", // 3 / 2
   landscape: "56.25%", // 9 / 16
@@ -443,7 +443,7 @@ function PosterBody({
   const onErrorRef = useRef(onError);
   onErrorRef.current = onError;
 
-  // The reveal is CSS-driven (`.harbor-poster[data-loaded]` in index.css), so a poster that loads
+  // The reveal is CSS-driven (`.havoc-poster[data-loaded]` in index.css), so a poster that loads
   // costs no React render — it did two per image before, and a grid of a few hundred was the
   // single largest render source the profiler found. `displayed` survives only as the crossfade
   // base shown underneath a fallback candidate.
@@ -649,11 +649,11 @@ function PosterBody({
     <div
       ref={rootRef}
       data-poster-effect={effect}
-      className={`harbor-poster your-card relative w-full overflow-hidden rounded-[var(--poster-radius,12px)] ${className}`}
+      className={`havoc-poster your-card relative w-full overflow-hidden rounded-[var(--poster-radius,12px)] ${className}`}
       style={showPlate ? { background: gradient(hue) } : undefined}
     >
       <div aria-hidden style={{ paddingTop: ASPECT_PAD[ratio] }} />
-      {showShimmer && <span aria-hidden className="harbor-shimmer absolute inset-0" />}
+      {showShimmer && <span aria-hidden className="havoc-shimmer absolute inset-0" />}
       {displayed && displayed !== current && displayedSrc && (
         <img
           src={displayedSrc}
@@ -693,7 +693,7 @@ function PosterBody({
               setNativeRetryUrl(current);
             } else fail(current);
           }}
-          className="harbor-poster-img absolute inset-0 h-full w-full object-cover"
+          className="havoc-poster-img absolute inset-0 h-full w-full object-cover"
         />
       )}
       {children}

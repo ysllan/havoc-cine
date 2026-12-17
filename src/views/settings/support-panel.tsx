@@ -44,7 +44,7 @@ const CHARITIES = [
     name: "Internet Archive",
     url: "https://archive.org/donate",
     icon: internetArchiveIcon,
-    blurb: "Keeps the web's memory alive. Harbor would be poorer without it.",
+    blurb: "Keeps the web's memory alive. Havoc Cine would be poorer without it.",
   },
   {
     name: "Doctors Without Borders",
@@ -102,12 +102,12 @@ export function SupportPanel() {
       <Section
         title={t("Built on Stremio")}
         subtitle={t(
-          "Harbor would not be possible without Stremio. It is the foundation everything here is built on.",
+          "Havoc Cine would not be possible without Stremio. It is the foundation everything here is built on.",
         )}
       >
         <Prose>
           {t(
-            "Harbor speaks Stremio's addon protocol, and the whole ecosystem of addons grows out of their work. Stremio is funded by its community, and supporters who chip in get early access to experimental features. If you have it to spare, send some their way too.",
+            "Havoc Cine speaks Stremio's addon protocol, and the whole ecosystem of addons grows out of their work. Stremio is funded by its community, and supporters who chip in get early access to experimental features. If you have it to spare, send some their way too.",
           )}
         </Prose>
         <Callout
@@ -120,7 +120,7 @@ export function SupportPanel() {
             />
           }
         >
-          {t("Stremio Supporters get a special badge on their Harbor profile.")}
+          {t("Stremio Supporters get a special badge on their Havoc Cine profile.")}
         </Callout>
         <SettingRow
           icon={<img src={stremioLogo} alt="" draggable={false} className={LEAD_IMG} />}
@@ -132,8 +132,8 @@ export function SupportPanel() {
       </Section>
 
       <Section
-        title={t("Donating to Harbor")}
-        subtitle={t("Short version: don't. Harbor takes no donations.")}
+        title={t("Donating to Havoc Cine")}
+        subtitle={t("Short version: don't. Havoc Cine takes no donations.")}
       >
         <Prose>
           {t(
@@ -167,7 +167,7 @@ export function SupportPanel() {
       <Section
         title={t("If you would rather give it away")}
         subtitle={t(
-          "No affiliation, no referral links, and Harbor gets nothing from these. They are just places where money goes further than it does here.",
+          "No affiliation, no referral links, and Havoc Cine gets nothing from these. They are just places where money goes further than it does here.",
         )}
       >
         {CHARITIES.map((c) => (

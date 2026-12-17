@@ -2,7 +2,7 @@ use super::mod_files::FileMove;
 use super::*;
 use std::fs;
 fn fixture() -> PathBuf {
-    let path = PathBuf::from(std::env::var("HARBOR_GAME_TEST_ROOT").expect("fixture root"))
+    let path = PathBuf::from(std::env::var("HAVOC_GAME_TEST_ROOT").expect("fixture root"))
         .join(uuid::Uuid::new_v4().to_string());
     fs::create_dir_all(&path).unwrap();
     path
@@ -83,7 +83,7 @@ fn profile_binding_and_install_disable_enable_remove_preserve_unmanaged() {
     assert!(!disabled.packages[0].enabled);
     assert!(!root.join(&p.filename).exists());
     assert!(root
-        .join(format!("{}.harbor-disabled", p.filename))
+        .join(format!("{}.havoc-disabled", p.filename))
         .exists());
     mod_files::action("alpha", root.to_str().unwrap(), "p", "enable").unwrap();
     assert_eq!(fs::read(root.join(&p.filename)).unwrap(), b"mod payload");
@@ -109,7 +109,7 @@ fn changed_files_and_existing_destinations_are_never_overwritten() {
     assert_eq!(fs::read(root.join(&p.filename)).unwrap(), b"user edit");
     fs::write(root.join(&p.filename), b"mod payload").unwrap();
     fs::write(
-        root.join(format!("{}.harbor-disabled", p.filename)),
+        root.join(format!("{}.havoc-disabled", p.filename)),
         b"unrelated",
     )
     .unwrap();
@@ -163,12 +163,12 @@ fn interrupted_install_rolls_back_only_matching_new_files() {
     after.packages.push(p.clone());
     let stage = mod_files::internal("part");
     fs::write(root.join(&p.filename), b"payload").unwrap();
-    fs::write(root.join(".harbor-mods-transaction.json"),serde_json::to_vec(&serde_json::json!({"before":before,"after":after,"moves":[{"from":stage,"to":p.filename,"bytes":p.bytes,"hash":p.sha512,"discard":false}]})).unwrap()).unwrap();
+    fs::write(root.join(".havoc-mods-transaction.json"),serde_json::to_vec(&serde_json::json!({"before":before,"after":after,"moves":[{"from":stage,"to":p.filename,"bytes":p.bytes,"hash":p.sha512,"discard":false}]})).unwrap()).unwrap();
     let recovered = mod_files::load("alpha", &root).unwrap();
     assert!(recovered.packages.is_empty());
     assert!(!root.join(&p.filename).exists());
     assert!(!root.join(&stage).exists());
-    assert!(!root.join(".harbor-mods-transaction.json").exists());
+    assert!(!root.join(".havoc-mods-transaction.json").exists());
 }
 #[test]
 fn completed_transaction_survives_cleanup_interruption_and_tamper_blocks_recovery() {
@@ -187,7 +187,7 @@ fn completed_transaction_survives_cleanup_interruption_and_tamper_blocks_recover
     .unwrap();
     let journal = serde_json::json!({"before":before,"after":after,"moves":[{"from":stage,"to":p.filename,"bytes":p.bytes,"hash":p.sha512,"discard":false}]});
     fs::write(
-        root.join(".harbor-mods-transaction.json"),
+        root.join(".havoc-mods-transaction.json"),
         serde_json::to_vec(&journal).unwrap(),
     )
     .unwrap();
@@ -199,7 +199,7 @@ fn completed_transaction_survives_cleanup_interruption_and_tamper_blocks_recover
     )
     .unwrap();
     fs::write(
-        root.join(".harbor-mods-transaction.json"),
+        root.join(".havoc-mods-transaction.json"),
         serde_json::to_vec(&journal).unwrap(),
     )
     .unwrap();
@@ -293,7 +293,7 @@ fn interrupted_replacements_restore_old_files_at_every_move_boundary() {
                 } else {
                     cut.saturating_sub(1)
                 };
-                fs::write(root.join(".harbor-mods-transaction.json"), serde_json::to_vec(&serde_json::json!({"before":before,"after":after,"moves":moves,"completed":completed})).unwrap()).unwrap();
+                fs::write(root.join(".havoc-mods-transaction.json"), serde_json::to_vec(&serde_json::json!({"before":before,"after":after,"moves":moves,"completed":completed})).unwrap()).unwrap();
                 let recovered = mod_files::load("alpha", &root).unwrap();
                 assert_eq!(recovered.packages[0].version, old.version);
                 assert_eq!(fs::read(root.join(&old.filename)).unwrap(), b"old");
@@ -322,7 +322,7 @@ fn recovery_can_restart_after_undo_and_stage_cleanup() {
             fs::rename(root.join(&moves[0].from), root.join(&moves[0].to)).unwrap();
         }
         // Either rollback finished cleanup, or the last move was undone before its progress write.
-        fs::write(root.join(".harbor-mods-transaction.json"), serde_json::to_vec(&serde_json::json!({"before":before,"after":after,"moves":moves,"completed":if cleanup_done {0} else {2},"rolling_back":true})).unwrap()).unwrap();
+        fs::write(root.join(".havoc-mods-transaction.json"), serde_json::to_vec(&serde_json::json!({"before":before,"after":after,"moves":moves,"completed":if cleanup_done {0} else {2},"rolling_back":true})).unwrap()).unwrap();
         mod_files::load("alpha", &root).unwrap();
         assert_eq!(fs::read(root.join(&old.filename)).unwrap(), b"old");
         assert_eq!(fs::read_dir(&root).unwrap().count(), 2);
@@ -376,7 +376,7 @@ fn replacement_respects_other_mods_exact_version_dependencies() {
 }
 
 #[tokio::test]
-#[ignore = "downloads two real public releases into HARBOR_GAME_TEST_ROOT; never executes a JAR"]
+#[ignore = "downloads two real public releases into HAVOC_GAME_TEST_ROOT; never executes a JAR"]
 async fn live_modrinth_update_and_local_restore() {
     let root = fixture();
     let path = root.to_str().unwrap().to_string();

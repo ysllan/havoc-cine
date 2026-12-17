@@ -4,7 +4,7 @@ import { applyArtPack, setBadgeOverride } from "@/lib/stream-badges";
 
 export type StreamBadgePack = { id: string; name: string; author?: string; kinds: string[] };
 
-const KEY = "harbor.communitybadgepacks.v1";
+const KEY = "havoc.communitybadgepacks.v1";
 const VALID = new Set<string>(ALL_BADGE_KINDS);
 
 function load(): StreamBadgePack[] {

@@ -147,7 +147,7 @@ function fixture({
     "@/lib/cache": { lruSet: (m, k, v) => m.set(k, v) },
     "@/lib/memory-profiler": { registerCache: () => {} },
     "@/lib/safe-fetch": { safeFetch },
-    "@/lib/config/endpoints": { HARBOR_TVDB_BASE: "https://mock.invalid" },
+    "@/lib/config/endpoints": { HAVOC_TVDB_BASE: "https://mock.invalid" },
   });
   const cache = load("src/lib/providers/tvdb-order-cache.ts", {
     "@/lib/media-cache": api,
@@ -405,7 +405,7 @@ function panelFixture(f, availability, seasonType = "aired") {
     },
     "@/lib/providers/tmdb/tmdb-client": { tmdbLanguageIso: () => "en" },
     "@/lib/localized-text": {},
-    "@/lib/providers/harbor-imdb": {},
+    "@/lib/providers/havoc-imdb": {},
     "@/lib/providers/tvdb-order": f,
     "@/lib/streams/anime-identity": {},
     "./anime-slot-match": {},
@@ -507,7 +507,7 @@ function specialPanelRows(f, ordering) {
     "@/lib/providers/tvdb": f.tvdb,
     "@/lib/providers/tmdb/tmdb-client": { tmdbLanguageIso: () => "en" },
     "@/lib/localized-text": localizedText,
-    "@/lib/providers/harbor-imdb": {},
+    "@/lib/providers/havoc-imdb": {},
     "@/lib/providers/tvdb-order": f,
     "@/lib/streams/anime-identity": {},
     "./anime-slot-match": f.load("src/views/detail/anime-episodes/anime-slot-match.ts", {}),

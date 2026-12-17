@@ -36,7 +36,7 @@ export function gatherSubtitleAddons(authKey: string | null): Promise<Addon[]> {
   let nuvioMode = "separate";
   try {
     const raw =
-      localStorage.getItem("harbor.settings") || localStorage.getItem("harbor.settings.shared");
+      localStorage.getItem("havoc.settings") || localStorage.getItem("havoc.settings.shared");
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed.nuvioAddonMode) nuvioMode = parsed.nuvioAddonMode;

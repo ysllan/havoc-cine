@@ -280,7 +280,7 @@ function CommunityCard({
         )}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface via-surface/30 to-transparent" />
         <div className="absolute end-2.5 top-2.5 flex items-center gap-1 rounded-full bg-canvas/70 px-2 py-0.5 text-[11px] font-bold text-accent ring-1 ring-accent/30 backdrop-blur-sm">
-          <Star size={10} strokeWidth={2.6} fill="currentColor" className="harbor-rating-star" />
+          <Star size={10} strokeWidth={2.6} fill="currentColor" className="havoc-rating-star" />
           {addon.stars.toLocaleString()}
         </div>
         {logo && (
@@ -356,7 +356,7 @@ function SkeletonRow() {
       {Array.from({ length: 6 }).map((_, i) => (
         <div
           key={i}
-          className="harbor-skel h-[244px] w-[280px] shrink-0 overflow-hidden rounded-2xl border border-edge-soft bg-elevated/30"
+          className="havoc-skel h-[244px] w-[280px] shrink-0 overflow-hidden rounded-2xl border border-edge-soft bg-elevated/30"
         />
       ))}
     </div>

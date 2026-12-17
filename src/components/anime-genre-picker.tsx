@@ -116,7 +116,7 @@ export function AnimeGenrePicker({
             <span className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-ink-subtle">
               {t("Genres you want more of")}
             </span>
-            <div className="harbor-cascade grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <div className="havoc-cascade grid grid-cols-2 gap-2 sm:grid-cols-3">
               {ANIME_GENRE_OPTIONS.map((opt) => {
                 const on = selected.has(opt.id);
                 const poster = ANIME_GENRE_ART[opt.label];
@@ -169,7 +169,7 @@ export function AnimeGenrePicker({
                         <Check
                           size={13}
                           strokeWidth={3}
-                          className="harbor-pop shrink-0 text-accent"
+                          className="havoc-pop shrink-0 text-accent"
                           aria-hidden
                         />
                       )}

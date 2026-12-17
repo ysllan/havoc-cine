@@ -95,7 +95,7 @@ export function DropShowConfirmModal({
           onClick={close}
           disabled={busy}
           autoFocus
-          className="harbor-press-pop h-9 rounded-md bg-elevated px-4 text-[12.5px] font-semibold text-ink-muted transition-colors hover:text-ink disabled:opacity-50"
+          className="havoc-press-pop h-9 rounded-md bg-elevated px-4 text-[12.5px] font-semibold text-ink-muted transition-colors hover:text-ink disabled:opacity-50"
         >
           {t("Cancel")}
         </button>
@@ -103,7 +103,7 @@ export function DropShowConfirmModal({
           type="button"
           onClick={() => void confirm()}
           disabled={busy}
-          className="harbor-press-pop flex h-9 min-w-[96px] items-center justify-center gap-2 rounded-md bg-danger px-4 text-[12.5px] font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+          className="havoc-press-pop flex h-9 min-w-[96px] items-center justify-center gap-2 rounded-md bg-danger px-4 text-[12.5px] font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
         >
           {busy ? <Loader2 size={15} className="animate-spin" /> : t("Drop show")}
         </button>

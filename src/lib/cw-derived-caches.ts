@@ -19,7 +19,7 @@ import { privateCwProfileId } from "@/lib/cw-profile";
  */
 function stremioAccountId(profileId: string): string | null {
   try {
-    const raw = localStorage.getItem(`harbor.auth.${profileId}`);
+    const raw = localStorage.getItem(`havoc.auth.${profileId}`);
     return raw ? (JSON.parse(raw)?.user?._id ?? null) : null;
   } catch {
     return null;
@@ -55,12 +55,12 @@ export function syncCwCacheOwner(): void {
 }
 
 const EVENTS = [
-  "harbor:active-profile-changed",
-  "harbor:profiles-updated",
-  "harbor:nuvio-profile-changed",
-  "harbor:nuvio-state-changed",
-  "harbor:account-provider-changed",
-  "harbor:stremio-account-changed",
+  "havoc:active-profile-changed",
+  "havoc:profiles-updated",
+  "havoc:nuvio-profile-changed",
+  "havoc:nuvio-state-changed",
+  "havoc:account-provider-changed",
+  "havoc:stremio-account-changed",
 ];
 
 if (typeof window !== "undefined") {

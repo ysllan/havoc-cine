@@ -338,7 +338,7 @@
 }
 .games-library-collection-actions > button:first-child {
   margin-inline-end: 0;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
   touch-action: auto;
 }
 .games-library-side-row {
@@ -489,7 +489,7 @@
   padding: 0 14px;
   font-size: 13px;
   color: var(--color-ink-muted);
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
 }
 .games-library-badge-choices > label:first-of-type {
   margin-top: 4px;
@@ -627,7 +627,7 @@
 [data-games-library] {
   --games-library-width: 280px;
 }
-[data-games-library] [data-harbor-topbar-leading] {
+[data-games-library] [data-havoc-topbar-leading] {
   padding-inline-start: var(--games-library-width);
 }
 .games-library-back > button {
@@ -735,7 +735,7 @@
     transform: none;
   }
 }
-/* Leaving drops is-library, so the panel leaves the flex flow and uncovers Harbor's returning
+/* Leaving drops is-library, so the panel leaves the flex flow and uncovers Havoc Cine's returning
    sidebar. It pins to the viewport: every box between it and the shell shifts when that sidebar
    re-enters the flow, which would otherwise fling the panel sideways before it faded. */
 .games-library-sidebar.is-closing {

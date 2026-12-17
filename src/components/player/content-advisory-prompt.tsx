@@ -54,26 +54,26 @@ export function ContentAdvisoryPrompt({
   return (
     <>
       <style>{`
-        @keyframes harborAdvisoryPromptIn {
+        @keyframes havocAdvisoryPromptIn {
           from { opacity: 0; transform: translateY(-4px); }
           to { opacity: 1; transform: translateY(0); }
         }
-        @keyframes harborAdvisoryPromptOut {
+        @keyframes havocAdvisoryPromptOut {
           from { opacity: 1; transform: translateY(0); }
           to { opacity: 0; transform: translateY(-2px); }
         }
         @media (prefers-reduced-motion: reduce) {
-          .harbor-advisory-prompt { animation-duration: 1ms !important; }
+          .havoc-advisory-prompt { animation-duration: 1ms !important; }
         }
       `}</style>
       <div
         role="region"
         aria-label={t("Show content ratings?")}
-        className={`harbor-advisory-prompt absolute ${positionClass} z-30 w-[280px] max-w-[calc(100vw-3rem)] rounded-[4px] bg-black/80 p-3 text-white ${exiting ? "pointer-events-none" : "pointer-events-auto"}`}
+        className={`havoc-advisory-prompt absolute ${positionClass} z-30 w-[280px] max-w-[calc(100vw-3rem)] rounded-[4px] bg-black/80 p-3 text-white ${exiting ? "pointer-events-none" : "pointer-events-auto"}`}
         style={{
           animation: exiting
-            ? "harborAdvisoryPromptOut 160ms var(--ease-out) forwards"
-            : "harborAdvisoryPromptIn 200ms var(--ease-out) both",
+            ? "havocAdvisoryPromptOut 160ms var(--ease-out) forwards"
+            : "havocAdvisoryPromptIn 200ms var(--ease-out) both",
         }}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}

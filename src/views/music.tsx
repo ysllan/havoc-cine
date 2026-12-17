@@ -377,7 +377,7 @@ function MusicViewContent({ active }: { active: boolean }) {
   const searchGeneration = useRef(0);
 
   useEffect(() => {
-    if (active) document.title = `${t("music.title")} | Harbor`;
+    if (active) document.title = `${t("music.title")} | Havoc Cine`;
   }, [active, t]);
 
   const runSearch = useCallback(
@@ -503,8 +503,8 @@ function MusicViewContent({ active }: { active: boolean }) {
     const closed = () => {
       setWatch(null);
     };
-    window.addEventListener("harbor:music-player-closed", closed);
-    return () => window.removeEventListener("harbor:music-player-closed", closed);
+    window.addEventListener("havoc:music-player-closed", closed);
+    return () => window.removeEventListener("havoc:music-player-closed", closed);
   }, []);
   useEffect(() => {
     const apply = (request: MusicWatchRequest | null) => {
@@ -525,9 +525,9 @@ function MusicViewContent({ active }: { active: boolean }) {
     const open = (event: Event) => {
       apply(takePendingMusicWatch() ?? (event as CustomEvent<MusicWatchRequest>).detail ?? null);
     };
-    window.addEventListener("harbor:music-watch", open);
+    window.addEventListener("havoc:music-watch", open);
     apply(takePendingMusicWatch());
-    return () => window.removeEventListener("harbor:music-watch", open);
+    return () => window.removeEventListener("havoc:music-watch", open);
   }, []);
   useMusicPageEscape(closeConnections, active && connectionsPage !== null);
   useMusicPageEscape(
@@ -903,12 +903,12 @@ function MusicViewContent({ active }: { active: boolean }) {
           typed,
           null,
           outcome.errors.length
-            ? t("Harbor could not reach your music sources while searching for {query}.", {
+            ? t("Havoc Cine could not reach your music sources while searching for {query}.", {
                 query: typed,
               })
             : alternatives
               ? t(
-                  "No connected music source has {query}. Harbor also searched {alternatives} and found nothing.",
+                  "No connected music source has {query}. Havoc Cine also searched {alternatives} and found nothing.",
                   { query: typed, alternatives },
                 )
               : t("No connected music source has {query}.", { query: typed }),
@@ -1341,7 +1341,7 @@ function MusicViewContent({ active }: { active: boolean }) {
   const newReleaseCtas = newReleaseCtaBand(context);
   if (newReleaseCtas) bands.push(newReleaseCtas);
   // YouTube Music's own shelves sit together above the video discovery instead of in the
-  // page's extras tail, where they were buried behind every Harbor row.
+  // page's extras tail, where they were buried behind every Havoc Cine row.
   bands.push(...ytMusicBands(context, youtubeRows));
   bands.push({
     key: "music:videos",

@@ -26,7 +26,7 @@ import "flag-icons/css/flag-icons.min.css";
 import { startTaskbarProgress } from "@/lib/download/taskbar-progress";
 import { completeBetaReturnPreferences } from "@/lib/updater/beta-return";
 import { proactiveStorageCleanup } from "@/lib/storage-recovery";
-import { observeStoredHarborCursor } from "@/lib/harbor-cursor";
+import { observeStoredHavocCursor } from "@/lib/havoc-cursor";
 import {
   armStalledStartupTrace,
   observeStartupPerformance,
@@ -59,52 +59,52 @@ function detectPipMode(): boolean {
   if (new URLSearchParams(window.location.search).get("pip") === "1") return true;
   try {
     const w = getCurrentWindow();
-    if (w.label === "harbor-pip") return true;
+    if (w.label === "havoc-pip") return true;
   } catch {}
   return false;
 }
 
 /** The detached player window: chrome only, with the live mpv surface behind it. */
 function detectVideoPip(): boolean {
-  if (new URLSearchParams(window.location.search).get("harbor-video-pip") === "1") return true;
+  if (new URLSearchParams(window.location.search).get("havoc-video-pip") === "1") return true;
   try {
     const w = getCurrentWindow();
-    if (w.label === "harbor-video-pip") return true;
+    if (w.label === "havoc-video-pip") return true;
   } catch {}
   return false;
 }
 
 function detectModalOverlay(): boolean {
-  if (new URLSearchParams(window.location.search).get("harbor-modal") === "1") return true;
+  if (new URLSearchParams(window.location.search).get("havoc-modal") === "1") return true;
   try {
     const w = getCurrentWindow();
-    if (w.label === "harbor-modal-overlay") return true;
+    if (w.label === "havoc-modal-overlay") return true;
   } catch {}
   return false;
 }
 
 function detectDjDeck(): boolean {
-  if (new URLSearchParams(window.location.search).get("harbor-dj") === "1") return true;
+  if (new URLSearchParams(window.location.search).get("havoc-dj") === "1") return true;
   try {
-    if (getCurrentWindow().label === "harbor-dj") return true;
+    if (getCurrentWindow().label === "havoc-dj") return true;
   } catch {}
   return false;
 }
 
 function detectCaptions(): boolean {
-  if (new URLSearchParams(window.location.search).get("harbor-captions") === "1") return true;
+  if (new URLSearchParams(window.location.search).get("havoc-captions") === "1") return true;
   try {
     const w = getCurrentWindow();
-    if (w.label === "harbor-captions") return true;
+    if (w.label === "havoc-captions") return true;
   } catch {}
   return false;
 }
 
 function detectHdrOverlay(): boolean {
-  if (new URLSearchParams(window.location.search).get("harbor-overlay") === "1") return true;
+  if (new URLSearchParams(window.location.search).get("havoc-overlay") === "1") return true;
   try {
     const w = getCurrentWindow();
-    if (w.label === "harbor-hdr-overlay") return true;
+    if (w.label === "havoc-hdr-overlay") return true;
   } catch {}
   return false;
 }
@@ -144,7 +144,7 @@ if (isModal || isHdrOverlay || isVideoPip) {
 }
 if (import.meta.env.DEV)
   console.log(
-    "[harbor] entry: pip =",
+    "[havoc] entry: pip =",
     isPip,
     "modal =",
     isModal,
@@ -180,7 +180,7 @@ function revealRoot() {
 }
 
 function dismissBootSplash() {
-  const boot = document.getElementById("harbor-boot");
+  const boot = document.getElementById("havoc-boot");
   if (!boot) {
     startupMarkOnce("splash.removed");
     void startupFinish();
@@ -199,8 +199,8 @@ function dismissBootSplash() {
 function StartupReady() {
   useEffect(() => {
     requestAnimationFrame(() => {
-      document.getElementById("harbor-boot")?.remove();
-      document.getElementById("harbor-boot-chrome")?.remove();
+      document.getElementById("havoc-boot")?.remove();
+      document.getElementById("havoc-boot-chrome")?.remove();
       revealRoot();
       startupMarkOnce("splash.removed");
     });
@@ -231,13 +231,13 @@ function MainRoot() {
     startupMarkOnce("app.ready");
     if (!("__TAURI_INTERNALS__" in window)) return;
     void import("@tauri-apps/api/core").then(async ({ invoke }) => {
-      await invoke("harbor_startup_ready").catch(() => {});
+      await invoke("havoc_startup_ready").catch(() => {});
       if (returnPreferencesReady) {
         try {
           await invoke("handoff_confirm");
-          const pending = JSON.parse(localStorage.getItem("harbor.update.pending") ?? "null");
+          const pending = JSON.parse(localStorage.getItem("havoc.update.pending") ?? "null");
           if (pending?.recoverable && pending.version === __APP_VERSION__) {
-            localStorage.removeItem("harbor.update.pending");
+            localStorage.removeItem("havoc.update.pending");
           }
         } catch {
           /* Keep pending state and recovery files if startup cannot be acknowledged. */
@@ -280,7 +280,7 @@ function BootRoot({ secretsUnavailable }: { secretsUnavailable: boolean }) {
 const isAuxWindow = isPip || isVideoPip || isModal || isHdrOverlay || isCaptions || isDjDeck;
 
 function CompanionCursor() {
-  useEffect(() => observeStoredHarborCursor(window), []);
+  useEffect(() => observeStoredHavocCursor(window), []);
   return null;
 }
 
@@ -423,5 +423,5 @@ void mount().catch(() => {
       stageId: new URLSearchParams(window.location.search).get("stageId"),
     });
   }
-  console.error("[harbor] application startup failed");
+  console.error("[havoc] application startup failed");
 });

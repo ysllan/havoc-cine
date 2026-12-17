@@ -4,10 +4,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 // @ts-expect-error Node test types are intentionally outside the browser-only tsconfig.
 import test from "node:test";
-import { startupCrashToHarborError } from "../src/lib/startup-crash.ts";
+import { startupCrashToHavocError } from "../src/lib/startup-crash.ts";
 
 test("native panic recovery uses the existing opt-in error report experience", () => {
-  const error = startupCrashToHarborError({
+  const error = startupCrashToHavocError({
     kind: "panic",
     version: "1.2.3",
     platform: "macos",

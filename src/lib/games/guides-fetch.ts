@@ -38,7 +38,7 @@ async function load(url: string, signal: AbortSignal, ttl = 600_000, init: Reque
       // The native bridge otherwise advertises an old Chrome identity. Identify
       // this public reader honestly when requesting provider HTML.
       if (typeof window !== "undefined" && "__TAURI_INTERNALS__" in window)
-        headers.set("User-Agent", `Harbor/${APP_VERSION} (+https://harborcommunity.site)`);
+        headers.set("User-Agent", `Havoc Cine/${APP_VERSION} (+https://harborcommunity.site)`);
     }
     const response = await safeFetchBytes(
       url,
@@ -142,7 +142,7 @@ export async function loadGuideArticle(
     // always passes the current sanitizer and the selected game's identity check.
     let stored: Record<string, { at: number; html: string }> = {};
     try {
-      stored = JSON.parse(localStorage.getItem("harbor.games.guide-articles.v1") ?? "{}");
+      stored = JSON.parse(localStorage.getItem("havoc.games.guide-articles.v1") ?? "{}");
       const held = stored[key];
       if (held && Date.now() - held.at < 86_400_000) return parseSteamGuide(held.html, id);
     } catch {
@@ -160,7 +160,7 @@ export async function loadGuideArticle(
             .sort((a, b) => b[1].at - a[1].at);
           let size = 0;
           localStorage.setItem(
-            "harbor.games.guide-articles.v1",
+            "havoc.games.guide-articles.v1",
             JSON.stringify(
               Object.fromEntries(
                 entries.filter(([, v]) => (size += v.html.length) < 1_500_000).slice(0, 8),

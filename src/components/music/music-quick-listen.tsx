@@ -59,12 +59,12 @@ export function MusicQuickListen({ seeds, onClose }: { seeds: MusicTrack[]; onCl
   const [muted, setMuted] = useState(false);
   const profile = useRef(activeProfileId());
   const [loop, setLoop] = useState(
-    () => readMusicPreference(`harbor.music.previewLoop.${profile.current}`) !== "false",
+    () => readMusicPreference(`havoc.music.previewLoop.${profile.current}`) !== "false",
   );
   const loopEnabled = useRef(loop);
   loopEnabled.current = loop;
   const [volume, setVolume] = useState(() => {
-    const saved = readMusicPreference(`harbor.music.previewVolume.${activeProfileId()}`);
+    const saved = readMusicPreference(`havoc.music.previewVolume.${activeProfileId()}`);
     const value = saved === null ? Math.min(0.25, getMusicState().volume) : Number(saved);
     return Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : 0.25;
   });
@@ -212,11 +212,11 @@ export function MusicQuickListen({ seeds, onClose }: { seeds: MusicTrack[]; onCl
       audio.current.muted = muted;
       audio.current.volume = volume;
     }
-    writeMusicPreference(`harbor.music.previewVolume.${profile.current}`, String(volume));
+    writeMusicPreference(`havoc.music.previewVolume.${profile.current}`, String(volume));
   }, [muted, volume]);
 
   useEffect(() => {
-    writeMusicPreference(`harbor.music.previewLoop.${profile.current}`, String(loop));
+    writeMusicPreference(`havoc.music.previewLoop.${profile.current}`, String(loop));
   }, [loop]);
 
   useEffect(() => {

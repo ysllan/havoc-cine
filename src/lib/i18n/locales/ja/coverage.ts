@@ -78,14 +78,14 @@ const coverage: Record<string, string> = {
   "Checking availability": "配信状況を確認中",
   Chime: "チャイム",
   Choose: "選択",
-  "Choose one season package. Harbor will match and download every available episode from it.":
+  "Choose one season package. Havoc Cine will match and download every available episode from it.":
     "シーズンパックを1つ選択してください。HAVOC CINEが照合し、含まれる利用可能な全エピソードをダウンロードします。",
   "Choose where subtitle timing feedback appears and how large it is.":
     "字幕タイミングのフィードバックを表示する位置と大きさを選択してください。",
   "Choose who can see the friends on your profile":
     "プロフィールの友達を誰に公開するか選択してください",
   Cinematography: "撮影",
-  "Claim one so people can find you across Harbor.":
+  "Claim one so people can find you across Havoc Cine.":
     "取得すると、HAVOC CINEであなたを見つけてもらえるようになります。",
   Collapse: "折りたたむ",
   "Community collections are coming soon": "コミュニティコレクションは近日公開予定です",
@@ -166,20 +166,20 @@ const coverage: Record<string, string> = {
   Guide: "番組表",
   HI: "HI",
   Handle: "ハンドルネーム",
-  "Harbor found episode sources, but none was a downloadable package for {season}. Try another addon or refresh the sources.":
+  "Havoc Cine found episode sources, but none was a downloadable package for {season}. Try another addon or refresh the sources.":
     "HAVOC CINEでエピソードのソースが見つかりましたが、{season}用にダウンロードできるパッケージはありませんでした。別のアドオンを試すか、ソースを更新してください。",
   "Hide replies": "返信を非表示",
   Highlights: "ハイライト",
   Horizontal: "横向き",
   Host: "ホスト",
-  "How people find you across Harbor.": "HAVOC CINE内であなたを見つけるために使われます。",
+  "How people find you across Havoc Cine.": "HAVOC CINE内であなたを見つけるために使われます。",
   ID: "ID",
   Imported: "インポート済み",
   "In this collection": "このコレクション内",
   Information: "情報",
   Interrupted: "中断",
   Invert: "反転",
-  "Join Harbor": "HAVOC CINEに参加",
+  "Join Havoc Cine": "HAVOC CINEに参加",
   Keep: "保持",
   Language: "言語",
   Latest: "最新",
@@ -230,9 +230,9 @@ const coverage: Record<string, string> = {
   Ongoing: "連載中",
   Online: "オンライン",
   "Only me": "自分のみ",
-  "Open Harbor on desktop to verify ownership in your browser.":
+  "Open Havoc Cine on desktop to verify ownership in your browser.":
     "デスクトップでHAVOC CINEを開き、ブラウザで所有権を確認してください。",
-  "Opens Stremio in your browser. Works with email, Facebook, and Apple. Harbor never sees your password.":
+  "Opens Stremio in your browser. Works with email, Facebook, and Apple. Havoc Cine never sees your password.":
     "ブラウザでStremioを開きます。email、Facebook、Appleに対応しています。HAVOC CINEがパスワードを取得することはありません。",
   "Ownership verified": "所有権を確認済み",
   "Page background": "ページの背景",
@@ -262,7 +262,7 @@ const coverage: Record<string, string> = {
   Pulse: "パルス",
   Queue: "キュー",
   Queued: "キューに追加済み",
-  "Queued {queued} of {total} episodes. Harbor could not match every episode in this package.":
+  "Queued {queued} of {total} episodes. Havoc Cine could not match every episode in this package.":
     "全{total}話中{queued}話をキューに追加しました。HAVOC CINEでは、このパッケージ内のすべてのエピソードを照合できませんでした。",
   Quiet: "静音",
   REC: "録画",
@@ -314,7 +314,7 @@ const coverage: Record<string, string> = {
   Seasons: "シーズン",
   Servers: "サーバー",
   Share: "共有",
-  "Shared collections from across Harbor will show up here soon.":
+  "Shared collections from across Havoc Cine will show up here soon.":
     "HAVOC CINE全体で共有されたコレクションが、まもなくここに表示されます。",
   "Show 1 reply": "1件の返信を表示",
   "Show More info button": "「詳細情報」ボタンを表示",
@@ -332,11 +332,11 @@ const coverage: Record<string, string> = {
   Shown: "表示中",
   "Shown on the card and at the top of the page.": "カードとページ上部に表示されます。",
   Shows: "番組",
-  "Sign in to Harbor to check availability.": "HAVOC CINEにログインして視聴可能か確認してください。",
+  "Sign in to Havoc Cine to check availability.": "HAVOC CINEにログインして視聴可能か確認してください。",
   "Sign in to pick up where you left off.": "ログインして続きから再生してください。",
   "Sign in to upload a custom image.": "カスタム画像をアップロードするにはログインしてください。",
   "Signed in as {username}": "{username}としてログイン中",
-  "Signed in to your Harbor account": "HAVOC CINEアカウントにログイン済み",
+  "Signed in to your Havoc Cine account": "HAVOC CINEアカウントにログイン済み",
   Silent: "サイレント",
   Size: "サイズ",
   Socials: "ソーシャル",
@@ -484,13 +484,13 @@ const coverage: Record<string, string> = {
   "· {n} noms": "· {n}ノミネート",
   "Big Picture": "ビッグピクチャー",
   "Leave Big Picture": "ビッグピクチャーを終了",
-  "A full screen, couch friendly Harbor for TVs, handhelds and big monitors.":
+  "A full screen, couch friendly Havoc Cine for TVs, handhelds and big monitors.":
     "テレビ、携帯ゲーム機、大型モニター向けの、ソファで快適に楽しめる全画面表示のHAVOC CINEです。",
   "Show the Big Picture button": "ビッグピクチャーボタンを表示",
-  "Adds a Big Picture button to Harbor's navigation. Turn this off to keep it out of the way.":
+  "Adds a Big Picture button to Havoc Cine's navigation. Turn this off to keep it out of the way.":
     "HAVOC CINEのナビゲーションにビッグピクチャーボタンを追加します。邪魔になる場合はオフにできます。",
   "Open in Big Picture": "ビッグピクチャーで開く",
-  "Launch straight into Big Picture when Harbor starts. Press Esc at any time to leave.":
+  "Launch straight into Big Picture when Havoc Cine starts. Press Esc at any time to leave.":
     "HAVOC CINEの起動時にビッグピクチャーを直接開きます。終了するにはいつでもEscを押してください。",
   "Almost done": "もうすぐ見終わります",
   "Jump back in": "続きから見る",
@@ -502,7 +502,7 @@ const coverage: Record<string, string> = {
   "Box office": "興行収入",
   Length: "上映時間",
   "Couldn't load your catalogs": "カタログを読み込めませんでした",
-  "Harbor couldn't reach the catalog servers. Check the connection and reopen Big Picture.":
+  "Havoc Cine couldn't reach the catalog servers. Check the connection and reopen Big Picture.":
     "HAVOC CINEからカタログサーバーに接続できませんでした。接続を確認して、ビッグピクチャーを開き直してください。",
   Letters: "文字",
   Symbols: "記号",
@@ -512,7 +512,7 @@ const coverage: Record<string, string> = {
   "Nothing saved yet. Add a title from any details page.":
     "まだ何も保存されていません。詳細ページからタイトルを追加してください。",
   "Your watchlist is empty.": "ウォッチリストは空です。",
-  "Search Harbor": "HAVOC CINEを検索",
+  "Search Havoc Cine": "HAVOC CINEを検索",
   "{n} results": "{n}件の結果",
   "Looking...": "検索中...",
   "Start typing to search movies and series.": "入力して映画やシリーズを検索",
@@ -524,8 +524,8 @@ const coverage: Record<string, string> = {
   "Drifting poster wall behind the interface. Turn off on low power devices.":
     "画面の背後にポスターが流れます。省電力デバイスではオフにしてください。",
   "Controller navigation": "コントローラー操作",
-  "Use a gamepad or remote to move around Harbor": "ゲームパッドやリモコンでHAVOC CINEを操作します",
-  "Launch straight into Big Picture when Harbor starts":
+  "Use a gamepad or remote to move around Havoc Cine": "ゲームパッドやリモコンでHAVOC CINEを操作します",
+  "Launch straight into Big Picture when Havoc Cine starts":
     "HAVOC CINEの起動時にBig Pictureを直接開きます",
   "Quick panel": "クイックパネル",
   "No trailer available for {name}": "{name}の予告編はありません",
@@ -568,9 +568,9 @@ const coverage: Record<string, string> = {
   "Moved subtitles 0.25 seconds later.": "字幕を0.25秒遅らせました。",
   "Moved subtitles 0.25 seconds earlier.": "字幕を0.25秒早めました。",
   Synced: "同期済み",
-  "When a subtitle runs early or late, Harbor measures the speech and corrects the timing on its own.":
+  "When a subtitle runs early or late, Havoc Cine measures the speech and corrects the timing on its own.":
     "字幕が早すぎたり遅すぎたりする場合、HAVOC CINEが音声を解析してタイミングを自動調整します。",
-  "Downloaded subtitles can arrive after playback starts. Harbor switches from a temporary track when a stronger release match becomes available.":
+  "Downloaded subtitles can arrive after playback starts. Havoc Cine switches from a temporary track when a stronger release match becomes available.":
     "ダウンロード字幕は再生開始後に届くことがあります。リリースとの一致度が高い字幕が利用可能になると、HAVOC CINEが一時的な字幕トラックから切り替えます。",
   "Only embedded subtitles are available right now.": "現在は埋め込み字幕のみ利用できます。",
   "Search all sources again": "すべてのソースを再検索",
@@ -599,9 +599,9 @@ const coverage: Record<string, string> = {
     "どのエピソードにもソースが見つかりませんでした。更新するか、別のアドオンをお試しください。",
   "Queued {queued} of {total} episodes.": "{total}話中{queued}話をキューに追加しました。",
   "Could not queue these episodes.": "これらのエピソードをキューに追加できませんでした。",
-  "Harbor found episode sources for {season}, but none of them is a single downloadable package. It can still fetch the episodes one at a time.":
+  "Havoc Cine found episode sources for {season}, but none of them is a single downloadable package. It can still fetch the episodes one at a time.":
     "HAVOC CINEは{season}の各エピソードのソースを見つけましたが、一括ダウンロードできるパッケージはありません。エピソードを1話ずつ取得することはできます。",
-  "None of your addons returned a downloadable package for {season}. Harbor can still fetch the episodes one at a time, or you can refresh the sources.":
+  "None of your addons returned a downloadable package for {season}. Havoc Cine can still fetch the episodes one at a time, or you can refresh the sources.":
     "どのアドオンからも{season}のダウンロード可能なパッケージが返されませんでした。HAVOC CINEでエピソードを1話ずつ取得するか、ソースを更新できます。",
   "Download episode by episode": "エピソードを1話ずつダウンロード",
   "Test mode: your controller only moves this diagram. Press Esc to stop.":
@@ -612,10 +612,10 @@ const coverage: Record<string, string> = {
   Pointer: "ポインター",
   Dot: "ドット",
   "Controller cursor": "コントローラーカーソル",
-  "The pointer your right stick moves around Harbor. Pick a shape or use your own image.":
+  "The pointer your right stick moves around Havoc Cine. Pick a shape or use your own image.":
     "右スティックでHAVOC CINE内を動かすポインターです。形を選ぶか、お好みの画像を使用できます。",
   "Your own image": "お好みの画像",
-  "PNG, WEBP, SVG or GIF. Harbor shrinks it to 128px so it stays small on disk.":
+  "PNG, WEBP, SVG or GIF. Havoc Cine shrinks it to 128px so it stays small on disk.":
     "PNG、WEBP、SVG、GIFに対応。HAVOC CINEが128pxに縮小するため、ディスク容量をほとんど使いません。",
   "Remove image": "画像を削除",
   "That image could not be used. Try a smaller PNG or WEBP.":
@@ -625,27 +625,27 @@ const coverage: Record<string, string> = {
     "離れた場所から見るテレビでは大きく、デスク用モニターでは小さく調整できます。",
   "{n} px": "{n} px",
   "Actual size on screen": "画面上の実サイズ",
-  "Harbor's full video engine. Plays anything you throw at it.":
+  "Havoc Cine's full video engine. Plays anything you throw at it.":
     "HAVOC CINEのフル機能動画エンジン。どんな動画でも再生できます。",
-  "libmpv did not load, so playback falls back to HTML5 and formats like MKV may refuse to play. On Linux, install your distribution's libmpv package, then restart Harbor.":
+  "libmpv did not load, so playback falls back to HTML5 and formats like MKV may refuse to play. On Linux, install your distribution's libmpv package, then restart Havoc Cine.":
     "libmpvを読み込めなかったため、HTML5再生に切り替わりました。MKVなどの形式は再生できない場合があります。Linuxでは、お使いのディストリビューションのlibmpvパッケージをインストールしてからHAVOC CINEを再起動してください。",
   "{n} hours": "{n}時間",
   "{n} GB": "{n} GB",
-  "Another program already holds this port, usually a Stremio server that is running on this machine. Harbor tried its spare ports too. Stop that server, or leave it running and point Harbor at it in Remote streaming server below.":
+  "Another program already holds this port, usually a Stremio server that is running on this machine. Havoc Cine tried its spare ports too. Stop that server, or leave it running and point Havoc Cine at it in Remote streaming server below.":
     "このポートは別のプログラムによって使用されています。通常は、このパソコンで実行中のStremioサーバーです。HAVOC CINEは予備のポートも試しました。そのサーバーを停止するか、実行したまま下の「リモートストリーミングサーバー」でHAVOC CINEの接続先に設定してください。",
   "Open here": "ここで開く",
   "Scan with your phone camera, or type the address above.":
     "スマートフォンのカメラでスキャンするか、上のアドレスを入力してください。",
   "No Wi-Fi address yet. Other devices cannot reach this computer.":
     "Wi-Fiアドレスをまだ取得できていません。他のデバイスからこのパソコンに接続できません。",
-  "Harbor in a browser": "ブラウザー版HAVOC CINE",
+  "Havoc Cine in a browser": "ブラウザー版HAVOC CINE",
   "This exact install, served as a web app. Open it on a phone, laptop or TV browser and it streams through this computer.":
     "このHAVOC CINE環境をそのままウェブアプリとして利用できます。スマートフォン、ノートパソコン、テレビのブラウザーで開くと、このパソコン経由でストリーミングされます。",
   "Play, pause, seek, volume and casting from the couch.":
     "ソファから再生、一時停止、シーク、音量調整、キャストを操作できます。",
   "Turn pages, zoom and switch modes while you read on the big screen.":
     "大画面で読みながら、ページ送り、ズーム、モード切り替えを操作できます。",
-  "One switch serves Harbor on your network. Scan a code below with your phone, or open an address on any device on the same Wi-Fi.":
+  "One switch serves Havoc Cine on your network. Scan a code below with your phone, or open an address on any device on the same Wi-Fi.":
     "上のスイッチをオンにすると、ネットワーク上でHAVOC CINEを利用できます。スマートフォンで下のコードをスキャンするか、同じWi-Fi上のデバイスでアドレスを開いてください。",
   "Powers everything on this page: the web app, the phone remote, and the manga reader remote.":
     "このページのすべての機能に必要です。ウェブアプリ、スマートフォンリモコン、マンガリーダー用リモコンが利用できます。",
@@ -666,21 +666,21 @@ const coverage: Record<string, string> = {
   "A local folder": "ローカルフォルダー",
   "Advanced: build a plugin": "上級者向け: プラグインを作成",
   "Also Known As": "別名",
-  "Back in Harbor: Manga > Set up a source > Your server, and paste your server address (for example {localUrl}, or your LAN IP if it runs on another machine, e.g. {lanUrl}).":
+  "Back in Havoc Cine: Manga > Set up a source > Your server, and paste your server address (for example {localUrl}, or your LAN IP if it runs on another machine, e.g. {lanUrl}).":
     "HAVOC CINEに戻り、「マンガ」>「ソースを設定」>「自分のサーバー」を開いて、サーバーのアドレスを貼り付けます（例: {localUrl}。別のマシンで動作している場合は、{lanUrl}のようなLAN IPアドレス）。",
   "Controller preview": "コントローラーのプレビュー",
   "Couldn't save that font. It may be invalid, or storage is full.":
     "フォントを保存できませんでした。フォントが無効か、ストレージの空き容量が不足している可能性があります。",
   "Download and run Suwayomi Server:": "Suwayomi Serverをダウンロードして起動します:",
-  "Every source you enable in Suwayomi then shows up in Harbor. Suwayomi keeps its extensions updated when a site changes, so they keep working.":
+  "Every source you enable in Suwayomi then shows up in Havoc Cine. Suwayomi keeps its extensions updated when a site changes, so they keep working.":
     "Suwayomiで有効にしたソースはすべてHAVOC CINEに表示されます。サイトの変更時にはSuwayomiが拡張機能を更新するため、引き続き利用できます。",
   "Everything else, through your own server (Suwayomi)":
     "その他のソースを自分のサーバー経由で追加（Suwayomi）",
   "Expand {title} image": "{title}の画像を拡大",
-  "Getting manga sources into Harbor": "HAVOC CINEにマンガソースを追加する",
-  "Harbor also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Harbor repository. Only install plugins from repositories you trust.":
+  "Getting manga sources into Havoc Cine": "HAVOC CINEにマンガソースを追加する",
+  "Havoc Cine also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Havoc Cine repository. Only install plugins from repositories you trust.":
     "HAVOC CINEには実験的なプラグイン実行環境もあります。ソースプラグインを作成する場合は、HAVOC CINEリポジトリの{path}を参照してください。信頼できるリポジトリのプラグインだけをインストールしてください。",
-  "Harbor ships no manga and no scrapers. It is a reader. You bring the sources, and what those sources contain belongs to whoever runs them, not to Harbor. There are two ways to add sources.":
+  "Havoc Cine ships no manga and no scrapers. It is a reader. You bring the sources, and what those sources contain belongs to whoever runs them, not to Havoc Cine. There are two ways to add sources.":
     "HAVOC CINEにマンガやスクレイパーは同梱されていません。HAVOC CINEはリーダーです。ソースはご自身で追加してください。各ソースのコンテンツはHAVOC CINEではなく、そのソースの運営者に帰属します。ソースを追加する方法は2つあります。",
   "Import failed": "インポートに失敗しました",
   "It serves a web UI at {url}": "Web UIは{url}で利用できます",
@@ -721,7 +721,7 @@ const coverage: Record<string, string> = {
   heard: "聞こえた位置",
   of: "/",
   orig: "元の位置",
-  "Open the signed-in user's own Harbor profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.":
+  "Open the signed-in user's own Havoc Cine profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.":
     "サインイン中のユーザーのハンドルが読み込まれたら、そのユーザー自身のHAVOC CINEプロフィールをすぐに開きます。ナビゲーションが開始された場合はtrue、それ以外の場合はfalseを返します。",
   "AI search failed.": "AI検索に失敗しました。",
   "Add a debrid provider in Settings first.":
@@ -735,8 +735,8 @@ const coverage: Record<string, string> = {
     "このP2Pソースを準備できませんでした。接続可能なピアがない可能性があります。もう一度試すか、別のソースを選択してください。",
   "Direct torrent streaming is turned off. Turn it on in Settings > P2P & servers to stream torrents without a debrid.":
     "Torrentの直接ストリーミングがオフになっています。デブリッドを使わずにTorrentをストリーミングするには、「設定」>「P2Pとサーバー」でオンにしてください。",
-  "Harbor could not open your browser.": "HAVOC CINEでブラウザーを開けませんでした。",
-  "Harbor's peer-to-peer engine is warming up. This clears on its own in a few seconds, then Play works.":
+  "Havoc Cine could not open your browser.": "HAVOC CINEでブラウザーを開けませんでした。",
+  "Havoc Cine's peer-to-peer engine is warming up. This clears on its own in a few seconds, then Play works.":
     "HAVOC CINEのP2Pエンジンを起動しています。数秒後に自動で解消し、「再生」を使用できるようになります。",
   Minus: "マイナス",
   "None of your debrid services could deliver a working file. Pick another stream.":
@@ -765,7 +765,7 @@ const coverage: Record<string, string> = {
     "これは未処理のNZBファイルです。先にSABnzbdまたはNZBGetでダウンロードしてから再生してください。",
   "This source isn't ready on your debrid yet. Try it again in a moment or pick another.":
     "このソースはデブリッド側でまだ準備できていません。しばらくしてからもう一度試すか、別のソースを選択してください。",
-  "This source only opens in an external browser, not in Harbor's player.":
+  "This source only opens in an external browser, not in Havoc Cine's player.":
     "このソースはHAVOC CINEのプレーヤーではなく、外部ブラウザーでのみ開けます。",
   "This stream has no playable source.": "このストリームには再生可能なソースがありません。",
   "This stream isn't cached on your debrid yet. Try a different one from the list.":
@@ -781,7 +781,7 @@ const coverage: Record<string, string> = {
     "デブリッドキーが拒否されました。「設定」で確認してください。",
   "Your debrid served a placeholder/error video instead of the real file. Pick another stream.":
     "デブリッドから実際のファイルではなく、プレースホルダーまたはエラー動画が返されました。別のストリームを選択してください。",
-  "Your debrid service doesn't support queueing torrents from Harbor yet.":
+  "Your debrid service doesn't support queueing torrents from Havoc Cine yet.":
     "お使いのデブリッドサービスは、HAVOC CINEからのTorrentのキュー追加にまだ対応していません。",
   "Your debrid subscription has expired.": "デブリッドのサブスクリプションが期限切れです。",
   "Your debrid took too long to respond. Hit Play again, or try another stream.":
@@ -789,7 +789,7 @@ const coverage: Record<string, string> = {
   "Your {name} subscription looks expired.": "{name}のサブスクリプションは期限切れのようです。",
   "{name} is over its traffic or fair-use limit right now.":
     "{name}は現在、通信量またはフェアユースの上限に達しています。",
-  "{name} is rate-limiting Harbor right now.":
+  "{name} is rate-limiting Havoc Cine right now.":
     "{name}は現在、HAVOC CINEからのリクエスト数を制限しています。",
   "{name} is temporarily unavailable (server error).":
     "{name}は一時的に利用できません（サーバーエラー）。",
@@ -823,7 +823,7 @@ const coverage: Record<string, string> = {
   "Connect Jellyfin, Emby, or Plex in Streaming sources.":
     "「ストリーミングソース」でJellyfin、Emby、またはPlexに接続してください。",
   "Connect and sync": "接続して同期",
-  "Connect books you own, reading sources, and metadata services. Harbor keeps the shelf coherent while every source stays under your control.":
+  "Connect books you own, reading sources, and metadata services. Havoc Cine keeps the shelf coherent while every source stays under your control.":
     "所有している本、読書ソース、メタデータサービスを接続します。各ソースをご自身で管理したまま、HAVOC CINEが本棚を一貫した状態に保ちます。",
   "Connect home server": "ホームサーバーに接続",
   "Connect now": "今すぐ接続",
@@ -836,17 +836,17 @@ const coverage: Record<string, string> = {
   Disable: "無効にする",
   "Download media": "メディアをダウンロード",
   "Download selected ({n})": "選択した項目をダウンロード（{n}件）",
-  "Edge voices need the Harbor desktop app. Reading with the device voice.":
+  "Edge voices need the Havoc Cine desktop app. Reading with the device voice.":
     "Edgeの音声にはHAVOC CINEデスクトップアプリが必要です。デバイスの音声で読み上げます。",
   "Edit home server": "ホームサーバーを編集",
   Enrichment: "メタデータ補完",
   "Every…": "間隔を選択…",
   "Featured book": "注目の本",
-  "Harbor does not host any books. Open a folder on this device, install a source extension, or connect your own server. Metadata can describe a book, but a source is what lets Harbor open it.":
+  "Havoc Cine does not host any books. Open a folder on this device, install a source extension, or connect your own server. Metadata can describe a book, but a source is what lets Havoc Cine open it.":
     "HAVOC CINEは本をホストしません。このデバイスのフォルダーを開くか、ソース拡張機能をインストールするか、ご自身のサーバーに接続してください。メタデータは本の情報を提供しますが、HAVOC CINEで本を開くにはソースが必要です。",
-  "Harbor opens Plex in your browser. Your Plex password is never entered in Harbor.":
+  "Havoc Cine opens Plex in your browser. Your Plex password is never entered in Havoc Cine.":
     "HAVOC CINEがブラウザーでPlexを開きます。PlexのパスワードをHAVOC CINEに入力することはありません。",
-  "Harbor tries HTTP, HTTPS, reverse proxies, and the provider’s default port. Credentials are stored separately.":
+  "Havoc Cine tries HTTP, HTTPS, reverse proxies, and the provider’s default port. Credentials are stored separately.":
     "HAVOC CINEはHTTP、HTTPS、リバースプロキシ、プロバイダーの既定ポートを順に試します。認証情報は別に保存されます。",
   "Home server": "ホームサーバー",
   "Home server quality": "ホームサーバーの画質",
@@ -873,7 +873,7 @@ const coverage: Record<string, string> = {
   "Prefer this device": "このデバイスを優先",
   "Preferred home server": "優先するホームサーバー",
   "Preparing narration audio": "朗読音声を準備中",
-  "Read eBooks in Harbor": "HAVOC CINEで電子書籍を読む",
+  "Read eBooks in Havoc Cine": "HAVOC CINEで電子書籍を読む",
   "Refresh interval in days": "更新間隔（日数）",
   "Refresh policy": "更新ポリシー",
   "Remove folder?": "フォルダーを削除しますか？",
@@ -919,18 +919,18 @@ const coverage: Record<string, string> = {
   "Machine-translated": "機械翻訳",
   "Direct/debrid only": "直接/debridのみ",
   "Match subtitles across languages (experimental)": "異なる言語間で字幕を照合（試験的）",
-  "When the audio and subtitle use different languages, Harbor compares a release-matched subtitle in the audio language. It only offers a fix unless every safety check is measured.":
+  "When the audio and subtitle use different languages, Havoc Cine compares a release-matched subtitle in the audio language. It only offers a fix unless every safety check is measured.":
     "音声と字幕の言語が異なる場合、HAVOC CINEは同じリリースに対応する音声言語の字幕と比較します。すべての安全性チェックを測定できない限り、修正は提案のみです。",
   "New York Times": "New York Times",
   "Bestseller lists in the eBook section.": "eBookセクションのベストセラー一覧。",
   "New York Times · bestseller lists": "New York Times · ベストセラー一覧",
   "NYT Books API key": "NYT Books APIキー",
-  "Choose whether Harbor prefers direct and debrid sources, peer-to-peer torrents, or shows both.":
+  "Choose whether Havoc Cine prefers direct and debrid sources, peer-to-peer torrents, or shows both.":
     "HAVOC CINEが直接およびdebridソース、P2Pトレントのどちらを優先するか、または両方を表示するかを選択します。",
   "Save to library": "Save to library",
   "In library": "In library",
   "In your library": "In your library",
-  'Right-click any title in Harbor or hit "Save to library" on its detail page to add it here.':
+  'Right-click any title in Havoc Cine or hit "Save to library" on its detail page to add it here.':
     'Right-click any title in HAVOC CINE or hit "Save to library" on its detail page to add it here.',
   "Add to all trackers": "Add to all trackers",
   "Remove from all trackers": "Remove from all trackers",

@@ -256,7 +256,7 @@ pub fn initialize(app: &tauri::AppHandle) {
     let app = app.clone();
     tauri::async_runtime::spawn_blocking(move || {
         if let Err(error) = manager(&app) {
-            eprintln!("[harbor::game-preparation] {error}");
+            eprintln!("[havoc::game-preparation] {error}");
         }
     });
 }

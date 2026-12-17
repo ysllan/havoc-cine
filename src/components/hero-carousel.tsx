@@ -116,7 +116,7 @@ export function HeroCarousel({
   if (slides.length === 0) {
     return (
       <div
-        className={`harbor-hero-stage animate-pulse border border-edge-soft bg-elevated/30 ${full ? "min-h-[max(78vh,640px)] rounded-none" : "min-h-[560px] rounded-2xl"}`}
+        className={`havoc-hero-stage animate-pulse border border-edge-soft bg-elevated/30 ${full ? "min-h-[max(78vh,640px)] rounded-none" : "min-h-[560px] rounded-2xl"}`}
       />
     );
   }
@@ -299,7 +299,7 @@ export function HeroCarousel({
                   />
                 ) : (
                   <div
-                    className={`harbor-hero-stage w-full bg-elevated/30 ${full ? "h-[78vh] min-h-[640px] rounded-none" : "h-[560px] rounded-2xl"}`}
+                    className={`havoc-hero-stage w-full bg-elevated/30 ${full ? "h-[78vh] min-h-[640px] rounded-none" : "h-[560px] rounded-2xl"}`}
                   />
                 )}
               </div>

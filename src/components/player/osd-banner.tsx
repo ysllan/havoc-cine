@@ -66,8 +66,8 @@ export const OsdBanner = memo(function OsdBanner({
 
   useEffect(() => {
     const handleStatsOpen = () => setVisibleText(null);
-    window.addEventListener("harbor:toggle-stats-page", handleStatsOpen);
-    return () => window.removeEventListener("harbor:toggle-stats-page", handleStatsOpen);
+    window.addEventListener("havoc:toggle-stats-page", handleStatsOpen);
+    return () => window.removeEventListener("havoc:toggle-stats-page", handleStatsOpen);
   }, []);
 
   useEffect(() => {
@@ -81,8 +81,8 @@ export const OsdBanner = memo(function OsdBanner({
         }
       }
     };
-    window.addEventListener("harbor:osd", handleOsd);
-    return () => window.removeEventListener("harbor:osd", handleOsd);
+    window.addEventListener("havoc:osd", handleOsd);
+    return () => window.removeEventListener("havoc:osd", handleOsd);
   }, []);
 
   useEffect(() => {
@@ -150,7 +150,7 @@ export const OsdBanner = memo(function OsdBanner({
             boxShadow:
               "inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -1px 0 rgba(80,150,225,0.07), 0 22px 58px -22px rgba(0,0,0,0.90)",
           }}
-          className={`harbor-together-surface relative w-full rounded-xl border border-white/[0.15] transition-opacity duration-200 ease-out ${
+          className={`havoc-together-surface relative w-full rounded-xl border border-white/[0.15] transition-opacity duration-200 ease-out ${
             isVisible ? "opacity-100" : "opacity-0"
           }`}
           contentClassName="flex max-h-[65vh] flex-col gap-2 overflow-y-auto px-4 py-3 text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.68)]"
@@ -202,7 +202,7 @@ export const OsdBanner = memo(function OsdBanner({
           boxShadow:
             "inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -1px 0 rgba(80,150,225,0.07), 0 22px 58px -22px rgba(0,0,0,0.90)",
         }}
-        className={`harbor-together-surface relative w-full rounded-xl border border-white/[0.15] transition-opacity duration-200 ease-out ${
+        className={`havoc-together-surface relative w-full rounded-xl border border-white/[0.15] transition-opacity duration-200 ease-out ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}
         contentClassName="flex w-full items-center gap-3 py-2.5 ps-3.5 pe-4 text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.68)]"

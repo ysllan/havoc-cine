@@ -7,7 +7,7 @@ export async function saveTextFileWithPath(
   filename: string,
   text: string,
   extensions: string[],
-  label = "Harbor",
+  label = "Havoc Cine",
   options: SaveTextOptions = {},
 ): Promise<SaveResult> {
   if (IS_TAURI) {
@@ -20,7 +20,7 @@ export async function saveTextFileWithPath(
       return { saved: true, path };
     } catch (err) {
       if (options.nativeFailure === "throw") throw err;
-      console.warn("[harbor] native save failed, falling back", err);
+      console.warn("[havoc] native save failed, falling back", err);
     }
   }
   const blob = new Blob([text], { type: "text/plain" });
@@ -39,7 +39,7 @@ export async function downloadText(
   filename: string,
   text: string,
   extensions: string[],
-  label = "Harbor",
+  label = "Havoc Cine",
   options: SaveTextOptions = {},
 ): Promise<boolean> {
   const { saved } = await saveTextFileWithPath(filename, text, extensions, label, options);

@@ -4,24 +4,24 @@ import { useSettings } from "./settings";
 import {
   fetchRankList,
   peekRankSnapshot,
-  type HarborRankExplanation,
+  type HavocRankExplanation,
   type PeopleDept,
   type PersonRankEntry,
   type RankSource,
-} from "./harbor-rank";
+} from "./havoc-rank";
 
 export type PeopleRankStatus = "loading" | "ready" | "empty" | "error" | "offline" | "no-key";
 
 export type PeopleRankState = {
   status: PeopleRankStatus;
   source: RankSource;
-  people: HarborRankExplanation[] | PersonRankEntry[];
+  people: HavocRankExplanation[] | PersonRankEntry[];
   fromCache: boolean;
 };
 
-export function isHarborExplanation(
-  person: HarborRankExplanation | PersonRankEntry,
-): person is HarborRankExplanation {
+export function isHavocExplanation(
+  person: HavocRankExplanation | PersonRankEntry,
+): person is HavocRankExplanation {
   return "components" in person;
 }
 

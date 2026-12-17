@@ -2,13 +2,13 @@
 type ReadableStorage = Pick<Storage, "getItem" | "key" | "length">;
 type LibraryEntry = { folder?: string; localArt?: Record<string, string | undefined> };
 
-const MUSIC_DIR_KEY = "harbor.music.download-dir.v1";
-const MANGA_DIR_KEY = "harbor.manga.downloads.dir.v1";
-const EBOOK_SOURCES_KEY = "harbor.ebook.sources.v1";
-const MANGA_SOURCES_KEY = "harbor.manga.sources.v1";
-const SUBTITLE_MEMORY_KEY = "harbor.subtitle.memory.v1";
-const CUSTOM_GAMES_PREFIX = "harbor.games.custom.v1:";
-const GAME_PRESENTATION_PREFIX = "harbor.games.presentation.v1:";
+const MUSIC_DIR_KEY = "havoc.music.download-dir.v1";
+const MANGA_DIR_KEY = "havoc.manga.downloads.dir.v1";
+const EBOOK_SOURCES_KEY = "havoc.ebook.sources.v1";
+const MANGA_SOURCES_KEY = "havoc.manga.sources.v1";
+const SUBTITLE_MEMORY_KEY = "havoc.subtitle.memory.v1";
+const CUSTOM_GAMES_PREFIX = "havoc.games.custom.v1:";
+const GAME_PRESENTATION_PREFIX = "havoc.games.presentation.v1:";
 const MAX_PATHS = 512;
 
 const isTauri = () => typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;

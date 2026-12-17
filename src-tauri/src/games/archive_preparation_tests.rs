@@ -5,7 +5,7 @@ use std::{io::Write,path::Path,sync::atomic::{AtomicBool,Ordering}};
 struct Fixture { root:PathBuf, source:PathBuf, payload:Vec<u8> }
 impl Fixture {
     fn new()->Self{
-        let base=std::env::var_os("HARBOR_GAME_TEST_ROOT").map(PathBuf::from).unwrap_or_else(std::env::temp_dir);
+        let base=std::env::var_os("HAVOC_GAME_TEST_ROOT").map(PathBuf::from).unwrap_or_else(std::env::temp_dir);
         let root=base.join(format!("archive-preparation-{}",uuid::Uuid::new_v4()));fs::create_dir_all(&root).unwrap();
         let root=root.canonicalize().unwrap();let source=root.join("Original 雨.zip");
         let payload:Vec<u8>=(0..262144).map(|i|((i*31+i/11)%251)as u8).collect();

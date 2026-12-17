@@ -23,7 +23,7 @@ let connection: Promise<IDBDatabase> | undefined;
 function database() {
   if (!connection)
     connection = new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open("harbor-game-source-indexes", 1);
+      const request = indexedDB.open("havoc-game-source-indexes", 1);
       let settled = false;
       const timeout = setTimeout(() => {
         settled = true;

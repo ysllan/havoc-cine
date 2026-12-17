@@ -68,7 +68,7 @@ function ThemeDeck({ themes }: { themes: ThemePreset[] }) {
       {shown.map((t, i) => (
         <span
           key={t.id}
-          className={`absolute aspect-[16/10] w-[46%] overflow-hidden rounded-md harbor-float transition-transform duration-300 ease-out motion-reduce:transition-none ${DECK[i]}`}
+          className={`absolute aspect-[16/10] w-[46%] overflow-hidden rounded-md havoc-float transition-transform duration-300 ease-out motion-reduce:transition-none ${DECK[i]}`}
         >
           <Fit
             kind="theme"
@@ -190,7 +190,7 @@ function ImportVisual() {
       <div className="flex h-11 w-full items-center justify-center gap-2 rounded-[10px] border border-dashed border-edge-soft text-ink-subtle transition-colors group-hover/act:text-ink-muted">
         <FileDown size={18} strokeWidth={2} />
         <span className="text-[13px] font-extrabold uppercase leading-[17px] tracking-[0.72px]">
-          {t("Drop a {extension}", { extension: ".harborstyle" })}
+          {t("Drop a {extension}", { extension: ".havocstyle" })}
         </span>
       </div>
     </div>

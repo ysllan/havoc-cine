@@ -50,9 +50,9 @@ const settings: Record<string, string> = {
   "Search the Wyzie community subtitle index. Requires an API key.":
     "Wyzie topluluk altyazı dizininde arama yapın. API anahtarı gerekir.",
   "A free Cloudflare account.": "Ücretsiz bir Cloudflare hesabı.",
-  "A free TMDB key is highly recommended. It unlocks the full Harbor experience. The rest are optional, and Cinemeta works out of the box without any.":
+  "A free TMDB key is highly recommended. It unlocks the full Havoc Cine experience. The rest are optional, and Cinemeta works out of the box without any.":
     "Ücretsiz bir TMDB anahtarı önemle önerilir. HAVOC CINE deneyiminin tamamını açar. Diğerleri isteğe bağlıdır; Cinemeta ise hiçbir anahtar gerektirmeden kullanıma hazırdır.",
-  "A good correction only has to be found once. Harbor can share verified fixes so the next person with the same file and subtitle gets an instant result. Records are keyed by salted fingerprints, never your files or anything personal.":
+  "A good correction only has to be found once. Havoc Cine can share verified fixes so the next person with the same file and subtitle gets an instant result. Records are keyed by salted fingerprints, never your files or anything personal.":
     "İyi bir düzeltmenin yalnızca bir kez bulunması yeterlidir. HAVOC CINE doğrulanmış düzeltmeleri paylaşabilir; böylece aynı dosya ve altyazıya sahip sonraki kişi anında sonuç alır. Kayıtlar, dosyalarınız veya kişisel bilgilerinizle değil, tuzlanmış parmak izleriyle anahtarlanır.",
   "A large multi-language subtitle database. Off until you add your free SUBDL API key.":
     "Çok dilli, kapsamlı bir altyazı veri tabanı. Ücretsiz SUBDL API anahtarınızı ekleyene kadar kapalıdır.",
@@ -208,7 +208,7 @@ const settings: Record<string, string> = {
   "After the current show's episodes, Next flows into your queue. Off keeps Next/Previous within the current show only.":
     "Mevcut dizinin bölümleri bittikten sonra Sonraki, kuyruğunuzdan devam eder. Kapalı olduğunda Sonraki/Önceki yalnızca mevcut dizi içinde gezinir.",
   "After the one playing ends": "Oynatılan bölüm bitince",
-  "After you pick a source, show a subtitle picker so you can set the exact track and language before the video starts. Off by default, Harbor keeps picking one for you automatically.":
+  "After you pick a source, show a subtitle picker so you can set the exact track and language before the video starts. Off by default, Havoc Cine keeps picking one for you automatically.":
     "Bir kaynak seçtikten sonra video başlamadan önce istediğiniz altyazı parçasını ve dili belirleyebilmeniz için altyazı seçiciyi gösterir. Varsayılan olarak kapalıdır; bu durumda HAVOC CINE sizin için otomatik olarak altyazı seçmeye devam eder.",
   "After {n} episodes": "{n} bölüm sonra",
   Aired: "Yayınlandı",
@@ -229,7 +229,7 @@ const settings: Record<string, string> = {
   Ambience: "Atmosfer",
   "Ambient screensaver": "Ortam ekran koruyucusu",
   "An API key is needed": "API anahtarı gerekiyor",
-  "An award pack is a single JSON file plus the images it points to. Host both anywhere public (your own server, a GitHub repo, etc.) and share the JSON URL. Harbor only stores the URLs you install, never the images.":
+  "An award pack is a single JSON file plus the images it points to. Host both anywhere public (your own server, a GitHub repo, etc.) and share the JSON URL. Havoc Cine only stores the URLs you install, never the images.":
     "Ödül paketi, tek bir JSON dosyasından ve bu dosyanın işaret ettiği görsellerden oluşur. İkisini de herkese açık herhangi bir yerde (kendi sunucunuz, bir GitHub deposu vb.) barındırıp JSON URL'sini paylaşın. HAVOC CINE görselleri değil, yalnızca yüklediğiniz URL'leri saklar.",
   "And for the naughty ones: browsing or rating an adult addon never shows on Discord.":
     "Yaramazlık yapanlar için de: Yetişkinlere yönelik bir eklentiye göz atmanız veya puan vermeniz Discord'da asla görünmez.",
@@ -242,7 +242,7 @@ const settings: Record<string, string> = {
     "Anime, Ana Sayfa'daki İzlemeye Devam Et bölümünden çıkar ve Anime sekmesindeki kendi satırında kalır.",
   "Anime tab": "Anime sekmesi",
   "Anime tweaks": "Anime ayarları",
-  "Anime4K and smooth-motion run on the bundled mpv engine in the Harbor desktop app. They have no effect in the browser.":
+  "Anime4K and smooth-motion run on the bundled mpv engine in the Havoc Cine desktop app. They have no effect in the browser.":
     "Anime4K ve akıcı hareket, HAVOC CINE masaüstü uygulamasındaki yerleşik mpv motorunda çalışır. Tarayıcıda etkileri yoktur.",
   "Anime4K real-time upscaling, smooth motion, and where SVP fits in. All the anime-specific picture enhancements in one place.":
     "Anime4K ile gerçek zamanlı ölçek yükseltme, akıcı hareket ve SVP'nin kullanımı. Animeye özel tüm görüntü iyileştirmeleri tek bir yerde.",
@@ -268,7 +268,7 @@ const settings: Record<string, string> = {
     "Özel takviminizle eşleşen her şey: takip edilen kişiler, türler, sağlayıcılar ve ülkeler.",
   "Anything you install here saves to your Stremio account, so your addons are ready when you open Stremio on your phone.":
     "Burada yüklediğiniz her şey Stremio hesabınıza kaydedilir. Böylece telefonunuzda Stremio'yu açtığınızda eklentileriniz hazır olur.",
-  "Anywhere in Harbor.": "HAVOC CINE'ın her yerinde.",
+  "Anywhere in Havoc Cine.": "HAVOC CINE'ın her yerinde.",
   "App icon": "Uygulama simgesi",
   "App logo": "Uygulama logosu",
   "App storage": "Uygulama depolama alanı",
@@ -301,7 +301,7 @@ const settings: Record<string, string> = {
   "Auto next episode": "Sonraki bölümü otomatik oynat",
   "Auto-apply audio-derived sync fixes":
     "Sesten türetilen senkronizasyon düzeltmelerini otomatik uygula",
-  "Auto-deploy from Harbor": "HAVOC CINE'dan otomatik dağıt",
+  "Auto-deploy from Havoc Cine": "HAVOC CINE'dan otomatik dağıt",
   "Auto-download new episodes": "Yeni bölümleri otomatik indir",
   "Auto-downloading new episodes": "Yeni bölümler otomatik indiriliyor",
   "Auto-included. No keys, no library, no URLs. Just structural flags so reproductions go faster.":
@@ -383,7 +383,7 @@ const settings: Record<string, string> = {
   "Borderless window": "Kenarlıksız pencere",
   "Bot token": "Bot token'ı",
   "BotFather replies with a token like": "BotFather şuna benzer bir token ile yanıt verir:",
-  "Both go in the boxes above. Harbor builds the URL for you.":
+  "Both go in the boxes above. Havoc Cine builds the URL for you.":
     "İkisini de yukarıdaki kutulara gir. HAVOC CINE URL'yi senin için oluşturur.",
   Bottom: "Alt",
   "Bottom bar": "Alt çubuk",
@@ -392,7 +392,7 @@ const settings: Record<string, string> = {
   "Box color": "Kutu rengi",
   "Brighten dark movies": "Karanlık filmleri aydınlat",
   Brightness: "Parlaklık",
-  "Bring your Letterboxd watchlist, diary, liked films and lists into Harbor via the Stremboxd bridge.":
+  "Bring your Letterboxd watchlist, diary, liked films and lists into Havoc Cine via the Stremboxd bridge.":
     "Letterboxd İzleme Listenizi, günlüğünüzü, beğendiğiniz filmleri ve listelerinizi Stremboxd köprüsü üzerinden HAVOC CINE'a aktarın.",
   "Bring your own avatars into the library.": "Kendi avatarlarınızı kütüphaneye ekleyin.",
   "Brings back the small in-app tips you've dismissed without redoing the welcome flow.":
@@ -420,7 +420,7 @@ const settings: Record<string, string> = {
   "Built on Stremio": "Stremio üzerine kuruldu",
   "Built-in peer-to-peer streaming, served from your own machine.":
     "Kendi makinenizden sunulan yerleşik eşler arası yayın.",
-  "Bundled with Harbor. Plays anything you throw at it.":
+  "Bundled with Havoc Cine. Plays anything you throw at it.":
     "HAVOC CINE ile birlikte gelir. Önüne ne koyarsanız oynatır.",
   "By default, addon rails that duplicate the built-in ones (Trending, Popular, Top Rated, etc.) are merged so you don't see the same row twice. Turn this on to show every one, duplicates and all.":
     "Varsayılan olarak yerleşik raflarla aynı olan eklenti rafları (Trendler, Popüler, En Yüksek Puanlı vb.) birleştirilir, böylece aynı satırı iki kez görmezsiniz. Yinelenenler dahil tümünü göstermek için bunu açın.",
@@ -439,7 +439,7 @@ const settings: Record<string, string> = {
   "Cash straight to people living in extreme poverty, no strings.":
     "Hiçbir koşul olmadan, aşırı yoksulluk içinde yaşayan insanlara doğrudan nakit yardımı.",
   "Catalogs to show": "Gösterilecek kataloglar",
-  "Catch stremio:// install links inside Harbor": "stremio:// yükleme bağlantılarını HAVOC CINE'da aç",
+  "Catch stremio:// install links inside Havoc Cine": "stremio:// yükleme bağlantılarını HAVOC CINE'da aç",
   Cause: "Neden",
   Change: "Değiştir",
   "Change banner": "Kapak görselini değiştir",
@@ -479,13 +479,13 @@ const settings: Record<string, string> = {
   "Choose lists": "Listeleri seç",
   "Choose subtitles": "Altyazı seçin",
   "Choose subtitles before playback": "Oynatmadan önce altyazıları seç",
-  "Choose up to 5 movies or shows you already like. Harbor uses them to tune your featured picks and recommendations. Totally optional.":
+  "Choose up to 5 movies or shows you already like. Havoc Cine uses them to tune your featured picks and recommendations. Totally optional.":
     "Sevdiğiniz en fazla 5 film veya diziyi seçin. HAVOC CINE bunları öne çıkan içerikleri ve önerileri size göre kişiselleştirmek için kullanır. Tamamen isteğe bağlıdır.",
   "Choose what happens when you hit Play on a title. Manual gives you full control over quality and source.":
     "Bir yapımda Oynat'a bastığınızda ne olacağını seçin. Manuel seçenek, kalite ve kaynak üzerinde tam kontrol sağlar.",
   "Choose what shows, what stays hidden, and what sits up top.":
     "Nelerin gösterileceğini, nelerin gizli kalacağını ve nelerin en üstte yer alacağını seçin.",
-  "Choose where you can grab Harbor to drag it around your screen.":
+  "Choose where you can grab Havoc Cine to drag it around your screen.":
     "HAVOC CINE'ı ekranınızda sürüklemek için pencerenin nereden tutulabileceğini seçin.",
   "Choose which stats show in the row at the top of your profile":
     "Profilinizin üst kısmındaki satırda hangi istatistiklerin gösterileceğini seçin",
@@ -495,7 +495,7 @@ const settings: Record<string, string> = {
   "Claim your handle": "Kullanıcı adını al",
   Classic: "Klasik",
   "Classic Stremio": "Klasik Stremio",
-  "Classic. Was Harbor's original pair.": "Klasik. HAVOC CINE'ın özgün yazı tipi çiftidir.",
+  "Classic. Was Havoc Cine's original pair.": "Klasik. HAVOC CINE'ın özgün yazı tipi çiftidir.",
   "Clean modern. Sans across the board.": "Temiz ve modern. Her yerde sans.",
   "Clean transparent": "Sade şeffaf",
   "Cleaner grid for when your poster service already prints the title onto the artwork.":
@@ -526,20 +526,20 @@ const settings: Record<string, string> = {
   "Clock style": "Saat stili",
   "Close player": "Oynatıcıyı kapat",
   "Close to the system tray": "Sistem tepsisine küçülterek kapat",
-  "Closing the window tucks Harbor into the tray instead of quitting, so it reopens instantly. Right-click the tray icon for quick controls, or pick Quit to exit fully.":
+  "Closing the window tucks Havoc Cine into the tray instead of quitting, so it reopens instantly. Right-click the tray icon for quick controls, or pick Quit to exit fully.":
     "Pencereyi kapattığınızda HAVOC CINE'dan çıkmak yerine uygulama sistem tepsisine küçülür ve anında yeniden açılabilir. Hızlı denetimler için tepsi simgesine sağ tıklayın veya tamamen çıkmak için Çık'ı seçin.",
   "Cloudflare Workers free tier:": "Cloudflare Workers ücretsiz katmanı:",
   "Cloudflare asks you to pick a name (this becomes {code}). Type any name (your first name works). Then click {b1}.":
     "Cloudflare bir ad seçmenizi ister. Bu ad {code} olur. İstediğiniz bir adı yazın. Kendi adınızı da kullanabilirsiniz. Ardından {b1} seçeneğine tıklayın.",
-  "Cloudflare shows API tokens only once. Save a copy now or you'll lose the ability to stop or redeploy this relay from Harbor.":
+  "Cloudflare shows API tokens only once. Save a copy now or you'll lose the ability to stop or redeploy this relay from Havoc Cine.":
     "Cloudflare, API token'larını yalnızca bir kez gösterir. Şimdi bir kopyasını kaydedin; aksi takdirde bu aktarıcıyı HAVOC CINE'dan durdurma veya yeniden dağıtma olanağını kaybedersiniz.",
-  "Cloudflare token form filled with name 'Harbor Relay' and one permission row set to Account / Workers Scripts / Edit":
+  "Cloudflare token form filled with name 'Havoc Cine Relay' and one permission row set to Account / Workers Scripts / Edit":
     "Adı 'HAVOC CINE Relay' olan ve tek izin satırı Account / Workers Scripts / Edit şeklinde ayarlanmış Cloudflare belirteç formu",
   Codec: "Kodek",
   "Codec filter": "Codec filtresi",
   "Collapse filters": "Filtreleri gizle",
   "Color & HDR": "Renk ve HDR",
-  "Color presets, custom backgrounds, and the font pair Harbor renders in.":
+  "Color presets, custom backgrounds, and the font pair Havoc Cine renders in.":
     "Renk ön ayarları, özel arka planlar ve HAVOC CINE'ın kullandığı yazı tipi çifti.",
   "Color tokens": "Renk belirteçleri",
   Colors: "Renkler",
@@ -565,7 +565,7 @@ const settings: Record<string, string> = {
   Conflict: "Çakışma",
   "Connect / Verify": "Bağlan / Doğrula",
   "Connect AniList": "AniList'i bağla",
-  "Connect Discord or Telegram and Harbor posts a message when something you follow is about to drop. Hit Test to send yourself a sample first.":
+  "Connect Discord or Telegram and Havoc Cine posts a message when something you follow is about to drop. Hit Test to send yourself a sample first.":
     "Discord veya Telegram'ı bağlayın; takip ettiğiniz bir içerik yayınlanmak üzereyken HAVOC CINE mesaj göndersin. Önce kendinize örnek göndermek için Test'e basın.",
   "Connect Letterboxd": "Letterboxd'u bağla",
   "Connect Simkl": "Simkl'ı bağla",
@@ -683,7 +683,7 @@ const settings: Record<string, string> = {
   "Couldn't load subtitles. You can start anyway and add one later in the player.":
     "Altyazılar yüklenemedi. Yine de başlatabilir ve daha sonra oynatıcıdan altyazı ekleyebilirsiniz.",
   "Couldn't load this collection right now.": "Bu koleksiyon şu anda yüklenemedi.",
-  "Couldn't reach Harbor, check your connection": "HAVOC CINE'a ulaşılamadı. Bağlantınızı kontrol edin",
+  "Couldn't reach Havoc Cine, check your connection": "HAVOC CINE'a ulaşılamadı. Bağlantınızı kontrol edin",
   "Couldn't reach MyAnimeList. Try refreshing.": "MyAnimeList'e ulaşılamadı. Yenilemeyi deneyin.",
   "Couldn't reach that pack": "Bu pakete ulaşılamadı",
   "Couldn't reach that pack (HTTP {n})": "Bu pakete ulaşılamadı (HTTP {n})",
@@ -703,7 +703,7 @@ const settings: Record<string, string> = {
   "Cover Image URL": "Kapak Görseli URL'si",
   Create: "Oluştur",
   "Create Custom Token": "Özel Belirteç Oluştur",
-  "Create Harbor account": "HAVOC CINE hesabı oluştur",
+  "Create Havoc Cine account": "HAVOC CINE hesabı oluştur",
   "Create Token": "Belirteç Oluştur",
   "Create a group": "Grup oluştur",
   "Create a group to watch and share together.":
@@ -766,12 +766,12 @@ const settings: Record<string, string> = {
   "Default art": "Varsayılan görsel",
   "Default picture shape on the mpv engine. Fit keeps the source as-is with any black bars; the rest stretch or crop to fill, handy for old 4:3 shows on a widescreen TV.":
     "mpv motorundaki varsayılan görüntü şeklidir. Sığdır, siyah çubuklar olsa bile kaynağı olduğu gibi tutar. Diğer seçenekler ekranı doldurmak için görüntüyü esnetir veya kırpar; geniş ekran TV'de eski 4:3 yapımları izlerken kullanışlıdır.",
-  "Default. Harbor parses and scores every source and surfaces the best quality first.":
+  "Default. Havoc Cine parses and scores every source and surfaces the best quality first.":
     "Varsayılan. HAVOC CINE her kaynağı ayrıştırıp puanlar ve en iyi kaliteyi ilk sırada gösterir.",
   "Default. Humanist serif, warm sans.": "Varsayılan. Hümanist serif, sıcak sans.",
   "Default. Rejects size outliers, suspicious extensions, year/episode mismatches, season packs (for episode requests), trailers, and likely cams.":
     "Varsayılan. Olağan dışı boyutları, şüpheli uzantıları, yıl/bölüm uyuşmazlıklarını, sezon paketlerini (bölüm isteklerinde), fragmanları ve muhtemel kamera çekimlerini reddeder.",
-  "Default. Top pick at the top, quality tiles, and an All-Sources drawer. Harbor scores and ranks results.":
+  "Default. Top pick at the top, quality tiles, and an All-Sources drawer. Havoc Cine scores and ranks results.":
     "Varsayılan. Üstte en iyi seçim, kalite kutucukları ve Tüm Kaynaklar çekmecesi bulunur. HAVOC CINE sonuçları puanlar ve sıralar.",
   "Defends privacy, free expression, and the open internet, in the courts and in the code.":
     "Hem mahkemelerde hem de yazılım alanında gizliliği, ifade özgürlüğünü ve açık interneti savunur.",
@@ -825,11 +825,11 @@ const settings: Record<string, string> = {
   "Disconnect from Simkl": "Simkl bağlantısını kes",
   "Disconnect from Trakt": "Trakt bağlantısını kes",
   "Discord Rich Presence": "Discord Rich Presence",
-  "Discord posts a message to a channel whenever Harbor pings it. Takes about a minute to set up.":
+  "Discord posts a message to a channel whenever Havoc Cine pings it. Takes about a minute to set up.":
     "HAVOC CINE her sinyal gönderdiğinde Discord bir kanala mesaj gönderir. Kurulumu yaklaşık bir dakika sürer.",
   "Discord webhook URL": "Discord webhook URL'si",
   "Discover more": "Daha fazlasını keşfet",
-  "Display 'Browsing Harbor' when nothing is playing.":
+  "Display 'Browsing Havoc Cine' when nothing is playing.":
     'Hiçbir şey oynatılmıyorken "HAVOC CINE\'a göz atıyor" ifadesini gösterin.',
   "Display Simkl Community Ratings": "Simkl Topluluk Puanlarını Göster",
   "Display language": "Görüntüleme dili",
@@ -842,7 +842,7 @@ const settings: Record<string, string> = {
   "Distance from bottom": "Alttan uzaklık",
   Documentation: "Belgeler",
   "Documentation: run your own relay": "Belgeler: Kendi aktarıcınızı çalıştırın",
-  "Donating to Harbor": "HAVOC CINE'a bağış yapmak",
+  "Donating to Havoc Cine": "HAVOC CINE'a bağış yapmak",
   "Done.": "Tamamlandı.",
   "Dot image": "Nokta görseli",
   "Dot size": "Nokta boyutu",
@@ -891,7 +891,7 @@ const settings: Record<string, string> = {
     "Kazandığınız rozetler burada öne çıkarmanız için görünür",
   "Eases mouse-wheel scrolling instead of jumping line by line. Turn off if you prefer an instant response or notice any lag.":
     "Fare tekerleğiyle satır satır atlamak yerine akıcı biçimde kaydırır. Anında tepkiyi tercih ediyorsanız veya gecikme fark ederseniz kapatın.",
-  "Easiest path. Harbor uploads the worker, creates the Durable Object namespace, and stores the resulting URL.":
+  "Easiest path. Havoc Cine uploads the worker, creates the Durable Object namespace, and stores the resulting URL.":
     "En kolay yol. HAVOC CINE, Worker'ı yükler, Durable Object ad alanını oluşturur ve elde edilen URL'yi kaydeder.",
   "Easy on the eyes": "Gözleri yormaz",
   "Easynews+": "Easynews+",
@@ -912,7 +912,7 @@ const settings: Record<string, string> = {
   "Elapsed only": "Yalnızca geçen",
   ElfHosted: "ElfHosted",
   "Email or Discord": "E-posta veya Discord",
-  "Embed mpv inside Harbor window": "mpv'yi HAVOC CINE penceresine göm",
+  "Embed mpv inside Havoc Cine window": "mpv'yi HAVOC CINE penceresine göm",
   "Embedded subtitles changing size between titles, or showing empty boxes? Switch to Use my style for a consistent size. For boxes, also choose Arabic under Font.":
     "Gömülü altyazıların boyutu içerikler arasında değişiyor veya boş kutular mı görünüyor? Tutarlı bir boyut için Stilimi Kullan seçeneğine geçin. Kutular için ayrıca Yazı Tipi bölümünde Arapça'yı seçin.",
   "Emergency medical care in crisis zones, independent of politics.":
@@ -951,21 +951,21 @@ const settings: Record<string, string> = {
     "Yerel geçmişinizden tahmin edilmiştir. Tam tablo için Trakt veya Simkl'yi bağlayın.",
   "Evens out quiet dialogue and loud action scenes with a dynamic normalizer.":
     "Dinamik normalleştiriciyle sessiz diyaloglar ile yüksek sesli aksiyon sahneleri arasındaki farkı dengeler.",
-  "Every format badge Harbor can show on streams. Click one to swap its art, hide it, or reset it. Changes apply everywhere badges appear.":
+  "Every format badge Havoc Cine can show on streams. Click one to swap its art, hide it, or reset it. Changes apply everywhere badges appear.":
     "HAVOC CINE'ın yayınlarda gösterebildiği tüm biçim rozetleri. Görselini değiştirmek, rozeti gizlemek veya sıfırlamak için bir rozete tıklayın. Değişiklikler rozetlerin göründüğü her yerde uygulanır.",
   "Every row": "Her satır",
-  "Every shortcut Harbor responds to. Click a binding to rebind it.":
+  "Every shortcut Havoc Cine responds to. Click a binding to rebind it.":
     "HAVOC CINE'ın yanıt verdiği tüm kısayollar. Değiştirmek için bir tuş atamasına tıklayın.",
-  "Every variable, selector, hook, and recipe for building custom Harbor themes.":
+  "Every variable, selector, hook, and recipe for building custom Havoc Cine themes.":
     "Özel HAVOC CINE temaları oluşturmak için gereken tüm değişkenler, seçiciler, kancalar ve tarifler.",
   "Everyone loses access. This cannot be undone.":
     "Herkes erişimini kaybeder. Bu işlem geri alınamaz.",
-  "Everything Harbor saves lives on this computer. If space runs low, clear a cache below; Harbor rebuilds them as you browse.":
+  "Everything Havoc Cine saves lives on this computer. If space runs low, clear a cache below; Havoc Cine rebuilds them as you browse.":
     "HAVOC CINE'ın kaydettiği her şey bu bilgisayarda tutulur. Alan azalırsa aşağıdaki önbelleklerden birini temizleyin; siz göz atarken HAVOC CINE bunları yeniden oluşturur.",
   "Everything here is already in your account.": "Buradaki her şey zaten hesabınızda.",
   "Everything releasing in the current month from TMDB.":
     "TMDB'de içinde bulunduğumuz ay yayımlanan her şey.",
-  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Harbor servers never see any of it. Clearing your browser data wipes it.":
+  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Havoc Cine servers never see any of it. Clearing your browser data wipes it.":
     "Buraya kaydettiğiniz her şey bu tarayıcıda kalır: Stremio oturumunuz, API anahtarlarınız, izleme ilerlemeniz, seçici önbelleğiniz ve kapattığınız ipuçları. HAVOC CINE sunucuları bunların hiçbirini görmez. Tarayıcı verilerinizi temizlerseniz hepsi silinir.",
   "Everything your addons offer, shown as posters. Scroll, search, or filter to what you want.":
     "Eklentilerinizin sunduğu her şey posterlerle gösterilir. Kaydırın, arayın veya istediğinizi bulmak için filtreleyin.",
@@ -986,9 +986,9 @@ const settings: Record<string, string> = {
   "Export badge setup": "Rozet yapılandırmasını dışa aktar",
   "Export everything": "Her şeyi dışa aktar",
   "Export my setup": "Ayarlarımı dışa aktar",
-  "Export your entire Harbor setup to a single file, then restore it on a new computer or keep it as a backup.":
+  "Export your entire Havoc Cine setup to a single file, then restore it on a new computer or keep it as a backup.":
     "Tüm HAVOC CINE yapılandırmanızı tek bir dosyaya aktarın, ardından yeni bir bilgisayarda geri yükleyin veya yedek olarak saklayın.",
-  "Export your entire Harbor setup to a single file, then restore it on a new computer or keep it as a backup. Everything is included except your Stremio sign-in.":
+  "Export your entire Havoc Cine setup to a single file, then restore it on a new computer or keep it as a backup. Everything is included except your Stremio sign-in.":
     "Tüm HAVOC CINE kurulumunuzu tek bir dosyaya aktarın, ardından yeni bir bilgisayarda geri yükleyin veya yedek olarak saklayın. Stremio oturumunuz dışında her şey dâhildir.",
   "Extension repositories": "Eklenti depoları",
   "Extra large": "Çok büyük",
@@ -996,7 +996,7 @@ const settings: Record<string, string> = {
   "Failed to fetch JSON": "JSON alınamadı",
   "Failed: {error}": "Başarısız: {error}",
   "Familiar Stremio button order.": "Tanıdık Stremio düğme sırası.",
-  "Fan-made avatars for personal use. Harbor claims no rights to these characters; they belong to their creators and studios, shown here under fair use. Every one is optimized down to a tiny WebP.":
+  "Fan-made avatars for personal use. Havoc Cine claims no rights to these characters; they belong to their creators and studios, shown here under fair use. Every one is optimized down to a tiny WebP.":
     "Kişisel kullanım için hayran yapımı avatarlar. HAVOC CINE bu karakterler üzerinde herhangi bir hak iddia etmez; karakterler yaratıcılarına ve stüdyolarına aittir ve burada adil kullanım kapsamında gösterilir. Her biri çok küçük bir WebP dosyası olacak şekilde optimize edilmiştir.",
   "Fanart.tv · logos and backdrops": "Fanart.tv · logolar ve arka planlar",
   "Faster and quieter than P2P if you already pay for Usenet. Configure on the addon page, paste the manifest URL it returns.":
@@ -1048,8 +1048,8 @@ const settings: Record<string, string> = {
     "Film veya dizi kimliği altında kaydedilmiş animeleri bulur (bu durum İzlemeye Devam Et'i ve Trakt'ı bozar) ve doğru şekilde yeniden eklenebilmeleri için yalnızca bunları kaldırır.",
   "Finish an episode and the card jumps to the next one instead of sitting at 0m left.":
     "Bir bölümü bitirdiğinizde kart, 0 dk kaldı olarak durmak yerine sonraki bölüme geçer.",
-  "Finish setting up Harbor": "HAVOC CINE kurulumunu tamamlayın",
-  "Finish the install above first. Flipping this on now won't do anything until Harbor can find SVP's engine.":
+  "Finish setting up Havoc Cine": "HAVOC CINE kurulumunu tamamlayın",
+  "Finish the install above first. Flipping this on now won't do anything until Havoc Cine can find SVP's engine.":
     "Önce yukarıdaki kurulumu tamamlayın. HAVOC CINE SVP'nin motorunu bulana kadar bunu şimdi açmanız hiçbir şeyi değiştirmez.",
   Finished: "Bitirdi",
   "Finishing an anime episode updates your AniList progress. Forward only: it never lowers a count you already have.":
@@ -1072,7 +1072,7 @@ const settings: Record<string, string> = {
   "Focus GIF URL": "Odaklanınca Gösterilen GIF URL'si",
   "Focus search": "Aramaya odaklan",
   "Focused Card": "Odaklanılan Kart",
-  "Folders Harbor imported your movies and shows from. Rescan to pick up new files.":
+  "Folders Havoc Cine imported your movies and shows from. Rescan to pick up new files.":
     "HAVOC CINE'ın film ve dizilerinizi içe aktardığı klasörler. Yeni dosyaları eklemek için yeniden tarayın.",
   "Following addon order": "Eklenti sırasına göre",
   "Font name can only use letters, numbers, and spaces.":
@@ -1085,7 +1085,7 @@ const settings: Record<string, string> = {
     "Dizüstü bilgisayar hoparlörleri ve kulaklıklar içindir. 5.1 veya 7.1 çevresel ses için mikslenmiş filmler iki hoparlörde boş tınlayabilir veya diyaloglar kısık kalabilir. Bu ayar sesi doğru şekilde stereoya indirger.",
   "For reliable HDR on this display, switch to True HDR, separate window in Settings.":
     "Bu ekranda güvenilir HDR için Ayarlar'dan Gerçek HDR, ayrı pencere seçeneğine geçin.",
-  "For the hardest files and the Try again button, Harbor transcribes a little speech on your device and lines the subtitle up to the actual words. Needs a build with the asr-whisper feature and downloads a small model the first time you use it.":
+  "For the hardest files and the Try again button, Havoc Cine transcribes a little speech on your device and lines the subtitle up to the actual words. Needs a build with the asr-whisper feature and downloads a small model the first time you use it.":
     "HAVOC CINE, en zorlu dosyalarda ve Yeniden dene düğmesi kullanıldığında cihazınızda kısa bir konuşma bölümünü yazıya dökerek altyazıyı söylenen gerçek kelimelerle hizalar. asr-whisper özelliğini içeren bir derleme gerektirir ve ilk kullanımda küçük bir model indirir.",
   "For the manual path:": "Manuel yöntem için:",
   "For the manual path: {code} 20+ and {code} CLI.": "Manuel yol için: {code} 20+ ve {code} CLI.",
@@ -1122,7 +1122,7 @@ const settings: Record<string, string> = {
   Full: "Tam",
   "Full details": "Tüm ayrıntılar",
   "Full hero banner": "Tam genişlikte öne çıkan afiş",
-  "Full mode signs in with your Letterboxd password to also unlock your diary, friends activity and your personal ratings. Your password is sent only to Stremboxd to obtain a token — Harbor never stores it.":
+  "Full mode signs in with your Letterboxd password to also unlock your diary, friends activity and your personal ratings. Your password is sent only to Stremboxd to obtain a token — Havoc Cine never stores it.":
     "Tam mod, günlüğünüze, arkadaş etkinliklerine ve kişisel puanlarınıza da erişmek için Letterboxd parolanızla oturum açar. Parolanız yalnızca token almak için Stremboxd'a gönderilir; HAVOC CINE parolanızı asla saklamaz.",
   "Full mode — diary, friends & ratings enabled":
     "Tam mod, günlük, arkadaş etkinlikleri ve puanlar etkin",
@@ -1134,7 +1134,7 @@ const settings: Record<string, string> = {
     "Oyun aramasının çalışması için bir API anahtarı gerekiyor.",
   "Gamma (midtones)": "Gama (orta tonlar)",
   "Generate a Cloudflare API token with": "Cloudflare API token'ını şu izinlerle",
-  "Generate a Cloudflare API token with {code1} and {code2} permissions at {code3}. Paste it into Harbor.":
+  "Generate a Cloudflare API token with {code1} and {code2} permissions at {code3}. Paste it into Havoc Cine.":
     "{code3} adresinde {code1} ve {code2} izinlerine sahip bir Cloudflare API belirteci oluşturun. Bunu HAVOC CINE'a yapıştırın.",
   "Generates a frame on the fly as you scrub the seek bar. Works on debrid streams and local files.":
     "İlerleme çubuğunda gezinirken anlık olarak bir kare oluşturur. Debrid yayınlarında ve yerel dosyalarda çalışır.",
@@ -1143,9 +1143,9 @@ const settings: Record<string, string> = {
   "Genres you want more of": "Daha çok görmek istediğiniz türler",
   "Gently magnify nearby posters as you move across a poster row, like a dock. Off by default.":
     "Bir poster satırında gezinirken yakındaki posterleri, uygulama rafına benzer biçimde hafifçe büyütür. Varsayılan olarak kapalıdır.",
-  "Genuine 48/60fps motion on anime, rendered right inside Harbor's player. SVP supplies the engine (VapourSynth + svpflow) and runs in your tray for licensing; Harbor's own player applies the interpolation, so it stays embedded and fully under your control. One-time install, then flip it on.":
+  "Genuine 48/60fps motion on anime, rendered right inside Havoc Cine's player. SVP supplies the engine (VapourSynth + svpflow) and runs in your tray for licensing; Havoc Cine's own player applies the interpolation, so it stays embedded and fully under your control. One-time install, then flip it on.":
     "Animelerde gerçek 48/60fps hareket, doğrudan HAVOC CINE'ın oynatıcısında işlenir. SVP motoru (VapourSynth + svpflow) sağlar ve lisanslama için sistem tepsisinde çalışır; ara değerlemeyi HAVOC CINE'ın kendi oynatıcısı uygular, böylece görüntü oynatıcıya gömülü ve tamamen denetiminizde kalır. Bir kez yükleyin, ardından etkinleştirin.",
-  "Get Harbor for desktop": "Masaüstü için HAVOC CINE'ı indir",
+  "Get Havoc Cine for desktop": "Masaüstü için HAVOC CINE'ı indir",
   "Get SVP (free)": "SVP'yi edin (ücretsiz)",
   "Get a free key at subdl.com": "subdl.com adresinden ücretsiz anahtar alın",
   "Get a key at": "Anahtar alın:",
@@ -1195,113 +1195,113 @@ const settings: Record<string, string> = {
     "Yarım saatlik ön yükleme. Yalnızca çok kararsız bağlantılarda buna değer.",
   "Hand-tuned colors. Edit them in the section above.":
     "Özenle ayarlanmış renkler. Bunları yukarıdaki bölümden düzenleyin.",
-  Harbor: "HAVOC CINE",
-  "Harbor Relay": "HAVOC CINE Relay",
-  "Harbor Shipyard did not finish updating Harbor. Nothing was changed.":
-    "HAVOC CINE Shipyard HAVOC CINE güncellemesini tamamlayamadı. Hiçbir değişiklik yapılmadı.",
-  "Harbor Voyages": "HAVOC CINE Yolculukları",
-  "Harbor account": "HAVOC CINE hesabı",
-  "Harbor catches stremio:// install links so the configure-and-install flow stays inside the app.":
+  "Havoc Cine": "HAVOC CINE",
+  "Havoc Cine Relay": "HAVOC CINE Relay",
+  "Havoc Cine Installer did not finish updating Havoc Cine. Nothing was changed.":
+    "HAVOC CINE Installer HAVOC CINE güncellemesini tamamlayamadı. Hiçbir değişiklik yapılmadı.",
+  "Havoc Cine Voyages": "HAVOC CINE Yolculukları",
+  "Havoc Cine account": "HAVOC CINE hesabı",
+  "Havoc Cine catches stremio:// install links so the configure-and-install flow stays inside the app.":
     "HAVOC CINE stremio:// kurulum bağlantılarını yakalar, böylece yapılandırma ve kurulum akışı uygulama içinde kalır.",
-  "Harbor catches stremio:// install links so the configure-and-install flow stays inside the app. Every install also syncs to your Stremio account, so the official app remains the canonical home for your library.":
+  "Havoc Cine catches stremio:// install links so the configure-and-install flow stays inside the app. Every install also syncs to your Stremio account, so the official app remains the canonical home for your library.":
     "HAVOC CINE, stremio:// yükleme bağlantılarını yakalayarak yapılandırma ve yükleme sürecini uygulama içinde tutar. Her yükleme Stremio hesabınızla da eşzamanlanır; böylece resmî uygulama, kitaplığınızın ana merkezi olmaya devam eder.",
-  "Harbor checks a few times a day while it's open and lets you know here.":
+  "Havoc Cine checks a few times a day while it's open and lets you know here.":
     "HAVOC CINE açıkken günde birkaç kez kontrol eder ve sizi burada bilgilendirir.",
-  "Harbor checks automatically every few hours.":
+  "Havoc Cine checks automatically every few hours.":
     "HAVOC CINE birkaç saatte bir otomatik olarak kontrol eder.",
-  "Harbor checks harborcommunity.site for new versions and installs them in place.":
+  "Havoc Cine checks havoc.gg for new versions and installs them in place.":
     "HAVOC CINE yeni sürümleri harborcommunity.site üzerinden kontrol eder ve mevcut kurulumun üzerine yükler.",
-  "Harbor couldn't analyze the audio for this source. Try again or adjust it manually.":
+  "Havoc Cine couldn't analyze the audio for this source. Try again or adjust it manually.":
     "HAVOC CINE bu kaynağın sesini analiz edemedi. Tekrar deneyin veya elle ayarlayın.",
-  "Harbor couldn't find a reliable timing correction for this subtitle.":
+  "Havoc Cine couldn't find a reliable timing correction for this subtitle.":
     "HAVOC CINE bu altyazı için güvenilir bir zamanlama düzeltmesi bulamadı.",
-  "Harbor curated": "HAVOC CINE seçkisi",
-  "Harbor does not host any manga or any sources. Connect a self-hosted server you run, install a source plugin from a repository you trust, or open a folder you already have.":
+  "Havoc Cine curated": "HAVOC CINE seçkisi",
+  "Havoc Cine does not host any manga or any sources. Connect a self-hosted server you run, install a source plugin from a repository you trust, or open a folder you already have.":
     "HAVOC CINE herhangi bir manga veya kaynak barındırmaz. Kendi barındırdığınız bir sunucuya bağlanın, güvendiğiniz bir depodan kaynak eklentisi yükleyin ya da mevcut bir klasörü açın.",
-  "Harbor does not host any manga. Add a source plugin from a repository you trust, connect your own server, or open a local folder. You can turn this off anytime in Settings.":
+  "Havoc Cine does not host any manga. Add a source plugin from a repository you trust, connect your own server, or open a local folder. You can turn this off anytime in Settings.":
     "HAVOC CINE herhangi bir manga barındırmaz. Güvendiğiniz bir depodan kaynak eklentisi ekleyin, kendi sunucunuza bağlanın veya yerel bir klasör açın. Bunu istediğiniz zaman Ayarlar'dan kapatabilirsiniz.",
-  "Harbor finds intro and credits timing from AniSkip, TheIntroDB, and the file's own chapters, then shows a Skip button at the right moment.":
+  "Havoc Cine finds intro and credits timing from AniSkip, TheIntroDB, and the file's own chapters, then shows a Skip button at the right moment.":
     "HAVOC CINE, intro ve jenerik zamanlamalarını AniSkip, TheIntroDB ve dosyanın kendi bölümlerinden bulur, ardından doğru anda Atla düğmesini gösterir.",
-  "Harbor identity": "HAVOC CINE kimliği",
-  "Harbor in your browser": "Tarayıcınızda HAVOC CINE",
-  "Harbor is closing. Harbor Shipyard will finish and reopen it.":
-    "HAVOC CINE kapanıyor. HAVOC CINE Shipyard işlemi tamamlayıp uygulamayı yeniden açacak.",
-  "Harbor is having trouble, try again in a moment":
+  "Havoc Cine identity": "HAVOC CINE kimliği",
+  "Havoc Cine in your browser": "Tarayıcınızda HAVOC CINE",
+  "Havoc Cine is closing. Havoc Cine Installer will finish and reopen it.":
+    "HAVOC CINE kapanıyor. HAVOC CINE Installer işlemi tamamlayıp uygulamayı yeniden açacak.",
+  "Havoc Cine is having trouble, try again in a moment":
     "HAVOC CINE'da bir sorun var. Birazdan tekrar deneyin",
-  "Harbor is open source. PRs that reference a bug get reviewed within 48h and ship with credit in the release notes.":
+  "Havoc Cine is open source. PRs that reference a bug get reviewed within 48h and ship with credit in the release notes.":
     "HAVOC CINE açık kaynaklıdır. Bir hataya atıfta bulunan PR'lar 48 saat içinde incelenir ve katkıda bulunan kişiye sürüm notlarında teşekkür edilerek yayımlanır.",
-  "Harbor list": "HAVOC CINE listesi",
-  "Harbor loads it automatically when a track in that language exists. You can also set or clear the second track for one video from the subtitle menu in the player.":
+  "Havoc Cine list": "HAVOC CINE listesi",
+  "Havoc Cine loads it automatically when a track in that language exists. You can also set or clear the second track for one video from the subtitle menu in the player.":
     "HAVOC CINE, bu dilde bir altyazı parçası varsa onu otomatik olarak yükler. Oynatıcıdaki altyazı menüsünden tek bir video için ikinci altyazı parçasını ayarlayabilir veya kaldırabilirsiniz.",
-  "Harbor needs a TMDB key for artwork, rows and collections. It is free.":
+  "Havoc Cine needs a TMDB key for artwork, rows and collections. It is free.":
     "HAVOC CINE'ın görseller, satırlar ve koleksiyonlar için bir TMDB anahtarına ihtiyacı var. Anahtar ücretsizdir.",
-  "Harbor normally starts its P2P engine at launch so the first P2P stream connects faster. That keeps a DHT node running and talking to the network even when you are not watching anything. Turn this on if you are on a metered or limited connection: the engine then starts the first time you actually play a P2P stream. Takes effect next launch.":
+  "Havoc Cine normally starts its P2P engine at launch so the first P2P stream connects faster. That keeps a DHT node running and talking to the network even when you are not watching anything. Turn this on if you are on a metered or limited connection: the engine then starts the first time you actually play a P2P stream. Takes effect next launch.":
     "HAVOC CINE normalde ilk P2P yayınının daha hızlı bağlanması için P2P motorunu açılışta başlatır. Bu, hiçbir şey izlemiyor olsanız bile bir DHT düğümünün çalışmasını ve ağla iletişim kurmasını sağlar. Tarifeli veya sınırlı bir bağlantı kullanıyorsanız bunu açın. Böylece motor, ilk kez gerçekten bir P2P yayını oynattığınızda başlar. Bir sonraki açılışta geçerli olur.",
-  "Harbor on other devices": "Diğer cihazlarda HAVOC CINE",
-  "Harbor plays IPTV from your own provider. Add a playlist and the guide fills in.":
+  "Havoc Cine on other devices": "Diğer cihazlarda HAVOC CINE",
+  "Havoc Cine plays IPTV from your own provider. Add a playlist and the guide fills in.":
     "HAVOC CINE, kendi sağlayıcınızın IPTV yayınlarını oynatır. Bir oynatma listesi eklediğinizde rehber doldurulur.",
-  "Harbor pulls your addon collection from Stremio. Manage individual addons in Streaming sources.":
+  "Havoc Cine pulls your addon collection from Stremio. Manage individual addons in Streaming sources.":
     "HAVOC CINE, eklenti koleksiyonunuzu Stremio'dan alır. Eklentileri tek tek Yayın kaynakları bölümünden yönetin.",
-  "Harbor ranking": "HAVOC CINE sıralaması",
-  "Harbor ranking puts the best-scoring sources first. Addon order keeps each addon's results in the order it returned them, like the Stremio and Vidi apps. Stream priority below decides which addon leads, in both modes.":
+  "Havoc Cine ranking": "HAVOC CINE sıralaması",
+  "Havoc Cine ranking puts the best-scoring sources first. Addon order keeps each addon's results in the order it returned them, like the Stremio and Vidi apps. Stream priority below decides which addon leads, in both modes.":
     "HAVOC CINE sıralaması, en yüksek puanlı kaynakları öne alır. Eklenti sırası ise Stremio ve Vidi uygulamalarında olduğu gibi her eklentinin sonuçlarını döndürdüğü sırada tutar. Aşağıdaki yayın önceliği, her iki modda da hangi eklentinin önce geleceğini belirler.",
-  "Harbor runs a small streaming server right on this computer. This is where it lives. To stream from this machine on another device, copy the Wi-Fi address and paste it into Remote streaming server in Harbor over there.":
+  "Havoc Cine runs a small streaming server right on this computer. This is where it lives. To stream from this machine on another device, copy the Wi-Fi address and paste it into Remote streaming server in Havoc Cine over there.":
     "HAVOC CINE, doğrudan bu bilgisayarda küçük bir yayın sunucusu çalıştırır. Sunucunun adresi burada gösterilir. Bu makineden başka bir cihaza yayın yapmak için Wi-Fi adresini kopyalayıp diğer cihazdaki HAVOC CINE'da Uzak yayın sunucusu alanına yapıştırın.",
-  "Harbor scans your IPTV playlists' EPG every 30 min for programs about to start.":
+  "Havoc Cine scans your IPTV playlists' EPG every 30 min for programs about to start.":
     "HAVOC CINE, başlamak üzere olan programları bulmak için IPTV oynatma listelerinizin EPG verilerini 30 dakikada bir tarar.",
-  "Harbor searches every source you enable at the same time, then merges and de-duplicates the results into one clean list. Turn a source off to stop pulling from it.":
+  "Havoc Cine searches every source you enable at the same time, then merges and de-duplicates the results into one clean list. Turn a source off to stop pulling from it.":
     "HAVOC CINE etkinleştirdiğiniz tüm kaynaklarda aynı anda arama yapar, ardından sonuçları birleştirip yinelenenleri kaldırarak tek ve düzenli bir liste oluşturur. Bir kaynaktan sonuç almayı durdurmak için onu kapatın.",
-  "Harbor sends no telemetry. This also drops outbound ad, analytics, and tracker requests that addons or metadata providers try to make, before they leave your machine.":
+  "Havoc Cine sends no telemetry. This also drops outbound ad, analytics, and tracker requests that addons or metadata providers try to make, before they leave your machine.":
     "HAVOC CINE hiçbir telemetri verisi göndermez. Ayrıca eklentilerin veya meta veri sağlayıcılarının göndermeye çalıştığı reklam, analiz ve izleyici isteklerini bilgisayarınızdan çıkmadan engeller.",
-  "Harbor ships a neutral trophy for every award. Install an icon pack or upload your own image per award to make them yours. Packs are hosted by whoever makes them, so the artwork is theirs, not bundled with Harbor.":
+  "Havoc Cine ships a neutral trophy for every award. Install an icon pack or upload your own image per award to make them yours. Packs are hosted by whoever makes them, so the artwork is theirs, not bundled with Havoc Cine.":
     "HAVOC CINE her ödül için sade bir kupa sunar. Ödülleri kişiselleştirmek için bir simge paketi yükleyin veya her ödüle kendi görselinizi ekleyin. Paketleri oluşturan kişiler barındırır; dolayısıyla görseller onlara aittir ve HAVOC CINE'a dahil değildir.",
-  "Harbor shows your AniList lists on the Anime page and keeps your progress in sync.":
+  "Havoc Cine shows your AniList lists on the Anime page and keeps your progress in sync.":
     "HAVOC CINE, AniList listelerinizi Anime sayfasında gösterir ve ilerlemenizi eşit tutar.",
-  "Harbor sizes the head start for each title and grows it once playback settles. Right for almost everyone.":
+  "Havoc Cine sizes the head start for each title and grows it once playback settles. Right for almost everyone.":
     "HAVOC CINE, ön yükleme süresini her içerik için ayrı ayarlar ve oynatma oturduktan sonra artırır. Neredeyse herkes için doğru seçim.",
-  "Harbor speaks Stremio's addon protocol, and the whole ecosystem of addons grows out of their work. Stremio is funded by its community, and supporters who chip in get early access to experimental features. If you have it to spare, send some their way too.":
+  "Havoc Cine speaks Stremio's addon protocol, and the whole ecosystem of addons grows out of their work. Stremio is funded by its community, and supporters who chip in get early access to experimental features. If you have it to spare, send some their way too.":
     "HAVOC CINE, Stremio'nun eklenti protokolünü kullanır ve tüm eklenti ekosistemi onların çalışmalarından doğmuştur. Stremio topluluğu tarafından finanse edilir ve katkıda bulunan destekçiler deneysel özelliklere erken erişim kazanır. İmkânınız varsa onlara da destek olun.",
-  "Harbor still finds and loads subtitles so they're one click away in the player, it just won't turn them on automatically.":
+  "Havoc Cine still finds and loads subtitles so they're one click away in the player, it just won't turn them on automatically.":
     "HAVOC CINE altyazıları bulup yüklemeye devam eder; böylece oynatıcıda tek tıklamayla açabilirsiniz. Yalnızca otomatik olarak etkinleştirmez.",
-  "Harbor test message (Discord). If you can read this, your webhook is wired up.":
+  "Havoc Cine test message (Discord). If you can read this, your webhook is wired up.":
     "HAVOC CINE test mesajı (Discord). Bunu okuyabiliyorsan webhook bağlantın hazır.",
-  "Harbor test message (Telegram). If you can read this, your webhook is wired up.":
+  "Havoc Cine test message (Telegram). If you can read this, your webhook is wired up.":
     "HAVOC CINE test mesajı (Telegram). Bunu okuyabiliyorsan webhook bağlantın hazır.",
-  "Harbor times out-of-sync subtitles to the audio for you, on any external subtitle. It works on the mpv player and leaves embedded tracks alone, since those are already in sync.":
+  "Havoc Cine times out-of-sync subtitles to the audio for you, on any external subtitle. It works on the mpv player and leaves embedded tracks alone, since those are already in sync.":
     "HAVOC CINE, eşitlenmemiş tüm harici altyazıların zamanlamasını sizin için sese göre ayarlar. mpv oynatıcıda çalışır ve zaten eşitlenmiş olduklarından gömülü altyazılara dokunmaz.",
-  "Harbor uses the graphics card when it's safe and falls back to the CPU when it isn't. The right call for almost everyone.":
+  "Havoc Cine uses the graphics card when it's safe and falls back to the CPU when it isn't. The right call for almost everyone.":
     "HAVOC CINE, güvenli olduğunda ekran kartını kullanır; olmadığında CPU'ya geri döner. Neredeyse herkes için doğru seçimdir.",
-  "Harbor will mark what you finish as watched on Simkl and sync your plan-to-watch list.":
+  "Havoc Cine will mark what you finish as watched on Simkl and sync your plan-to-watch list.":
     "HAVOC CINE, tamamladığınız içerikleri Simkl'da izlendi olarak işaretler ve izlemeyi planladıklarınız listesini eşitler.",
-  "Harbor will not start the P2P engine, contact trackers, or run DHT. Use this if you only want debrid and direct links. Turn off to re-enable P2P streaming.":
+  "Havoc Cine will not start the P2P engine, contact trackers, or run DHT. Use this if you only want debrid and direct links. Turn off to re-enable P2P streaming.":
     "HAVOC CINE P2P motorunu başlatmaz, izleyicilerle iletişim kurmaz veya DHT'yi çalıştırmaz. Yalnızca debrid ve doğrudan bağlantıları kullanmak istiyorsanız bunu etkinleştirin. P2P yayınını yeniden etkinleştirmek için kapatın.",
-  "Harbor will scrobble your playback to Trakt and sync your watchlist.":
+  "Havoc Cine will scrobble your playback to Trakt and sync your watchlist.":
     "HAVOC CINE, izleme etkinliğinizi Trakt'a aktarır ve izleme listenizi eşitler.",
-  "Harbor would not be possible without Stremio. It is the foundation everything here is built on.":
+  "Havoc Cine would not be possible without Stremio. It is the foundation everything here is built on.":
     "HAVOC CINE, Stremio olmadan mümkün olmazdı. Buradaki her şeyin üzerine kurulduğu temel Stremio'dur.",
-  "Harbor {version} available": "HAVOC CINE {version} kullanıma hazır",
-  "Harbor's backend runs on ElfHosted. They run our servers at no cost to the community.":
+  "Havoc Cine {version} available": "HAVOC CINE {version} kullanıma hazır",
+  "Havoc Cine's backend runs on ElfHosted. They run our servers at no cost to the community.":
     "HAVOC CINE'ın arka uç sistemi ElfHosted üzerinde çalışıyor. Sunucularımızı topluluktan ücret almadan işletiyorlar.",
-  "Harbor's backend runs on ElfHosted. They took it on without being asked, and Harbor has never charged for anything.":
+  "Havoc Cine's backend runs on ElfHosted. They took it on without being asked, and Havoc Cine has never charged for anything.":
     "HAVOC CINE'ın arka uç sistemi ElfHosted üzerinde çalışıyor. Kendilerinden istenmeden bu işi üstlendiler ve HAVOC CINE hiçbir şey için hiçbir zaman ücret talep etmedi.",
-  "Harbor's built-in OpenSubtitles search, on by default. If you install an OpenSubtitles addon, this steps aside automatically so your results are never duplicated.":
+  "Havoc Cine's built-in OpenSubtitles search, on by default. If you install an OpenSubtitles addon, this steps aside automatically so your results are never duplicated.":
     "HAVOC CINE'ın yerleşik OpenSubtitles araması varsayılan olarak açıktır. Bir OpenSubtitles eklentisi yüklerseniz sonuçların yinelenmemesi için bu özellik otomatik olarak devreden çıkar.",
-  "Harbor's built-in frame interpolation. Smooths panning, best on anime. Needs a display refresh rate above the video's frame rate, and can stutter on weak GPUs. Lighter than SVP.":
+  "Havoc Cine's built-in frame interpolation. Smooths panning, best on anime. Needs a display refresh rate above the video's frame rate, and can stutter on weak GPUs. Lighter than SVP.":
     "HAVOC CINE'ın yerleşik kare ara değerleme özelliği. Kamera kaydırmalarını yumuşatır ve en iyi sonucu animelerde verir. Ekran yenileme hızının videonun kare hızından yüksek olması gerekir; zayıf GPU'larda takılabilir. SVP'den daha hafiftir.",
-  "Harbor's in-app installer animates the manifest install and keeps you in context. Anything Harbor installs is also synced to your Stremio account, so the official app stays the canonical library. Turn this off and Stremio becomes the only handler for stremio:// links; Harbor still installs anything you trigger from inside the app (Configure & install, paste, drag-and-drop).":
+  "Havoc Cine's in-app installer animates the manifest install and keeps you in context. Anything Havoc Cine installs is also synced to your Stremio account, so the official app stays the canonical library. Turn this off and Stremio becomes the only handler for stremio:// links; Havoc Cine still installs anything you trigger from inside the app (Configure & install, paste, drag-and-drop).":
     "HAVOC CINE'ın uygulama içi yükleyicisi, manifest yüklemesini animasyonla gösterir ve bulunduğunuz ekrandan ayrılmanızı gerektirmez. HAVOC CINE'ın yüklediği her şey Stremio hesabınızla da eşitlenir; böylece resmi uygulama ana kitaplığınız olarak kalır. Bunu kapatırsanız stremio:// bağlantılarını yalnızca Stremio açar. HAVOC CINE içinden başlattığınız yüklemeler (Yapılandır ve yükle, yapıştırma, sürükleyip bırakma) yine HAVOC CINE tarafından yapılır.",
-  "Harbor's native player chrome.": "HAVOC CINE'ın yerel oynatıcı arayüzü.",
-  "Harbor's player applies the interpolation itself, embedded like normal playback, and starts SVP Manager in the tray for licensing. Restart playback to apply. If video goes black or won't start, turn this off.":
+  "Havoc Cine's native player chrome.": "HAVOC CINE'ın yerel oynatıcı arayüzü.",
+  "Havoc Cine's player applies the interpolation itself, embedded like normal playback, and starts SVP Manager in the tray for licensing. Restart playback to apply. If video goes black or won't start, turn this off.":
     "HAVOC CINE'ın oynatıcısı ara değerlemeyi normal oynatma gibi gömülü olarak kendisi uygular ve lisanslama için SVP Manager'ı sistem tepsisinde başlatır. Uygulamak için oynatmayı yeniden başlatın. Görüntü kararır veya video başlamazsa bunu kapatın.",
-  "Harbor's public relay updates automatically; nothing to do.":
+  "Havoc Cine's public relay updates automatically; nothing to do.":
     "HAVOC CINE'ın herkese açık aktarıcısı otomatik olarak güncellenir; bir şey yapmanız gerekmez.",
   "Hard stroke around each letter. High contrast.":
     "Her harfin çevresinde keskin bir kontur. Yüksek kontrast.",
   "Hardware acceleration": "Donanım hızlandırma",
   "Heads up": "Dikkat",
-  "Heads up: Harbor was built in English. Multi-language support is partial, so your addons usually catch what Harbor's own filters miss. If you speak another language and want to help fill the gaps, the source is open.":
+  "Heads up: Havoc Cine was built in English. Multi-language support is partial, so your addons usually catch what Havoc Cine's own filters miss. If you speak another language and want to help fill the gaps, the source is open.":
     "Bilginize: HAVOC CINE İngilizce olarak geliştirildi. Çoklu dil desteği kısmi olduğundan HAVOC CINE'ın kendi filtrelerinin kaçırdıklarını genellikle eklentileriniz yakalar. Başka bir dil biliyor ve eksiklerin giderilmesine yardımcı olmak istiyorsanız kaynak kodu açıktır.",
-  "Heads up: if Stremio is also installed, Windows may ask which app to use the first time a stremio:// link fires. Pick Harbor to make it stick.":
+  "Heads up: if Stremio is also installed, Windows may ask which app to use the first time a stremio:// link fires. Pick Havoc Cine to make it stick.":
     "Bilginize: Stremio da yüklüyse Windows, bir stremio:// bağlantısı ilk kez açıldığında hangi uygulamanın kullanılacağını sorabilir. Kalıcı olması için HAVOC CINE'ı seçin.",
   "Heads up: most IPTV providers cap how many streams an account can run at the same time. If other devices or players are using these credentials, close them and try again.":
     "Dikkat: Çoğu IPTV sağlayıcısı, bir hesabın aynı anda çalıştırabileceği yayın sayısını sınırlar. Bu giriş bilgileri başka cihazlarda veya oynatıcılarda kullanılıyorsa bunları kapatıp tekrar deneyin.",
@@ -1347,9 +1347,9 @@ const settings: Record<string, string> = {
   High: "Yüksek",
   "High-contrast panel for busy scenes.": "Hareketli sahneler için yüksek kontrastlı panel.",
   Hit: "Şuna bas:",
-  "Hit your daily quota? Use Harbor's public relay, or host your own.":
+  "Hit your daily quota? Use Havoc Cine's public relay, or host your own.":
     "Günlük kotanız mı doldu? HAVOC CINE'ın herkese açık aktarıcısını kullanın veya kendi aktarıcınızı barındırın.",
-  "Hitting Play jumps straight into playback with the best stream Harbor finds.":
+  "Hitting Play jumps straight into playback with the best stream Havoc Cine finds.":
     "Oynat'a bastığınızda HAVOC CINE'ın bulduğu en iyi yayınla doğrudan oynatma başlar.",
   "Hitting Play opens the source list so you can choose quality, debrid, and audio yourself.":
     "Oynat'a bastığınızda kaynak listesi açılır; kaliteyi, debrid hizmetini ve sesi kendiniz seçebilirsiniz.",
@@ -1360,7 +1360,7 @@ const settings: Record<string, string> = {
   "Home hero audio": "Ana sayfa öne çıkan içeriğinin sesi",
   "Home hero featured source": "Ana sayfa vitrinindeki öne çıkan içeriklerin kaynağı",
   "Home rail categories (Movies, TV, Anime)": "Ana sayfa şerit kategorileri (Filmler, TV, Anime)",
-  "Home style (Harbor curated / Classic Stremio)":
+  "Home style (Havoc Cine curated / Classic Stremio)":
     "Ana sayfa stili (HAVOC CINE seçkisi / Klasik Stremio)",
   "Home · Continue Watching": "Ana Sayfa · İzlemeye Devam Et",
   Hotkeys: "Kısayol tuşları",
@@ -1369,13 +1369,13 @@ const settings: Record<string, string> = {
   "Hover the speaker to reveal a horizontal slider.":
     "Yatay kaydırıcıyı göstermek için imleci hoparlörün üzerine getirin.",
   "Hover to peek": "Önizlemek için üzerine gelin",
-  "How Harbor finds and resolves playable streams. Debrid keys and addon installs live here.":
+  "How Havoc Cine finds and resolves playable streams. Debrid keys and addon installs live here.":
     "HAVOC CINE'ın oynatılabilir yayınları nasıl bulup çözümlediği. Debrid anahtarları ve eklenti kurulumları burada yer alır.",
-  "How Harbor squeezes HDR movies onto a normal screen. Auto is right for almost everyone; the curves below just change the look (punchy vs soft). Only matters on HDR sources.":
+  "How Havoc Cine squeezes HDR movies onto a normal screen. Auto is right for almost everyone; the curves below just change the look (punchy vs soft). Only matters on HDR sources.":
     "HAVOC CINE'ın HDR filmleri normal bir ekrana nasıl uyarlayacağını belirler. Otomatik, neredeyse herkes için uygundur. Aşağıdaki eğriler yalnızca görünümü değiştirir (canlı veya yumuşak). Yalnızca HDR kaynaklarda etkilidir.",
   "How a show or movie detail page behaves when you open it.":
     "Bir dizi veya film ayrıntı sayfasının açıldığında nasıl davranacağını belirler.",
-  "How aggressively Harbor rejects shady or mismatched streams before showing them in the picker.":
+  "How aggressively Havoc Cine rejects shady or mismatched streams before showing them in the picker.":
     "HAVOC CINE'ın şüpheli veya eşleşmeyen yayınları seçicide göstermeden önce ne kadar sıkı eleyeceğini belirler.",
   "How big episode cards are in the strip and grid layouts. Bigger cards show larger artwork.":
     "Şerit ve ızgara düzenlerindeki bölüm kartlarının boyutu. Daha büyük kartlar, görselleri daha büyük gösterir.",
@@ -1420,11 +1420,11 @@ const settings: Record<string, string> = {
     "Birlikte İzle açılır penceresinde aktarıcının eski olduğuna dair bir uyarı görünüyorsa yukarıdaki adımlarla yeniden dağıtım yapın. Aktarıcı güncel sürümü bildirdikten sonraki ilk bağlantınızda uyarı otomatik olarak kaybolur.",
   "If the server is unreachable, playback fails instead of streaming locally. Use this when your VPN runs on the server machine and torrent traffic must never leave this one.":
     "Sunucuya ulaşılamazsa yerel yayına geçmek yerine oynatma başarısız olur. VPN'iniz sunucu makinesinde çalışıyorsa ve torrent trafiğinin bu makineden asla çıkmaması gerekiyorsa bunu kullanın.",
-  "If video keeps pausing to buffer, or you're on spotty Wi-Fi or a far-away server, this gives Harbor a bigger head start so playback rides through the rough patches.":
+  "If video keeps pausing to buffer, or you're on spotty Wi-Fi or a far-away server, this gives Havoc Cine a bigger head start so playback rides through the rough patches.":
     "Video arabelleğe alma nedeniyle sürekli duruyorsa ya da kesintili Wi-Fi veya uzaktaki bir sunucuyu kullanıyorsanız bu ayar HAVOC CINE'a daha fazla ön yükleme süresi tanıyarak oynatmanın aksaklıkları aşmasına yardımcı olur.",
   "If you exceed free tier, the Workers Paid plan is $5 per month and bumps the request allowance to 10 million per day.":
     "Ücretsiz katmanı aşarsanız Workers Paid planı aylık $5 tutarındadır ve günlük istek kotasını 10 milyona çıkarır.",
-  "If you want to put money somewhere and you use Harbor, an ElfHosted subscription is the most useful place for it. You get a managed instance, and the servers Harbor depends on stay paid for.":
+  "If you want to put money somewhere and you use Havoc Cine, an ElfHosted subscription is the most useful place for it. You get a managed instance, and the servers Havoc Cine depends on stay paid for.":
     "HAVOC CINE kullanıyorsanız ve maddi destek vermek istiyorsanız en faydalı seçenek ElfHosted aboneliğidir. Size özel yönetilen bir kurulum edinirsiniz ve HAVOC CINE'ın ihtiyaç duyduğu sunucuların masrafları karşılanmaya devam eder.",
   "If you were going to send something, send it to ElfHosted above so the servers stay paid for, or to one of the charities below. Both do more good with it.":
     "Bir yere para gönderecekseniz sunucu masraflarının karşılanmaya devam etmesi için yukarıdaki ElfHosted'a veya aşağıdaki yardım kuruluşlarından birine gönderin. İkisi de bu parayla daha fazla fayda sağlar.",
@@ -1451,8 +1451,8 @@ const settings: Record<string, string> = {
   "Imported {n} sources": "{n} kaynak içe aktarıldı",
   "Imported {n} sources, {f} could not load": "{n} kaynak içe aktarıldı, {f} kaynak yüklenemedi",
   "Importing {done} of {total}": "{total} kaynaktan {done} tanesi içe aktarılıyor",
-  "In Harbor: Settings, Harbor Relay, then": "HAVOC CINE'da: Ayarlar, HAVOC CINE Relay, ardından",
-  "In Harbor: Settings, Harbor Relay, then {kbd}. Paste the URL with {code1} as the scheme instead of {code2}.":
+  "In Havoc Cine: Settings, Havoc Cine Relay, then": "HAVOC CINE'da: Ayarlar, HAVOC CINE Relay, ardından",
+  "In Havoc Cine: Settings, Havoc Cine Relay, then {kbd}. Paste the URL with {code1} as the scheme instead of {code2}.":
     "HAVOC CINE'da Ayarlar, HAVOC CINE Aktarıcısı ve ardından {kbd} yolunu izleyin. URL'yi, şema olarak {code2} yerine {code1} kullanarak yapıştırın.",
   "In a watch party": "Birlikte İzle'de",
   "In a watch party of {count}": "{count} kişilik Birlikte İzle oturumunda",
@@ -1466,7 +1466,7 @@ const settings: Record<string, string> = {
     "Böcek ilacı uygulanmış cibinlikler. Etkinliği ölçülmüş en uygun maliyetli müdahalelerden biri.",
   "Inside the playback view.": "Oynatma görünümünde.",
   Inspector: "İnceleyici",
-  "Install SVP once (the free tier is enough). It bundles VapourSynth + svpflow; Harbor reuses them, no extra setup.":
+  "Install SVP once (the free tier is enough). It bundles VapourSynth + svpflow; Havoc Cine reuses them, no extra setup.":
     "SVP'yi bir kez yükleyin (ücretsiz paket yeterlidir). VapourSynth + svpflow birlikte gelir; HAVOC CINE bunları yeniden kullanır, ek kurulum gerekmez.",
   "Install a Stremio addon and its catalogs show up here as poster rails, ready to browse.":
     "Bir Stremio eklentisi yüklediğinizde eklentinin katalogları, göz atmaya hazır poster şeritleri olarak burada görünür.",
@@ -1476,10 +1476,10 @@ const settings: Record<string, string> = {
   "Install and reopen": "Yükle ve yeniden aç",
   "Install failed": "Kurulum başarısız oldu",
   "Install wrangler and authenticate:": "wrangler'ı yükleyip kimlik doğrulaması yapın:",
-  "Installed and detected. Harbor found its interpolation engine and will drive it directly.":
+  "Installed and detected. Havoc Cine found its interpolation engine and will drive it directly.":
     "Yüklendi ve algılandı. HAVOC CINE ara değerleme motorunu buldu ve doğrudan kullanacak.",
   "Installed via {label}": "{label} üzerinden yüklendi",
-  "Installing. Harbor will restart.": "Yükleniyor. HAVOC CINE yeniden başlatılacak.",
+  "Installing. Havoc Cine will restart.": "Yükleniyor. HAVOC CINE yeniden başlatılacak.",
   "Installing...": "Yükleniyor...",
   Integrations: "Entegrasyonlar",
   Interface: "Arayüz",
@@ -1527,11 +1527,11 @@ const settings: Record<string, string> = {
   "Just change region": "Yalnızca bölgeyi değiştir",
   "Keep Continue Watching private to each profile": "İzlemeye Devam Et'i her profile özel tut",
   "Keep Dolby Vision, HDR10, HLG. Drop SDR.": "Dolby Vision, HDR10 ve HLG'yi koru. SDR'yi çıkar.",
-  "Keep Harbor a click away. Close it to the system tray instead of quitting, and control it from the tray menu. These also mirror into the tray menu live.":
+  "Keep Havoc Cine a click away. Close it to the system tray instead of quitting, and control it from the tray menu. These also mirror into the tray menu live.":
     "HAVOC CINE her zaman bir tık uzağınızda olsun. Çıkmak yerine sistem tepsisine kapatın ve tepsi menüsünden kontrol edin. Bu ayarlar tepsi menüsüne de anında yansır.",
   "Keep anime in the Anime room only": "Animeyi yalnızca Anime bölümünde tut",
   "Keep anyway": "Yine de kullan",
-  "Keep controlling Harbor in the background": "HAVOC CINE'ı arka planda kontrol etmeye devam et",
+  "Keep controlling Havoc Cine in the background": "HAVOC CINE'ı arka planda kontrol etmeye devam et",
   "Keep downloading after you leave": "Uygulamadan çıktıktan sonra indirmeye devam et",
   "Keep frames for": "Kareleri saklama süresi",
   "Keep going in the manga behind the anime you've been watching":
@@ -1540,7 +1540,7 @@ const settings: Record<string, string> = {
   "Keep it under 280 characters": "280 karakteri aşmayın",
   "Keep original": "Özgün biçimi koru",
   "Keep picking": "Seçmeye devam et",
-  "Keep the Harbor window above other windows.":
+  "Keep the Havoc Cine window above other windows.":
     "HAVOC CINE penceresini diğer pencerelerin üzerinde tutun.",
   "Keep the Library Watchlist tab limited to titles you added in Stremio. Turn this off to also include anything Stremio auto-added when you pressed play.":
     "Kütüphanedeki İzleme Listesi sekmesini yalnızca Stremio'ya kendiniz eklediğiniz içeriklerle sınırlı tutun. Oynat düğmesine bastığınızda Stremio'nun otomatik eklediği içerikleri de dahil etmek için bunu kapatın.",
@@ -1553,13 +1553,13 @@ const settings: Record<string, string> = {
     "Oynatma duraklatıldığında etkinlik durumunu görünür tutun.",
   "Keep your local time visible during fullscreen playback and choose how it looks.":
     "Tam ekran oynatma sırasında yerel saatinizi görünür tutun ve nasıl görüneceğini seçin.",
-  "Keeping Harbor's backend online costs real money, and ElfHosted covers it so the community does not have to. Becoming a subscriber is the best way to keep that going, and it is not a donation. You get proper infrastructure for your own setup, and Harbor stays funded at the same time.":
+  "Keeping Havoc Cine's backend online costs real money, and ElfHosted covers it so the community does not have to. Becoming a subscriber is the best way to keep that going, and it is not a donation. You get proper infrastructure for your own setup, and Havoc Cine stays funded at the same time.":
     "HAVOC CINE'ın arka uç sistemini çevrimiçi tutmanın gerçek bir maliyeti var ve topluluğun ödemek zorunda kalmaması için bunu ElfHosted karşılıyor. Abone olmak, bunun devam etmesini sağlamanın en iyi yoludur ve bağış değildir. Kendi kurulumunuz için sağlam bir altyapı edinirken HAVOC CINE'ın finansmanı da sürer.",
-  "Keeps Harbor embedded but lifts the HDR video onto its own opaque plane with the controls floating above, so Windows shows true HDR without the brightness slider dimming it. Needs HDR-to-SDR tonemapping off.":
+  "Keeps Havoc Cine embedded but lifts the HDR video onto its own opaque plane with the controls floating above, so Windows shows true HDR without the brightness slider dimming it. Needs HDR-to-SDR tonemapping off.":
     "HAVOC CINE'ı gömülü tutar, ancak HDR videoyu ayrı bir opak katmana, denetimleri de bunun üzerine taşır. Böylece Windows gerçek HDR gösterir ve parlaklık kaydırıcısı görüntüyü karartmaz. HDR'den SDR'ye ton eşleme kapalı olmalıdır.",
   "Keeps the malware/year/episode-mismatch checks but allows season packs and oversized files. Same as hitting Search wider in the picker.":
     "Kötü amaçlı yazılım ile yıl/bölüm uyuşmazlığı kontrollerini korur ancak sezon paketlerine ve aşırı büyük dosyalara izin verir. Seçicide Daha geniş ara seçeneğine basmakla aynıdır.",
-  "Keeps the web's memory alive. Harbor would be poorer without it.":
+  "Keeps the web's memory alive. Havoc Cine would be poorer without it.":
     "Web'in belleğini canlı tutar. O olmasaydı HAVOC CINE çok daha yetersiz kalırdı.",
   "Keeps watching through playback and gently re-nudges the timing if the subtitle slips out of sync partway through.":
     "Oynatma boyunca eşitlemeyi izler ve altyazı ilerleyen kısımlarda eşitlemeden çıkarsa zamanlamayı yeniden nazikçe ayarlar.",
@@ -1582,7 +1582,7 @@ const settings: Record<string, string> = {
   "Lead with the show name instead of the episode title at the top of the player.":
     "Oynatıcının üst kısmında bölüm başlığı yerine dizi adını öne alın.",
   "Leave a comment. No links.": "Yorum yapın. Bağlantı eklemeyin.",
-  "Leave blank to use Harbor's own community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.":
+  "Leave blank to use Havoc Cine's own community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.":
     "HAVOC CINE'ın kendi topluluk sunucusunu kullanmak için boş bırakın. Bunun yerine kendi sunucunuzu kullanmak için bir URL girin. Aşağıdaki özel mod her iki durumda da tüm iletişimi durdurur.",
   "Leave everything below it alone. Scroll down, click {b1}, then {b2}. Copy the long string it shows you (you only see it once) and bring it back here.":
     "Altındaki ayarlara dokunmayın. Aşağı kaydırıp {b1}, ardından {b2} seçeneğine tıklayın. Gösterilen uzun metni kopyalayıp buraya dönün. Bu metni yalnızca bir kez görebilirsiniz.",
@@ -1594,7 +1594,7 @@ const settings: Record<string, string> = {
   "Let structural tiers auto-apply": "Yapısal katmanları otomatik uygula",
   "Let your Discord friends see what you are watching, with the show poster and a live progress bar.":
     "Discord arkadaşlarınız izlediğiniz içeriği, yapım posteri ve canlı ilerleme çubuğuyla görebilsin.",
-  "Let your Discord friends see what you are watching, with the show poster and a live progress bar. Desktop only, and only your own Discord client is involved (nothing touches a Harbor server).":
+  "Let your Discord friends see what you are watching, with the show poster and a live progress bar. Desktop only, and only your own Discord client is involved (nothing touches a Havoc Cine server).":
     "Discord arkadaşlarınız, içerik afişi ve canlı ilerleme çubuğuyla ne izlediğinizi görebilir. Yalnızca masaüstünde çalışır ve sadece kendi Discord istemciniz kullanılır (hiçbir veri HAVOC CINE sunucusuna ulaşmaz).",
   "Let your graphics card do the heavy lifting of decoding video. It saves battery and keeps the CPU cool. Auto is right for almost everyone; only switch if playback looks wrong or won't start.":
     "Video kodunu çözme gibi ağır işleri ekran kartınıza bırakın. Pil tasarrufu sağlar ve CPU'nun serin kalmasına yardımcı olur. Otomatik, neredeyse herkes için uygundur. Yalnızca oynatma hatalı görünürse veya başlamazsa değiştirin.",
@@ -1634,7 +1634,7 @@ const settings: Record<string, string> = {
   "Live TV playlists": "Canlı TV oynatma listeleri",
   "Live TV reminder": "Canlı TV hatırlatıcısı",
   "Live controller preview": "Denetimlerin canlı önizlemesi",
-  "Live face scanning loads on-device AI models and can significantly increase RAM, CPU, and GPU usage while playback is active. Turn it off if Harbor slows down or your device gets hot.":
+  "Live face scanning loads on-device AI models and can significantly increase RAM, CPU, and GPU usage while playback is active. Turn it off if Havoc Cine slows down or your device gets hot.":
     "Canlı yüz taraması, cihaz üzerinde çalışan yapay zekâ modellerini yükler ve oynatma sırasında RAM, CPU ve GPU kullanımını önemli ölçüde artırabilir. HAVOC CINE yavaşlarsa veya cihazınız ısınırsa bu özelliği kapatın.",
   "Live web (Jina Reader)": "Canlı web (Jina Reader)",
   "Live-injected into the document. Use it to retheme buttons, change spacing, recolor anything.":
@@ -1674,7 +1674,7 @@ const settings: Record<string, string> = {
   "Longest binge": "En uzun izleme maratonu",
   "Look any of them up on Charity Navigator":
     "Bunlardan herhangi birini Charity Navigator'da inceleyebilirsiniz",
-  "Looking for Harbor in your browser, the phone remote, or the manga reader remote? They moved to the Remotes page.":
+  "Looking for Havoc Cine in your browser, the phone remote, or the manga reader remote? They moved to the Remotes page.":
     "Tarayıcınızdaki HAVOC CINE'ı, telefon kumandasını veya manga okuyucu kumandasını mı arıyorsunuz? Artık Kumandalar sayfasındalar.",
   "Looking for peers…": "Eşler aranıyor…",
   "Looking for sources": "Kaynaklar aranıyor",
@@ -1689,7 +1689,7 @@ const settings: Record<string, string> = {
   "MDBList · Letterboxd and Trakt scores": "MDBList · Letterboxd ve Trakt puanları",
   "MPV (native, recommended)": "MPV (yerel, önerilen)",
   "Made with": "Şununla yapıldı:",
-  "Make Harbor yours: swap the sidebar logo and the window/taskbar icon.":
+  "Make Havoc Cine yours: swap the sidebar logo and the window/taskbar icon.":
     "HAVOC CINE'ı kendinize göre özelleştirin: kenar çubuğu logosunu ve pencere/görev çubuğu simgesini değiştirin.",
   "Make everything bigger and easier to read: sidebar, menus, popups, every page. The whole interface scales live as you drag, so you can see the change right here. Great on 4K and ultrawide monitors, or whenever the text feels small.":
     "Her şeyi daha büyük ve okunması daha kolay hâle getirin: kenar çubuğu, menüler, açılır pencereler ve tüm sayfalar. Kaydırıcıyı sürükledikçe tüm arayüz canlı olarak ölçeklenir, böylece değişikliği burada görebilirsiniz. 4K ve ultra geniş monitörler ya da metnin küçük geldiği her durum için idealdir.",
@@ -1751,7 +1751,7 @@ const settings: Record<string, string> = {
   "Most computers · the default": "Çoğu bilgisayar · varsayılan",
   "Most seeders": "En fazla seed",
   "Motion smoothing": "Hareket yumuşatma",
-  "Move Harbor by dragging any empty space on a page, not just the top bar. Leave this off to keep clicks inside pages from nudging the window.":
+  "Move Havoc Cine by dragging any empty space on a page, not just the top bar. Leave this off to keep clicks inside pages from nudging the window.":
     "HAVOC CINE'ı yalnızca üst çubuktan değil, sayfadaki herhangi bir boş alandan sürükleyerek taşıyın. Sayfa içindeki tıklamaların pencereyi oynatmaması için bunu kapalı bırakın.",
   "Move Refresh next to Back": "Yenile'yi Geri'nin yanına taşı",
   "Move all to account": "Tümünü hesaba taşı",
@@ -1765,7 +1765,7 @@ const settings: Record<string, string> = {
   "Moved {name} to position {n} of {total}": "{name}, toplam {total} konumdan {n}. konuma taşındı",
   "Moved {n} addons to your Stremio account. They now sync everywhere you sign in.":
     "{n} eklenti Stremio hesabınıza taşındı. Artık oturum açtığınız her yerde eşitlenir.",
-  "Moved, but Harbor couldn't confirm the result. Reload to see the current state.":
+  "Moved, but Havoc Cine couldn't confirm the result. Reload to see the current state.":
     "Taşındı ancak HAVOC CINE sonucu doğrulayamadı. Güncel durumu görmek için yeniden yükleyin.",
   Movies: "Filmler",
   "Movies you've finished and shows in progress leave the catalog rows. Continue Watching is never touched.":
@@ -1790,15 +1790,15 @@ const settings: Record<string, string> = {
   NEW: "YENİ",
   "NNEDI3 neural upscaler": "NNEDI3 nöral çözünürlük yükseltici",
   "Name (e.g. REMUX)": "Ad (ör. REMUX)",
-  'Name each image file after its award ID and put them in a .zip, then use "Import a .zip pack" above. No JSON, no hosting needed. Harbor matches each file to its award, stores it locally, resizes it, and skips anything it doesn\'t recognize.':
+  'Name each image file after its award ID and put them in a .zip, then use "Import a .zip pack" above. No JSON, no hosting needed. Havoc Cine matches each file to its award, stores it locally, resizes it, and skips anything it doesn\'t recognize.':
     'Her görsel dosyasını ödül kimliğine göre adlandırıp bir .zip dosyasına koyun, ardından yukarıdaki ".zip paketi içe aktar" seçeneğini kullanın. JSON veya barındırma gerekmez. HAVOC CINE her dosyayı ödülüyle eşleştirir, yerel olarak depolar, yeniden boyutlandırır ve tanımadıklarını atlar.',
-  "Native to Harbor. No RPDB or ratings addon needed.":
+  "Native to Havoc Cine. No RPDB or ratings addon needed.":
     "HAVOC CINE'a yerleşiktir. RPDB veya puan eklentisi gerekmez.",
   "Native webview playback. Smooth and integrated, but limited codec coverage.":
     "Yerel web görünümünde oynatma. Akıcı ve tümleşik, ancak kodek desteği sınırlıdır.",
   "Native-style hybrid bar": "Yerel tarzda hibrit çubuk",
   Navigation: "Gezinme",
-  "Neural upscalers, sharpeners, and HDR tone-mapping ported for mpv. Each is hosted by its author, not bundled with Harbor. Download the ones you want; Harbor chains them in the right order and applies them in the player.":
+  "Neural upscalers, sharpeners, and HDR tone-mapping ported for mpv. Each is hosted by its author, not bundled with Havoc Cine. Download the ones you want; Havoc Cine chains them in the right order and applies them in the player.":
     "mpv için uyarlanmış sinir ağı tabanlı çözünürlük yükselticiler, keskinleştiriciler ve HDR ton eşleme araçları. Her biri kendi geliştiricisi tarafından barındırılır ve HAVOC CINE ile birlikte sunulmaz. İstediklerinizi indirin; HAVOC CINE bunları doğru sırayla zincirleyip oynatıcıda uygular.",
   "Never auto-select tracks containing": "Şunları içeren parçaları asla otomatik seçme",
   "Never contact the community server in either direction. Nothing is looked up and nothing is contributed from this device.":
@@ -1825,7 +1825,7 @@ const settings: Record<string, string> = {
   "No Letterboxd lists shared yet": "Henüz paylaşılan Letterboxd listesi yok",
   "No Suwayomi server at this address": "Bu adreste Suwayomi sunucusu yok",
   "No Way Out": "Çıkış Yok",
-  "No affiliation, no referral links, and Harbor gets nothing from these. They are just places where money goes further than it does here.":
+  "No affiliation, no referral links, and Havoc Cine gets nothing from these. They are just places where money goes further than it does here.":
     "Herhangi bir bağımız veya yönlendirme bağlantımız yok ve HAVOC CINE bunlardan hiçbir şey almıyor. Bunlar yalnızca paranızın buraya kıyasla daha fazla fayda sağlayacağı yerler.",
   "No approved themes yet": "Henüz onaylanmış tema yok",
   "No artists match that search": "Bu aramayla eşleşen sanatçı yok",

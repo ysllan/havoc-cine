@@ -207,7 +207,7 @@ impl BroadcastController {
             return;
         };
         if let Err(error) = self.mirror(app, settings, source, None, paused).await {
-            eprintln!("[harbor::music] broadcast mirror failed: {error}");
+            eprintln!("[havoc::music] broadcast mirror failed: {error}");
         }
     }
 
@@ -359,7 +359,7 @@ mod tests {
             ),
             device("wasapi/{0.0.0.4}", "Line 1 (Virtual Audio Cable)"),
             device("coreaudio/BlackHole2ch_UID", "BlackHole 2ch"),
-            device("pulse/harbor_null_sink", "Null Output"),
+            device("pulse/havoc_null_sink", "Null Output"),
             device("null", "Null audio output"),
         ]);
         let kinds: Vec<&str> = found.iter().map(|entry| entry.kind.as_str()).collect();

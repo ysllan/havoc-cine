@@ -5,14 +5,14 @@ struct Fixture(PathBuf);
 impl Fixture {
     fn new() -> Self {
         let base = PathBuf::from(
-            std::env::var_os("HARBOR_SIMS_PROOF_ROOT")
+            std::env::var_os("HAVOC_SIMS_PROOF_ROOT")
                 .unwrap_or_else(|| std::env::temp_dir().into_os_string()),
         );
         fs::create_dir_all(&base).unwrap();
         let path = base
             .canonicalize()
             .unwrap()
-            .join(format!("harbor-sims-saves-proof-{}", uuid::Uuid::new_v4()));
+            .join(format!("havoc-sims-saves-proof-{}", uuid::Uuid::new_v4()));
         fs::create_dir(&path).unwrap();
         for name in ["Mods", "saves", "Tray"] {
             fs::create_dir(path.join(name)).unwrap();
@@ -70,7 +70,7 @@ impl Drop for Fixture {
             .file_name()
             .unwrap()
             .to_string_lossy()
-            .starts_with("harbor-sims-saves-proof-")
+            .starts_with("havoc-sims-saves-proof-")
             && files::directory(&self.0).is_ok()
         {
             let _ = fs::remove_dir_all(&self.0);
@@ -214,18 +214,18 @@ fn save_guards_are_retained_and_rechecked_after_copy_before_publication() {
         .unwrap()
         .file_name()
         .to_string_lossy()
-        .starts_with(".harbor-save-stage-")));
+        .starts_with(".havoc-save-stage-")));
 }
 #[test]
 #[ignore = "Owned subprocess worker for interruption integration tests"]
 fn interruption_worker() {
-    let root = std::env::var("HARBOR_SAVE_INTERRUPT_ROOT").expect("owned test fixture");
+    let root = std::env::var("HAVOC_SAVE_INTERRUPT_ROOT").expect("owned test fixture");
     let operation = uuid::Uuid::new_v4().to_string();
-    if std::env::var("HARBOR_SAVE_INTERRUPT_PHASE").unwrap() == "recoveryMoved" {
+    if std::env::var("HAVOC_SAVE_INTERRUPT_PHASE").unwrap() == "recoveryMoved" {
         recover(root, "Sims player".into(), operation, |_| {}).unwrap();
     } else {
         let c = context(&root).unwrap();
-        let id = std::env::var("HARBOR_SAVE_INTERRUPT_SNAPSHOT").unwrap();
+        let id = std::env::var("HAVOC_SAVE_INTERRUPT_SNAPSHOT").unwrap();
         let plan = review(&root, "Sims player".into(), c.vault, id, operation, |_| {}).unwrap();
         saves::restore(
             "Sims player".into(),
@@ -258,10 +258,10 @@ fn interrupt(f: &Fixture, id: &str, phase: &str) {
     let mut command = Command::new(std::env::current_exe().unwrap());
     command
         .args(["--exact", &worker, "--ignored", "--nocapture"])
-        .env("HARBOR_SAVE_INTERRUPT_ROOT", f.path())
-        .env("HARBOR_SAVE_INTERRUPT_PHASE", phase)
-        .env("HARBOR_SAVE_INTERRUPT_MARKER", &marker)
-        .env("HARBOR_SAVE_INTERRUPT_SNAPSHOT", id)
+        .env("HAVOC_SAVE_INTERRUPT_ROOT", f.path())
+        .env("HAVOC_SAVE_INTERRUPT_PHASE", phase)
+        .env("HAVOC_SAVE_INTERRUPT_MARKER", &marker)
+        .env("HAVOC_SAVE_INTERRUPT_SNAPSHOT", id)
         .stdout(Stdio::null())
         .stderr(Stdio::inherit());
     #[cfg(windows)]

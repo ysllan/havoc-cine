@@ -1,6 +1,6 @@
 /**
  * Mirrors the Rust SSRF guard in `src-tauri/src/http_fetch.rs` (`is_blocked_ip`):
- * "local network" is exactly the set of targets `harbor_fetch` refuses unless the
+ * "local network" is exactly the set of targets `havoc_fetch` refuses unless the
  * caller opts in with `allowLocalNetwork: true`.
  *
  * Kept in sync deliberately — if the two sides disagree, a URL the JS side thinks

@@ -2,8 +2,8 @@ const catalog07: Record<string, string> = {
   Renamed: "Rinominato",
   "Render subtitles in a heavier weight. Turn off to use your font's normal weight.":
     "Mostra i Sottotitoli con un tratto più marcato. Disattiva per usare lo spessore normale del font.",
-  "Renders mpv inline so playback lives in Harbor itself. Disable to open it in a separate window instead.":
-    "Integra mpv nell'interfaccia, così la riproduzione avviene direttamente in Harbor. Disattiva per aprirlo in una finestra separata.",
+  "Renders mpv inline so playback lives in Havoc Cine itself. Disable to open it in a separate window instead.":
+    "Integra mpv nell'interfaccia, così la riproduzione avviene direttamente in Havoc Cine. Disattiva per aprirlo in una finestra separata.",
   "Reopening a title within this window resumes instead of re-downloading.":
     "Se riapri un titolo entro questo intervallo, la riproduzione riprende anziché scaricarlo di nuovo.",
   Reorder: "Riordina",
@@ -87,8 +87,8 @@ const catalog07: Record<string, string> = {
     "Ridimensionata {count} immagine per adattarla. Nessuna immagine è stata esclusa a causa delle dimensioni.",
   "Resized {count} images to fit. Nothing was skipped for size.":
     "Ridimensionate {count} immagini per adattarle. Nessuna immagine è stata esclusa a causa delle dimensioni.",
-  "Reskin the award trophies shown across Harbor. Click any award to add a PNG or animated GIF, add your own custom award types, or import a whole set at once.":
-    "Personalizza i trofei dei premi mostrati in Harbor. Fai clic su un premio per aggiungere un PNG o una GIF animata, crea tipi di premio personalizzati oppure importa un intero set in una volta sola.",
+  "Reskin the award trophies shown across Havoc Cine. Click any award to add a PNG or animated GIF, add your own custom award types, or import a whole set at once.":
+    "Personalizza i trofei dei premi mostrati in Havoc Cine. Fai clic su un premio per aggiungere un PNG o una GIF animata, crea tipi di premio personalizzati oppure importa un intero set in una volta sola.",
   "Reskin the quality chips (4K, HDR, Dolby Vision, Atmos and more) that ride each stream in the play picker. Click any slot to drop in your own PNG or animated GIF, or import a whole set at once. You do not have to fill every slot.":
     "Personalizza i badge di qualità (4K, HDR, Dolby Vision, Atmos e altri) mostrati su ogni stream nel selettore di riproduzione. Fai clic su uno spazio per inserire un PNG o una GIF animata oppure importa un intero set in una volta sola. Non devi riempire tutti gli spazi.",
   Resolution: "Risoluzione",
@@ -103,7 +103,7 @@ const catalog07: Record<string, string> = {
   "Rest the cursor on a poster to peek at the rating, story, and quick actions without opening it.":
     "Lascia il cursore su un poster per vedere valutazione, trama e azioni rapide senza aprirlo.",
   Restart: "Riavvia",
-  "Restart Harbor after the install completes.": "Riavvia HAVOC CINE al termine dell'installazione.",
+  "Restart Havoc Cine after the install completes.": "Riavvia HAVOC CINE al termine dell'installazione.",
   "Restart engine": "Riavvia il motore",
   "Restart game": "Riavvia il gioco",
   "Restart to update": "Riavvia per aggiornare",
@@ -111,8 +111,8 @@ const catalog07: Record<string, string> = {
   Restore: "Ripristina",
   "Restore + upscale. The best all-rounder for most anime.":
     "Ripristino + upscaling. La soluzione più versatile per la maggior parte degli anime.",
-  "Restore Harbor's interface scale to 100%.":
-    "Riporta al 100% la scala dell'interfaccia di Harbor.",
+  "Restore Havoc Cine's interface scale to 100%.":
+    "Riporta al 100% la scala dell'interfaccia di Havoc Cine.",
   "Restore and reload": "Ripristina e ricarica",
   "Restore dismissed hints": "Ripristina i suggerimenti ignorati",
   "Restore from a backup": "Ripristina da un backup",
@@ -168,8 +168,8 @@ const catalog07: Record<string, string> = {
   "Revisionist Westerns": "Western revisionisti",
   Rewatching: "Stai riguardando",
   Rewind: "Riavvolgi",
-  "Rewrites every library item to match Stremio's exact schema. Run once if your Stremio app started crashing after Harbor synced playback.":
-    "Riscrive ogni elemento della raccolta in modo che corrisponda esattamente allo schema di Stremio. Esegui questa operazione una volta se l'app Stremio ha iniziato a bloccarsi dopo la sincronizzazione della riproduzione con Harbor.",
+  "Rewrites every library item to match Stremio's exact schema. Run once if your Stremio app started crashing after Havoc Cine synced playback.":
+    "Riscrive ogni elemento della raccolta in modo che corrisponda esattamente allo schema di Stremio. Esegui questa operazione una volta se l'app Stremio ha iniziato a bloccarsi dopo la sincronizzazione della riproduzione con Havoc Cine.",
   "Ribbon corner": "Angolo del nastro",
   "Rich season and order panel": "Pannello dettagliato per stagioni e ordine",
   "Richer, more vivid picture with a touch more contrast.":
@@ -181,7 +181,7 @@ const catalog07: Record<string, string> = {
   "Right to left": "Da destra a sinistra",
   "Right-click a text channel, pick":
     "Fai clic con il pulsante destro su un canale di testo e scegli",
-  'Right-click any title in Harbor or hit "Add to Watchlist" on its detail page to save it here.':
+  'Right-click any title in Havoc Cine or hit "Add to Watchlist" on its detail page to save it here.':
     'Fai clic con il pulsante destro su qualsiasi titolo in HAVOC CINE oppure seleziona "Aggiungi alla Lista" nella relativa pagina dei dettagli per salvarlo qui.',
   "Rights and usage": "Diritti e utilizzo",
   Ring: "Anello",
@@ -238,7 +238,7 @@ const catalog07: Record<string, string> = {
   "Run self-test": "Esegui l'autotest",
   "Run speed test": "Esegui il test di velocità",
   "Run test": "Esegui il test",
-  "Run your own Harbor Relay": "Gestisci il tuo HAVOC CINE Relay",
+  "Run your own Havoc Cine Relay": "Gestisci il tuo HAVOC CINE Relay",
   "Run your own server": "Gestisci il tuo server",
   Running: "In esecuzione",
   "Running on Cinemeta for now. Add a TMDB key from Settings whenever you're ready.":
@@ -287,12 +287,12 @@ const catalog07: Record<string, string> = {
   "SVP frame interpolation": "Interpolazione dei fotogrammi SVP",
   "SVP is already handling frame interpolation. Turn off SVP below to use this instead. Running both delays the audio.":
     "SVP sta già gestendo l'interpolazione dei fotogrammi. Disattiva SVP qui sotto per usare questa opzione. Usarle entrambe causa un ritardo dell'audio.",
-  "SVP is installed but Harbor couldn't find its engine files (svpflow + VapourSynth). Try repairing the SVP install, or reopen SVP once.":
+  "SVP is installed but Havoc Cine couldn't find its engine files (svpflow + VapourSynth). Try repairing the SVP install, or reopen SVP once.":
     "SVP è installato, ma HAVOC CINE non ha trovato i file del motore (svpflow + VapourSynth). Prova a riparare l'installazione di SVP oppure apri nuovamente SVP.",
-  "SVP is not supported by this Harbor package.":
-    "SVP non è supportato da questo pacchetto Harbor.",
-  "SVP's files are here but its VapourSynth engine won't load ({err}). This usually means a stale VapourSynth entry or a missing Microsoft VC++ runtime. Reinstall SVP, or install the latest \"Visual C++ Redistributable (x64)\" from Microsoft, then reopen Harbor.":
-    'I file di SVP sono presenti, ma il motore VapourSynth non si carica ({err}). Di solito la causa è una voce VapourSynth obsoleta o l\'assenza del runtime Microsoft VC++. Reinstalla SVP oppure installa da Microsoft la versione più recente di "Visual C++ Redistributable (x64)", quindi riapri Harbor.',
+  "SVP is not supported by this Havoc Cine package.":
+    "SVP non è supportato da questo pacchetto Havoc Cine.",
+  "SVP's files are here but its VapourSynth engine won't load ({err}). This usually means a stale VapourSynth entry or a missing Microsoft VC++ runtime. Reinstall SVP, or install the latest \"Visual C++ Redistributable (x64)\" from Microsoft, then reopen Havoc Cine.":
+    'I file di SVP sono presenti, ma il motore VapourSynth non si carica ({err}). Di solito la causa è una voce VapourSynth obsoleta o l\'assenza del runtime Microsoft VC++. Reinstalla SVP oppure installa da Microsoft la versione più recente di "Visual C++ Redistributable (x64)", quindi riapri Havoc Cine.',
   "SVP's files are here, but its VapourSynth engine won't load.":
     "I file di SVP sono presenti, ma il motore VapourSynth non si carica.",
   SYSTEM: "SISTEMA",
@@ -352,13 +352,13 @@ const catalog07: Record<string, string> = {
     "Salva fotogrammi più nitidi invece di miniature leggere. Sulle schede risultano più definiti, ma occupano più spazio, quindi ne vengono conservati meno e i più vecchi vengono eliminati.",
   "Save status": "Salva lo stato",
   "Save sync": "Salva la sincronizzazione",
-  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Harbor.":
-    "Salva il fotogramma corrente (solo video, senza sottotitoli) come PNG in Immagini/Harbor.",
+  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Havoc Cine.":
+    "Salva il fotogramma corrente (solo video, senza sottotitoli) come PNG in Immagini/Havoc Cine.",
   "Save the last 30 seconds": "Salva gli ultimi 30 secondi",
-  "Save the last 30 seconds as a video clip with audio, choosing subtitles on or off. Saves to Pictures/Harbor.":
-    "Salva gli ultimi 30 secondi come clip video con audio, scegliendo se includere o meno i sottotitoli. La clip viene salvata in Immagini/Harbor.",
+  "Save the last 30 seconds as a video clip with audio, choosing subtitles on or off. Saves to Pictures/Havoc Cine.":
+    "Salva gli ultimi 30 secondi come clip video con audio, scegliendo se includere o meno i sottotitoli. La clip viene salvata in Immagini/Havoc Cine.",
   "Save the worker source. Copy": "Salva il codice sorgente del worker. Copia",
-  "Save the worker source. Copy {code1} from the Harbor repo into a new directory as {code2}.":
+  "Save the worker source. Copy {code1} from the Havoc Cine repo into a new directory as {code2}.":
     "Salva il codice sorgente del worker. Copia {code1} dal repository di HAVOC CINE in una nuova directory con il nome {code2}.",
   "Save this": "Salva",
   "Save this look": "Salva questo stile",
@@ -380,12 +380,12 @@ const catalog07: Record<string, string> = {
   "Saved frame": "Fotogramma salvato",
   "Saved from @{handle}. You can share their link, but only they can list it in the community.":
     "Salvato da @{handle}. Puoi condividere il link, ma solo questa persona può inserirlo nella community.",
-  "Saved harbor-anime-diagnostics.txt ({n} entries). Send us that file.":
-    "harbor-anime-diagnostics.txt salvato ({n} voci). Inviaci il file.",
-  "Saved harbor-anime-diagnostics.txt ({n} entries). Send us that file.#few":
-    "harbor-anime-diagnostics.txt salvato ({n} voci). Inviaci il file.#few",
-  "Saved harbor-anime-diagnostics.txt ({n} entries). Send us that file.#one":
-    "harbor-anime-diagnostics.txt salvato ({n} voci). Inviaci il file.#one",
+  "Saved havoc-anime-diagnostics.txt ({n} entries). Send us that file.":
+    "havoc-anime-diagnostics.txt salvato ({n} voci). Inviaci il file.",
+  "Saved havoc-anime-diagnostics.txt ({n} entries). Send us that file.#few":
+    "havoc-anime-diagnostics.txt salvato ({n} voci). Inviaci il file.#few",
+  "Saved havoc-anime-diagnostics.txt ({n} entries). Send us that file.#one":
+    "havoc-anime-diagnostics.txt salvato ({n} voci). Inviaci il file.#one",
   "Saved locally. Connect Trakt in Settings to sync.":
     "Salvato in locale. Collega Trakt nelle Impostazioni per sincronizzare.",
   "Saved locally; AniList sync is pending":
@@ -398,37 +398,37 @@ const catalog07: Record<string, string> = {
   "Saved on that device. You can close this page, or use this phone as a remote.":
     "Salvato su quel dispositivo. Puoi chiudere questa pagina oppure usare questo telefono come telecomando.",
   "Saved on this device": "Salvato su questo dispositivo",
-  "Saved on this device. Another Harbor install starts fresh.":
+  "Saved on this device. Another Havoc Cine install starts fresh.":
     "Salvato su questo dispositivo. Un'altra installazione di HAVOC CINE partirà da zero.",
   "Saved on your device, but it couldn't be uploaded for others to see. Try again.":
     "Salvato sul tuo dispositivo, ma non è stato possibile caricarlo per renderlo visibile agli altri. Riprova.",
   "Saved on your server": "Salvato sul tuo server",
   "Saved on your server, reads instantly": "Salvato sul tuo server, accesso immediato",
   "Saved stream filters": "Filtri dei flussi salvati",
-  "Saved to Downloads as harbor-mpv-log.txt": "Salvato in Download come harbor-mpv-log.txt",
+  "Saved to Downloads as havoc-mpv-log.txt": "Salvato in Download come havoc-mpv-log.txt",
   "Saved to disk": "Salvato su disco",
   "Saved to this passage": "Salvato in corrispondenza di questo brano",
   "Saved to your collections": "Salvato nelle tue raccolte",
   "Saved to your favorites": "Salvato nei preferiti",
   "Saved to {folder} · open folder": "Salvato in {folder} · apri cartella",
   "Saved to {service} as {status}": "Salvato su {service} con lo stato {status}",
-  "Saved {d} from Harbor {a}.": "Salvato il {d} da HAVOC CINE {a}.",
+  "Saved {d} from Havoc Cine {a}.": "Salvato il {d} da HAVOC CINE {a}.",
   "Saved {n} entries to {path}. Send us that file.": "Salvate {n} voci in {path}. Inviaci il file.",
   "Saved {n} entries to {path}. Send us that file.#few":
     "Salvate {n} voci in {path}. Inviaci il file.#few",
   "Saved {n} entries to {path}. Send us that file.#one":
     "Salvata {n} voce in {path}. Inviaci il file.#one",
-  "Saved {when} from Harbor {app}.": "Salvato {when} da HAVOC CINE {app}.",
-  "Saved {when} from Harbor {app}. Your Stremio sign-in stays as is.":
+  "Saved {when} from Havoc Cine {app}.": "Salvato {when} da HAVOC CINE {app}.",
+  "Saved {when} from Havoc Cine {app}. Your Stremio sign-in stays as is.":
     "Salvato {when} da HAVOC CINE {app}. Il tuo accesso a Stremio resta invariato.",
-  "Saved, but Harbor couldn't confirm the new order. Retry to re-check.":
+  "Saved, but Havoc Cine couldn't confirm the new order. Retry to re-check.":
     "Salvato, ma HAVOC CINE non ha potuto confermare il nuovo ordine. Riprova per verificarlo.",
   Saves: "Salvataggi",
   "Saves a .txt of your watched anime + series entries so we can see the exact shape and finish the fix. Just titles, ids, and episode numbers.":
     "Salva in un file .txt le voci di anime e serie che hai guardato, così possiamo esaminarne la struttura esatta e completare la correzione. Include solo titoli, ID e numeri degli episodi.",
   "Saves the relay URL and your Cloudflare token to a file.":
     "Salva in un file l'URL del relay e il tuo token Cloudflare.",
-  "Saves your whole Harbor setup to one file: theme, home layout, settings, addons, profiles, watchlist, player layouts, watch progress, and more. Your Stremio sign-in is left out on purpose.":
+  "Saves your whole Havoc Cine setup to one file: theme, home layout, settings, addons, profiles, watchlist, player layouts, watch progress, and more. Your Stremio sign-in is left out on purpose.":
     "Salva l'intera configurazione di HAVOC CINE in un unico file: tema, layout della Home, impostazioni, Add-on, profili, Lista, layout del player, avanzamento di visione e altro. L'accesso a Stremio viene escluso intenzionalmente.",
   Saving: "Salvataggio",
   "Saving EPUB": "Salvataggio dell'EPUB",
@@ -453,7 +453,7 @@ const catalog07: Record<string, string> = {
     "Ridimensiona l'intera interfaccia in tempo reale mentre trascini.",
   "Scan again": "Esegui di nuovo la scansione",
   "Scan for corruption": "Verifica la presenza di dati danneggiati",
-  "Scan this with your phone camera to open the Harbor remote, then type straight into the search box.":
+  "Scan this with your phone camera to open the Havoc Cine remote, then type straight into the search box.":
     "Scansiona il codice con la fotocamera del telefono per aprire il telecomando HAVOC CINE, poi digita direttamente nella casella di ricerca.",
   "Scan who is on screen while playing":
     "Riconosci chi appare sullo schermo durante la riproduzione",
@@ -504,7 +504,7 @@ const catalog07: Record<string, string> = {
   "Scroll to top": "Torna all'inizio",
   "Scroll up for the trailer": "Scorri verso l'alto per il trailer",
   Search: "Cerca",
-  "Search Harbor": "Cerca in HAVOC CINE",
+  "Search Havoc Cine": "Cerca in HAVOC CINE",
   "Search TMDB…": "Cerca su TMDB…",
   "Search a line by its words": "Cerca una battuta usando le sue parole",
   "Search actors, directors…": "Cerca attori, registi…",
@@ -579,7 +579,7 @@ const catalog07: Record<string, string> = {
   "Searching every source for more subtitles…": "Ricerca di altri sottotitoli in tutte le fonti…",
   "Searching sources…": "Ricerca nelle fonti…",
   "Searching titles…": "Ricerca dei titoli…",
-  "Searching works without a key. A key lets Harbor line subtitles up with the audio automatically.":
+  "Searching works without a key. A key lets Havoc Cine line subtitles up with the audio automatically.":
     "La ricerca funziona senza chiave. Con una chiave, HAVOC CINE può sincronizzare automaticamente i sottotitoli con l'audio.",
   "Searching {count} sources…": "Ricerca in {count} fonti…",
   "Searching {count} sources…#few": "Ricerca in {count} fonti…#few",
@@ -652,8 +652,8 @@ const catalog07: Record<string, string> = {
     "Il test automatico è disattivato quando è attivo lo streaming remoto rigoroso. Scarica un piccolo file di prova tramite P2P su questo dispositivo.",
   Send: "Invia",
   "Send a bug report": "Invia una segnalazione di bug",
-  "Send a bug report straight to the Harbor team. Screenshots and screen recordings welcome.":
-    "Invia una segnalazione di bug direttamente al team di Harbor. Screenshot e registrazioni dello schermo sono benvenuti.",
+  "Send a bug report straight to the Havoc Cine team. Screenshots and screen recordings welcome.":
+    "Invia una segnalazione di bug direttamente al team di Havoc Cine. Screenshot e registrazioni dello schermo sono benvenuti.",
   "Send audio to specific speakers, headphones or a receiver. System default follows Windows.":
     "Invia l'audio ad altoparlanti, cuffie o ricevitori specifici. L'opzione predefinita di sistema usa l'impostazione di Windows.",
   "Send code": "Invia codice",
@@ -662,14 +662,14 @@ const catalog07: Record<string, string> = {
   "Send test": "Invia test",
   "Send the theme you are looking at right now, exactly as it is here.":
     "Invia il tema che stai visualizzando ora, esattamente com'è qui.",
-  "Send this title to your Harbor app": "Invia questo titolo alla tua app HAVOC CINE",
-  "Send this to anyone you want to watch with. They paste it in their Settings → Harbor Relay. After that, share a 6-character room code from the people icon up top.":
+  "Send this title to your Havoc Cine app": "Invia questo titolo alla tua app HAVOC CINE",
+  "Send this to anyone you want to watch with. They paste it in their Settings → Havoc Cine Relay. After that, share a 6-character room code from the people icon up top.":
     "Invialo a chiunque voglia guardare con te. Dovrà incollarlo in Impostazioni → HAVOC CINE Relay. Poi condividi un codice stanza di 6 caratteri dall'icona delle persone in alto.",
   "Send to TV": "Invia alla TV",
   "Send to TV now": "Invia subito alla TV",
   Sending: "Invio in corso",
   "Sending to Trakt…": "Invio a Trakt…",
-  "Sending to that Harbor": "Invio a quell'HAVOC CINE",
+  "Sending to that Havoc Cine": "Invio a quell'HAVOC CINE",
   "Sending to your TV": "Invio alla tua TV",
   "Sending...": "Invio in corso...",
   "Sending…": "Invio in corso…",
@@ -700,7 +700,7 @@ const catalog07: Record<string, string> = {
   "Series · {n}": "Serie · {n}",
   "Series, Critically Acclaimed": "Serie acclamate dalla critica",
   Serif: "Con grazie",
-  "Serve Harbor on your network": "Rendi HAVOC CINE disponibile sulla tua rete",
+  "Serve Havoc Cine on your network": "Rendi HAVOC CINE disponibile sulla tua rete",
   Server: "Server",
   "Server + login": "Server + accesso",
   "Server URL": "URL del server",
@@ -710,13 +710,13 @@ const catalog07: Record<string, string> = {
   "Server couldn't start:": "Impossibile avviare il server:",
   "Server did not respond": "Il server non ha risposto",
   "Server reachable": "Server raggiungibile",
-  "Server reachable in {ms}ms. Harbor will use it for torrent streaming.":
+  "Server reachable in {ms}ms. Havoc Cine will use it for torrent streaming.":
     "Server raggiungibile in {ms} ms. HAVOC CINE lo userà per lo streaming torrent.",
   "Server returned an empty response": "Il server ha restituito una risposta vuota",
   Servers: "Server",
-  "Serves this exact install of Harbor as a web app on your network. Open it on a phone, laptop, or TV browser, sign in there, and it streams through this computer.":
+  "Serves this exact install of Havoc Cine as a web app on your network. Open it on a phone, laptop, or TV browser, sign in there, and it streams through this computer.":
     "Rende questa installazione di HAVOC CINE disponibile come app web sulla tua rete. Aprila nel browser di un telefono, portatile o TV, accedi e i contenuti verranno trasmessi tramite questo computer.",
-  "Serves this exact install of Harbor as a web app on your network. Open it on a phone, laptop, or TV browser, sign in there, and it streams through this computer. You can also use the phone remote to control playback and cast to another device on this machine.":
+  "Serves this exact install of Havoc Cine as a web app on your network. Open it on a phone, laptop, or TV browser, sign in there, and it streams through this computer. You can also use the phone remote to control playback and cast to another device on this machine.":
     "Rende questa installazione di HAVOC CINE disponibile come app web sulla tua rete. Aprila nel browser di un telefono, portatile o TV, accedi e i contenuti verranno trasmessi tramite questo computer. Puoi anche usare il telecomando sul telefono per controllare la riproduzione e trasmettere a un altro dispositivo tramite questo computer.",
   "Service status": "Stato del servizio",
   "Service-specific browsing needs a TMDB key. Pick All / Movies / Shows to browse via Cinemeta.":
@@ -726,7 +726,7 @@ const catalog07: Record<string, string> = {
   "Session ID or v4 access token": "ID sessione o token di accesso v4",
   "Set PIN": "Imposta PIN",
   "Set a 4-digit PIN": "Imposta un PIN di 4 cifre",
-  "Set a Harbor profile picture first": "Prima imposta un'immagine del profilo HAVOC CINE",
+  "Set a Havoc Cine profile picture first": "Prima imposta un'immagine del profilo HAVOC CINE",
   "Set a PIN": "Imposta un PIN",
   "Set a PIN for {name}": "Imposta un PIN per {name}",
   "Set a course": "Traccia la rotta",
@@ -752,27 +752,27 @@ const catalog07: Record<string, string> = {
   "Set to where the video is right now": "Imposta sul punto attuale del video",
   "Set up": "Configura",
   "Set up Anime4K": "Configura Anime4K",
-  "Set up Harbor": "Configura HAVOC CINE",
+  "Set up Havoc Cine": "Configura HAVOC CINE",
   "Set up Live TV": "Configura la TV in diretta",
   "Set up a Cloudflare relay for Watch Together":
     "Configura un relay Cloudflare per Guarda insieme",
   "Set up a debrid": "Configura un servizio debrid",
   "Set up a source": "Configura una fonte",
-  "Set up at least one readable eBook source to begin. Metadata can describe a book, but a folder, extension, or custom source is what lets Harbor open it.":
+  "Set up at least one readable eBook source to begin. Metadata can describe a book, but a folder, extension, or custom source is what lets Havoc Cine open it.":
     "Per iniziare, configura almeno una fonte eBook leggibile. I metadati possono descrivere un libro, ma HAVOC CINE può aprirlo solo tramite una cartella, un'estensione o una fonte personalizzata.",
   "Set up eBooks": "Configura gli eBook",
   "Set up my TV from this computer": "Configura la mia TV da questo computer",
   "Set up your own Cloudflare Worker rather than borrowing this one.":
     "Configura il tuo Cloudflare Worker invece di usare questo.",
-  "Set your MyAnimeList profile picture as your Harbor avatar.":
-    "Usa l'immagine del profilo MyAnimeList come avatar di Harbor.",
+  "Set your MyAnimeList profile picture as your Havoc Cine avatar.":
+    "Usa l'immagine del profilo MyAnimeList come avatar di Havoc Cine.",
   "Set your status": "Imposta il tuo stato",
   "Set. If the subtitles drift later on, play ahead and Sync from here again at a later line to fix the drift.":
     "Fatto. Se più avanti i sottotitoli perdono la sincronizzazione, prosegui nella riproduzione e usa di nuovo Sincronizza da qui su una battuta successiva per correggere lo scarto.",
-  "Sets streaming availability and the Now Playing release window. Pick a country and Harbor offers to match the interface, metadata, subtitle, and audio languages to it.":
+  "Sets streaming availability and the Now Playing release window. Pick a country and Havoc Cine offers to match the interface, metadata, subtitle, and audio languages to it.":
     "Imposta la disponibilità in streaming e la finestra delle nuove uscite in In riproduzione. Scegli un Paese e HAVOC CINE ti proporrà di adattare la lingua dell'interfaccia, dei metadati, dei sottotitoli e dell'audio.",
-  "Sets the language of Harbor's own interface: menus, buttons, and labels. Arabic switches the layout to right to left. This is separate from subtitle and metadata languages below.":
-    "Imposta la lingua dell'interfaccia di Harbor: menu, pulsanti ed etichette. Con l'arabo, il layout passa da destra a sinistra. Questa impostazione è distinta dalle lingue dei sottotitoli e dei metadati qui sotto.",
+  "Sets the language of Havoc Cine's own interface: menus, buttons, and labels. Arabic switches the layout to right to left. This is separate from subtitle and metadata languages below.":
+    "Imposta la lingua dell'interfaccia di Havoc Cine: menu, pulsanti ed etichette. Con l'arabo, il layout passa da destra a sinistra. Questa impostazione è distinta dalle lingue dei sottotitoli e dei metadati qui sotto.",
   "Setting up an addon": "Configurazione di un Add-on",
   "Setting up the hand-off…": "Configurazione del passaggio in corso…",
   Settings: "Impostazioni",
@@ -781,8 +781,8 @@ const catalog07: Record<string, string> = {
     "Impostazioni per questo profilo (condivise o indipendenti)",
   "Settings storage": "Archiviazione delle impostazioni",
   "Settings storage breakdown": "Dettagli sull'archiviazione delle impostazioni",
-  "Settings, Harbor Relay, then": "Impostazioni, HAVOC CINE Relay, poi",
-  "Settings, Harbor Relay, then {kbd}.": "Impostazioni, HAVOC CINE Relay, poi {kbd}.",
+  "Settings, Havoc Cine Relay, then": "Impostazioni, HAVOC CINE Relay, poi",
+  "Settings, Havoc Cine Relay, then {kbd}.": "Impostazioni, HAVOC CINE Relay, poi {kbd}.",
   "Settings, lists and progress follow you between machines.":
     "Impostazioni, liste e progressi ti seguono da un dispositivo all'altro.",
   "Settle the estate's affairs": "Amministrare e definire la successione",
@@ -800,7 +800,7 @@ const catalog07: Record<string, string> = {
   "Shaders (Anime4K + installed)": "Shader (Anime4K + installati)",
   "Shaders installed": "Shader installati",
   Shadow: "Ombra",
-  "Shape the metadata and reading language Harbor uses without changing your original files.":
+  "Shape the metadata and reading language Havoc Cine uses without changing your original files.":
     "Definisci i metadati e la lingua di lettura usati da HAVOC CINE senza modificare i file originali.",
   "Shape the sound without touching your system EQ. Applies on the mpv engine; the HTML5 engine plays audio untouched.":
     "Modella il suono senza modificare l'equalizzatore di sistema. Si applica al motore mpv; il motore HTML5 riproduce l'audio senza modifiche.",
@@ -826,7 +826,7 @@ const catalog07: Record<string, string> = {
   "Share with {name}": "Condividi con {name}",
   "Share your thoughts (optional)": "Condividi la tua opinione (facoltativo)",
   Shared: "Condiviso",
-  "Shared collections from across Harbor will show up here soon.":
+  "Shared collections from across Havoc Cine will show up here soon.":
     "Le raccolte condivise dalla community di HAVOC CINE appariranno presto qui.",
   "Shared to the community": "Condiviso con la community",
   "Shared transition curves. Use anywhere you transition.":
@@ -856,15 +856,15 @@ const catalog07: Record<string, string> = {
     "Anticipa i sottotitoli (Shift per regolazioni precise).",
   "Shift subtitle timing later (Shift for fine steps).":
     "Ritarda i sottotitoli (Shift per regolazioni precise).",
-  "Ships with Harbor. Always available.": "Incluso in Harbor. Sempre disponibile.",
+  "Ships with Havoc Cine. Always available.": "Incluso in Havoc Cine. Sempre disponibile.",
   Short: "Breve",
   "Short of the Year": "Cortometraggio dell'anno",
   "Short seek (Shift + arrows)": "Spostamento breve (Shift + frecce)",
   "Short seek back": "Breve salto indietro",
   "Short seek forward": "Breve salto avanti",
-  "Short version: don't. Harbor takes no donations and no cut of anything on this page.":
+  "Short version: don't. Havoc Cine takes no donations and no cut of anything on this page.":
     "In breve: non farlo. HAVOC CINE non accetta donazioni né trattiene percentuali su quanto appare in questa pagina.",
-  "Short version: don't. Harbor takes no donations.":
+  "Short version: don't. Havoc Cine takes no donations.":
     "In breve: non farlo. HAVOC CINE non accetta donazioni.",
   "Short {word} {n} seconds": "Breve {word} di {n} secondi",
   Shortcuts: "Scorciatoie",
@@ -899,7 +899,7 @@ const catalog07: Record<string, string> = {
   "Show a Minecraft card on your profile. Leave the username blank to hide it.":
     "Mostra una scheda Minecraft sul tuo profilo. Lascia vuoto il nome utente per nasconderla.",
   "Show a Minecraft card with your username": "Mostra una scheda Minecraft con il tuo nome utente",
-  "Show a Skip Intro / Skip Credits button when Harbor detects one. Turn this off to never show it. The button hides itself when the intro or credits end, or after the delay below.":
+  "Show a Skip Intro / Skip Credits button when Havoc Cine detects one. Turn this off to never show it. The button hides itself when the intro or credits end, or after the delay below.":
     "Mostra un pulsante Salta intro / Salta titoli di coda quando HAVOC CINE ne rileva uno. Disattiva questa opzione per non mostrarlo mai. Il pulsante si nasconde da solo alla fine dell'intro o dei titoli di coda, oppure dopo il ritardo qui sotto.",
   "Show a Skip button when a known injected ad plays, and a small report button on new releases so you can mark ads for review.":
     "Mostra un pulsante Salta durante la riproduzione di una pubblicità inserita già nota e un piccolo pulsante di segnalazione sulle nuove uscite, così puoi contrassegnare le pubblicità da verificare.",
@@ -984,7 +984,7 @@ const catalog07: Record<string, string> = {
     "Mettiti in mostra. Puoi usare [b]grassetto[/b], [color=gold]colore[/color], [youtube]link[/youtube], [img]https://...[/img] e altro.",
   "Show on Discord": "Mostra su Discord",
   "Show what you are listening to": "Mostra cosa stai ascoltando",
-  "Share the track, artist and album art while music plays, with a Listen in Harbor button.":
+  "Share the track, artist and album art while music plays, with a Listen in Havoc Cine button.":
     "Condividi brano, artista e copertina dell'album mentre la musica è in riproduzione, con un pulsante «Listen in HAVOC CINE».",
   "Show on home": "Mostra nella Home",
   "Show or hide the playback stats overlay.":
@@ -1049,17 +1049,17 @@ const catalog07: Record<string, string> = {
     "Mostra sotto il titolo nel player ciò che stai effettivamente guardando.",
   "Show while browsing": "Mostra durante la navigazione",
   "Show while paused": "Mostra durante la Pausa",
-  "Show your AniList lists as rails on the Anime page, keep your watch progress in sync as you finish episodes, and use your AniList avatar as your Harbor photo. Free at anilist.co.":
-    "Mostra le tue liste AniList come caroselli nella pagina Anime, sincronizza i progressi di visione quando finisci gli episodi e usa il tuo avatar AniList come foto di Harbor. Gratis su anilist.co.",
-  "Show your AniList profile picture as your Harbor avatar.":
-    "Usa la tua immagine del profilo AniList come avatar di Harbor.",
-  "Show your Harbor profile picture on the community":
+  "Show your AniList lists as rails on the Anime page, keep your watch progress in sync as you finish episodes, and use your AniList avatar as your Havoc Cine photo. Free at anilist.co.":
+    "Mostra le tue liste AniList come caroselli nella pagina Anime, sincronizza i progressi di visione quando finisci gli episodi e usa il tuo avatar AniList come foto di Havoc Cine. Gratis su anilist.co.",
+  "Show your AniList profile picture as your Havoc Cine avatar.":
+    "Usa la tua immagine del profilo AniList come avatar di Havoc Cine.",
+  "Show your Havoc Cine profile picture on the community":
     "Mostra la tua immagine del profilo HAVOC CINE nella community",
   "Show your Simkl card": "Mostra la tua scheda Simkl",
   "Show your favourite games, books and music on your profile":
     "Mostra sul tuo profilo i tuoi giochi, libri e brani musicali preferiti",
-  "Show your operating system's own title bar with its minimize, maximize, and close buttons. They stay reachable everywhere, including while a video is playing. Turn this off to use Harbor's built-in window buttons.":
-    "Mostra la barra del titolo del sistema operativo, con i relativi pulsanti Riduci a icona, Ingrandisci e Chiudi. Restano sempre accessibili, anche durante la riproduzione di un video. Disattiva per usare i pulsanti della finestra integrati in Harbor.",
+  "Show your operating system's own title bar with its minimize, maximize, and close buttons. They stay reachable everywhere, including while a video is playing. Turn this off to use Havoc Cine's built-in window buttons.":
+    "Mostra la barra del titolo del sistema operativo, con i relativi pulsanti Riduci a icona, Ingrandisci e Chiudi. Restano sempre accessibili, anche durante la riproduzione di un video. Disattiva per usare i pulsanti della finestra integrati in Havoc Cine.",
   "Show {count} more": "Mostra altri {count}",
   "Show {count} replies": "Mostra {count} risposte",
   "Show {label}": "Mostra {label}",
@@ -1126,10 +1126,10 @@ const catalog07: Record<string, string> = {
   "Sign in from the sidebar after saving. Library and addons stay separate.":
     "Accedi dalla barra laterale dopo aver salvato. La Libreria e gli Add-on restano separati.",
   "Sign in to": "Accedi a",
-  "Sign in to Harbor": "Accedi a HAVOC CINE",
-  "Sign in to Harbor to check availability.": "Accedi a HAVOC CINE per verificare la disponibilità.",
+  "Sign in to Havoc Cine": "Accedi a HAVOC CINE",
+  "Sign in to Havoc Cine to check availability.": "Accedi a HAVOC CINE per verificare la disponibilità.",
   "Sign in to Stremio": "Accedi a Stremio",
-  "Sign in to Stremio first so Harbor knows which watchlist to sync.":
+  "Sign in to Stremio first so Havoc Cine knows which watchlist to sync.":
     "Accedi prima a Stremio, così HAVOC CINE saprà quale Lista sincronizzare.",
   "Sign in to Stremio first.": "Accedi prima a Stremio.",
   "Sign in to Stremio first. The repair scans only the active profile's library.":
@@ -1152,7 +1152,7 @@ const catalog07: Record<string, string> = {
   "Sign in to filter by your library": "Accedi per filtrare in base alla tua Libreria",
   "Sign in to get a shareable link.": "Accedi per ottenere un link condivisibile.",
   "Sign in to leave a comment": "Accedi per lasciare un commento",
-  "Sign in to mirror your Continue Watching, watchlist, and any addons you've already curated. Optional; Harbor works fully signed-out.":
+  "Sign in to mirror your Continue Watching, watchlist, and any addons you've already curated. Optional; Havoc Cine works fully signed-out.":
     "Accedi per replicare Continua a guardare, la tua Lista e gli Add-on che hai già selezionato. È facoltativo: HAVOC CINE funziona appieno anche senza accedere.",
   "Sign in to pick up where you left off.": "Accedi per riprendere da dove avevi interrotto.",
   "Sign in to rate": "Accedi per valutare",
@@ -1162,8 +1162,8 @@ const catalog07: Record<string, string> = {
   "Sign in to sync your library, watch progress, and addons.":
     "Accedi per sincronizzare Libreria, avanzamento di visione e Add-on.",
   "Sign in to upload a custom image.": "Accedi per caricare un'immagine personalizzata.",
-  "Sign in to your Harbor account first. Imported ratings are saved to your profile.":
-    "Prima accedi al tuo account Harbor. Le valutazioni importate vengono salvate nel tuo profilo.",
+  "Sign in to your Havoc Cine account first. Imported ratings are saved to your profile.":
+    "Prima accedi al tuo account Havoc Cine. Le valutazioni importate vengono salvate nel tuo profilo.",
   "Sign in with": "Accedi con",
   "Sign in with Discord": "Accedi con Discord",
   "Sign in with Stremio": "Accedi con Stremio",
@@ -1171,13 +1171,13 @@ const catalog07: Record<string, string> = {
   "Sign in with email": "Accedi con l'email",
   "Sign in, or make an account": "Accedi o crea un account",
   "Sign out": "Esci",
-  "Sign out of Harbor account": "Esci dall'account HAVOC CINE",
+  "Sign out of Havoc Cine account": "Esci dall'account HAVOC CINE",
   "Sign-in failed": "Accesso non riuscito",
   "Signed in as {name}": "Accesso effettuato come {name}",
   "Signed in as {username}": "Accesso effettuato come {username}",
-  "Signed in to your Harbor account": "Accesso al tuo account HAVOC CINE effettuato",
+  "Signed in to your Havoc Cine account": "Accesso al tuo account HAVOC CINE effettuato",
   "Signed in. Your library is on the TV.": "Accesso effettuato. La tua Libreria è sulla TV.",
-  "Signing in to your Harbor account. Your profiles will appear in a moment.":
+  "Signing in to your Havoc Cine account. Your profiles will appear in a moment.":
     "Accesso al tuo account HAVOC CINE in corso. I tuoi profili appariranno tra poco.",
   "Signing in...": "Accesso in corso...",
   "Signing in…": "Accesso in corso…",

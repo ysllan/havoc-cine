@@ -78,12 +78,12 @@ const used: Record<string, string> = {
     "يكبّر الملصقات المجاورة بلطف أثناء تنقّلك عبر صف الملصقات.",
   "German Cinema": "السينما الألمانية",
   "German Films": "أفلام ألمانية",
-  "Harbor Rank scores a whole career, not a single hit. Four things move a rank: how good the work is on average, how much of it earned wide acclaim, the major awards it won, and how often the person carried the work as a lead. Each pillar is weighted, added up, then adjusted for the breadth and recency of the body of work. Every number that feeds a score is shown on the card, so you can always see why.":
+  "Havoc Cine Rank scores a whole career, not a single hit. Four things move a rank: how good the work is on average, how much of it earned wide acclaim, the major awards it won, and how often the person carried the work as a lead. Each pillar is weighted, added up, then adjusted for the breadth and recency of the body of work. Every number that feeds a score is shown on the card, so you can always see why.":
     "يقيّم ترتيب HAVOC CINE مسيرة كاملة، لا عملًا ناجحًا واحدًا. أربعة عوامل تحرّك الترتيب: مستوى جودة الأعمال في المتوسط، ومقدار ما نال منها إشادة واسعة، والجوائز الكبرى التي فازت بها، وعدد المرات التي حمل فيها الشخص العمل كبطل. تُرجَّح كل ركيزة وتُجمع، ثم تُعدَّل حسب اتساع مجمل الأعمال وحداثتها. يظهر على البطاقة كل رقم يغذّي النتيجة، لتعرف السبب دائمًا.",
-  "Harbor could not find these": "لم يعثر HAVOC CINE على هذه",
-  "Harbor loads the native svpflow filter through VapourSynth and starts SVP Manager when available. Restart playback to apply.":
+  "Havoc Cine could not find these": "لم يعثر HAVOC CINE على هذه",
+  "Havoc Cine loads the native svpflow filter through VapourSynth and starts SVP Manager when available. Restart playback to apply.":
     "يحمّل HAVOC CINE مرشّح svpflow الأصلي عبر VapourSynth ويشغّل SVP Manager عند توفره. أعد التشغيل للتطبيق.",
-  "Harbor's own menus and labels. Subtitle languages come later, and you can change both in Settings.":
+  "Havoc Cine's own menus and labels. Subtitle languages come later, and you can change both in Settings.":
     "قوائم HAVOC CINE وتسمياته. لغات الترجمة تأتي لاحقًا، ويمكنك تغيير كليهما من الإعدادات.",
   "Hide breakdown": "إخفاء التفصيل",
   "Hide card": "إخفاء البطاقة",
@@ -93,10 +93,10 @@ const used: Record<string, string> = {
   "High is sized to your screen and looks identical to full res on far less memory. Balanced saves the most. Maximum keeps original resolution.":
     "الجودة العالية مضبوطة على مقاس شاشتك وتبدو مطابقة للدقة الكاملة بذاكرة أقل بكثير. المتوازنة توفّر الأكثر. القصوى تحافظ على الدقة الأصلية.",
   "Hover a band to inspect a pillar": "مرّر المؤشر فوق شريط لمعاينة ركيزة",
-  "How Harbor Rank works": "كيف يعمل ترتيب HAVOC CINE",
+  "How Havoc Cine Rank works": "كيف يعمل ترتيب HAVOC CINE",
   "How cards look across Home, Discover, and your library. The preview updates live.":
     "شكل البطاقات في الرئيسية واكتشف ومكتبتك. تتحدّث المعاينة مباشرةً.",
-  "How long Harbor waits for each addon to return streams. Aggregators that search many sources can need 45s or more. Results appear as each addon answers, so a longer wait never delays the fast ones.":
+  "How long Havoc Cine waits for each addon to return streams. Aggregators that search many sources can need 45s or more. Results appear as each addon answers, so a longer wait never delays the fast ones.":
     "مدة انتظار HAVOC CINE لكل إضافة كي تُعيد البثوث. قد تحتاج المُجمِّعات التي تبحث في مصادر كثيرة إلى 45 ثانية أو أكثر. تظهر النتائج فور استجابة كل إضافة، لذا لا يؤخّر الانتظار الأطول الإضافات السريعة أبدًا.",
   "How the four pillars are weighted": "كيف تُرجَّح الركائز الأربع",
   "How this is ranked": "كيف حُسب هذا الترتيب",
@@ -113,7 +113,7 @@ const used: Record<string, string> = {
   Insert: "إدراج",
   "Install more shaders in Settings, Shaders to switch between them here.":
     "ثبّت مزيدًا من المظللات من الإعدادات، قسم المظللات، للتبديل بينها هنا.",
-  "Installed and detected. Harbor found the native svpflow plugins and VapourSynth script library.":
+  "Installed and detected. Havoc Cine found the native svpflow plugins and VapourSynth script library.":
     "مثبّت ومكتشَف. عثر HAVOC CINE على إضافات svpflow الأصلية ومكتبة نصوص VapourSynth.",
   "Installed packs": "الحزم المثبّتة",
   "Installed shaders": "المظللات المثبّتة",
@@ -124,17 +124,17 @@ const used: Record<string, string> = {
   "Japanese Films": "أفلام يابانية",
   "Korean Films": "أفلام كورية",
   "Last source tried": "آخر مصدر جُرّب",
-  "Leftover installers from past updates, cached trailers, and casting scratch files. Harbor clears old ones on launch, keeping only the most recent installer.":
+  "Leftover installers from past updates, cached trailers, and casting scratch files. Havoc Cine clears old ones on launch, keeping only the most recent installer.":
     "مثبّتات متبقية من تحديثات سابقة، ومقاطع دعائية مخزّنة مؤقتًا، وملفات عمل مؤقتة للبثّ. يمسح HAVOC CINE القديم منها عند الإقلاع، ويُبقي على أحدث مثبّت فقط.",
   "Local storage is full, these ratings live on your account only.":
     "التخزين المحلي ممتلئ، هذه التقييمات موجودة على حسابك فقط.",
-  "Manga cannot be matched to a Harbor title yet, so {n} were left out.":
+  "Manga cannot be matched to a Havoc Cine title yet, so {n} were left out.":
     "لا يمكن مطابقة المانغا بعناوين HAVOC CINE بعد، لذا استُبعد منها {n}.",
   "Mark all read": "تعليم الكل كمقروء",
   Minecraft: "Minecraft",
   "Modern Russian Series": "مسلسلات روسية حديثة",
   "Mute all profile songs": "كتم جميع أغاني الملفات الشخصية",
-  "Native 48/60fps motion through your Linux SVP and VapourSynth installation, rendered inside Harbor's embedded player.":
+  "Native 48/60fps motion through your Linux SVP and VapourSynth installation, rendered inside Havoc Cine's embedded player.":
     "حركة أصلية بمعدل 48/60fps عبر تثبيت SVP وVapourSynth على Linux لديك، تُصيَّر داخل مشغّل HAVOC CINE المدمج.",
   "New Year Classics": "كلاسيكيات رأس السنة",
   "New this week": "جديد هذا الأسبوع",
@@ -187,14 +187,14 @@ const used: Record<string, string> = {
   "Russian Films": "أفلام من روسيا",
   "Russian Movies": "أفلام روسية",
   SCORE: "النتيجة",
-  "SVP is not supported by this Harbor package.": "حزمة HAVOC CINE هذه لا تدعم SVP.",
+  "SVP is not supported by this Havoc Cine package.": "حزمة HAVOC CINE هذه لا تدعم SVP.",
   "Search movies, shows, anime, manga": "ابحث عن أفلام ومسلسلات وأنمي ومانغا",
   Shaders: "المظللات",
   "Show card": "إظهار البطاقة",
   "Showing last synced ranking": "عرض آخر ترتيب متزامن",
   "Shows a small green dot on the player's subtitle button while a subtitle track is active. Turn it off if you would rather keep the controls clean.":
     "يعرض نقطة خضراء صغيرة على زر الترجمة في المشغّل أثناء تفعيل مسار ترجمة. عطّله إذا كنت تفضّل إبقاء عناصر التحكّم نظيفة.",
-  "Sign in to your Harbor account first. Imported ratings are saved to your profile.":
+  "Sign in to your Havoc Cine account first. Imported ratings are saved to your profile.":
     "سجّل الدخول إلى حسابك في HAVOC CINE أولًا. تُحفظ التقييمات المستوردة في ملفك الشخصي.",
   "Skip ad": "تخطي الإعلان",
   "Skipped, not rated or not supported": "تم التخطي، غير مقيَّم أو غير مدعوم",
@@ -246,7 +246,7 @@ const used: Record<string, string> = {
   "You were mentioned": "تمت الإشارة إليك",
   "Your Lists": "قوائمك",
   "Your MAL Lists": "قوائمك في MAL",
-  "Your handle across Harbor.": "معرّفك عبر Harbor.",
+  "Your handle across Havoc Cine.": "معرّفك عبر Havoc Cine.",
   "acclaimed titles": "عنوان نال إشادة",
   "and {count} more": "و{count} آخرين",
   "and {n} more": "و{n} أخرى",

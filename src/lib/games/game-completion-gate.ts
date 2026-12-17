@@ -3,7 +3,7 @@ import type { DownloadCompletionKind, DownloadCompletionRecord } from "./downloa
 
 type Store = Pick<Storage, "getItem" | "setItem">;
 type Completed = DownloadCompletionRecord & { batchId?: string | null };
-export const GAME_COMPLETED_PREFIX = "harbor.games.game-complete-notified.v1.";
+export const GAME_COMPLETED_PREFIX = "havoc.games.game-complete-notified.v1.";
 const LIMIT = 2000;
 
 function identity(kind: DownloadCompletionKind, item: Completed) {

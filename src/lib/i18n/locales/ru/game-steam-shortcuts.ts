@@ -7,7 +7,7 @@ export default {
   "games.shortcuts.activity.open": "Активность",
   "games.shortcuts.activity.title": "Активность ярлыков",
   "games.shortcuts.activity.note":
-    "Недавние сканирования и запуски в этом профиле Harbor. До 300 записей.",
+    "Недавние сканирования и запуски в этом профиле Havoc Cine. До 300 записей.",
   "games.shortcuts.activity.remember": "Сохранять между сеансами",
   "games.shortcuts.activity.detailed": "Включать подробности сканирования",
   "games.shortcuts.activity.storageError":

@@ -93,7 +93,7 @@ test("hover uses the paginated Social Reviews API for averages and reviewers wit
     fail = false;
     assert.equal((await ensureMarksForTitle(target.mediaType, target.itemKey))?.averageScore, 7.6);
   } finally {
-    localStorage.removeItem("harbor.theme-session");
+    localStorage.removeItem("havoc.theme-session");
     reloadSession(true);
     invalidateTitleReviewCaches();
   }

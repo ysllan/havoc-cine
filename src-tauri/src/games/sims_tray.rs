@@ -318,7 +318,7 @@ pub fn reviewed_files(plan: &Plan) -> Vec<files::Stamp> {
             plan.payload
                 .iter()
                 .filter(|f| !format::is_tray(&f.name))
-                .map(|f| files::stamp(format!("Mods/Harbor-{id}/{}", f.name), &f.bytes)),
+                .map(|f| files::stamp(format!("Mods/Havoc Cine-{id}/{}", f.name), &f.bytes)),
         );
     }
     result
@@ -413,7 +413,7 @@ impl Store {
         tx.after.groups.iter().find(|g| g.id == *id).map(|g| {
             (
                 self.tray_stage(tx).join("cc"),
-                self.root.join("Mods").join(format!("Harbor-{id}")),
+                self.root.join("Mods").join(format!("Havoc Cine-{id}")),
                 g,
             )
         })

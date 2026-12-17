@@ -8,7 +8,7 @@ struct Fixture {
 }
 impl Fixture {
     fn new() -> Self {
-        let root = std::env::temp_dir().join(format!("harbor-itch-test-{}", uuid::Uuid::new_v4()));
+        let root = std::env::temp_dir().join(format!("havoc-itch-test-{}", uuid::Uuid::new_v4()));
         fs::create_dir_all(root.join("games/one")).unwrap();
         let db = root.join("butler.db");
         let conn = Connection::open(&db).unwrap();

@@ -43,7 +43,7 @@ function winnersFeed() {
     "src/lib/feed/award-winners.ts",
     {
       "@/lib/awards-history": awards,
-      "@/lib/config/endpoints": { HARBOR_API_BASE: "https://hosted.invalid" },
+      "@/lib/config/endpoints": { HAVOC_API_BASE: "https://hosted.invalid" },
       "@/lib/providers/tmdb": {
         tmdbSearchMovie: async (_key, title) => {
           lookups.push(title);
@@ -88,7 +88,7 @@ test("winners that were looked up with the table in place are looked up once", a
 
 test("a list saved by an earlier session is shown without waiting for the table", async () => {
   const feed = winnersFeed();
-  feed.stored.set("harbor.discover.awards.v1", JSON.stringify([{ id: "tt1", name: "Saved" }]));
+  feed.stored.set("havoc.discover.awards.v1", JSON.stringify([{ id: "tt1", name: "Saved" }]));
   assert.deepEqual(await feed.open(), ["Saved"]);
   assert.deepEqual(feed.lookups, []);
 });

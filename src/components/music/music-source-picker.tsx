@@ -31,7 +31,7 @@ import { requestMusicExplore } from "@/lib/music/navigation";
 import { MusicSourcePopover } from "./music-source-popover";
 import { MusicSourcePossible } from "./music-source-possible";
 
-const SOURCE_KEY = "harbor.music.preferred-source.v1";
+const SOURCE_KEY = "havoc.music.preferred-source.v1";
 type PlaybackReady = (track: MusicTrack, queue: MusicTrack[]) => void;
 
 type PickerRequest = {
@@ -156,7 +156,7 @@ function MusicSourcePickerRoot({ children, active }: { children: ReactNode; acti
           role="status"
           style={{
             bottom:
-              "calc(6rem + var(--harbor-music-dock, 0px) + var(--harbor-viewport-bottom, 0px))",
+              "calc(6rem + var(--havoc-music-dock, 0px) + var(--havoc-viewport-bottom, 0px))",
           }}
           className="fixed bottom-24 end-6 z-[90] flex max-w-[calc(100vw-3rem)] items-center gap-3 rounded-lg bg-elevated p-4 text-ink"
         >

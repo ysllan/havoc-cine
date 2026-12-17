@@ -39,7 +39,7 @@ async function traktPage(clientId, listId, page) {
         "trakt-api-key": clientId,
         accept: "application/json",
         // Trakt's edge answers 403 with text/html to node's default undici agent; any named one is fine.
-        "user-agent": "Harbor/snapshot-lists",
+        "user-agent": "Havoc Cine/snapshot-lists",
       },
     });
     const type = res.headers.get("content-type") ?? "";

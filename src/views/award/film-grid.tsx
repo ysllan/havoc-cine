@@ -98,7 +98,7 @@ function LoadMoreSentinel({
 function PosterSkeleton({ index }: { index?: number }) {
   return (
     <div
-      className="harbor-shimmer relative aspect-[2/3]"
+      className="havoc-shimmer relative aspect-[2/3]"
       style={{ "--ai-delay": `${(index ?? 0) * 70}ms`, borderRadius: 12 } as CSSProperties}
     />
   );

@@ -23,7 +23,7 @@ function loader(extra: Record<string, unknown> = {}) {
       membershipFailureMessage: (result: { reason: string }) => result.reason,
     },
     "@/lib/i18n": { useT: () => (key: string) => key },
-    "@/components/icons/harbor-glyphs": { ShowcaseIcon: () => null },
+    "@/components/icons/havoc-glyphs": { ShowcaseIcon: () => null },
     "@/components/anchored-menu": {
       AnchoredMenu: ({ open, children }: { open: boolean; children: React.ReactNode }) =>
         open ? children : null,
@@ -65,12 +65,12 @@ function loader(extra: Record<string, unknown> = {}) {
 
 function storageFixture() {
   const values = new Map<string, string>();
-  const key = "harbor.customlists.v1.fixture";
+  const key = "havoc.customlists.v1.fixture";
   let failed = false;
   let writes = 0;
   const switchProfile = (id: string) =>
     values.set(
-      "harbor.profiles.v1",
+      "havoc.profiles.v1",
       JSON.stringify({ activeId: id, profiles: [{ id, settingsLinked: false }] }),
     );
   switchProfile("fixture");
@@ -150,7 +150,7 @@ test("shared-list copying rejects an actor change while fetching without touchin
   resolve({ name: "Remote fixture", items: [{ id: "tt-a" }] });
   await assert.rejects(operation);
   assert.equal(h.writes(), 0);
-  assert.equal(h.values.has("harbor.customlists.v1.next"), false);
+  assert.equal(h.values.has("havoc.customlists.v1.next"), false);
 });
 
 test("ordinary Add to list creation keeps failure editable and atomically saves the originally chosen title on retry", async () => {
@@ -237,7 +237,7 @@ test("ordinary Add to list creation keeps failure editable and atomically saves 
     assert.equal(closes, 2, "an actor change keeps the failed creation open");
     assert.ok(document.querySelector("[role=alert]"));
     assert.equal(h.values.get(h.key), persisted);
-    assert.equal(h.values.has("harbor.customlists.v1.next"), false);
+    assert.equal(h.values.has("havoc.customlists.v1.next"), false);
   } finally {
     await React.act(() => root.unmount());
     dom.window.close();

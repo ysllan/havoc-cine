@@ -1,6 +1,6 @@
 package android.content
 
-import harbor.compat.host.PlatformHost
+import havoc.compat.host.PlatformHost
 
 open class ClipboardManager {
 

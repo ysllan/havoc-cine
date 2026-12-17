@@ -20,10 +20,10 @@ import type { PreviewData } from "@/lib/hover-preview/preview-data";
 import { peekCachedLogo, resolveLogo } from "@/lib/logo";
 import { markMetaWatched } from "@/lib/mark-watched";
 import {
-  harborImdbParental,
-  harborImdbParentalCached,
+  havocImdbParental,
+  havocImdbParentalCached,
   type ParentalCategory,
-} from "@/lib/providers/harbor-imdb";
+} from "@/lib/providers/havoc-imdb";
 import { tmdbImdbCached } from "@/lib/providers/tmdb";
 import { useSettings } from "@/lib/settings";
 import { toggleWatchlist, useInWatchlist } from "@/lib/watchlist";
@@ -86,20 +86,20 @@ function advisoryChip(category: string): { Icon: LucideIcon; label: string; buil
 
 function useAdvisory(imdbId: string | undefined): ParentalCategory[] {
   const [cats, setCats] = useState<ParentalCategory[]>(() =>
-    imdbId ? (harborImdbParentalCached(imdbId) ?? []) : [],
+    imdbId ? (havocImdbParentalCached(imdbId) ?? []) : [],
   );
   useEffect(() => {
     if (!imdbId) {
       setCats([]);
       return;
     }
-    const cached = harborImdbParentalCached(imdbId);
+    const cached = havocImdbParentalCached(imdbId);
     if (cached) {
       setCats(cached);
       return;
     }
     let alive = true;
-    harborImdbParental(imdbId)
+    havocImdbParental(imdbId)
       .then((c) => alive && setCats(c))
       .catch(() => {});
     return () => {

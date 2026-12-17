@@ -121,7 +121,7 @@ export function MobileShows() {
           {t("Couldn't load shows")}
         </h2>
         <p className="max-w-xs text-[13.5px] leading-relaxed text-ink-muted">
-          {t("Harbor couldn't reach the catalog servers. Check your connection and try again.")}
+          {t("Havoc Cine couldn't reach the catalog servers. Check your connection and try again.")}
         </p>
         <button
           type="button"
@@ -135,7 +135,7 @@ export function MobileShows() {
   }
 
   return (
-    <div className="flex flex-col gap-7 pt-3 motion-safe:[animation:harbor-step-in_420ms_var(--ease-out)_both]">
+    <div className="flex flex-col gap-7 pt-3 motion-safe:[animation:havoc-step-in_420ms_var(--ease-out)_both]">
       <MobileHero slides={shownHero} onOpenDetail={setDetailMeta} />
       {shownRows[0] && shownRows[0].metas.length >= 6 && (
         <MobileRankRail

@@ -61,7 +61,7 @@ import { updateNuvioProfile } from "@/lib/nuvio/nuvio-profiles";
 test("Nuvio profile avatar isolation and updating", async (t) => {
   localStorage.clear();
   localStorage.setItem(
-    "harbor.profiles.v1",
+    "havoc.profiles.v1",
     JSON.stringify({
       activeId: "stremio-profile-1",
       profiles: [
@@ -76,12 +76,12 @@ test("Nuvio profile avatar isolation and updating", async (t) => {
     }),
   );
   localStorage.setItem(
-    "harbor.settings",
-    JSON.stringify({ harborAvatar: "https://example.com/stremio-pfp.png" }),
+    "havoc.settings",
+    JSON.stringify({ havocAvatar: "https://example.com/stremio-pfp.png" }),
   );
 
   // Switch to Nuvio mode
-  localStorage.setItem("harbor.account-provider", "nuvio");
+  localStorage.setItem("havoc.account-provider", "nuvio");
   saveNuvioState({
     activeProfileIndex: 1,
     profiles: [

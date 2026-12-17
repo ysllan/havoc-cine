@@ -2,10 +2,10 @@ import { invoke } from "@tauri-apps/api/core";
 import { stopFullDownload } from "./full-download";
 
 const isTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-const PENDING_DELETE_KEY = "harbor-internal.torrent.pending-delete.v1";
+const PENDING_DELETE_KEY = "havoc-internal.torrent.pending-delete.v1";
 // Prewarm-only torrents, so a hover/focus/consent prewarm that never became
 // playback can be removed (with its cache files) on the next app start.
-const PREWARM_LEDGER_KEY = "harbor-internal.torrent.prewarm.v1";
+const PREWARM_LEDGER_KEY = "havoc-internal.torrent.prewarm.v1";
 const INFO_HASH_RE = /^[a-f0-9]{40}$/;
 
 export type EngineStatus = {

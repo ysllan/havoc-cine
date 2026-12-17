@@ -1,4 +1,4 @@
-/* These variables cross the shadow boundary from Harbor's selected theme. */
+/* These variables cross the shadow boundary from Havoc Cine's selected theme. */
 :is(.spook-native-body, .spook-native-viewport) {
   --canvas: var(--color-canvas);
   --ink: var(--color-ink);
@@ -184,7 +184,7 @@ main::after {
     ),
     linear-gradient(transparent 60%, var(--color-canvas) 99%);
 }
-/* Leave room for Harbor's global controls without adding a second navbar. */
+/* Leave room for Havoc Cine's global controls without adding a second navbar. */
 .festival-title {
   top: 80px;
 }
@@ -415,7 +415,7 @@ main::after {
   }
 }
 
-/* Book and manga details share Harbor's quiet cover-and-copy composition. */
+/* Book and manga details share Havoc Cine's quiet cover-and-copy composition. */
 .inline-detail .detail-layout {
   grid-template-columns: clamp(170px, 22cqw, 260px) minmax(0, 1fr);
   align-items: center;

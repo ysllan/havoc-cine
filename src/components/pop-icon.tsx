@@ -28,7 +28,7 @@ export function PopIcon({
   return (
     <span
       key={active ? `on-${pop}` : "off"}
-      className={active && pop > 0 ? "harbor-pop inline-flex" : "inline-flex"}
+      className={active && pop > 0 ? "havoc-pop inline-flex" : "inline-flex"}
     >
       {active ? activeIcon : inactiveIcon}
     </span>

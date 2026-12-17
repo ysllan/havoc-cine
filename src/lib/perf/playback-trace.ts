@@ -46,7 +46,7 @@ function now(): number {
 }
 
 function markName(traceId: string, milestone: string): string {
-  return `harbor:playback:${traceId}:${milestone}`;
+  return `havoc:playback:${traceId}:${milestone}`;
 }
 
 export function beginPlaybackTrace(sourceClass: ActiveTrace["sourceClass"]): string {

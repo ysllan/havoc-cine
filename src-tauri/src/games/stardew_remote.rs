@@ -5,7 +5,7 @@ use std::time::Duration;
 
 pub fn client() -> Result<reqwest::Client> {
     reqwest::Client::builder()
-        .user_agent("Harbor-Stardew/1.0")
+        .user_agent("Havoc Cine-Stardew/1.0")
         .timeout(Duration::from_secs(25))
         .connect_timeout(Duration::from_secs(8))
         .redirect(reqwest::redirect::Policy::none())

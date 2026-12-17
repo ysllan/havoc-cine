@@ -23,11 +23,11 @@ const PROBE_HEAD_BYTES: u64 = 1024 * 1024;
 const PROBE_TAIL_BYTES: u64 = 1024 * 1024;
 
 fn probe_target() -> (String, Option<usize>) {
-    let target = std::env::var("HARBOR_LIVE_MAGNET")
+    let target = std::env::var("HAVOC_LIVE_MAGNET")
         .ok()
         .map(|value| value.trim().to_string())
         .filter(|value| !value.is_empty());
-    let file_idx = std::env::var("HARBOR_LIVE_FILE_IDX")
+    let file_idx = std::env::var("HAVOC_LIVE_FILE_IDX")
         .ok()
         .and_then(|value| value.trim().parse::<usize>().ok());
     match target {
@@ -64,7 +64,7 @@ async fn live_swarm_playback_probe() {
     std::env::set_var("DHT_QUERIES_PER_SECOND", "400");
 
     let dir = std::env::temp_dir().join(format!(
-        "harbor-live-probe-{}-{}",
+        "havoc-live-probe-{}-{}",
         std::process::id(),
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)

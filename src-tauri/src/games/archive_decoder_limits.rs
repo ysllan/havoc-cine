@@ -12,7 +12,7 @@ pub fn worker_started() {
         use windows::Win32::System::Diagnostics::Debug::{
             SetErrorMode, SEM_FAILCRITICALERRORS, SEM_NOGPFAULTERRORBOX, SEM_NOOPENFILEERRORBOX,
         };
-        // Decoder failure belongs in Harbor's inline status, never an OS dialog.
+        // Decoder failure belongs in Havoc Cine's inline status, never an OS dialog.
         SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
     }
 }

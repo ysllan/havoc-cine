@@ -126,7 +126,7 @@ export default {
   Constructors: "Constructeurs",
   "Coverage varies by league. Streams depend on your available sources.":
     "La couverture varie selon la ligue. Les diffusions dépendent de vos sources disponibles.",
-  "Delivery failed. Retrying while Harbor is open.":
+  "Delivery failed. Retrying while Havoc Cine is open.":
     "Échec de l’envoi. Nouvelle tentative tant que HAVOC CINE reste ouvert.",
   Driver: "Pilote",
   Drivers: "Pilotes",
@@ -162,7 +162,7 @@ export default {
     "Des plus grandes ligues à votre nouveau sport favori.",
   "Inside the paddock": "Dans le paddock",
   "Jump to today": "Aller à aujourd’hui",
-  "Keep Harbor open to deliver reminders.": "Gardez HAVOC CINE ouvert pour envoyer les rappels.",
+  "Keep Havoc Cine open to deliver reminders.": "Gardez HAVOC CINE ouvert pour envoyer les rappels.",
   "Last saved score": "Dernier score enregistré",
   "Last update": "Dernière mise à jour",
   "Latest saved scores": "Derniers scores enregistrés",
@@ -286,9 +286,9 @@ export default {
     "Essayez un autre sport ou une autre date. Les calendriers enregistrés apparaîtront ici si une source est indisponible.",
   "Up to date": "À jour",
   "Updating schedules…": "Mise à jour des calendriers…",
-  "Use only sources you are authorized to access. Harbor does not bypass subscriptions or access restrictions.":
+  "Use only sources you are authorized to access. Havoc Cine does not bypass subscriptions or access restrictions.":
     "Utilisez uniquement des sources auxquelles vous avez légalement accès. HAVOC CINE ne contourne ni abonnements ni restrictions d’accès.",
-  "Use streams, M3U playlists and Xtream accounts you are authorized to access. Harbor does not provide subscriptions or bypass paywalls, DRM or access restrictions.":
+  "Use streams, M3U playlists and Xtream accounts you are authorized to access. Havoc Cine does not provide subscriptions or bypass paywalls, DRM or access restrictions.":
     "Utilisez des diffusions, listes M3U et comptes Xtream auxquels vous avez légalement accès. HAVOC CINE ne fournit pas d’abonnements et ne contourne ni péages, ni DRM, ni restrictions d’accès.",
   "View match statistics": "Voir les statistiques du match",
   "Watch with your sources": "Regarder avec vos sources",

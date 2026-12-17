@@ -10,7 +10,7 @@ export function useSelfIdentity(): { avatar: string | null; color: string | null
   const isNuvio = settings.accountProvider === "nuvio" || isNuvioProviderActive();
   return {
     avatar:
-      activeProfile?.avatar ?? (isNuvio ? null : (settings.harborAvatar ?? user?.avatar ?? null)),
-    color: (isNuvio ? activeProfile?.color : settings.harborColor || activeProfile?.color) || null,
+      activeProfile?.avatar ?? (isNuvio ? null : (settings.havocAvatar ?? user?.avatar ?? null)),
+    color: (isNuvio ? activeProfile?.color : settings.havocColor || activeProfile?.color) || null,
   };
 }

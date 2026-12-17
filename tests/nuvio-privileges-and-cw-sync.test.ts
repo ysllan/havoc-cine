@@ -62,7 +62,7 @@ test("Secondary profile privileges and primary profile authority", async (t) => 
   const { getSecondaryPrivileges } = await import("../src/lib/profiles/privileges");
 
   await t.test("Primary profile is boss and never denied", () => {
-    localStorage.setItem("harbor.account-provider", "stremio");
+    localStorage.setItem("havoc.account-provider", "stremio");
     const profiles = [
       { id: "p1", isPrimary: true },
       { id: "p2", isPrimary: false },
@@ -74,7 +74,7 @@ test("Secondary profile privileges and primary profile authority", async (t) => 
   });
 
   await t.test("When primary profile transfers, isStremioActivePrimary switches seamlessly", () => {
-    localStorage.setItem("harbor.account-provider", "stremio");
+    localStorage.setItem("havoc.account-provider", "stremio");
     // p2 becomes primary, p1 becomes secondary
     const updatedProfiles = [
       { id: "p1", isPrimary: false },
@@ -92,14 +92,14 @@ test("Secondary profile privileges and primary profile authority", async (t) => 
 
   await t.test("Secondary privileges defaults and overrides for Stremio and Nuvio", () => {
     // 1. Stremio mode defaults
-    localStorage.setItem("harbor.account-provider", "stremio");
+    localStorage.setItem("havoc.account-provider", "stremio");
     const stremioPrivs = getSecondaryPrivileges(null, false);
     assert.strictEqual(stremioPrivs.canAddProfiles, false);
     assert.strictEqual(stremioPrivs.canViewAccountProvider, false);
 
     // 2. Granting privileges in shared settings updates immediately
     localStorage.setItem(
-      "harbor.settings.shared",
+      "havoc.settings.shared",
       JSON.stringify({
         secondaryPrivileges: { canAddProfiles: true, canViewAccountProvider: true },
         nuvioSecondaryPrivileges: { canAddProfiles: true, canViewAccountProvider: false },

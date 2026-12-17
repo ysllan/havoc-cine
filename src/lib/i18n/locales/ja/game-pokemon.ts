@@ -11,7 +11,7 @@ export default {
     "セーブデータを検索できませんでした。再検索するか、ファイルを選んでください。",
   "games.pokemon.noDetectedSaves":
     "セーブデータが見つかりません。ゲーム内でセーブするか、エミュレーターのセーブファイルを選んでください。",
-  "games.pokemon.saveOrigin.harbor": "HAVOC CINEのセーブデータ",
+  "games.pokemon.saveOrigin.havoc": "HAVOC CINEのセーブデータ",
   "games.pokemon.saveOrigin.adjacent": "ROMと同じフォルダー",
   "games.pokemon.error.pokemon_hack_export":
     "このROMハックの追加ポケモンデータをまだ保持できないため、バンクへの書き出しは準備中です。セーブデータの確認と編集は利用できます。",

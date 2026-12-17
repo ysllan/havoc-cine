@@ -9,7 +9,7 @@ manifest="$out/ubuntu-compat-sources.txt"
 touch "$manifest"
 # Ubuntu's MuJS/JPEG and optional media libraries have SONAMEs that can
 # differ on Fedora, Arch and NixOS. Preserve the exact linked SONAME.
-queue=("$runtime"/libmpv.so.2 "$runtime"/libharbor-*.so.*)
+queue=("$runtime"/libmpv.so.2 "$runtime"/libhavoc-*.so.*)
 for ((i=0; i<${#queue[@]}; i++)); do
   file="${queue[i]}"
   [[ -f "$file" ]] || continue

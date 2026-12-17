@@ -25,7 +25,7 @@ function __hyReq(method, url, headers, body) {
   var opts = { method: method, headers: h || {}, responseType: "text" };
   var enc = __hyEncodeBody(body, h);
   if (enc != null) opts.body = enc;
-  return harbor.http(String(url), opts).then(function (res) {
+  return havoc.http(String(url), opts).then(function (res) {
     return {
       body: res.body,
       statusCode: res.status,

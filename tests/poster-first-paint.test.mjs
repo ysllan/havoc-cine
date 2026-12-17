@@ -100,7 +100,7 @@ async function withPosters(run) {
         }),
       ),
     );
-  const image = () => document.querySelector(".harbor-poster-img");
+  const image = () => document.querySelector(".havoc-poster-img");
   const poster = {
     // A row tells its width to the cards it shows. Nothing else does.
     inRow: (props) => card({ cardWidth: 150, ...props }),
@@ -113,7 +113,7 @@ async function withPosters(run) {
     comeNear: () => React.act(() => observers.near.forEach((cb) => cb({ isIntersecting: true }))),
     dispatch: (type) => React.act(() => image().dispatchEvent(new dom.window.Event(type))),
     src: () => image()?.getAttribute("src"),
-    revealed: () => document.querySelector(".harbor-poster").hasAttribute("data-loaded"),
+    revealed: () => document.querySelector(".havoc-poster").hasAttribute("data-loaded"),
     native: (next) => (answer = next),
     quality: (next) => (settings.posterQuality = next),
     failures,

@@ -16,7 +16,7 @@ use std::{
 };
 
 fn fixtures() -> (PathBuf, data::Setup, Vec<File>) {
-    let root = PathBuf::from(std::env::var_os("HARBOR_MINECRAFT_FORGE_FIXTURES").unwrap());
+    let root = PathBuf::from(std::env::var_os("HAVOC_MINECRAFT_FORGE_FIXTURES").unwrap());
     let record: Value =
         serde_json::from_slice(&fs::read(root.join("forge-receipt.json")).unwrap()).unwrap();
     let installer = File {
@@ -69,7 +69,7 @@ fn unpublished(destination: &Path, setup: &data::Setup) {
 #[ignore = "Explicit opt-in: real official processor failure/cancellation tests in isolated fixture folders"]
 async fn minecraft_forge_processor_failures_never_publish_a_ready_receipt() {
     let (root, setup, inputs) = fixtures();
-    let java_path = PathBuf::from(std::env::var_os("HARBOR_MINECRAFT_FORGE_JAVA").unwrap());
+    let java_path = PathBuf::from(std::env::var_os("HAVOC_MINECRAFT_FORGE_JAVA").unwrap());
     let java = minecraft_java::probe(&java_path, false, &AtomicBool::new(false))
         .await
         .unwrap();
@@ -90,7 +90,7 @@ async fn minecraft_forge_processor_failures_never_publish_a_ready_receipt() {
             selected[0].sha1 = "0".repeat(40);
         }
         if case == "failed-java" {
-            plan.processors[0].args = vec!["--task".into(), "HARBOR_FIXTURE_UNKNOWN".into()];
+            plan.processors[0].args = vec!["--task".into(), "HAVOC_FIXTURE_UNKNOWN".into()];
         }
         if case == "bad-output" {
             plan.processors[0].outputs[0].sha1 = Some("0".repeat(40));

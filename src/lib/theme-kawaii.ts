@@ -271,14 +271,14 @@ html[data-chrome-hidden] body::after {
   display: none !important;
 }
 
-aside[data-harbor-sidebar] {
+aside[data-havoc-sidebar] {
   background-color: var(--kw-stripe-a) !important;
   background-image: repeating-linear-gradient(90deg, var(--kw-stripe-a) 0 24px, var(--kw-stripe-b) 24px 48px) !important;
   border-inline-end: 2px solid #e3c9ae !important;
 }
 
 
-aside[data-harbor-sidebar]::after {
+aside[data-havoc-sidebar]::after {
   content: "";
   position: absolute;
   top: 0;
@@ -291,7 +291,7 @@ aside[data-harbor-sidebar]::after {
   pointer-events: none;
 }
 
-.harbor-row-track:not(.pt-14) {
+.havoc-row-track:not(.pt-14) {
   margin-top: 0;
   padding-block: 15px 8px;
   margin-bottom: -8px;
@@ -301,7 +301,7 @@ aside[data-harbor-sidebar]::after {
   box-shadow: inset 0 0 0 2px #e6d2bd;
 }
 
-[data-ebook-page] .harbor-row-track {
+[data-ebook-page] .havoc-row-track {
   background: none !important;
   box-shadow: none !important;
   border-radius: 0 !important;
@@ -374,18 +374,18 @@ aside[data-harbor-sidebar]::after {
   box-shadow: 0 1px 0 var(--kw-cream-deep) !important;
 }
 
-.harbor-seg-thumb {
+.havoc-seg-thumb {
   background: #ffffff !important;
   border-radius: 6px !important;
   box-shadow: 0 2px 0 var(--kw-cream-deep) !important;
   transition: left 300ms ease-in-out !important;
 }
 
-.harbor-seg-thumb ~ button.text-canvas {
+.havoc-seg-thumb ~ button.text-canvas {
   color: var(--kw-tan-deep) !important;
 }
 
-[data-ebook-page] .harbor-poster,
+[data-ebook-page] .havoc-poster,
 [data-ebook-page] .your-card {
   border-color: transparent !important;
   background-color: transparent !important;
@@ -417,8 +417,8 @@ aside[data-harbor-sidebar]::after {
   filter: drop-shadow(6px 8px 0 rgba(226, 203, 183, 0.5)) !important;
 }
 
-main:not(.fixed):not([data-live-page]) > .harbor-bleed-stremio:not([class~="absolute"]),
-main:not(.fixed):not([data-live-page]) > .harbor-hero-bleed:not([class~="absolute"]) {
+main:not(.fixed):not([data-live-page]) > .havoc-bleed-stremio:not([class~="absolute"]),
+main:not(.fixed):not([data-live-page]) > .havoc-hero-bleed:not([class~="absolute"]) {
   width: auto !important;
   margin-top: -70px !important;
   margin-right: 0 !important;
@@ -430,7 +430,7 @@ main:not(.fixed):not([data-live-page]) > .harbor-hero-bleed:not([class~="absolut
 /* Full-bleed hero pages (person, studio, network, collection) must reach the top
    behind the nav like the movie/show detail hero; drop kawaii's catalog top pad. */
 html:not([data-mpv-embed="1"]):not([data-big-picture="true"]):not([data-player-chrome-mounted]) main:not(.fixed):not([data-live-page]):has(.brand-hero),
-html:not([data-mpv-embed="1"]):not([data-big-picture="true"]):not([data-player-chrome-mounted]) main:not(.fixed):not([data-live-page]):has(.harbor-bleed-stremio):not(:has(> .harbor-bleed-stremio)) {
+html:not([data-mpv-embed="1"]):not([data-big-picture="true"]):not([data-player-chrome-mounted]) main:not(.fixed):not([data-live-page]):has(.havoc-bleed-stremio):not(:has(> .havoc-bleed-stremio)) {
   padding-top: 0 !important;
   background-color: #fdf6ee !important;
 }
@@ -443,7 +443,7 @@ html:not([data-mpv-embed="1"]):not([data-big-picture="true"]):not([data-player-c
 
 /* Person/collection blurred backdrops fade out at the bottom so they dissolve
    into the page instead of ending on a hard line through the text. */
-html:not([data-mpv-embed="1"]):not([data-big-picture="true"]):not([data-player-chrome-mounted]) main:not(.fixed):not([data-live-page]) > :nth-child(1 of :not([class~="fixed"])) > .harbor-bleed-stremio[class~="absolute"] {
+html:not([data-mpv-embed="1"]):not([data-big-picture="true"]):not([data-player-chrome-mounted]) main:not(.fixed):not([data-live-page]) > :nth-child(1 of :not([class~="fixed"])) > .havoc-bleed-stremio[class~="absolute"] {
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 96%) !important;
   mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 96%) !important;
   -webkit-mask-repeat: no-repeat !important;
@@ -506,17 +506,17 @@ html:not([data-mpv-embed="1"]):not([data-big-picture="true"]):not([data-player-c
   text-shadow: none !important;
 }
 
-.harbor-float {
+.havoc-float {
   box-shadow: 6px 6px 0 rgba(226, 203, 183, 0.45) !important;
 }
 
-.harbor-search-backdrop {
+.havoc-search-backdrop {
   background-color: #fdefe0 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
-.harbor-search-backdrop::before {
+.havoc-search-backdrop::before {
   position: absolute;
   z-index: 0;
   content: "";
@@ -536,12 +536,12 @@ html:not([data-mpv-embed="1"]):not([data-big-picture="true"]):not([data-player-c
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .harbor-search-backdrop::before {
+  .havoc-search-backdrop::before {
     animation: none;
   }
 }
 
-.harbor-search-pill {
+.havoc-search-pill {
   background: #ffffff !important;
   background-image: none !important;
   border: 2px solid var(--kw-pink-line) !important;
@@ -554,27 +554,27 @@ html:not([data-mpv-embed="1"]):not([data-big-picture="true"]):not([data-player-c
     border-color 140ms ease-in-out !important;
 }
 
-.harbor-search-pill:hover {
+.havoc-search-pill:hover {
   background: #ffffff !important;
   border-color: var(--kw-pink) !important;
   box-shadow: 0 3px 0 var(--kw-pink) !important;
 }
 
-.harbor-search-pill:active {
+.havoc-search-pill:active {
   transform: translateY(2px) !important;
   box-shadow: 0 1px 0 var(--kw-pink) !important;
 }
 
-.harbor-search-pill span {
+.havoc-search-pill span {
   color: var(--kw-tan-deep) !important;
   font-weight: 500;
 }
 
-.harbor-search-pill svg {
+.havoc-search-pill svg {
   color: var(--kw-pink-deep) !important;
 }
 
-.harbor-search-pill kbd {
+.havoc-search-pill kbd {
   background: var(--kw-cream) !important;
   border: 2px solid var(--kw-cream-deep) !important;
   border-radius: 6px !important;
@@ -618,7 +618,7 @@ input[type="radio"] {
   accent-color: var(--kw-pink-hot);
 }
 
-.harbor-slider::-webkit-slider-runnable-track {
+.havoc-slider::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: 4px;
   background: linear-gradient(
@@ -629,7 +629,7 @@ input[type="radio"] {
   box-shadow: inset 0 0 0 2px rgba(226, 203, 183, 0.55);
 }
 
-[dir="rtl"] .harbor-slider::-webkit-slider-runnable-track {
+[dir="rtl"] .havoc-slider::-webkit-slider-runnable-track {
   background: linear-gradient(
     to left,
     var(--kw-pink) 0 var(--fill, 0%),
@@ -637,19 +637,19 @@ input[type="radio"] {
   ) !important;
 }
 
-.harbor-slider::-moz-range-track {
+.havoc-slider::-moz-range-track {
   height: 6px;
   border-radius: 4px;
   background: var(--kw-cream-deep) !important;
 }
 
-.harbor-slider::-moz-range-progress {
+.havoc-slider::-moz-range-progress {
   height: 6px;
   border-radius: 4px;
   background: var(--kw-pink) !important;
 }
 
-.harbor-slider::-webkit-slider-thumb {
+.havoc-slider::-webkit-slider-thumb {
   background: var(--kw-pink-hot) !important;
   border: 2px solid #ffffff !important;
   border-radius: 50% !important;
@@ -657,7 +657,7 @@ input[type="radio"] {
   transition: transform 180ms ease-in-out !important;
 }
 
-.harbor-slider::-moz-range-thumb {
+.havoc-slider::-moz-range-thumb {
   background: var(--kw-pink-hot) !important;
   border: 2px solid #ffffff !important;
   border-radius: 50% !important;
@@ -665,7 +665,7 @@ input[type="radio"] {
   transition: transform 180ms ease-in-out !important;
 }
 
-.harbor-slider:focus-visible::-webkit-slider-thumb {
+.havoc-slider:focus-visible::-webkit-slider-thumb {
   box-shadow: 0 2px 0 var(--kw-pink-hot-drop), 0 0 0 4px var(--kw-pink-soft) !important;
 }
 
@@ -700,28 +700,28 @@ input[type="radio"] {
 }
 
 /* Settings: warm the flat peach shell and give the two panes clear structure. */
-.harbor-settings-shell,
-.harbor-settings-shell .hset-heading,
-.harbor-settings-shell .hset-main {
+.havoc-settings-shell,
+.havoc-settings-shell .hset-heading,
+.havoc-settings-shell .hset-main {
   background-color: #fdf6ee !important;
 }
 
-.harbor-settings-shell .hset-tools,
-.harbor-settings-shell .hset-rail {
+.havoc-settings-shell .hset-tools,
+.havoc-settings-shell .hset-rail {
   background-color: #fbe6d3 !important;
 }
 
-.harbor-settings-shell .hset-rail {
+.havoc-settings-shell .hset-rail {
   border-inline-end: 2px solid #e6d2bd !important;
 }
 
-.harbor-settings-shell .hset-tools [class~="group/find"] {
+.havoc-settings-shell .hset-tools [class~="group/find"] {
   background-color: #fffdf9 !important;
   border-radius: 12px !important;
   box-shadow: inset 0 0 0 2px #e6d2bd !important;
 }
 
-.harbor-settings-shell .hset-tools [class~="group/find"]:focus-within {
+.havoc-settings-shell .hset-tools [class~="group/find"]:focus-within {
   box-shadow: inset 0 0 0 2px var(--color-accent) !important;
 }
 
@@ -742,7 +742,7 @@ input[type="radio"] {
   background: var(--color-accent) !important;
 }
 
-.harbor-settings-shell .harbor-settings-label {
+.havoc-settings-shell .havoc-settings-label {
   color: #a06a4a !important;
 }
 
@@ -767,7 +767,7 @@ html:not([data-mpv-embed="1"]):not([data-big-picture="true"]):not([data-player-c
 
 /* Addon logos: many manifests ship white/transparent marks that vanish on the
    light cards; give them a soft pink backing so they always read. */
-.harbor-addon-logo {
+.havoc-addon-logo {
   background: #fbdce6 !important;
   object-fit: contain !important;
   box-shadow: inset 0 0 0 1.5px #e6c3d0, 0 1px 2px rgba(120, 80, 70, 0.18) !important;
@@ -830,12 +830,12 @@ button.group\\/edge:active > span {
     transform: none !important;
   }
   :is(button, a).bg-raised:not([role="switch"]):active:not(:disabled) { transform: none !important; }
-  .harbor-seg-thumb { transition: none !important; }
-  .harbor-search-pill:active { transform: none !important; }
+  .havoc-seg-thumb { transition: none !important; }
+  .havoc-search-pill:active { transform: none !important; }
   button.group\\/edge:active > span { transform: none !important; }
 }
 
-.harbor-poster,
+.havoc-poster,
 .your-card {
   border-radius: 6px !important;
   border: 3px solid #ffffff !important;
@@ -845,7 +845,7 @@ button.group\\/edge:active > span {
   transition: transform 260ms ease-in-out, box-shadow 260ms ease-in-out;
 }
 
-.harbor-shimmer {
+.havoc-shimmer {
   background: #fbe6d3 !important;
 }
 
@@ -856,23 +856,23 @@ button.group\\/edge:active > span {
   100% { transform: translateY(-5px) scale(1, 1); box-shadow: 0 9px 16px rgba(190, 160, 140, 0.42); }
 }
 
-.group:not([data-no-card-ring]):hover .harbor-poster,
-.group:not([data-no-card-ring]):focus-visible .harbor-poster {
+.group:not([data-no-card-ring]):hover .havoc-poster,
+.group:not([data-no-card-ring]):focus-visible .havoc-poster {
   animation: kw-card-rise 420ms ease-in-out forwards;
 }
 
-.harbor-expanding-card-scope .group:hover .harbor-poster,
-.harbor-expanding-card-scope .group:focus-visible .harbor-poster {
+.havoc-expanding-card-scope .group:hover .havoc-poster,
+.havoc-expanding-card-scope .group:focus-visible .havoc-poster {
   animation: none;
 }
 
-[data-focused-card]:is(:focus-visible, [data-tv-focused="true"]) .harbor-poster,
-button.group:focus-visible .harbor-poster {
+[data-focused-card]:is(:focus-visible, [data-tv-focused="true"]) .havoc-poster,
+button.group:focus-visible .havoc-poster {
   border-color: #f0a0b8 !important;
   box-shadow: 0 0 0 3px rgba(240, 160, 184, 0.6), 0 8px 14px rgba(190, 160, 140, 0.42) !important;
 }
 
-button.group:not([data-no-card-ring]):hover .harbor-card-ring::after {
+button.group:not([data-no-card-ring]):hover .havoc-card-ring::after {
   box-shadow: inset 0 0 0 2px rgba(240, 160, 184, 0.9) !important;
 }
 
@@ -880,7 +880,7 @@ button.group:not([data-no-card-ring]):hover .harbor-card-ring::after {
   --service-logo-filter: brightness(0) opacity(0.74);
 }
 
-.harbor-service-tile {
+.havoc-service-tile {
   border-radius: 12px !important;
   border: 2px solid #e8cfb4 !important;
   background-color: #fffaf3 !important;
@@ -889,18 +889,18 @@ button.group:not([data-no-card-ring]):hover .harbor-card-ring::after {
   transition: transform 260ms ease-in-out, box-shadow 260ms ease-in-out;
 }
 
-.harbor-service-tile:hover {
+.havoc-service-tile:hover {
   border-color: #e2a3ba !important;
   background-color: #fffdf9 !important;
   box-shadow: 0 5px 0 rgba(226, 163, 186, 0.42) !important;
 }
 
-.harbor-service-tile:hover {
+.havoc-service-tile:hover {
   animation: kw-card-rise 420ms ease-in-out forwards;
 }
 
 .modal-panel,
-.harbor-vs-panel,
+.havoc-vs-panel,
 .animate-dialog-in,
 .animate-dialog-out,
 .animate-panel-in,
@@ -931,7 +931,7 @@ button.group:not([data-no-card-ring]):hover .harbor-card-ring::after {
 }
 
 [dir="rtl"] .modal-panel,
-[dir="rtl"] .harbor-vs-panel,
+[dir="rtl"] .havoc-vs-panel,
 [dir="rtl"] .animate-dialog-in,
 [dir="rtl"] .animate-dialog-out,
 [dir="rtl"] .animate-panel-in,
@@ -1083,14 +1083,14 @@ h3.truncate.font-medium.tracking-tight:not([class*="text-white"]) {
   :has(> h3.truncate.font-medium.tracking-tight:not([class*="text-white"])) {
     animation: none;
   }
-  .harbor-poster,
-  .harbor-service-tile {
+  .havoc-poster,
+  .havoc-service-tile {
     transition: none;
     transform: none;
   }
-  .group:not([data-no-card-ring]):hover .harbor-poster,
-  .group:not([data-no-card-ring]):focus-visible .harbor-poster,
-  .harbor-service-tile:hover {
+  .group:not([data-no-card-ring]):hover .havoc-poster,
+  .group:not([data-no-card-ring]):focus-visible .havoc-poster,
+  .havoc-service-tile:hover {
     animation: none !important;
   }
   .animate-popover-in {
@@ -1179,31 +1179,31 @@ h3.truncate.font-medium.tracking-tight:not([class*="text-white"]) {
   transform-origin: center center;
 }
 
-.harbor-together-pill.animate-popover-in,
+.havoc-together-pill.animate-popover-in,
 .animate-popover-in.fixed.bottom-6 {
   animation: kw-toast-in var(--kw-dur-dialog) var(--kw-ease) backwards !important;
   transform-origin: center bottom;
 }
 
-.harbor-cascade > * {
+.havoc-cascade > * {
   animation-name: kw-cascade-in !important;
   animation-duration: 260ms !important;
   animation-timing-function: var(--kw-ease) !important;
   animation-fill-mode: backwards !important;
 }
 
-[data-harbor-nav] {
+[data-havoc-nav] {
   transition:
     color var(--kw-dur-hop) var(--kw-ease),
     background-color var(--kw-dur-hop) var(--kw-ease),
     box-shadow var(--kw-dur-hop) var(--kw-ease) !important;
 }
 
-[data-harbor-nav]:hover {
+[data-havoc-nav]:hover {
   animation: kw-nav-hop var(--kw-dur-hop) var(--kw-ease);
 }
 
-button.group .harbor-poster,
+button.group .havoc-poster,
 button.group .your-card {
   transition:
     transform 210ms var(--kw-ease),
@@ -1211,23 +1211,23 @@ button.group .your-card {
   transform-origin: center bottom;
 }
 
-button.group:hover .harbor-poster,
+button.group:hover .havoc-poster,
 button.group:hover .your-card {
   transform: translateY(-5px) scale(1.022, 1.042);
 }
 
-button.group:active .harbor-poster,
+button.group:active .havoc-poster,
 button.group:active .your-card {
   transform: translateY(1px) scale(1.012, 0.978);
 }
 
-.harbor-service-tile {
+.havoc-service-tile {
   transition:
     background-color 180ms var(--kw-ease),
     box-shadow 180ms var(--kw-ease) !important;
 }
 
-.harbor-service-tile:hover {
+.havoc-service-tile:hover {
   animation: kw-tile-hop 360ms var(--kw-ease);
 }
 
@@ -1287,18 +1287,18 @@ select {
   .animate-panel-in,
   .animate-preview-in,
   .animate-dialog-in,
-  .harbor-together-pill.animate-popover-in,
+  .havoc-together-pill.animate-popover-in,
   .animate-popover-in.fixed.bottom-6,
-  .harbor-cascade > *,
-  [data-harbor-nav]:hover,
-  .harbor-service-tile:hover,
+  .havoc-cascade > *,
+  [data-havoc-nav]:hover,
+  .havoc-service-tile:hover,
   button[class*="group/edge"]:hover > span {
     animation: none !important;
   }
 
-  button.group:hover .harbor-poster,
+  button.group:hover .havoc-poster,
   button.group:hover .your-card,
-  button.group:active .harbor-poster,
+  button.group:active .havoc-poster,
   button.group:active .your-card,
   button.bg-accent:not([role="option"]):not([role="menuitem"]):not([role="tab"]):not([aria-pressed]):not([aria-selected]):hover,
   button.bg-accent:not([role="option"]):not([role="menuitem"]):not([role="tab"]):not([aria-pressed]):not([aria-selected]):active,
@@ -1312,17 +1312,17 @@ select {
   .animate-panel-in,
   .animate-preview-in,
   .animate-dialog-in,
-  .harbor-cascade > * {
+  .havoc-cascade > * {
     opacity: 1 !important;
   }
 
-  button.group .harbor-poster,
+  button.group .havoc-poster,
   button.group .your-card,
   button.bg-accent:not([role="option"]):not([role="menuitem"]):not([role="tab"]):not([aria-pressed]):not([aria-selected]),
   button.bg-ink:not([role="option"]):not([role="menuitem"]):not([role="tab"]):not([aria-pressed]):not([aria-selected]),
-  .harbor-service-tile,
+  .havoc-service-tile,
   button[class*="group/edge"] > span,
-  [data-harbor-nav],
+  [data-havoc-nav],
   input,
   textarea,
   select {
@@ -1358,7 +1358,7 @@ select {
 }
 
 .rounded-full.bg-elevated,
-.harbor-profile-dropdown .rounded-full {
+.havoc-profile-dropdown .rounded-full {
   box-shadow: none !important;
 }
 
@@ -1379,7 +1379,7 @@ select {
   height: 100%;
 }
 
-header [data-harbor-nav] {
+header [data-havoc-nav] {
   padding-inline: 10px !important;
 }
 
@@ -1407,7 +1407,7 @@ header [data-harbor-nav] {
 }
 
 .rounded-full.bg-elevated,
-.harbor-profile-dropdown .rounded-full.bg-elevated,
+.havoc-profile-dropdown .rounded-full.bg-elevated,
 [class*="z-[180]"] .rounded-full.bg-elevated {
   background: var(--kw-pink-soft) !important;
   box-shadow: 0 3px 0 rgba(214, 150, 170, 0.45) !important;
@@ -1487,7 +1487,7 @@ header [data-harbor-nav] {
 }
 
 
-.harbor-hero-stage [class*="bg-gradient-to-r"][class*="from-canvas"] {
+.havoc-hero-stage [class*="bg-gradient-to-r"][class*="from-canvas"] {
   background-image: linear-gradient(
     to right,
     rgba(253, 239, 224, 0.96) 0%,
@@ -1497,7 +1497,7 @@ header [data-harbor-nav] {
   ) !important;
 }
 
-.harbor-hero-stage [class*="bg-gradient-to-t"][class*="from-canvas"] {
+.havoc-hero-stage [class*="bg-gradient-to-t"][class*="from-canvas"] {
   background-image: linear-gradient(
     to top,
     rgba(253, 239, 224, 0.9) 0%,
@@ -1506,17 +1506,17 @@ header [data-harbor-nav] {
   ) !important;
 }
 
-[data-ebook-page] .harbor-poster,
-[data-ebook-page] .group:hover .harbor-poster,
-[data-ebook-page] .group:focus-visible .harbor-poster,
-[data-ebook-page] button.group:hover .harbor-poster,
-[data-ebook-page] button.group:active .harbor-poster {
+[data-ebook-page] .havoc-poster,
+[data-ebook-page] .group:hover .havoc-poster,
+[data-ebook-page] .group:focus-visible .havoc-poster,
+[data-ebook-page] button.group:hover .havoc-poster,
+[data-ebook-page] button.group:active .havoc-poster {
   animation: none !important;
   transform: none !important;
   transition: none !important;
 }
 
-.harbor-bleed-stremio.pointer-events-none[aria-hidden] {
+.havoc-bleed-stremio.pointer-events-none[aria-hidden] {
   background-color: #fdefe0 !important;
   background-blend-mode: multiply !important;
   background-repeat: no-repeat !important;
@@ -1527,7 +1527,7 @@ header [data-harbor-nav] {
   filter: none !important;
 }
 
-.harbor-bleed-stremio.pointer-events-none[aria-hidden]::after {
+.havoc-bleed-stremio.pointer-events-none[aria-hidden]::after {
   content: "";
   position: absolute;
   inset: auto 0 0 0;
@@ -1587,24 +1587,24 @@ header [data-harbor-nav] {
   box-shadow: inset 3px 0 0 #f0a0b8 !important;
 }
 
-main:not(.fixed):not([data-live-page]) > :nth-child(1 of :not([class~="fixed"])):has(.harbor-anime-hero) {
+main:not(.fixed):not([data-live-page]) > :nth-child(1 of :not([class~="fixed"])):has(.havoc-anime-hero) {
   overflow: visible !important;
 }
 
-.harbor-anime-hero .absolute.inset-0.z-0.overflow-hidden {
+.havoc-anime-hero .absolute.inset-0.z-0.overflow-hidden {
   right: 0 !important;
 }
 
-.harbor-anime-hero [class*="end-[-3rem]"] {
+.havoc-anime-hero [class*="end-[-3rem]"] {
   inset-inline-end: -48px !important;
 }
 
-.harbor-anime-hero h1,
-.harbor-anime-hero .font-display {
+.havoc-anime-hero h1,
+.havoc-anime-hero .font-display {
   text-shadow: 0 1px 0 #fdefe0, 0 0 18px #fdefe0 !important;
 }
 
-.harbor-anime-hero p {
+.havoc-anime-hero p {
   color: #6b4f43 !important;
   text-shadow: 0 1px 0 #fdefe0, 0 0 12px #fdefe0, 0 0 22px #fdefe0 !important;
 }
@@ -1619,35 +1619,35 @@ main:not(.fixed):not([data-live-page]) .flex.flex-col.gap-12 > .relative:has(.cu
   display: none !important;
 }
 
-.harbor-picker-backdrop {
+.havoc-picker-backdrop {
   display: none !important;
 }
 
-main:not(.fixed):not([data-live-page]):has(> :nth-child(1 of :not([class~="fixed"])) > .harbor-bleed-stremio:not([class~="absolute"])) {
+main:not(.fixed):not([data-live-page]):has(> :nth-child(1 of :not([class~="fixed"])) > .havoc-bleed-stremio:not([class~="absolute"])) {
   padding-top: 0 !important;
 }
 
-main:not(.fixed):not([data-live-page]) .harbor-bleed-stremio[class~="absolute"],
-main:not(.fixed):not([data-live-page]) .harbor-hero-bleed[class~="absolute"] {
+main:not(.fixed):not([data-live-page]) .havoc-bleed-stremio[class~="absolute"],
+main:not(.fixed):not([data-live-page]) .havoc-hero-bleed[class~="absolute"] {
   overflow: visible !important;
   left: 0 !important;
   right: 0 !important;
   border-radius: 0 !important;
 }
 
-main:not(.fixed):not([data-live-page]) .harbor-bleed-stremio[class~="absolute"] > img,
-main:not(.fixed):not([data-live-page]) .harbor-hero-bleed[class~="absolute"] > img {
+main:not(.fixed):not([data-live-page]) .havoc-bleed-stremio[class~="absolute"] > img,
+main:not(.fixed):not([data-live-page]) .havoc-hero-bleed[class~="absolute"] > img {
   margin-top: -70px !important;
   height: calc(100% + 70px) !important;
 }
 
-main:not(.fixed):not([data-live-page]) .harbor-bleed-stremio[class~="absolute"] > [class~="absolute"],
-main:not(.fixed):not([data-live-page]) .harbor-hero-bleed[class~="absolute"] > [class~="absolute"] {
+main:not(.fixed):not([data-live-page]) .havoc-bleed-stremio[class~="absolute"] > [class~="absolute"],
+main:not(.fixed):not([data-live-page]) .havoc-hero-bleed[class~="absolute"] > [class~="absolute"] {
   top: -70px !important;
 }
 
-main:not(.fixed):not([data-live-page]) > .harbor-bleed-stremio[class~="absolute"],
-main:not(.fixed):not([data-live-page]) > .harbor-hero-bleed[class~="absolute"] {
+main:not(.fixed):not([data-live-page]) > .havoc-bleed-stremio[class~="absolute"],
+main:not(.fixed):not([data-live-page]) > .havoc-hero-bleed[class~="absolute"] {
   margin-top: 0 !important;
   top: 0 !important;
   padding-inline: 0 !important;
@@ -1655,31 +1655,31 @@ main:not(.fixed):not([data-live-page]) > .harbor-hero-bleed[class~="absolute"] {
   right: 36px !important;
 }
 
-main:not(.fixed):not([data-live-page]) > .harbor-bleed-stremio[class~="absolute"] > img,
-main:not(.fixed):not([data-live-page]) > .harbor-hero-bleed[class~="absolute"] > img {
+main:not(.fixed):not([data-live-page]) > .havoc-bleed-stremio[class~="absolute"] > img,
+main:not(.fixed):not([data-live-page]) > .havoc-hero-bleed[class~="absolute"] > img {
   margin-top: 0 !important;
   height: 100% !important;
 }
 
-main:not(.fixed):not([data-live-page]) > .harbor-bleed-stremio[class~="absolute"] > [class~="absolute"],
-main:not(.fixed):not([data-live-page]) > .harbor-hero-bleed[class~="absolute"] > [class~="absolute"] {
+main:not(.fixed):not([data-live-page]) > .havoc-bleed-stremio[class~="absolute"] > [class~="absolute"],
+main:not(.fixed):not([data-live-page]) > .havoc-hero-bleed[class~="absolute"] > [class~="absolute"] {
   top: 0 !important;
 }
 
-main:not(.fixed):not([data-live-page]) > :nth-child(1 of :not([class~="fixed"])) > .harbor-bleed-stremio:not([class~="absolute"]),
-main:not(.fixed):not([data-live-page]) > :nth-child(1 of :not([class~="fixed"])) > .harbor-hero-bleed:not([class~="absolute"]) {
+main:not(.fixed):not([data-live-page]) > :nth-child(1 of :not([class~="fixed"])) > .havoc-bleed-stremio:not([class~="absolute"]),
+main:not(.fixed):not([data-live-page]) > :nth-child(1 of :not([class~="fixed"])) > .havoc-hero-bleed:not([class~="absolute"]) {
   width: auto !important;
   margin-inline: -48px !important;
   padding-inline: 0 !important;
   border-radius: 0 !important;
 }
 
-main:not(.fixed):not([data-live-page]) > :nth-child(1 of :not([class~="fixed"])):has(> .harbor-people-hero) {
+main:not(.fixed):not([data-live-page]) > :nth-child(1 of :not([class~="fixed"])):has(> .havoc-people-hero) {
   padding-top: 0 !important;
   overflow: visible !important;
 }
 
-main:not(.fixed):not([data-live-page]) > :nth-child(1 of :not([class~="fixed"])) > .harbor-people-hero {
+main:not(.fixed):not([data-live-page]) > :nth-child(1 of :not([class~="fixed"])) > .havoc-people-hero {
   width: auto !important;
   margin-top: -70px !important;
   margin-inline: -20px !important;
@@ -1697,42 +1697,42 @@ main:not(.fixed):not([data-live-page]) .flex.flex-col.gap-12 > :nth-child(1 of :
 }
 
 main:not(.fixed):not([data-live-page]) .flex.flex-col.gap-12 > :nth-child(1 of :not([class~="absolute"])) [class*="cursor-grab"],
-main:not(.fixed):not([data-live-page]) .flex.flex-col.gap-12 > :nth-child(1 of :not([class~="absolute"])) [class*="cursor-grab"] .harbor-hero-stage {
+main:not(.fixed):not([data-live-page]) .flex.flex-col.gap-12 > :nth-child(1 of :not([class~="absolute"])) [class*="cursor-grab"] .havoc-hero-stage {
   border-radius: 0 !important;
 }
 
-main:not(.fixed):not([data-live-page]) [class*="cursor-grab"] .harbor-hero-stage > img {
+main:not(.fixed):not([data-live-page]) [class*="cursor-grab"] .havoc-hero-stage > img {
   inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
   border-radius: 0 !important;
 }
 
-main:not(.fixed):not([data-live-page]) [class*="cursor-grab"] .harbor-hero-content {
+main:not(.fixed):not([data-live-page]) [class*="cursor-grab"] .havoc-hero-content {
   padding-inline: calc(3.5rem + 48px) !important;
 }
 
-main:not(.fixed):not([data-live-page]) .flex.flex-col.gap-12 > :nth-child(1 of :not([class~="absolute"])) [class*="cursor-grab"] .harbor-hero-content {
+main:not(.fixed):not([data-live-page]) .flex.flex-col.gap-12 > :nth-child(1 of :not([class~="absolute"])) [class*="cursor-grab"] .havoc-hero-content {
   padding-top: calc(3.5rem + 70px) !important;
 }
 
-.harbor-awards-corner span {
+.havoc-awards-corner span {
   color: #4a3228 !important;
   text-shadow: 0 1px 0 rgba(253, 239, 224, 0.9), 0 0 12px rgba(253, 239, 224, 0.85) !important;
 }
 
-.harbor-awards-corner > span:last-child,
-.harbor-awards-corner svg {
+.havoc-awards-corner > span:last-child,
+.havoc-awards-corner svg {
   color: #5c4034 !important;
 }
 
-main:not(.fixed):not([data-live-page]) .harbor-hero-stage,
-main:not(.fixed):not([data-live-page]) .harbor-hero-stage * {
+main:not(.fixed):not([data-live-page]) .havoc-hero-stage,
+main:not(.fixed):not([data-live-page]) .havoc-hero-stage * {
   filter: none !important;
 }
 
 main:not(.fixed):not([data-live-page]) .flex.flex-col.gap-12 .cursor-grab.rounded-2xl,
-main:not(.fixed):not([data-live-page]) .flex.flex-col.gap-12 .cursor-grab.rounded-2xl .harbor-hero-stage {
+main:not(.fixed):not([data-live-page]) .flex.flex-col.gap-12 .cursor-grab.rounded-2xl .havoc-hero-stage {
   box-shadow: none !important;
 }
 
@@ -1742,23 +1742,23 @@ main:not(.fixed):not([data-live-page]) > :nth-child(1 of :not([class~="fixed"]))
 }
 
 
-.harbor-queue-head h1 {
+.havoc-queue-head h1 {
   letter-spacing: 0.02em !important;
 }
 
-.harbor-queue-head span {
+.havoc-queue-head span {
   color: #c0a091 !important;
   letter-spacing: 0.24em !important;
 }
 
-.harbor-feed-hero {
+.havoc-feed-hero {
   background: #ffffff !important;
   border: 1px solid rgba(240, 144, 174, 0.34) !important;
   border-radius: 22px !important;
   box-shadow: 0 16px 38px -20px rgba(184, 142, 132, 0.55) !important;
 }
 
-.harbor-feed-scrim-b {
+.havoc-feed-scrim-b {
   background: linear-gradient(
     to top,
     #ffffff 0%,
@@ -1770,7 +1770,7 @@ main:not(.fixed):not([data-live-page]) > :nth-child(1 of :not([class~="fixed"]))
   ) !important;
 }
 
-.harbor-feed-scrim-s {
+.havoc-feed-scrim-s {
   width: 66% !important;
   background-image: linear-gradient(
     to right,
@@ -1781,12 +1781,12 @@ main:not(.fixed):not([data-live-page]) > :nth-child(1 of :not([class~="fixed"]))
   ) !important;
 }
 
-.harbor-feed-pos {
+.havoc-feed-pos {
   color: #b59486 !important;
   letter-spacing: 0.26em !important;
 }
 
-.harbor-feed-info {
+.havoc-feed-info {
   color: #8a6a5b !important;
   background: #ffffff !important;
   border: 1px solid rgba(240, 144, 174, 0.36) !important;
@@ -1794,15 +1794,15 @@ main:not(.fixed):not([data-live-page]) > :nth-child(1 of :not([class~="fixed"]))
   box-shadow: 0 4px 12px -6px rgba(184, 142, 132, 0.7) !important;
 }
 
-.harbor-feed-info > span[aria-hidden] {
+.havoc-feed-info > span[aria-hidden] {
   filter: none !important;
 }
 
-.harbor-feed-info > span[aria-hidden]:first-child {
+.havoc-feed-info > span[aria-hidden]:first-child {
   background: rgba(240, 144, 174, 0.16) !important;
 }
 
-.harbor-feed-tag {
+.havoc-feed-tag {
   background: #f090ae !important;
   color: #ffffff !important;
   letter-spacing: 0.2em !important;
@@ -1811,7 +1811,7 @@ main:not(.fixed):not([data-live-page]) > :nth-child(1 of :not([class~="fixed"]))
   box-shadow: 0 4px 12px -7px rgba(224, 143, 163, 0.9) !important;
 }
 
-.harbor-feed-tag-alt {
+.havoc-feed-tag-alt {
   background: #fdeef3 !important;
   border-color: rgba(240, 144, 174, 0.5) !important;
   color: #8a6a5b !important;
@@ -1819,23 +1819,23 @@ main:not(.fixed):not([data-live-page]) > :nth-child(1 of :not([class~="fixed"]))
   padding: 5px 14px !important;
 }
 
-.harbor-feed-title {
+.havoc-feed-title {
   color: #6b5852 !important;
   filter: none !important;
   text-shadow: none !important;
   letter-spacing: 0.01em !important;
 }
 
-.harbor-feed-meta,
-.harbor-feed-meta span {
+.havoc-feed-meta,
+.havoc-feed-meta span {
   color: #9c7f72 !important;
 }
 
-.harbor-feed-desc {
+.havoc-feed-desc {
   color: #8a6a5b !important;
 }
 
-.harbor-feed-cta {
+.havoc-feed-cta {
   background: #f090ae !important;
   color: #ffffff !important;
   font-weight: 700 !important;
@@ -1845,12 +1845,12 @@ main:not(.fixed):not([data-live-page]) > :nth-child(1 of :not([class~="fixed"]))
   box-shadow: 0 10px 22px -12px rgba(224, 143, 163, 0.95) !important;
 }
 
-.harbor-feed-cta:hover {
+.havoc-feed-cta:hover {
   background: #e8809f !important;
   box-shadow: 0 14px 26px -12px rgba(224, 143, 163, 0.95) !important;
 }
 
-.harbor-feed-chip {
+.havoc-feed-chip {
   background: #ffffff !important;
   border-color: rgba(240, 144, 174, 0.42) !important;
   color: #7d5c4e !important;
@@ -1858,19 +1858,19 @@ main:not(.fixed):not([data-live-page]) > :nth-child(1 of :not([class~="fixed"]))
   border-radius: 999px !important;
 }
 
-.harbor-feed-chip:hover {
+.havoc-feed-chip:hover {
   background: #fdeef3 !important;
   border-color: rgba(240, 144, 174, 0.75) !important;
   color: #6b5852 !important;
 }
 
-.harbor-feed-chip[class~="text-accent"] {
+.havoc-feed-chip[class~="text-accent"] {
   background: #f090ae !important;
   border-color: #f090ae !important;
   color: #ffffff !important;
 }
 
-.harbor-queue-arrow {
+.havoc-queue-arrow {
   height: 54px !important;
   width: 54px !important;
   color: #7d5c4e !important;
@@ -1881,44 +1881,44 @@ main:not(.fixed):not([data-live-page]) > :nth-child(1 of :not([class~="fixed"]))
   box-shadow: 0 8px 20px -10px rgba(184, 142, 132, 0.85) !important;
 }
 
-.harbor-queue-arrow:hover {
+.havoc-queue-arrow:hover {
   background: #fdeef3 !important;
   color: #6b5852 !important;
 }
 
-.harbor-queue-arrow svg {
+.havoc-queue-arrow svg {
   height: 26px !important;
   width: 26px !important;
 }
 
-.harbor-queue-striplabel {
+.havoc-queue-striplabel {
   color: #b59486 !important;
   letter-spacing: 0.28em !important;
 }
 
-.harbor-queue-tile {
+.havoc-queue-tile {
   border-radius: 14px !important;
   box-shadow: 0 8px 20px -14px rgba(184, 142, 132, 0.8) !important;
 }
 
-.harbor-queue-tile > * {
+.havoc-queue-tile > * {
   border-radius: 14px !important;
 }
 
 
 
-.harbor-spot-card {
+.havoc-spot-card {
   border: 1px solid rgba(240, 144, 174, 0.36) !important;
   border-radius: 18px !important;
   box-shadow: 0 12px 28px -18px rgba(184, 142, 132, 0.7) !important;
 }
 
-.harbor-spot-card:hover {
+.havoc-spot-card:hover {
   border-color: rgba(240, 144, 174, 0.66) !important;
   box-shadow: 0 18px 34px -18px rgba(184, 142, 132, 0.85) !important;
 }
 
-.harbor-spot-scrim {
+.havoc-spot-scrim {
   background: linear-gradient(
     to top,
     #fdefe0 0%,
@@ -1929,19 +1929,19 @@ main:not(.fixed):not([data-live-page]) > :nth-child(1 of :not([class~="fixed"]))
   ) !important;
 }
 
-.harbor-spot-sub {
+.havoc-spot-sub {
   color: #cf6386 !important;
   letter-spacing: 0.24em !important;
 }
 
-.harbor-spot-name {
+.havoc-spot-name {
   color: #6b5852 !important;
   filter: none !important;
   text-shadow: 0 1px 8px #fdefe0, 0 0 4px #fdefe0 !important;
 }
 
 
-.harbor-connecting {
+.havoc-connecting {
   background-color: var(--kw-gingham-pink) !important;
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.35) 50%, transparent 50%),
@@ -1949,12 +1949,12 @@ main:not(.fixed):not([data-live-page]) > :nth-child(1 of :not([class~="fixed"]))
   background-size: 60px 60px !important;
 }
 
-.harbor-connecting-art,
-.harbor-connecting-veil {
+.havoc-connecting-art,
+.havoc-connecting-veil {
   display: none !important;
 }
 
-.harbor-connecting-body {
+.havoc-connecting-body {
   position: absolute !important;
   top: 50% !important;
   left: 50% !important;
@@ -1969,38 +1969,38 @@ main:not(.fixed):not([data-live-page]) > :nth-child(1 of :not([class~="fixed"]))
   box-shadow: 0 26px 54px -26px rgba(150, 108, 96, 0.55) !important;
 }
 
-.harbor-connecting-body img {
+.havoc-connecting-body img {
   background: none !important;
   padding: 0 !important;
   max-height: 116px !important;
   filter: drop-shadow(0 1px 1px rgba(107, 88, 82, 0.75)) drop-shadow(0 0 7px rgba(107, 88, 82, 0.45)) !important;
 }
 
-.harbor-connecting-body .font-display {
+.havoc-connecting-body .font-display {
   color: #6b5852 !important;
   filter: none !important;
   text-shadow: none !important;
   font-size: 40px !important;
 }
 
-.harbor-connecting-body p {
+.havoc-connecting-body p {
   color: #8a6a5b !important;
 }
 
-.harbor-connecting-body p[class*="amber"] {
+.havoc-connecting-body p[class*="amber"] {
   color: #b26a2e !important;
 }
 
-.harbor-connecting-body [class*="bg-white/"] {
+.havoc-connecting-body [class*="bg-white/"] {
   background-color: rgba(199, 150, 130, 0.55) !important;
 }
 
-.harbor-connecting-body .harbor-loader-cap {
+.havoc-connecting-body .havoc-loader-cap {
   color: #8a6a5b !important;
   letter-spacing: 0.28em !important;
 }
 
-.harbor-connecting-btn {
+.havoc-connecting-btn {
   background: #f090ae !important;
   color: #ffffff !important;
   font-weight: 700 !important;
@@ -2008,11 +2008,11 @@ main:not(.fixed):not([data-live-page]) > :nth-child(1 of :not([class~="fixed"]))
   box-shadow: 0 10px 22px -12px rgba(224, 143, 163, 0.95) !important;
 }
 
-.harbor-connecting-btn:hover {
+.havoc-connecting-btn:hover {
   background: #e8809f !important;
 }
 
-.harbor-connecting-btn2 {
+.havoc-connecting-btn2 {
   background: #fdf6ec !important;
   color: #7d5c4e !important;
   font-weight: 700 !important;
@@ -2020,13 +2020,13 @@ main:not(.fixed):not([data-live-page]) > :nth-child(1 of :not([class~="fixed"]))
   box-shadow: inset 0 0 0 2px #e3c9ae !important;
 }
 
-.harbor-connecting-btn2:hover {
+.havoc-connecting-btn2:hover {
   background: #fdeef3 !important;
   color: #6b5852 !important;
 }
 
 
-.harbor-service-glow {
+.havoc-service-glow {
   display: none;
 }
 `;

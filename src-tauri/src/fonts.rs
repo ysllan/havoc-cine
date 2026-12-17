@@ -74,7 +74,7 @@ fn seed_from_bundle(app: &tauri::AppHandle, dest: &Path) {
             continue;
         }
         if let Err(e) = std::fs::copy(&from, &to) {
-            eprintln!("[harbor::fonts] could not seed {:?}: {e}", name);
+            eprintln!("[havoc::fonts] could not seed {:?}: {e}", name);
         }
     }
 }
@@ -109,7 +109,7 @@ fn safe_ext(ext: &str) -> Option<&str> {
 }
 
 fn custom_font_file(dir: &Path, id: &str, ext: &str) -> PathBuf {
-    dir.join(format!("harbor-custom-{id}.{ext}"))
+    dir.join(format!("havoc-custom-{id}.{ext}"))
 }
 
 fn install_custom_font(
@@ -166,7 +166,7 @@ fn list_custom_fonts(user_dir: Option<&Path>) -> Vec<String> {
             }
             p.file_stem()
                 .and_then(|s| s.to_str())
-                .and_then(|s| s.strip_prefix("harbor-custom-"))
+                .and_then(|s| s.strip_prefix("havoc-custom-"))
                 .map(|s| s.to_string())
         })
         .collect()
@@ -185,7 +185,7 @@ mod tests {
     const FONT: &str = "AAEAAA==";
 
     fn empty_dir() -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("harbor-fonts-test-{}", uuid::Uuid::new_v4()));
+        let dir = std::env::temp_dir().join(format!("havoc-fonts-test-{}", uuid::Uuid::new_v4()));
         std::fs::create_dir_all(&dir).unwrap();
         dir
     }
@@ -234,7 +234,7 @@ mod tests {
     fn bundled_fonts_are_not_listed_as_uploads() {
         let user = empty_dir();
         std::fs::write(user.join("Inter-Variable.ttf"), b"font").unwrap();
-        std::fs::write(user.join("harbor-custom-abc.txt"), b"note").unwrap();
+        std::fs::write(user.join("havoc-custom-abc.txt"), b"note").unwrap();
         assert!(list_custom_fonts(Some(&user)).is_empty());
         assert!(list_custom_fonts(None).is_empty());
         std::fs::remove_dir_all(user).unwrap();

@@ -46,7 +46,7 @@ export function SpeedIndicator({
           boxShadow:
             "inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -1px 0 rgba(80,150,225,0.07), 0 22px 58px -22px rgba(0,0,0,0.90)",
         }}
-        className={`harbor-together-surface relative w-full rounded-xl border border-white/[0.15] transition-opacity duration-200 ease-out ${
+        className={`havoc-together-surface relative w-full rounded-xl border border-white/[0.15] transition-opacity duration-200 ease-out ${
           state.visible ? "opacity-100" : "opacity-0"
         }`}
         contentClassName="flex w-full items-center gap-3.5 py-3 ps-3 pe-4 text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.68)]"

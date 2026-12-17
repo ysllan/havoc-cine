@@ -24,15 +24,15 @@ const prefersReducedMotion = () =>
 const SHEET_EXIT_MS = 300;
 
 export const SHEET_EXIT_CSS = `
-.harbor-sheet-scrim-out { animation: harbor-sheet-scrim-out ${SHEET_EXIT_MS}ms var(--ease-out) both; pointer-events: none; }
-.harbor-sheet-panel-out { animation: harbor-sheet-panel-out ${SHEET_EXIT_MS}ms var(--ease-out) both; pointer-events: none; }
-@keyframes harbor-sheet-scrim-out { from { opacity: 1; } to { opacity: 0; } }
-@keyframes harbor-sheet-panel-out {
+.havoc-sheet-scrim-out { animation: havoc-sheet-scrim-out ${SHEET_EXIT_MS}ms var(--ease-out) both; pointer-events: none; }
+.havoc-sheet-panel-out { animation: havoc-sheet-panel-out ${SHEET_EXIT_MS}ms var(--ease-out) both; pointer-events: none; }
+@keyframes havoc-sheet-scrim-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes havoc-sheet-panel-out {
   from { opacity: 1; transform: translateY(0); }
   to { opacity: 0; transform: translateY(100%); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .harbor-sheet-scrim-out, .harbor-sheet-panel-out { animation: none; }
+  .havoc-sheet-scrim-out, .havoc-sheet-panel-out { animation: none; }
 }
 `;
 
@@ -125,7 +125,7 @@ export function KeyboardOverlay({ open, onClose }: { open: boolean; onClose: () 
 
   return (
     <div
-      className={`fixed inset-0 z-[80] flex flex-col bg-canvas ${leaving ? "harbor-sheet-scrim-out" : "animate-fade-in"}`}
+      className={`fixed inset-0 z-[80] flex flex-col bg-canvas ${leaving ? "havoc-sheet-scrim-out" : "animate-fade-in"}`}
       style={{ paddingTop: "calc(env(safe-area-inset-top, 0px) + 12px)" }}
     >
       <style>{SHEET_EXIT_CSS}</style>
@@ -172,12 +172,12 @@ export function SpeedSleepSheet({ open, onClose }: { open: boolean; onClose: () 
   if (!render) return null;
   return (
     <div
-      className={`fixed inset-0 z-[70] flex flex-col justify-end bg-black/60 backdrop-blur-sm ${leaving ? "harbor-sheet-scrim-out" : "animate-fade-in"}`}
+      className={`fixed inset-0 z-[70] flex flex-col justify-end bg-black/60 backdrop-blur-sm ${leaving ? "havoc-sheet-scrim-out" : "animate-fade-in"}`}
       onClick={onClose}
     >
       <style>{SHEET_EXIT_CSS}</style>
       <div
-        className={`flex flex-col gap-6 rounded-t-2xl border-t border-edge-soft/60 bg-elevated px-5 pt-4 ${leaving ? "harbor-sheet-panel-out" : "animate-in slide-in-from-bottom-4 duration-300"}`}
+        className={`flex flex-col gap-6 rounded-t-2xl border-t border-edge-soft/60 bg-elevated px-5 pt-4 ${leaving ? "havoc-sheet-panel-out" : "animate-in slide-in-from-bottom-4 duration-300"}`}
         style={{ paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 24px)" }}
         onClick={(e) => e.stopPropagation()}
       >

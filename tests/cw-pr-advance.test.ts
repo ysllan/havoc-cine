@@ -569,17 +569,17 @@ for (const mode of [
   "explicit unwatch under an alias",
 ] as const) {
   test(`Continue Watching reconciles Nuvio unwatched state: ${mode}`, async () => {
-    const stateKey = "harbor.nuvio.state.v1";
+    const stateKey = "havoc.nuvio.state.v1";
     const scope = "nuvio.v2.fixture.slot.1";
     const id = "tt8714904";
     const at = iso(-3600_000);
     const source = { ...anchor(10, id), _ctime: at, _mtime: at, upNext: true };
     source.state.lastWatched = at;
     const storage = new Map([
-      ["harbor.account-provider", "nuvio"],
+      ["havoc.account-provider", "nuvio"],
       [stateKey, JSON.stringify({ activeProfileIndex: 1, session: { user: { id: "fixture" } } })],
       [
-        `harbor.manualunwatched.v1.${scope}`,
+        `havoc.manualunwatched.v1.${scope}`,
         JSON.stringify([`${id}|1|10`, `series:${id}|1|10`, `${id}|2|1`]),
       ],
     ]);
@@ -678,9 +678,9 @@ test("a finished Nuvio card at the finale is hidden instead of sticking on the l
 
 test("Home and the Nuvio next-up verifier read the same cached episode list", async () => {
   const storage = new Map([
-    ["harbor.account-provider", "nuvio"],
+    ["havoc.account-provider", "nuvio"],
     [
-      "harbor.nuvio.state.v1",
+      "havoc.nuvio.state.v1",
       JSON.stringify({ activeProfileIndex: 2, session: { user: { id: "acct-1" } } }),
     ],
   ]);

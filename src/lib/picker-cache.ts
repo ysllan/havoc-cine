@@ -23,7 +23,7 @@ try {
   const stale: string[] = [];
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
-    if (k && k.startsWith("harbor.picker-cache.")) stale.push(k);
+    if (k && k.startsWith("havoc.picker-cache.")) stale.push(k);
   }
   for (const k of stale) localStorage.removeItem(k);
 } catch {}

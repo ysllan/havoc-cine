@@ -7,7 +7,7 @@ work="$(realpath -m "${1:?Usage: linux-hdr-runtime.sh BUILD_DIR}")"
 prefix="$work/prefix"
 stage="$work/runtime"
 mkdir -p "$work" "$prefix" "$stage"
-jobs="${HARBOR_BUILD_JOBS:-$(nproc)}"
+jobs="${HAVOC_BUILD_JOBS:-$(nproc)}"
 mpv_rev=d32c910be63d1dd325c7b3efeaa09c3c4c8d51ce
 placebo_rev=275f7dea27924cdd34ab2e6c20e448b6bc4fab65
 ffmpeg_rev=1041abdc962f4cc4f394aa8de9dc5236c0c3b9e7
@@ -108,14 +108,14 @@ for stem in "${stems[@]}"; do
   done
   [[ "$found" == true ]] || { echo "Missing library: $stem" >&2; exit 1; }
 done
-install -m755 "$root/tools/linux-hdr-probe/libharbor-linux-hdr.so" "$stage/libharbor-linux-hdr.so"
-patchelf --force-rpath --set-rpath '$ORIGIN' "$stage/libharbor-linux-hdr.so"
+install -m755 "$root/tools/linux-hdr-probe/libhavoc-linux-hdr.so" "$stage/libhavoc-linux-hdr.so"
+patchelf --force-rpath --set-rpath '$ORIGIN' "$stage/libhavoc-linux-hdr.so"
 # Use distinct SONAMEs for FFmpeg/libplacebo so GStreamer, WebKit and other
 # system components do not accidentally pick up our private codec libraries.
 # mpv and GTK must still share the same Wayland ABI, so do not rename Wayland.
 for file in "$stage"/libav*.so.* "$stage"/libsw*.so.* "$stage"/libplacebo.so.*; do
   old="$(basename "$file")"
-  new="libharbor-${old#lib}"
+  new="libhavoc-${old#lib}"
   patchelf --set-soname "$new" "$file"
   for consumer in "$stage"/*.so*; do
     if patchelf --print-needed "$consumer" | grep -Fxq "$old"; then
@@ -154,7 +154,7 @@ cc -o "$work/check-api" "$root/tools/linux-hdr-probe/check_api.c" \
   $(pkg-config --cflags --libs mpv) -ldl
 install -m755 "$work/check-api" "$stage/check-api"
 patchelf --force-rpath --set-rpath '$ORIGIN' "$stage/check-api"
-env -u LD_LIBRARY_PATH "$stage/check-api" "$stage/libharbor-linux-hdr.so"
+env -u LD_LIBRARY_PATH "$stage/check-api" "$stage/libhavoc-linux-hdr.so"
 for so in "$stage"/*.so*; do
   output="$(env LD_LIBRARY_PATH="$stage" ldd "$so")"
   if grep -q 'not found' <<< "$output"; then echo "$output" >&2; exit 1; fi

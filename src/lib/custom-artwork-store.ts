@@ -8,7 +8,7 @@ import {
 type Choices = Record<ArtworkRole, ArtworkChoice | null>;
 let raw: string | null | undefined;
 let snapshot: Choices = { loading: null, launch: null };
-const changed = "harbor:custom-artwork";
+const changed = "havoc:custom-artwork";
 const blobs = new Map<string, Promise<Blob>>();
 
 export function readArtworkChoices(): Choices {
@@ -45,7 +45,7 @@ async function operation<T>(
   work: (store: IDBObjectStore) => IDBRequest<T>,
 ): Promise<T> {
   const db = await new Promise<IDBDatabase>((resolve, reject) => {
-    const request = indexedDB.open("harbor-custom-artwork", 1);
+    const request = indexedDB.open("havoc-custom-artwork", 1);
     let failed = false;
     const fail = () => {
       failed = true;

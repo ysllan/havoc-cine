@@ -3,19 +3,19 @@ import { useT } from "@/lib/i18n";
 import type { RemoteMangaState } from "@/lib/remote/protocol";
 
 const MANGA_NOWBAR_CSS = `
-.harbor-manga-nowbar-in { animation: harbor-manga-nowbar-in 420ms var(--ease-out) both; }
-.harbor-manga-nowbar-slide { transition: transform 320ms var(--ease-out); }
-.harbor-manga-nowbar-slide[data-hidden="true"] { transform: translateY(calc(100% + env(safe-area-inset-bottom, 0px) + 74px + 24px)); }
-@keyframes harbor-manga-nowbar-in {
+.havoc-manga-nowbar-in { animation: havoc-manga-nowbar-in 420ms var(--ease-out) both; }
+.havoc-manga-nowbar-slide { transition: transform 320ms var(--ease-out); }
+.havoc-manga-nowbar-slide[data-hidden="true"] { transform: translateY(calc(100% + env(safe-area-inset-bottom, 0px) + 74px + 24px)); }
+@keyframes havoc-manga-nowbar-in {
   0% { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.985); }
   55% { opacity: 1; }
   78% { transform: translate3d(0, -2px, 0) scale(1); }
   100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .harbor-manga-nowbar-in { animation: none; }
-  .harbor-manga-nowbar-slide { transition: none; }
-  .harbor-manga-nowbar-slide[data-hidden="true"] { transform: none; visibility: hidden; }
+  .havoc-manga-nowbar-in { animation: none; }
+  .havoc-manga-nowbar-slide { transition: none; }
+  .havoc-manga-nowbar-slide[data-hidden="true"] { transform: none; visibility: hidden; }
 }
 `;
 
@@ -31,12 +31,12 @@ export function MangaNowBar({
   const t = useT();
   return (
     <div
-      className="harbor-manga-nowbar-slide pointer-events-none fixed inset-x-0 z-30 flex justify-center px-3"
+      className="havoc-manga-nowbar-slide pointer-events-none fixed inset-x-0 z-30 flex justify-center px-3"
       data-hidden={hidden ? "true" : undefined}
       style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 74px)" }}
     >
       <style>{MANGA_NOWBAR_CSS}</style>
-      <div className="harbor-manga-nowbar-in w-[min(440px,100%)]">
+      <div className="havoc-manga-nowbar-in w-[min(440px,100%)]">
         <button
           type="button"
           onClick={onExpand}

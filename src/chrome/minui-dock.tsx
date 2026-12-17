@@ -95,11 +95,11 @@ export function MinUIDock() {
         className={`pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex items-end justify-center transition-opacity duration-300 ${chromeHidden ? "opacity-0" : "opacity-100"}`}
         style={{
           paddingBottom:
-            "calc(1.5rem + var(--harbor-music-dock, 0px) + var(--harbor-viewport-bottom, 0px))",
+            "calc(1.5rem + var(--havoc-music-dock, 0px) + var(--havoc-viewport-bottom, 0px))",
         }}
       >
         <div
-          className="harbor-minui-shell pointer-events-auto rounded-2xl border border-edge p-1.5 shadow-[0_30px_60px_-22px_rgba(15,15,18,0.32),0_4px_18px_-6px_rgba(15,15,18,0.16)] backdrop-blur-xl"
+          className="havoc-minui-shell pointer-events-auto rounded-2xl border border-edge p-1.5 shadow-[0_30px_60px_-22px_rgba(15,15,18,0.32),0_4px_18px_-6px_rgba(15,15,18,0.16)] backdrop-blur-xl"
           style={{
             background:
               "linear-gradient(180deg, color-mix(in srgb, var(--color-surface) 88%, transparent), color-mix(in srgb, var(--color-surface) 72%, transparent))",
@@ -174,7 +174,7 @@ function MinUIDockItem({
   return (
     <span
       className={`relative ${drag.over ? "ring-2 ring-accent rounded-2xl" : ""}`}
-      data-harbor-nav={item.id}
+      data-havoc-nav={item.id}
       data-tauri-drag-region={editing ? "false" : undefined}
       onContextMenu={(e) =>
         openContextMenu(e, {

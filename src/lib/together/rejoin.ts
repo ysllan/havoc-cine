@@ -18,7 +18,7 @@ export type SavedRoom = {
   } | null;
 };
 
-const KEY = "harbor.together.lastRoom";
+const KEY = "havoc.together.lastRoom";
 /** A restart later than this starts fresh instead of offering to rejoin. */
 export const REJOIN_WINDOW_MS = 15 * 60_000;
 

@@ -67,7 +67,7 @@ export default {
   "games.achievementManager.consentRules":
     "HAVOC CINE nutzt Steams Schnittstelle für Errungenschaften ohne Eingriffe in Spiele. Die Regeln und Belohnungsvoraussetzungen des jeweiligen Spiels gelten weiterhin.",
   "games.achievementManager.consentSam": "Inspiriert vom Errungenschaftsablauf in SAM",
-  "games.achievementManager.consentOnce": "Einmaliger Hinweis für dieses Harbor-Profil.",
+  "games.achievementManager.consentOnce": "Einmaliger Hinweis für dieses Havoc Cine-Profil.",
   "games.achievementManager.consentAccept": "Verstanden",
   "games.achievementManager.desktopOnly":
     "Nutze HAVOC CINE unter Windows mit laufendem Steam, um Errungenschaften zu ändern.",

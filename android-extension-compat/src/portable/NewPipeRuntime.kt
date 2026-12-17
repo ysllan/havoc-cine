@@ -1,7 +1,7 @@
-package com.harbor.capstan
+package com.havoc.capstan
 
 import com.lagradost.cloudstream3.app
-import harbor.compat.host.PlatformHost
+import havoc.compat.host.PlatformHost
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.schabi.newpipe.extractor.NewPipe
 import org.schabi.newpipe.extractor.downloader.Downloader

@@ -1,7 +1,7 @@
 /**
  * User directory assembly.
  *
- * The Harbor social API has no user listing route: GET /social/users, /social/users/search,
+ * The Havoc Cine social API has no user listing route: GET /social/users, /social/users/search,
  * /social/people and /social/members all answer 404. What it does serve publicly is:
  *   - GET /social/groups/discover      public groups, each with memberPreview[]
  *   - GET /social/groups/{id}          a public group's member list
@@ -18,7 +18,7 @@ import type { DirectoryUser, DirectorySource } from "./directory-rank";
 import { dedupeDirectoryUsers } from "./directory-rank";
 
 export const DIRECTORY_LIMITATION =
-  "Harbor's API exposes no all-users endpoint, so this directory lists people reachable " +
+  "Havoc Cine's API exposes no all-users endpoint, so this directory lists people reachable " +
   "through public groups and friends-of-friends.";
 
 /** Groups fetched from discover (each page is one request). */

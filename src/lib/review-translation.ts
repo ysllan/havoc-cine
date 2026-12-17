@@ -1,5 +1,5 @@
 import { DEFAULT_AI_MODEL, migrateModelId, supportsSampling } from "@/lib/ai-models";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 import { LANGUAGES, type UiLanguage } from "@/lib/i18n";
 import { safeFetch } from "@/lib/safe-fetch";
 
@@ -35,7 +35,7 @@ const inFlight = new Map<string, Promise<string | null>>();
 
 // A process-wide gate, not one pool per translateReviews() call. Individual review buttons,
 // Translate all, and other review sections can overlap, but Google still sees at most four
-// requests from Harbor at once.
+// requests from Havoc Cine at once.
 let googleActive = 0;
 const googleWaiters: Array<() => void> = [];
 async function withGoogleSlot<T>(task: () => Promise<T>): Promise<T> {
@@ -259,8 +259,8 @@ export async function translateWithAi(
     "Content-Type": "application/json",
   };
   if (!ai.groq) {
-    headers["HTTP-Referer"] = HARBOR_API_BASE;
-    headers["X-Title"] = "Harbor";
+    headers["HTTP-Referer"] = HAVOC_API_BASE;
+    headers["X-Title"] = "Havoc Cine";
   }
   const res = await fetch(ai.groq ? GROQ_URL : OPENROUTER_URL, {
     method: "POST",

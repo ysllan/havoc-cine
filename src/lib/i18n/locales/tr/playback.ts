@@ -203,9 +203,9 @@ const playback: Record<string, string> = {
     "HEVC, HDR, TrueHD ve eksiksiz altyazı ile ses menüleri.",
   "HI/SDH": "HI/SDH",
   "HW decode": "Donanım kod çözme",
-  "Harbor caps playlists at 80 MB to stay responsive. Most providers offer a filtered URL with fewer channels.":
+  "Havoc Cine caps playlists at 80 MB to stay responsive. Most providers offer a filtered URL with fewer channels.":
     "HAVOC CINE, akıcı çalışmayı sürdürmek için oynatma listelerini 80 MB ile sınırlar. Çoğu sağlayıcı daha az kanal içeren filtrelenmiş bir URL sunar.",
-  "Harbor's streaming server only runs in the desktop app.":
+  "Havoc Cine's streaming server only runs in the desktop app.":
     "HAVOC CINE'ın yayın sunucusu yalnızca masaüstü uygulamasında çalışır.",
   Height: "Boy",
   Hidden: "Gizli",
@@ -648,7 +648,7 @@ const playback: Record<string, string> = {
   "at {n}": "{n}'de",
   "click to cancel": "iptal etmek için tıklayın",
   lineups: "kadrolar",
-  "mpv is required for recording. Install mpv and restart Harbor.":
+  "mpv is required for recording. Install mpv and restart Havoc Cine.":
     "Kayıt için mpv gereklidir. mpv'yi yükleyip HAVOC CINE'ı yeniden başlatın.",
   profile: "profil",
   "sports.customize": "Özelleştir",

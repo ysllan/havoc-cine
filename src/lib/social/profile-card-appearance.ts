@@ -1,5 +1,5 @@
 import { authToken, captureSessionScope } from "@/lib/theme-auth";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 import { socialPatch } from "./client";
 import type { ProfileSummary } from "@/views/profile/profile-types";
 import type { CSSProperties } from "react";
@@ -9,10 +9,10 @@ import { removeBanner } from "./banner";
 
 // Colors are scoped to cards. The uploaded background is shared with the profile banner.
 
-const API = `${HARBOR_API_BASE}/themes/api`;
+const API = `${HAVOC_API_BASE}/themes/api`;
 
 export type CardThemeId =
-  | "harbor"
+  | "havoc"
   | "aurora"
   | "midnight"
   | "ember"
@@ -46,7 +46,7 @@ export type CardThemePreset = {
  * renders afterwards comes from the API, which is the single source of truth.
  */
 export const CARD_THEMES: CardThemePreset[] = [
-  { id: "harbor", label: "Harbor", from: "#7b5cff", to: "#1b1030", accent: "#7b5cff" },
+  { id: "havoc", label: "Havoc Cine", from: "#7b5cff", to: "#1b1030", accent: "#7b5cff" },
   { id: "aurora", label: "Aurora", from: "#22d3ee", to: "#4f46e5", accent: "#22d3ee" },
   { id: "midnight", label: "Midnight", from: "#1e293b", to: "#020617", accent: "#94a3b8" },
   { id: "ember", label: "Ember", from: "#f97316", to: "#7f1d1d", accent: "#fb923c" },
@@ -81,7 +81,7 @@ export function profileBackgroundUrl(
   profile: { profileCard?: { bgUrl?: string | null }; bannerUrl?: string } | undefined,
 ): string | undefined {
   const url = profile?.profileCard?.bgUrl || profile?.bannerUrl;
-  return url?.startsWith("/") ? `${HARBOR_API_BASE}${url}` : url;
+  return url?.startsWith("/") ? `${HAVOC_API_BASE}${url}` : url;
 }
 
 /** The CSS a card surface should paint, given what the API published. */

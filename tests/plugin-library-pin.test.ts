@@ -7,8 +7,8 @@ import { persistableAddonOrigin } from "../src/lib/cinemeta.ts";
 import type { Addon } from "../src/lib/addons.ts";
 
 const PLUGIN = "plugin:repo.uhdmovies";
-const PROVIDER_BASE = `harbor-plugin://${PLUGIN}/vega`;
-const PLUGIN_BASE = `harbor-plugin://${PLUGIN}`;
+const PROVIDER_BASE = `havoc-plugin://${PLUGIN}/vega`;
+const PLUGIN_BASE = `havoc-plugin://${PLUGIN}`;
 
 const addon = (transportUrl: string, id: string): Addon => ({
   manifest: { id, name: id, resources: [], types: [] },
@@ -16,16 +16,16 @@ const addon = (transportUrl: string, id: string): Addon => ({
 });
 
 const pluginAddon = addon(PLUGIN_BASE, PLUGIN);
-const otherPlugin = addon("harbor-plugin://plugin:repo.other", "plugin:repo.other");
-const repoGrouped = addon("harbor-plugin://repo/abc123", "plugin-repo:abc123");
+const otherPlugin = addon("havoc-plugin://plugin:repo.other", "plugin:repo.other");
+const repoGrouped = addon("havoc-plugin://repo/abc123", "plugin-repo:abc123");
 const httpAddon = addon("https://v3-cinemeta.strem.io/manifest.json", "cinemeta");
 
 test("a row's base resolves to the plugin that listed it", () => {
   assert.equal(pluginIdFromCatalogueBase(PROVIDER_BASE), PLUGIN);
   assert.equal(pluginIdFromCatalogueBase(PLUGIN_BASE), PLUGIN);
-  assert.equal(pluginIdFromCatalogueBase("harbor-plugin://repo/abc123"), undefined);
+  assert.equal(pluginIdFromCatalogueBase("havoc-plugin://repo/abc123"), undefined);
   assert.equal(pluginIdFromCatalogueBase("https://v3-cinemeta.strem.io"), undefined);
-  assert.equal(pluginIdFromCatalogueBase("harbor-plugin://"), undefined);
+  assert.equal(pluginIdFromCatalogueBase("havoc-plugin://"), undefined);
 });
 
 test("a provider-level base pins the plugin's own addon", () => {

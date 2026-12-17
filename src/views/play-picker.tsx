@@ -118,7 +118,7 @@ const TIER_ORDER: Tier[] = ["4K_DV", "4K_HDR", "4K", "1080p_HDR", "1080p", "720p
 
 const RESOLVE_TIMEOUT_MS = 150_000;
 
-const TORRENTS_BANNER_DISMISS_KEY = "harbor.stream-picker.torrents-disabled.dismissed.v1";
+const TORRENTS_BANNER_DISMISS_KEY = "havoc.stream-picker.torrents-disabled.dismissed.v1";
 
 function torrentsBannerDismissed(): boolean {
   try {
@@ -1251,7 +1251,7 @@ export function PlayPicker({
           <div className="rounded-2xl border border-edge-soft bg-elevated/60 px-5 py-3.5 text-[13.5px] text-ink-muted">
             {isSeasonDownload
               ? t(
-                  "Choose one season package. Harbor will match and download every available episode from it.",
+                  "Choose one season package. Havoc Cine will match and download every available episode from it.",
                 )
               : t("Choose a source to save offline. You can track progress on the Downloads page.")}
           </div>
@@ -1420,7 +1420,7 @@ export function PlayPicker({
             addons={addons}
             getAddonLogo={lookupLogo}
             pipelineDone={pipelineDone}
-            orderName={hostMatch ? "together" : addonOrderMode ? "addon" : "harbor"}
+            orderName={hostMatch ? "together" : addonOrderMode ? "addon" : "havoc"}
             matchFor={hostMatch ? matchFor : undefined}
             isAnime={isAnimeMetaId}
             onPlay={playManually}
@@ -1618,11 +1618,11 @@ function SeasonPackEmptyState({
           <p className="text-[13.5px] leading-relaxed text-ink-muted">
             {rawCount > 0
               ? t(
-                  "Harbor found episode sources for {season}, but none of them is a single downloadable package. It can still fetch the episodes one at a time.",
+                  "Havoc Cine found episode sources for {season}, but none of them is a single downloadable package. It can still fetch the episodes one at a time.",
                   { season: seasonLabel },
                 )
               : t(
-                  "None of your addons returned a downloadable package for {season}. Harbor can still fetch the episodes one at a time, or you can refresh the sources.",
+                  "None of your addons returned a downloadable package for {season}. Havoc Cine can still fetch the episodes one at a time, or you can refresh the sources.",
                   { season: seasonLabel },
                 )}
           </p>

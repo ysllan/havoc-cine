@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-const KEY = "harbor.iptv.epgmap.v1";
+const KEY = "havoc.iptv.epgmap.v1";
 
 let cache: Record<string, string> | null = null;
 let version = 0;

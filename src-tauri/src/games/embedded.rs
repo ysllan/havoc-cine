@@ -449,7 +449,7 @@ mod tests {
     #[tokio::test]
     async fn automatic_resume_rejects_edited_save_without_deleting_recovery_state() {
         let base = tokio::fs::canonicalize(std::env::temp_dir()).await.unwrap();
-        let dir = base.join(format!("harbor-retro-resume-{}", uuid::Uuid::new_v4()));
+        let dir = base.join(format!("havoc-retro-resume-{}", uuid::Uuid::new_v4()));
         atomic(&dir.join("resume"), b"homebrew memory").await.unwrap();
         assert!(resume_matches_save(&dir, b"homebrew memory").await);
         atomic(&dir.join("resume-save.sha256"), format!("{}\n{}",digest(b""),digest(b"homebrew memory")).as_bytes()).await.unwrap();
@@ -467,12 +467,12 @@ mod tests {
         assert!(resume_matches_save(&dir, b"new memory").await);
         assert!(!resume_matches_save(&dir, b"paused memory").await);
         let resolved = tokio::fs::canonicalize(&dir).await.unwrap();
-        assert!(resolved.starts_with(&base) && resolved.file_name().unwrap().to_string_lossy().starts_with("harbor-retro-resume-"));
+        assert!(resolved.starts_with(&base) && resolved.file_name().unwrap().to_string_lossy().starts_with("havoc-retro-resume-"));
         tokio::fs::remove_dir_all(resolved).await.unwrap();
     }
     #[tokio::test]
     async fn atomic_writes_create_then_replace_without_temp_files() {
-        let dir = std::env::temp_dir().join(format!("harbor-retro-{}", uuid::Uuid::new_v4()));
+        let dir = std::env::temp_dir().join(format!("havoc-retro-{}", uuid::Uuid::new_v4()));
         let path = dir.join("nested").join("state");
         atomic(&path, b"first").await.unwrap();
         atomic(&path, b"replacement").await.unwrap();
@@ -501,9 +501,9 @@ mod tests {
         std::fs::remove_dir_all(dir).unwrap();
     }
     #[tokio::test]
-    #[ignore = "Browser integration harness; set HARBOR_RETRO_QA to a folder with homebrew.gba and homebrew.sfc"]
+    #[ignore = "Browser integration harness; set HAVOC_RETRO_QA to a folder with homebrew.gba and homebrew.sfc"]
     async fn homebrew_browser_server() {
-        let dir = PathBuf::from(std::env::var("HARBOR_RETRO_QA").expect("QA fixture directory"));
+        let dir = PathBuf::from(std::env::var("HAVOC_RETRO_QA").expect("QA fixture directory"));
         let cancel = CancellationToken::new();
         let mut sessions = Vec::new();
         for (extension, system) in [("gba", 24), ("sfc", 19)] {

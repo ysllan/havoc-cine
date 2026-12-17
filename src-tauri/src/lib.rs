@@ -110,7 +110,7 @@ mod fullscreen;
 #[cfg(all(desktop, feature = "games"))]
 mod games;
 #[cfg(desktop)]
-mod harbor_lan;
+mod havoc_lan;
 #[cfg(desktop)]
 mod hdr_overlay;
 mod install_features;
@@ -206,8 +206,8 @@ pub(crate) fn release_stremio_scheme(app: &tauri::AppHandle) {
     use std::io::Write;
     use tauri_plugin_deep_link::DeepLinkExt;
     let msg = match app.deep_link().unregister("stremio") {
-        Ok(()) => "[harbor::deeplink] released stremio:// on shutdown".to_string(),
-        Err(e) => format!("[harbor::deeplink] could not release stremio://: {}", e),
+        Ok(()) => "[havoc::deeplink] released stremio:// on shutdown".to_string(),
+        Err(e) => format!("[havoc::deeplink] could not release stremio://: {}", e),
     };
     let _ = writeln!(std::io::stderr(), "{}", msg);
 }
@@ -325,13 +325,13 @@ fn set_maximize_clamp(enabled: bool) {
 
 #[cfg(desktop)]
 #[tauri::command]
-fn harbor_flush_done() {
+fn havoc_flush_done() {
     CLOSE_FLUSH_DONE.store(true, std::sync::atomic::Ordering::SeqCst);
 }
 
 #[cfg(desktop)]
 #[tauri::command]
-fn harbor_startup_ready(window: tauri::WebviewWindow) {
+fn havoc_startup_ready(window: tauri::WebviewWindow) {
     if window.label() == "main" {
         let _ = window.set_focus();
     }
@@ -393,7 +393,7 @@ async fn save_text_file(path: String, contents: String) -> Result<(), String> {
 /// is activated. Owning the non-client calculation keeps the client area over
 /// the whole window and leaves nothing for the shell to paint.
 #[cfg(windows)]
-const HARBOR_TRAY_SUBCLASS_ID: usize = 0x4842_5452;
+const HAVOC_TRAY_SUBCLASS_ID: usize = 0x4842_5452;
 
 #[cfg(windows)]
 unsafe extern "system" fn tray_subclass_proc(
@@ -478,9 +478,9 @@ pub(crate) fn install_tray_subclass(window: &tauri::WebviewWindow) {
     let handle = hwnd.0 as isize;
     if let Err(error) = window.run_on_main_thread(move || unsafe {
         let hwnd = windows::Win32::Foundation::HWND(handle as *mut _);
-        if !SetWindowSubclass(hwnd, Some(tray_subclass_proc), HARBOR_TRAY_SUBCLASS_ID, 0).as_bool()
+        if !SetWindowSubclass(hwnd, Some(tray_subclass_proc), HAVOC_TRAY_SUBCLASS_ID, 0).as_bool()
         {
-            eprintln!("[harbor::tray] install window subclass failed");
+            eprintln!("[havoc::tray] install window subclass failed");
             return;
         }
         if let Err(error) = SetWindowPos(
@@ -492,10 +492,10 @@ pub(crate) fn install_tray_subclass(window: &tauri::WebviewWindow) {
             0,
             SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOACTIVATE | SWP_NOSIZE | SWP_NOZORDER,
         ) {
-            eprintln!("[harbor::tray] refresh window frame: {error}");
+            eprintln!("[havoc::tray] refresh window frame: {error}");
         }
     }) {
-        eprintln!("[harbor::tray] schedule window subclass: {error}");
+        eprintln!("[havoc::tray] schedule window subclass: {error}");
     }
 }
 
@@ -541,16 +541,16 @@ pub(crate) fn make_webview_transparent(window: &tauri::WebviewWindow) {
                 };
                 if let Err(e) = controller2.SetDefaultBackgroundColor(color) {
                     eprintln!(
-                        "[harbor::transparent] SetDefaultBackgroundColor FAILED: {:?}",
+                        "[havoc::transparent] SetDefaultBackgroundColor FAILED: {:?}",
                         e
                     );
                 }
             }
-            Err(e) => eprintln!("[harbor::transparent] cast to Controller2 FAILED: {:?}", e),
+            Err(e) => eprintln!("[havoc::transparent] cast to Controller2 FAILED: {:?}", e),
         }
     });
     if let Err(e) = res {
-        eprintln!("[harbor::transparent] with_webview FAILED: {:?}", e);
+        eprintln!("[havoc::transparent] with_webview FAILED: {:?}", e);
     }
 }
 
@@ -558,7 +558,7 @@ pub(crate) fn make_webview_transparent(window: &tauri::WebviewWindow) {
 fn make_main_transparent(app: &tauri::AppHandle) {
     use tauri::Manager;
     let Some(window) = app.get_webview_window("main") else {
-        eprintln!("[harbor::transparent] main window missing");
+        eprintln!("[havoc::transparent] main window missing");
         return;
     };
     make_webview_transparent(&window);
@@ -583,7 +583,7 @@ pub(crate) fn force_show_foreground(window: &tauri::WebviewWindow) {
 }
 
 #[cfg(windows)]
-const HARBOR_MAXGUARD_SUBCLASS_ID: usize = 0x4842_4D47;
+const HAVOC_MAXGUARD_SUBCLASS_ID: usize = 0x4842_4D47;
 
 #[cfg(windows)]
 pub(crate) static MAIN_IN_SIZE_MOVE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
@@ -710,22 +710,22 @@ fn install_maximize_guard(app: &tauri::AppHandle) {
     use tauri::Manager;
     use windows::Win32::UI::Shell::SetWindowSubclass;
     let Some(window) = app.get_webview_window("main") else {
-        eprintln!("[harbor::maxguard] main window missing");
+        eprintln!("[havoc::maxguard] main window missing");
         return;
     };
     let Ok(hwnd) = window.hwnd() else {
-        eprintln!("[harbor::maxguard] hwnd unavailable");
+        eprintln!("[havoc::maxguard] hwnd unavailable");
         return;
     };
     unsafe {
         let _ = SetWindowSubclass(
             hwnd,
             Some(maxguard_subclass_proc),
-            HARBOR_MAXGUARD_SUBCLASS_ID,
+            HAVOC_MAXGUARD_SUBCLASS_ID,
             0,
         );
     }
-    eprintln!("[harbor::maxguard] WM_GETMINMAXINFO work-area guard installed");
+    eprintln!("[havoc::maxguard] WM_GETMINMAXINFO work-area guard installed");
 }
 
 // Opt-in geometry-only diagnostics: never log player URLs or account data.
@@ -733,7 +733,7 @@ fn install_maximize_guard(app: &tauri::AppHandle) {
 fn log_main_geometry(app: &tauri::AppHandle, reason: &'static str) {
     use tauri::Manager;
     static ENABLED: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    if !*ENABLED.get_or_init(|| std::env::var_os("HARBOR_WINDOW_DIAGNOSTICS").is_some()) {
+    if !*ENABLED.get_or_init(|| std::env::var_os("HAVOC_WINDOW_DIAGNOSTICS").is_some()) {
         return;
     }
     let Some(window) = app.get_webview_window("main") else {
@@ -755,12 +755,12 @@ fn log_main_geometry(app: &tauri::AppHandle, reason: &'static str) {
         let origin_ok = ClientToScreen(hwnd, &mut origin).as_bool();
         let monitor_ok = GetMonitorInfoW(MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST), &mut monitor).as_bool();
         let bounds_ok = webview.controller().Bounds(&mut bounds).is_ok();
-        eprintln!("[harbor::window-geometry] {reason} zoomed={} outer={outer:?}/{outer_ok} client={client:?}/{client_ok} origin={origin:?}/{origin_ok} webview={bounds:?}/{bounds_ok} monitor={:?} work={:?}/{monitor_ok}", IsZoomed(hwnd).as_bool(), monitor.rcMonitor, monitor.rcWork);
+        eprintln!("[havoc::window-geometry] {reason} zoomed={} outer={outer:?}/{outer_ok} client={client:?}/{client_ok} origin={origin:?}/{origin_ok} webview={bounds:?}/{bounds_ok} monitor={:?} work={:?}/{monitor_ok}", IsZoomed(hwnd).as_bool(), monitor.rcMonitor, monitor.rcWork);
     });
 }
 
 #[tauri::command]
-fn harbor_set_webview_memory_low(app: tauri::AppHandle, low: bool) {
+fn havoc_set_webview_memory_low(app: tauri::AppHandle, low: bool) {
     #[cfg(windows)]
     {
         use tauri::Manager;
@@ -793,7 +793,7 @@ fn harbor_set_webview_memory_low(app: tauri::AppHandle, low: bool) {
 }
 
 #[tauri::command]
-fn harbor_set_webview_visible(app: tauri::AppHandle, visible: bool) {
+fn havoc_set_webview_visible(app: tauri::AppHandle, visible: bool) {
     #[cfg(windows)]
     {
         use tauri::Manager;
@@ -811,7 +811,7 @@ fn harbor_set_webview_visible(app: tauri::AppHandle, visible: bool) {
 }
 
 #[tauri::command]
-fn harbor_set_context_menu(app: tauri::AppHandle, enabled: bool) {
+fn havoc_set_context_menu(app: tauri::AppHandle, enabled: bool) {
     #[cfg(windows)]
     {
         use tauri::Manager;
@@ -834,7 +834,7 @@ fn harbor_set_context_menu(app: tauri::AppHandle, enabled: bool) {
 }
 
 #[tauri::command]
-async fn harbor_ack_frame_context(
+async fn havoc_ack_frame_context(
     app: tauri::AppHandle,
     request_id: u64,
     handled: bool,
@@ -851,7 +851,7 @@ async fn harbor_ack_frame_context(
 }
 
 #[tauri::command]
-fn harbor_try_suspend_webview(app: tauri::AppHandle) {
+fn havoc_try_suspend_webview(app: tauri::AppHandle) {
     #[cfg(windows)]
     {
         use tauri::Manager;
@@ -879,7 +879,7 @@ fn harbor_try_suspend_webview(app: tauri::AppHandle) {
 }
 
 #[tauri::command]
-fn harbor_resume_webview(app: tauri::AppHandle) {
+fn havoc_resume_webview(app: tauri::AppHandle) {
     #[cfg(windows)]
     {
         use tauri::Manager;
@@ -920,7 +920,7 @@ fn install_reveal_failsafe(app: &tauri::AppHandle) {
             return;
         }
         eprintln!(
-            "[harbor::reveal] page load did not finish in {REVEAL_FAILSAFE_MS}ms, showing window anyway"
+            "[havoc::reveal] page load did not finish in {REVEAL_FAILSAFE_MS}ms, showing window anyway"
         );
         let _ = window.show();
         let _ = window.unminimize();
@@ -969,7 +969,7 @@ fn ensure_window_on_screen(app: &tauri::AppHandle) {
     let cy = mp.y + (ms.height as i32 - wh).max(0) / 2;
     let _ = window.set_position(tauri::PhysicalPosition::new(cx, cy));
     eprintln!(
-        "[harbor::window] launched off-screen; recentered to {},{}",
+        "[havoc::window] launched off-screen; recentered to {},{}",
         cx, cy
     );
 }
@@ -1001,7 +1001,7 @@ fn pending_open_file() -> &'static std::sync::Mutex<Option<String>> {
 }
 
 #[tauri::command]
-fn harbor_take_pending_file() -> Option<String> {
+fn havoc_take_pending_file() -> Option<String> {
     pending_open_file().lock().ok().and_then(|mut g| g.take())
 }
 
@@ -1072,7 +1072,7 @@ pub fn run() {
     let multiview_state = multiview::MultiviewState::new();
     let modal_overlay_state = modal_overlay::ModalOverlayState::new();
     let app_builder = tauri::Builder::default();
-    // Dev builds can run alongside installed Harbor and other dev instances.
+    // Dev builds can run alongside installed Havoc Cine and other dev instances.
     #[cfg(not(debug_assertions))]
     let app_builder = app_builder.plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
         use tauri::{Emitter, Manager};
@@ -1083,22 +1083,22 @@ pub fn run() {
             #[cfg(windows)]
             force_show_foreground(&w);
         } else {
-            eprintln!("[harbor::single-instance] no main window to focus, releasing the lock");
+            eprintln!("[havoc::single-instance] no main window to focus, releasing the lock");
             app.exit(0);
             return;
         }
         if cfg!(feature = "context-review") {
             return;
         }
-        if let Some(url) = args.iter().find(|a| a.starts_with("harbor://")) {
-            let _ = app.emit("harbor:stremio-deeplink", url.clone());
+        if let Some(url) = args.iter().find(|a| a.starts_with("havoc://")) {
+            let _ = app.emit("havoc:stremio-deeplink", url.clone());
         }
         if let Some(path) = media_file_from_args(&args) {
-            let _ = app.emit("harbor:open-file", path);
+            let _ = app.emit("havoc:open-file", path);
         }
     }));
     let app_builder = app_builder
-        // tauri-plugin-opener injects a page script that itself opens target="_blank" anchors, duplicating Harbor's own openUrl.
+        // tauri-plugin-opener injects a page script that itself opens target="_blank" anchors, duplicating Havoc Cine's own openUrl.
         .plugin(
             tauri_plugin_opener::Builder::new()
                 .open_js_links_on_click(false)
@@ -1118,10 +1118,10 @@ pub fn run() {
                 .with_denylist(&[
                     #[cfg(any(target_os = "macos", windows))]
                     "main",
-                    "harbor-ytmusic-embed",
-                    "harbor-tray-menu",
-                    "harbor-hdr-overlay",
-                    "harbor-cf-solver",
+                    "havoc-ytmusic-embed",
+                    "havoc-tray-menu",
+                    "havoc-hdr-overlay",
+                    "havoc-cf-solver",
                 ])
                 .with_state_flags(
                     tauri_plugin_window_state::StateFlags::SIZE
@@ -1164,11 +1164,11 @@ pub fn run() {
     let app_builder = app_builder.register_uri_scheme_protocol("stremio", |ctx, request| {
         use tauri::Emitter;
         let url = request.uri().to_string();
-        let _ = ctx.app_handle().emit("harbor:stremio-deeplink", url);
+        let _ = ctx.app_handle().emit("havoc:stremio-deeplink", url);
         tauri::http::Response::builder()
             .status(200)
             .header("content-type", "text/html; charset=utf-8")
-            .body(b"<!doctype html><meta charset=\"utf-8\"><title>Harbor</title>".to_vec())
+            .body(b"<!doctype html><meta charset=\"utf-8\"><title>Havoc Cine</title>".to_vec())
             .unwrap()
     });
 
@@ -1185,10 +1185,10 @@ pub fn run() {
         .setup(move |app| {
             #[cfg(windows)]
             if let Err(error) = native_context_menu::install(app.handle()) {
-                eprintln!("[harbor::context-menu] install failed: {error}");
+                eprintln!("[havoc::context-menu] install failed: {error}");
             }
             if let Err(error) = crash_report::initialize(app.handle()) {
-                eprintln!("[harbor::crash-report] initialization failed: {error}");
+                eprintln!("[havoc::crash-report] initialization failed: {error}");
             }
             thumb_cache::allow_asset_access(app.handle());
             fs_scope::allow_saved_settings(app.handle());
@@ -1214,7 +1214,7 @@ pub fn run() {
             if !cfg!(feature = "context-review") {
                 use tauri_plugin_deep_link::DeepLinkExt;
                 if let Err(e) = app.deep_link().register_all() {
-                    eprintln!("[harbor::deep-link] register_all failed: {:?}", e);
+                    eprintln!("[havoc::deep-link] register_all failed: {:?}", e);
                 }
             }
             #[cfg(target_os = "linux")]
@@ -1222,7 +1222,7 @@ pub fn run() {
                 if !cfg!(feature = "context-review") && std::env::var_os("FLATPAK_ID").is_none() {
                     use tauri_plugin_deep_link::DeepLinkExt;
                     if let Err(e) = app.deep_link().register_all() {
-                        eprintln!("[harbor::deep-link] register_all failed: {:?}", e);
+                        eprintln!("[havoc::deep-link] register_all failed: {:?}", e);
                     }
                 }
             }
@@ -1244,10 +1244,10 @@ pub fn run() {
                     if let Ok(ns_window) = window.ns_window() {
                         let ns_window_ptr = ns_window as i64;
                         if let Err(e) = mpv_render_mac::install_window_rounding(ns_window_ptr) {
-                            eprintln!("[harbor::mac] rounding failed: {}", e);
+                            eprintln!("[havoc::mac] rounding failed: {}", e);
                         }
                         if let Err(e) = mpv_render_mac::make_resizable(ns_window_ptr) {
-                            eprintln!("[harbor::mac] resizable failed: {}", e);
+                            eprintln!("[havoc::mac] resizable failed: {}", e);
                         }
                     }
                 }
@@ -1273,7 +1273,7 @@ pub fn run() {
             gamepad::spawn(app.handle().clone());
             #[cfg(desktop)]
             if let Err(e) = tray::build(&app.handle()) {
-                eprintln!("[harbor::tray] build failed: {:?}", e);
+                eprintln!("[havoc::tray] build failed: {:?}", e);
             }
             Ok(())
         })
@@ -1302,7 +1302,7 @@ pub fn run() {
                             }
                             Err(error) => {
                                 eprintln!(
-                                    "[harbor::pip] failed to restore video after PiP close: {error}"
+                                    "[havoc::pip] failed to restore video after PiP close: {error}"
                                 );
                             }
                         }
@@ -1348,7 +1348,7 @@ pub fn run() {
                         use tauri::Emitter;
                         api.prevent_close();
                         CLOSE_FLUSH_DONE.store(false, std::sync::atomic::Ordering::SeqCst);
-                        let _ = window.emit("harbor://app-closing", ());
+                        let _ = window.emit("havoc://app-closing", ());
                         let w = window.clone();
                         std::thread::spawn(move || {
                             for _ in 0..24 {
@@ -1381,14 +1381,14 @@ pub fn run() {
                             || !window.is_visible().unwrap_or(true)
                     };
                     let _ = window.emit(
-                        "harbor://window-activity",
+                        "havoc://window-activity",
                         serde_json::json!({ "focused": *focused, "minimized": minimized }),
                     );
                 }
                 tauri::WindowEvent::Destroyed => {
                     #[cfg(windows)]
                     if let Err(error) = tray_popup::destroy(window.app_handle()) {
-                        eprintln!("[harbor::tray] cleanup failed: {error}");
+                        eprintln!("[havoc::tray] cleanup failed: {error}");
                     }
                 }
                 _ => {}
@@ -1890,8 +1890,8 @@ pub fn run() {
             ebook_tts::ebook_tts_synthesize,
             ebook_tts::ebook_tts_cancel,
             ebook_tts::ebook_tts_voices,
-            harbor_flush_done,
-            harbor_startup_ready,
+            havoc_flush_done,
+            havoc_startup_ready,
             startup_trace::startup_timeline,
             close_aux_windows,
             desktop_notify::send_clickable_notification,
@@ -1906,12 +1906,12 @@ pub fn run() {
             install_features::install_features,
             native_module::native_module_call,
             power::power_inhibit,
-            harbor_set_webview_memory_low,
-            harbor_set_webview_visible,
-            harbor_set_context_menu,
-            harbor_ack_frame_context,
-            harbor_try_suspend_webview,
-            harbor_resume_webview,
+            havoc_set_webview_memory_low,
+            havoc_set_webview_visible,
+            havoc_set_context_menu,
+            havoc_ack_frame_context,
+            havoc_try_suspend_webview,
+            havoc_resume_webview,
             save_text_file,
             subsync::moviehash::compute_moviehash,
             subsync::sync_subtitle,
@@ -1976,7 +1976,7 @@ pub fn run() {
             settings_store::user_data_read,
             settings_store::user_data_write,
             media_server::media_server_request,
-            proc_mem::harbor_process_memory,
+            proc_mem::havoc_process_memory,
             diagnostics::diagnostics_collect,
             diagnostics::diagnostics_cleanup,
             trailer::fetch_trailer,
@@ -2228,7 +2228,7 @@ pub fn run() {
             download_files::download_file_info,
             download_files::download_delete_file,
             download_files::download_remove_empty_folder,
-            download_files::harbor_download_dir,
+            download_files::havoc_download_dir,
             stream_proxy::proxy_register,
             streams::resolve_playback_redirect,
             stream_proxy::proxy_unregister,
@@ -2348,8 +2348,8 @@ pub fn run() {
             multiview::multiview_close,
             multiview::multiview_visibility,
             multiview::multiview_stop_all,
-            http_fetch::harbor_fetch,
-            http_fetch::harbor_upload,
+            http_fetch::havoc_fetch,
+            http_fetch::havoc_upload,
             http_fetch::clear_thumb_cache,
             http_fetch::thumb_cache_size,
             http_fetch::cached_thumb_path,
@@ -2367,10 +2367,10 @@ pub fn run() {
             gamepad::gamepad_set_background_input,
             discord_rp::discord_set_enabled,
             cast::cast_discover,
-            harbor_lan::harbor_lan_identity,
-            harbor_lan::harbor_lan_advertise,
-            harbor_lan::harbor_lan_stop_advertise,
-            harbor_lan::harbor_lan_discover,
+            havoc_lan::havoc_lan_identity,
+            havoc_lan::havoc_lan_advertise,
+            havoc_lan::havoc_lan_stop_advertise,
+            havoc_lan::havoc_lan_discover,
             dlna::lan_ip,
             cast::cast_load,
             cast::cast_play,
@@ -2400,7 +2400,7 @@ pub fn run() {
             torrent_engine::torrent_engine_set_options,
             transcode::cast_ffmpeg_present,
             streams::streams_run_pipeline,
-            local_lib::harbor_scan_folder,
+            local_lib::havoc_scan_folder,
             tray::tray_set_prefs,
             tray::tray_set_custom_themes,
             #[cfg(windows)]
@@ -2421,7 +2421,7 @@ pub fn run() {
             app_icon::set_app_icon,
             deeplink_set_stremio,
             deeplink_is_stremio_registered,
-            harbor_take_pending_file,
+            havoc_take_pending_file,
         ]))
         .build(context)
         .expect("error while building tauri application")
@@ -2466,7 +2466,7 @@ fn teardown_then_exit(app: &tauri::AppHandle, code: i32) {
             let stage =
                 shutdown_stage_name(SHUTDOWN_STAGE.load(std::sync::atomic::Ordering::Relaxed));
             eprintln!(
-                "[harbor::shutdown] teardown exceeded {TEARDOWN_DEADLINE:?} at stage '{stage}'; exiting"
+                "[havoc::shutdown] teardown exceeded {TEARDOWN_DEADLINE:?} at stage '{stage}'; exiting"
             );
             if let Some(path) = stall_log {
                 use std::io::Write;

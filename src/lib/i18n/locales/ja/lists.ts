@@ -12,7 +12,7 @@ const lists: Record<string, string> = {
     "入力を続けるか、リストの完全なURLを貼り付けてください。",
   "Paste a Trakt, MDBList, TMDB, Letterboxd, IMDb, or MAL list URL":
     "Trakt、MDBList、TMDB、Letterboxd、IMDb、MALのリストURLを貼り付け",
-  "Paste a public list from Trakt, MDBList, TMDB, Letterboxd, IMDb, or MyAnimeList. Harbor pulls the titles in and keeps the artwork sharp.":
+  "Paste a public list from Trakt, MDBList, TMDB, Letterboxd, IMDb, or MyAnimeList. Havoc Cine pulls the titles in and keeps the artwork sharp.":
     "Trakt、MDBList、TMDB、Letterboxd、IMDb、MyAnimeListの公開リストを貼り付けてください。HAVOC CINEが作品を取り込み、高画質なアートワークを表示します。",
   "Every collection": "すべてのコレクション",
   "Every saga in one place. Search anything: if it exists, it's here.":

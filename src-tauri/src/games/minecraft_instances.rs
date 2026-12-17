@@ -36,7 +36,7 @@ fn child(root: &Path, name: &str) -> Result<PathBuf> {
 pub fn library(profile: &str, path: &str) -> Result<PathBuf> {
     if path.len() > 4096 { return Err("instance_folder"); }
     let base = directory(Path::new(path))?;
-    let root = child(&base, "Harbor Minecraft")?;
+    let root = child(&base, "Havoc Cine Minecraft")?;
     let library = child(&root, &owner(profile)?)?;
     super::minecraft_pack_transaction::recover_all(&library, profile)?;
     Ok(library)

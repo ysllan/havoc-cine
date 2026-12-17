@@ -42,7 +42,7 @@ function load(path: string, dependencies: Record<string, unknown>) {
 
 test("image-only Home groups keep accessible names and show only their assigned folders", () => {
   const { HomeGroups } = load("components/home-groups.tsx", {
-    "@/components/icons/harbor-mark": { HarborMark: () => <svg /> },
+    "@/components/icons/havoc-mark": { HavocMark: () => <svg /> },
     "@/components/row": {
       Row: ({ title, children }: any) => <section aria-label={title}>{children}</section>,
     },

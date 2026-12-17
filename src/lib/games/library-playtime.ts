@@ -5,7 +5,7 @@ export const LIBRARY_PLAYTIME_FILTERS = ["all", "zero", "short", "played", "unkn
 export type LibraryPlaytimeFilter = (typeof LIBRARY_PLAYTIME_FILTERS)[number];
 export type LibraryPlaytime = {
   seconds: number;
-  source: "steam" | "harbor" | "adjusted" | "hydra";
+  source: "steam" | "havoc" | "adjusted" | "hydra";
 };
 
 /** A launch date is not a duration. Never borrow another installation's playtime. */
@@ -17,7 +17,7 @@ export function libraryPlaytime(game: UnifiedLibraryGame): LibraryPlaytime | und
       ? "adjusted"
       : game.quick.custom.hydra
         ? "hydra"
-        : "harbor";
+        : "havoc";
   } else if (game.source === "steam" && game.owned) {
     seconds = game.owned.minutes * 60;
     source = "steam";
@@ -26,7 +26,7 @@ export function libraryPlaytime(game: UnifiedLibraryGame): LibraryPlaytime | und
     game.quick.install.activity?.seconds !== undefined
   ) {
     seconds = game.quick.install.activity.seconds;
-    source = "harbor";
+    source = "havoc";
   } else return undefined;
   return Number.isSafeInteger(seconds) && seconds >= 0 ? { seconds, source } : undefined;
 }

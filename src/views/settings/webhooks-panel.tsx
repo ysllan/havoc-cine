@@ -120,7 +120,7 @@ export function WebhooksPanel() {
     const service =
       kind === "discord" ? "Discord" : kind === "telegram" ? "Telegram" : "your desktop";
     const testPayload: WebhookPayload = {
-      text: t("Harbor test message ({service}). If you can read this, it's wired up.", {
+      text: t("Havoc Cine test message ({service}). If you can read this, it's wired up.", {
         service,
       }),
       items: [],
@@ -150,12 +150,12 @@ export function WebhooksPanel() {
   );
 
   return (
-    <div key={tab} className="harbor-cascade flex flex-col gap-10">
+    <div key={tab} className="havoc-cascade flex flex-col gap-10">
       {tab === "destinations" && (
         <Section
           title={t("Where alerts go")}
           subtitle={t(
-            "Connect Discord or Telegram, or turn on desktop notifications, and Harbor alerts you when something you follow is about to drop. Hit Send test to send yourself a sample first.",
+            "Connect Discord or Telegram, or turn on desktop notifications, and Havoc Cine alerts you when something you follow is about to drop. Hit Send test to send yourself a sample first.",
           )}
         >
           <DesktopNotifyField

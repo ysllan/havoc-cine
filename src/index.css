@@ -1,13 +1,13 @@
 @import "tailwindcss";
-@import "./harbor-cursor.css";
+@import "./havoc-cursor.css";
 @source not "../tests";
 
 @utility cursor-default {
-  cursor: var(--harbor-cursor-default, default);
+  cursor: var(--havoc-cursor-default, default);
 }
 
 @utility cursor-pointer {
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
 }
 
 @font-face {
@@ -44,10 +44,10 @@
   --color-ink-subtle: #686c7a;
   --color-edge: rgba(255, 255, 255, 0.11);
   --color-edge-soft: rgba(255, 255, 255, 0.055);
-  --color-accent: #e11d2e;
-  --color-accent-deep: #8b0f1b;
-  --color-accent-soft: rgba(225, 29, 46, 0.16);
-  --color-accent-glow: rgba(225, 29, 46, 0.28);
+  --color-accent: #00ff87;
+  --color-accent-deep: #7c3aed;
+  --color-accent-soft: rgba(0, 255, 135, 0.16);
+  --color-accent-glow: rgba(0, 255, 135, 0.28);
   --color-danger: #ef4444;
   --color-success: #22c55e;
 
@@ -113,8 +113,8 @@ html[data-os="macos"]:not([data-mpv-embed="1"]) #root {
 /* A theme background image paints below body, so the body/#root paint above
    would hide it. The html canvas stays as the opaque fallback underneath.
    macOS only: Linux keeps its painted root, where transparency caused ghosting. */
-html[data-harbor-backdrop][data-os="macos"]:not([data-mpv-embed="1"]) body,
-html[data-harbor-backdrop][data-os="macos"]:not([data-mpv-embed="1"]) #root {
+html[data-havoc-backdrop][data-os="macos"]:not([data-mpv-embed="1"]) body,
+html[data-havoc-backdrop][data-os="macos"]:not([data-mpv-embed="1"]) #root {
   background: transparent;
 }
 
@@ -128,8 +128,8 @@ html[data-harbor-backdrop][data-os="macos"]:not([data-mpv-embed="1"]) #root {
    playback for the same cost (bp-player-controls.tsx); keep it for the desktop
    player only where the video is not embedded. The translucent fills carry the
    contrast on their own. */
-html[data-os="linux"][data-mpv-embed="1"] [data-harbor-player],
-html[data-os="linux"][data-mpv-embed="1"] [data-harbor-player] * {
+html[data-os="linux"][data-mpv-embed="1"] [data-havoc-player],
+html[data-os="linux"][data-mpv-embed="1"] [data-havoc-player] * {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
@@ -139,7 +139,7 @@ html[data-os="linux"][data-mpv-embed="1"] [data-harbor-player] * {
    blur mitigation above is not enough on every WebKitGTK build; transitions,
    animated descendants, translucent panels and compositor hints can still cause
    repeated layer allocation. Leave other platforms and external mpv unchanged. */
-html[data-os="linux"][data-mpv-embed="1"] [data-harbor-stream-switcher] {
+html[data-os="linux"][data-mpv-embed="1"] [data-havoc-stream-switcher] {
   background: #080808 !important;
   background-image: none !important;
   opacity: 1 !important;
@@ -150,11 +150,11 @@ html[data-os="linux"][data-mpv-embed="1"] [data-harbor-stream-switcher] {
   box-shadow: none !important;
   will-change: auto !important;
 }
-html[data-os="linux"][data-mpv-embed="1"] [data-harbor-stream-switcher] *,
-html[data-os="linux"][data-mpv-embed="1"] [data-harbor-stream-switcher]::before,
-html[data-os="linux"][data-mpv-embed="1"] [data-harbor-stream-switcher]::after,
-html[data-os="linux"][data-mpv-embed="1"] [data-harbor-stream-switcher] *::before,
-html[data-os="linux"][data-mpv-embed="1"] [data-harbor-stream-switcher] *::after {
+html[data-os="linux"][data-mpv-embed="1"] [data-havoc-stream-switcher] *,
+html[data-os="linux"][data-mpv-embed="1"] [data-havoc-stream-switcher]::before,
+html[data-os="linux"][data-mpv-embed="1"] [data-havoc-stream-switcher]::after,
+html[data-os="linux"][data-mpv-embed="1"] [data-havoc-stream-switcher] *::before,
+html[data-os="linux"][data-mpv-embed="1"] [data-havoc-stream-switcher] *::after {
   animation: none !important;
   transition: none !important;
   transform: none !important;
@@ -165,7 +165,7 @@ html[data-os="linux"][data-mpv-embed="1"] [data-harbor-stream-switcher] *::after
   will-change: auto !important;
 }
 html[data-os="linux"][data-mpv-embed="1"]
-  [data-harbor-stream-switcher]
+  [data-havoc-stream-switcher]
   > div:not(.pointer-events-none) {
   background: #222228 !important;
   background-image: none !important;
@@ -176,33 +176,33 @@ html[data-os="linux"][data-mpv-embed="1"]
    layer tree. Keep accelerated compositing enabled for the native player;
    removing backdrop sampling here is a scoped mitigation pending Linux retest.
    Include pseudo-elements used by themes and badges. */
-html[data-os="linux"] [data-harbor-library],
-html[data-os="linux"] [data-harbor-library] *,
-html[data-os="linux"] [data-harbor-library]::before,
-html[data-os="linux"] [data-harbor-library]::after,
-html[data-os="linux"] [data-harbor-library] *::before,
-html[data-os="linux"] [data-harbor-library] *::after {
+html[data-os="linux"] [data-havoc-library],
+html[data-os="linux"] [data-havoc-library] *,
+html[data-os="linux"] [data-havoc-library]::before,
+html[data-os="linux"] [data-havoc-library]::after,
+html[data-os="linux"] [data-havoc-library] *::before,
+html[data-os="linux"] [data-havoc-library] *::after {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
 
-/* harbor-linux#9: episode scrolling crashes in SkiaCompositingLayer's clip /
+/* havoc-linux#9: episode scrolling crashes in SkiaCompositingLayer's clip /
    backdrop painting on WebKitGTK 2.54.1. Avoid backdrop sampling inside the
    scrolling details surface, including themed pseudo-elements. This is a
    scoped mitigation; confirmation still requires the affected Linux runtime. */
-html[data-os="linux"] .harbor-detail-enter,
-html[data-os="linux"] .harbor-detail-enter *,
-html[data-os="linux"] .harbor-detail-enter::before,
-html[data-os="linux"] .harbor-detail-enter::after,
-html[data-os="linux"] .harbor-detail-enter *::before,
-html[data-os="linux"] .harbor-detail-enter *::after {
+html[data-os="linux"] .havoc-detail-enter,
+html[data-os="linux"] .havoc-detail-enter *,
+html[data-os="linux"] .havoc-detail-enter::before,
+html[data-os="linux"] .havoc-detail-enter::after,
+html[data-os="linux"] .havoc-detail-enter *::before,
+html[data-os="linux"] .havoc-detail-enter *::after {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
 
 body {
   user-select: none;
-  cursor: var(--harbor-cursor-default, default);
+  cursor: var(--havoc-cursor-default, default);
 }
 
 :root[data-player-black="on"] {
@@ -334,29 +334,29 @@ body {
   --color-edge-soft: oklch(0.55 0.05 212 / 0.13);
 }
 
-[data-kids="on"] [data-harbor-sidebar] {
+[data-kids="on"] [data-havoc-sidebar] {
   background-color: #e5f5f5;
 }
 
-[data-kids="on"] .harbor-search-pill {
+[data-kids="on"] .havoc-search-pill {
   background-color: #d1eaed;
   opacity: 1;
 }
-[data-kids="on"] .harbor-win-control,
-[data-kids="on"] .harbor-together-btn:not(.harbor-wt-tab) {
+[data-kids="on"] .havoc-win-control,
+[data-kids="on"] .havoc-together-btn:not(.havoc-wt-tab) {
   background-color: #d1eaed;
 }
-[data-kids="on"] .harbor-win-close:hover {
+[data-kids="on"] .havoc-win-close:hover {
   background-color: #e5484d;
   color: #ffffff;
 }
-.harbor-chrome-proxy .harbor-together-btn {
+.havoc-chrome-proxy .havoc-together-btn {
   opacity: 0;
   pointer-events: none;
 }
 /* The chrome bridge sets the flag while a theme supplies its own Big Picture control. Asking with
    html:has(...) instead makes every DOM change re-check, and then restyle, the whole document. */
-html[data-theme-layout="custom"][data-harbor-bigpicture-slot] .harbor-bp-proxy {
+html[data-theme-layout="custom"][data-havoc-bigpicture-slot] .havoc-bp-proxy {
   display: none;
 }
 
@@ -376,7 +376,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   background-color: #4fb3b9;
 }
 
-[data-kids="on"] .harbor-row-track {
+[data-kids="on"] .havoc-row-track {
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0,
@@ -393,14 +393,14 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   );
 }
 
-[data-kids="on"] .harbor-mark-sail {
+[data-kids="on"] .havoc-mark-sail {
   fill: #6bc5ca;
 }
-[data-kids="on"] .harbor-mark-hull {
+[data-kids="on"] .havoc-mark-hull {
   fill: #845151;
 }
 
-[data-kids="on"] .harbor-row-arrow {
+[data-kids="on"] .havoc-row-arrow {
   height: 3.25rem;
   width: 3.25rem;
   background-color: #ffffff;
@@ -408,7 +408,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   border: 2px solid #d4eff0;
   box-shadow: 0 12px 28px -10px rgba(20, 70, 80, 0.4);
 }
-[data-kids="on"] .harbor-row-arrow svg {
+[data-kids="on"] .havoc-row-arrow svg {
   width: 26px;
   height: 26px;
 }
@@ -572,7 +572,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
     background: none;
     border: 0;
     padding: 0;
-    cursor: var(--harbor-cursor-pointer, pointer);
+    cursor: var(--havoc-cursor-pointer, pointer);
     transition: scale 90ms var(--ease-out);
   }
 
@@ -621,21 +621,21 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   background-clip: padding-box;
 }
 
-.harbor-scroll {
+.havoc-scroll {
   scrollbar-width: thin;
   scrollbar-color: var(--color-edge) transparent;
 }
-.harbor-scroll:hover {
+.havoc-scroll:hover {
   scrollbar-color: color-mix(in srgb, var(--color-accent) 55%, var(--color-raised)) transparent;
 }
-.harbor-scroll::-webkit-scrollbar {
+.havoc-scroll::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
-.harbor-scroll::-webkit-scrollbar-track {
+.havoc-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
-.harbor-scroll::-webkit-scrollbar-thumb {
+.havoc-scroll::-webkit-scrollbar-thumb {
   background: var(--color-edge);
   border-radius: 999px;
   border: 1.5px solid transparent;
@@ -664,12 +664,12 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   background: transparent;
 }
 
-.harbor-scroll::-webkit-scrollbar-thumb:hover {
+.havoc-scroll::-webkit-scrollbar-thumb:hover {
   background: color-mix(in srgb, var(--color-accent) 60%, var(--color-raised));
   background-clip: padding-box;
 }
 
-@keyframes harbor-fade-in {
+@keyframes havoc-fade-in {
   from {
     opacity: 0;
   }
@@ -678,7 +678,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-bg-fade {
+@keyframes havoc-bg-fade {
   from {
     opacity: 0;
   }
@@ -687,7 +687,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-bg-drift {
+@keyframes havoc-bg-drift {
   from {
     transform: scale(1.08) translate3d(-1%, -0.6%, 0);
   }
@@ -696,7 +696,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-step-in {
+@keyframes havoc-step-in {
   from {
     opacity: 0;
     transform: translateY(8px);
@@ -707,11 +707,11 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-.harbor-step {
-  animation: harbor-step-in 380ms var(--ease-out) backwards;
+.havoc-step {
+  animation: havoc-step-in 380ms var(--ease-out) backwards;
 }
 
-@keyframes harbor-pop {
+@keyframes havoc-pop {
   0% {
     opacity: 0;
     transform: scale(0.6);
@@ -725,8 +725,8 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-.harbor-pop {
-  animation: harbor-pop 340ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+.havoc-pop {
+  animation: havoc-pop 340ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
 }
 
 @keyframes pad-press {
@@ -811,7 +811,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-panel-in {
+@keyframes havoc-panel-in {
   from {
     opacity: 0;
     transform: translateY(-6px) scale(0.98);
@@ -823,7 +823,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 .animate-panel-in {
-  animation: harbor-panel-in 160ms cubic-bezier(0.32, 0.72, 0, 1) backwards;
+  animation: havoc-panel-in 160ms cubic-bezier(0.32, 0.72, 0, 1) backwards;
   transform-origin: top right;
 }
 
@@ -831,7 +831,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   transform-origin: top left;
 }
 
-@keyframes harbor-dialog-in {
+@keyframes havoc-dialog-in {
   from {
     opacity: 0;
     transform: translateY(10px) scale(0.97);
@@ -843,22 +843,22 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 .animate-dialog-in {
-  animation: harbor-dialog-in 180ms cubic-bezier(0.32, 0.72, 0, 1) backwards;
+  animation: havoc-dialog-in 180ms cubic-bezier(0.32, 0.72, 0, 1) backwards;
 }
 
 .animate-dialog-out {
-  animation: harbor-dialog-in 130ms cubic-bezier(0.32, 0.72, 0, 1) reverse both;
+  animation: havoc-dialog-in 130ms cubic-bezier(0.32, 0.72, 0, 1) reverse both;
 }
 
 .animate-scrim-in {
-  animation: harbor-fade-in 160ms ease-in-out both;
+  animation: havoc-fade-in 160ms ease-in-out both;
 }
 
 .animate-scrim-out {
-  animation: harbor-fade-in 190ms ease-in-out reverse both;
+  animation: havoc-fade-in 190ms ease-in-out reverse both;
 }
 
-@keyframes harbor-drift {
+@keyframes havoc-drift {
   0% {
     transform: translateX(0) scaleX(1);
   }
@@ -870,28 +870,28 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-.harbor-drift-slow {
-  animation: harbor-drift 7s ease-in-out infinite;
+.havoc-drift-slow {
+  animation: havoc-drift 7s ease-in-out infinite;
 }
-.harbor-drift-fast {
-  animation: harbor-drift 4.6s ease-in-out infinite;
+.havoc-drift-fast {
+  animation: havoc-drift 4.6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .harbor-drift-slow,
-  .harbor-drift-fast {
+  .havoc-drift-slow,
+  .havoc-drift-fast {
     animation: none;
   }
 }
 
-@keyframes harbor-marquee {
+@keyframes havoc-marquee {
   0%,
   10% {
     transform: translateX(0);
   }
   62%,
   78% {
-    transform: translateX(var(--harbor-marquee, 0px));
+    transform: translateX(var(--havoc-marquee, 0px));
   }
   96%,
   100% {
@@ -899,17 +899,17 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-.harbor-marquee-line[data-marquee] {
-  animation: harbor-marquee 4s linear infinite;
+.havoc-marquee-line[data-marquee] {
+  animation: havoc-marquee 4s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .harbor-marquee-line[data-marquee] {
+  .havoc-marquee-line[data-marquee] {
     animation: none;
   }
 }
 
-@keyframes harbor-lift-in {
+@keyframes havoc-lift-in {
   0% {
     opacity: 0;
     transform: translateY(10px);
@@ -925,10 +925,10 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 .animate-lift-in {
-  animation: harbor-lift-in 360ms ease-in-out backwards;
+  animation: havoc-lift-in 360ms ease-in-out backwards;
 }
 
-@keyframes harbor-sync-travel {
+@keyframes havoc-sync-travel {
   0% {
     transform: translateX(-14px) scaleX(0.6);
   }
@@ -943,17 +943,17 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-.harbor-sync-pulse {
-  animation: harbor-sync-travel 2.6s ease-in-out infinite;
+.havoc-sync-pulse {
+  animation: havoc-sync-travel 2.6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .harbor-sync-pulse {
+  .havoc-sync-pulse {
     animation: none;
   }
 }
 
-@keyframes harbor-broadcast-ring {
+@keyframes havoc-broadcast-ring {
   0% {
     opacity: 0.5;
     transform: scale(0.62);
@@ -968,18 +968,18 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-.harbor-broadcast {
-  animation: harbor-broadcast-ring 3.2s ease-in-out infinite;
+.havoc-broadcast {
+  animation: havoc-broadcast-ring 3.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .harbor-broadcast {
+  .havoc-broadcast {
     animation: none;
     opacity: 0.3;
   }
 }
 
-@keyframes harbor-tip-pop {
+@keyframes havoc-tip-pop {
   from {
     opacity: 0;
     transform: scale(0.96);
@@ -990,17 +990,17 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-.harbor-tip-pop {
-  animation: harbor-tip-pop 120ms cubic-bezier(0.32, 0.72, 0, 1) backwards;
+.havoc-tip-pop {
+  animation: havoc-tip-pop 120ms cubic-bezier(0.32, 0.72, 0, 1) backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .harbor-tip-pop {
+  .havoc-tip-pop {
     animation: none;
   }
 }
 
-@keyframes harbor-hop {
+@keyframes havoc-hop {
   0% {
     transform: translate(0, 0) scale(1, 1);
   }
@@ -1060,7 +1060,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-slot-a {
+@keyframes havoc-slot-a {
   0%,
   10% {
     opacity: 1;
@@ -1074,7 +1074,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-slot-b {
+@keyframes havoc-slot-b {
   0%,
   24% {
     opacity: 0;
@@ -1089,7 +1089,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-slot-c {
+@keyframes havoc-slot-c {
   0%,
   58% {
     opacity: 0;
@@ -1104,36 +1104,36 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-.harbor-hop {
-  animation: harbor-hop 6s ease-in-out infinite;
+.havoc-hop {
+  animation: havoc-hop 6s ease-in-out infinite;
 }
-.harbor-slot-a {
-  animation: harbor-slot-a 6s ease-in-out infinite;
+.havoc-slot-a {
+  animation: havoc-slot-a 6s ease-in-out infinite;
 }
-.harbor-slot-b {
-  animation: harbor-slot-b 6s ease-in-out infinite;
+.havoc-slot-b {
+  animation: havoc-slot-b 6s ease-in-out infinite;
 }
-.harbor-slot-c {
-  animation: harbor-slot-c 6s ease-in-out infinite;
+.havoc-slot-c {
+  animation: havoc-slot-c 6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .harbor-hop,
-  .harbor-slot-a,
-  .harbor-slot-b,
-  .harbor-slot-c {
+  .havoc-hop,
+  .havoc-slot-a,
+  .havoc-slot-b,
+  .havoc-slot-c {
     animation: none;
   }
-  .harbor-slot-a {
+  .havoc-slot-a {
     opacity: 1;
   }
-  .harbor-slot-b,
-  .harbor-slot-c {
+  .havoc-slot-b,
+  .havoc-slot-c {
     opacity: 0;
   }
 }
 
-@keyframes harbor-perk-pop {
+@keyframes havoc-perk-pop {
   0% {
     transform: scale(1, 1);
   }
@@ -1151,33 +1151,33 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-.harbor-perk:hover .harbor-perk__icon {
-  animation: harbor-perk-pop 440ms ease-in-out;
+.havoc-perk:hover .havoc-perk__icon {
+  animation: havoc-perk-pop 440ms ease-in-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .harbor-perk:hover .harbor-perk__icon {
+  .havoc-perk:hover .havoc-perk__icon {
     animation: none;
   }
 }
 
-.harbor-float {
+.havoc-float {
   box-shadow: 0 24px 64px -24px rgb(0 0 0 / 0.65);
 }
 
-.harbor-slider {
+.havoc-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
   height: 36px;
   background: transparent;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
   outline: none;
   --slider-notch: color-mix(in srgb, var(--color-ink) 26%, transparent);
   --slider-well: color-mix(in srgb, var(--color-ink) 9%, var(--color-canvas));
 }
 
-.harbor-slider::-webkit-slider-runnable-track {
+.havoc-slider::-webkit-slider-runnable-track {
   height: 14px;
   border-radius: 999px;
   background-color: var(--slider-well);
@@ -1195,7 +1195,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   background-position: center;
 }
 
-.harbor-slider::-moz-range-track {
+.havoc-slider::-moz-range-track {
   height: 14px;
   border-radius: 999px;
   background-color: var(--slider-well);
@@ -1204,13 +1204,13 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   background-repeat: repeat-x;
 }
 
-.harbor-slider::-moz-range-progress {
+.havoc-slider::-moz-range-progress {
   height: 14px;
   border-radius: 999px;
   background: var(--color-accent);
 }
 
-.harbor-slider::-webkit-slider-thumb {
+.havoc-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 11px;
@@ -1222,7 +1222,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   transition: transform 150ms var(--ease-out);
 }
 
-.harbor-slider::-moz-range-thumb {
+.havoc-slider::-moz-range-thumb {
   width: 11px;
   height: 28px;
   border: 3px solid var(--color-canvas);
@@ -1231,24 +1231,24 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   transition: transform 150ms var(--ease-out);
 }
 
-.harbor-slider:hover::-webkit-slider-thumb {
+.havoc-slider:hover::-webkit-slider-thumb {
   transform: scale(1.12);
 }
-.harbor-slider:active::-webkit-slider-thumb {
+.havoc-slider:active::-webkit-slider-thumb {
   transform: scale(0.94);
 }
-.harbor-slider:hover::-moz-range-thumb {
+.havoc-slider:hover::-moz-range-thumb {
   transform: scale(1.12);
 }
-.harbor-slider:active::-moz-range-thumb {
+.havoc-slider:active::-moz-range-thumb {
   transform: scale(0.94);
 }
 
-.harbor-slider:focus-visible::-webkit-slider-thumb {
+.havoc-slider:focus-visible::-webkit-slider-thumb {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 40%, transparent);
 }
 
-[dir="rtl"] .harbor-slider::-webkit-slider-runnable-track {
+[dir="rtl"] .havoc-slider::-webkit-slider-runnable-track {
   background-image:
     linear-gradient(to left, var(--slider-notch) 0 2px, transparent 2px),
     linear-gradient(
@@ -1259,19 +1259,19 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .harbor-slider::-webkit-slider-thumb,
-  .harbor-slider::-moz-range-thumb {
+  .havoc-slider::-webkit-slider-thumb,
+  .havoc-slider::-moz-range-thumb {
     transition: none;
   }
-  .harbor-slider:hover::-webkit-slider-thumb,
-  .harbor-slider:active::-webkit-slider-thumb,
-  .harbor-slider:hover::-moz-range-thumb,
-  .harbor-slider:active::-moz-range-thumb {
+  .havoc-slider:hover::-webkit-slider-thumb,
+  .havoc-slider:active::-webkit-slider-thumb,
+  .havoc-slider:hover::-moz-range-thumb,
+  .havoc-slider:active::-moz-range-thumb {
     transform: none;
   }
 }
 
-@keyframes harbor-banner-in {
+@keyframes havoc-banner-in {
   from {
     opacity: 0;
     transform: translateY(-8px);
@@ -1283,11 +1283,11 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 .animate-banner-in {
-  animation: harbor-banner-in 220ms cubic-bezier(0.32, 0.72, 0, 1) backwards;
+  animation: havoc-banner-in 220ms cubic-bezier(0.32, 0.72, 0, 1) backwards;
   transform-origin: top center;
 }
 
-@keyframes harbor-fade-soft {
+@keyframes havoc-fade-soft {
   from {
     opacity: 0;
   }
@@ -1297,10 +1297,10 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 .animate-fade-in-soft {
-  animation: harbor-fade-soft 200ms ease-in-out both;
+  animation: havoc-fade-soft 200ms ease-in-out both;
 }
 
-@keyframes harbor-rail-mark-in {
+@keyframes havoc-rail-mark-in {
   0% {
     opacity: 0;
     transform: scaleY(0.2);
@@ -1315,17 +1315,17 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-.harbor-rail-mark {
-  animation: harbor-rail-mark-in 240ms ease-in-out backwards;
+.havoc-rail-mark {
+  animation: havoc-rail-mark-in 240ms ease-in-out backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .harbor-rail-mark {
+  .havoc-rail-mark {
     animation: none;
   }
 }
 
-@keyframes harbor-cascade-in {
+@keyframes havoc-cascade-in {
   0% {
     opacity: 0;
     transform: translateY(6px);
@@ -1336,35 +1336,35 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-.harbor-cascade > * {
-  animation: harbor-cascade-in 190ms ease-out backwards;
+.havoc-cascade > * {
+  animation: havoc-cascade-in 190ms ease-out backwards;
 }
-.harbor-cascade > *:nth-child(1) {
+.havoc-cascade > *:nth-child(1) {
   animation-delay: 0ms;
 }
-.harbor-cascade > *:nth-child(2) {
+.havoc-cascade > *:nth-child(2) {
   animation-delay: 18ms;
 }
-.harbor-cascade > *:nth-child(3) {
+.havoc-cascade > *:nth-child(3) {
   animation-delay: 32ms;
 }
-.harbor-cascade > *:nth-child(4) {
+.havoc-cascade > *:nth-child(4) {
   animation-delay: 44ms;
 }
-.harbor-cascade > *:nth-child(5) {
+.havoc-cascade > *:nth-child(5) {
   animation-delay: 54ms;
 }
-.harbor-cascade > *:nth-child(n + 6) {
+.havoc-cascade > *:nth-child(n + 6) {
   animation-delay: 62ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .harbor-cascade > * {
+  .havoc-cascade > * {
     animation-delay: 0ms !important;
   }
 }
 
-@keyframes harbor-knob-on {
+@keyframes havoc-knob-on {
   0% {
     translate: 0;
     scale: 1 1;
@@ -1383,7 +1383,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-knob-off {
+@keyframes havoc-knob-off {
   0% {
     translate: var(--knob-shift, 16px);
     scale: 1 1;
@@ -1413,13 +1413,13 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 .animate-knob-on {
-  animation: harbor-knob-on 260ms ease-in-out both;
+  animation: havoc-knob-on 260ms ease-in-out both;
 }
 .animate-knob-off {
-  animation: harbor-knob-off 260ms ease-in-out both;
+  animation: havoc-knob-off 260ms ease-in-out both;
 }
 
-@keyframes harbor-badge-pop {
+@keyframes havoc-badge-pop {
   0% {
     transform: scale(0);
   }
@@ -1435,12 +1435,12 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 .animate-badge-pop {
-  animation: harbor-badge-pop 340ms ease-in-out backwards;
+  animation: havoc-badge-pop 340ms ease-in-out backwards;
 }
 
 /* Direct-message launcher: a slow halo and staggered typing dots keep the
    control visibly alive without becoming an attention magnet. */
-@keyframes harbor-dm-halo {
+@keyframes havoc-dm-halo {
   0%,
   100% {
     opacity: 0.14;
@@ -1452,11 +1452,11 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-.harbor-dm-halo {
-  animation: harbor-dm-halo 3.4s ease-in-out infinite;
+.havoc-dm-halo {
+  animation: havoc-dm-halo 3.4s ease-in-out infinite;
 }
 
-@keyframes harbor-dm-dot {
+@keyframes havoc-dm-dot {
   0%,
   55%,
   100% {
@@ -1469,30 +1469,30 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-.harbor-dm-dot {
-  animation: harbor-dm-dot 2.2s ease-in-out infinite;
+.havoc-dm-dot {
+  animation: havoc-dm-dot 2.2s ease-in-out infinite;
 }
 
-.harbor-dm-dot-2 {
+.havoc-dm-dot-2 {
   animation-delay: 0.18s;
 }
 
-.harbor-dm-dot-3 {
+.havoc-dm-dot-3 {
   animation-delay: 0.36s;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .harbor-dm-halo,
-  .harbor-dm-dot {
+  .havoc-dm-halo,
+  .havoc-dm-dot {
     animation: none;
   }
 
-  .harbor-dm-dot {
+  .havoc-dm-dot {
     opacity: 1;
   }
 }
 
-@keyframes harbor-menu-in {
+@keyframes havoc-menu-in {
   from {
     opacity: 0;
     transform: scale(0.98);
@@ -1505,7 +1505,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 
 .animate-menu-in,
 .animate-menu-in-up {
-  animation: harbor-menu-in 140ms cubic-bezier(0.32, 0.72, 0, 1) backwards;
+  animation: havoc-menu-in 140ms cubic-bezier(0.32, 0.72, 0, 1) backwards;
 }
 
 .animate-menu-in {
@@ -1516,7 +1516,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   transform-origin: bottom center;
 }
 
-@keyframes harbor-item-in {
+@keyframes havoc-item-in {
   0% {
     opacity: 0;
     transform: translateY(-5px);
@@ -1532,10 +1532,10 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 .animate-item-in {
-  animation: harbor-item-in 250ms ease-in-out backwards;
+  animation: havoc-item-in 250ms ease-in-out backwards;
 }
 
-@keyframes harbor-row-in {
+@keyframes havoc-row-in {
   0% {
     opacity: 0;
     transform: translateY(10px);
@@ -1551,7 +1551,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 .animate-row-in {
-  animation: harbor-row-in 380ms ease-in-out backwards;
+  animation: havoc-row-in 380ms ease-in-out backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1560,7 +1560,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-field-focus {
+@keyframes havoc-field-focus {
   0% {
     scale: 1;
   }
@@ -1575,31 +1575,31 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-.harbor-field {
+.havoc-field {
   transition:
     box-shadow 220ms ease-in-out,
     scale 220ms ease-in-out;
 }
 
-.harbor-field:focus-within {
+.havoc-field:focus-within {
   scale: 1.012;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 55%, transparent);
-  animation: harbor-field-focus 320ms ease-in-out;
+  animation: havoc-field-focus 320ms ease-in-out;
 }
 
-.harbor-field__icon {
+.havoc-field__icon {
   transition: color 200ms ease-in-out;
 }
 
-.harbor-field:focus-within .harbor-field__icon {
+.havoc-field:focus-within .havoc-field__icon {
   color: var(--color-accent);
 }
 
-.harbor-press-pop:active:not(:disabled) {
+.havoc-press-pop:active:not(:disabled) {
   scale: 0.98 0.9;
 }
 
-.harbor-seg-thumb {
+.havoc-seg-thumb {
   transition: left 300ms ease-in-out;
 }
 
@@ -1616,14 +1616,14 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   animation: voyage-launch-in 260ms ease-in-out both;
 }
 
-.harbor-flame {
+.havoc-flame {
   position: relative;
   display: inline-block;
   vertical-align: middle;
   flex: none;
 }
 
-.harbor-flame-art {
+.havoc-flame-art {
   position: absolute;
   left: 50%;
   bottom: -36.8%;
@@ -1633,40 +1633,40 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   pointer-events: none;
 }
 
-.harbor-flame svg {
+.havoc-flame svg {
   overflow: visible;
 }
 
-.harbor-nav-lottie svg {
+.havoc-nav-lottie svg {
   display: block;
   width: 100%;
   height: 100%;
   overflow: visible;
 }
 
-.harbor-nav-lottie svg path,
-.harbor-nav-lottie svg rect,
-.harbor-nav-lottie svg ellipse,
-.harbor-nav-lottie svg circle {
+.havoc-nav-lottie svg path,
+.havoc-nav-lottie svg rect,
+.havoc-nav-lottie svg ellipse,
+.havoc-nav-lottie svg circle {
   fill: currentColor;
 }
 
-.harbor-nav-lottie svg path[stroke],
-.harbor-nav-lottie svg line[stroke],
-.harbor-nav-lottie svg polyline[stroke] {
+.havoc-nav-lottie svg path[stroke],
+.havoc-nav-lottie svg line[stroke],
+.havoc-nav-lottie svg polyline[stroke] {
   stroke: currentColor;
 }
 
-.harbor-nav-lottie mask path,
-.harbor-nav-lottie clipPath path {
+.havoc-nav-lottie mask path,
+.havoc-nav-lottie clipPath path {
   fill: #fff;
 }
 
-.harbor-flame svg path {
+.havoc-flame svg path {
   fill: currentColor;
 }
 
-@keyframes harbor-tile-rise {
+@keyframes havoc-tile-rise {
   0% {
     transform: translateY(0) scale(1, 1);
   }
@@ -1681,7 +1681,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-tile-art {
+@keyframes havoc-tile-art {
   0% {
     transform: scale(1);
   }
@@ -1693,7 +1693,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-tile-keel {
+@keyframes havoc-tile-keel {
   0% {
     transform: scaleX(0);
   }
@@ -1705,18 +1705,18 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-.harbor-tile {
+.havoc-tile {
   transform: translateY(0);
   transition:
     transform 320ms ease-in-out,
     box-shadow 320ms ease-in-out;
 }
 
-.harbor-tile:hover {
-  animation: harbor-tile-rise 460ms ease-in-out forwards;
+.havoc-tile:hover {
+  animation: havoc-tile-rise 460ms ease-in-out forwards;
 }
 
-.harbor-tile-art {
+.havoc-tile-art {
   transform: scale(1);
   transition:
     transform 340ms ease-in-out,
@@ -1724,46 +1724,46 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
     opacity 600ms ease-in-out;
 }
 
-.harbor-tile:hover .harbor-tile-art {
-  animation: harbor-tile-art 520ms ease-in-out forwards;
+.havoc-tile:hover .havoc-tile-art {
+  animation: havoc-tile-art 520ms ease-in-out forwards;
 }
 
-.harbor-tile-keel {
+.havoc-tile-keel {
   transform-origin: left center;
   transform: scaleX(0);
   transition: transform 260ms ease-in-out;
 }
 
-.harbor-tile:hover .harbor-tile-keel {
-  animation: harbor-tile-keel 440ms 60ms ease-in-out forwards;
+.havoc-tile:hover .havoc-tile-keel {
+  animation: havoc-tile-keel 440ms 60ms ease-in-out forwards;
 }
 
-.harbor-tile-genre {
+.havoc-tile-genre {
   color: var(--tile-accent);
   text-shadow: 0 1px 6px var(--color-canvas);
 }
 
-:root[data-theme-mode="light"] .harbor-tile-genre {
+:root[data-theme-mode="light"] .havoc-tile-genre {
   color: color-mix(in oklch, var(--tile-accent), var(--color-ink) 55%);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .harbor-tile,
-  .harbor-tile:hover,
-  .harbor-tile-art,
-  .harbor-tile:hover .harbor-tile-art,
-  .harbor-tile-keel,
-  .harbor-tile:hover .harbor-tile-keel {
+  .havoc-tile,
+  .havoc-tile:hover,
+  .havoc-tile-art,
+  .havoc-tile:hover .havoc-tile-art,
+  .havoc-tile-keel,
+  .havoc-tile:hover .havoc-tile-keel {
     animation: none !important;
     transition: none;
     transform: none;
   }
-  .harbor-tile-keel {
+  .havoc-tile-keel {
     transform: scaleX(0);
   }
 }
 
-@keyframes harbor-seg-a {
+@keyframes havoc-seg-a {
   from,
   to {
     scale: 1 1;
@@ -1776,7 +1776,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-seg-b {
+@keyframes havoc-seg-b {
   from,
   to {
     scale: 1 1;
@@ -1790,13 +1790,13 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .harbor-seg-thumb {
+  .havoc-seg-thumb {
     transition: none;
     animation: none !important;
   }
 }
 
-@keyframes harbor-art-resume {
+@keyframes havoc-art-resume {
   0%,
   14% {
     translate: 0 0;
@@ -1814,7 +1814,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-art-fill {
+@keyframes havoc-art-fill {
   0%,
   14% {
     width: 4px;
@@ -1829,7 +1829,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-art-fly {
+@keyframes havoc-art-fly {
   0%,
   22% {
     translate: 0 0;
@@ -1850,7 +1850,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-art-prompt {
+@keyframes havoc-art-prompt {
   0%,
   12% {
     opacity: 0;
@@ -1872,7 +1872,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-art-seq {
+@keyframes havoc-art-seq {
   0%,
   100% {
     opacity: 0.22;
@@ -1882,7 +1882,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-art-stall {
+@keyframes havoc-art-stall {
   0%,
   20% {
     opacity: 1;
@@ -1899,37 +1899,37 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-.harbor-art-resume {
-  animation: harbor-art-resume 3.2s ease-in-out infinite;
+.havoc-art-resume {
+  animation: havoc-art-resume 3.2s ease-in-out infinite;
 }
-.harbor-art-fill {
-  animation: harbor-art-fill 3.2s ease-in-out infinite;
+.havoc-art-fill {
+  animation: havoc-art-fill 3.2s ease-in-out infinite;
 }
-.harbor-art-fly {
-  animation: harbor-art-fly 3s ease-in-out infinite;
+.havoc-art-fly {
+  animation: havoc-art-fly 3s ease-in-out infinite;
 }
-.harbor-art-prompt {
-  animation: harbor-art-prompt 3s ease-in-out infinite;
+.havoc-art-prompt {
+  animation: havoc-art-prompt 3s ease-in-out infinite;
 }
-.harbor-art-seq {
-  animation: harbor-art-seq 2.4s ease-in-out infinite;
+.havoc-art-seq {
+  animation: havoc-art-seq 2.4s ease-in-out infinite;
 }
-.harbor-art-stall {
-  animation: harbor-art-stall 3s ease-in-out infinite;
+.havoc-art-stall {
+  animation: havoc-art-stall 3s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .harbor-art-resume,
-  .harbor-art-fill,
-  .harbor-art-fly,
-  .harbor-art-prompt,
-  .harbor-art-seq,
-  .harbor-art-stall {
+  .havoc-art-resume,
+  .havoc-art-fill,
+  .havoc-art-fly,
+  .havoc-art-prompt,
+  .havoc-art-seq,
+  .havoc-art-stall {
     animation: none;
   }
 }
 
-@keyframes harbor-modal-in {
+@keyframes havoc-modal-in {
   from {
     opacity: 0;
     transform: scale(0.96) translateY(6px);
@@ -1940,7 +1940,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-nudge-in {
+@keyframes havoc-nudge-in {
   from {
     opacity: 0;
     transform: translateY(-12px);
@@ -1960,7 +1960,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-barberpole {
+@keyframes havoc-barberpole {
   from {
     background-position: 0 0;
   }
@@ -1969,7 +1969,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-dots-anim {
+@keyframes havoc-dots-anim {
   0% {
     content: "";
   }
@@ -1997,10 +1997,10 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   content: "...";
   display: inline-block;
   font-size: 12px;
-  animation: harbor-dots-anim 1.2s steps(1, end) infinite;
+  animation: havoc-dots-anim 1.2s steps(1, end) infinite;
 }
 
-.harbor-barberpole {
+.havoc-barberpole {
   background-image: repeating-linear-gradient(
     135deg,
     rgba(0, 0, 0, 0.28) 0 4px,
@@ -2008,26 +2008,26 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
     rgba(0, 0, 0, 0.14) 8px 12px,
     rgba(0, 0, 0, 0) 12px 16px
   );
-  animation: harbor-barberpole 1.4s linear infinite;
+  animation: havoc-barberpole 1.4s linear infinite;
 }
 
 .animate-fade-in {
-  animation: harbor-fade-in 350ms var(--ease-out) both;
+  animation: havoc-fade-in 350ms var(--ease-out) both;
 }
 
 .animate-step-in {
-  animation: harbor-step-in 420ms var(--ease-out) backwards;
+  animation: havoc-step-in 420ms var(--ease-out) backwards;
 }
 
 .animate-modal-in {
-  animation: harbor-modal-in 200ms cubic-bezier(0.32, 0.72, 0, 1) backwards;
+  animation: havoc-modal-in 200ms cubic-bezier(0.32, 0.72, 0, 1) backwards;
 }
 
 .animate-nudge-in {
-  animation: harbor-nudge-in 380ms var(--ease-out) backwards;
+  animation: havoc-nudge-in 380ms var(--ease-out) backwards;
 }
 
-@keyframes harbor-welcome-rise {
+@keyframes havoc-welcome-rise {
   from {
     opacity: 0;
     transform: translateY(14px);
@@ -2038,7 +2038,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-welcome-aura {
+@keyframes havoc-welcome-aura {
   from {
     opacity: 0;
     transform: scale(0.92);
@@ -2050,14 +2050,14 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 .animate-welcome-rise {
-  animation: harbor-welcome-rise 560ms var(--ease-out) backwards;
+  animation: havoc-welcome-rise 560ms var(--ease-out) backwards;
 }
 
 .animate-welcome-aura {
-  animation: harbor-welcome-aura 700ms var(--ease-out) 120ms both;
+  animation: havoc-welcome-aura 700ms var(--ease-out) 120ms both;
 }
 
-@keyframes harbor-home-roof {
+@keyframes havoc-home-roof {
   from {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
@@ -2068,7 +2068,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-home-hearth {
+@keyframes havoc-home-hearth {
   0%,
   100% {
     opacity: 0.7;
@@ -2081,16 +2081,16 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 .animate-home-roof {
-  animation: harbor-home-roof 620ms var(--ease-out) both;
+  animation: havoc-home-roof 620ms var(--ease-out) both;
 }
 
 .animate-home-hearth {
-  animation: harbor-home-hearth 2.6s var(--ease-in-out) both;
+  animation: havoc-home-hearth 2.6s var(--ease-in-out) both;
   transform-origin: center;
   transform-box: fill-box;
 }
 
-@keyframes harbor-reel-spin {
+@keyframes havoc-reel-spin {
   from {
     transform: rotate(0deg);
   }
@@ -2100,12 +2100,12 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 .animate-reel-spin {
-  animation: harbor-reel-spin 1.4s var(--ease-out) backwards;
+  animation: havoc-reel-spin 1.4s var(--ease-out) backwards;
   transform-origin: center;
   transform-box: fill-box;
 }
 
-@keyframes harbor-tv-scan {
+@keyframes havoc-tv-scan {
   0% {
     transform: translateY(-2.5px);
     opacity: 0;
@@ -2123,10 +2123,10 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 .animate-tv-scan {
-  animation: harbor-tv-scan 2.4s var(--ease-in-out) both;
+  animation: havoc-tv-scan 2.4s var(--ease-in-out) both;
 }
 
-@keyframes harbor-anger-pop {
+@keyframes havoc-anger-pop {
   0%,
   100% {
     opacity: 0.7;
@@ -2143,12 +2143,12 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 .animate-anger-pop {
-  animation: harbor-anger-pop 1.4s var(--ease-in-out) both;
+  animation: havoc-anger-pop 1.4s var(--ease-in-out) both;
   transform-origin: center;
   transform-box: fill-box;
 }
 
-@keyframes harbor-bang-pop {
+@keyframes havoc-bang-pop {
   0% {
     opacity: 0;
     transform: scale(0.4) rotate(-12deg);
@@ -2164,12 +2164,12 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 .animate-bang-pop {
-  animation: harbor-bang-pop 380ms var(--ease-out) backwards;
+  animation: havoc-bang-pop 380ms var(--ease-out) backwards;
   transform-origin: center;
   transform-box: fill-box;
 }
 
-@keyframes harbor-ball-spin {
+@keyframes havoc-ball-spin {
   from {
     transform: rotate(0deg);
   }
@@ -2178,7 +2178,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-ball-bounce {
+@keyframes havoc-ball-bounce {
   0% {
     transform: translateY(0) scaleY(1);
   }
@@ -2209,18 +2209,18 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 .animate-ball-spin {
-  animation: harbor-ball-spin 1.6s var(--ease-out) backwards;
+  animation: havoc-ball-spin 1.6s var(--ease-out) backwards;
   transform-origin: center;
   transform-box: fill-box;
 }
 
 .animate-ball-bounce {
-  animation: harbor-ball-bounce 880ms var(--ease-out) backwards;
+  animation: havoc-ball-bounce 880ms var(--ease-out) backwards;
   transform-origin: 12px 21px;
   transform-box: fill-box;
 }
 
-@keyframes harbor-book-wobble-a {
+@keyframes havoc-book-wobble-a {
   0%,
   100% {
     transform: none;
@@ -2233,7 +2233,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-book-wobble-b {
+@keyframes havoc-book-wobble-b {
   0%,
   100% {
     transform: none;
@@ -2246,7 +2246,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-book-wobble-c {
+@keyframes havoc-book-wobble-c {
   0%,
   100% {
     transform: none;
@@ -2267,16 +2267,16 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 .animate-book-a {
-  animation: harbor-book-wobble-a 1.6s var(--ease-in-out) backwards;
+  animation: havoc-book-wobble-a 1.6s var(--ease-in-out) backwards;
 }
 .animate-book-b {
-  animation: harbor-book-wobble-b 1.4s var(--ease-in-out) backwards;
+  animation: havoc-book-wobble-b 1.4s var(--ease-in-out) backwards;
 }
 .animate-book-c {
-  animation: harbor-book-wobble-c 1.8s var(--ease-in-out) backwards;
+  animation: havoc-book-wobble-c 1.8s var(--ease-in-out) backwards;
 }
 
-@keyframes harbor-block-drop {
+@keyframes havoc-block-drop {
   0%,
   70%,
   100% {
@@ -2297,36 +2297,36 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-.harbor-addons-nav-icon.is-active [data-addon-block="1"],
-[data-active] .harbor-addons-nav-icon [data-addon-block="1"],
-.group:hover .harbor-addons-nav-icon [data-addon-block="1"] {
-  animation: harbor-block-drop 1.2s var(--ease-out) both;
+.havoc-addons-nav-icon.is-active [data-addon-block="1"],
+[data-active] .havoc-addons-nav-icon [data-addon-block="1"],
+.group:hover .havoc-addons-nav-icon [data-addon-block="1"] {
+  animation: havoc-block-drop 1.2s var(--ease-out) both;
   animation-delay: 0s;
 }
-.harbor-addons-nav-icon.is-active [data-addon-block="2"],
-[data-active] .harbor-addons-nav-icon [data-addon-block="2"],
-.group:hover .harbor-addons-nav-icon [data-addon-block="2"] {
-  animation: harbor-block-drop 1.2s var(--ease-out) both;
+.havoc-addons-nav-icon.is-active [data-addon-block="2"],
+[data-active] .havoc-addons-nav-icon [data-addon-block="2"],
+.group:hover .havoc-addons-nav-icon [data-addon-block="2"] {
+  animation: havoc-block-drop 1.2s var(--ease-out) both;
   animation-delay: 0.12s;
 }
-.harbor-addons-nav-icon.is-active [data-addon-block="3"],
-[data-active] .harbor-addons-nav-icon [data-addon-block="3"],
-.group:hover .harbor-addons-nav-icon [data-addon-block="3"] {
-  animation: harbor-block-drop 1.2s var(--ease-out) both;
+.havoc-addons-nav-icon.is-active [data-addon-block="3"],
+[data-active] .havoc-addons-nav-icon [data-addon-block="3"],
+.group:hover .havoc-addons-nav-icon [data-addon-block="3"] {
+  animation: havoc-block-drop 1.2s var(--ease-out) both;
   animation-delay: 0.24s;
 }
-.harbor-addons-nav-icon.is-active [data-addon-block="4"],
-[data-active] .harbor-addons-nav-icon [data-addon-block="4"],
-.group:hover .harbor-addons-nav-icon [data-addon-block="4"] {
-  animation: harbor-block-drop 1.2s var(--ease-out) both;
+.havoc-addons-nav-icon.is-active [data-addon-block="4"],
+[data-active] .havoc-addons-nav-icon [data-addon-block="4"],
+.group:hover .havoc-addons-nav-icon [data-addon-block="4"] {
+  animation: havoc-block-drop 1.2s var(--ease-out) both;
   animation-delay: 0.36s;
 }
 
-[data-active] .harbor-addons-nav-icon [data-addon-block] {
+[data-active] .havoc-addons-nav-icon [data-addon-block] {
   animation-iteration-count: infinite;
 }
 
-@keyframes harbor-gear-spin {
+@keyframes havoc-gear-spin {
   from {
     transform: rotate(0deg);
   }
@@ -2335,18 +2335,18 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-.harbor-settings-nav-icon.is-active,
-[data-active] .harbor-settings-nav-icon,
-.group:hover .harbor-settings-nav-icon {
+.havoc-settings-nav-icon.is-active,
+[data-active] .havoc-settings-nav-icon,
+.group:hover .havoc-settings-nav-icon {
   /* No fill mode: holding rotate(360deg) would pin a transform and trap fixed children. */
-  animation: harbor-gear-spin 1.6s var(--ease-out);
+  animation: havoc-gear-spin 1.6s var(--ease-out);
 }
 
-[data-active] .harbor-settings-nav-icon {
+[data-active] .havoc-settings-nav-icon {
   animation-iteration-count: infinite;
 }
 
-@keyframes harbor-download-arrow {
+@keyframes havoc-download-arrow {
   0%,
   100% {
     transform: translateY(-1px);
@@ -2357,7 +2357,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 .animate-download-arrow {
-  animation: harbor-download-arrow 700ms var(--ease-out) infinite;
+  animation: havoc-download-arrow 700ms var(--ease-out) infinite;
   transform-box: fill-box;
   transform-origin: center;
 }
@@ -2438,7 +2438,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-source-download-trail {
+@keyframes havoc-source-download-trail {
   from {
     transform: rotate(0deg);
   }
@@ -2448,11 +2448,11 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 .source-download-trailing-dot {
-  animation: harbor-source-download-trail 1.5s var(--ease-in-out) infinite;
+  animation: havoc-source-download-trail 1.5s var(--ease-in-out) infinite;
   transform-origin: center;
 }
 
-@keyframes harbor-download-delete-shake {
+@keyframes havoc-download-delete-shake {
   0%,
   100% {
     transform: translateY(0) rotate(0deg);
@@ -2475,21 +2475,21 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 
 @media (hover: hover) and (pointer: fine) {
   .download-delete-trigger:hover .download-delete-icon {
-    animation: harbor-download-delete-shake 400ms var(--ease-out);
+    animation: havoc-download-delete-shake 400ms var(--ease-out);
   }
 }
 
-.harbor-key {
+.havoc-key {
   display: inline-flex;
   transform-origin: 31% 65%;
   transition: transform 420ms var(--ease-out);
 }
 
-.group:hover .harbor-key {
+.group:hover .havoc-key {
   transform: rotate(18deg);
 }
 
-@keyframes harbor-clap-snap {
+@keyframes havoc-clap-snap {
   0% {
     transform: rotate(-26deg);
   }
@@ -2508,12 +2508,12 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 .animate-clap-snap {
-  animation: harbor-clap-snap 640ms var(--ease-out) backwards;
+  animation: havoc-clap-snap 640ms var(--ease-out) backwards;
   transform-origin: 3px 9px;
   transform-box: fill-box;
 }
 
-@keyframes harbor-shimmer {
+@keyframes havoc-shimmer {
   0%,
   18% {
     transform: translateX(-220%);
@@ -2534,10 +2534,10 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 .animate-shimmer {
-  animation: harbor-shimmer 5.4s ease-in-out infinite;
+  animation: havoc-shimmer 5.4s ease-in-out infinite;
 }
 
-@keyframes harbor-loader-pulse {
+@keyframes havoc-loader-pulse {
   0%,
   100% {
     opacity: 0.42;
@@ -2548,10 +2548,10 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 .animate-loader-pulse {
-  animation: harbor-loader-pulse 2.4s var(--ease-in-out) infinite;
+  animation: havoc-loader-pulse 2.4s var(--ease-in-out) infinite;
 }
 
-@keyframes harbor-stroke-fade {
+@keyframes havoc-stroke-fade {
   0% {
     opacity: 1;
   }
@@ -2639,7 +2639,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   transform-origin: top right;
 }
 
-@keyframes harbor-reaction-rise {
+@keyframes havoc-reaction-rise {
   0% {
     opacity: 0;
     transform: translateY(0) scale(0.6);
@@ -2657,7 +2657,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-@keyframes harbor-reaction-fade {
+@keyframes havoc-reaction-fade {
   0%,
   100% {
     opacity: 0;
@@ -2668,13 +2668,13 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
   }
 }
 
-.harbor-reaction-rise {
-  animation: harbor-reaction-rise 2800ms var(--ease-out) forwards;
+.havoc-reaction-rise {
+  animation: havoc-reaction-rise 2800ms var(--ease-out) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .harbor-reaction-rise {
-    animation-name: harbor-reaction-fade;
+  .havoc-reaction-rise {
+    animation-name: havoc-reaction-fade;
   }
 }
 
@@ -2957,8 +2957,8 @@ html[data-theme-layout="minui"] {
   --service-logo-filter: brightness(0);
 }
 
-html[data-theme-card="minui"] .harbor-service-tile,
-html[data-theme-layout="minui"] .harbor-service-tile {
+html[data-theme-card="minui"] .havoc-service-tile,
+html[data-theme-layout="minui"] .havoc-service-tile {
   background-color: transparent !important;
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-canvas) 18%, transparent);
   transition:
@@ -2966,21 +2966,21 @@ html[data-theme-layout="minui"] .harbor-service-tile {
     background-color 180ms ease;
 }
 
-html[data-theme-card="minui"] .harbor-service-tile:hover,
-html[data-theme-layout="minui"] .harbor-service-tile:hover {
+html[data-theme-card="minui"] .havoc-service-tile:hover,
+html[data-theme-layout="minui"] .havoc-service-tile:hover {
   background-color: color-mix(in srgb, var(--color-canvas) 4%, transparent) !important;
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-canvas) 42%, transparent);
 }
 
-html[data-theme-card="minui"] .harbor-service-tile img,
-html[data-theme-layout="minui"] .harbor-service-tile img {
+html[data-theme-card="minui"] .havoc-service-tile img,
+html[data-theme-layout="minui"] .havoc-service-tile img {
   filter: brightness(0) !important;
   opacity: 0.78;
   transition: opacity 180ms ease;
 }
 
-html[data-theme-card="minui"] .harbor-service-tile:hover img,
-html[data-theme-layout="minui"] .harbor-service-tile:hover img {
+html[data-theme-card="minui"] .havoc-service-tile:hover img,
+html[data-theme-layout="minui"] .havoc-service-tile:hover img {
   opacity: 1;
 }
 
@@ -3046,102 +3046,102 @@ html[data-theme-layout="stremio"] main {
   padding-right: 2.75rem !important;
 }
 
-html[data-theme-layout="stremio"] .harbor-bleed-stremio {
+html[data-theme-layout="stremio"] .havoc-bleed-stremio {
   margin-left: -2.5rem;
   margin-right: -2.75rem;
 }
 
-.harbor-hero-bleed {
+.havoc-hero-bleed {
   margin-inline: -3rem;
 }
-.harbor-hero-bleed-top {
+.havoc-hero-bleed-top {
   margin-top: -7rem;
 }
-html[data-theme-layout="rail"] .harbor-hero-bleed-top {
+html[data-theme-layout="rail"] .havoc-hero-bleed-top {
   margin-top: -3.5rem;
 }
-html[data-theme-layout="stremio"] .harbor-hero-bleed {
+html[data-theme-layout="stremio"] .havoc-hero-bleed {
   margin-inline: -2.5rem -2.75rem;
 }
-html[data-theme-layout="stremio"] .harbor-hero-bleed-top {
+html[data-theme-layout="stremio"] .havoc-hero-bleed-top {
   margin-top: -5.5rem;
 }
 
-.harbor-hero-full {
+.havoc-hero-full {
   margin-left: -1.25rem;
   margin-right: -1.25rem;
 }
 @media (min-width: 640px) {
-  .harbor-hero-full {
+  .havoc-hero-full {
     margin-left: -2rem;
     margin-right: -2rem;
   }
 }
 @media (min-width: 1024px) {
-  .harbor-hero-full {
+  .havoc-hero-full {
     margin-left: -3rem;
     margin-right: -3rem;
   }
 }
-html[data-theme-layout="stremio"] .harbor-hero-full {
+html[data-theme-layout="stremio"] .havoc-hero-full {
   margin-left: -2.5rem;
   margin-right: -2.75rem;
 }
 
-.harbor-cinema-badge {
+.havoc-cinema-badge {
   color: oklch(0.78 0.13 60);
   border: 1px solid oklch(0.78 0.13 60 / 0.35);
 }
 
-.harbor-together-surface {
+.havoc-together-surface {
   background-color: var(--color-canvas);
   background-image: linear-gradient(var(--color-elevated), var(--color-elevated));
 }
 
-[data-cleannav="on"] .harbor-win-control,
-[data-cleannav="on"] .harbor-together-btn,
-[data-cleannav="on"] .harbor-navbtn {
+[data-cleannav="on"] .havoc-win-control,
+[data-cleannav="on"] .havoc-together-btn,
+[data-cleannav="on"] .havoc-navbtn {
   background-color: transparent;
   box-shadow: none;
 }
-[data-cleannav="on"] .harbor-win-control:hover,
-[data-cleannav="on"] .harbor-together-btn:hover,
-[data-cleannav="on"] .harbor-navbtn:hover {
+[data-cleannav="on"] .havoc-win-control:hover,
+[data-cleannav="on"] .havoc-together-btn:hover,
+[data-cleannav="on"] .havoc-navbtn:hover {
   background-color: color-mix(in oklch, var(--color-elevated) 60%, transparent);
 }
-[data-cleannav="on"] .harbor-win-close:hover {
+[data-cleannav="on"] .havoc-win-close:hover {
   background-color: #e5484d;
 }
-[data-cleannav="on"] .harbor-win-control > svg,
-[data-cleannav="on"] .harbor-together-btn > svg,
-[data-cleannav="on"] .harbor-navbtn > svg {
+[data-cleannav="on"] .havoc-win-control > svg,
+[data-cleannav="on"] .havoc-together-btn > svg,
+[data-cleannav="on"] .havoc-navbtn > svg {
   width: 18px;
   height: 18px;
 }
 
-html[data-theme-card="crunch"] .harbor-wt-wrap,
-html[data-theme-card="noir"] .harbor-wt-wrap {
+html[data-theme-card="crunch"] .havoc-wt-wrap,
+html[data-theme-card="noir"] .havoc-wt-wrap {
   transform: translateY(2px);
 }
 
-html[data-theme-card="crunch"] .harbor-wt-tab,
-html[data-theme-card="noir"] .harbor-wt-tab,
-html[data-theme-card="glass"] .harbor-wt-tab {
+html[data-theme-card="crunch"] .havoc-wt-tab,
+html[data-theme-card="noir"] .havoc-wt-tab,
+html[data-theme-card="glass"] .havoc-wt-tab {
   border-top-left-radius: 0;
   border-top-right-radius: 0;
 }
 
-html[data-theme-card="stremio"] .harbor-rating-star {
+html[data-theme-card="stremio"] .havoc-rating-star {
   color: #f5a623;
 }
 
-html[data-theme-layout="stremio"] .harbor-cinema-badge {
+html[data-theme-layout="stremio"] .havoc-cinema-badge {
   color: color-mix(in srgb, var(--color-ink) 95%, transparent);
   border-color: color-mix(in srgb, var(--color-ink) 28%, transparent);
 }
 
-button.group:not([data-no-card-ring]):hover .harbor-card-ring::after,
-button.group:not([data-no-card-ring]):focus-visible .harbor-card-ring::after {
+button.group:not([data-no-card-ring]):hover .havoc-card-ring::after,
+button.group:not([data-no-card-ring]):focus-visible .havoc-card-ring::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -3152,12 +3152,12 @@ button.group:not([data-no-card-ring]):focus-visible .harbor-card-ring::after {
   pointer-events: none;
 }
 
-.harbor-poster {
+.havoc-poster {
   border: 1px solid var(--color-edge-soft);
   transition: border-color 200ms var(--ease-out), box-shadow 220ms var(--ease-out);
 }
-button.group:hover .harbor-poster,
-button.group:focus-visible .harbor-poster {
+button.group:hover .havoc-poster,
+button.group:focus-visible .havoc-poster {
   border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-edge));
 }
 
@@ -3165,26 +3165,26 @@ html[data-theme-card="stremio"] button.group:not([data-no-card-ring]):hover > .r
   transform: none;
 }
 
-.harbor-expanding-card-scope [data-expanding-card] {
+.havoc-expanding-card-scope [data-expanding-card] {
   isolation: isolate;
 }
 
-.harbor-expanding-card-scope [data-poster-card-cell] > * {
+.havoc-expanding-card-scope [data-poster-card-cell] > * {
   width: 100%;
   min-width: 0;
 }
 
-.harbor-expanding-card-scope .expanding-card-poster-frame {
+.havoc-expanding-card-scope .expanding-card-poster-frame {
   height: var(--row-poster-height);
 }
 
-.harbor-expanding-card-scope .expanding-card-poster-frame > .harbor-poster {
+.havoc-expanding-card-scope .expanding-card-poster-frame > .havoc-poster {
   height: 100%;
 }
 
-.harbor-expanding-card-scope
+.havoc-expanding-card-scope
   .expanding-card-poster-frame
-  > .harbor-poster
+  > .havoc-poster
   > div[aria-hidden]:first-child {
   display: none;
 }
@@ -3205,7 +3205,7 @@ html[data-theme-card="stremio"] button.group:not([data-no-card-ring]):hover > .r
 
 html:not([data-input-modality="pointer"])
   [data-focused-card]:is(:focus-visible, [data-tv-focused="true"])
-  .harbor-poster {
+  .havoc-poster {
   box-shadow:
     0 24px 48px -14px rgb(0 0 0 / 0.65),
     inset 0 0 0 2px var(--color-accent),
@@ -3240,44 +3240,44 @@ html:not([data-input-modality="pointer"])
   transform: none;
 }
 
-.harbor-lazy-cull {
-  contain-intrinsic-size: auto var(--harbor-cull-min, 240px);
+.havoc-lazy-cull {
+  contain-intrinsic-size: auto var(--havoc-cull-min, 240px);
 }
 
-.harbor-custom-hover img {
+.havoc-custom-hover img {
   transition:
     transform 0.3s ease-out,
     filter 0.3s ease-out;
 }
-.group:hover .harbor-custom-hover img,
-.group:focus-within .harbor-custom-hover img {
+.group:hover .havoc-custom-hover img,
+.group:focus-within .havoc-custom-hover img {
   transform: scale(var(--ch-scale, 1));
   filter: blur(var(--ch-blur, 0px)) brightness(var(--ch-dim, 1));
 }
-.harbor-custom-hover.ch-glow {
+.havoc-custom-hover.ch-glow {
   transition: box-shadow 0.3s ease-out;
 }
-.group:hover .harbor-custom-hover.ch-glow,
-.group:focus-within .harbor-custom-hover.ch-glow {
+.group:hover .havoc-custom-hover.ch-glow,
+.group:focus-within .havoc-custom-hover.ch-glow {
   box-shadow:
     0 18px 40px -14px rgba(0, 0, 0, 0.6),
     0 0 34px -6px rgba(242, 196, 102, 0.55);
 }
-.harbor-custom-hover-preview img {
+.havoc-custom-hover-preview img {
   transform: scale(var(--ch-scale, 1));
   filter: blur(var(--ch-blur, 0px)) brightness(var(--ch-dim, 1));
 }
-.harbor-custom-hover-preview.ch-glow {
+.havoc-custom-hover-preview.ch-glow {
   box-shadow:
     0 18px 40px -14px rgba(0, 0, 0, 0.6),
     0 0 34px -6px rgba(242, 196, 102, 0.55);
 }
 
-html[data-theme-card="stremio"] button.group:not([data-no-card-ring]):hover .harbor-poster {
+html[data-theme-card="stremio"] button.group:not([data-no-card-ring]):hover .havoc-poster {
   box-shadow: none !important;
 }
 
-html[data-theme-card="stremio"] button.group:not([data-no-card-ring]):hover .harbor-poster::after {
+html[data-theme-card="stremio"] button.group:not([data-no-card-ring]):hover .havoc-poster::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -3302,7 +3302,7 @@ html[data-theme-card="stremio"] .modal-panel {
   border-color: color-mix(in srgb, var(--color-ink) 12%, transparent) !important;
 }
 
-html[data-theme-layout="stremio"] [data-harbor-player] {
+html[data-theme-layout="stremio"] [data-havoc-player] {
   --color-surface: #181434;
   --color-elevated: #1f1b3f;
   --color-raised: #2a2358;
@@ -3310,8 +3310,8 @@ html[data-theme-layout="stremio"] [data-harbor-player] {
   --color-edge-soft: rgba(255, 255, 255, 0.08);
 }
 
-html[data-theme-layout="stremio"] .harbor-chat-toast,
-html[data-theme-layout="stremio"] .harbor-together-pill {
+html[data-theme-layout="stremio"] .havoc-chat-toast,
+html[data-theme-layout="stremio"] .havoc-together-pill {
   background-color: color-mix(in srgb, var(--color-canvas) 85%, transparent) !important;
   background-image: none !important;
   border-color: color-mix(in srgb, var(--color-ink) 12%, transparent) !important;
@@ -3344,7 +3344,7 @@ html[data-theme-layout="minui"] [data-bp-root] > main {
    glyph painted accent-on-accent and vanished leaving only its ring. On the
    plate the button's foreground is the readable fill. Keyed on the button, not
    the theme, so it holds wherever this dock is used. */
-.harbor-minui-button[aria-current="page"] [data-nav-needle] {
+.havoc-minui-button[aria-current="page"] [data-nav-needle] {
   fill: currentColor;
 }
 
@@ -3391,13 +3391,13 @@ html[data-theme-button="minui"] .bg-accent {
   color: var(--color-canvas) !important;
 }
 
-html[data-theme-layout="minui"] .harbor-cinema-badge {
+html[data-theme-layout="minui"] .havoc-cinema-badge {
   color: var(--color-accent);
   border-color: var(--color-accent-soft);
 }
 
-html[data-theme-layout="minui"] .harbor-chat-toast,
-html[data-theme-layout="minui"] .harbor-together-pill {
+html[data-theme-layout="minui"] .havoc-chat-toast,
+html[data-theme-layout="minui"] .havoc-together-pill {
   background-color: var(--color-surface) !important;
   background-image: none !important;
   border-color: var(--color-edge) !important;
@@ -3407,13 +3407,13 @@ html[data-theme-layout="minui"] .harbor-together-pill {
   box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--color-canvas) 28%, transparent);
 }
 
-.harbor-search-backdrop {
+.havoc-search-backdrop {
   background: color-mix(in srgb, var(--color-canvas) 93%, transparent);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 }
 
-@keyframes harbor-search-panel-in {
+@keyframes havoc-search-panel-in {
   from {
     opacity: 0;
     transform: translateY(-8px) scale(0.988);
@@ -3424,7 +3424,7 @@ html[data-theme-layout="minui"] .harbor-together-pill {
   }
 }
 
-@keyframes harbor-search-rise {
+@keyframes havoc-search-rise {
   from {
     opacity: 0;
     transform: translateY(7px);
@@ -3435,24 +3435,24 @@ html[data-theme-layout="minui"] .harbor-together-pill {
   }
 }
 
-.harbor-search-cascade > section,
-.harbor-search-body > .harbor-search-section {
-  animation: harbor-search-rise 260ms var(--ease-out) backwards;
+.havoc-search-cascade > section,
+.havoc-search-body > .havoc-search-section {
+  animation: havoc-search-rise 260ms var(--ease-out) backwards;
 }
-.harbor-search-cascade > section:nth-child(2),
-.harbor-search-body > .harbor-search-section:nth-child(2) {
+.havoc-search-cascade > section:nth-child(2),
+.havoc-search-body > .havoc-search-section:nth-child(2) {
   animation-delay: 40ms;
 }
-.harbor-search-cascade > section:nth-child(3),
-.harbor-search-body > .harbor-search-section:nth-child(3) {
+.havoc-search-cascade > section:nth-child(3),
+.havoc-search-body > .havoc-search-section:nth-child(3) {
   animation-delay: 80ms;
 }
-.harbor-search-cascade > section:nth-child(n + 4),
-.harbor-search-body > .harbor-search-section:nth-child(n + 4) {
+.havoc-search-cascade > section:nth-child(n + 4),
+.havoc-search-body > .havoc-search-section:nth-child(n + 4) {
   animation-delay: 120ms;
 }
 
-@keyframes harbor-search-panel-out {
+@keyframes havoc-search-panel-out {
   from {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -3463,17 +3463,17 @@ html[data-theme-layout="minui"] .harbor-together-pill {
   }
 }
 
-.harbor-search-panel-in {
-  animation: harbor-search-panel-in 260ms var(--ease-out) backwards;
+.havoc-search-panel-in {
+  animation: havoc-search-panel-in 260ms var(--ease-out) backwards;
   transform-origin: top center;
 }
 
-.harbor-search-panel-out {
-  animation: harbor-search-panel-out 150ms cubic-bezier(0.7, 0, 0.84, 0) both;
+.havoc-search-panel-out {
+  animation: havoc-search-panel-out 150ms cubic-bezier(0.7, 0, 0.84, 0) both;
   transform-origin: top center;
 }
 
-@keyframes harbor-search-scrim-in {
+@keyframes havoc-search-scrim-in {
   from {
     opacity: 0;
   }
@@ -3482,7 +3482,7 @@ html[data-theme-layout="minui"] .harbor-together-pill {
   }
 }
 
-@keyframes harbor-search-scrim-out {
+@keyframes havoc-search-scrim-out {
   from {
     opacity: 1;
   }
@@ -3491,60 +3491,60 @@ html[data-theme-layout="minui"] .harbor-together-pill {
   }
 }
 
-.harbor-search-scrim-in {
-  animation: harbor-search-scrim-in 220ms ease-out both;
+.havoc-search-scrim-in {
+  animation: havoc-search-scrim-in 220ms ease-out both;
 }
 
-.harbor-search-scrim-out {
-  animation: harbor-search-scrim-out 150ms ease-in both;
+.havoc-search-scrim-out {
+  animation: havoc-search-scrim-out 150ms ease-in both;
 }
 
-.harbor-search-section {
-  animation: harbor-search-rise 260ms var(--ease-out) backwards;
+.havoc-search-section {
+  animation: havoc-search-rise 260ms var(--ease-out) backwards;
 }
 
-@keyframes harbor-rise-in {
+@keyframes havoc-rise-in {
   from {
     opacity: 0;
     transform: translateY(6px);
   }
 }
 
-.harbor-rise {
-  animation: harbor-rise-in 200ms var(--ease-out) backwards;
+.havoc-rise {
+  animation: havoc-rise-in 200ms var(--ease-out) backwards;
 }
 
-@keyframes harbor-check-ring {
+@keyframes havoc-check-ring {
   to {
     stroke-dashoffset: 0;
   }
 }
-@keyframes harbor-check-draw {
+@keyframes havoc-check-draw {
   to {
     stroke-dashoffset: 0;
   }
 }
-@keyframes harbor-view-in {
+@keyframes havoc-view-in {
   from {
     opacity: 0;
     transform: translateY(14px);
   }
 }
 
-@keyframes harbor-detail-fade {
+@keyframes havoc-detail-fade {
   from {
     opacity: 0;
   }
 }
-.harbor-detail-enter {
-  animation: harbor-detail-fade 260ms var(--ease-out) both;
+.havoc-detail-enter {
+  animation: havoc-detail-fade 260ms var(--ease-out) both;
 }
 @media (prefers-reduced-motion: reduce) {
-  .harbor-detail-enter {
+  .havoc-detail-enter {
     animation: none;
   }
 }
-.harbor-layer-active > * {
+.havoc-layer-active > * {
   opacity: 1;
 }
 @keyframes queue-in-right {
@@ -3574,12 +3574,12 @@ html[data-theme-layout="minui"] .harbor-together-pill {
 .queue-in-pop {
   animation: queue-in-pop 230ms var(--ease-out);
 }
-.harbor-skel {
+.havoc-skel {
   position: relative;
   overflow: hidden;
   border: 1px solid var(--color-edge-soft);
 }
-.harbor-skel::after {
+.havoc-skel::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -3590,20 +3590,20 @@ html[data-theme-layout="minui"] .harbor-together-pill {
     transparent 80%
   );
   transform: translateX(-100%);
-  animation: harbor-skel-sweep 1.5s ease-in-out infinite;
+  animation: havoc-skel-sweep 1.5s ease-in-out infinite;
 }
-@keyframes harbor-skel-sweep {
+@keyframes havoc-skel-sweep {
   to {
     transform: translateX(100%);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .harbor-skel::after {
+  .havoc-skel::after {
     display: none;
   }
 }
 
-@keyframes harbor-hist-in {
+@keyframes havoc-hist-in {
   from {
     opacity: 0;
     transform: translateY(10px);
@@ -3613,11 +3613,11 @@ html[data-theme-layout="minui"] .harbor-together-pill {
     transform: none;
   }
 }
-.harbor-hist-in {
-  animation: harbor-hist-in 440ms var(--ease-out) backwards;
+.havoc-hist-in {
+  animation: havoc-hist-in 440ms var(--ease-out) backwards;
 }
 @media (prefers-reduced-motion: reduce) {
-  .harbor-hist-in {
+  .havoc-hist-in {
     animation: none;
   }
 }
@@ -3680,7 +3680,7 @@ html[data-theme-layout="minui"] .harbor-together-pill {
   }
 }
 
-@keyframes harbor-flip-shade {
+@keyframes havoc-flip-shade {
   0% {
     opacity: 0;
   }
@@ -3692,9 +3692,9 @@ html[data-theme-layout="minui"] .harbor-together-pill {
   }
 }
 
-.harbor-flip-shade {
+.havoc-flip-shade {
   background: linear-gradient(to right, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.05));
-  animation: harbor-flip-shade 560ms ease-in-out;
+  animation: havoc-flip-shade 560ms ease-in-out;
 }
 
 @keyframes reader-tab-in {
@@ -3736,7 +3736,7 @@ html[data-theme-layout="minui"] .harbor-together-pill {
   appearance: none;
   height: 20px;
   background: transparent;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
 }
 .reader-slider::-webkit-slider-runnable-track {
   height: 8px;
@@ -3782,14 +3782,14 @@ html[data-theme-layout="minui"] .harbor-together-pill {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .harbor-search-panel-in,
-  .harbor-search-panel-out,
-  .harbor-search-scrim-in,
-  .harbor-search-scrim-out,
-  .harbor-search-section,
-  .harbor-search-cascade > section,
-  .harbor-search-body > .harbor-search-section,
-  .harbor-rise,
+  .havoc-search-panel-in,
+  .havoc-search-panel-out,
+  .havoc-search-scrim-in,
+  .havoc-search-scrim-out,
+  .havoc-search-section,
+  .havoc-search-cascade > section,
+  .havoc-search-body > .havoc-search-section,
+  .havoc-rise,
   .reader-tab-in {
     animation-duration: 1ms;
   }
@@ -3799,24 +3799,24 @@ html[data-theme-layout="minui"] .harbor-together-pill {
   }
 }
 
-html[data-theme-layout="minui"] .harbor-search-backdrop {
+html[data-theme-layout="minui"] .havoc-search-backdrop {
   background: var(--color-canvas);
   backdrop-filter: blur(22px) saturate(140%);
   -webkit-backdrop-filter: blur(22px) saturate(140%);
 }
 
-html[data-theme-layout="minui"] .harbor-service-tile {
+html[data-theme-layout="minui"] .havoc-service-tile {
   background: var(--color-surface);
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--color-ink) 6%, transparent),
     0 2px 6px -2px color-mix(in srgb, var(--color-canvas) 18%, transparent);
 }
 
-html[data-theme-layout="minui"] .harbor-service-tile:hover {
+html[data-theme-layout="minui"] .havoc-service-tile:hover {
   background: var(--color-elevated);
 }
 
-html[data-theme-layout="minui"] [data-harbor-player] {
+html[data-theme-layout="minui"] [data-havoc-player] {
   --color-canvas: #0a0a0c;
   --color-surface: #15151a;
   --color-elevated: #1d1d24;
@@ -3852,7 +3852,7 @@ html[data-theme-card="crunch"] header.fixed.top-0.z-\[60\].h-20 > div {
   gap: 0.25rem;
 }
 
-html[data-theme-card="crunch"] header.fixed.top-0.z-\[60\].h-20 button[aria-label="Harbor home"] {
+html[data-theme-card="crunch"] header.fixed.top-0.z-\[60\].h-20 button[aria-label="Havoc Cine home"] {
   color: var(--color-accent);
   padding-right: 0.75rem;
 }
@@ -3929,12 +3929,12 @@ html[data-theme-card="crunch"] .glass-card {
   box-shadow: 0 8px 24px -10px color-mix(in srgb, var(--color-canvas) 55%, transparent) !important;
 }
 
-html[data-theme-card="crunch"] .harbor-poster {
+html[data-theme-card="crunch"] .havoc-poster {
   border-radius: 4px;
 }
 
-html[data-theme-card="crunch"] .harbor-chat-toast,
-html[data-theme-card="crunch"] .harbor-together-pill {
+html[data-theme-card="crunch"] .havoc-chat-toast,
+html[data-theme-card="crunch"] .havoc-together-pill {
   background-color: var(--color-elevated) !important;
   background-image: none !important;
   border-color: var(--color-accent-soft) !important;
@@ -3942,19 +3942,19 @@ html[data-theme-card="crunch"] .harbor-together-pill {
   -webkit-backdrop-filter: blur(12px) saturate(140%);
 }
 
-html[data-theme-card="crunch"] .harbor-search-backdrop {
+html[data-theme-card="crunch"] .havoc-search-backdrop {
   background: color-mix(in srgb, var(--color-canvas) 92%, transparent);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
 
-html[data-theme-card="crunch"] .harbor-cinema-badge {
+html[data-theme-card="crunch"] .havoc-cinema-badge {
   color: var(--color-accent);
   border-color: var(--color-accent-soft);
 }
 
-html[data-theme-card="crunch"] [data-harbor-player] [role="slider"],
-html[data-theme-card="crunch"] [data-harbor-player] .player-progress-fill {
+html[data-theme-card="crunch"] [data-havoc-player] [role="slider"],
+html[data-theme-card="crunch"] [data-havoc-player] .player-progress-fill {
   background-color: var(--color-accent);
 }
 
@@ -3972,7 +3972,7 @@ html[data-theme-card="crunch"] header.fixed.top-0.z-\[60\].h-20 button[data-open
   color: var(--color-ink) !important;
 }
 
-html[data-theme-card="crunch"] .harbor-profile-dropdown {
+html[data-theme-card="crunch"] .havoc-profile-dropdown {
   position: fixed !important;
   top: 60px !important;
   right: 0 !important;
@@ -3993,26 +3993,26 @@ html[data-theme-card="crunch"] .harbor-profile-dropdown {
   z-index: 100 !important;
 }
 
-html[data-theme-card="crunch"] .harbor-profile-dropdown > div {
+html[data-theme-card="crunch"] .havoc-profile-dropdown > div {
   border-color: color-mix(in srgb, var(--color-ink) 5%, transparent) !important;
 }
 
-html[data-theme-card="crunch"] .harbor-profile-dropdown > div:first-child {
+html[data-theme-card="crunch"] .havoc-profile-dropdown > div:first-child {
   padding: 22px 24px !important;
 }
 
-html[data-theme-card="crunch"] .harbor-profile-dropdown > div:first-child > div:first-child {
+html[data-theme-card="crunch"] .havoc-profile-dropdown > div:first-child > div:first-child {
   font-size: 17px !important;
   font-weight: 700 !important;
 }
 
-html[data-theme-card="crunch"] .harbor-profile-dropdown > div:first-child > div:last-child {
+html[data-theme-card="crunch"] .havoc-profile-dropdown > div:first-child > div:last-child {
   font-size: 13px !important;
   margin-top: 4px !important;
 }
 
-html[data-theme-card="crunch"] .harbor-profile-dropdown button,
-html[data-theme-card="crunch"] .harbor-profile-dropdown a {
+html[data-theme-card="crunch"] .havoc-profile-dropdown button,
+html[data-theme-card="crunch"] .havoc-profile-dropdown a {
   padding-top: 16px !important;
   padding-bottom: 16px !important;
   padding-left: 24px !important;
@@ -4021,13 +4021,13 @@ html[data-theme-card="crunch"] .harbor-profile-dropdown a {
   gap: 14px !important;
 }
 
-html[data-theme-card="crunch"] .harbor-profile-dropdown button > svg,
-html[data-theme-card="crunch"] .harbor-profile-dropdown a > svg {
+html[data-theme-card="crunch"] .havoc-profile-dropdown button > svg,
+html[data-theme-card="crunch"] .havoc-profile-dropdown a > svg {
   width: 18px !important;
   height: 18px !important;
 }
 
-html[data-theme-card="crunch"] .harbor-profile-dropdown span.uppercase {
+html[data-theme-card="crunch"] .havoc-profile-dropdown span.uppercase {
   font-size: 11.5px !important;
   padding: 14px 24px 6px !important;
 }
@@ -4116,8 +4116,8 @@ html[data-theme-card="noir"] .glass-card {
   box-shadow: none !important;
 }
 
-html[data-theme-card="noir"] .harbor-chat-toast,
-html[data-theme-card="noir"] .harbor-together-pill {
+html[data-theme-card="noir"] .havoc-chat-toast,
+html[data-theme-card="noir"] .havoc-together-pill {
   background-color: var(--color-surface) !important;
   background-image: none !important;
   border-color: color-mix(in srgb, var(--color-ink) 8%, transparent) !important;
@@ -4125,18 +4125,18 @@ html[data-theme-card="noir"] .harbor-together-pill {
   -webkit-backdrop-filter: none !important;
 }
 
-html[data-theme-card="noir"] .harbor-search-backdrop {
+html[data-theme-card="noir"] .havoc-search-backdrop {
   background: color-mix(in srgb, var(--color-canvas) 96%, transparent);
   backdrop-filter: blur(20px) saturate(120%);
   -webkit-backdrop-filter: blur(20px) saturate(120%);
 }
 
-html[data-theme-card="noir"] .harbor-cinema-badge {
+html[data-theme-card="noir"] .havoc-cinema-badge {
   color: var(--color-ink);
   border-color: color-mix(in srgb, var(--color-ink) 18%, transparent);
 }
 
-html[data-theme-card="noir"] [data-harbor-player] {
+html[data-theme-card="noir"] [data-havoc-player] {
   --color-canvas: #000000;
   --color-surface: var(--color-surface);
   --color-elevated: var(--color-elevated);
@@ -4159,7 +4159,7 @@ html[data-theme-layout="minui"] .anime-award-banner-logo {
   filter: none;
 }
 
-@keyframes harbor-twinkle {
+@keyframes havoc-twinkle {
   0%,
   100% {
     opacity: 0.2;
@@ -4171,7 +4171,7 @@ html[data-theme-layout="minui"] .anime-award-banner-logo {
   }
 }
 
-@keyframes harbor-moon-bob {
+@keyframes havoc-moon-bob {
   0%,
   100% {
     transform: translateY(0);
@@ -4181,14 +4181,14 @@ html[data-theme-layout="minui"] .anime-award-banner-logo {
   }
 }
 
-.harbor-dracula-twinkle {
-  animation: harbor-twinkle 3.2s ease-in-out infinite;
+.havoc-dracula-twinkle {
+  animation: havoc-twinkle 3.2s ease-in-out infinite;
 }
-.harbor-dracula-moon {
-  animation: harbor-moon-bob 4.5s ease-in-out infinite;
+.havoc-dracula-moon {
+  animation: havoc-moon-bob 4.5s ease-in-out infinite;
 }
 
-@keyframes harbor-forest-ray {
+@keyframes havoc-forest-ray {
   0%,
   100% {
     opacity: 0.34;
@@ -4197,11 +4197,11 @@ html[data-theme-layout="minui"] .anime-award-banner-logo {
     opacity: 0.58;
   }
 }
-.harbor-forest-ray {
-  animation: harbor-forest-ray 7s ease-in-out infinite;
+.havoc-forest-ray {
+  animation: havoc-forest-ray 7s ease-in-out infinite;
 }
 
-@keyframes harbor-royal-bar-in {
+@keyframes havoc-royal-bar-in {
   from {
     opacity: 0;
     transform: translateY(-6px);
@@ -4211,10 +4211,10 @@ html[data-theme-layout="minui"] .anime-award-banner-logo {
     transform: none;
   }
 }
-.harbor-royal-bar {
-  animation: harbor-royal-bar-in 360ms var(--ease-out) backwards;
+.havoc-royal-bar {
+  animation: havoc-royal-bar-in 360ms var(--ease-out) backwards;
 }
-@keyframes harbor-royal-pop-in {
+@keyframes havoc-royal-pop-in {
   from {
     opacity: 0;
     transform: scale(0.94) translateY(-4px);
@@ -4224,11 +4224,11 @@ html[data-theme-layout="minui"] .anime-award-banner-logo {
     transform: none;
   }
 }
-.harbor-royal-menu {
+.havoc-royal-menu {
   transform-origin: top right;
-  animation: harbor-royal-pop-in 200ms var(--ease-out) backwards;
+  animation: havoc-royal-pop-in 200ms var(--ease-out) backwards;
 }
-@keyframes harbor-royal-glint {
+@keyframes havoc-royal-glint {
   0% {
     transform: translateY(-150%);
     opacity: 0;
@@ -4241,51 +4241,51 @@ html[data-theme-layout="minui"] .anime-award-banner-logo {
     opacity: 0;
   }
 }
-.harbor-royal-glint {
+.havoc-royal-glint {
   opacity: 0;
-  animation: harbor-royal-glint 1600ms var(--ease-out) 380ms 1 forwards;
+  animation: havoc-royal-glint 1600ms var(--ease-out) 380ms 1 forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .harbor-forest-ray,
-  .harbor-royal-glint {
+  .havoc-forest-ray,
+  .havoc-royal-glint {
     animation: none;
   }
 }
 
-.harbor-code .hc-com {
+.havoc-code .hc-com {
   color: #7f848e;
   font-style: italic;
 }
-.harbor-code .hc-str {
+.havoc-code .hc-str {
   color: #98c379;
 }
-.harbor-code .hc-num {
+.havoc-code .hc-num {
   color: #d19a66;
 }
-.harbor-code .hc-kw {
+.havoc-code .hc-kw {
   color: #c678dd;
 }
-.harbor-code .hc-at {
+.havoc-code .hc-at {
   color: #56b6c2;
 }
-.harbor-code .hc-tag {
+.havoc-code .hc-tag {
   color: #e06c75;
 }
-.harbor-code .hc-prop {
+.havoc-code .hc-prop {
   color: #61afef;
 }
-.harbor-code .hc-attr {
+.havoc-code .hc-attr {
   color: #d19a66;
 }
-.harbor-code .hc-punct {
+.havoc-code .hc-punct {
   color: #828a99;
 }
-.harbor-code textarea::selection {
+.havoc-code textarea::selection {
   background: #3e4451;
 }
 
-@keyframes harborFontIn {
+@keyframes havocFontIn {
   from {
     opacity: 0;
     transform: translateY(5px) scale(0.985);
@@ -4296,7 +4296,7 @@ html[data-theme-layout="minui"] .anime-award-banner-logo {
   }
 }
 
-@keyframes harbor-studio-in {
+@keyframes havoc-studio-in {
   from {
     opacity: 0;
     transform: scale(0.98);
@@ -4307,7 +4307,7 @@ html[data-theme-layout="minui"] .anime-award-banner-logo {
   }
 }
 
-@keyframes harbor-studio-tab-in {
+@keyframes havoc-studio-tab-in {
   from {
     opacity: 0;
     transform: translateY(7px) scale(1, 0.985);
@@ -4325,7 +4325,7 @@ html[data-theme-layout="minui"] .anime-award-banner-logo {
   }
 }
 
-@keyframes harbor-studio-tab-pop {
+@keyframes havoc-studio-tab-pop {
   from {
     transform: none;
   }
@@ -4340,23 +4340,23 @@ html[data-theme-layout="minui"] .anime-award-banner-logo {
   }
 }
 
-.harbor-studio-panel {
-  animation: harbor-studio-in 180ms cubic-bezier(0.32, 0.72, 0, 1) backwards;
+.havoc-studio-panel {
+  animation: havoc-studio-in 180ms cubic-bezier(0.32, 0.72, 0, 1) backwards;
 }
 
-.harbor-studio-body {
-  animation: harbor-studio-tab-in 240ms ease-in-out backwards;
+.havoc-studio-body {
+  animation: havoc-studio-tab-in 240ms ease-in-out backwards;
 }
 
-.harbor-studio-pop {
+.havoc-studio-pop {
   display: inline-block;
-  animation: harbor-studio-tab-pop 260ms ease-in-out backwards;
+  animation: havoc-studio-tab-pop 260ms ease-in-out backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .harbor-studio-panel,
-  .harbor-studio-body,
-  .harbor-studio-pop {
+  .havoc-studio-panel,
+  .havoc-studio-body,
+  .havoc-studio-pop {
     animation: none;
   }
 }
@@ -4384,7 +4384,7 @@ html[data-theme-layout="minui"] .anime-award-banner-logo {
 }
 
 /* The playback stage receives shortcut focus, not control-selection focus. */
-[data-harbor-player][tabindex="-1"]:focus {
+[data-havoc-player][tabindex="-1"]:focus {
   outline: none !important;
 }
 
@@ -4392,7 +4392,7 @@ html:not([data-input-modality="pointer"])
   :is(button, a, select, summary, input, textarea, [tabindex]):focus-visible:not(
     :where(
       [data-profile-picker][role="dialog"][tabindex="-1"],
-      [data-harbor-player][tabindex="-1"],
+      [data-havoc-player][tabindex="-1"],
       .hset-title[tabindex="-1"],
       .music-library-playlist-hero[tabindex="-1"],
       [data-search-overlay] input,
@@ -4410,7 +4410,7 @@ html:not([data-input-modality="pointer"])
    such a frame centres the crop, which is what cuts a subject off across the eyes. CloudStream
    anchors the same mismatch to the top instead -- the one thing its PercentageCropImageView
    exists to control -- so the band the artwork was framed around stays in view. */
-[data-plugins-hero] .harbor-hero-stage > img.object-cover {
+[data-plugins-hero] .havoc-hero-stage > img.object-cover {
   object-position: 50% 0%;
 }
 
@@ -4422,13 +4422,13 @@ html:not([data-input-modality="pointer"])
    styles on the root, and a style attribute outranks any author rule on that element.
    Scoped to popover roots so ordinary page cards keep the glass look. */
 html[data-theme-card="glass"]
-  :is(.harbor-profile-dropdown, .animate-popover-in, .animate-menu-pop, [role="menu"]) {
+  :is(.havoc-profile-dropdown, .animate-popover-in, .animate-menu-pop, [role="menu"]) {
   --color-surface: color-mix(in srgb, var(--color-canvas) 91%, white);
   --color-elevated: color-mix(in srgb, var(--color-canvas) 85%, white);
   --color-raised: color-mix(in srgb, var(--color-canvas) 79%, white);
 }
 
-html[data-theme-card="glass"] [data-harbor-player] {
+html[data-theme-card="glass"] [data-havoc-player] {
   --color-surface: color-mix(in srgb, var(--color-canvas) 92%, white);
   --color-elevated: color-mix(in srgb, var(--color-canvas) 86%, white);
   --color-raised: color-mix(in srgb, var(--color-canvas) 80%, white);
@@ -4453,7 +4453,7 @@ html[data-theme-card="glass"] .glass-card {
     0 18px 50px -22px color-mix(in srgb, var(--color-canvas) 70%, transparent);
 }
 
-html[data-theme-card="glass"] .harbor-together-surface {
+html[data-theme-card="glass"] .havoc-together-surface {
   background-color: color-mix(in srgb, var(--color-canvas) 90%, white);
   background-image: linear-gradient(
     color-mix(in srgb, var(--color-canvas) 86%, white),
@@ -4461,8 +4461,8 @@ html[data-theme-card="glass"] .harbor-together-surface {
   );
 }
 
-html[data-theme-card="glass"] .harbor-chat-toast,
-html[data-theme-card="glass"] .harbor-together-pill {
+html[data-theme-card="glass"] .havoc-chat-toast,
+html[data-theme-card="glass"] .havoc-together-pill {
   background-color: color-mix(in srgb, var(--color-canvas) 88%, white) !important;
   background-image: none !important;
   border-color: color-mix(in srgb, var(--color-ink) 14%, transparent) !important;
@@ -4482,7 +4482,7 @@ html[data-theme-card="glass"] .harbor-together-pill {
 }
 
 [dir="rtl"] .animate-popover-in,
-[dir="rtl"] .harbor-royal-menu {
+[dir="rtl"] .havoc-royal-menu {
   transform-origin: top left;
 }
 
@@ -4490,11 +4490,11 @@ html[data-theme-card="glass"] .harbor-together-pill {
   transform-origin: bottom center;
 }
 
-[dir="rtl"] .harbor-key {
+[dir="rtl"] .havoc-key {
   transform-origin: 69% 65%;
 }
 
-html[data-theme-card="crunch"][dir="rtl"] .harbor-profile-dropdown {
+html[data-theme-card="crunch"][dir="rtl"] .havoc-profile-dropdown {
   right: auto !important;
   left: 0 !important;
   box-shadow: 10px 0 30px -10px color-mix(in srgb, var(--color-canvas) 65%, transparent) !important;
@@ -4584,15 +4584,15 @@ html[data-theme-card="crunch"][dir="rtl"] .harbor-profile-dropdown {
   animation-delay: var(--ai-delay, 0ms);
 }
 
-.harbor-shimmer {
+.havoc-shimmer {
   overflow: hidden;
   border-radius: inherit;
   background: color-mix(in srgb, var(--color-elevated) 55%, transparent);
 }
-:where(.harbor-shimmer) {
+:where(.havoc-shimmer) {
   position: relative;
 }
-.harbor-shimmer::after {
+.havoc-shimmer::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -4603,22 +4603,22 @@ html[data-theme-card="crunch"][dir="rtl"] .harbor-profile-dropdown {
     transparent
   );
   transform: translateX(-100%);
-  animation: harbor-shimmer-sweep 1.4s ease-in-out infinite;
+  animation: havoc-shimmer-sweep 1.4s ease-in-out infinite;
   animation-delay: var(--ai-delay, 0ms);
 }
-.harbor-shimmer[data-idle]::after {
+.havoc-shimmer[data-idle]::after {
   display: none;
 }
 /* The poster reveal is driven from the DOM, not React: poster.tsx sets data-loaded on load, so a
    grid of a few hundred images costs no re-renders. See markLoaded in poster.tsx. */
-.harbor-poster-img {
+.havoc-poster-img {
   opacity: 0;
   transition: opacity 300ms ease-out;
 }
-.harbor-poster[data-loaded] .harbor-poster-img {
+.havoc-poster[data-loaded] .havoc-poster-img {
   opacity: 1;
 }
-.harbor-poster[data-loaded] .harbor-shimmer {
+.havoc-poster[data-loaded] .havoc-shimmer {
   display: none;
 }
 /* Active scrolling: a 300ms fade and an infinite shimmer cannot be perceived
@@ -4626,18 +4626,18 @@ html[data-theme-card="crunch"][dir="rtl"] .harbor-profile-dropdown {
    each mounted card starts an animation. The first fast scroll of Home revealed
    dozens at once and was the largest source of double-vsync frames, so pause both
    for the duration of the gesture. They return as soon as scrolling settles. */
-html[data-scrolling] .harbor-poster-img {
+html[data-scrolling] .havoc-poster-img {
   transition: none;
 }
-html[data-scrolling] .harbor-shimmer::after {
+html[data-scrolling] .havoc-shimmer::after {
   animation: none;
 }
 /* Idle shimmer off-screen: the poster sets data-idle on its root rather than on the shimmer, so
    the visibility observer can toggle it without a React render. */
-.harbor-poster[data-idle] .harbor-shimmer::after {
+.havoc-poster[data-idle] .havoc-shimmer::after {
   display: none;
 }
-.harbor-poster[data-poster-effect="off"] .harbor-poster-img {
+.havoc-poster[data-poster-effect="off"] .havoc-poster-img {
   opacity: 1;
   transition: none;
 }
@@ -4647,7 +4647,7 @@ html[data-scrolling] .harbor-shimmer::after {
 /* Discover mounts ~49 rows and shows one. Skipping the rest spares Blink their style, layout
    and paint until they are scrolled near; the auto keyword remembers each real height after
    its first pass, so the scrollbar settles instead of guessing forever. */
-.harbor-row-shell {
+.havoc-row-shell {
   content-visibility: auto;
   contain-intrinsic-size: auto 280px;
   /* Paint containment must leave room for the outset arrows and card hovers. */
@@ -4657,10 +4657,10 @@ html[data-scrolling] .harbor-shimmer::after {
    style, layout and paint into the frame that is already mounting its cards; on
    Discover's smooth-wheel session that showed as 14% missed frames, against 0.3%
    with `auto`. */
-.harbor-row-shell[data-row-near] {
+.havoc-row-shell[data-row-near] {
   content-visibility: auto;
 }
-.harbor-preview-img {
+.havoc-preview-img {
   background-color: var(--color-raised);
   background-image: linear-gradient(
     90deg,
@@ -4670,18 +4670,18 @@ html[data-scrolling] .harbor-shimmer::after {
   );
   background-size: 220% 100%;
   background-repeat: no-repeat;
-  animation: harbor-preview-sweep 1.6s ease-in-out infinite;
+  animation: havoc-preview-sweep 1.6s ease-in-out infinite;
 }
-.harbor-preview-img[data-ready="1"] {
+.havoc-preview-img[data-ready="1"] {
   animation: none;
   background-image: none;
   background-color: transparent;
 }
-.harbor-preview-img[data-blank="1"] {
+.havoc-preview-img[data-blank="1"] {
   animation: none;
   background-image: none;
 }
-@keyframes harbor-adskip-pill {
+@keyframes havoc-adskip-pill {
   from {
     opacity: 0;
     transform: translateX(14px) scale(0.9, 0.86);
@@ -4700,15 +4700,15 @@ html[data-scrolling] .harbor-shimmer::after {
     transform: none;
   }
 }
-.harbor-adskip-pill {
-  animation: harbor-adskip-pill 420ms ease-in-out 260ms backwards;
+.havoc-adskip-pill {
+  animation: havoc-adskip-pill 420ms ease-in-out 260ms backwards;
 }
 @media (prefers-reduced-motion: reduce) {
-  .harbor-adskip-pill {
+  .havoc-adskip-pill {
     animation: none;
   }
 }
-@keyframes harbor-preview-sweep {
+@keyframes havoc-preview-sweep {
   from {
     background-position: 200% 0;
   }
@@ -4717,17 +4717,17 @@ html[data-scrolling] .harbor-shimmer::after {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .harbor-preview-img {
+  .havoc-preview-img {
     animation: none;
   }
 }
-@keyframes harbor-shimmer-sweep {
+@keyframes havoc-shimmer-sweep {
   to {
     transform: translateX(100%);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .harbor-shimmer::after {
+  .havoc-shimmer::after {
     animation: none;
   }
 }
@@ -4830,7 +4830,7 @@ html[data-scrolling] .harbor-shimmer::after {
   }
 }
 
-.harbor-settings-shell {
+.havoc-settings-shell {
   --hset-nav-w: 288px;
   --hset-toolbar-h: 72px;
   --hset-footer-h: 64px;
@@ -4990,7 +4990,7 @@ html[data-scrolling] .harbor-shimmer::after {
   overflow-x: hidden;
   overflow-y: auto;
   background: var(--color-canvas);
-  padding-block: 8px calc(48px + var(--harbor-dock-gap, 0px));
+  padding-block: 8px calc(48px + var(--havoc-dock-gap, 0px));
   padding-inline: var(--hset-pad-inline);
   scroll-padding-block: 16px;
 }
@@ -5005,7 +5005,7 @@ html[data-scrolling] .harbor-shimmer::after {
 }
 
 .hset-main:has(.hset-footer) {
-  margin-block-end: var(--harbor-dock-gap, 0px);
+  margin-block-end: var(--havoc-dock-gap, 0px);
   padding-block-end: 0;
   scroll-padding-block-end: calc(var(--hset-footer-h) + 16px);
 }
@@ -5049,7 +5049,7 @@ html[data-scrolling] .harbor-shimmer::after {
   background: transparent;
   color: var(--color-ink-muted);
   text-align: start;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
   transition:
     background-color 120ms var(--ease-out),
     color 120ms var(--ease-out);
@@ -5136,24 +5136,24 @@ html[data-scrolling] .harbor-shimmer::after {
   color: var(--color-ink-subtle);
 }
 
-.harbor-settings-group {
+.havoc-settings-group {
   display: flex;
   flex-direction: column;
   gap: 0;
 }
 
-.harbor-settings-group > * + *:not(.hset-row),
-.harbor-settings-group > *:not(.hset-row) + .hset-row {
+.havoc-settings-group > * + *:not(.hset-row),
+.havoc-settings-group > *:not(.hset-row) + .hset-row {
   margin-block-start: var(--hset-group-gap);
 }
 
-.harbor-settings-section + .harbor-settings-section {
+.havoc-settings-section + .havoc-settings-section {
   margin-block-start: 0;
   padding-block-start: 0;
   border-block-start: 0;
 }
 
-.hset-main .harbor-cascade {
+.hset-main .havoc-cascade {
   row-gap: 36px;
 }
 
@@ -5195,7 +5195,7 @@ html[data-scrolling] .harbor-shimmer::after {
   text-align: end;
 }
 
-.harbor-settings-group > .hset-profile-identity + .hset-row {
+.havoc-settings-group > .hset-profile-identity + .hset-row {
   margin-block-start: 4px;
 }
 
@@ -5229,7 +5229,7 @@ html[data-scrolling] .harbor-shimmer::after {
   }
 }
 
-.harbor-settings-label {
+.havoc-settings-label {
   min-block-size: 17px;
   margin: 0;
   color: var(--color-ink-subtle);
@@ -5240,7 +5240,7 @@ html[data-scrolling] .harbor-shimmer::after {
   text-transform: uppercase;
 }
 
-.harbor-settings-section > .harbor-settings-label {
+.havoc-settings-section > .havoc-settings-label {
   min-block-size: var(--hset-nav-label-h, 38px);
   display: flex;
   align-items: center;
@@ -5299,7 +5299,7 @@ html[data-scrolling] .harbor-shimmer::after {
 }
 
 .hset-row[data-interactive] {
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
 }
 
 .hset-row[data-interactive]:hover {
@@ -5577,7 +5577,7 @@ html[data-scrolling] .harbor-shimmer::after {
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
   transition:
     background-color 120ms var(--ease-out),
     color 120ms var(--ease-out),
@@ -5701,24 +5701,24 @@ textarea.hset-field {
   color: var(--color-ink-subtle);
 }
 
-.harbor-settings-shell :focus-visible {
+.havoc-settings-shell :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
-.harbor-settings-shell .hset-title[tabindex="-1"]:focus-visible {
+.havoc-settings-shell .hset-title[tabindex="-1"]:focus-visible {
   outline: none;
 }
 
-.harbor-settings-shell input:focus-visible,
-.harbor-settings-shell textarea:focus-visible,
-.harbor-settings-shell :focus-within > input,
-.harbor-settings-shell :focus-within > textarea {
+.havoc-settings-shell input:focus-visible,
+.havoc-settings-shell textarea:focus-visible,
+.havoc-settings-shell :focus-within > input,
+.havoc-settings-shell :focus-within > textarea {
   outline: none;
 }
 
 .hset-field:focus-within,
-.harbor-settings-shell [class*="focus-within:bg-raised"]:focus-within {
+.havoc-settings-shell [class*="focus-within:bg-raised"]:focus-within {
   outline: none;
   box-shadow: inset 0 0 0 1px var(--color-edge);
 }
@@ -5767,7 +5767,7 @@ html:not([data-input-modality="pointer"]) [data-settings-search-field]:has(input
 }
 
 @media (max-width: 899px) {
-  .harbor-settings-shell {
+  .havoc-settings-shell {
     --hset-toolbar-h: 56px;
   }
   .hset-tools {
@@ -5835,21 +5835,21 @@ html:not([data-input-modality="pointer"]) [data-settings-search-field]:has(input
 }
 
 @media (max-width: 639px) {
-  .harbor-settings-shell {
+  .havoc-settings-shell {
     --hset-pad-inline: 20px;
     --hset-row-gutter: 16px;
   }
 }
 
-.harbor-nav-expand {
-  animation: harbor-nav-expand 180ms ease-in-out;
+.havoc-nav-expand {
+  animation: havoc-nav-expand 180ms ease-in-out;
   overflow: clip;
 }
 
 .hset-sidebar [class*="no-press"]:active:not(:disabled) {
   background: var(--color-raised);
 }
-@keyframes harbor-nav-expand {
+@keyframes havoc-nav-expand {
   from {
     opacity: 0;
     grid-template-rows: 0fr;
@@ -5862,7 +5862,7 @@ html:not([data-input-modality="pointer"]) [data-settings-search-field]:has(input
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .harbor-nav-expand {
+  .havoc-nav-expand {
     animation: none;
   }
 }
@@ -6385,7 +6385,7 @@ html:not([data-input-modality="pointer"]) [data-settings-search-field]:has(input
   color: var(--color-ink-muted);
   font-size: 13.5px;
   font-weight: 600;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
   transition:
     background-color 150ms var(--ease-out),
     color 150ms var(--ease-out);
@@ -6431,7 +6431,7 @@ html:not([data-input-modality="pointer"]) [data-settings-search-field]:has(input
   color: var(--color-ink-muted);
   font-size: 12.5px;
   font-weight: 600;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
   transition:
     background-color 150ms var(--ease-out),
     color 150ms var(--ease-out),
@@ -6684,7 +6684,7 @@ html:not([data-input-modality="pointer"]) [data-settings-search-field]:has(input
   color: var(--color-ink);
 }
 
-.harbor-spinner {
+.havoc-spinner {
   display: inline-block;
   flex: none;
   border-style: dotted;
@@ -6692,17 +6692,17 @@ html:not([data-input-modality="pointer"]) [data-settings-search-field]:has(input
   border-right-color: color-mix(in srgb, currentColor 30%, transparent);
   border-radius: 50%;
   opacity: 0.72;
-  animation: harbor-spinner-turn 1.35s linear infinite;
+  animation: havoc-spinner-turn 1.35s linear infinite;
 }
 
-@keyframes harbor-spinner-turn {
+@keyframes havoc-spinner-turn {
   to {
     transform: rotate(360deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .harbor-spinner {
+  .havoc-spinner {
     animation-duration: 3.6s;
   }
 }
@@ -6715,7 +6715,7 @@ html:not([data-input-modality="pointer"]) [data-settings-search-field]:has(input
   gap: 0;
   inline-size: 100%;
   min-block-size: 0;
-  padding: 0 0 calc(16px + var(--harbor-dock-gap, 0px));
+  padding: 0 0 calc(16px + var(--havoc-dock-gap, 0px));
   background: var(--hset-sidebar-bg);
   overflow: hidden;
 }
@@ -6830,7 +6830,7 @@ html:not([data-input-modality="pointer"]) [data-settings-search-field]:has(input
   background: transparent;
   color: var(--color-ink-muted);
   text-align: start;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
   transition:
     background 150ms var(--ease-out),
     color 150ms var(--ease-out);
@@ -6970,7 +6970,7 @@ html:not([data-input-modality="pointer"]) [data-settings-search-field]:has(input
 
 button.hset-rail-me,
 .hset-rail-me[data-interactive] {
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
 }
 
 button.hset-rail-me:hover,
@@ -7043,7 +7043,7 @@ button.hset-rail-me:hover,
   background: var(--color-elevated);
   color: var(--color-ink);
   text-align: start;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
   transition:
     background 150ms var(--ease-out),
     color 150ms var(--ease-out);
@@ -7190,7 +7190,7 @@ button.hset-rail-me:hover,
   align-items: flex-start;
   gap: 14px;
   padding: 18px 20px;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
 }
 
 .hset-source-option + .hset-source-option {
@@ -7221,7 +7221,7 @@ button.hset-rail-me:hover,
   background: radial-gradient(circle, var(--color-ink) 0 4px, transparent 4.5px);
 }
 
-.harbor-settings-shell .hset-source-option > input:focus-visible {
+.havoc-settings-shell .hset-source-option > input:focus-visible {
   outline: 2px solid var(--color-ink-muted) !important;
   outline-offset: 3px;
 }
@@ -7250,7 +7250,7 @@ button.hset-rail-me:hover,
   border: 0;
   background: transparent;
   padding: 0;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
   border-radius: 999px;
 }
 
@@ -7327,15 +7327,15 @@ button.hset-rail-me:hover,
 .hset-workbench-preview {
   min-width: 0;
 }
-.harbor-settings-shell button[aria-haspopup="listbox"] {
+.havoc-settings-shell button[aria-haspopup="listbox"] {
   border: 1px solid var(--color-edge-soft);
   border-radius: 8px;
   background: var(--color-elevated);
   font-size: 15px;
   line-height: 22px;
 }
-.harbor-settings-shell button[aria-haspopup="listbox"]:hover,
-.harbor-settings-shell button[aria-haspopup="listbox"][aria-expanded="true"] {
+.havoc-settings-shell button[aria-haspopup="listbox"]:hover,
+.havoc-settings-shell button[aria-haspopup="listbox"][aria-expanded="true"] {
   border-color: var(--color-edge);
   background: var(--color-raised);
 }
@@ -7445,7 +7445,7 @@ button.hset-rail-me:hover,
 .hset-onscreen {
   container-type: inline-size;
 }
-.hset-form-page > .harbor-settings-section + .harbor-settings-section {
+.hset-form-page > .havoc-settings-section + .havoc-settings-section {
   padding-block-start: 28px;
   border-block-start: 1px solid var(--color-edge-soft);
 }
@@ -7658,23 +7658,23 @@ button.hset-rail-me:hover,
   outline-offset: 2px;
 }
 
-.harbor-queue-tile {
+.havoc-queue-tile {
   --poster-radius: var(--radius-md);
 }
 
-[data-nav-editing="true"] [data-harbor-nav]:hover {
+[data-nav-editing="true"] [data-havoc-nav]:hover {
   animation: none !important;
 }
-[data-nav-editing="true"] [data-harbor-nav] {
+[data-nav-editing="true"] [data-havoc-nav] {
   margin: 1px 2px !important;
 }
 @media (prefers-reduced-motion: no-preference) {
-  [data-nav-editing="true"] [data-harbor-nav] {
+  [data-nav-editing="true"] [data-havoc-nav] {
     transition: transform 160ms ease-out !important;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  [data-nav-editing="true"] [data-harbor-nav] {
+  [data-nav-editing="true"] [data-havoc-nav] {
     transition: none !important;
   }
 }
@@ -8082,7 +8082,7 @@ button.hset-rail-me:hover,
   }
 }
 
-@keyframes harbor-picker-in {
+@keyframes havoc-picker-in {
   from {
     opacity: 0;
     transform: translateY(14px) scale(0.96);
@@ -8094,11 +8094,11 @@ button.hset-rail-me:hover,
 }
 
 .animate-picker-in {
-  animation: harbor-picker-in 280ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: havoc-picker-in 280ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 .animate-picker-scrim {
-  animation: harbor-fade-in 240ms ease-out both;
+  animation: havoc-fade-in 240ms ease-out both;
 }
 
 /* Profile themes: the palette arrives as CSS custom properties on the profile root, so

@@ -4,7 +4,7 @@ import test from "node:test";
 import ts from "typescript";
 import type { LocalEntry } from "../src/lib/local-library.ts";
 
-const KEY = "harbor.library.local.v1";
+const KEY = "havoc.library.local.v1";
 
 function load(path: string, mocks: Record<string, unknown>, storage: unknown) {
   const output = ts.transpileModule(readFileSync(path, "utf8"), {

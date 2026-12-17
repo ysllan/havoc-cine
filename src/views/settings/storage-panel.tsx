@@ -17,7 +17,7 @@ import { ROW_DESC, SettingGroup, SettingRow } from "./kit";
 import { TempFilesCard } from "./temp-files-card";
 
 const CLEAR_BTN =
-  "harbor-press-pop flex h-11 shrink-0 items-center gap-2 rounded-[8px] border px-4 text-[15px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "havoc-press-pop flex h-11 shrink-0 items-center gap-2 rounded-[8px] border px-4 text-[15px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 const CLEAR_IDLE = `${CLEAR_BTN} border-edge-soft bg-elevated text-ink-subtle hover:border-danger/40 hover:text-danger`;
 const CLEAR_ARMED = `${CLEAR_BTN} border-danger/40 bg-elevated text-danger`;
@@ -39,21 +39,21 @@ function fmtPercent(pct: number): string {
 
 /** One cache writes an entry per request, so families collapse into a single readable row. */
 const FAMILIES = [
-  "harbor.ebook.openlibrary.",
-  "harbor.ebook.",
-  "harbor.cinemeta.",
-  "harbor.awards.",
-  "harbor.music.",
-  "harbor.addon.",
+  "havoc.ebook.openlibrary.",
+  "havoc.ebook.",
+  "havoc.cinemeta.",
+  "havoc.awards.",
+  "havoc.music.",
+  "havoc.addon.",
 ];
 
 const FAMILY_NAMES: Record<string, string> = {
-  "harbor.ebook.openlibrary.": "eBook lookup cache",
-  "harbor.ebook.": "eBook data",
-  "harbor.cinemeta.": "Cinemeta meta",
-  "harbor.awards.": "Awards cache",
-  "harbor.music.": "Music preferences",
-  "harbor.addon.": "Addon data",
+  "havoc.ebook.openlibrary.": "eBook lookup cache",
+  "havoc.ebook.": "eBook data",
+  "havoc.cinemeta.": "Cinemeta meta",
+  "havoc.awards.": "Awards cache",
+  "havoc.music.": "Music preferences",
+  "havoc.addon.": "Addon data",
 };
 
 function localStorageBreakdown(): {
@@ -91,17 +91,17 @@ function localStorageBreakdown(): {
 function friendlyKey(key: string): string {
   if (FAMILY_NAMES[key]) return FAMILY_NAMES[key];
   const known: Record<string, string> = {
-    "harbor.jikancatalog2": "Anime catalog cache",
-    "harbor.awards.wikidata": "Awards cache",
-    "harbor.heroPool": "Featured titles cache",
-    "harbor.settings.shared": "Shared preferences",
-    "harbor.settings": "Profile preferences",
-    "harbor.armcache": "Anime title matching",
+    "havoc.jikancatalog2": "Anime catalog cache",
+    "havoc.awards.wikidata": "Awards cache",
+    "havoc.heroPool": "Featured titles cache",
+    "havoc.settings.shared": "Shared preferences",
+    "havoc.settings": "Profile preferences",
+    "havoc.armcache": "Anime title matching",
   };
   const base = key.replace(/\.v\d+$/, "");
   if (known[base]) return known[base];
   const words = key
-    .replace(/^harbor\./, "")
+    .replace(/^havoc\./, "")
     .replace(/\.v\d+$/, "")
     .replace(/([a-z])([A-Z])/g, "$1 $2")
     .replace(/[-_.]/g, " ")
@@ -256,8 +256,8 @@ export function StoragePanel() {
     };
     return {
       picker: pickerCacheCount(),
-      manga: bytesOfPrefix("harbor.manga.cache.v2."),
-      dead: bytesOfKey("harbor.dead-streams.v1"),
+      manga: bytesOfPrefix("havoc.manga.cache.v2."),
+      dead: bytesOfKey("havoc.dead-streams.v1"),
     };
   }, [tick]);
 
@@ -285,7 +285,7 @@ export function StoragePanel() {
   );
 
   return (
-    <div key={tab} className="harbor-cascade flex flex-col gap-10">
+    <div key={tab} className="havoc-cascade flex flex-col gap-10">
       {tab === "overview" && (
         <>
           <Section
@@ -453,7 +453,7 @@ export function StoragePanel() {
             />
             <ClearRow
               title={t("Dead stream marks")}
-              sub={t("Sources Harbor flagged as broken. Clear to give them another chance.")}
+              sub={t("Sources Havoc Cine flagged as broken. Clear to give them another chance.")}
               usage={fmtBytes(cacheUsage.dead)}
               onClear={() => {
                 clearDeadStreams();

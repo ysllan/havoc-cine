@@ -62,7 +62,7 @@ export function createSpooktoberEnvironment({root,scroller,body,overlay,onIntent
   pushState:(state,_title,url)=>historyMove(state,url,true),replaceState:(state,_title,url)=>historyMove(state,url,false),
   back(){if(historyIndex){const previous=historyEntries[--historyIndex];currentUrl=new URL(previous.url);events.dispatchEvent(new PopStateEvent('popstate',{state:previous.state}))}},
  };
- const location={get href(){return currentUrl.href},get origin(){return nativeWindow.location.origin},get pathname(){return currentUrl.pathname},get search(){return ''},get hash(){return currentUrl.hash},reload(){onIntent({channel:'harbor-spooktober',intent:'reload'})}};
+ const location={get href(){return currentUrl.href},get origin(){return nativeWindow.location.origin},get pathname(){return currentUrl.pathname},get search(){return ''},get hash(){return currentUrl.hash},reload(){onIntent({channel:'havoc-spooktober',intent:'reload'})}};
  function scheduleTimer(timer){timer.deadline=performance.now()+timer.remaining;timer.handle=nativeWindow.setTimeout(()=>{if(disposed)return;timers.delete(timer.id);timer.callback(...timer.args)},timer.remaining)}
  function setTimeout(callback,delay=0,...args){if(disposed)return 0;const id=++sequence,timer={id,callback,args,remaining:Math.max(0,delay),handle:0,deadline:0};timers.set(id,timer);if(active)scheduleTimer(timer);return id}
  function clearTimeout(id){const timer=timers.get(id);if(timer)nativeWindow.clearTimeout(timer.handle);timers.delete(id)}

@@ -366,7 +366,7 @@ const player: Record<string, string> = {
   default: "デフォルト",
   "loading more…": "さらに読み込み中…",
   min: "分",
-  "mpv is required for recording. Install mpv and restart Harbor.":
+  "mpv is required for recording. Install mpv and restart Havoc Cine.":
     "録画にはmpvが必要です。mpvをインストールしてHAVOC CINEを再起動してください。",
   "to close": "で閉じる",
   "unsaved changes": "未保存の変更",
@@ -458,7 +458,7 @@ const player: Record<string, string> = {
   "Reloading the stream…": "ストリームを再読み込み中…",
   "Couldn't reload the stream. Try picking another source.":
     "ストリームを再読み込みできませんでした。別のソースを選んでみてください。",
-  "Harbor's streaming server only runs in the desktop app.":
+  "Havoc Cine's streaming server only runs in the desktop app.":
     "HAVOC CINEのストリーミングサーバーはデスクトップアプリでのみ動作します。",
   "Restarting the streaming server…": "ストリーミングサーバーを再起動中…",
   "Couldn't restart the streaming server.": "ストリーミングサーバーを再起動できませんでした。",

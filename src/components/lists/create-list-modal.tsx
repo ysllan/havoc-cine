@@ -45,9 +45,9 @@ export function CreateListModal({
 
   return createPortal(
     <div
-      data-harbor-context-layer={contextLayer || undefined}
+      data-havoc-context-layer={contextLayer || undefined}
       data-context-submenu={contextLayer || undefined}
-      data-harbor-menu-panel={contextLayer || undefined}
+      data-havoc-menu-panel={contextLayer || undefined}
       style={contextLayer ? { zIndex: 2147482002 } : undefined}
       className="animate-fade-in fixed inset-0 z-[230] flex items-center justify-center bg-canvas/80"
       onClick={onClose}

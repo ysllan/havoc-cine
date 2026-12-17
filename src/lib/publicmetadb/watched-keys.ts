@@ -4,7 +4,7 @@ import { fetchPmdbWatchedKeySet } from "./history";
 import { getImdbForTmdb } from "./mappings";
 import { getSession } from "./session";
 
-const BASE_KEY = "harbor.publicmetadb.watched.v1";
+const BASE_KEY = "havoc.publicmetadb.watched.v1";
 const PEEK_TTL_MS = 24 * 60 * 60 * 1000;
 const ENRICH_POOL = 5;
 const ENRICH_MAX_IDS = 100;
@@ -73,7 +73,7 @@ function num(value: string): number | null {
 }
 
 /**
- * Converts PMDB-shaped watched keys into the Trakt-shaped keys Harbor's
+ * Converts PMDB-shaped watched keys into the Trakt-shaped keys Havoc Cine's
  * consumers match on (`imdb:tt…[:S:E]`, `tmdb:{id}[:S:E]`), plus title-level
  * keys for the catalog hide-watched truncation. Bare `S:E` keys are dropped:
  * without a show scope they collide across shows. Cross-ID counterparts come

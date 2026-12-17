@@ -65,8 +65,8 @@ function QueueBasketContent() {
       setPanel("subscriptions");
       setOpen(true);
     };
-    window.addEventListener("harbor:queue-subscriptions-open", openSubscriptions);
-    return () => window.removeEventListener("harbor:queue-subscriptions-open", openSubscriptions);
+    window.addEventListener("havoc:queue-subscriptions-open", openSubscriptions);
+    return () => window.removeEventListener("havoc:queue-subscriptions-open", openSubscriptions);
   }, []);
   queueRef.current = queue;
 

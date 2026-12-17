@@ -54,8 +54,8 @@ import {
   type SyncState,
 } from "./protocol";
 
-const CLIENT_ID_KEY = "harbor.together.clientId";
-const NAME_KEY = "harbor.together.name";
+const CLIENT_ID_KEY = "havoc.together.clientId";
+const NAME_KEY = "havoc.together.name";
 
 export type {
   ChatMessage,

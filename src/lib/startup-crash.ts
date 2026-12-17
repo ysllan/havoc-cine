@@ -1,4 +1,4 @@
-import type { HarborError } from "@/components/error-view";
+import type { HavocError } from "@/components/error-view";
 
 export type StartupCrashReport = {
   kind: "panic";
@@ -19,12 +19,12 @@ export function loadStartupCrashReport(): Promise<StartupCrashReport | null> {
   return startupReportPromise;
 }
 
-export function startupCrashToHarborError(report: StartupCrashReport): HarborError {
+export function startupCrashToHavocError(report: StartupCrashReport): HavocError {
   return {
     code: "NativePanic",
     title: "Previous native crash",
     message:
-      "Sorry — Harbor crashed the last time it was running. You can review the details and choose whether to send a report.",
+      "Sorry — Havoc Cine crashed the last time it was running. You can review the details and choose whether to send a report.",
     detail: [
       `Version: ${report.version}`,
       `Platform: ${report.platform}`,

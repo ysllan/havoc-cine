@@ -385,14 +385,14 @@ const zh: Record<string, string> = {
   ...liveWeb,
   ...seekSteps,
   "Refract sync": "Refract 同步",
-  "Sync watched history and Harbor watchlist changes with Refract.":
+  "Sync watched history and Havoc Cine watchlist changes with Refract.":
     "将观看记录和 HAVOC CINE 待看列表的变更同步到 Refract。",
   "Refract personal API key": "Refract 个人 API 密钥",
   "Verifying...": "正在验证…",
   "Connect Refract": "连接 Refract",
-  "Refract key saved in Harbor's secret store": "Refract 密钥已保存在 HAVOC CINE 的安全凭据存储中",
+  "Refract key saved in Havoc Cine's secret store": "Refract 密钥已保存在 HAVOC CINE 的安全凭据存储中",
   "Sync watched history and watchlist": "同步观看记录和待看列表",
-  "Send watched history and watchlist changes from Harbor to Refract. Only the primary Harbor profile is synced.":
+  "Send watched history and watchlist changes from Havoc Cine to Refract. Only the primary Havoc Cine profile is synced.":
     "将 HAVOC CINE 的观看记录和待看列表变更发送到 Refract。仅同步 HAVOC CINE 的主用户档案。",
   "Retry pending watches": "重试待发送的观看记录",
   "Disconnect Refract": "断开 Refract 连接",
@@ -406,9 +406,9 @@ const zh: Record<string, string> = {
   "Automatic watch threshold": "自动记录观看的阈值",
   "After {count} minutes": "{count} 分钟后",
   "{count}% (default)": "{count}%（默认）",
-  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Harbor's own completion threshold is unchanged.":
+  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Havoc Cine's own completion threshold is unchanged.":
     "播放达到所选时长或百分比时，将电影或剧集记录到 Refract。跳转至阈值之后也会触发记录。提前记录会在 Refract 中标记为已观看，而非部分观看。HAVOC CINE 自身的观看完成阈值保持不变。",
-  "Harbor → Refract Plan to Watch": "HAVOC CINE → Refract 待看列表",
+  "Havoc Cine → Refract Plan to Watch": "HAVOC CINE → Refract 待看列表",
   "New watchlist additions and removals are sent automatically while sync is enabled. Requires library:write; reconnect with an updated key if needed. Existing Refract history and other library statuses are preserved.":
     "启用同步后，待看列表中的新增和移除操作会自动发送。需要 library:write 权限；如有必要，请使用更新后的密钥重新连接。现有 Refract 历史记录和其他媒体库状态将保留。",
   "{sent} sent · {pending} pending · {failed} unmatched":

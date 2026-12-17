@@ -40,7 +40,7 @@ function harness(successfulScheme: "tmdb" | "imdb") {
     },
     "./identity": { streamKey },
     "@/lib/debug": { dlog() {}, dwarn() {} },
-    "@/lib/fetch-fallback-policy": { isHarborFetchPolicyError: () => false },
+    "@/lib/fetch-fallback-policy": { isHavocFetchPolicyError: () => false },
     "@/lib/local-network": { isLocalNetworkUrl: () => false },
     "./addon-detect": {
       detectAddonFamily: () => "other",

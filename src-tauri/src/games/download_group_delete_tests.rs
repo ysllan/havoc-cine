@@ -4,7 +4,7 @@ struct Fixture(PathBuf);
 impl Fixture {
     fn new() -> Self {
         let root = std::env::temp_dir().join(format!(
-            "harbor-group-delete-test-{}-{}",
+            "havoc-group-delete-test-{}-{}",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
@@ -37,7 +37,7 @@ fn ordinary_directories_can_be_reviewed_without_removing_them() {
     let fixture = Fixture::new();
     let dir = fixture.0.join("torrent-folder");
     fs::create_dir(&dir).unwrap();
-    fs::write(dir.join(".harbor-torrent"), "test").unwrap();
+    fs::write(dir.join(".havoc-torrent"), "test").unwrap();
     fs::create_dir(dir.join("nested")).unwrap();
     fs::write(dir.join("nested").join("game.bin"), "data").unwrap();
     assert!(owned_tree(&dir).is_ok());

@@ -225,8 +225,8 @@ export type LetterboxdReview = {
 // Scrape reviews directly from letterboxd.com — bypasses Stremboxd's 2-review
 // English-only limit (see fetchLetterboxdReviewsDirect below).
 // Cloudflare-protected fetch helper — sends browser-like headers that
-// harbor_fetch (Rust reqwest) uses to bypass Letterboxd's Cloudflare challenge.
-// safeFetch already sends a good User-Agent via harbor_fetch, but we add
+// havoc_fetch (Rust reqwest) uses to bypass Letterboxd's Cloudflare challenge.
+// safeFetch already sends a good User-Agent via havoc_fetch, but we add
 // Accept-Language and a Referer hint to improve pass-through.
 async function fetchWithCloudflareBypass(url: string): Promise<Response> {
   const headers: Record<string, string> = {
@@ -668,7 +668,7 @@ export async function loginLetterboxd(
     res = await fetch(url, { method: "POST", headers, body });
   } catch {
     // safeFetch in Tauri has no fallback for POST — retry with the plugin
-    // directly if the Rust harbor_fetch command failed.
+    // directly if the Rust havoc_fetch command failed.
     try {
       const { fetch: tauriFetch } = await import("@tauri-apps/plugin-http");
       res = await tauriFetch(url, { method: "POST", headers, body });

@@ -76,9 +76,9 @@ fn structured_destinations_take_priority_and_inert_markup_is_not_read() {
     assert_eq!(read(&duplicate).items.len(), 2);
 }
 #[test]
-#[ignore = "Requires original creator HTML via HARBOR_SIMS_CC_FIXTURES"]
+#[ignore = "Requires original creator HTML via HAVOC_SIMS_CC_FIXTURES"]
 fn original_mini_luxury_house_retains_all_four_creator_wall_links() {
-    let root = std::path::PathBuf::from(std::env::var("HARBOR_SIMS_CC_FIXTURES").unwrap());
+    let root = std::path::PathBuf::from(std::env::var("HAVOC_SIMS_CC_FIXTURES").unwrap());
     let value =
         super::super::read(&std::fs::read_to_string(root.join("mts-mini-luxury.html")).unwrap());
     assert!(!value.listed && value.items.is_empty());

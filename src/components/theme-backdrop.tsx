@@ -18,8 +18,8 @@ export function ThemeBackdrop() {
   // canvas macOS needs; drop that paint while the image is up.
   useEffect(() => {
     const root = document.documentElement;
-    root.toggleAttribute("data-harbor-backdrop", !!img && !player);
-    return () => root.removeAttribute("data-harbor-backdrop");
+    root.toggleAttribute("data-havoc-backdrop", !!img && !player);
+    return () => root.removeAttribute("data-havoc-backdrop");
   }, [img, player]);
 
   if (player) return null;

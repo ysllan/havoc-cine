@@ -12,17 +12,17 @@ import {
 
 const ENTRY = {
   version: "1.0.1",
-  win: "https://github.com/HarborCommunity/Harbor/releases/download/v1.0.1-beta/harbor-shipyard-v1.0.1-beta.exe",
+  win: "https://github.com/Havoc/HavocCine/releases/download/v1.0.1-beta/havoc-cine-installer-v1.0.1-beta.exe",
   winSig:
-    "https://github.com/HarborCommunity/Harbor/releases/download/v1.0.1-beta/harbor-shipyard-v1.0.1-beta.exe.sig",
-  mac: "https://github.com/HarborCommunity/Harbor/releases/download/v1.0.1-beta/Harbor_1.0.1_aarch64.dmg",
+    "https://github.com/Havoc/HavocCine/releases/download/v1.0.1-beta/havoc-cine-installer-v1.0.1-beta.exe.sig",
+  mac: "https://github.com/Havoc/HavocCine/releases/download/v1.0.1-beta/Havoc Cine_1.0.1_aarch64.dmg",
 };
 
 const WINDOWS: InstallerPlatform = { tauri: true, windows: true, mac: false };
 const MAC: InstallerPlatform = { tauri: true, windows: false, mac: true };
 const WEB: InstallerPlatform = { tauri: false, windows: false, mac: false };
 
-test("payload versions match Harbor Shipyard's numeric marker", () => {
+test("payload versions match Havoc Cine Installer's numeric marker", () => {
   assert.equal(payloadVersionFor("1.0.1"), 1_000_001);
   assert.equal(payloadVersionFor("0.9.128"), 9_128);
   for (const version of ["1.0", "1.0.1-beta", "v1.0.1", "1.0.1000", "__proto__"]) {
@@ -62,10 +62,10 @@ test("reloading restores a downloaded installer instead of offering it again", (
 });
 
 test("installer file names come from the asset URL and stay filesystem safe", () => {
-  assert.equal(installerFileName(ENTRY.mac), "Harbor_1.0.1_aarch64.dmg");
+  assert.equal(installerFileName(ENTRY.mac), "Havoc Cine_1.0.1_aarch64.dmg");
   assert.equal(
-    installerFileName("https://example.com/download/Harbor%20Setup%3A1.0.1.exe?token=abc#frag"),
-    "Harbor Setup_1.0.1.exe",
+    installerFileName("https://example.com/download/Havoc Cine%20Setup%3A1.0.1.exe?token=abc#frag"),
+    "Havoc Cine Setup_1.0.1.exe",
   );
-  assert.equal(installerFileName("https://example.com/releases/"), "harbor-installer");
+  assert.equal(installerFileName("https://example.com/releases/"), "havoc-installer");
 });

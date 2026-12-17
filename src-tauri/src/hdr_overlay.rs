@@ -2,7 +2,7 @@ use tauri::{
     AppHandle, Emitter, Manager, PhysicalPosition, PhysicalSize, WebviewUrl, WebviewWindowBuilder,
 };
 
-pub const HDR_OVERLAY_LABEL: &str = "harbor-hdr-overlay";
+pub const HDR_OVERLAY_LABEL: &str = "havoc-hdr-overlay";
 
 // Serialize creation with cleanup so stopping playback cannot leave a late overlay behind.
 static HDR_OVERLAY_OPERATION: tokio::sync::Mutex<Option<String>> =
@@ -53,18 +53,18 @@ pub async fn hdr_overlay_open(app: AppHandle, stage_id: String) -> Result<(), St
         let mut url = w.url().map_err(|e| e.to_string())?;
         url.query_pairs_mut()
             .clear()
-            .append_pair("harbor-overlay", "1")
+            .append_pair("havoc-overlay", "1")
             .append_pair("stageId", &stage_id);
         w.navigate(url).map_err(|e| e.to_string())?;
         return Ok(());
     }
     let app_clone = app.clone();
     // WebView2 creation must not run inside the UI event loop: it can deadlock
-    // that loop, including the tray and every other Harbor window.
+    // that loop, including the tray and every other Havoc Cine window.
     tauri::async_runtime::spawn_blocking(move || -> Result<(), String> {
-        let url = WebviewUrl::App(format!("index.html?harbor-overlay=1&stageId={stage_id}").into());
+        let url = WebviewUrl::App(format!("index.html?havoc-overlay=1&stageId={stage_id}").into());
         let builder = WebviewWindowBuilder::new(&app_clone, HDR_OVERLAY_LABEL, url)
-            .title("Harbor HDR")
+            .title("Havoc Cine HDR")
             .resizable(false)
             .decorations(false)
             .skip_taskbar(true)
@@ -76,7 +76,7 @@ pub async fn hdr_overlay_open(app: AppHandle, stage_id: String) -> Result<(), St
             let main = app_clone
                 .get_webview_window("main")
                 .ok_or_else(|| "main missing".to_string())?;
-            // An owned window stays above Harbor, not above unrelated applications.
+            // An owned window stays above Havoc Cine, not above unrelated applications.
             builder
                 .transparent(true)
                 .parent(&main)

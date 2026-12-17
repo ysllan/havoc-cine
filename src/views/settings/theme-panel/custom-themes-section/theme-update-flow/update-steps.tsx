@@ -194,7 +194,7 @@ export function UpdateSuccessView({
   const t = useT();
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-5 px-10 text-center">
-      <span className="harbor-step flex h-16 w-16 items-center justify-center rounded-full bg-accent-soft text-accent">
+      <span className="havoc-step flex h-16 w-16 items-center justify-center rounded-full bg-accent-soft text-accent">
         <Check size={32} strokeWidth={2.5} />
       </span>
       <div className="flex flex-col gap-1.5">

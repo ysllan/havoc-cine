@@ -177,7 +177,7 @@ mod tests {
     #[test]
     fn sweep_reports_deleted_bytes_and_preserves_engine_files() {
         let dir = std::env::temp_dir().join(format!(
-            "harbor-cache-sweep-{}-{}",
+            "havoc-cache-sweep-{}-{}",
             std::process::id(),
             uuid::Uuid::new_v4()
         ));
@@ -203,7 +203,7 @@ mod tests {
     #[test]
     fn sweep_stops_before_deleting_when_cancelled() {
         let dir = std::env::temp_dir().join(format!(
-            "harbor-cache-sweep-cancel-{}-{}",
+            "havoc-cache-sweep-cancel-{}-{}",
             std::process::id(),
             uuid::Uuid::new_v4()
         ));
@@ -221,7 +221,7 @@ mod tests {
     #[test]
     fn sweep_keeps_entries_of_torrents_that_are_still_streaming() {
         let dir = std::env::temp_dir().join(format!(
-            "harbor-cache-sweep-protected-{}-{}",
+            "havoc-cache-sweep-protected-{}-{}",
             std::process::id(),
             uuid::Uuid::new_v4()
         ));

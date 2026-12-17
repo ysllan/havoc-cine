@@ -19,7 +19,7 @@ const QUAL =
   "inline-flex h-[22px] shrink-0 items-center rounded-[6px] px-2 text-[13px] font-bold uppercase leading-[17px] tracking-[0.72px]";
 
 const CHIP_BASE =
-  "harbor-press-pop flex h-11 shrink-0 items-center gap-2 rounded-[8px] border px-4 text-[15.5px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "havoc-press-pop flex h-11 shrink-0 items-center gap-2 rounded-[8px] border px-4 text-[15.5px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 const TEXT_INPUT =
   "h-11 w-full min-w-0 max-w-[520px] rounded-[10px] border border-edge-soft bg-elevated px-4 text-[16.5px] text-ink outline-none transition-colors placeholder:text-ink-subtle/55 focus-visible:border-edge focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
@@ -200,7 +200,7 @@ export function RuleBuilder({
       return;
     }
     const at = rules.findIndex((r) => r.id === returnId.current);
-    const rows = listRef.current?.parentElement?.querySelectorAll<HTMLElement>(".harbor-rule-row");
+    const rows = listRef.current?.parentElement?.querySelectorAll<HTMLElement>(".havoc-rule-row");
     const target =
       (at >= 0 ? rows?.[at] : null) ??
       listRef.current?.querySelector<HTMLElement>("button:not([disabled])") ??
@@ -343,7 +343,7 @@ function RuleRow({
       })}
       trailing={<ChevronRight size={18} className="text-ink-subtle rtl:-scale-x-100" />}
       onClick={onEdit}
-      className="harbor-rule-row"
+      className="havoc-rule-row"
     />
   );
 }
@@ -451,7 +451,7 @@ function RuleEditor({
           wide
           label={t("Rule name")}
           desc={t(
-            "What this rule is called in your list. Leave it empty and Harbor names it after the trigger.",
+            "What this rule is called in your list. Leave it empty and Havoc Cine names it after the trigger.",
           )}
         >
           <input
@@ -470,7 +470,7 @@ function RuleEditor({
         <SettingRow
           wide
           label={t("Trigger")}
-          desc={t("The release Harbor watches for. Everything else on this page narrows it down.")}
+          desc={t("The release Havoc Cine watches for. Everything else on this page narrows it down.")}
         >
           <div className="w-full max-w-[420px]">
             <Dropdown
@@ -502,7 +502,7 @@ function RuleEditor({
           <ToggleRow
             label={t("Only my favorited channels")}
             sub={t(
-              "Turn this on and Harbor watches just the Live TV channels you starred. Off means every channel in your playlists.",
+              "Turn this on and Havoc Cine watches just the Live TV channels you starred. Off means every channel in your playlists.",
             )}
             value={liveTv.favoritesOnly !== false}
             onChange={(v) => setTrigger({ ...liveTv, favoritesOnly: v })}
@@ -513,7 +513,7 @@ function RuleEditor({
           <SettingRow
             label={t("Heads-up time")}
             desc={t(
-              "How far ahead of the start time Harbor pings you. It scans your playlist EPG every 30 minutes.",
+              "How far ahead of the start time Havoc Cine pings you. It scans your playlist EPG every 30 minutes.",
             )}
           >
             <div className="w-[280px] max-w-full">

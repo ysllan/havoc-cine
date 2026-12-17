@@ -5,7 +5,7 @@ import { ChoiceBlock } from "./choice";
 export function ShellSection() {
   const { settings, update } = useSettings();
   return (
-    <div className="harbor-settings-group">
+    <div className="havoc-settings-group">
       {PLAYER_SHELLS.map((shell) => (
         <ChoiceBlock
           key={shell.id}

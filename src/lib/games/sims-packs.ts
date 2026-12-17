@@ -20,7 +20,7 @@ export const simsCheckPacks = (
   operationId: string,
   custom: SimsCustomLaunch[] = [],
 ) => invoke<SimsPackReport>("games_sims_packs", { profile, path, operationId, custom });
-const folderKey = (profile: string) => `harbor.games.sims.installation:${profile}`;
+const folderKey = (profile: string) => `havoc.games.sims.installation:${profile}`;
 export function readSimsInstallation(profile: string) {
   try {
     const value = localStorage.getItem(folderKey(profile));

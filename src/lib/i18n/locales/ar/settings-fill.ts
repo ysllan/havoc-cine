@@ -1,6 +1,6 @@
 const settingsFill: Record<string, string> = {
-  "Your avatar, name, and handle across Harbor.":
-    "صورتك الرمزية واسمك ومُعرِّفك في جميع أنحاء Harbor.",
+  "Your avatar, name, and handle across Havoc Cine.":
+    "صورتك الرمزية واسمك ومُعرِّفك في جميع أنحاء Havoc Cine.",
   'Adds an "Ask AI" button to search, so you can type things like a plain-language request.':
     'يضيف زر "اسأل الذكاء الاصطناعي" إلى البحث، لتكتب طلبك بلغة بسيطة ومباشرة.',
   "Get a key at": "احصل على مفتاح من",
@@ -16,15 +16,15 @@ const settingsFill: Record<string, string> = {
     "أي معرّف نموذج من openrouter.ai/models يعمل هنا، بما في ذلك متغيّرات :free.",
   ". Works without a key at low volume; add a key for higher quotas.":
     ". يعمل دون مفتاح عند الاستخدام المنخفض؛ أضِف مفتاحًا للحصول على حصص أعلى.",
-  "SVP's files are here but its VapourSynth engine won't load ({err}). This usually means a stale VapourSynth entry or a missing Microsoft VC++ runtime. Reinstall SVP, or install the latest \"Visual C++ Redistributable (x64)\" from Microsoft, then reopen Harbor.":
-    'ملفات SVP موجودة هنا لكن يتعذّر تحميل محرّك VapourSynth الخاص به ({err}). يعني هذا عادةً وجود إدخال قديم لـ VapourSynth أو فقدان وقت تشغيل Microsoft VC++. أعِد تثبيت SVP، أو ثبّت أحدث إصدار من "Visual C++ Redistributable (x64)" من Microsoft، ثم أعِد فتح Harbor.',
-  "Smooth motion runs on the bundled mpv engine in the Harbor desktop app. It has no effect in the browser.":
+  "SVP's files are here but its VapourSynth engine won't load ({err}). This usually means a stale VapourSynth entry or a missing Microsoft VC++ runtime. Reinstall SVP, or install the latest \"Visual C++ Redistributable (x64)\" from Microsoft, then reopen Havoc Cine.":
+    'ملفات SVP موجودة هنا لكن يتعذّر تحميل محرّك VapourSynth الخاص به ({err}). يعني هذا عادةً وجود إدخال قديم لـ VapourSynth أو فقدان وقت تشغيل Microsoft VC++. أعِد تثبيت SVP، أو ثبّت أحدث إصدار من "Visual C++ Redistributable (x64)" من Microsoft، ثم أعِد فتح Havoc Cine.',
+  "Smooth motion runs on the bundled mpv engine in the Havoc Cine desktop app. It has no effect in the browser.":
     "تعمل الحركة السلسة على محرّك mpv المُضمَّن في تطبيق HAVOC CINE لسطح المكتب. ولا تأثير لها في المتصفّح.",
   "Subtitle auto-sync": "المزامنة التلقائية للترجمة",
-  "Harbor times out-of-sync subtitles to the audio for you, on any external subtitle. It works on the mpv player and leaves embedded tracks alone, since those are already in sync.":
+  "Havoc Cine times out-of-sync subtitles to the audio for you, on any external subtitle. It works on the mpv player and leaves embedded tracks alone, since those are already in sync.":
     "يضبط HAVOC CINE توقيت الترجمات غير المتزامنة لتوافق الصوت نيابةً عنك، مع أي ترجمة خارجية. يعمل مع مشغّل mpv ويترك المسارات المُضمَّنة دون تغيير، لأنها متزامنة بالفعل.",
   "Auto-sync subtitles": "مزامنة الترجمات تلقائيًا",
-  "When a subtitle runs early or late, Harbor measures the speech and corrects the timing on its own. Off by default.":
+  "When a subtitle runs early or late, Havoc Cine measures the speech and corrects the timing on its own. Off by default.":
     "عندما تظهر الترجمة مبكرة أو متأخرة، يقيس HAVOC CINE الكلام ويصحّح التوقيت من تلقاء نفسه. مُعطَّل افتراضيًا.",
   "Let structural tiers auto-apply": "السماح بالتطبيق التلقائي للمستويات البنيوية",
   "Identity matches from content hashing and the community database always apply on their own. Timing worked out from the audio only offers a fix until it has earned trust. Turn this on to let those audio-derived fixes apply automatically too.":
@@ -33,41 +33,41 @@ const settingsFill: Record<string, string> = {
   "Keeps watching through playback and gently re-nudges the timing if the subtitle slips out of sync partway through.":
     "يواصل المراقبة طوال التشغيل ويعيد ضبط التوقيت بلطف إذا فقدت الترجمة تزامنها في منتصف الطريق.",
   "Smart resync with speech recognition": "إعادة مزامنة ذكية مع التعرّف على الكلام",
-  "For the hardest files and the Try again button, Harbor transcribes a little speech on your device and lines the subtitle up to the actual words. Needs a build with the asr-whisper feature and downloads a small model the first time you use it.":
+  "For the hardest files and the Try again button, Havoc Cine transcribes a little speech on your device and lines the subtitle up to the actual words. Needs a build with the asr-whisper feature and downloads a small model the first time you use it.":
     "بالنسبة إلى أصعب الملفات وزر إعادة المحاولة، يفرّغ HAVOC CINE القليل من الكلام على جهازك ويحاذي الترجمة مع الكلمات الفعلية. يتطلّب ذلك نسخة مبنيّة تتضمّن ميزة asr-whisper، ويُنزّل نموذجًا صغيرًا عند أول استخدام.",
   "Match subtitles across languages (experimental)": "مطابقة الترجمات بين اللغات (تجريبي)",
-  "When the audio and subtitle use different languages, Harbor compares a release-matched subtitle in the audio language. It only offers a fix unless every safety check is measured.":
+  "When the audio and subtitle use different languages, Havoc Cine compares a release-matched subtitle in the audio language. It only offers a fix unless every safety check is measured.":
     "عندما يكون الصوت والترجمة بلغتين مختلفتين، يقارن HAVOC CINE ترجمة مطابقة للإصدار بلغة الصوت. ولا يقترح سوى إصلاح، ما لم تُقَس جميع فحوص السلامة.",
   "Community sync": "مزامنة المجتمع",
-  "A good correction only has to be found once. Harbor can share verified fixes so the next person with the same file and subtitle gets an instant result. Records are keyed by salted fingerprints, never your files or anything personal.":
+  "A good correction only has to be found once. Havoc Cine can share verified fixes so the next person with the same file and subtitle gets an instant result. Records are keyed by salted fingerprints, never your files or anything personal.":
     "يكفي أن يُعثَر على التصحيح الجيّد مرّة واحدة فقط. يمكن لـ HAVOC CINE مشاركة الإصلاحات المُتحقَّق منها ليحصل الشخص التالي الذي لديه الملف والترجمة نفسهما على نتيجة فوريّة. تُفهرَس السجلّات ببصمات مُملَّحة، وليس بملفّاتك أو بأي شيء شخصي إطلاقًا.",
   "Use community corrections": "استخدام تصحيحات المجتمع",
   "Check the shared database first. When this exact subtitle has already been synced by someone else, yours snaps into place with no analysis.":
     "يتحقّق أولًا من قاعدة البيانات المشتركة. وعندما تكون هذه الترجمة بالتحديد قد تمّت مزامنتها من قِبل شخص آخر، تنضبط ترجمتك في مكانها دون أي تحليل.",
   "Community sync server": "خادم مزامنة المجتمع",
   "https://sync.harborcommunity.site": "https://sync.harborcommunity.site",
-  "Leave blank to use Harbor's own community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.":
-    "اتركه فارغًا لاستخدام خادم المجتمع الخاص بـ Harbor. أدخِل عنوان URL للإشارة إلى خادمك الخاص بدلًا من ذلك. ويوقف الوضع الخاص أدناه كل اتصال في كلتا الحالتين.",
+  "Leave blank to use Havoc Cine's own community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.":
+    "اتركه فارغًا لاستخدام خادم المجتمع الخاص بـ Havoc Cine. أدخِل عنوان URL للإشارة إلى خادمك الخاص بدلًا من ذلك. ويوقف الوضع الخاص أدناه كل اتصال في كلتا الحالتين.",
   "Private mode": "الوضع الخاص",
   "Never contact the community server in either direction. Nothing is looked up and nothing is contributed from this device.":
     "لا يتّصل بخادم المجتمع في أيّ اتجاه على الإطلاق. لا يُجرى أي استعلام ولا تُرسَل أي مساهمة من هذا الجهاز.",
-  "Harbor ships a neutral trophy for every award. Install an icon pack or upload your own image per award to make them yours. Packs are hosted by whoever makes them, so the artwork is theirs, not bundled with Harbor.":
-    "يأتي HAVOC CINE بكأس محايد لكل جائزة. ثبّت حزمة أيقونات أو ارفع صورتك الخاصة لكل جائزة لجعلها ملكك. تُستضاف الحزم من قِبل صانعيها، لذا فإنّ الأعمال الفنية ملكٌ لهم وليست مضمَّنة مع Harbor.",
+  "Havoc Cine ships a neutral trophy for every award. Install an icon pack or upload your own image per award to make them yours. Packs are hosted by whoever makes them, so the artwork is theirs, not bundled with Havoc Cine.":
+    "يأتي HAVOC CINE بكأس محايد لكل جائزة. ثبّت حزمة أيقونات أو ارفع صورتك الخاصة لكل جائزة لجعلها ملكك. تُستضاف الحزم من قِبل صانعيها، لذا فإنّ الأعمال الفنية ملكٌ لهم وليست مضمَّنة مع Havoc Cine.",
   "View community award packs": "عرض حزم جوائز المجتمع",
   "Icon packs and single-award art from the community":
     "حزم أيقونات وأعمال فنية لجائزة واحدة من المجتمع",
   "Upload an image per award, or name your zip files after the ID shown under each one (tap to copy). Natural names work too, so best_soundtrack, movie_of_the_year, etc. still match.":
     "ارفع صورة لكل جائزة، أو سمِّ ملفات zip الخاصة بك باسم المعرّف الظاهر أسفل كل واحدة (انقر للنسخ). تعمل الأسماء الطبيعية أيضًا، لذا فإنّ best_soundtrack وmovie_of_the_year وغيرها لا تزال مطابِقة.",
-  "An award pack is a single JSON file plus the images it points to. Host both anywhere public (your own server, a GitHub repo, etc.) and share the JSON URL. Harbor only stores the URLs you install, never the images.":
+  "An award pack is a single JSON file plus the images it points to. Host both anywhere public (your own server, a GitHub repo, etc.) and share the JSON URL. Havoc Cine only stores the URLs you install, never the images.":
     "حزمة الجوائز هي ملف JSON واحد إضافةً إلى الصور التي يشير إليها. استضِف كليهما في أي مكان عام (خادمك الخاص، أو مستودع على GitHub، إلخ) وشارِك عنوان URL الخاص بملف JSON. لا يخزّن HAVOC CINE سوى عناوين URL التي تثبّتها، وليس الصور أبدًا.",
   "Each key above is an award ID. Any key you omit falls back to the default trophy (or a lower-priority pack). The full list of IDs is every award shown in the grid above.":
     "كل مفتاح أعلاه هو معرّف جائزة. وأي مفتاح تحذفه يعود إلى الكأس الافتراضي (أو إلى حزمة ذات أولوية أقل). والقائمة الكاملة للمعرّفات هي كل جائزة معروضة في الشبكة أعلاه.",
-  'Name each image file after its award ID and put them in a .zip, then use "Import a .zip pack" above. No JSON, no hosting needed. Harbor matches each file to its award, stores it locally, resizes it, and skips anything it doesn\'t recognize.':
+  'Name each image file after its award ID and put them in a .zip, then use "Import a .zip pack" above. No JSON, no hosting needed. Havoc Cine matches each file to its award, stores it locally, resizes it, and skips anything it doesn\'t recognize.':
     'سمِّ كل ملف صورة باسم معرّف جائزته وضعها في ملف .zip، ثم استخدم "استيراد حزمة .zip" أعلاه. لا حاجة إلى JSON ولا إلى استضافة. يطابِق HAVOC CINE كل ملف بجائزته، ويخزّنه محليًا، ويعيد تحجيمه، ويتجاهل أي شيء لا يتعرّف عليه.',
   "Watched badge": "شارة المُشاهَد",
   "How episodes are grouped for shows and anime. TVDB is the default: it gives the arc, DVD, and absolute orderings anime fans expect, with no key needed. TMDB keeps the plain aired order. Either way, every episode still plays and marks watched the same.":
     "كيفية تجميع الحلقات للمسلسلات والأنمي. TVDB هو الخيار الافتراضي: فهو يوفّر الترتيبات التي يتوقّعها محبّو الأنمي، أي ترتيب الأقواس القصصية وترتيب DVD والترتيب المطلق، دون الحاجة إلى مفتاح. أما TMDB فيحافظ على ترتيب البثّ العادي. في كلتا الحالتين، تظل كل حلقة تُشغَّل وتُعلَّم كمُشاهَدة بالطريقة نفسها.",
-  "Turns the season button into a full panel: order tabs (Aired, DVD, Absolute, and any the show has) plus a season table with air-date ranges and episode counts. On by default for anime through Harbor's TVDB service, no key needed. Add your own TVDB key to use it for regular shows too.":
+  "Turns the season button into a full panel: order tabs (Aired, DVD, Absolute, and any the show has) plus a season table with air-date ranges and episode counts. On by default for anime through Havoc Cine's TVDB service, no key needed. Add your own TVDB key to use it for regular shows too.":
     "يحوّل زر الموسم إلى لوحة كاملة: علامات تبويب للترتيب (البث، DVD، المطلق، وأي ترتيب آخر متاح للمسلسل) بالإضافة إلى جدول للمواسم يعرض نطاقات تواريخ البث وعدد الحلقات. مُفعّل افتراضيًا للأنمي عبر خدمة TVDB من HAVOC CINE، دون الحاجة إلى مفتاح. أضف مفتاح TVDB الخاص بك لاستخدامه مع المسلسلات العادية أيضًا.",
   'When Esc would close the player, show a quick confirm first. You can tick "Don\'t ask me again" in that prompt to always leave on Esc.':
     'عندما يؤدي الضغط على Esc إلى إغلاق المشغّل، يظهر تأكيد سريع أولًا. يمكنك تحديد "عدم السؤال مجددًا" في تلك الرسالة للخروج دائمًا عند الضغط على Esc.',
@@ -91,7 +91,7 @@ const settingsFill: Record<string, string> = {
   "A subtle tvOS style light sweep across a poster when you hover it. Off by default; the card lift stays either way.":
     "تمريرة ضوء خفيفة بأسلوب tvOS عبر الملصق عند التمرير عليه. مُعطّل افتراضيًا؛ ويبقى ارتفاع البطاقة في كلتا الحالتين.",
   ", {hiddenCount} hidden": ", {hiddenCount} مخفية",
-  "Looking for Harbor in your browser, the phone remote, or the manga reader remote? They moved to the Remotes page.":
+  "Looking for Havoc Cine in your browser, the phone remote, or the manga reader remote? They moved to the Remotes page.":
     "هل تبحث عن HAVOC CINE في متصفّحك، أو أداة التحكّم عن بُعد بالهاتف، أو أداة التحكّم عن بُعد بقارئ المانغا؟ لقد انتقلت إلى صفحة أدوات التحكّم عن بُعد.",
   "X-Ray (experimental)": "X-Ray (تجريبي)",
   "Amazon-style X-Ray: open the cast while you watch and tap anyone for their bio and everything they have been in. On-device face matching to show who is on screen is coming next. Off by default.":
@@ -115,10 +115,10 @@ const settingsFill: Record<string, string> = {
   "After 3": "بعد 3",
   "After 4": "بعد 4",
   "After 5": "بعد 5",
-  "Remotes are served by the desktop app. Open these settings on your computer's Harbor to get the links.":
+  "Remotes are served by the desktop app. Open these settings on your computer's Havoc Cine to get the links.":
     "يوفّر تطبيق سطح المكتب أجهزة التحكم عن بُعد. افتح هذه الإعدادات في HAVOC CINE على حاسوبك للحصول على الروابط.",
-  "Harbor on other devices": "HAVOC CINE على الأجهزة الأخرى",
-  "Serve Harbor on your network": "إتاحة HAVOC CINE على شبكتك",
+  "Havoc Cine on other devices": "HAVOC CINE على الأجهزة الأخرى",
+  "Serve Havoc Cine on your network": "إتاحة HAVOC CINE على شبكتك",
   "One switch powers everything on this page: the web app, the phone remote, and the manga reader remote.":
     "مفتاح واحد يشغّل كل شيء في هذه الصفحة: تطبيق الويب، وجهاز التحكم عبر الهاتف، وجهاز التحكم في قارئ المانغا.",
   "Phone remote": "جهاز تحكم عبر الهاتف",
@@ -131,16 +131,16 @@ const settingsFill: Record<string, string> = {
     "فعّل المفتاح أعلاه وستظهر هنا عناوين جهاز التحكم عبر الهاتف وجهاز التحكم بقارئ المانجا.",
   "On a beta that's giving you trouble? Pick an earlier build below and run its installer over your current copy. Your library, settings, and downloads all stay put.":
     "هل تواجه مشكلة في إصدار تجريبي؟ اختر إصدارًا أقدم أدناه وشغّل مثبّته فوق نسختك الحالية. تبقى مكتبتك وإعداداتك وتنزيلاتك جميعها كما هي.",
-  "Picture shaders run on the bundled mpv engine in the Harbor desktop app. They have no effect in the browser.":
+  "Picture shaders run on the bundled mpv engine in the Havoc Cine desktop app. They have no effect in the browser.":
     "تعمل تظليلات الصورة على محرّك mpv المضمّن في تطبيق HAVOC CINE لسطح المكتب. ولا تأثير لها في المتصفّح.",
   "Download the desktop app to use shaders.": "نزّل تطبيق سطح المكتب لاستخدام التظليلات.",
   "More picture shaders": "المزيد من تظليلات الصورة",
-  "Neural upscalers, sharpeners, and HDR tone-mapping ported for mpv. Each is hosted by its author, not bundled with Harbor. Download the ones you want; Harbor chains them in the right order and applies them in the player.":
-    "أدوات رفع الدقّة العصبية وأدوات زيادة الحدّة ومعالجة تدرّج ألوان HDR منقولة إلى mpv. كل منها مستضاف من مؤلّفه وغير مضمّن مع Harbor. نزّل ما تريده منها؛ يسلسلها HAVOC CINE بالترتيب الصحيح ويطبّقها في المشغّل.",
+  "Neural upscalers, sharpeners, and HDR tone-mapping ported for mpv. Each is hosted by its author, not bundled with Havoc Cine. Download the ones you want; Havoc Cine chains them in the right order and applies them in the player.":
+    "أدوات رفع الدقّة العصبية وأدوات زيادة الحدّة ومعالجة تدرّج ألوان HDR منقولة إلى mpv. كل منها مستضاف من مؤلّفه وغير مضمّن مع Havoc Cine. نزّل ما تريده منها؛ يسلسلها HAVOC CINE بالترتيب الصحيح ويطبّقها في المشغّل.",
   Cleared: "تم المسح",
   "Sure?": "هل أنت متأكد؟",
   "Storage overview": "نظرة عامة على التخزين",
-  "Everything Harbor saves lives on this computer. If space runs low, clear a cache below; Harbor rebuilds them as you browse.":
+  "Everything Havoc Cine saves lives on this computer. If space runs low, clear a cache below; Havoc Cine rebuilds them as you browse.":
     "كل ما يحفظه HAVOC CINE يبقى على هذا الكمبيوتر. إذا قلّت المساحة، امسح إحدى الذواكر المؤقتة أدناه؛ ويعيد HAVOC CINE بناءها أثناء تصفّحك.",
   "App storage": "تخزين التطبيق",
   "{quota} available": "{quota} متاح",
@@ -158,7 +158,7 @@ const settingsFill: Record<string, string> = {
   "Parsed playlists, program guide, and series info. Re-downloads on next open.":
     "قوائم التشغيل المُحلَّلة ودليل البرامج ومعلومات المسلسلات. يُعاد تنزيلها عند الفتح التالي.",
   "Dead stream marks": "علامات البث المُعطَّل",
-  "Sources Harbor flagged as broken. Clear to give them another chance.":
+  "Sources Havoc Cine flagged as broken. Clear to give them another chance.":
     "مصادر وسمها HAVOC CINE بأنها معطّلة. امسحها لمنحها فرصة أخرى.",
   "Continue Watching suggestions cache": "ذاكرة اقتراحات متابعة المشاهدة المؤقتة",
   "Resurface picks for the home rail. Rebuilds overnight.":
@@ -181,10 +181,10 @@ const settingsFill: Record<string, string> = {
   "None installed yet. Add Stremio subtitle addons under Streaming sources.":
     "لا توجد إضافات مثبّتة بعد. أضِف إضافات ترجمة Stremio ضمن مصادر البث.",
   "Subtitle sources": "مصادر الترجمة",
-  "Harbor searches every source you enable at the same time, then merges and de-duplicates the results into one clean list. Turn a source off to stop pulling from it.":
+  "Havoc Cine searches every source you enable at the same time, then merges and de-duplicates the results into one clean list. Turn a source off to stop pulling from it.":
     "يبحث HAVOC CINE في كل مصدر تُفعّله في الوقت نفسه، ثم يدمج النتائج ويزيل المكرّر منها في قائمة واحدة مرتّبة. عطِّل أي مصدر لإيقاف جلب النتائج منه.",
   OpenSubtitles: "OpenSubtitles",
-  "Harbor's built-in OpenSubtitles search, on by default. If you install an OpenSubtitles addon, this steps aside automatically so your results are never duplicated.":
+  "Havoc Cine's built-in OpenSubtitles search, on by default. If you install an OpenSubtitles addon, this steps aside automatically so your results are never duplicated.":
     "بحث OpenSubtitles المدمج في HAVOC CINE، مفعّل افتراضيًا. إذا ثبّتَ إضافة OpenSubtitles، يتنحّى هذا البحث تلقائيًا حتى لا تتكرّر نتائجك أبدًا.",
   Wyzie: "Wyzie",
   "Search the Wyzie community subtitle index. Requires an API key.":
@@ -213,8 +213,8 @@ const settingsFill: Record<string, string> = {
     "يكبّر الملصقات المجاورة بلطف أثناء تنقّلك عبر صف الملصقات، مثل الرصيف. معطّل افتراضيًا.",
   "Liquid Glass": "الزجاج السائل",
   "Use liquid glass": "استخدم الزجاج السائل",
-  "Use liquid glass for the search pill and row scroll arrows. The appearance settings below are shared by glass surfaces across Harbor.":
-    "استخدم الزجاج السائل لشريط البحث وأسهم تمرير الصفوف. إعدادات المظهر أدناه مشتركة بين أسطح الزجاج في Harbor.",
+  "Use liquid glass for the search pill and row scroll arrows. The appearance settings below are shared by glass surfaces across Havoc Cine.":
+    "استخدم الزجاج السائل لشريط البحث وأسهم تمرير الصفوف. إعدادات المظهر أدناه مشتركة بين أسطح الزجاج في Havoc Cine.",
   "Enhanced liquid glass": "زجاج سائل محسّن",
   "A richer glass treatment. May look better while using more graphics resources.":
     "تأثير زجاجي أكثر ثراءً. قد يبدو أفضل لكنه يستهلك موارد رسومية أكثر.",
@@ -222,12 +222,12 @@ const settingsFill: Record<string, string> = {
   "Glass blur": "تمويه الزجاج",
   "Glass tint": "صبغة الزجاج",
   "Featured source": "مصدر المحتوى المميّز",
-  "What fills the hero. Trending is a fresh top list from Harbor, refreshed through the day. Classic uses your own Home rows.":
+  "What fills the hero. Trending is a fresh top list from Havoc Cine, refreshed through the day. Classic uses your own Home rows.":
     "ما يملأ الواجهة المميّزة. «الرائج» قائمة جديدة بأبرز العناوين من HAVOC CINE، تتجدّد على مدار اليوم. «الكلاسيكي» يستخدم صفوفك الخاصّة في الصفحة الرئيسية.",
   Trakt: "Trakt",
   Classic: "الكلاسيكي",
   Screensaver: "شاشة التوقّف",
-  "When Harbor sits idle in the foreground, it drifts through cinematic backdrops with a clock and what's trending. Any movement or key brings you back. Off by default.":
+  "When Havoc Cine sits idle in the foreground, it drifts through cinematic backdrops with a clock and what's trending. Any movement or key brings you back. Off by default.":
     "عندما يبقى HAVOC CINE خاملًا في المقدّمة، ينساب عبر خلفيّات سينمائية مع ساعة وما هو رائج. أي حركة أو ضغطة مفتاح تُعيدك. معطّل افتراضيًا.",
   "Ambient screensaver": "شاشة التوقّف المحيطية",
   "Start after": "البدء بعد",
@@ -236,18 +236,18 @@ const settingsFill: Record<string, string> = {
   "10 min": "10 دقائق",
   "15 min": "15 دقيقة",
   "Moving the window": "تحريك النافذة",
-  "Choose where you can grab Harbor to drag it around your screen.":
+  "Choose where you can grab Havoc Cine to drag it around your screen.":
     "اختر من أين يمكنك الإمساك بـ HAVOC CINE لسحبه عبر الشاشة.",
   "Native-style hybrid bar": "شريط هجين بأسلوب أصلي",
-  "Turn off the native window title bar above to use Harbor's hybrid bar instead.":
+  "Turn off the native window title bar above to use Havoc Cine's hybrid bar instead.":
     "عطّل شريط عنوان النافذة الأصلي أعلاه لاستخدام شريط HAVOC CINE الهجين بدلاً منه.",
-  "Tuck clean, native-looking window buttons into the top corner, with hover labels. On macOS they become traffic-light dots. Blends into Harbor while feeling like your system's own title bar.":
+  "Tuck clean, native-looking window buttons into the top corner, with hover labels. On macOS they become traffic-light dots. Blends into Havoc Cine while feeling like your system's own title bar.":
     "يضع أزرار نافذة أنيقة بمظهر أصلي في الزاوية العلوية، مع تسميات تظهر عند التحويم. على macOS تتحول إلى نقاط إشارة المرور. يندمج مع HAVOC CINE بينما يبدو وكأنه شريط عنوان نظامك الخاص.",
   "Frost the top bar on scroll": "تمويه الشريط العلوي عند التمرير",
   "As you scroll, the top bar frosts over the content beneath it. Off by default; it uses a blur, so leave it off on lower-end machines.":
     "أثناء التمرير، يصبح الشريط العلوي ضبابيًا فوق المحتوى الموجود تحته. معطّل افتراضيًا؛ يستخدم التمويه، لذا اتركه معطّلاً على الأجهزة الأضعف.",
   "Top-right controls": "عناصر التحكم العلوية اليمنى",
-  "The operating system draws native window controls, so Harbor cannot change their appearance.":
+  "The operating system draws native window controls, so Havoc Cine cannot change their appearance.":
     "يرسم نظام التشغيل عناصر التحكم الأصلية للنافذة، لذا لا يمكن لـ HAVOC CINE تغيير مظهرها.",
   "Choose how Watch Together and the minimize, maximize, and close buttons look. Liquid glass replaces the clean transparent controls.":
     "اختر مظهر «المشاهدة معًا» وأزرار التصغير والتكبير والإغلاق. يحل الزجاج السائل محل عناصر التحكم الشفافة النظيفة.",
@@ -255,7 +255,7 @@ const settingsFill: Record<string, string> = {
   "Liquid glass": "الزجاج السائل",
   Filled: "ممتلئ",
   "Drag the window from anywhere": "سحب النافذة من أي مكان",
-  "Move Harbor by dragging any empty space on a page, not just the top bar. Leave this off to keep clicks inside pages from nudging the window.":
+  "Move Havoc Cine by dragging any empty space on a page, not just the top bar. Leave this off to keep clicks inside pages from nudging the window.":
     "حرّك HAVOC CINE بسحب أي مساحة فارغة في الصفحة، وليس الشريط العلوي فقط. اترك هذا معطّلاً لمنع النقرات داخل الصفحات من تحريك النافذة عن غير قصد.",
   "Stream priority": "أولوية البث",
   "Results from addons higher in this list come first. If one finds nothing, the next fills in.":
@@ -268,7 +268,7 @@ const settingsFill: Record<string, string> = {
     "تُطبَّق الأولوية عندما تمتلك إضافتَي بث أو أكثر.",
   "{n} addons don't provide streams and aren't listed.": "{n} من الإضافات لا توفّر بثًا ولا تظهر هنا.",
   "Moved {name} to position {n} of {total}": "تم نقل {name} إلى الموضع {n} من {total}",
-  "Harbor ranking puts the best-scoring sources first. Addon order keeps each addon's results in the order it returned them, like the Stremio and Vidi apps. Stream priority below decides which addon leads, in both modes.":
+  "Havoc Cine ranking puts the best-scoring sources first. Addon order keeps each addon's results in the order it returned them, like the Stremio and Vidi apps. Stream priority below decides which addon leads, in both modes.":
     "يضع ترتيب HAVOC CINE المصادر الأعلى تقييمًا أولًا. ويحافظ ترتيب الإضافات على نتائج كل إضافة بالترتيب الذي أعادتها به، مثل تطبيقَي Stremio وVidi. وتحدّد أولوية البث أدناه أي إضافة تتصدّر، في كلا الوضعين.",
   "If a stream hasn't started playing in time (a dead source or an addon that's down), automatically try the next available stream. Off by default.":
     "إذا لم يبدأ البثّ في الوقت المحدّد (مصدر ميّت أو إضافة معطّلة)، جرّب البثّ المتاح التالي تلقائيًا. مُعطّل افتراضيًا.",
@@ -277,7 +277,7 @@ const settingsFill: Record<string, string> = {
     "غالبًا ما تحتاج الإضافات البطيئة ومصادر P2P إلى أكثر من 10 ثوانٍ لتبدأ. ارفع هذه القيمة إذا كان يتم تخطّي البثّ قبل أن تُتاح له فرصة كافية.",
   "{n} sec": "{n} ثانية",
   "Only start the P2P engine when needed": "لا تُشغّل محرّك P2P إلا عند الحاجة",
-  "Harbor normally starts its P2P engine at launch so the first P2P stream connects faster. That keeps a DHT node running and talking to the network even when you are not watching anything. Turn this on if you are on a metered or limited connection: the engine then starts the first time you actually play a P2P stream. Takes effect next launch.":
+  "Havoc Cine normally starts its P2P engine at launch so the first P2P stream connects faster. That keeps a DHT node running and talking to the network even when you are not watching anything. Turn this on if you are on a metered or limited connection: the engine then starts the first time you actually play a P2P stream. Takes effect next launch.":
     "يبدأ HAVOC CINE عادةً محرّك P2P عند الإقلاع ليتصل أول بثّ P2P أسرع، وهذا يُبقي عقدة DHT تعمل وتتواصل مع الشبكة حتى وأنت لا تشاهد شيئًا. فعّل هذا الخيار إذا كان اتصالك محدودًا أو محسوب الاستهلاك: عندها يبدأ المحرّك أول مرة تُشغّل فيها بثّ P2P فعليًا. يسري عند الإقلاع التالي.",
   "What fullscreen does": "ما الذي يفعله ملء الشاشة",
   "True fullscreen covers the whole screen and hides the taskbar. Maximize fills the screen but keeps the taskbar and title bar, so you can still switch apps.":
@@ -288,7 +288,7 @@ const settingsFill: Record<string, string> = {
   "Show a second subtitle in another language at the same time. Handy when you are learning a language: keep the one you are learning as your main subtitle, and put your own language here.":
     "اعرض ترجمة ثانية بلغة أخرى في الوقت نفسه. مفيد عند تعلّم لغة جديدة: اجعل اللغة التي تتعلّمها هي الترجمة الأساسية، وضع لغتك الأم هنا.",
   "Second subtitle language": "لغة الترجمة الثانية",
-  "Harbor loads it automatically when a track in that language exists. You can also set or clear the second track for one video from the subtitle menu in the player.":
+  "Havoc Cine loads it automatically when a track in that language exists. You can also set or clear the second track for one video from the subtitle menu in the player.":
     "يحمّلها HAVOC CINE تلقائيًا عند توفّر مسار بتلك اللغة. ويمكنك أيضًا تعيين المسار الثاني أو إزالته لفيديو واحد من قائمة الترجمات في المشغّل.",
   "Where it shows": "مكان ظهورها",
   "Top of the screen": "أعلى الشاشة",
@@ -310,34 +310,34 @@ const settingsFill: Record<string, string> = {
   "Hide this": "إخفاء",
   "Includes Comet, MediaFusion, AIOStreams, StremThru, Jackettio and more, plus TorBox and Usenet accounts. No Docker, no server, no config.":
     "يشمل Comet وMediaFusion وAIOStreams وStremThru وJackettio وغيرها، إضافةً إلى حسابَي TorBox وUsenet. بلا Docker، بلا خادم، بلا إعدادات.",
-  "Support Harbor": "ادعم HAVOC CINE",
+  "Support Havoc Cine": "ادعم HAVOC CINE",
   "Who keeps this running": "من يُبقي هذا يعمل",
-  "Harbor's backend runs on ElfHosted. They took it on without being asked, and Harbor has never charged for anything.":
+  "Havoc Cine's backend runs on ElfHosted. They took it on without being asked, and Havoc Cine has never charged for anything.":
     "تعمل البنية الخلفية لـ HAVOC CINE على ElfHosted. تكفّلوا بها دون أن يُطلب منهم، ولم يتقاضَ HAVOC CINE يومًا مقابلًا عن أي شيء.",
-  "If you want to put money somewhere and you use Harbor, an ElfHosted subscription is the most useful place for it. You get a managed instance, and the servers Harbor depends on stay paid for.":
+  "If you want to put money somewhere and you use Havoc Cine, an ElfHosted subscription is the most useful place for it. You get a managed instance, and the servers Havoc Cine depends on stay paid for.":
     "إذا أردت إنفاق مالك في مكان ما وأنت تستخدم HAVOC CINE، فاشتراك ElfHosted هو الأجدى. تحصل على نسخة مُدارة، وتبقى الخوادم التي يعتمد عليها HAVOC CINE مدفوعة.",
   "Browse ElfHosted": "تصفّح ElfHosted",
   "One-off donation": "تبرّع لمرة واحدة",
-  "Donating to Harbor": "التبرّع لـ HAVOC CINE",
-  "Short version: don't. Harbor takes no donations and no cut of anything on this page.":
+  "Donating to Havoc Cine": "التبرّع لـ HAVOC CINE",
+  "Short version: don't. Havoc Cine takes no donations and no cut of anything on this page.":
     "باختصار: لا تفعل. لا يقبل HAVOC CINE التبرّعات ولا يأخذ أي حصة مما في هذه الصفحة.",
   "People have offered plenty of times and the answer has stayed no. If you were going to send something, send it to ElfHosted above so the infrastructure stays up, or to one of the charities below. Both do more good than paying me would.":
     "عرض الناس ذلك مرارًا وظلّت الإجابة لا. إن كنت ستُرسل شيئًا، فأرسله إلى ElfHosted أعلاه لتبقى البنية التحتية قائمة، أو إلى إحدى الجمعيات أدناه. كلاهما أنفع من أن تدفع لي.",
   "If you would rather give it away": "إن كنت تفضّل التبرّع به",
-  "No affiliation, no referral links, and Harbor gets nothing from these. They are just places where money goes further than it does here.":
+  "No affiliation, no referral links, and Havoc Cine gets nothing from these. They are just places where money goes further than it does here.":
     "لا انتساب ولا روابط إحالة، ولا يحصل HAVOC CINE على شيء من هذه. هي فقط أماكن يُحدث فيها المال أثرًا أكبر مما هنا.",
   "Insecticide-treated nets. One of the most cost-effective interventions measured.":
     "ناموسيات معالَجة بمبيد. من أكثر التدخّلات فعاليةً من حيث التكلفة وفق القياسات.",
   "Cash straight to people living in extreme poverty, no strings.":
     "أموال تصل مباشرةً لمن يعيشون في فقر مدقع، دون شروط.",
   "Emergency medical care in crisis zones.": "رعاية طبية طارئة في مناطق الأزمات.",
-  "Keeps the web's memory alive. Harbor would be poorer without it.":
+  "Keeps the web's memory alive. Havoc Cine would be poorer without it.":
     "يُبقي ذاكرة الإنترنت حيّة. وكان HAVOC CINE سيكون أفقر بدونها.",
   "Who pays for the servers, and where to put money if you want to.":
     "من يدفع تكاليف الخوادم، وأين تضع أموالك إن أردت.",
-  "Harbor's backend runs on ElfHosted. They run our servers at no cost to the community.":
+  "Havoc Cine's backend runs on ElfHosted. They run our servers at no cost to the community.":
     "يعمل الخادم الخلفي لـ HAVOC CINE على ElfHosted. فهم يشغّلون خوادمنا دون أي تكلفة على المجتمع.",
-  "Keeping Harbor's backend online costs real money, and ElfHosted covers it so the community does not have to. Becoming a subscriber is the best way to keep that going, and it is not a donation. You get proper infrastructure for your own setup, and Harbor stays funded at the same time.":
+  "Keeping Havoc Cine's backend online costs real money, and ElfHosted covers it so the community does not have to. Becoming a subscriber is the best way to keep that going, and it is not a donation. You get proper infrastructure for your own setup, and Havoc Cine stays funded at the same time.":
     "إبقاء الخادم الخلفي لـ HAVOC CINE متصلاً يكلّف مالاً حقيقياً، وتتكفّل ElfHosted بذلك حتى لا يضطر المجتمع لتحمّله. الاشتراك هو أفضل طريقة لاستمرار ذلك، وهو ليس تبرعاً. فأنت تحصل على بنية تحتية حقيقية لإعداداتك الخاصة، ويبقى HAVOC CINE ممولاً في الوقت نفسه.",
   "Private Stremio add-ons with 10x the rate limits and built-in stream proxying, from $9 a month.":
     "إضافات Stremio خاصة بحدود طلبات أعلى بعشرة أضعاف ووسيط بث مدمج، ابتداءً من 9$ شهرياً.",
@@ -350,7 +350,7 @@ const settingsFill: Record<string, string> = {
   "Month to month, cancel anytime, and you can try the whole thing for $1 for a week.":
     "شهرياً، وتلغي في أي وقت، ويمكنك تجربة كل ذلك مقابل 1$ لمدة أسبوع.",
   "See what you get": "شاهد ما ستحصل عليه",
-  "Short version: don't. Harbor takes no donations.": "باختصار: لا تفعل. HAVOC CINE لا يقبل التبرعات.",
+  "Short version: don't. Havoc Cine takes no donations.": "باختصار: لا تفعل. HAVOC CINE لا يقبل التبرعات.",
   "If you were going to send something, send it to ElfHosted above so the servers stay paid for, or to one of the charities below. Both do more good with it.":
     "إن كنت تنوي إرسال شيء، فأرسله إلى ElfHosted أعلاه لإبقاء الخوادم مدفوعة، أو إلى إحدى الجمعيات الخيرية أدناه. كلاهما يصنع خيراً أكبر به.",
   "Badges for giving": "شارات مقابل العطاء",
@@ -375,15 +375,15 @@ const settingsFill: Record<string, string> = {
     "رعاية طبية طارئة في مناطق الأزمات، بمعزل عن السياسة.",
   "Look any of them up on Charity Navigator": "ابحث عن أيٍّ منها على Charity Navigator",
   "Built on Stremio": "مبني على Stremio",
-  "Harbor would not be possible without Stremio. It is the foundation everything here is built on.":
+  "Havoc Cine would not be possible without Stremio. It is the foundation everything here is built on.":
     "لم يكن HAVOC CINE ليصبح ممكناً لولا Stremio. فهو الأساس الذي بُني عليه كل شيء هنا.",
-  "Harbor speaks Stremio's addon protocol, and the whole ecosystem of addons grows out of their work. Stremio is funded by its community, and supporters who chip in get early access to experimental features. If you have it to spare, send some their way too.":
+  "Havoc Cine speaks Stremio's addon protocol, and the whole ecosystem of addons grows out of their work. Stremio is funded by its community, and supporters who chip in get early access to experimental features. If you have it to spare, send some their way too.":
     "يتحدث HAVOC CINE بروتوكول إضافات Stremio، وتنمو منظومة الإضافات بأكملها من عملهم. يُموَّل Stremio من مجتمعه، ومن يساهم يحصل على وصول مبكر إلى الميزات التجريبية. وإن كان بمقدورك، فأرسل لهم شيئاً أيضاً.",
   "Support Stremio": "دعم Stremio",
-  "Stremio Supporters get a special badge on their Harbor profile.":
-    "يحصل داعمو Stremio على شارة خاصة في ملفهم الشخصي على Harbor.",
+  "Stremio Supporters get a special badge on their Havoc Cine profile.":
+    "يحصل داعمو Stremio على شارة خاصة في ملفهم الشخصي على Havoc Cine.",
   "Your own private {name}, bundled with Debridge": "نسختك الخاصة من {name}، مع Debridge",
-  "Who keeps the lights on, what Harbor is built on, and where to put money if you want to.":
+  "Who keeps the lights on, what Havoc Cine is built on, and where to put money if you want to.":
     "من يُبقي الخوادم تعمل، وعلى ماذا بُني HAVOC CINE، وأين تضع أموالك إن أردت.",
   "If you were going to send something, send it to ElfHosted or Stremio above, or to one of the charities below. They all do more good with it.":
     "إن كنت تنوي إرسال شيء، فأرسله إلى ElfHosted أو Stremio أعلاه، أو إلى إحدى الجمعيات الخيرية أدناه. كلها تصنع خيراً أكبر به.",
@@ -429,19 +429,19 @@ const settingsFill: Record<string, string> = {
   "Connected: {list}": "متصل: {list}",
   "Could not reach TMDB. Check the connection.": "تعذّر الوصول إلى TMDB. تحقق من الاتصال.",
   "Edge margin": "هامش الحواف",
-  "Finish setting up Harbor": "أكمل إعداد HAVOC CINE",
+  "Finish setting up Havoc Cine": "أكمل إعداد HAVOC CINE",
   "Get one free at {url}": "احصل على مفتاح مجاني من {url}",
   "Getting a code ready…": "جارٍ تجهيز رمز…",
-  Harbor: "HAVOC CINE",
-  "Harbor needs a TMDB key for artwork, rows and collections. It is free.":
+  "Havoc Cine": "HAVOC CINE",
+  "Havoc Cine needs a TMDB key for artwork, rows and collections. It is free.":
     "يحتاج HAVOC CINE إلى مفتاح TMDB للصور والصفوف والمجموعات، وهو مجاني.",
-  "Harbor plays IPTV from your own provider. Add a playlist and the guide fills in.":
+  "Havoc Cine plays IPTV from your own provider. Add a playlist and the guide fills in.":
     "يشغّل HAVOC CINE بث IPTV من مزوّدك الخاص. أضف قائمة تشغيل ليمتلئ الدليل.",
   Interface: "الواجهة",
   "Live TV playlists": "قوائم تشغيل البث التلفزيوني المباشر",
   "Nothing connected yet. Scan a code with your phone.": "لا يوجد اتصال بعد. امسح رمزًا بهاتفك.",
   "Phone setup is off": "إعداد الهاتف متوقف",
-  "Press OK on a field to type, or use the Harbor remote on your phone.":
+  "Press OK on a field to type, or use the Havoc Cine remote on your phone.":
     "اضغط OK على أي حقل للكتابة، أو استخدم جهاز تحكم HAVOC CINE على هاتفك.",
   "Raise this only if your TV cuts off the edges of the picture.":
     "ارفع هذه القيمة فقط إذا كان تلفازك يقتطع حواف الصورة.",
@@ -462,7 +462,7 @@ const settingsFill: Record<string, string> = {
   "Your Stremio library": "مكتبتك في Stremio",
   "{count} added": "تمت إضافة {count}",
   "Performance notice": "تنبيه حول الأداء",
-  "Live face scanning loads on-device AI models and can significantly increase RAM, CPU, and GPU usage while playback is active. Turn it off if Harbor slows down or your device gets hot.":
+  "Live face scanning loads on-device AI models and can significantly increase RAM, CPU, and GPU usage while playback is active. Turn it off if Havoc Cine slows down or your device gets hot.":
     "يحمّل مسح الوجوه المباشر نماذج ذكاء اصطناعي على جهازك، وقد يزيد بشكل ملحوظ من استهلاك الذاكرة والمعالج وبطاقة الرسوميات أثناء التشغيل. عطّله إذا أصبح HAVOC CINE بطيئاً أو ارتفعت حرارة جهازك.",
 };
 

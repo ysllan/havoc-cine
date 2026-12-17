@@ -124,13 +124,13 @@ const music: Record<string, string> = {
   "music.cable.mac.installNeeded":
     "HAVOC CINE może zainstalować własny mikrofon wirtualny. macOS poprosi o hasło administratora, a potem Core Audio uruchomi się ponownie.",
   "music.cable.mac.installMissing":
-    "Ta wersja Harbora nie zawiera sterownika mikrofonu wirtualnego.",
+    "Ta wersja Havoc Cinea nie zawiera sterownika mikrofonu wirtualnego.",
   "music.cable.mac.installCancelled": "Instalacja anulowana.",
   "music.cable.mac.installFailed": "Nie udało się zainstalować mikrofonu wirtualnego.",
   "music.cable.mac.restartNeeded":
     "Mikrofon wirtualny jest zainstalowany, ale Core Audio jeszcze go nie wykryło. Uruchom Maca ponownie, aby zakończyć.",
   "music.cable.mac.updateAvailable":
-    "Ta wersja Harbora zawiera nowszy mikrofon wirtualny. Zainstaluj go, aby kabel dalej działał.",
+    "Ta wersja Havoc Cinea zawiera nowszy mikrofon wirtualny. Zainstaluj go, aby kabel dalej działał.",
   "music.cable.title": "Wirtualny mikrofon HAVOC CINE",
   "music.cable.blurb":
     "HAVOC CINE sam przygotowuje wirtualny mikrofon. Niczego nie pobierasz i nie instalujesz.",
@@ -292,7 +292,7 @@ const music: Record<string, string> = {
   "music.home.discover": "Odkryj muzykę, do której warto wracać",
   "music.home.title": "Twoja muzyka. Cały świat do odkrycia.",
   "music.home.body":
-    "Dodaj swoją kolekcję, znajdź nowe ulubione utwory i słuchaj dalej w dowolnym miejscu Harbor.",
+    "Dodaj swoją kolekcję, znajdź nowe ulubione utwory i słuchaj dalej w dowolnym miejscu Havoc Cine.",
   "music.home.exploreRelease": "Odkryj wydanie",
   "music.home.addFolder": "Dodaj folder z muzyką",
   "music.home.yourFiles": "Twoje pliki na pierwszym planie",
@@ -529,7 +529,7 @@ const music: Record<string, string> = {
   "music.transport.repeatAll": "Powtarzaj wszystko",
   "music.transport.repeat": "Powtarzaj",
   "music.footer.connections": "Połączenia",
-  "music.footer.harbor": "HAVOC CINE",
+  "music.footer.havoc": "HAVOC CINE",
   "music.footer.setup": "Konfiguracja",
   "music.hero.resumeAt": "{artist} w {source}, wstrzymano na {time}",
   "music.hero.pausedAt": "Wstrzymano na {time}",
@@ -548,7 +548,7 @@ const music: Record<string, string> = {
     "Połącz Last.fm, a ta półka powstanie z tagów, które naprawdę scrobblujesz.",
   "music.connect.serverName": "serwer multimediów lub folder",
   "music.connect.serverBody":
-    "Wskaż Harborowi folder, Plex, Jellyfin, Navidrome albo Subsonic, a ta półka zapełni się albumami, które już masz.",
+    "Wskaż Havoc Cineowi folder, Plex, Jellyfin, Navidrome albo Subsonic, a ta półka zapełni się albumami, które już masz.",
   "music.row.recents": "Wróć tam, gdzie skończyłeś",
   "music.row.fresh": "Nowości od artystów, których słuchasz",
   "music.row.freshSubtitle": "Nowe wydania artystów z Twojej historii słuchania",

@@ -118,7 +118,7 @@ export const SANDBOX_SOURCE = String.raw`(function () {
 
   function register(p) { provider = p; }
 
-  var harbor = { http: httpCall, grpc: grpcCall, parseHtml: parseHtml, register: register, log: log };
+  var havoc = { http: httpCall, grpc: grpcCall, parseHtml: parseHtml, register: register, log: log };
 
   function isEl(node) { return node != null && typeof node === "object" && typeof node.t === "string"; }
   function children(node) { return isEl(node) && Array.isArray(node.c) ? node.c : []; }
@@ -327,9 +327,9 @@ export const SANDBOX_SOURCE = String.raw`(function () {
       neutralize();
       var body = '"use strict";\n' + String(m.source) +
         "\n;return (typeof plugin !== 'undefined') ? plugin : undefined;";
-      var params = ["harbor"].concat(SHADOW);
+      var params = ["havoc"].concat(SHADOW);
       var factory = new Function(params, body);
-      var callArgs = [harbor];
+      var callArgs = [havoc];
       for (var i = 0; i < SHADOW.length; i++) callArgs.push(undefined);
       var ret = factory.apply(undefined, callArgs);
       if (!provider) provider = ret;

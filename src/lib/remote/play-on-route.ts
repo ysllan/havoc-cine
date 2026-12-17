@@ -12,7 +12,7 @@ import { REMOTE_PROTO } from "./protocol";
 // Any non-empty value tells a sender (speaksTrust in lan-trust.ts) to pair and send its token.
 export const HOST_TRUST_VERSION = "1";
 
-export type HostHello = { t: "hello"; proto: number; server: "harbor-remote"; trust: string };
+export type HostHello = { t: "hello"; proto: number; server: "havoc-remote"; trust: string };
 
 export type TrustAck = { t: "ack"; id: string; ok: boolean } & Record<string, unknown>;
 
@@ -35,7 +35,7 @@ export function isTrustFrame(msg: unknown): boolean {
 }
 
 export function hostHello(): HostHello {
-  return { t: "hello", proto: REMOTE_PROTO, server: "harbor-remote", trust: HOST_TRUST_VERSION };
+  return { t: "hello", proto: REMOTE_PROTO, server: "havoc-remote", trust: HOST_TRUST_VERSION };
 }
 
 function frameId(m: Record<string, unknown>): string {
@@ -103,8 +103,8 @@ let pairing: HostPairing | null = null;
 let router: ReturnType<typeof createPlayOnRouter> | null = null;
 
 async function selfIdentity() {
-  const { harborIdentity } = await import("@/components/play-on-lan");
-  return harborIdentity();
+  const { havocIdentity } = await import("@/components/play-on-lan");
+  return havocIdentity();
 }
 
 /** The main window's pairing state, shared by host-mount and the pairing dialog. */

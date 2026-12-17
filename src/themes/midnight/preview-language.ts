@@ -10,7 +10,7 @@ import { useSettings } from "@/lib/settings";
  * the synopsis through TMDB's overview and the title through the same TMDB title fallback the
  * page uses, so a hover reads in Arabic on a page that also reads in Arabic.
  *
- * This follows Harbor's own preview, which localizes the synopsis through `useLocalizedOverview`
+ * This follows Havoc Cine's own preview, which localizes the synopsis through `useLocalizedOverview`
  * and leaves the title as the catalogue gave it. The card resolves one TMDB id for both texts, so
  * the title reuses the id the synopsis needed rather than resolving it a second time.
  */

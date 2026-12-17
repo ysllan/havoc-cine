@@ -2,7 +2,7 @@ import type { RemoteClientMessage } from "./protocol";
 
 /** Query parameter that carries the web remote pairing key in phone URLs and the WebSocket upgrade. */
 export const REMOTE_KEY_PARAM = "k";
-export const REMOTE_KEY_STORAGE = "harbor.remote.key.v1";
+export const REMOTE_KEY_STORAGE = "havoc.remote.key.v1";
 
 const KEY_RE = /^[0-9a-f]{64}$/;
 

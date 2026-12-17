@@ -83,7 +83,7 @@ export function ThemeUploadFlow({ onClose }: { onClose: () => void }) {
     }
   }, [theme]);
   useEffect(() => {
-    setAuthor(account?.username || localStorage.getItem("harbor.theme-author") || "");
+    setAuthor(account?.username || localStorage.getItem("havoc.theme-author") || "");
   }, [account]);
   useEffect(() => {
     if (!coverBlob) return setCoverUrl(null);
@@ -150,7 +150,7 @@ export function ThemeUploadFlow({ onClose }: { onClose: () => void }) {
         name: payload.name,
         share: res.share,
       });
-      if (author.trim()) localStorage.setItem("harbor.theme-author", author.trim());
+      if (author.trim()) localStorage.setItem("havoc.theme-author", author.trim());
       setResult({ share: res.share });
     } catch (e) {
       setError((e as Error).message);
@@ -242,7 +242,7 @@ export function ThemeUploadFlow({ onClose }: { onClose: () => void }) {
             <div className="grid min-h-0 flex-1 gap-10 lg:grid-cols-[1fr_300px]">
               <div
                 key={step}
-                className="harbor-step min-h-0 overflow-y-auto pe-1 [scrollbar-width:thin]"
+                className="havoc-step min-h-0 overflow-y-auto pe-1 [scrollbar-width:thin]"
               >
                 {step === 0 && <ThemeStep themes={myThemes} selected={theme} onSelect={setTheme} />}
                 {step === 1 && <CoverCropper onChange={setCoverBlob} />}
@@ -537,7 +537,7 @@ function SuccessView({
   const t = useT();
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-5 px-10 text-center">
-      <span className="harbor-step flex h-16 w-16 items-center justify-center rounded-full bg-accent-soft text-accent">
+      <span className="havoc-step flex h-16 w-16 items-center justify-center rounded-full bg-accent-soft text-accent">
         <Check size={32} strokeWidth={2.5} />
       </span>
       <div className="flex flex-col gap-1.5">

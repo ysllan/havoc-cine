@@ -1,10 +1,10 @@
 import type { PlayerSnapshot } from "./bridge";
 
-/** The completion ratio Harbor uses for watched state and resume ownership. */
+/** The completion ratio Havoc Cine uses for watched state and resume ownership. */
 export const PLAYBACK_FINISH_RATIO = 0.85;
 const END_RATIO = PLAYBACK_FINISH_RATIO;
 
-/** Accepting the real end prompt uses Harbor's completion threshold by default.
+/** Accepting the real end prompt uses Havoc Cine's completion threshold by default.
  * An explicit per-media watched threshold still takes precedence. */
 export function isEndPromptCompletion(
   positionSec: number,

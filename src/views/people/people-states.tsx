@@ -27,14 +27,14 @@ function HeroSkeleton() {
   return (
     <div className="flex items-end gap-6 rounded-lg bg-elevated p-8">
       <div
-        className="harbor-shimmer relative h-[188px] w-[128px] shrink-0 rounded-lg"
+        className="havoc-shimmer relative h-[188px] w-[128px] shrink-0 rounded-lg"
         style={delayVar(0)}
       />
       <div className="flex min-w-0 flex-1 flex-col gap-3 pb-2">
-        <div className="harbor-shimmer relative h-3 w-24 rounded-md" style={delayVar(60)} />
-        <div className="harbor-shimmer relative h-12 w-3/5 rounded-lg" style={delayVar(120)} />
-        <div className="harbor-shimmer relative h-4 w-2/5 rounded-md" style={delayVar(180)} />
-        <div className="harbor-shimmer relative mt-2 h-10 w-32 rounded-lg" style={delayVar(240)} />
+        <div className="havoc-shimmer relative h-3 w-24 rounded-md" style={delayVar(60)} />
+        <div className="havoc-shimmer relative h-12 w-3/5 rounded-lg" style={delayVar(120)} />
+        <div className="havoc-shimmer relative h-4 w-2/5 rounded-md" style={delayVar(180)} />
+        <div className="havoc-shimmer relative mt-2 h-10 w-32 rounded-lg" style={delayVar(240)} />
       </div>
     </div>
   );
@@ -44,18 +44,18 @@ function RowSkeleton({ delay }: { delay: number }) {
   return (
     <div className="flex items-center gap-5 rounded-lg bg-elevated p-5">
       <div
-        className="harbor-shimmer relative h-14 w-12 shrink-0 rounded-lg"
+        className="havoc-shimmer relative h-14 w-12 shrink-0 rounded-lg"
         style={delayVar(delay)}
       />
       <div
-        className="harbor-shimmer relative h-[152px] w-[104px] shrink-0 rounded-lg"
+        className="havoc-shimmer relative h-[152px] w-[104px] shrink-0 rounded-lg"
         style={delayVar(delay)}
       />
       <div className="flex min-w-0 flex-1 flex-col gap-2.5">
-        <div className="harbor-shimmer relative h-5 w-2/5 rounded-md" style={delayVar(delay)} />
-        <div className="harbor-shimmer relative h-3 w-1/4 rounded-md" style={delayVar(delay)} />
+        <div className="havoc-shimmer relative h-5 w-2/5 rounded-md" style={delayVar(delay)} />
+        <div className="havoc-shimmer relative h-3 w-1/4 rounded-md" style={delayVar(delay)} />
         <div
-          className="harbor-shimmer relative mt-1 h-3 w-3/5 rounded-md"
+          className="havoc-shimmer relative mt-1 h-3 w-3/5 rounded-md"
           style={delayVar(delay)}
         />
         <div className="mt-2 flex h-1.5 gap-px overflow-hidden rounded-full">
@@ -65,8 +65,8 @@ function RowSkeleton({ delay }: { delay: number }) {
         </div>
       </div>
       <div className="hidden shrink-0 flex-col items-end gap-2 sm:flex">
-        <div className="harbor-shimmer relative h-9 w-14 rounded-md" style={delayVar(delay)} />
-        <div className="harbor-shimmer relative h-3 w-20 rounded-md" style={delayVar(delay)} />
+        <div className="havoc-shimmer relative h-9 w-14 rounded-md" style={delayVar(delay)} />
+        <div className="havoc-shimmer relative h-3 w-20 rounded-md" style={delayVar(delay)} />
       </div>
     </div>
   );

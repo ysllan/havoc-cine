@@ -56,7 +56,7 @@ export function apiFixture({ baseline = false, fetch, refresh = async () => fals
           },
         }),
     },
-    "@/lib/config/endpoints": { HARBOR_API_BASE: "https://example.invalid" },
+    "@/lib/config/endpoints": { HAVOC_API_BASE: "https://example.invalid" },
   };
   imports["./authenticated-fetch"] = loadSource(
     read("src/lib/account/authenticated-fetch.ts", false),
@@ -160,7 +160,7 @@ export function componentFixture({ baseline = false, load, save } = {}) {
     },
     "@/lib/together/provider": { useTogether: () => ({ displayName: name, setDisplayName }) },
   };
-  const component = loadSource(read("src/components/harbor-name-sync.tsx", baseline), imports);
+  const component = loadSource(read("src/components/havoc-name-sync.tsx", baseline), imports);
   function render() {
     let passes = 0;
     while (dirty) {
@@ -168,7 +168,7 @@ export function componentFixture({ baseline = false, load, save } = {}) {
       dirty = false;
       cursor = 0;
       pending = [];
-      component.HarborNameSync();
+      component.HavocNameSync();
       for (const effect of pending) effect();
     }
   }

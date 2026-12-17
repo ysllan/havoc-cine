@@ -47,7 +47,7 @@ function rankPeople(sources: RatingSource[], hits: UserHit[], query: string): Ra
 
 /**
  * The people half of the rating picker: the profile owner, the author and every friend, plus a
- * search field that reaches anyone on Harbor by @handle or name. People whose ratings are not
+ * search field that reaches anyone on Havoc Cine by @handle or name. People whose ratings are not
  * published are dropped once we know that, so the list only offers ratings that can be quoted.
  */
 export function PeoplePanel({
@@ -186,7 +186,7 @@ export function PeoplePanel({
       <div
         role="listbox"
         aria-label={t("People you can quote")}
-        className="harbor-scroll max-h-[240px] overflow-y-auto py-1"
+        className="havoc-scroll max-h-[240px] overflow-y-auto py-1"
       >
         {ordered.length === 0 ? (
           <p className="px-3 py-6 text-center text-[12.5px] text-ink-subtle">

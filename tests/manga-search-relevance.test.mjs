@@ -164,7 +164,7 @@ test("detail recovers an exact source card from persisted browse metadata after 
   const other = { id: "other", detail: async () => ({ id: "2VgNt", title: "2VgNt" }) };
   const entries = new Map([
     [
-      "harbor.manga.cache.v2.atsumaru|pop2|0|",
+      "havoc.manga.cache.v2.atsumaru|pop2|0|",
       JSON.stringify({
         at: Date.now(),
         data: [

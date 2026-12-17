@@ -64,7 +64,7 @@ test("a session read before the store lands is re-read once the store arrives", 
   // The first read happens before secrets.json is in memory...
   assert.equal(f.api.getSession(), null);
   // ...the store lands...
-  f.secrets.set("harbor.mal.session.v1.p1", SESSION);
+  f.secrets.set("havoc.mal.session.v1.p1", SESSION);
   f.storeLands();
   // ...and the account is readable instead of staying signed out for the whole run.
   assert.equal(f.api.getSession()?.userName, "listener");
@@ -78,7 +78,7 @@ test("the store landing also notifies the provider subscribers", () => {
   f.api.subscribeSession(() => {
     notified += 1;
   });
-  f.secrets.set("harbor.mal.session.v1.p1", SESSION);
+  f.secrets.set("havoc.mal.session.v1.p1", SESSION);
   f.storeLands();
   assert.ok(notified >= 1, "a mounted provider must be told to re-read");
 });

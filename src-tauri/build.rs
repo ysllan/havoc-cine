@@ -36,12 +36,12 @@ fn main() {
         }
         if !import_lib.exists() {
             println!(
-                "cargo:warning=mpv.lib is missing from {}. It is checked in; restore it from git (Harbor cannot link on Windows without it).",
+                "cargo:warning=mpv.lib is missing from {}. It is checked in; restore it from git (Havoc Cine cannot link on Windows without it).",
                 libmpv.display()
             );
         } else if !runtime_dll.exists() {
             println!(
-                "cargo:warning=libmpv-2.dll not found in {}. Run `pnpm run setup:libmpv` to fetch it (needed to run and bundle Harbor on Windows).",
+                "cargo:warning=libmpv-2.dll not found in {}. Run `pnpm run setup:libmpv` to fetch it (needed to run and bundle Havoc Cine on Windows).",
                 libmpv.display()
             );
         }
@@ -55,14 +55,14 @@ fn main() {
         // launched on the build machine and crashed on every Mac without mpv
         // (0.9.132, issue #1533), because the post-link rewrite that used to
         // correct it could be skipped without failing the build.
-        println!("cargo:rerun-if-env-changed=HARBOR_MACOS_LIB_DIR");
-        println!("cargo:rerun-if-env-changed=HARBOR_MACOS_FRAMEWORKS_DIR");
-        let staged = std::env::var("HARBOR_MACOS_LIB_DIR")
+        println!("cargo:rerun-if-env-changed=HAVOC_MACOS_LIB_DIR");
+        println!("cargo:rerun-if-env-changed=HAVOC_MACOS_FRAMEWORKS_DIR");
+        let staged = std::env::var("HAVOC_MACOS_LIB_DIR")
             .ok()
             .filter(|value| !value.is_empty())
             .map(PathBuf::from)
             .or_else(|| {
-                std::env::var("HARBOR_MACOS_FRAMEWORKS_DIR")
+                std::env::var("HAVOC_MACOS_FRAMEWORKS_DIR")
                     .ok()
                     .filter(|value| !value.is_empty())
                     .map(|value| PathBuf::from(value).join("link"))
@@ -72,7 +72,7 @@ fn main() {
                 panic!(
                     "no staged libmpv.dylib under {}. Run `python3 scripts/macos-bundle-libmpv.py \
                      prepare --frameworks <dir> --config <file> --target <triple>` and point \
-                     HARBOR_MACOS_LIB_DIR at the link directory it reports.",
+                     HAVOC_MACOS_LIB_DIR at the link directory it reports.",
                     dir.display()
                 );
             }
@@ -81,8 +81,8 @@ fn main() {
             panic!(
                 "macOS release builds must link the staged libmpv closure. Run `python3 \
                  scripts/macos-bundle-libmpv.py prepare --frameworks <dir> --config <file> \
-                 --target <triple>` first and set HARBOR_MACOS_LIB_DIR to the link directory it \
-                 reports, or let HARBOR_MACOS_FRAMEWORKS_DIR point at the frameworks directory. \
+                 --target <triple>` first and set HAVOC_MACOS_LIB_DIR to the link directory it \
+                 reports, or let HAVOC_MACOS_FRAMEWORKS_DIR point at the frameworks directory. \
                  Debug builds may still link a locally installed mpv."
             );
         } else {
@@ -110,21 +110,21 @@ fn main() {
     }
 
     if target_os == "linux" {
-        println!("cargo:rerun-if-env-changed=HARBOR_LINUX_HDR_LIBDIR");
+        println!("cargo:rerun-if-env-changed=HAVOC_LINUX_HDR_LIBDIR");
         // Release packaging supplies a private, pinned MPV runtime. Resolve
         // that ABI before system libraries, including transitive dependencies.
-        if let Some(dir) = std::env::var_os("HARBOR_LINUX_HDR_LIBDIR") {
+        if let Some(dir) = std::env::var_os("HAVOC_LINUX_HDR_LIBDIR") {
             let dir = PathBuf::from(dir);
             assert!(
                 dir.is_absolute() && dir.join("libmpv.so").is_file(),
-                "invalid HARBOR_LINUX_HDR_LIBDIR"
+                "invalid HAVOC_LINUX_HDR_LIBDIR"
             );
             println!("cargo:rustc-link-search=native={}", dir.display());
             println!("cargo:rustc-link-arg=-Wl,--disable-new-dtags");
-            println!("cargo:rustc-link-arg=-Wl,-rpath,$ORIGIN/../lib/harbor-hdr");
+            println!("cargo:rustc-link-arg=-Wl,-rpath,$ORIGIN/../lib/havoc-hdr");
             // Portable bundlers may place the executable in a different bin directory.
-            println!("cargo:rustc-link-arg=-Wl,-rpath,$ORIGIN/harbor-hdr");
-            println!("cargo:rustc-link-arg=-Wl,-rpath,$ORIGIN/../../lib/harbor-hdr");
+            println!("cargo:rustc-link-arg=-Wl,-rpath,$ORIGIN/havoc-hdr");
+            println!("cargo:rustc-link-arg=-Wl,-rpath,$ORIGIN/../../lib/havoc-hdr");
         }
         let mut found = false;
         if let Ok(out) = std::process::Command::new("pkg-config")

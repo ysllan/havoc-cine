@@ -10,7 +10,7 @@ const bpSources: Record<string, string> = {
   "No sources match these filters": "Ninguna fuente coincide con estos filtros",
   "Stream over P2P?": "¿Reproducir la fuente mediante P2P?",
   "Switch source": "Cambiar fuente",
-  "This source is not cached. Harbor will stream it peer to peer, which shares data with other peers.":
+  "This source is not cached. Havoc Cine will stream it peer to peer, which shares data with other peers.":
     "Esta fuente no está almacenada en caché. HAVOC CINE la transmitirá entre pares, lo que comparte datos con otros pares.",
   Unavailable: "No disponible",
   "Your debrid service is not responding. Try a different source.":

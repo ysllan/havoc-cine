@@ -1,6 +1,6 @@
 import type { MinecraftContent } from "@/lib/games/minecraft-catalog";
 
-/** Small voxel silhouettes drawn on the same 24px grid as Harbor's game marks. */
+/** Small voxel silhouettes drawn on the same 24px grid as Havoc Cine's game marks. */
 export function MinecraftContentIcon({
   kind,
   size = 20,

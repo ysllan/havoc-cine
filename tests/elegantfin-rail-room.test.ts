@@ -91,9 +91,9 @@ function look(state: State) {
   document.body.innerHTML = renderToStaticMarkup(
     h(
       "div",
-      marks(app, "data-harbor-shell", state),
-      evaluate(shown.left, state) ? h("aside", marks(sidebar, "data-harbor-sidebar", state)) : null,
-      h("header", null, h("div", { "data-harbor-topbar-content": "" })),
+      marks(app, "data-havoc-shell", state),
+      evaluate(shown.left, state) ? h("aside", marks(sidebar, "data-havoc-sidebar", state)) : null,
+      h("header", null, h("div", { "data-havoc-topbar-content": "" })),
     ),
   );
   const rail = document.querySelector("aside");
@@ -101,8 +101,8 @@ function look(state: State) {
     getComputedStyle(document.querySelector(selector)!).getPropertyValue(name);
   return {
     rail: !!rail && getComputedStyle(rail).visibility === "visible",
-    room: value("[data-harbor-shell]", "--ef-rail-space"),
-    headerInset: value("[data-harbor-topbar-content]", "--ef-header-inset"),
+    room: value("[data-havoc-shell]", "--ef-rail-space"),
+    headerInset: value("[data-havoc-topbar-content]", "--ef-header-inset"),
   };
 }
 

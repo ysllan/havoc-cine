@@ -67,7 +67,7 @@ export async function computeWatchedBreakdown(
     }
   }
 
-  // 2. Include local movie watched flags (harbor.moviewatched.v1)
+  // 2. Include local movie watched flags (havoc.moviewatched.v1)
   try {
     for (const id of movieWatchedIds()) {
       allWatchedIds.add(id);
@@ -77,7 +77,7 @@ export async function computeWatchedBreakdown(
     // ignore
   }
 
-  // 3. Include local watched flags (harbor.watchedFlag.v1)
+  // 3. Include local watched flags (havoc.watchedFlag.v1)
   try {
     for (const id of watchedFlagIds()) {
       allWatchedIds.add(id);
@@ -86,7 +86,7 @@ export async function computeWatchedBreakdown(
     // ignore
   }
 
-  // 4. Include manual watched episodes (harbor.manualwatched.v1)
+  // 4. Include manual watched episodes (havoc.manualwatched.v1)
   try {
     for (const key of manualWatchedRawKeys()) {
       const parts = key.split("|");
@@ -107,7 +107,7 @@ export async function computeWatchedBreakdown(
     // ignore
   }
 
-  // 5. Include fresh watched episodes (harbor.stremio.freshwatched.v1)
+  // 5. Include fresh watched episodes (havoc.stremio.freshwatched.v1)
   try {
     for (const id of freshWatchedIds()) {
       if (!id) continue;
@@ -117,7 +117,7 @@ export async function computeWatchedBreakdown(
     // ignore
   }
 
-  // 6. Include local playback history (harbor.playback-history.v1)
+  // 6. Include local playback history (havoc.playback-history.v1)
   try {
     for (const key of playbackHistoryRawKeys()) {
       const metaId = key.split("|")[0];
@@ -129,9 +129,9 @@ export async function computeWatchedBreakdown(
     // ignore
   }
 
-  // 7. Include local resume times (harbor.resume) for watch time calculation
+  // 7. Include local resume times (havoc.resume) for watch time calculation
   try {
-    const raw = localStorage.getItem("harbor.resume");
+    const raw = localStorage.getItem("havoc.resume");
     if (raw) {
       const parsed = JSON.parse(raw) as Record<string, { ms?: number }>;
       for (const [key, entry] of Object.entries(parsed)) {

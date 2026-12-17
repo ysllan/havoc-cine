@@ -136,8 +136,8 @@ export function useMusicData(recents: MusicTrack[]): MusicData {
   const homeRows = useMemo(() => entries.map((entry) => entry.row), [entries]);
   const reload = useCallback(() => setAttempt((value) => value + 1), []);
   useEffect(() => {
-    window.addEventListener("harbor:music-library-changed", reload);
-    return () => window.removeEventListener("harbor:music-library-changed", reload);
+    window.addEventListener("havoc:music-library-changed", reload);
+    return () => window.removeEventListener("havoc:music-library-changed", reload);
   }, [reload]);
 
   return {

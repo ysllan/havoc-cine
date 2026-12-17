@@ -1,5 +1,5 @@
 [package]
-name = "harbor-extensions-module"
+name = "havoc-extensions-module"
 version = "1.0.4"
 edition = "2021"
 

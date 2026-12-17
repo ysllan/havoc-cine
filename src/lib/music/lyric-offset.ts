@@ -1,7 +1,7 @@
 import { readMusicPreference, writeMusicPreference } from "./preferences";
 import type { MusicTrack } from "./types";
 
-const KEY = "harbor.music.lyric-offset.v1";
+const KEY = "havoc.music.lyric-offset.v1";
 const LIMIT = 200;
 export const LYRIC_OFFSET_STEP = 0.25;
 export const LYRIC_OFFSET_LIMIT = 8;

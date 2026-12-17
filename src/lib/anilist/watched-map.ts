@@ -71,15 +71,15 @@ function memo(
 const MAP_CONCURRENCY = 8;
 
 export async function loadAnilistWatchedMap(
-  harborIds: string[],
+  havocIds: string[],
 ): Promise<Map<string, Set<string>>> {
   const out = new Map<string, Set<string>>();
-  if (harborIds.length === 0) return out;
+  if (havocIds.length === 0) return out;
   const { byAnilist, byMal } = await loadIndex();
   if (byAnilist.size === 0 && byMal.size === 0) return out;
 
   const pending: Array<[string, number]> = [];
-  for (const id of harborIds) {
+  for (const id of havocIds) {
     let hit: Entry | undefined;
     if (id.startsWith("anilist:")) {
       const n = parseInt(id.slice(8), 10);

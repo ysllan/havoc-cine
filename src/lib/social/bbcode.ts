@@ -170,8 +170,8 @@ function youtubeFacade(id: string): string {
   const thumbnail = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
   const label = esc(t("Watch on YouTube"));
   return (
-    `<div data-harbor-youtube-frame="${esc(id)}" style="position:relative;width:100%;aspect-ratio:16/9;margin:10px 0;border-radius:12px;overflow:hidden;background:#000">` +
-    `<a href="${esc(href)}" data-harbor-youtube="${esc(id)}" aria-label="${label}" title="${label}" ` +
+    `<div data-havoc-youtube-frame="${esc(id)}" style="position:relative;width:100%;aspect-ratio:16/9;margin:10px 0;border-radius:12px;overflow:hidden;background:#000">` +
+    `<a href="${esc(href)}" data-havoc-youtube="${esc(id)}" aria-label="${label}" title="${label}" ` +
     `rel="noopener noreferrer nofollow" style="position:absolute;inset:0;display:block;text-decoration:none;color:#fff">` +
     `<img src="${esc(thumbnail)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" ` +
     `style="width:100%;height:100%;object-fit:cover;display:block;opacity:.92" />` +
@@ -195,7 +195,7 @@ function spotifyIframe(src: string): string {
 const MEDIA_CARD_STYLE =
   "display:flex;align-items:center;gap:10px;margin:8px 0;padding:8px;border-radius:12px;" +
   "background:var(--color-elevated);box-shadow:inset 0 0 0 1px var(--color-edge-soft);" +
-  "max-width:340px;cursor:var(--harbor-cursor-pointer, pointer);text-decoration:none";
+  "max-width:340px;cursor:var(--havoc-cursor-pointer, pointer);text-decoration:none";
 
 const MEDIA_KIND: Record<string, string> = {
   movie: "Movie",
@@ -219,7 +219,7 @@ function mediaHtml(raw: string): string | null {
       `style="width:44px;height:66px;border-radius:8px;object-fit:cover;flex:0 0 auto;display:block" />`
     : `<span style="width:44px;height:66px;border-radius:8px;flex:0 0 auto;display:block;background:var(--color-raised)"></span>`;
   return (
-    `<span data-harbor-media="${esc(id)}" data-harbor-media-kind="${esc(kind || "movie")}" data-harbor-media-title="${esc(title)}" data-harbor-media-poster="${esc(art ?? "")}" role="button" tabindex="0" style="${MEDIA_CARD_STYLE}">` +
+    `<span data-havoc-media="${esc(id)}" data-havoc-media-kind="${esc(kind || "movie")}" data-havoc-media-title="${esc(title)}" data-havoc-media-poster="${esc(art ?? "")}" role="button" tabindex="0" style="${MEDIA_CARD_STYLE}">` +
     thumb +
     `<span style="min-width:0;display:flex;flex-direction:column;gap:2px">` +
     `<span style="font-size:0.82em;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-ink-subtle)">${esc(label)}</span>` +

@@ -79,15 +79,15 @@ test("resume reads parse each unchanged storage source only once while observing
   const h = load("../src/lib/resume.ts", {
     getItem: (key) => {
       keysRead.add(key);
-      return key === "harbor.resume" ? raw : null;
+      return key === "havoc.resume" ? raw : null;
     },
     setItem: (key, value) => {
-      assert.equal(key, "harbor.resume");
+      assert.equal(key, "havoc.resume");
       raw = value;
     },
   });
   for (let i = 0; i < 1000; i++) assert.equal(h.api.readResumeEntry("movie").ms, 123);
-  assert.deepEqual([...keysRead].sort(), ["harbor.profiles.v1", "harbor.resume"]);
+  assert.deepEqual([...keysRead].sort(), ["havoc.profiles.v1", "havoc.resume"]);
   assert.equal(h.parses(), 2, "one profile roster lookup and one resume parse for 1000 reads");
   raw = JSON.stringify({ movie: { ms: 456, t: 2 } });
   assert.equal(h.api.readResumeMs("movie"), 456);

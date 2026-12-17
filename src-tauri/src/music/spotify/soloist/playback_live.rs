@@ -1,5 +1,5 @@
 //! Live verification of Soloist playback against the real executable.
-//! Runs only when HARBOR_SOLOIST_LIVE=1 is set and a paired Harbor Soloist
+//! Runs only when HAVOC_SOLOIST_LIVE=1 is set and a paired Havoc Cine Soloist
 //! session exists; otherwise it skips. Playback is muted and uses an isolated
 //! copy of the stored session so the running app is never disturbed.
 use super::playback::{pause, play, seek, snapshot, stop};
@@ -10,7 +10,7 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 use tauri::Manager;
 
-const LIVE_FLAG: &str = "HARBOR_SOLOIST_LIVE";
+const LIVE_FLAG: &str = "HAVOC_SOLOIST_LIVE";
 const URI: &str = "spotify:track:0VjIjW4GlUZAMYd2vXMi3b";
 
 fn copy_tree(source: &Path, destination: &Path) -> std::io::Result<()> {
@@ -31,23 +31,23 @@ fn copy_tree(source: &Path, destination: &Path) -> std::io::Result<()> {
 /// the Soloist executable path and the personal API key.
 fn live_app() -> Result<tauri::AppHandle, String> {
     let source = std::env::var("APPDATA").map_err(|_| "APPDATA is not set".to_owned())?;
-    let source = PathBuf::from(source).join("app.harbor");
+    let source = PathBuf::from(source).join("gg.havoc.cine");
     let secrets: Value = serde_json::from_str(
         &std::fs::read_to_string(source.join("secrets.json"))
-            .map_err(|_| "Harbor secrets.json is not readable".to_owned())?,
+            .map_err(|_| "Havoc Cine secrets.json is not readable".to_owned())?,
     )
-    .map_err(|_| "Harbor secrets.json is not valid JSON".to_owned())?;
-    let executable = secrets["harbor.spotify.soloist.v1.executable"]
+    .map_err(|_| "Havoc Cine secrets.json is not valid JSON".to_owned())?;
+    let executable = secrets["havoc.spotify.soloist.v1.executable"]
         .as_str()
-        .ok_or("Configure Spotify Soloist in Harbor first.")?
+        .ok_or("Configure Spotify Soloist in Havoc Cine first.")?
         .to_owned();
-    let key = secrets["harbor.spotify.soloist.v1.apiKey"]
+    let key = secrets["havoc.spotify.soloist.v1.apiKey"]
         .as_str()
-        .ok_or("Add the personal Soloist API key in Harbor first.")?
+        .ok_or("Add the personal Soloist API key in Havoc Cine first.")?
         .to_owned();
 
     let mut context = tauri::test::mock_context(tauri::test::noop_assets());
-    context.config_mut().identifier = "app.harbor.soloist.live.test".into();
+    context.config_mut().identifier = "gg.havoc.cine.soloist.live.test".into();
     // A real (headless) Wry app: the playback adapter is typed against the
     // production AppHandle. No window is created and run() is never called.
     let builder = tauri::Builder::default();
@@ -63,7 +63,7 @@ fn live_app() -> Result<tauri::AppHandle, String> {
         .path()
         .app_data_dir()
         .map_err(|error| format!("app data dir: {error}"))?;
-    if !data.ends_with("app.harbor.soloist.live.test") {
+    if !data.ends_with("gg.havoc.cine.soloist.live.test") {
         return Err("refusing to touch a directory outside the live-test harness".into());
     }
     // A previous failed run may have left its daemon running (the test process
@@ -100,8 +100,8 @@ fn live_app() -> Result<tauri::AppHandle, String> {
     std::fs::write(
         data.join("secrets.json"),
         serde_json::json!({
-            "harbor.spotify.soloist.v1.executable": executable,
-            "harbor.spotify.soloist.v1.apiKey": key,
+            "havoc.spotify.soloist.v1.executable": executable,
+            "havoc.spotify.soloist.v1.apiKey": key,
         })
         .to_string(),
     )
@@ -133,7 +133,7 @@ fn track() -> MusicTrack {
         source_id: Some(URI.to_owned()),
         playback_url: None,
         title: "Live pause test".into(),
-        artist: "Harbor".into(),
+        artist: "Havoc Cine".into(),
         album: None,
         artwork: String::new(),
         duration_seconds: 200,
@@ -205,7 +205,7 @@ async fn live_daemon_pause_resumes_and_ends_the_queue() {
     tokio::time::sleep(Duration::from_millis(2500)).await;
     pause(&handle, true).await.expect("pause command");
     let paused = snapshot().expect("snapshot after pause");
-    assert!(paused.paused, "pause did not freeze Harbor's state");
+    assert!(paused.paused, "pause did not freeze Havoc Cine's state");
     let at = paused.position_seconds;
     eprintln!("live: paused at {at:.1}s / {duration:.1}s");
 

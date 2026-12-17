@@ -15,7 +15,7 @@ export function CollapseToggle({
   return (
     <button
       type="button"
-      data-harbor-sidebar-toggle
+      data-havoc-sidebar-toggle
       onClick={() => update({ sidebarCollapsed: !collapsed })}
       aria-label={label}
       aria-pressed={collapsed}
@@ -24,7 +24,7 @@ export function CollapseToggle({
         collapsed ? "w-9" : "w-full lg:justify-start lg:px-3"
       }`}
     >
-      <span data-harbor-sidebar-icon className="inline-flex shrink-0">
+      <span data-havoc-sidebar-icon className="inline-flex shrink-0">
         {collapsed ? (
           <PanelLeftOpen size={17} strokeWidth={1.8} className="dir-icon" />
         ) : (
@@ -33,7 +33,7 @@ export function CollapseToggle({
       </span>
       {(!collapsed || retainLabels) && (
         <span
-          data-harbor-sidebar-label
+          data-havoc-sidebar-label
           aria-hidden={collapsed || undefined}
           className="hidden text-[13px] font-medium lg:inline"
         >

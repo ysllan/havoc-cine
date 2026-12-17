@@ -8,7 +8,7 @@ java, jvm, classpath, data_dir = sys.argv[1:5]
 archives = sys.argv[5:]
 
 proc = subprocess.Popen(
-    [java, jvm, "-cp", classpath, "com.harbor.capstan.bridge.Bridge", "--data-dir", data_dir],
+    [java, jvm, "-cp", classpath, "com.havoc.capstan.bridge.Bridge", "--data-dir", data_dir],
     stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=None,
     text=True, encoding="utf-8", bufsize=1,
 )

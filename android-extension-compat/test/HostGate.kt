@@ -1,16 +1,16 @@
-package harbor.capstan.test
+package havoc.capstan.test
 
 import android.webkit.CookieManager
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import com.harbor.capstan.ExtensionLoader
-import com.harbor.capstan.LoaderConfig
-import com.harbor.capstan.bridge.BridgeCatalog
-import com.harbor.capstan.bridge.BridgeHostRequests
-import com.harbor.capstan.bridge.BridgeOutput
-import com.harbor.capstan.bridge.BridgeServer
+import com.havoc.capstan.ExtensionLoader
+import com.havoc.capstan.LoaderConfig
+import com.havoc.capstan.bridge.BridgeCatalog
+import com.havoc.capstan.bridge.BridgeHostRequests
+import com.havoc.capstan.bridge.BridgeOutput
+import com.havoc.capstan.bridge.BridgeServer
 import com.lagradost.cloudstream3.app
-import harbor.compat.host.HostLink
+import havoc.compat.host.HostLink
 import java.io.File
 import java.io.PipedInputStream
 import java.io.PipedOutputStream
@@ -100,7 +100,7 @@ private fun wire(root: File) {
     }
 
     check("the solve returned", done.await(20, TimeUnit.SECONDS))
-    val solution = answered[0] as? harbor.compat.host.ChallengeSolution
+    val solution = answered[0] as? havoc.compat.host.ChallengeSolution
     check("it carries the cookie the host sent", solution?.cookie == "cf_clearance=abc", solution?.cookie)
     check("it carries the agent the host sent", solution?.userAgent == "agent/1", solution?.userAgent)
 

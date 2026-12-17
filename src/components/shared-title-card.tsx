@@ -18,7 +18,7 @@ import { profileMediaMeta } from "@/lib/social/profile-media-meta";
 import { useT } from "@/lib/i18n";
 import { Poster } from "./poster";
 import { ImdbIcon } from "@/components/icons/imdb-icon";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HavocMark } from "@/components/icons/havoc-mark";
 import { Avatar } from "@/views/profile/profile-bits";
 import type { TitleRating } from "@/lib/social/review-rank";
 import { CardHoverOverlay, cardHoverPosterClass } from "./pick-card/card-hover";
@@ -224,19 +224,19 @@ export function SharedTitleCard({ title: rawTitle }: { title: SharedTitle }) {
             title={
               average === null
                 ? t("No available ratings yet.")
-                : t("Harbor users average score") + " · " + average.toFixed(1) + "/10"
+                : t("Havoc Cine users average score") + " · " + average.toFixed(1) + "/10"
             }
             aria-label={
               average === null
                 ? t("No available ratings yet.")
-                : t("Harbor users average score") + " " + average.toFixed(1) + "/10"
+                : t("Havoc Cine users average score") + " " + average.toFixed(1) + "/10"
             }
             className={
               "inline-flex flex-col items-center gap-0.5 text-xs font-semibold leading-none tabular-nums" +
               (friends.length ? " border-e border-edge-soft pe-2" : "")
             }
           >
-            <HarborMark className="size-3.5 shrink-0 text-[#eba018]" />
+            <HavocMark className="size-3.5 shrink-0 text-[#eba018]" />
             <span>{average === null ? "—" : average.toFixed(1)}</span>
           </span>
           {friends.length > 0 && (

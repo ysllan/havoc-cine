@@ -14,7 +14,7 @@ import {
 } from "../src/lib/simkl/pending-sync.ts";
 
 function clearPending() {
-  localStorage.removeItem("harbor.simkl.pendingwatched.v1.default");
+  localStorage.removeItem("havoc.simkl.pendingwatched.v1.default");
 }
 
 test("watches without a usable identity are not queued", () => {

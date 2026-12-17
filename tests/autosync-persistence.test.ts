@@ -50,7 +50,7 @@ test("embedded estimates made before absolute timestamp extraction require fresh
     embeddedReference: true,
   });
   assert.ok(readSavedAutoSyncCorrection(scope.mediaKey, scope.audioKey, cues));
-  const key = "harbor.subtitle.autosync.v1";
+  const key = "havoc.subtitle.autosync.v1";
   const entries = JSON.parse(memory.get(key)!);
   delete entries[0].embeddedTimingVersion;
   memory.set(key, JSON.stringify(entries));
@@ -204,6 +204,6 @@ test("corrupt saved transforms are rejected without playback errors", () => {
     verified: true,
   });
   assert.equal(id, null);
-  memory.set("harbor.subtitle.autosync.v1", "{broken-json");
+  memory.set("havoc.subtitle.autosync.v1", "{broken-json");
   assert.equal(hasSavedAutoSyncCorrection(scope.mediaKey, scope.audioKey), false);
 });

@@ -64,12 +64,12 @@ test("avatar upload preserves legacy URLs, requires save, retains photo on failu
         uploads.push(blob);
         if (failure) throw Error("Upload failed");
         if (pending) await pending;
-        return { avatarUrl: "https://harbor/photo.webp" };
+        return { avatarUrl: "https://havoc/photo.webp" };
       },
       removeAvatar: async () => ({}),
     },
     "@/lib/social/avatar-image": { fileToAvatarWebp: async () => new Blob(["image"]) },
-    "@/lib/nuvio/nuvio-client": { getNuvioProfileIndexForHarborProfile: () => 1 },
+    "@/lib/nuvio/nuvio-client": { getNuvioProfileIndexForHavocProfile: () => 1 },
     "@/lib/nuvio/nuvio-profiles": {
       updateNuvioProfile: async (...args) => {
         providerWrites.push(args);
@@ -131,9 +131,9 @@ test("avatar upload preserves legacy URLs, requires save, retains photo on failu
     failure = false;
     await select();
     await click("Save photo");
-    assert.equal(saved[0].avatarUrl, "https://harbor/photo.webp");
-    assert.deepEqual(providerWrites, [[1, { avatarUrl: "https://harbor/photo.webp" }]]);
-    assert.equal(document.querySelector("img").src, "https://harbor/photo.webp");
+    assert.equal(saved[0].avatarUrl, "https://havoc/photo.webp");
+    assert.deepEqual(providerWrites, [[1, { avatarUrl: "https://havoc/photo.webp" }]]);
+    assert.equal(document.querySelector("img").src, "https://havoc/photo.webp");
     await select();
     pending = new Promise((r) => {
       resolve = r;
@@ -158,7 +158,7 @@ test("avatar transport applies uploaded URL only to the initiating account", asy
   let scope = 0,
     resolve;
   const { uploadAvatar } = load("../src/lib/social/avatar.ts", {
-    "@/lib/config/endpoints": { HARBOR_API_BASE: "https://harbor.test" },
+    "@/lib/config/endpoints": { HAVOC_API_BASE: "https://havoc.test" },
     "@/lib/theme-auth": {
       authToken: () => "fake",
       captureSessionScope: () => {
@@ -178,7 +178,7 @@ test("avatar transport applies uploaded URL only to the initiating account", asy
     };
     const task = uploadAvatar(new Blob(["image"], { type: "image/webp" }));
     scope++;
-    resolve(new Response(JSON.stringify({ avatarUrl: "https://harbor/photo.webp" })));
+    resolve(new Response(JSON.stringify({ avatarUrl: "https://havoc/photo.webp" })));
     await assert.rejects(task, /Account changed/);
     assert.deepEqual(applied, []);
     globalThis.fetch = async () =>

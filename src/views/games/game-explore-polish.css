@@ -12,7 +12,7 @@
   margin-inline-start: 8px;
 }
 
-.games-season-rail.harbor-row-shell {
+.games-season-rail.havoc-row-shell {
   margin-top: 14px;
 }
 .games-season-choice {
@@ -611,7 +611,7 @@
   width: 100%;
   text-align: start;
 }
-.games-recommendations .harbor-row-track {
+.games-recommendations .havoc-row-track {
   margin-inline: 0;
   padding-inline: 0;
   scroll-padding-inline: 0;

@@ -3,7 +3,7 @@ export default {
     "API-Sports bu anahtarı reddetti. API-Sports panelinizden kontrol edin.",
   "Your API-Sports request allowance is exhausted. Public feeds remain available.":
     "API-Sports istek kotanız tükendi. Genel veri kaynakları kullanılabilir durumda.",
-  "API-Sports is limiting requests. Harbor will retry after the waiting period.":
+  "API-Sports is limiting requests. Havoc Cine will retry after the waiting period.":
     "API-Sports istekleri sınırlıyor. HAVOC CINE bekleme süresinden sonra yeniden deneyecek.",
   "API-Sports is unavailable right now. Public feeds remain available.":
     "API-Sports şu anda kullanılamıyor. Genel veri kaynakları kullanılabilir durumda.",

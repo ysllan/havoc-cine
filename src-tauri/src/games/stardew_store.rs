@@ -13,7 +13,7 @@ use std::{
     time::{SystemTime, UNIX_EPOCH},
 };
 
-const STORE: &str = ".harbor-stardew";
+const STORE: &str = ".havoc-stardew";
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct Group {
@@ -219,7 +219,7 @@ fn location(group: &Group) -> Area {
         group.folder.clone()
     } else {
         format!(
-            ".harbor-disabled-{}",
+            ".havoc-disabled-{}",
             package::hash(group.id.to_ascii_lowercase().as_bytes())
         )
     })

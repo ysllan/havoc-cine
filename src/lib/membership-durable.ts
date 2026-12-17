@@ -1,6 +1,6 @@
 import { idbCacheGet, idbCacheSet } from "@/lib/idb-cache";
 
-const DURABLE_PREFIX = "harbor.membership.durable.v1:";
+const DURABLE_PREFIX = "havoc.membership.durable.v1:";
 const SAVED_AT_SUFFIX = ".savedAt.v1";
 
 export type MembershipMirror<T> = { at: number; data: T };

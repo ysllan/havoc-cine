@@ -1,5 +1,5 @@
 import { DmUnreadBadge } from "@/components/dm/dm-unread-badge";
-import { HarborAccountDialog } from "@/views/account/harbor-account-dialog";
+import { HavocAccountDialog } from "@/views/account/havoc-account-dialog";
 import { ParentalPinModal } from "@/components/parental-pin-modal";
 import { useT } from "@/lib/i18n";
 import { useSettings } from "@/lib/settings";
@@ -56,9 +56,9 @@ export function AccountMenu({
     settings.accountProvider === "nuvio" ||
     (typeof isNuvioProviderActive === "function" ? isNuvioProviderActive() : false);
   const kid = !!activeProfile?.kid;
-  const harborAvatar = settings.harborAvatar?.startsWith("/kids/avatars/")
+  const havocAvatar = settings.havocAvatar?.startsWith("/kids/avatars/")
     ? null
-    : settings.harborAvatar;
+    : settings.havocAvatar;
   const isPlaceholder =
     typeof isPlaceholderName === "function" ? isPlaceholderName(activeProfile?.name) : false;
   const dmUnreadCount = useDmUnreadBadgeCount();
@@ -94,7 +94,7 @@ export function AccountMenu({
       <ProfileAvatar
         profile={activeProfile}
         user={isNuvio ? null : user}
-        fallbackAvatar={isNuvio ? null : harborAvatar}
+        fallbackAvatar={isNuvio ? null : havocAvatar}
         size={size}
       />
       {showStatus && (
@@ -137,7 +137,7 @@ export function AccountMenu({
           />
           <span className="pointer-events-none relative shrink-0">{avatar("lg")}</span>
           <div
-            data-harbor-sidebar-label
+            data-havoc-sidebar-label
             aria-hidden={collapsed || undefined}
             className={`pointer-events-none relative hidden min-w-0 flex-1 ${collapsed ? "" : "lg:block"}`}
           >
@@ -146,21 +146,21 @@ export function AccountMenu({
               {!author && !kid && !collapsed ? (
                 <button
                   type="button"
-                  onClick={ctrl.openHarborAuth}
-                  aria-label={t("Sign in to Harbor")}
-                  className="group/harbor-signin pointer-events-auto grid max-w-full text-start underline underline-offset-2 transition-colors hover:text-ink focus-visible:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                  onClick={ctrl.openHavocAuth}
+                  aria-label={t("Sign in to Havoc Cine")}
+                  className="group/havoc-signin pointer-events-auto grid max-w-full text-start underline underline-offset-2 transition-colors hover:text-ink focus-visible:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 >
                   <span
                     aria-hidden
-                    className="col-start-1 row-start-1 truncate group-hover/harbor-signin:invisible group-focus-visible/harbor-signin:invisible"
+                    className="col-start-1 row-start-1 truncate group-hover/havoc-signin:invisible group-focus-visible/havoc-signin:invisible"
                   >
-                    {t("Signed out of Harbor")}
+                    {t("Signed out of Havoc Cine")}
                   </span>
                   <span
                     aria-hidden
-                    className="invisible col-start-1 row-start-1 truncate group-hover/harbor-signin:visible group-focus-visible/harbor-signin:visible"
+                    className="invisible col-start-1 row-start-1 truncate group-hover/havoc-signin:visible group-focus-visible/havoc-signin:visible"
                   >
-                    {t("Sign in to Harbor")}
+                    {t("Sign in to Havoc Cine")}
                   </span>
                 </button>
               ) : (
@@ -219,7 +219,7 @@ export function AccountMenu({
       )}
 
       {ctrl.authOpen && (
-        <HarborAccountDialog
+        <HavocAccountDialog
           onClose={() => ctrl.setAuthOpen(false)}
           returnFocus={ctrl.authReturnFocus.current}
         />

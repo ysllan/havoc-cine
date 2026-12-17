@@ -1,6 +1,6 @@
 use tauri::{AppHandle, Manager, WebviewUrl, WebviewWindowBuilder};
 
-const DJ_LABEL: &str = "harbor-dj";
+const DJ_LABEL: &str = "havoc-dj";
 
 #[tauri::command]
 pub async fn dj_deck_open(app: AppHandle) -> Result<(), String> {
@@ -14,9 +14,9 @@ pub async fn dj_deck_open(app: AppHandle) -> Result<(), String> {
     let app_for_main = app.clone();
     let (tx, rx) = std::sync::mpsc::channel::<Result<(), String>>();
     app.run_on_main_thread(move || {
-        let url = WebviewUrl::App("index.html?harbor-dj=1".into());
+        let url = WebviewUrl::App("index.html?havoc-dj=1".into());
         let builder = WebviewWindowBuilder::new(&app_for_main, DJ_LABEL, url)
-            .title("Harbor DJ")
+            .title("Havoc Cine DJ")
             .inner_size(960.0, 660.0)
             .min_inner_size(900.0, 600.0)
             .resizable(true)
@@ -32,7 +32,7 @@ pub async fn dj_deck_open(app: AppHandle) -> Result<(), String> {
                 let _ = tx.send(Ok(()));
             }
             Err(error) => {
-                eprintln!("[harbor::dj] window build failed: {error}");
+                eprintln!("[havoc::dj] window build failed: {error}");
                 let _ = tx.send(Err(error.to_string()));
             }
         }

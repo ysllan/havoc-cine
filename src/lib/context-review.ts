@@ -2,6 +2,6 @@
 export function isContextReview(): boolean {
   return (
     typeof window !== "undefined" &&
-    (window as Window & { __HARBOR_CONTEXT_REVIEW__?: boolean }).__HARBOR_CONTEXT_REVIEW__ === true
+    (window as Window & { __HAVOC_CONTEXT_REVIEW__?: boolean }).__HAVOC_CONTEXT_REVIEW__ === true
   );
 }

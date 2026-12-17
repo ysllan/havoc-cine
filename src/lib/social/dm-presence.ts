@@ -1,7 +1,7 @@
 import { authToken, currentAuthor, subscribeAuthor, captureSessionScope } from "@/lib/theme-auth";
 import { socialGet, socialPost } from "./client";
 import { currentStatus, receivePresenceStatus, type PresenceStatus } from "./presence";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 
 export function startDmPresence(): () => void {
   let stop: () => void = () => {};
@@ -17,7 +17,7 @@ export function startDmPresence(): () => void {
       busy = false;
     const disconnect = () => {
       if (!enabled || !token) return;
-      void fetch(HARBOR_API_BASE + "/themes/api/social/dm/presence", {
+      void fetch(HAVOC_API_BASE + "/themes/api/social/dm/presence", {
         method: "POST",
         headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
         body: JSON.stringify({ connectionId, active: false }),

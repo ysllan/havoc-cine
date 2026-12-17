@@ -22,7 +22,7 @@ export function persistableAddonOrigin(origin: unknown): AddonOrigin | undefined
   // contain credentials; resolve those from the installed addon configuration instead.
   const base =
     typeof value.base === "string" &&
-    /^harbor-plugin:\/\/[A-Za-z0-9._:-]+(?:\/[A-Za-z0-9._:-]+)*$/.test(value.base)
+    /^havoc-plugin:\/\/[A-Za-z0-9._:-]+(?:\/[A-Za-z0-9._:-]+)*$/.test(value.base)
       ? value.base
       : undefined;
   const configurationKey =

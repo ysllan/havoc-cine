@@ -47,7 +47,7 @@ test("Copy CW preserves completed input checkpoints even when only other rows ar
       enabledSources: { library: true, local: true, simkl: false, trakt: false },
     },
   });
-  assert.equal(sample.format, "harbor-cw-snapshot");
+  assert.equal(sample.format, "havoc-cw-snapshot");
   assert.equal(sample.version, 1);
   assert.equal(sample.inputs.library.length, 1);
   assert.equal((sample.inputs.library[0].state as any)?.flaggedWatched, 1);

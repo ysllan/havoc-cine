@@ -77,7 +77,7 @@ test("a fully downloaded local file is reported as cached immediately, not buffe
   );
 });
 
-test("bigger buffer mode increases Harbor defaults and waits for a useful reserve", () => {
+test("bigger buffer mode increases Havoc Cine defaults and waits for a useful reserve", () => {
   const settings = {
     mpvQuality: "balanced",
     mpvHwdec: "auto",
@@ -193,11 +193,11 @@ test("a sharp scaling kernel is left in place for Anime4K", () => {
 });
 
 test("SVP uses a removable labeled VapourSynth filter", () => {
-  const settings = { svpVpyPath: "/home/user/.local/share/harbor/svp/svp.vpy" } as Settings;
+  const settings = { svpVpyPath: "/home/user/.local/share/havoc/svp/svp.vpy" } as Settings;
   const options = svpMpvLines(settings, true).split("\n");
   assert.equal(
     options[0],
-    "vf=@harbor-svp:vapoursynth=[/home/user/.local/share/harbor/svp/svp.vpy]",
+    "vf=@havoc-svp:vapoursynth=[/home/user/.local/share/havoc/svp/svp.vpy]",
   );
   assert.ok(options.includes("hwdec=auto-copy"));
 });

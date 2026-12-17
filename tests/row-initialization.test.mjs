@@ -98,7 +98,7 @@ test("row initialization consumes observer width and passes the known page scrol
     assert.ok(container);
     await React.act(async () => {
       container.cb({ width: 1000, height: 240 });
-      const track = subscriptions.find(({ el }) => el.classList.contains("harbor-row-track"));
+      const track = subscriptions.find(({ el }) => el.classList.contains("havoc-row-track"));
       track.cb({ width: 1000, height: 240 });
       track.el.dispatchEvent(new dom.window.Event("scroll"));
       assert.equal(frames.size, 1, "initialization, resize, and scroll share one measurement");
@@ -107,13 +107,13 @@ test("row initialization consumes observer width and passes the known page scrol
       for (const frame of pending) frame(0);
       await Promise.resolve();
     });
-    assert.equal(document.querySelector(".harbor-row-track").style.gridAutoColumns, "150.015625px");
+    assert.equal(document.querySelector(".havoc-row-track").style.gridAutoColumns, "150.015625px");
     assert.equal(layoutReads, 0);
     frames.clear();
     await React.act(async () => {
       container.cb({ width: 1000, height: 400 });
       const trackSubscription = subscriptions.find(({ el }) =>
-        el.classList.contains("harbor-row-track"),
+        el.classList.contains("havoc-row-track"),
       );
       trackSubscription.cb({ width: 1000, height: 400 });
       const pending = [...frames.values()];
@@ -125,7 +125,7 @@ test("row initialization consumes observer width and passes the known page scrol
     await React.act(() => {
       container.cb({ width: 1000, height: 600 });
       subscriptions
-        .find(({ el }) => el.classList.contains("harbor-row-track"))
+        .find(({ el }) => el.classList.contains("havoc-row-track"))
         .cb({ width: 1000, height: 600 });
     });
     assert.equal(
@@ -133,7 +133,7 @@ test("row initialization consumes observer width and passes the known page scrol
       0,
       "height-only changes must not schedule horizontal layout measurements",
     );
-    const track = document.querySelector(".harbor-row-track");
+    const track = document.querySelector(".havoc-row-track");
     track.scrollLeft = 123;
     await React.act(() => track.dispatchEvent(new dom.window.Event("scroll")));
     // Remount with a saved position and enough horizontal overflow to restore it.
@@ -170,7 +170,7 @@ test("row initialization consumes observer width and passes the known page scrol
       for (const frame of pending) frame(0);
       await Promise.resolve();
     });
-    const restored = document.querySelector(".harbor-row-track");
+    const restored = document.querySelector(".havoc-row-track");
     assert.equal(restored.scrollLeft, 240);
     restored.scrollLeft = 345;
     await React.act(() => restored.dispatchEvent(new dom.window.Event("scroll")));

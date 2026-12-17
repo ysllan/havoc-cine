@@ -1,12 +1,12 @@
 import { pdfFlipbookPageBitmap } from "./pdf";
 
 /** Opaque page URLs are resolved by the flipbook texture loader, never fetched over the network. */
-const PREFIX = "harbor-pdf-page:";
+const PREFIX = "havoc-pdf-page:";
 const sources = new Map<number, { path: string; controller: AbortController }>();
 let sourceSequence = 0;
 
 function parse(url: string): { sourceId: number; pageNumber: number } | null {
-  const match = /^harbor-pdf-page:(\d+)\/(\d+)$/.exec(url);
+  const match = /^havoc-pdf-page:(\d+)\/(\d+)$/.exec(url);
   if (!match) return null;
   return { sourceId: Number(match[1]), pageNumber: Number(match[2]) };
 }

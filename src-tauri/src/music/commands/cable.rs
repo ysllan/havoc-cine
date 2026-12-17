@@ -1,14 +1,14 @@
 use crate::music::MusicState;
 use serde::Serialize;
 
-pub const CABLE_SINK: &str = "harbor_broadcast";
-pub const CABLE_SOURCE: &str = "harbor_virtual_mic";
+pub const CABLE_SINK: &str = "havoc_broadcast";
+pub const CABLE_SOURCE: &str = "havoc_virtual_mic";
 #[allow(dead_code)]
-pub const CABLE_GROUP: &str = "harbor_cable";
+pub const CABLE_GROUP: &str = "havoc_cable";
 #[allow(dead_code)]
-pub const CABLE_SINK_LABEL: &str = "Harbor Broadcast";
-pub const CABLE_MIC_LABEL: &str = "Harbor Virtual Mic";
-pub const CABLE_MONITOR_LABEL: &str = "Monitor of Harbor Broadcast";
+pub const CABLE_SINK_LABEL: &str = "Havoc Cine Broadcast";
+pub const CABLE_MIC_LABEL: &str = "Havoc Cine Virtual Mic";
+pub const CABLE_MONITOR_LABEL: &str = "Monitor of Havoc Cine Broadcast";
 #[allow(dead_code)]
 pub const CABLE_RATE: u32 = 48_000;
 pub const CABLE_RATE_MIN: u32 = 8_000;

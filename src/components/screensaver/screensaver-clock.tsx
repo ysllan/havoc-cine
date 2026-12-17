@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { HarborMark, HavocWordmark } from "@/components/icons/harbor-mark";
+import { HavocMark, HavocWordmark } from "@/components/icons/havoc-mark";
 
 export function useScreensaverClock(): { time: string; date: string } {
   const [now, setNow] = useState(() => new Date());
@@ -20,7 +20,7 @@ export function useScreensaverClock(): { time: string; date: string } {
 export function ScreensaverBrand() {
   return (
     <div className="flex items-center gap-2.5 drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]">
-      <HarborMark className="h-7 w-7 shrink-0 text-white/90" />
+      <HavocMark className="h-7 w-7 shrink-0 text-white/90" />
       <HavocWordmark size="lg" className="opacity-90" />
     </div>
   );

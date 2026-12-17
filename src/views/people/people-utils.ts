@@ -1,5 +1,5 @@
 import type { Meta } from "@/lib/cinemeta";
-import type { PeopleDept, TopTitle } from "@/lib/harbor-rank";
+import type { PeopleDept, TopTitle } from "@/lib/havoc-rank";
 import type { KnownForEntry } from "@/lib/rankings";
 
 export const DEPT_LABEL: Record<PeopleDept, string> = {

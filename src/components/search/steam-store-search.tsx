@@ -103,10 +103,10 @@ export function SteamStoreSearch({
         if ((event as CustomEvent).detail === profile) read();
       };
     window.addEventListener("storage", storage);
-    window.addEventListener("harbor:steam-store-preferences", change);
+    window.addEventListener("havoc:steam-store-preferences", change);
     return () => {
       window.removeEventListener("storage", storage);
-      window.removeEventListener("harbor:steam-store-preferences", change);
+      window.removeEventListener("havoc:steam-store-preferences", change);
     };
   }, [profile]);
   const update = (patch: Partial<SteamStorePreferences>) => {

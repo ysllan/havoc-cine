@@ -1,7 +1,7 @@
 import { fetchWatchedKeySet } from "@/lib/trakt/history";
 import { fetchWatchedHistory } from "@/lib/simkl/history";
 
-const STORAGE_KEY = "harbor.feed.external-watched.v1";
+const STORAGE_KEY = "havoc.feed.external-watched.v1";
 
 let cache: Set<string> | null = null;
 let inflight: Promise<void> | null = null;

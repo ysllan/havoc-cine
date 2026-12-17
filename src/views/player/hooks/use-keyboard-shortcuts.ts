@@ -128,7 +128,7 @@ function formatMpvProperty(val: unknown): string {
   return String(val);
 }
 
-async function triggerHarborOsd(cmd: string): Promise<void> {
+async function triggerHavocOsd(cmd: string): Promise<void> {
   const showTextMatch = cmd.match(/show-text\s+(?:"([^"]+)"|'([^']+)'|([^\s;]+))/i);
   let template = showTextMatch
     ? (showTextMatch[1] ?? showTextMatch[2] ?? showTextMatch[3] ?? "")
@@ -171,7 +171,7 @@ async function triggerHarborOsd(cmd: string): Promise<void> {
   // Unescape literal newlines and tabs from input.conf so multiline text splits correctly
   result = result.replace(/\\n/g, "\n").replace(/\\N/g, "\n").replace(/\\t/g, "  ");
 
-  window.dispatchEvent(new CustomEvent("harbor:osd", { detail: result }));
+  window.dispatchEvent(new CustomEvent("havoc:osd", { detail: result }));
 }
 
 function eventToMpvKey(e: KeyboardEvent): string {
@@ -508,7 +508,7 @@ export function useKeyboardShortcuts(params: {
       if (isTypingTarget(e)) return;
 
       if (e.key === "Escape") {
-        window.dispatchEvent(new CustomEvent("harbor:stats-hide"));
+        window.dispatchEvent(new CustomEvent("havoc:stats-hide"));
       }
 
       if (showStatsRef.current) {
@@ -576,7 +576,7 @@ export function useKeyboardShortcuts(params: {
             const pageNum = standaloneStatsMatch[1] ? parseInt(standaloneStatsMatch[1], 10) : 1;
             const isToggle = /display-stats-toggle/i.test(matchedCmd);
             window.dispatchEvent(
-              new CustomEvent("harbor:toggle-stats-page", {
+              new CustomEvent("havoc:toggle-stats-page", {
                 detail: { page: pageNum, toggle: isToggle },
               }),
             );
@@ -588,9 +588,9 @@ export function useKeyboardShortcuts(params: {
             return;
           }
 
-          // 2. Harbor styled OSD HUD for show-text or cycle-values
+          // 2. Havoc Cine styled OSD HUD for show-text or cycle-values
           if (/show-text|cycle-values\b/i.test(matchedCmd)) {
-            void triggerHarborOsd(matchedCmd);
+            void triggerHavocOsd(matchedCmd);
           }
 
           // 3. Forward matched key through native mpv_keypress so mpv handles
@@ -1108,12 +1108,12 @@ export function useKeyboardShortcuts(params: {
     window.addEventListener("keydown", onKey);
     window.addEventListener("keyup", onKeyUp);
     window.addEventListener("blur", onBlur);
-    window.addEventListener("harbor:toggle-stats-page", onToggleStatsPage);
+    window.addEventListener("havoc:toggle-stats-page", onToggleStatsPage);
     return () => {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("keyup", onKeyUp);
       window.removeEventListener("blur", onBlur);
-      window.removeEventListener("harbor:toggle-stats-page", onToggleStatsPage);
+      window.removeEventListener("havoc:toggle-stats-page", onToggleStatsPage);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
@@ -1186,7 +1186,7 @@ export function useKeyboardShortcuts(params: {
     let dead = false;
     let cleanup: (() => void) | undefined;
     void import("@tauri-apps/api/event").then(async ({ listen }) => {
-      const u1 = await listen<string>("harbor://media-key", (e) => {
+      const u1 = await listen<string>("havoc://media-key", (e) => {
         const m = mediaRef.current;
         const playing = m.status === "playing";
         tracePlayback(`media-key ${e.payload} status=${m.status}`);
@@ -1209,17 +1209,17 @@ export function useKeyboardShortcuts(params: {
             break;
         }
       });
-      const u2 = await listen<number>("harbor://media-seek-relative", (e) => {
+      const u2 = await listen<number>("havoc://media-seek-relative", (e) => {
         if (typeof e.payload === "number" && Number.isFinite(e.payload)) {
           mediaRef.current.seekStep(e.payload);
         }
       });
-      const u3 = await listen<number>("harbor://media-seek-absolute", (e) => {
+      const u3 = await listen<number>("havoc://media-seek-absolute", (e) => {
         if (typeof e.payload === "number" && Number.isFinite(e.payload)) {
           mediaRef.current.seekTo(e.payload);
         }
       });
-      const u4 = await listen<number>("harbor://media-set-volume", (e) => {
+      const u4 = await listen<number>("havoc://media-set-volume", (e) => {
         if (typeof e.payload === "number" && Number.isFinite(e.payload)) {
           const vol = Math.max(0, Math.min(1, e.payload));
           bridgeRef.current?.setVolume(vol);

@@ -42,7 +42,7 @@ fn read_text_capped(path: &Path, max_bytes: usize) -> Option<String> {
         file.take(max_bytes as u64).read_to_end(&mut bytes).ok()?;
         let body = String::from_utf8_lossy(&bytes);
         Some(format!(
-            "[harbor] truncated to last {max_bytes} bytes of {len}\n{body}"
+            "[havoc] truncated to last {max_bytes} bytes of {len}\n{body}"
         ))
     } else {
         let mut text = String::new();
@@ -59,7 +59,7 @@ fn cap_str(text: &str, max_bytes: usize) -> String {
     while !text.is_char_boundary(end) {
         end -= 1;
     }
-    format!("[harbor] truncated to {max_bytes} bytes\n{}", &text[..end])
+    format!("[havoc] truncated to {max_bytes} bytes\n{}", &text[..end])
 }
 
 fn now_ms() -> u128 {
@@ -89,7 +89,7 @@ fn build_system_info(
 ) -> String {
     let version = app.package_info().version.to_string();
     format!(
-        "Harbor Diagnostics\n\
+        "Havoc Cine Diagnostics\n\
          generatedAt: {}\n\
          appVersion: {}\n\
          os: {}\n\
@@ -97,7 +97,7 @@ fn build_system_info(
          family: {}\n\
          ticket: #{}\n\
          requestId: {}\n\
-         harborRssBytes: {}\n\
+         havocRssBytes: {}\n\
          webviewRssBytes: {}\n\
          totalRssBytes: {}\n\
          totalPhysBytes: {}\n",
@@ -108,7 +108,7 @@ fn build_system_info(
         std::env::consts::FAMILY,
         input.ticket,
         input.request_id,
-        mem.harbor_rss,
+        mem.havoc_rss,
         mem.webview_rss,
         mem.total,
         mem.total_phys,
@@ -134,9 +134,9 @@ pub async fn diagnostics_collect(
     input: CollectInput,
 ) -> Result<CollectResult, String> {
     let data_dir = app.path().app_data_dir().map_err(|e| e.to_string())?;
-    let mpv_log = data_dir.join("harbor-mpv.log");
+    let mpv_log = data_dir.join("havoc-mpv.log");
     let panic_file = data_dir.join("crash-recovery").join("panic.json");
-    let mem = crate::proc_mem::harbor_process_memory().await;
+    let mem = crate::proc_mem::havoc_process_memory().await;
 
     let mpv_text = read_text_capped(&mpv_log, MAX_MPV_BYTES)
         .unwrap_or_else(|| "No player log yet. mpv has not been started this session.".to_string());
@@ -144,12 +144,12 @@ pub async fn diagnostics_collect(
         .unwrap_or_else(|| "No crash report recorded.".to_string());
     let runtime_text = cap_str(&input.runtime_text, MAX_RUNTIME_BYTES);
     let render_note = "Render diagnostics\nlibmpv GPU and render messages are folded into mpv.log \
-        (mpv_request_log_messages). Harbor has no separate on-disk render log."
+        (mpv_request_log_messages). Havoc Cine has no separate on-disk render log."
         .to_string();
     let system_info = build_system_info(&app, &input, &mem);
 
     let temp_path: PathBuf = std::env::temp_dir().join(format!(
-        "harbor-diag-{}.zip",
+        "havoc-diag-{}.zip",
         sanitize_id(&input.request_id)
     ));
     let file = std::fs::File::create(&temp_path).map_err(|e| format!("create bundle: {e}"))?;
@@ -185,7 +185,7 @@ pub fn diagnostics_cleanup(_app: AppHandle, temp_path: String) -> Result<(), Str
     let name_ok = path
         .file_name()
         .and_then(|n| n.to_str())
-        .map(|n| n.starts_with("harbor-diag-") && n.ends_with(".zip"))
+        .map(|n| n.starts_with("havoc-diag-") && n.ends_with(".zip"))
         .unwrap_or(false);
     let in_temp = path.starts_with(std::env::temp_dir());
     if !name_ok || !in_temp {
@@ -217,8 +217,8 @@ mod tests {
     }
 
     #[test]
-    fn redacts_harbor_session_token() {
-        let out = diagnostics_scrub(r#"{"harbor.theme-session":"tok_LiVe_9182ABCXYZ"}"#);
+    fn redacts_havoc_session_token() {
+        let out = diagnostics_scrub(r#"{"havoc.theme-session":"tok_LiVe_9182ABCXYZ"}"#);
         assert!(out.contains("[REDACTED]"));
         assert!(!out.contains("tok_LiVe_9182ABCXYZ"));
     }

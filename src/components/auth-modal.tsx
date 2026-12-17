@@ -44,7 +44,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
       <form
         onMouseDown={(e) => e.stopPropagation()}
         onSubmit={submit}
-        className="animate-dialog-in flex w-[min(92vw,420px)] flex-col gap-5 rounded-xl border border-edge bg-surface p-7 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.85),0_0_40px_-24px_rgba(225,29,46,0.2)]"
+        className="animate-dialog-in flex w-[min(92vw,420px)] flex-col gap-5 rounded-xl border border-edge bg-surface p-7 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.85),0_0_40px_-24px_rgba(0,255,135,0.2)]"
       >
         <div className="flex flex-col gap-1.5">
           <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-ink-subtle">
@@ -111,7 +111,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
         <button
           type="submit"
           disabled={busy || !email || !password}
-          className="harbor-press-pop flex h-11 items-center justify-center gap-2 rounded-lg bg-accent text-[13.5px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(225,29,46,0.5)] transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+          className="havoc-press-pop flex h-11 items-center justify-center gap-2 rounded-lg bg-accent text-[13.5px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(0,255,135,0.5)] transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {busy ? (
             <>

@@ -152,7 +152,7 @@ function fixture() {
 test("HTTP reader automatically uses one muted viewport-sized video regardless of old preference", async () => {
   const f = fixture();
   try {
-    f.win.localStorage.setItem("harbor.manga.remote.keepAwake.v1", "false");
+    f.win.localStorage.setItem("havoc.manga.remote.keepAwake.v1", "false");
     await f.render(false);
     assert.equal(f.video(), null);
     await f.render(true);

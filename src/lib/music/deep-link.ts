@@ -1,4 +1,4 @@
-import { HARBOR_RELAY_BASE } from "@/lib/config/endpoints";
+import { HAVOC_RELAY_BASE } from "@/lib/config/endpoints";
 
 export type MusicDeepLink = {
   kind: "track" | "album" | "artist";
@@ -6,8 +6,8 @@ export type MusicDeepLink = {
   name?: string;
 };
 
-const PREFIX = "harbor://music/";
-const BOUNCE_PARAM = "harbor-music";
+const PREFIX = "havoc://music/";
+const BOUNCE_PARAM = "havoc-music";
 const MAX_SEGMENT = 200;
 const MAX_URL = 480;
 
@@ -42,7 +42,7 @@ export function musicDeepLinkUrl(path: string): string {
 }
 
 export function musicBounceUrl(path: string): string {
-  const url = `${HARBOR_RELAY_BASE}/?${BOUNCE_PARAM}=${path}`;
+  const url = `${HAVOC_RELAY_BASE}/?${BOUNCE_PARAM}=${path}`;
   return url.length <= MAX_URL ? url : "";
 }
 

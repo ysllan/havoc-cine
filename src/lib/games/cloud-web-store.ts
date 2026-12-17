@@ -3,7 +3,7 @@ let connection: Promise<IDBDatabase> | undefined;
 function database() {
   if (!connection)
     connection = new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open("harbor-game-web-jobs", 1);
+      const request = indexedDB.open("havoc-game-web-jobs", 1);
       request.onupgradeneeded = () => request.result.createObjectStore("intents");
       request.onerror = request.onblocked = () => reject(Error("web_storage"));
       request.onsuccess = () => {

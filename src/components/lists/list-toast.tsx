@@ -77,7 +77,7 @@ export function ListToastHost() {
           ? undefined
           : {
               bottom:
-                "calc(1.5rem + var(--harbor-music-dock, 0px) + var(--harbor-viewport-bottom, 0px))",
+                "calc(1.5rem + var(--havoc-music-dock, 0px) + var(--havoc-viewport-bottom, 0px))",
             }
       }
       className={`pointer-events-none fixed z-[260] ${placement ?? `bottom-6 animate-popover-in ${defaultPlacement}`}`}

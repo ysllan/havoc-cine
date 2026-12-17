@@ -81,7 +81,7 @@ export function isBpAnime(meta: Meta): boolean {
 }
 
 function useBpSimkl(
-  harborId: string,
+  havocId: string,
   type: "movie" | "series",
   enabled: boolean,
 ): BpTracker | null {
@@ -92,21 +92,21 @@ function useBpSimkl(
   useEffect(() => {
     setTarget(null);
     setStatus(null);
-    if (!isConnected || !enabled || !harborId) return;
+    if (!isConnected || !enabled || !havocId) return;
     let cancelled = false;
     void (async () => {
-      const tgt = await resolveSimklTarget(harborId, type).catch(() => null);
+      const tgt = await resolveSimklTarget(havocId, type).catch(() => null);
       if (cancelled || !tgt) return;
       setTarget(tgt);
       const malKey = "ids" in tgt && tgt.ids.mal != null ? `mal:${tgt.ids.mal}` : null;
       const map = await loadSimklStatusMap().catch(() => null);
       if (cancelled || !map) return;
-      setStatus(statusForId(map, harborId) ?? (malKey ? statusForId(map, malKey) : null));
+      setStatus(statusForId(map, havocId) ?? (malKey ? statusForId(map, malKey) : null));
     })();
     return () => {
       cancelled = true;
     };
-  }, [harborId, isConnected, type, enabled]);
+  }, [havocId, isConnected, type, enabled]);
 
   const set = useCallback(
     (id: string) => {
@@ -141,7 +141,7 @@ function useBpSimkl(
   };
 }
 
-function useBpAnilist(harborId: string, enabled: boolean): BpTracker | null {
+function useBpAnilist(havocId: string, enabled: boolean): BpTracker | null {
   const { isConnected } = useAnilist();
   const [mediaId, setMediaId] = useState<number | null>(null);
   const [entryId, setEntryId] = useState<number | null>(null);
@@ -151,10 +151,10 @@ function useBpAnilist(harborId: string, enabled: boolean): BpTracker | null {
     setMediaId(null);
     setEntryId(null);
     setStatus(null);
-    if (!isConnected || !enabled || !harborId) return;
+    if (!isConnected || !enabled || !havocId) return;
     let cancelled = false;
     void (async () => {
-      const id = await resolveAnilistMediaId(harborId).catch(() => null);
+      const id = await resolveAnilistMediaId(havocId).catch(() => null);
       if (cancelled || id == null) return;
       setMediaId(id);
       const info = await anilistFetch(id).catch(() => null);
@@ -165,7 +165,7 @@ function useBpAnilist(harborId: string, enabled: boolean): BpTracker | null {
     return () => {
       cancelled = true;
     };
-  }, [harborId, isConnected, enabled]);
+  }, [havocId, isConnected, enabled]);
 
   const set = useCallback(
     (id: string) => {
@@ -202,7 +202,7 @@ function useBpAnilist(harborId: string, enabled: boolean): BpTracker | null {
   };
 }
 
-function useBpMal(harborId: string, enabled: boolean): BpTracker | null {
+function useBpMal(havocId: string, enabled: boolean): BpTracker | null {
   const { isConnected } = useMal();
   const [malId, setMalId] = useState<number | null>(null);
   const [status, setStatus] = useState<MalListStatus | null>(null);
@@ -210,10 +210,10 @@ function useBpMal(harborId: string, enabled: boolean): BpTracker | null {
   useEffect(() => {
     setMalId(null);
     setStatus(null);
-    if (!isConnected || !enabled || !harborId) return;
+    if (!isConnected || !enabled || !havocId) return;
     let cancelled = false;
     void (async () => {
-      const id = await resolveMalMediaId(harborId).catch(() => null);
+      const id = await resolveMalMediaId(havocId).catch(() => null);
       if (cancelled || id == null) return;
       setMalId(id);
       const info = await malFetch(id).catch(() => null);
@@ -223,7 +223,7 @@ function useBpMal(harborId: string, enabled: boolean): BpTracker | null {
     return () => {
       cancelled = true;
     };
-  }, [harborId, isConnected, enabled]);
+  }, [havocId, isConnected, enabled]);
 
   const set = useCallback(
     (id: string) => {

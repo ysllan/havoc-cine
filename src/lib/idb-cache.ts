@@ -1,4 +1,4 @@
-const DB_NAME = "harbor-blob-cache";
+const DB_NAME = "havoc-blob-cache";
 const DB_VERSION = 1;
 const STORE = "entries";
 

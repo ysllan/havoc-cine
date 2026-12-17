@@ -39,7 +39,7 @@ export default {
   "games.steamImport.ignoreSaved": "ID ignorati salvati.",
   "games.steamImport.title": "Importa giochi Steam",
   "games.steamImport.note":
-    "Conserva le schede dei giochi in questo profilo Harbor. Possesso e installazione vengono verificati separatamente.",
+    "Conserva le schede dei giochi in questo profilo Havoc Cine. Possesso e installazione vengono verificati separatamente.",
   "games.steamImport.input": "ID delle app Steam o URL del negozio",
   "games.steamImport.profile": "Scegli profilo Depressurizer",
   "games.steamImport.count": "{selected} selezionati · {total} voci",
@@ -81,7 +81,7 @@ export default {
   "games.libraryStatus.onHold": "In pausa",
   "games.libraryStatus.stopped": "Abbandonato",
   "games.libraryStatus.note":
-    "La tua scelta per questa copia viene salvata in questo profilo Harbor. Il tempo di gioco e gli obiettivi non la modificano mai.",
+    "La tua scelta per questa copia viene salvata in questo profilo Havoc Cine. Il tempo di gioco e gli obiettivi non la modificano mai.",
 
   "games.unified.playtime": "Tempo di gioco",
   "games.unified.playtime.all": "Qualsiasi tempo di gioco",
@@ -93,7 +93,7 @@ export default {
   "games.unified.playtime.most": "Maggior tempo registrato",
   "games.unified.playtime.steam": "{time} su Steam",
   "games.unified.playtime.zeroSteam": "Nessun tempo di gioco registrato su Steam",
-  "games.unified.playtime.zeroHarbor": "Nessun tempo di gioco registrato in HAVOC CINE",
+  "games.unified.playtime.zeroHavoc Cine": "Nessun tempo di gioco registrato in HAVOC CINE",
   "games.unified.playtime.unknownHint":
     "Il tempo di gioco dell’account Steam non è disponibile oppure questa fonte non lo fornisce.",
   "games.unified.playtime.note":

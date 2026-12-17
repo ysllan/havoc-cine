@@ -45,5 +45,5 @@ export function ProfileAvatar({
 
 export function SubtitleText({ author }: { author: Author | null }) {
   const t = useT();
-  return <>{t(author ? "Signed in to Harbor" : "Signed out of Harbor")}</>;
+  return <>{t(author ? "Signed in to Havoc Cine" : "Signed out of Havoc Cine")}</>;
 }

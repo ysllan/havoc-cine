@@ -29,7 +29,7 @@ export async function applyAppIcon(dataUrl: string): Promise<ApplyIconResult> {
     return { ok: true };
   } catch (err) {
     const reason = err instanceof Error ? err.message : String(err);
-    console.error("[harbor] app icon set_app_icon failed:", reason);
+    console.error("[havoc] app icon set_app_icon failed:", reason);
     return { ok: false, reason };
   }
 }

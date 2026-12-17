@@ -29,8 +29,8 @@ export type LibraryPreferences = {
 export type LibraryVisibility = "visible" | "pinned" | "hidden";
 export const emptyLibraryPreferences = (): LibraryPreferences => ({ version: 1, entries: {} });
 export const libraryPreferenceKey = (profile: string) =>
-  `harbor.games.presentation.v1:${encodeURIComponent(profile)}`;
-export const LIBRARY_PREFERENCES_CHANGED = "harbor:library-preferences-changed";
+  `havoc.games.presentation.v1:${encodeURIComponent(profile)}`;
+export const LIBRARY_PREFERENCES_CHANGED = "havoc:library-preferences-changed";
 export const defaultLibraryPreference = (): LibraryPreference => ({
   pinned: false,
   hidden: false,

@@ -1,7 +1,7 @@
 import { usePreviewNavCustomization } from "@/lib/theme-preview";
 import { Lock } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HavocMark } from "@/components/icons/havoc-mark";
 import { ProfileChip } from "@/chrome/sidebar/profile-chip";
 import { CollapseToggle } from "@/chrome/sidebar/collapse-toggle";
 import { useContextMenu } from "@/lib/context-menu";
@@ -73,7 +73,7 @@ export function ForestSidebar() {
       <aside
         data-tv-focus-scope={editing || undefined}
         aria-hidden={chromeHidden}
-        data-harbor-sidebar
+        data-havoc-sidebar
         className={`relative z-[60] flex w-[78px] shrink-0 flex-col transition-[opacity,transform,width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           collapsed ? "" : "lg:w-60"
         } ${
@@ -104,10 +104,10 @@ export function ForestSidebar() {
             <button
               type="button"
               onClick={() => setView("home")}
-              aria-label={t("chrome.harborHome")}
+              aria-label={t("chrome.havocHome")}
               className="flex items-center gap-2.5 text-ink"
             >
-              <HarborMark className="h-[26px] w-[26px] shrink-0 drop-shadow-[0_0_11px_var(--color-accent-soft)]" />
+              <HavocMark className="h-[26px] w-[26px] shrink-0 drop-shadow-[0_0_11px_var(--color-accent-soft)]" />
               {!collapsed && (
                 <span
                   className="hidden text-[18px] font-bold tracking-[0.08em] leading-none lg:inline"
@@ -237,7 +237,7 @@ function NavRow({
             onOpen: onClick,
           })
         }
-        data-harbor-nav={item.id}
+        data-havoc-nav={item.id}
         data-tauri-drag-region={editing ? "false" : undefined}
         onPointerDown={drag.onPointerDown}
         onKeyDown={drag.onKeyDown}
@@ -317,14 +317,14 @@ function Canopy() {
   return (
     <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
       <span
-        className="harbor-forest-ray absolute -top-12 left-[-12%] h-[360px] w-[130px] rotate-[20deg] blur-[42px]"
+        className="havoc-forest-ray absolute -top-12 left-[-12%] h-[360px] w-[130px] rotate-[20deg] blur-[42px]"
         style={{
           background: `linear-gradient(180deg, ${tint(SUN, 0.17)}, transparent 70%)`,
           opacity: 0.5,
         }}
       />
       <span
-        className="harbor-forest-ray absolute -top-20 left-[28%] h-[440px] w-[95px] rotate-[15deg] blur-[50px]"
+        className="havoc-forest-ray absolute -top-20 left-[28%] h-[440px] w-[95px] rotate-[15deg] blur-[50px]"
         style={{
           background: `linear-gradient(180deg, ${tint(LEAF, 0.16)}, transparent 72%)`,
           opacity: 0.45,
@@ -332,7 +332,7 @@ function Canopy() {
         }}
       />
       <span
-        className="harbor-forest-ray absolute -top-10 left-[64%] h-[320px] w-[80px] rotate-[23deg] blur-[44px]"
+        className="havoc-forest-ray absolute -top-10 left-[64%] h-[320px] w-[80px] rotate-[23deg] blur-[44px]"
         style={{
           background: `linear-gradient(180deg, ${tint(SUN, 0.12)}, transparent 74%)`,
           opacity: 0.4,

@@ -56,12 +56,12 @@ export function MusicArtistLink({
     >
       <span
         ref={line}
-        className={`harbor-marquee-line ${marquee ? "block w-max whitespace-nowrap" : "block truncate"}`}
+        className={`havoc-marquee-line ${marquee ? "block w-max whitespace-nowrap" : "block truncate"}`}
         data-marquee={marquee || undefined}
         style={
           marquee
             ? ({
-                "--harbor-marquee": `${-shift}px`,
+                "--havoc-marquee": `${-shift}px`,
                 animationDuration: `${Math.round(marqueeDurationMs(shift) / SWEEP_SHARE)}ms`,
               } as React.CSSProperties)
             : undefined

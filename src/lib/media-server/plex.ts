@@ -146,8 +146,8 @@ export class PlexAdapter implements MediaServerAdapter {
     const auth = token ?? (connection ? mediaServerToken(connection) : null);
     return {
       Accept: "application/json",
-      "X-Plex-Product": "Harbor",
-      "X-Plex-Client-Identifier": "harbor",
+      "X-Plex-Product": "Havoc Cine",
+      "X-Plex-Client-Identifier": "havoc",
       "X-Plex-Version": "1",
       ...(auth ? { "X-Plex-Token": auth } : {}),
     };
@@ -331,10 +331,10 @@ export class PlexAdapter implements MediaServerAdapter {
       offset: String(Math.max(0, Math.floor((request.startPositionMs ?? 0) / 1000))),
       maxVideoBitrate: String(preset.maxBitrateKbps ?? 100_000),
       videoResolution: `${preset.maxWidth ?? 3840}x${preset.maxHeight ?? 2160}`,
-      "X-Plex-Client-Identifier": "harbor",
-      "X-Plex-Product": "Harbor",
+      "X-Plex-Client-Identifier": "havoc",
+      "X-Plex-Product": "Havoc Cine",
       "X-Plex-Platform": "Generic",
-      "X-Plex-Device": "Harbor",
+      "X-Plex-Device": "Havoc Cine",
       "X-Plex-Client-Profile-Name": "Generic",
       "X-Plex-Client-Profile-Extra": profile,
       "X-Plex-Token": token,

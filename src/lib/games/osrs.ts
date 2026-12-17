@@ -11,7 +11,7 @@ import {
   type OsrsRange,
 } from "./osrs-data";
 
-const identity = "HarborGrandExchange/1.0 (+https://harborcommunity.site)";
+const identity = "HavocGrandExchange/1.0 (+https://harborcommunity.site)";
 let cooldown = 0;
 const requests = new CompanionRequests(async (url, signal) => {
   if (Date.now() < cooldown) throw Error("Price source rate limited");

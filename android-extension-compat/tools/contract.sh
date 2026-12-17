@@ -4,4 +4,4 @@
 # tools/contract86.sh scores the wider contract measured from all 99 archives.
 R=$(cd "$(dirname "$0")/.." && pwd)
 exec "$JAVA_HOME/bin/java" -Xmx${CAPSTAN_XMX:-2g} -cp "$(cygpath -w "$R/tools/verifier");$(cygpath -w "$R/libs/gson-2.11.0.jar")" \
-  harbor.Contract "$(cygpath -w "$R")" "$@"
+  havoc.Contract "$(cygpath -w "$R")" "$@"

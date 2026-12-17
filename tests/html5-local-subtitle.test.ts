@@ -48,7 +48,7 @@ test("HTML5 reads a Windows subtitle path through the file API and selects its c
 
   const css = registerHooks({
     resolve(specifier, context, next) {
-      if (specifier === "@/harbor-cursor.css?inline") {
+      if (specifier === "@/havoc-cursor.css?inline") {
         return { url: "data:text/javascript,export%20default%20%27%27", shortCircuit: true };
       }
       return next(specifier, context);

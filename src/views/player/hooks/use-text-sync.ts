@@ -150,7 +150,7 @@ export function useTextSync(
             activeSession!.toolPaths.add(path);
             previewSelected.current = true;
             await b.addSubtitle(path, state.sourceTrack?.lang, "Preview", true, {
-              provider: "Harbor Live Sync",
+              provider: "Havoc Cine Live Sync",
               providerDerived: false,
             });
             if (generation === previewGeneration.current && sessionCurrent(activeSession))
@@ -345,7 +345,7 @@ export function useTextSync(
       const applied = await b.addSubtitle(path, source?.lang, title, true, {
         format: cur.sourceFormat,
         release,
-        provider: "Harbor Live Sync",
+        provider: "Havoc Cine Live Sync",
         providerDerived: false,
         fps: source?.fps,
         downloads: source?.downloads,
@@ -368,7 +368,7 @@ export function useTextSync(
         lang: source?.lang,
         title,
         subId: syncedSubId,
-        provider: "Harbor Live Sync",
+        provider: "Havoc Cine Live Sync",
         providerDerived: false,
         release,
         format: cur.sourceFormat,
@@ -424,7 +424,7 @@ async function writeSubtitleFile(
   try {
     const pathMod = await import("@tauri-apps/api/path");
     const root = persistent ? await pathMod.appDataDir() : await pathMod.tempDir();
-    const dir = await pathMod.join(root, "harbor-subs", persistent ? "saved" : "preview");
+    const dir = await pathMod.join(root, "havoc-subs", persistent ? "saved" : "preview");
     const fileName = `${name ?? "preview"}.${ext}`;
     const filePath = await pathMod.join(dir, fileName);
     await invoke("save_text_file", { path: filePath, contents: text });

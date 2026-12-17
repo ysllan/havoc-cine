@@ -14,7 +14,7 @@ import {
   TAILWIND_UTILITIES,
   VIEW_NAMES,
   WINDOW_EVENTS,
-  WINDOW_HARBOR,
+  WINDOW_HAVOC,
   Z_INDEX_MAP,
   type TokenRow,
 } from "./cheat-sheet-data";
@@ -24,7 +24,7 @@ import { SUITE_CHROME } from "./suite-theme";
 const RECIPE_EXT: Record<string, string> = {
   css: "css",
   js: "js",
-  harborstyle: "harborstyle",
+  havocstyle: "havocstyle",
   html: "html",
 };
 
@@ -42,7 +42,7 @@ const SECTIONS = [
   { id: "tokens-color", label: "Color tokens" },
   { id: "tokens-font", label: "Font tokens" },
   { id: "tokens-easing", label: "Easing tokens" },
-  { id: "api", label: "window.harbor API" },
+  { id: "api", label: "window.havoc API" },
   { id: "data-attrs", label: "Root data-attrs" },
   { id: "utilities", label: "Tailwind utilities" },
   { id: "selectors", label: "Stable selectors" },
@@ -115,7 +115,7 @@ export function CheatSheet({ onClose }: { onClose: () => void }) {
             {t("Cheat sheet")}
           </h2>
           <span className="hidden max-w-[70ch] text-[15.5px] leading-[22px] text-ink-subtle md:block">
-            {t("Every variable, selector, hook, and recipe for building custom Harbor themes.")}
+            {t("Every variable, selector, hook, and recipe for building custom Havoc Cine themes.")}
           </span>
         </div>
         <button
@@ -157,7 +157,7 @@ export function CheatSheet({ onClose }: { onClose: () => void }) {
             <Section
               id="tokens-color"
               title={t("Color tokens")}
-              sub={t("Every surface in Harbor maps to one of these 12 variables.")}
+              sub={t("Every surface in Havoc Cine maps to one of these 12 variables.")}
             >
               <TokenTable rows={COLOR_TOKENS} swatch />
             </Section>
@@ -180,13 +180,13 @@ export function CheatSheet({ onClose }: { onClose: () => void }) {
 
             <Section
               id="api"
-              title={t("window.harbor API")}
+              title={t("window.havoc API")}
               sub={t(
-                "Call these from onclick handlers or your theme JS. They are stable and safe: each one drives the real Harbor feature, so your chrome never goes stale when Harbor adds menu items.",
+                "Call these from onclick handlers or your theme JS. They are stable and safe: each one drives the real Havoc Cine feature, so your chrome never goes stale when Havoc Cine adds menu items.",
               )}
             >
               <div className="flex flex-col gap-1.5">
-                {WINDOW_HARBOR.map((a) => (
+                {WINDOW_HAVOC.map((a) => (
                   <div key={a.call} className="rounded-md bg-canvas px-3.5 py-2.5">
                     <CopyName text={a.call} />
                     <p className="mt-1 max-w-[66ch] text-[15.5px] leading-[22px] text-ink-muted">
@@ -311,7 +311,7 @@ export function CheatSheet({ onClose }: { onClose: () => void }) {
               id="events"
               title={t("Window events")}
               sub={t(
-                "Dispatched on window. Listen from your theme JS to react to Harbor's lifecycle.",
+                "Dispatched on window. Listen from your theme JS to react to Havoc Cine's lifecycle.",
               )}
             >
               <div className="flex flex-col gap-1.5">
@@ -386,7 +386,7 @@ export function CheatSheet({ onClose }: { onClose: () => void }) {
         </div>
       </div>
 
-      <div className="pointer-events-auto fixed bottom-6 end-6 z-[50] flex flex-col items-center rounded-md bg-elevated p-1 harbor-float lg:hidden">
+      <div className="pointer-events-auto fixed bottom-6 end-6 z-[50] flex flex-col items-center rounded-md bg-elevated p-1 havoc-float lg:hidden">
         {SECTIONS.map((s) => (
           <HoverTip key={s.id} label={t(s.label)} side="left">
             <button

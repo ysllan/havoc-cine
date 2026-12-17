@@ -150,10 +150,10 @@ mod tests {
     }
     #[test]
     fn a_real_matching_process_and_exclusive_binary_lock_block_mutation() {
-        let base = std::env::var_os("HARBOR_TEST_ROOT")
+        let base = std::env::var_os("HAVOC_TEST_ROOT")
             .map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir);
-        let root = base.join(format!("harbor-stardew-guard-{}", uuid::Uuid::new_v4()));
+        let root = base.join(format!("havoc-stardew-guard-{}", uuid::Uuid::new_v4()));
         fs::create_dir_all(&root).unwrap();
         fs::copy(
             std::env::current_exe().unwrap(),

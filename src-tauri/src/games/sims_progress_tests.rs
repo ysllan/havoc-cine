@@ -69,7 +69,7 @@ fn canceled_install_update_and_restore_keep_previous_mods_settings_and_records()
             let first = f.install();
             let id = first.groups[0].id.clone();
             fs::write(
-                f.0.join(format!("Mods/Harbor-{id}/creator.cfg")),
+                f.0.join(format!("Mods/Havoc Cine-{id}/creator.cfg")),
                 b"keep my settings",
             )
             .unwrap();
@@ -93,7 +93,7 @@ fn canceled_install_update_and_restore_keep_previous_mods_settings_and_records()
         let originals: Vec<_> = before
             .groups
             .iter()
-            .map(|g| files::tree(&f.0.join(format!("Mods/Harbor-{}", g.id))).unwrap())
+            .map(|g| files::tree(&f.0.join(format!("Mods/Havoc Cine-{}", g.id))).unwrap())
             .collect();
         let id = uuid::Uuid::new_v4().to_string();
         let emit = |p: progress::Progress| {
@@ -112,7 +112,7 @@ fn canceled_install_update_and_restore_keep_previous_mods_settings_and_records()
         assert_eq!(snapshot(f.path()).unwrap().0, before);
         for (g, expected) in before.groups.iter().zip(originals) {
             assert_eq!(
-                files::tree(&f.0.join(format!("Mods/Harbor-{}", g.id))).unwrap(),
+                files::tree(&f.0.join(format!("Mods/Havoc Cine-{}", g.id))).unwrap(),
                 expected
             );
         }
@@ -182,7 +182,7 @@ fn update_progress_counts_preserved_settings_and_native_events_end_after_success
     let first = f.install();
     let group = &first.groups[0];
     fs::write(
-        f.0.join(format!("Mods/Harbor-{}/creator.cfg", group.id)),
+        f.0.join(format!("Mods/Havoc Cine-{}/creator.cfg", group.id)),
         b"personal settings",
     )
     .unwrap();
@@ -206,7 +206,7 @@ fn update_progress_counts_preserved_settings_and_native_events_end_after_success
         |p| events.borrow_mut().push(p),
     )
     .unwrap();
-    let actual = files::tree(&f.0.join(format!("Mods/Harbor-{}", result.state.groups[0].id)))
+    let actual = files::tree(&f.0.join(format!("Mods/Havoc Cine-{}", result.state.groups[0].id)))
         .unwrap()
         .iter()
         .map(|f| f.bytes)

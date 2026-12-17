@@ -5,7 +5,7 @@ import { readGuideSource } from "./guides-fetch";
 // No account token, login cookie or client secret is used by this read-only adapter.
 const TWITCH_WEB_CLIENT = "kimne78kx3ncx6brgo4mv6wki5h1ko";
 class TwitchContinuationRestricted extends Error {}
-const query = `query HarborGameStreams($slug: String!, $cursor: Cursor) {
+const query = `query HavocGameStreams($slug: String!, $cursor: Cursor) {
   game(slug: $slug) { id name displayName streams(first: 24, after: $cursor, options: {sort: VIEWER_COUNT}) {
     edges { cursor node { id title type viewersCount previewImageURL(width: 640, height: 360) broadcaster { login displayName } } }
     pageInfo { hasNextPage }

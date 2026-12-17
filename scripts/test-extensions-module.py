@@ -11,7 +11,7 @@ import unittest
 ROOT = Path(__file__).resolve().parent.parent
 STAGE = ROOT / "src-tauri" / "resources" / "capstan"
 MANIFEST = json.loads((STAGE / "extensions-module.json").read_text())
-EXE = "harbor-extensions-module.exe" if "windows" in MANIFEST["target"] else "harbor-extensions-module"
+EXE = "havoc-extensions-module.exe" if "windows" in MANIFEST["target"] else "havoc-extensions-module"
 
 
 def run(directory, data, content="", abi="2", version=MANIFEST["version"]):
@@ -66,11 +66,11 @@ class ExtensionsModuleTests(unittest.TestCase):
     def test_describe(self):
         result = subprocess.run([str(STAGE / EXE), "--describe"], capture_output=True, text=True, check=True)
         self.assertEqual(json.loads(result.stdout), {
-            "kind": "harbor-extensions", "abi": 2, "version": MANIFEST["version"],
+            "kind": "havoc-extensions", "abi": 2, "version": MANIFEST["version"],
         })
 
     def test_incompatible_hosts_do_not_touch_data(self):
-        with tempfile.TemporaryDirectory(prefix="harbor-extensions-test-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="havoc-extensions-test-") as tmp:
             data = Path(tmp) / "untouched"
             for abi, version in [("3", MANIFEST["version"]), ("2", "0.0.0")]:
                 with self.subTest(abi=abi, version=version):
@@ -108,11 +108,11 @@ class ExtensionsModuleTests(unittest.TestCase):
                 child.stderr.close()
 
     def test_native_protocol_and_eof_shutdown(self):
-        with tempfile.TemporaryDirectory(prefix="harbor-extensions-data-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="havoc-extensions-data-") as tmp:
             exchange(STAGE, Path(tmp))
 
     def test_remove_reinstall_preserves_data(self):
-        with tempfile.TemporaryDirectory(prefix="harbor-extensions-lifecycle-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="havoc-extensions-lifecycle-") as tmp:
             root = Path(tmp)
             component = root / "installation with spaces" / "capstan"
             data = root / "existing AppData" / "capstan"

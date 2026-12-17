@@ -1,8 +1,8 @@
 import { safeFetch } from "@/lib/safe-fetch";
 import type { Meta } from "@/lib/cinemeta";
-import { HARBOR_TVDB_BASE } from "@/lib/config/endpoints";
+import { HAVOC_TVDB_BASE } from "@/lib/config/endpoints";
 
-const V4 = `${HARBOR_TVDB_BASE}/api/tvdb/v4`;
+const V4 = `${HAVOC_TVDB_BASE}/api/tvdb/v4`;
 
 export type TvdbCollectionHit = {
   id: number;

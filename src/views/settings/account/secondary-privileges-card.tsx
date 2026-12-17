@@ -30,7 +30,7 @@ export function SecondaryPrivilegesCard() {
     }
 
     try {
-      for (const storageKey of ["harbor.settings.shared", "harbor.settings"]) {
+      for (const storageKey of ["havoc.settings.shared", "havoc.settings"]) {
         const raw = localStorage.getItem(storageKey);
         const parsed = raw ? JSON.parse(raw) : {};
         if (isNuvio) {
@@ -40,9 +40,9 @@ export function SecondaryPrivilegesCard() {
         }
         localStorage.setItem(storageKey, JSON.stringify(parsed));
       }
-      window.dispatchEvent(new CustomEvent("harbor:settings-changed"));
+      window.dispatchEvent(new CustomEvent("havoc:settings-changed"));
       window.dispatchEvent(
-        new CustomEvent("harbor:secondary-privileges-changed", { detail: nextPrivs }),
+        new CustomEvent("havoc:secondary-privileges-changed", { detail: nextPrivs }),
       );
     } catch {}
   };
@@ -88,15 +88,15 @@ export function SecondaryPrivilegesCard() {
         onChange={(v) => updatePriv("canViewAccountProvider", v)}
       />
 
-      {/* 4. Harbor Account tab */}
+      {/* 4. Havoc Cine Account tab */}
       <ToggleRow
         leading={<Cloud size={18} strokeWidth={2} />}
-        label={t("Allow managing Harbor account")}
+        label={t("Allow managing Havoc Cine account")}
         sub={t(
-          "Allows secondary profiles to access the Harbor account tab to view sync status and manage cloud credentials.",
+          "Allows secondary profiles to access the Havoc Cine account tab to view sync status and manage cloud credentials.",
         )}
-        value={privs.canViewHarborAccount}
-        onChange={(v) => updatePriv("canViewHarborAccount", v)}
+        value={privs.canViewHavocAccount}
+        onChange={(v) => updatePriv("canViewHavocAccount", v)}
       />
 
       {/* 5. Provider Account tab */}

@@ -53,7 +53,7 @@ export type ListResult = {
 
 const CACHE_TTL_MS = 60 * 60 * 1000;
 const STALE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
-const LS_PREFIX = "harbor.sa.v1.";
+const LS_PREFIX = "havoc.sa.v1.";
 const MAX_CACHE_ENTRIES = 48;
 const cache = new Map<string, { at: number; data: unknown }>();
 

@@ -94,7 +94,7 @@ pub async fn pcm_window(
     // HTTP protocol options are invalid for local WAV/media paths.
     if url.starts_with("http://") || url.starts_with("https://") {
         cmd.arg("-user_agent")
-            .arg(url_guard::user_agent(headers).unwrap_or_else(|| "Harbor".into()));
+            .arg(url_guard::user_agent(headers).unwrap_or_else(|| "Havoc Cine".into()));
         let blob = url_guard::safe_header_blob(headers);
         if !blob.is_empty() {
             cmd.arg("-headers").arg(blob);

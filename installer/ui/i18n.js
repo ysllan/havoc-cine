@@ -37,7 +37,7 @@ const DICT = {
 const RTL = new Set(["ar"]);
 
 // One source of truth for both the initial selector and the terms-screen picker.
-// New language choices follow Harbor's supported app locales. Where the installer
+// New language choices follow Havoc Cine's supported app locales. Where the installer
 // has no translated copy yet, t() continues to use its English source text.
 export const VARIANTS = [
   { code: "en", label: "English", english: "English", flag: "assets/flags/flag-eng.svg" },
@@ -107,7 +107,7 @@ export function setLocale(code) {
     try {
       fn(next);
     } catch (err) {
-      console.error("[harbor-shipyard] locale listener threw", err);
+      console.error("[havoc-cine-installer] locale listener threw", err);
     }
   });
   return true;

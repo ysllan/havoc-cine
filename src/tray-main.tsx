@@ -5,12 +5,12 @@ import { createRoot } from "react-dom/client";
 import { TrayMenu } from "./tray/tray-menu";
 import { fadeTrayMenu, presentTrayMenu, prefersReducedMotion } from "./tray/tray-motion";
 import { newerSnapshot, type TrayAction, type TraySnapshot } from "./tray/types";
-import { observeStoredHarborCursor } from "@/lib/harbor-cursor";
-import "./harbor-cursor.css";
+import { observeStoredHavocCursor } from "@/lib/havoc-cursor";
+import "./havoc-cursor.css";
 import "./tray/tray-menu.css";
 
 function TrayRoot() {
-  useEffect(() => observeStoredHarborCursor(window), []);
+  useEffect(() => observeStoredHavocCursor(window), []);
   const [snapshot, setSnapshot] = useState<TraySnapshot | null>(null);
   const presented = useRef(0);
   const motion = useRef<HTMLDivElement>(null);
@@ -26,7 +26,7 @@ function TrayRoot() {
     let live = true;
     let unlisten: (() => void) | undefined;
     void (async () => {
-      const stop = await listen<TraySnapshot>("harbor://tray-menu-state", (event) => {
+      const stop = await listen<TraySnapshot>("havoc://tray-menu-state", (event) => {
         if (live) accept(event.payload);
       });
       if (!live) {
@@ -36,7 +36,7 @@ function TrayRoot() {
       unlisten = stop;
       const initial = await invoke<TraySnapshot>("tray_popup_snapshot");
       if (live) accept(initial);
-    })().catch((error) => console.error("[harbor::tray] initialization failed", error));
+    })().catch((error) => console.error("[havoc::tray] initialization failed", error));
     return () => {
       live = false;
       unlisten?.();
@@ -68,7 +68,7 @@ function TrayRoot() {
         reducedMotion,
       );
       void presentation.ready.catch((error) => {
-        console.error("[harbor::tray] presentation failed", error);
+        console.error("[havoc::tray] presentation failed", error);
       });
       return presentation.cancel;
     }
@@ -76,7 +76,7 @@ function TrayRoot() {
       return fadeTrayMenu(element, 0, reducedMotion(), () => {
         void invoke<TraySnapshot>("tray_popup_dismiss", { completedOpenId: openId })
           .then(accept)
-          .catch((error) => console.error("[harbor::tray] dismissal failed", error));
+          .catch((error) => console.error("[havoc::tray] dismissal failed", error));
       });
     }
   }, [openId, open, closing, hasDisplay, accept]);
@@ -90,7 +90,7 @@ function TrayRoot() {
   const dismiss = useCallback(() => {
     void invoke<TraySnapshot>("tray_popup_dismiss")
       .then(accept)
-      .catch((error) => console.error("[harbor::tray] dismissal failed", error));
+      .catch((error) => console.error("[havoc::tray] dismissal failed", error));
   }, [accept]);
   const submenu = useCallback(async (open: boolean) => {
     await invoke("tray_popup_submenu", { open });

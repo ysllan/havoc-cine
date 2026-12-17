@@ -448,7 +448,7 @@ impl Preparations {
         let weak = Arc::downgrade(self);
         *held = Some(
             std::thread::Builder::new()
-                .name("harbor-unpack-queue".into())
+                .name("havoc-unpack-queue".into())
                 .spawn(move || {
                     while let Some(manager) = weak.upgrade() {
                         if manager.stopped.load(Ordering::Relaxed) {

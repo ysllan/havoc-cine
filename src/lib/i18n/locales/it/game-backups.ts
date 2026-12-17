@@ -16,7 +16,7 @@ export default {
   "games.backups.intro":
     "Conserva un momento a cui tornare. Scegli la cartella dei salvataggi di questo gioco e una cartella separata per i backup. Chiudi il gioco prima di creare un backup o ripristinare.",
   "games.backups.desktop":
-    "I backup dei salvataggi sono disponibili nell'app desktop di Harbor. Usano le cartelle che scegli sul computer.",
+    "I backup dei salvataggi sono disponibili nell'app desktop di Havoc Cine. Usano le cartelle che scegli sul computer.",
   "games.backups.folder.source": "Salvataggi del gioco",
   "games.backups.folder.vault": "Cartella dei backup",
   "games.backups.choose.source": "Scegli la cartella dei salvataggi del gioco",
@@ -55,7 +55,7 @@ export default {
   "games.backups.recoveryNote":
     "HAVOC CINE conserva un'istantanea di recupero e la cartella originale prima di sostituire i salvataggi.",
   "games.backups.localNote":
-    "Conservati nella cartella scelta, separatamente per ogni profilo Harbor.",
+    "Conservati nella cartella scelta, separatamente per ogni profilo Havoc Cine.",
   "games.backups.openRecovery": "Mostra cartella originale",
   "games.backups.reviewUndo": "Esamina l'annullamento",
   "games.backups.result.restored": "La tua istantanea è stata ripristinata",

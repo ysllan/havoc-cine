@@ -19,7 +19,7 @@ import {
   type CSSProperties,
   type KeyboardEvent,
 } from "react";
-import { HarborMark } from "../components/icons/harbor-mark";
+import { HavocMark } from "../components/icons/havoc-mark";
 import { dismissTraySubmenu, presentTraySubmenu, prefersReducedMotion } from "./tray-motion";
 import type { TrayAction, TrayLayout, TrayPrefs, TraySnapshot } from "./types";
 
@@ -167,7 +167,7 @@ export function TrayMenu({ snapshot, onAction, onDismiss, onSubmenuChange }: Pro
         );
       }
     } catch (cause) {
-      console.error("[harbor::tray] submenu failed", cause);
+      console.error("[havoc::tray] submenu failed", cause);
       if (live.current) setError(true);
     }
   };
@@ -186,7 +186,7 @@ export function TrayMenu({ snapshot, onAction, onDismiss, onSubmenuChange }: Pro
       setSubmenu(false);
       setSubmenuClosing(false);
       void onSubmenuChange(false).catch((cause) => {
-        console.error("[harbor::tray] submenu failed", cause);
+        console.error("[havoc::tray] submenu failed", cause);
         if (live.current) setError(true);
       });
     };
@@ -223,7 +223,7 @@ export function TrayMenu({ snapshot, onAction, onDismiss, onSubmenuChange }: Pro
     try {
       await onAction(action);
     } catch (cause) {
-      console.error("[harbor::tray] action failed", cause);
+      console.error("[havoc::tray] action failed", cause);
       if (live.current) setError(true);
     } finally {
       running.current = false;
@@ -317,7 +317,7 @@ export function TrayMenu({ snapshot, onAction, onDismiss, onSubmenuChange }: Pro
     >
       <div className="tray-panel tray-main-panel" style={panelStyle(snapshot.layout)}>
         <header className="tray-header">
-          <HarborMark className="tray-brand-mark" />
+          <HavocMark className="tray-brand-mark" />
           <span>HAVOC CINE</span>
         </header>
         <div className="tray-separator" role="separator" />

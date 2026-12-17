@@ -17,7 +17,7 @@ export type MangaFavEntry = {
   addedAt: number;
 };
 
-const PREFIX = "harbor.mangafav.v1.";
+const PREFIX = "havoc.mangafav.v1.";
 const keyFor = (pid: string) => PREFIX + pid;
 const librarySync = new Map<string, Promise<void>>();
 

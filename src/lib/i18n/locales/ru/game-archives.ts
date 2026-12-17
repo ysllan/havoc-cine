@@ -12,7 +12,7 @@ export default {
   "games.cleanup.uncertainNote":
     "HAVOC CINE не смог подтвердить результат. Перед продолжением проверьте исходную папку и корзину.",
   "games.cleanup.recoveryNote":
-    "Часть файлов может находиться во временной папке Harbor. Продолжите очистку или восстановите их без замены существующих файлов.",
+    "Часть файлов может находиться во временной папке Havoc Cine. Продолжите очистку или восстановите их без замены существующих файлов.",
   "games.cleanup.working": "Проверка файлов архива",
   "games.cleanup.restore": "Восстановить сохранённые файлы",
   "games.cleanup.resume": "Продолжить очистку",
@@ -116,7 +116,7 @@ export default {
   "games.archive.openFolder": "Показать папку",
   "games.archive.localLibrary": "Локальные игры",
   "games.archive.archive_profile":
-    "Не удалось определить этот профиль Harbor. Заново откройте «Игры» и повторите попытку.",
+    "Не удалось определить этот профиль Havoc Cine. Заново откройте «Игры» и повторите попытку.",
   "games.archive.archive_busy":
     "Другая операция с архивом уже выполняется. Сначала завершите или отмените её.",
   "games.archive.archive_canceled": "Распаковка отменена. Исходный архив по-прежнему доступен.",
@@ -152,7 +152,7 @@ export default {
   "games.archive.space.checking": "Проверка места на целевом диске…",
   "games.archive.space.free": "Доступно: {size}",
   "games.archive.space.required": "Для распаковки: {size}",
-  "games.archive.space.reserved": "Зарезервировано другими операциями Harbor: {size}",
+  "games.archive.space.reserved": "Зарезервировано другими операциями Havoc Cine: {size}",
   "games.archive.space.after": "Будет доступно после распаковки: {size}",
   "games.archive.space.shortfall": "Нужно ещё {size}",
   "games.archive.space.unknown":
@@ -193,7 +193,7 @@ export default {
   "games.archive.continueSetup": "Настроить игру",
   "games.archive.dismissRecord": "Удалить запись · сохранить файлы",
   "games.archive.archive_multipart":
-    "Этот формат разделённого архива пока не поддерживается. Распакуйте его архиватором и откройте полученную папку в Harbor.",
+    "Этот формат разделённого архива пока не поддерживается. Распакуйте его архиватором и откройте полученную папку в Havoc Cine.",
   "games.archive.partsCount": "Частей архива: {count}",
   "games.archive.partsNote": "Храните все части в одной папке. HAVOC CINE распакует их вместе.",
   "games.archive.partsMore": "Показать больше частей",

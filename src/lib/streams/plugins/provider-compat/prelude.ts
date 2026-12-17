@@ -13,8 +13,8 @@ globalThis = __g; window = __g; self = __g;
 var global = __g;
 var module = { exports: {} };
 var exports = module.exports;
-var SCRAPER_ID = __harborScraper.id;
-var SCRAPER_SETTINGS = __harborScraper.settings || {};
+var SCRAPER_ID = __havocScraper.id;
+var SCRAPER_SETTINGS = __havocScraper.settings || {};
 var TMDB_API_KEY = "";
 __g.SCRAPER_ID = SCRAPER_ID;
 __g.SCRAPER_SETTINGS = SCRAPER_SETTINGS;
@@ -33,7 +33,7 @@ function __hpLog(level) {
       else if (typeof a === "object") { try { parts.push(JSON.stringify(a)); } catch (e) { parts.push(String(a)); } }
       else parts.push(String(a));
     }
-    harbor.log(level + ": " + parts.join(" "));
+    havoc.log(level + ": " + parts.join(" "));
   };
 }
 var console = { log: __hpLog("log"), info: __hpLog("info"), warn: __hpLog("warn"), error: __hpLog("error"), debug: __hpLog("debug"), trace: __hpLog("trace") };
@@ -139,7 +139,7 @@ var fetch = function (input, init) {
   var headers = __hpHeadersObj(init.headers);
   var body = __hpBody(init.body, headers);
   var method = (init.method || "GET").toUpperCase();
-  return harbor.http(url, {
+  return havoc.http(url, {
     method: method,
     headers: headers,
     body: body,
@@ -272,7 +272,7 @@ if (typeof onSettings === "function" && !(module.exports && module.exports.onSet
 export const PROVIDER_EPILOGUE = String.raw`
 ;(function () {
   var __params = ["module", "exports", "require", "global", "window", "self", "globalThis", "fetch", "axios", "CryptoJS", "cheerio", "console", "Buffer", "navigator", "SCRAPER_ID", "SCRAPER_SETTINGS", "TMDB_API_KEY", "Document", "DomElement"];
-  var __factory = Function.apply(null, __params.concat(["(function () {\n" + __harborCode + "\n" + __harborInner + "\n}).call(this);"]));
+  var __factory = Function.apply(null, __params.concat(["(function () {\n" + __havocCode + "\n" + __havocInner + "\n}).call(this);"]));
   __factory.apply(__g, [module, exports, require, __g, __g, __g, __g, fetch, axios, CryptoJS, cheerio, console, Buffer, navigator, SCRAPER_ID, SCRAPER_SETTINGS, TMDB_API_KEY, Document, DomElement]);
   var __exp = module.exports;
   var __fn = (__exp && typeof __exp.getStreams === "function" ? __exp.getStreams : null)
@@ -282,8 +282,8 @@ export const PROVIDER_EPILOGUE = String.raw`
     || (typeof __g.onSettings === "function" ? __g.onSettings : null);
   if (typeof __fn !== "function") throw new Error("not-stream-plugin");
   var __plugin = {
-    id: __harborScraper.id,
-    name: __harborScraper.name,
+    id: __havocScraper.id,
+    name: __havocScraper.name,
     streams: function (req) {
       var tmdb = req && req.tmdb ? String(req.tmdb.id) : "";
       var type = req && req.type === "series" ? "tv" : "movie";
@@ -293,7 +293,7 @@ export const PROVIDER_EPILOGUE = String.raw`
     }
   };
   if (__settings) __plugin.settings = function () { return Promise.resolve(__settings()); };
-  harbor.register(__plugin);
+  havoc.register(__plugin);
 })();
 `;
 
@@ -305,22 +305,22 @@ export function composeProviderSource(
     DOM_PRELUDE +
     "\n" +
     CRYPTO_PRELUDE +
-    "\nvar __harborScraper = " +
+    "\nvar __havocScraper = " +
     JSON.stringify(meta) +
     ";\n" +
     PROVIDER_PRELUDE +
     "\n" +
     PROVIDER_CHEERIO +
-    "\nvar __harborCode = " +
+    "\nvar __havocCode = " +
     JSON.stringify(code) +
-    ";\nvar __harborInner = " +
+    ";\nvar __havocInner = " +
     JSON.stringify(INNER_EPILOGUE) +
     ";\n" +
     PROVIDER_EPILOGUE
   );
 }
 
-export const HARBOR_NATIVE_PRELUDE = String.raw`
+export const HAVOC_NATIVE_PRELUDE = String.raw`
 var __g = {};
 globalThis = __g; window = __g; self = __g;
 var global = __g;
@@ -333,12 +333,12 @@ function __hpLog(level) {
       else if (typeof a === "object") { try { parts.push(JSON.stringify(a)); } catch (e) { parts.push(String(a)); } }
       else parts.push(String(a));
     }
-    harbor.log(level + ": " + parts.join(" "));
+    havoc.log(level + ": " + parts.join(" "));
   };
 }
 var console = { log: __hpLog("log"), info: __hpLog("info"), warn: __hpLog("warn"), error: __hpLog("error"), debug: __hpLog("debug") };
 `;
 
-export function composeHarborSource(code: string): string {
-  return HARBOR_NATIVE_PRELUDE + "\n" + code;
+export function composeHavocSource(code: string): string {
+  return HAVOC_NATIVE_PRELUDE + "\n" + code;
 }

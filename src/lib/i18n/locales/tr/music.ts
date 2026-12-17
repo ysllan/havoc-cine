@@ -529,7 +529,7 @@ const music: Record<string, string> = {
   "music.transport.repeatAll": "Tümünü tekrarla",
   "music.transport.repeat": "Tekrarla",
   "music.footer.connections": "Bağlantılar",
-  "music.footer.harbor": "HAVOC CINE",
+  "music.footer.havoc": "HAVOC CINE",
   "music.footer.setup": "Kurulum",
   "music.hero.resumeAt": "{source} üzerinde {artist}, {time} konumunda duraklatıldı",
   "music.hero.pausedAt": "{time} konumunda duraklatıldı",

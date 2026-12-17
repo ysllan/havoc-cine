@@ -9,8 +9,8 @@ import type { VersionEntry } from "./versions";
 
 export type InstallerProgress = { received: number; total: number | null; verifying: boolean };
 
-const SAVED_KEY = "harbor.version-download.v1.";
-const TEMP_FOLDER = "harbor-installers";
+const SAVED_KEY = "havoc.version-download.v1.";
+const TEMP_FOLDER = "havoc-installers";
 
 function temporaryDirectory(): Promise<string> {
   return tempDir().then((directory) => join(directory, TEMP_FOLDER));

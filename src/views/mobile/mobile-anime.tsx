@@ -185,7 +185,7 @@ export function MobileAnime() {
   const topSpec = SPECS.find((s) => s.key === TOP_PICKS_KEY);
 
   return (
-    <div className="flex flex-col gap-7 motion-safe:[animation:harbor-step-in_420ms_var(--ease-out)_both]">
+    <div className="flex flex-col gap-7 motion-safe:[animation:havoc-step-in_420ms_var(--ease-out)_both]">
       {hero.metas.length > 0 ? (
         <AnimeHeroMobile
           slides={hero.metas}
@@ -485,7 +485,7 @@ function FailedState({ onRetry }: { onRetry: () => void }) {
     <div className="flex h-[70vh] flex-col items-center justify-center gap-4 px-8 text-center">
       <h2 className="font-display text-[20px] font-medium text-ink">{t("Couldn't load anime")}</h2>
       <p className="max-w-xs text-[13.5px] leading-relaxed text-ink-muted">
-        {t("Harbor couldn't reach MyAnimeList or AniList. Check your connection and try again.")}
+        {t("Havoc Cine couldn't reach MyAnimeList or AniList. Check your connection and try again.")}
       </p>
       <button
         type="button"

@@ -5,7 +5,7 @@ import { broadcastWindowState, subscribeWindowState } from "./window-sync";
 import { DEFAULT_MIKU_MODEL, normalizeMikuModel, type MikuModel } from "./miku-models";
 import { normalizeGifTiming, type GifTiming } from "./gif-clock";
 
-const KEY = "harbor.music.appearance.v1";
+const KEY = "havoc.music.appearance.v1";
 type Appearance = {
   artworkColors: boolean;
   levels: boolean;
@@ -59,7 +59,7 @@ function read(): Appearance {
 }
 let appearance = read();
 const listeners = new Set<() => void>();
-const APPEARANCE_CHANNEL = "harbor://music-appearance";
+const APPEARANCE_CHANNEL = "havoc://music-appearance";
 
 subscribeWindowState<Appearance>(APPEARANCE_CHANNEL, (value) => {
   appearance = {
@@ -169,7 +169,7 @@ async function artworkBytes(src: string): Promise<Blob | null> {
   if (!("__TAURI_INTERNALS__" in window) || !/^https?:\/\//i.test(src)) return null;
   try {
     const response = await invoke<{ ok: boolean; body: string; contentType?: string }>(
-      "harbor_fetch",
+      "havoc_fetch",
       {
         args: {
           url: src,

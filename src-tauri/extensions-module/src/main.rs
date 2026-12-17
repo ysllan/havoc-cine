@@ -11,7 +11,7 @@ async fn run() -> Result<(), String> {
     if args == ["--describe"] {
         println!(
             "{}",
-            json!({"kind":"harbor-extensions","abi":2,"version":env!("CARGO_PKG_VERSION")})
+            json!({"kind":"havoc-extensions","abi":2,"version":env!("CARGO_PKG_VERSION")})
         );
         return Ok(());
     }

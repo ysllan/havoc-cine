@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { setItemWithRecovery } from "@/lib/storage-recovery";
 
-const KEY = "harbor.advisory.ignored.v1";
+const KEY = "havoc.advisory.ignored.v1";
 const ignored = new Set<string>();
 const listeners = new Set<() => void>();
 

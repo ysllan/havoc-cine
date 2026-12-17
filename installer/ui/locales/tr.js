@@ -3,8 +3,8 @@ export const TR = {
   "Choose your language": "Dilinizi seçin",
   "Terms of service": "Hizmet şartları",
   "What gets installed": "Neler yüklenir",
-  "Installing Harbor": "Limanın Kurulumu",
-  "Harbor is ready": "Liman hazır",
+  "Installing Havoc Cine": "Limanın Kurulumu",
+  "Havoc Cine is ready": "Liman hazır",
   Back: "Geri",
   Continue: "Devam et",
   Install: "Yükle",
@@ -13,12 +13,12 @@ export const TR = {
   Downgrade: "Sürüm düşürme",
   Cancel: "İptal",
   Close: "Kapat",
-  "Launch Harbor": "Limanı Başlat",
+  "Launch Havoc Cine": "Limanı Başlat",
   "MIT License": "MİT Lisansı",
   "Free and open source": "Ücretsiz ve açık kaynak",
-  "Harbor contributors": "Limana katkıda bulunanlar",
-  "The licence file ships alongside Harbor in the install folder.":
-    "Lisans dosyası, yükleme klasöründeki Harbor ile birlikte gönderilir.",
+  "Havoc Cine contributors": "Limana katkıda bulunanlar",
+  "The licence file ships alongside Havoc Cine in the install folder.":
+    "Lisans dosyası, yükleme klasöründeki Havoc Cine ile birlikte gönderilir.",
   Download: "İndirmek",
   "Saved to Downloads": "İndirilenler'e kaydedildi",
   "{size} on disk": "Diskte {size}",
@@ -29,7 +29,7 @@ export const TR = {
   Repair: "Onarım",
   "Only broken files are replaced": "Yalnızca bozuk dosyalar değiştirilir",
   "Your data is left alone": "Verileriniz yalnız kaldı",
-  "Repairing Harbor": "Limanın Onarımı",
+  "Repairing Havoc Cine": "Limanın Onarımı",
   "Install failed: {error}": "Yükleme başarısız oldu: {error}",
   "Repair failed: {error}": "Onarım başarısız oldu: {error}",
   Preparing: "Hazırlanıyor",
@@ -42,7 +42,7 @@ export const TR = {
   "Checking shortcuts": "Kısayolları kontrol etme",
   "Checking the uninstall entry": "Kaldırma girişini kontrol etme",
   Finished: "Bitti",
-  "Harbor is repaired": "Liman onarılıyor",
+  "Havoc Cine is repaired": "Liman onarılıyor",
   "Checked {total} files and restored {count}.":
     "{total} dosyaları kontrol edildi ve {count}'yi geri yükledi.",
   "Checked {total} files. Nothing needed repair.":
@@ -50,14 +50,14 @@ export const TR = {
   "The Start Menu shortcut was put back.": "Başlat Menüsü kısayolu geri getirildi.",
   "The uninstall entry was rewritten.": "Kaldırma girişi yeniden yazıldı.",
   "Your library and settings were not touched.": "Kitaplığınıza ve ayarlarınıza dokunulmadı.",
-  "Uninstall Harbor": "Harbour'ı kaldır",
-  "Harbor has been removed": "Liman kaldırıldı",
-  "Uninstalling Harbor": "Harbor'ı Kaldırma",
-  "This removes the Harbor app from this computer. Nothing else is touched.":
+  "Uninstall Havoc Cine": "Harbour'ı kaldır",
+  "Havoc Cine has been removed": "Liman kaldırıldı",
+  "Uninstalling Havoc Cine": "Havoc Cine'ı Kaldırma",
+  "This removes the Havoc Cine app from this computer. Nothing else is touched.":
     "Bu, Harbour uygulamasını bu bilgisayardan kaldırır. Başka hiçbir şeye dokunulmuyor.",
   "What gets removed": "Neler kaldırılır",
   "What stays": "Ne kalır",
-  "Harbor {version} and its player files": "Harbor {version} ve oynatıcı dosyaları",
+  "Havoc Cine {version} and its player files": "Havoc Cine {version} ve oynatıcı dosyaları",
   "{size} in {path}": "{path}'de {size}",
   "Start Menu and desktop shortcuts": "Başlat Menüsü ve masaüstü kısayolları",
   "Your library, watch history and continue watching":
@@ -66,18 +66,18 @@ export const TR = {
   "Downloaded manga and subtitle caches": "İndirilen manga ve altyazı önbellekleri",
   "Remove my data too": "Verilerimi de kaldır",
   "Remove my data too ({size})": "Verilerimi de kaldır ({size})",
-  "If Harbor was not for you": "Eğer Harbor sana göre olmasaydı",
-  "Keep Harbor": "Limanı Koru",
+  "If Havoc Cine was not for you": "Eğer Havoc Cine sana göre olmasaydı",
+  "Keep Havoc Cine": "Limanı Koru",
   Uninstall: "Kaldır",
   "This takes a moment.": "Bu biraz zaman alır.",
   "Your data was removed as well.": "Verileriniz de kaldırıldı.",
   "Thanks for giving it a run.": "Çalıştırdığınız için teşekkürler.",
   "Your library and settings are still on this computer, so reinstalling picks up exactly where you left off.":
     "Kitaplığınız ve ayarlarınız hâlâ bu bilgisayarda olduğundan, yeniden yükleme işlemi tam olarak kaldığınız yerden devam eder.",
-  "Download Harbor again": "Harbor'u tekrar indirin",
-  "Harbor could not be removed": "Liman kaldırılamadı",
-  "Close Harbor if it is running, then try again.":
-    "Çalışıyorsa Harbor'u kapatın ve tekrar deneyin.",
+  "Download Havoc Cine again": "Havoc Cine'u tekrar indirin",
+  "Havoc Cine could not be removed": "Liman kaldırılamadı",
+  "Close Havoc Cine if it is running, then try again.":
+    "Çalışıyorsa Havoc Cine'u kapatın ve tekrar deneyin.",
   "The original. Addons, catalogs, its own player.":
     "Orijinal. Eklentiler, kataloglar, kendi oynatıcısı.",
   "Stremio with community themes and plugins.": "Topluluk temaları ve eklentileri ile Stremio.",
@@ -88,14 +88,14 @@ export const TR = {
   Maximize: "Büyüt",
   "Close installer": "Yükleyiciyi kapat",
   "Change the install location": "Kurulum konumunu değiştirin",
-  "Choose where Harbor is installed": "Limanın nereye kurulacağını seçin",
-  "Harbor is a media client that runs on your own computer. This installer sets it up for your account only, and needs no administrator rights.":
-    "Harbor, kendi bilgisayarınızda çalışan bir medya istemcisidir. Bu yükleyici, onu yalnızca sizin hesabınız için ayarlar ve yönetici haklarına ihtiyaç duymaz.",
+  "Choose where Havoc Cine is installed": "Limanın nereye kurulacağını seçin",
+  "Havoc Cine is a media client that runs on your own computer. This installer sets it up for your account only, and needs no administrator rights.":
+    "Havoc Cine, kendi bilgisayarınızda çalışan bir medya istemcisidir. Bu yükleyici, onu yalnızca sizin hesabınız için ayarlar ve yönetici haklarına ihtiyaç duymaz.",
   "What happens next": "Sonra ne olacak?",
-  "Pick the language Harbor opens in": "Harbor'un açıldığı dili seçin",
+  "Pick the language Havoc Cine opens in": "Havoc Cine'un açıldığı dili seçin",
   "Read the terms and accept them": "Şartları okuyun ve kabul edin",
   "Review every component before it lands": "Her bileşeni gelmeden önce inceleyin",
-  "Install, then launch Harbor": "Harbor'ı yükleyin ve başlatın",
+  "Install, then launch Havoc Cine": "Havoc Cine'ı yükleyin ve başlatın",
   Website: "Web sitesi",
   Source: "Kaynak",
   Bugs: "Hatalar",
@@ -108,49 +108,49 @@ export const TR = {
   "No {channel} releases listed yet.": "Henüz listelenmiş {channel} sürümü yok.",
   beta: "beta",
   stable: "istikrarlı",
-  "Harbor will open in {name}.": "Liman {name}'de açılacak.",
-  "Last updated 12 August 2026. These terms cover the Harbor application and the installer you are running now. They are short on purpose. Read them before you continue.":
-    "Son güncelleme tarihi: 12 Ağustos 2026. Bu şartlar, Harbor uygulamasını ve şu anda çalıştırdığınız yükleyiciyi kapsar. Kasıtlı olarak kısadırlar. Devam etmeden önce bunları okuyun.",
-  "Harbor is a media client": "Harbour bir medya istemcisidir",
-  "Harbor is a media client that runs on your own computer. It plays video, remembers what you have watched, and organizes the libraries you point it at.":
-    "Harbor, kendi bilgisayarınızda çalışan bir medya istemcisidir. Video oynatır, izlediklerinizi hatırlar ve işaret ettiğiniz kitaplıkları düzenler.",
-  "Harbor is not a streaming service, not a subscription, and not a catalog. Freshly installed and left alone, it has nothing to play.":
+  "Havoc Cine will open in {name}.": "Liman {name}'de açılacak.",
+  "Last updated 12 August 2026. These terms cover the Havoc Cine application and the installer you are running now. They are short on purpose. Read them before you continue.":
+    "Son güncelleme tarihi: 12 Ağustos 2026. Bu şartlar, Havoc Cine uygulamasını ve şu anda çalıştırdığınız yükleyiciyi kapsar. Kasıtlı olarak kısadırlar. Devam etmeden önce bunları okuyun.",
+  "Havoc Cine is a media client": "Harbour bir medya istemcisidir",
+  "Havoc Cine is a media client that runs on your own computer. It plays video, remembers what you have watched, and organizes the libraries you point it at.":
+    "Havoc Cine, kendi bilgisayarınızda çalışan bir medya istemcisidir. Video oynatır, izlediklerinizi hatırlar ve işaret ettiğiniz kitaplıkları düzenler.",
+  "Havoc Cine is not a streaming service, not a subscription, and not a catalog. Freshly installed and left alone, it has nothing to play.":
     "Harbour bir yayın hizmeti değil, bir abonelik ya da katalog değil. Yeni kuruldu ve tek başına bırakıldı, oynayacak hiçbir şeyi yok.",
   "You supply the sources": "Kaynakları siz sağlıyorsunuz",
-  "Every catalog, stream, subtitle and piece of artwork that Harbor shows you arrives from an addon. You choose which addons to install and you supply the address of each one. Harbor ships with none of its own.":
-    "Harbor'ın size gösterdiği her katalog, yayın, alt başlık ve sanat eseri bir eklentiden gelir. Hangi eklentilerin yükleneceğini siz seçersiniz ve her birinin adresini verirsiniz. Kendine ait hiçbir gemisi olmayan liman gemileri.",
-  "Harbor does not curate, rank, endorse or verify addons, and it has no relationship with the people who write them. An addon you install can answer any request Harbor makes on your behalf, so install only the ones you trust.":
-    "Harbor, eklentileri düzenlemez, sıralamaz, onaylamaz veya doğrulamaz ve bunları yazan kişilerle hiçbir ilişkisi yoktur. Yüklediğiniz bir eklenti, Harbour'un sizin adınıza yaptığı tüm istekleri yanıtlayabilir; bu nedenle yalnızca güvendiklerinizi yükleyin.",
+  "Every catalog, stream, subtitle and piece of artwork that Havoc Cine shows you arrives from an addon. You choose which addons to install and you supply the address of each one. Havoc Cine ships with none of its own.":
+    "Havoc Cine'ın size gösterdiği her katalog, yayın, alt başlık ve sanat eseri bir eklentiden gelir. Hangi eklentilerin yükleneceğini siz seçersiniz ve her birinin adresini verirsiniz. Kendine ait hiçbir gemisi olmayan liman gemileri.",
+  "Havoc Cine does not curate, rank, endorse or verify addons, and it has no relationship with the people who write them. An addon you install can answer any request Havoc Cine makes on your behalf, so install only the ones you trust.":
+    "Havoc Cine, eklentileri düzenlemez, sıralamaz, onaylamaz veya doğrulamaz ve bunları yazan kişilerle hiçbir ilişkisi yoktur. Yüklediğiniz bir eklenti, Harbour'un sizin adınıza yaptığı tüm istekleri yanıtlayabilir; bu nedenle yalnızca güvendiklerinizi yükleyin.",
   "No content is hosted or provided": "Hiçbir içerik barındırılmıyor veya sağlanmıyor",
-  "Harbor hosts no media, stores no media and indexes no media. Harbor operates no source, no tracker, no index and no debrid service. Nothing you watch is served by us.":
-    "Harbor hiçbir medyayı barındırmaz, hiçbir medyayı saklamaz ve hiçbir medyayı dizine eklemez. Harbor'da kaynak yok, izleyici yok, indeks yok ve debrid hizmeti yok. İzlediğiniz hiçbir şey tarafımızdan sunulmamaktadır.",
+  "Havoc Cine hosts no media, stores no media and indexes no media. Havoc Cine operates no source, no tracker, no index and no debrid service. Nothing you watch is served by us.":
+    "Havoc Cine hiçbir medyayı barındırmaz, hiçbir medyayı saklamaz ve hiçbir medyayı dizine eklemez. Havoc Cine'da kaynak yok, izleyici yok, indeks yok ve debrid hizmeti yok. İzlediğiniz hiçbir şey tarafımızdan sunulmamaktadır.",
   "When you press play, the request goes to a service you chose and configured, and the response comes back from that service. What it makes available, and whether you are entitled to reach it, is a matter between you and them.":
     "Oynat tuşuna bastığınızda istek, seçtiğiniz ve yapılandırdığınız bir hizmete gider ve yanıt o hizmetten gelir. Neyi mümkün kıldığı ve ona erişmeye hakkınız olup olmadığı sizinle onlar arasındaki bir meseledir.",
   "Your responsibility": "Sizin sorumluluğunuz",
-  "You are responsible for the addons you install, the accounts you connect, and the material you reach through them. You agree to use Harbor only in ways that are lawful where you live, and to respect the rights of the people who made the work you are watching. If you cannot tell whether a source is legitimate, do not use it.":
-    "Yüklediğiniz eklentilerden, bağladığınız hesaplardan ve bunlar aracılığıyla ulaştığınız materyallerden siz sorumlusunuz. Harbor'ı yalnızca yaşadığınız yerde yasal olan şekillerde kullanmayı ve izlediğiniz işi yapan kişilerin haklarına saygı duymayı kabul edersiniz. Bir kaynağın meşru olup olmadığını anlayamıyorsanız kullanmayın.",
+  "You are responsible for the addons you install, the accounts you connect, and the material you reach through them. You agree to use Havoc Cine only in ways that are lawful where you live, and to respect the rights of the people who made the work you are watching. If you cannot tell whether a source is legitimate, do not use it.":
+    "Yüklediğiniz eklentilerden, bağladığınız hesaplardan ve bunlar aracılığıyla ulaştığınız materyallerden siz sorumlusunuz. Havoc Cine'ı yalnızca yaşadığınız yerde yasal olan şekillerde kullanmayı ve izlediğiniz işi yapan kişilerin haklarına saygı duymayı kabul edersiniz. Bir kaynağın meşru olup olmadığını anlayamıyorsanız kullanmayın.",
   "Your data": "Verileriniz",
-  "Your settings, your library and your playback history stay on this computer. If you create a Harbor account and turn on sync, the data you choose to sync is also held on Harbor servers so that your devices can share it. Credentials for the services you connect are kept on your machine and are never sent to us.":
-    "Ayarlarınız, kitaplığınız ve oynatma geçmişiniz bu bilgisayarda kalır. Bir Harbor hesabı oluşturup senkronizasyonu açarsanız, senkronize etmeyi seçtiğiniz veriler de cihazlarınızın paylaşabilmesi için Harbor sunucularında tutulur. Bağlandığınız hizmetlere ilişkin kimlik bilgileriniz makinenizde tutulur ve hiçbir zaman bize gönderilmez.",
+  "Your settings, your library and your playback history stay on this computer. If you create a Havoc Cine account and turn on sync, the data you choose to sync is also held on Havoc Cine servers so that your devices can share it. Credentials for the services you connect are kept on your machine and are never sent to us.":
+    "Ayarlarınız, kitaplığınız ve oynatma geçmişiniz bu bilgisayarda kalır. Bir Havoc Cine hesabı oluşturup senkronizasyonu açarsanız, senkronize etmeyi seçtiğiniz veriler de cihazlarınızın paylaşabilmesi için Havoc Cine sunucularında tutulur. Bağlandığınız hizmetlere ilişkin kimlik bilgileriniz makinenizde tutulur ve hiçbir zaman bize gönderilmez.",
   Updates: "Güncellemeler",
-  "Harbor checks for updates and can install them for you. A later release may carry revised terms, and the current text always travels with the application. If you keep using Harbor after an update, you accept the terms that came with it.":
-    "Harbor güncellemeleri kontrol eder ve sizin için yükleyebilir. Daha sonraki bir sürümde revize edilmiş koşullar bulunabilir ve mevcut metin her zaman uygulamayla birlikte taşınır. Bir güncellemeden sonra Harbor'u kullanmaya devam ederseniz, güncellemeyle birlikte gelen şartları kabul etmiş olursunuz.",
+  "Havoc Cine checks for updates and can install them for you. A later release may carry revised terms, and the current text always travels with the application. If you keep using Havoc Cine after an update, you accept the terms that came with it.":
+    "Havoc Cine güncellemeleri kontrol eder ve sizin için yükleyebilir. Daha sonraki bir sürümde revize edilmiş koşullar bulunabilir ve mevcut metin her zaman uygulamayla birlikte taşınır. Bir güncellemeden sonra Havoc Cine'u kullanmaya devam ederseniz, güncellemeyle birlikte gelen şartları kabul etmiş olursunuz.",
   "No warranty": "Garanti yok",
-  "Harbor is provided as is and as available, without warranty of any kind, whether express or implied, including the implied warranties of merchantability, fitness for a particular purpose, and noninfringement. We do not warrant that playback will be uninterrupted, that any addon will keep working, or that the software is free of defects.":
-    "Harbor, ticarete elverişlilik, belirli bir amaca uygunluk ve ihlal etmemeye ilişkin zımni garantiler de dahil olmak üzere, açık veya zımni hiçbir tür garanti olmaksızın, olduğu gibi ve mevcut olduğu gibi sağlanır. Oynatmanın kesintisiz olacağını, herhangi bir eklentinin çalışmaya devam edeceğini veya yazılımın kusursuz olduğunu garanti etmiyoruz.",
+  "Havoc Cine is provided as is and as available, without warranty of any kind, whether express or implied, including the implied warranties of merchantability, fitness for a particular purpose, and noninfringement. We do not warrant that playback will be uninterrupted, that any addon will keep working, or that the software is free of defects.":
+    "Havoc Cine, ticarete elverişlilik, belirli bir amaca uygunluk ve ihlal etmemeye ilişkin zımni garantiler de dahil olmak üzere, açık veya zımni hiçbir tür garanti olmaksızın, olduğu gibi ve mevcut olduğu gibi sağlanır. Oynatmanın kesintisiz olacağını, herhangi bir eklentinin çalışmaya devam edeceğini veya yazılımın kusursuz olduğunu garanti etmiyoruz.",
   "Limitation of liability": "Sorumluluğun Sınırlandırılması",
-  "To the fullest extent permitted by law, the Harbor authors and contributors are not liable for any claim, damage, loss of data, lost profit, or other liability arising out of the software or the use of it, whether in an action of contract, tort or otherwise. Where a limitation of this kind is not permitted, our liability is limited to the smallest amount the law allows.":
+  "To the fullest extent permitted by law, the Havoc Cine authors and contributors are not liable for any claim, damage, loss of data, lost profit, or other liability arising out of the software or the use of it, whether in an action of contract, tort or otherwise. Where a limitation of this kind is not permitted, our liability is limited to the smallest amount the law allows.":
     "Yasaların izin verdiği ölçüde, Harbour yazarları ve katkıda bulunanlar, sözleşme, haksız fiil veya başka bir eylem nedeniyle yazılımdan veya yazılımın kullanımından kaynaklanan herhangi bir iddia, hasar, veri kaybı, kar kaybı veya diğer yükümlülüklerden sorumlu değildir. Bu tür bir sınırlamaya izin verilmeyen durumlarda sorumluluğumuz kanunların izin verdiği en küçük miktarla sınırlıdır.",
   License: "Lisans",
-  "Harbor is open source. The license file that ships with the application governs the source code itself, and nothing written here reduces the rights that license grants you.":
+  "Havoc Cine is open source. The license file that ships with the application governs the source code itself, and nothing written here reduces the rights that license grants you.":
     "Liman açık kaynaktır. Uygulamayla birlikte gelen lisans dosyası kaynak kodunu yönetir ve burada yazılan hiçbir şey lisansın size verdiği hakları azaltmaz.",
   "Accepting these terms": "Bu şartları kabul etmek",
   "Ticking the box below records that you have read these terms and that you accept them. If you do not accept them, close this installer and nothing will be written to your computer.":
     "Aşağıdaki kutuyu işaretlemeniz bu şartları okuduğunuzu ve kabul ettiğinizi kaydeder. Eğer bunları kabul etmiyorsanız bu yükleyiciyi kapatın, bilgisayarınıza hiçbir şey yazılmayacaktır.",
-  "I accept the Harbor Terms of Service": "Harbor Hizmet Şartları'nı kabul ediyorum",
+  "I accept the Havoc Cine Terms of Service": "Havoc Cine Hizmet Şartları'nı kabul ediyorum",
   "Continue to choose what gets installed.": "Neyin yükleneceğini seçmeye devam edin.",
   "Accept the terms to continue.": "Devam etmek için şartları kabul edin.",
-  Harbor: "Liman",
+  Havoc Cine: "Liman",
   "Player, library, torrent engine": "Oyuncu, kütüphane, torrent motoru",
   "mpv playback engine": "mpv oynatma motoru",
   "Hardware decoding, HDR, subtitles": "Donanım kod çözme, HDR, altyazılar",
@@ -171,8 +171,8 @@ export const TR = {
   "Free space unknown": "Boş alan bilinmiyor",
   "Your own sources": "Kendi kaynaklarınız",
   "Bring the addons you already trust": "Zaten güvendiğiniz eklentileri getirin",
-  "Harbor never decides where your streams come from.":
-    "Harbor, akışlarınızın nereden geldiğine asla karar vermez.",
+  "Havoc Cine never decides where your streams come from.":
+    "Havoc Cine, akışlarınızın nereden geldiğine asla karar vermez.",
   Playback: "Oynatma",
   "Real mpv, not a browser video tag": "Gerçek mpv, tarayıcı video etiketi değil",
   "Hardware decoding, HDR, and subtitles that hold their timing.":
@@ -197,24 +197,24 @@ export const TR = {
   "Copying application files": "Uygulama dosyalarını kopyalama",
   "Registering file associations": "Dosya ilişkilendirmelerini kaydetme",
   "Writing configuration": "Yapılandırma yazma",
-  "Harbor is installed": "Liman kuruldu",
-  "Launch Harbor now": "Harbor'u şimdi başlatın",
+  "Havoc Cine is installed": "Liman kuruldu",
+  "Launch Havoc Cine now": "Havoc Cine'u şimdi başlatın",
   "Create a desktop shortcut": "Masaüstü kısayolu oluşturun",
-  "Harbor will open when this window closes.": "Bu pencere kapandığında liman açılacak.",
-  "Harbor will not open now.": "Liman artık açılmayacak.",
+  "Havoc Cine will open when this window closes.": "Bu pencere kapandığında liman açılacak.",
+  "Havoc Cine will not open now.": "Liman artık açılmayacak.",
   "Version {version}, {size}": "Sürüm {version}, {size}",
   "Installed to {path}": "{path}'e yüklendi",
 };
 
 Object.assign(TR, {
   "Clean install": "Temiz kurulum",
-  "Permanently removes Harbor settings, accounts, library, add-ons and cached data before reinstalling. Starts fresh with first-run setup.":
+  "Permanently removes Havoc Cine settings, accounts, library, add-ons and cached data before reinstalling. Starts fresh with first-run setup.":
     "Yeniden yüklemeden önce Harbour ayarlarını, hesapları, kitaplığı, eklentileri ve önbelleğe alınmış verileri kalıcı olarak kaldırır. İlk çalıştırma kurulumuyla yeni bir başlangıç ​​yapın.",
-  "Erase old Harbor data?": "Eski Liman verileri silinsin mi?",
-  "Clean install permanently deletes your local Harbor settings, sign-ins, library, add-ons, cached data and saves stored in Harbor's data folders. This cannot be undone. Harbor will start with first-run setup after installation.":
-    "Temiz yükleme, yerel Harbour ayarlarınızı, oturum açma işlemlerinizi, kitaplığınızı, eklentilerinizi, önbelleğe alınmış verilerinizi kalıcı olarak siler ve Harbor'un veri klasörlerinde depolanan kayıtları kaydeder. Bu geri alınamaz. Harbour, kurulumdan sonra ilk çalıştırma kurulumuyla başlayacaktır.",
+  "Erase old Havoc Cine data?": "Eski Liman verileri silinsin mi?",
+  "Clean install permanently deletes your local Havoc Cine settings, sign-ins, library, add-ons, cached data and saves stored in Havoc Cine's data folders. This cannot be undone. Havoc Cine will start with first-run setup after installation.":
+    "Temiz yükleme, yerel Harbour ayarlarınızı, oturum açma işlemlerinizi, kitaplığınızı, eklentilerinizi, önbelleğe alınmış verilerinizi kalıcı olarak siler ve Havoc Cine'un veri klasörlerinde depolanan kayıtları kaydeder. Bu geri alınamaz. Harbour, kurulumdan sonra ilk çalıştırma kurulumuyla başlayacaktır.",
   "Confirm clean install": "Temiz yüklemeyi onaylayın",
-  "All local Harbor data will be permanently removed":
+  "All local Havoc Cine data will be permanently removed":
     "Tüm yerel Liman verileri kalıcı olarak kaldırılacak",
   "Not in this build": "Bu yapıda değil",
   "Plugins tab only; the extension runtime is not part of this build":

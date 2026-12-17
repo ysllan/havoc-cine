@@ -12,10 +12,10 @@ const EPILOGUE = String.raw`
     : typeof MangayomiExtension !== "undefined" ? MangayomiExtension
     : null;
   if (!__Ext) throw new Error("mangayomi source defines no DefaultExtension class");
-  var __inst = new __Ext(__harborSource);
-  __inst.source = __harborSource;
+  var __inst = new __Ext(__havocSource);
+  __inst.source = __havocSource;
   if (!__inst.client) __inst.client = new Client();
-  harbor.register(__hyAdapt(__inst, __harborSource));
+  havoc.register(__hyAdapt(__inst, __havocSource));
 })();
 `;
 
@@ -36,6 +36,6 @@ function metaOf(record: MangayomiSourceRecord): MangayomiSourceMeta {
 export function buildMangayomiSource(record: MangayomiSourceRecord): string {
   const meta = JSON.stringify(metaOf(record));
   return (
-    MANGAYOMI_PRELUDE + "\nvar __harborSource = " + meta + ";\n" + record.source + "\n" + EPILOGUE
+    MANGAYOMI_PRELUDE + "\nvar __havocSource = " + meta + ";\n" + record.source + "\n" + EPILOGUE
   );
 }

@@ -55,7 +55,7 @@ import type { PersonalGameCollectionsState } from "@/hooks/use-personal-game-col
 import type { PersonalGameCollection } from "@/lib/games/personal-collections";
 import type { GameSummary } from "@/lib/games/types";
 import { useGameAccess, type LibraryDestination } from "./game-access";
-import { GameHarborMenu } from "./game-harbor-menu";
+import { GameHavocMenu } from "./game-havoc-menu";
 import { GameNavigationIcon } from "./game-navigation-icons";
 import { GameArt } from "./game-art";
 import { SteamShortcutIcon } from "./game-steam-shortcut-icon";
@@ -85,8 +85,8 @@ export function GameLibrarySidebar({
   home,
   explore,
   destination,
-  harborNavigationOpen,
-  onHarborNavigationChange,
+  havocNavigationOpen,
+  onHavocNavigationChange,
   collections,
   openCollection,
 }: {
@@ -100,8 +100,8 @@ export function GameLibrarySidebar({
   home: () => void;
   explore: () => void;
   destination: string;
-  harborNavigationOpen: boolean;
-  onHarborNavigationChange?: (open: boolean) => void;
+  havocNavigationOpen: boolean;
+  onHavocNavigationChange?: (open: boolean) => void;
   collections: PersonalGameCollectionsState;
   openCollection: (id: string) => void;
 }) {
@@ -135,12 +135,12 @@ export function GameLibrarySidebar({
     else if (sharedSidebar) update({ sidebarCollapsed: value });
     else setLibraryCollapsed(value);
   };
-  const concealed = harborNavigationOpen && sideNavigation;
+  const concealed = havocNavigationOpen && sideNavigation;
   // The shell reads this instead of :has(.games-library-sidebar.is-collapsed). A :has()
   // on the shell is re-evaluated on every DOM insert or removal beneath it, and the games
   // views mount and unmount thousands of nodes while scrolling.
   useEffect(() => {
-    const shell = sidebar.current?.closest<HTMLElement>("[data-harbor-shell]");
+    const shell = sidebar.current?.closest<HTMLElement>("[data-havoc-shell]");
     if (!shell) return;
     shell.toggleAttribute("data-games-sidebar-collapsed", collapsed);
     return () => shell.removeAttribute("data-games-sidebar-collapsed");
@@ -230,7 +230,7 @@ export function GameLibrarySidebar({
   };
   useSectionBack(
     () => setCollapsed(true),
-    active && !harborNavigationOpen && !collapsed && innerWidth <= 600,
+    active && !havocNavigationOpen && !collapsed && innerWidth <= 600,
     true,
   );
   useSectionBack(closeOptions, active && options, true);
@@ -241,7 +241,7 @@ export function GameLibrarySidebar({
   };
   useSectionBack(finishEditing, active && editing, true);
   useEffect(() => {
-    if (collapsed || harborNavigationOpen) return;
+    if (collapsed || havocNavigationOpen) return;
     const outside = (event: PointerEvent) => {
       const target = event.target as HTMLElement;
       if (
@@ -255,7 +255,7 @@ export function GameLibrarySidebar({
     };
     document.addEventListener("pointerdown", outside, true);
     return () => document.removeEventListener("pointerdown", outside, true);
-  }, [collapsed, harborNavigationOpen]);
+  }, [collapsed, havocNavigationOpen]);
   useEffect(() => {
     if (!active) {
       setOptions(false);
@@ -263,8 +263,8 @@ export function GameLibrarySidebar({
     }
   }, [active]);
   useEffect(() => {
-    if (collapsed || harborNavigationOpen) setEditing(false);
-  }, [collapsed, harborNavigationOpen]);
+    if (collapsed || havocNavigationOpen) setEditing(false);
+  }, [collapsed, havocNavigationOpen]);
   useEffect(() => {
     if (!editing) {
       drag.current = null;
@@ -288,7 +288,7 @@ export function GameLibrarySidebar({
   }, [access.profile]);
   useEffect(() => {
     setContext(null);
-  }, [access.profile, active, collapsed, harborNavigationOpen]);
+  }, [access.profile, active, collapsed, havocNavigationOpen]);
   useEffect(() => {
     if (selected)
       list.current
@@ -473,10 +473,10 @@ export function GameLibrarySidebar({
       aria-label={t("games.dock.title")}
     >
       <header>
-        <GameHarborMenu
+        <GameHavocMenu
           active={active}
-          open={harborNavigationOpen}
-          setOpen={onHarborNavigationChange}
+          open={havocNavigationOpen}
+          setOpen={onHavocNavigationChange}
         />
         <HoverTooltip
           label={t(collapsed ? "games.sidebar.expand" : "games.sidebar.collapse")}

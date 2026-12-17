@@ -1,5 +1,5 @@
 import { readMusicPreference, writeMusicPreference } from "./preferences";
-const KEY = "harbor.music.lyrics.netease.v1";
+const KEY = "havoc.music.lyrics.netease.v1";
 const listeners = new Set<() => void>();
 export const neteaseLyricsEnabled = () => readMusicPreference(KEY) === "true";
 export function setNeteaseLyricsEnabled(enabled: boolean): void {

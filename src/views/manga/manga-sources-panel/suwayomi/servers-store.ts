@@ -14,7 +14,7 @@ import {
 import type { SuwayomiAuth, SuwayomiServer } from "./types";
 
 const SERVERS_KEY = SUWAYOMI_SERVERS_KEY;
-const ACTIVE_KEY = "harbor.manga.suwayomi.active.v1";
+const ACTIVE_KEY = "havoc.manga.suwayomi.active.v1";
 
 const listeners = new Set<() => void>();
 

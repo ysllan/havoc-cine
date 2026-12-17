@@ -5,7 +5,7 @@ import { useT } from "@/lib/i18n";
 import { openUrl } from "@/lib/window";
 import { GameArt } from "./game-art";
 
-/** Original Harbor stacked-card mark; quiet crossed state is distinct from unknown. */
+/** Original Havoc Cine stacked-card mark; quiet crossed state is distinct from unknown. */
 function SaleCardMark({ state }: { state: "included" | "none" | "unknown" }) {
   return (
     <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">

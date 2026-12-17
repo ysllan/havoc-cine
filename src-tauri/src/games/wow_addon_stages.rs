@@ -2,8 +2,8 @@
 //! Store's exclusive handle is held for the whole lifetime of an open review.
 use super::*;
 
-const RECEIPT: &str = ".harbor-stage.json";
-pub(super) const PARTIAL: &str = ".harbor-partial";
+const RECEIPT: &str = ".havoc-stage.json";
+pub(super) const PARTIAL: &str = ".havoc-partial";
 
 #[derive(Serialize, Deserialize)]
 struct Receipt {

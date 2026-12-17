@@ -12,8 +12,8 @@ import type { MusicTrackMenuItem } from "./music-track-menu";
 
 type Copy = (key: string, vars?: Record<string, string | number>) => string;
 
-/** Harbor's own playlist: the same entries wherever the playlist appears. */
-export function harborPlaylistMenuItems({
+/** Havoc Cine's own playlist: the same entries wherever the playlist appears. */
+export function havocPlaylistMenuItems({
   t,
   name,
   pinned,

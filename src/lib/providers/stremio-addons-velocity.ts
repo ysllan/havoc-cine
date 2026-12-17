@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ensureCommunityIndex, getCommunityIndex, type SACommunity } from "./stremio-addons-index";
 
-const STORAGE_KEY = "harbor.stremio-addons.velocity.v1";
+const STORAGE_KEY = "havoc.stremio-addons.velocity.v1";
 const MAX_SNAPSHOTS = 14;
 const MIN_DELTA = 5;
 

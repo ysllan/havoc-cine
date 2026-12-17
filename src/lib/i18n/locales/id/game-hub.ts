@@ -23,7 +23,7 @@ const gameHub: Record<string, string> = {
   "games.hub.communityMade": "Buatan komunitas",
   "games.hub.title": "ROM hack",
   "games.hub.note":
-    "Petualangan baru, klasik yang diolah ulang. Temukan hack, simpan, lalu mainkan salinan yang sudah dipatch di Harbor.",
+    "Petualangan baru, klasik yang diolah ulang. Temukan hack, simpan, lalu mainkan salinan yang sudah dipatch di Havoc Cine.",
   "games.hub.hacksFor": "Hack untuk {name}",
   "games.hub.baseNote": "Temukan karya komunitas yang dibuat dari game ini.",
   "games.hub.how": "Cara memainkan ROM hack",

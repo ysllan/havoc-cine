@@ -52,7 +52,7 @@ export type MinecraftVersion = {
 };
 const ID = /^[a-zA-Z0-9_-]{1,100}$/;
 const LOADER = ["fabric", "forge", "neoforge", "quilt", "iris", "optifine", "canvas", "minecraft"];
-// Search labels also include legacy and server loaders, even when Harbor does
+// Search labels also include legacy and server loaders, even when Havoc Cine does
 // not offer them as install/filter targets. Preserve that compatibility data.
 const CATALOG_LOADERS = new Set([
   ...LOADER,

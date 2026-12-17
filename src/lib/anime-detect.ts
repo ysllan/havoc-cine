@@ -7,8 +7,8 @@ import { kitsuAnime } from "@/lib/providers/kitsu";
 import { setItemWithRecovery } from "@/lib/storage-recovery";
 import { tmdbImdbCached, tmdbImdbId } from "@/lib/providers/tmdb/tmdb-imdb-resolve";
 
-const STORAGE_KEY = "harbor.anime.detected.v2";
-const NEGATIVE_KEY = "harbor.anime.notanime.v2";
+const STORAGE_KEY = "havoc.anime.detected.v2";
+const NEGATIVE_KEY = "havoc.anime.notanime.v2";
 const NEGATIVE_TTL_MS = 14 * 24 * 60 * 60 * 1000;
 const NEGATIVE_MAX = 1500;
 const NEGATIVE_FLUSH_MS = 2000;
@@ -20,7 +20,7 @@ type DetectItem = { _id: string; type: string };
 
 function load(): Set<string> {
   try {
-    localStorage.removeItem("harbor.anime.detected.v1");
+    localStorage.removeItem("havoc.anime.detected.v1");
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return new Set();
     const arr = JSON.parse(raw);

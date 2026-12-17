@@ -55,23 +55,23 @@ test("the modern look is the last choice, and the two others stand where they st
   );
   const says = (words: string) => pickerTab.indexOf(words);
   assert.ok(says("Stremio is a flat list") > 0);
-  assert.ok(says('"Harbor Modern puts the picture') > says("Stremio is a flat list"));
+  assert.ok(says('"Havoc Cine Modern puts the picture') > says("Stremio is a flat list"));
 });
 
 test("the settings offer the modern look, say what it is and what its artwork does", () => {
-  assert.match(pickerTab, /id: "modern", label: t\("Harbor Modern"\)/);
-  assert.match(pickerTab, /t\(\s*"Harbor Modern puts the picture and the filters at the side/);
+  assert.match(pickerTab, /id: "modern", label: t\("Havoc Cine Modern"\)/);
+  assert.match(pickerTab, /t\(\s*"Havoc Cine Modern puts the picture and the filters at the side/);
   assert.match(
     pickerTab,
     /label=\{t\("Artwork behind the picker"\)\}[\s\S]*?value=\{settings\.pickerModernBackdrop\}\s+onChange=\{\(v\) => update\(\{ pickerModernBackdrop: v \}\)\}/,
   );
   assert.match(
     pickerTab,
-    /t\(\s*"In Harbor Modern it shows file names in full, and the addon's whole description where there is no file name\.",?\s*\)/,
+    /t\(\s*"In Havoc Cine Modern it shows file names in full, and the addon's whole description where there is no file name\.",?\s*\)/,
   );
 });
 
-test("what Harbor says today and has translated is kept word for word", () => {
+test("what Havoc Cine says today and has translated is kept word for word", () => {
   for (const words of [
     "Condensed shows a top pick, quality tiles, and a drawer. Stremio is a flat list grouped by addon, no scoring.",
     "Show release filenames in the Condensed picker and Big Picture.",
@@ -95,7 +95,7 @@ test("the settings search finds the modern look and its artwork", () => {
     search
       .filter((entry) => [entry.label, ...entry.keywords].some((text) => text.includes(word)))
       .map((entry) => `${entry.section} > ${entry.tab} > ${entry.anchor}`);
-  assert.ok(found("harbor modern").includes("streaming > picker > Picker layout"));
+  assert.ok(found("havoc modern").includes("streaming > picker > Picker layout"));
   assert.deepEqual(found("Artwork behind the picker"), ["streaming > picker > Picker details"]);
 });
 

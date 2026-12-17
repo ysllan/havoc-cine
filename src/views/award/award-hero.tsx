@@ -46,7 +46,7 @@ export function AwardHero({
   return (
     <header
       data-tauri-drag-region
-      className="harbor-bleed-stremio relative flex h-[52vh] min-h-[460px] items-end overflow-hidden border-b border-edge-soft pb-14 pt-32"
+      className="havoc-bleed-stremio relative flex h-[52vh] min-h-[460px] items-end overflow-hidden border-b border-edge-soft pb-14 pt-32"
       style={{ backgroundImage: baseGradient }}
     >
       {(tiles.length > 0 || loading) && (
@@ -75,7 +75,7 @@ export function AwardHero({
             : Array.from({ length: SLOTS }, (_, i) => (
                 <div
                   key={i}
-                  className="harbor-shimmer relative"
+                  className="havoc-shimmer relative"
                   style={
                     {
                       "--ai-delay": `${(i % 6) * 110 + Math.floor(i / 6) * 60}ms`,

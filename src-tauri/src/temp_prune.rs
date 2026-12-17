@@ -6,17 +6,17 @@ const RECENT_GRACE: Duration = Duration::from_secs(60 * 60);
 const ORPHAN_MAX_AGE: Duration = Duration::from_secs(24 * 60 * 60);
 
 fn is_updater_dir(name: &str) -> bool {
-    name.starts_with("Harbor-") && name.contains("-updater-")
+    (name.starts_with("HAVOC CINE-") || name.starts_with("Havoc Cine-") || name.starts_with("Harbor-")) && name.contains("-updater-")
 }
 
 fn is_orphan_dir(name: &str) -> bool {
-    name.starts_with("harbor-hls-")
-        || name.starts_with("harbor-update-")
-        || name == "harbor-castsubs"
+    name.starts_with("havoc-hls-")
+        || name.starts_with("havoc-update-")
+        || name == "havoc-castsubs"
 }
 
 fn sweep_prepared_subtitles_at(temp_dir: &std::path::Path, now: SystemTime) {
-    let prepared = temp_dir.join("harbor-subs").join("prepared");
+    let prepared = temp_dir.join("havoc-subs").join("prepared");
     let Ok(entries) = std::fs::read_dir(&prepared) else {
         return;
     };
@@ -48,7 +48,7 @@ fn sweep_prepared_subtitles(temp_dir: &std::path::Path) {
 pub fn sweep_temp() {
     let dir = std::env::temp_dir();
     // Crash leftovers contain plaintext dialogue, so bound their recovery life
-    // while preserving recent files that another Harbor instance may still use.
+    // while preserving recent files that another Havoc Cine instance may still use.
     sweep_prepared_subtitles(&dir);
     let entries = match std::fs::read_dir(&dir) {
         Ok(e) => e,
@@ -107,7 +107,7 @@ fn dir_size(path: &PathBuf) -> u64 {
     total
 }
 
-fn harbor_temp_dirs() -> Vec<PathBuf> {
+fn havoc_temp_dirs() -> Vec<PathBuf> {
     let dir = std::env::temp_dir();
     let entries = match std::fs::read_dir(&dir) {
         Ok(e) => e,
@@ -122,8 +122,8 @@ fn harbor_temp_dirs() -> Vec<PathBuf> {
         }
         if is_updater_dir(&name)
             || is_orphan_dir(&name)
-            || name == "harbor-trailers"
-            || name == "harbor-synced-audio"
+            || name == "havoc-trailers"
+            || name == "havoc-synced-audio"
         {
             out.push(entry.path());
         }
@@ -133,12 +133,12 @@ fn harbor_temp_dirs() -> Vec<PathBuf> {
 
 #[tauri::command]
 pub fn temp_usage_bytes() -> u64 {
-    harbor_temp_dirs().iter().map(dir_size).sum()
+    havoc_temp_dirs().iter().map(dir_size).sum()
 }
 
 #[tauri::command]
 pub fn temp_clear() -> u64 {
-    let dirs = harbor_temp_dirs();
+    let dirs = havoc_temp_dirs();
     let before: u64 = dirs.iter().map(dir_size).sum();
     for path in dirs {
         let _ = std::fs::remove_dir_all(path);
@@ -155,7 +155,7 @@ pub fn cleanup_legacy_playback_cache(dir: String) -> Result<(), String> {
     if !root.exists() {
         return Err("Legacy playback cache folder is unavailable".to_string());
     }
-    let target = root.join("harbor-playback-cache");
+    let target = root.join("havoc-playback-cache");
     match std::fs::remove_dir_all(&target) {
         Ok(()) => Ok(()),
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(()),
@@ -163,7 +163,7 @@ pub fn cleanup_legacy_playback_cache(dir: String) -> Result<(), String> {
     }
 }
 
-/// Folder mpv writes its opt-in disk cache to: `<custom>/harbor-playback-cache` or the app cache's `mpv-cache`.
+/// Folder mpv writes its opt-in disk cache to: `<custom>/havoc-playback-cache` or the app cache's `mpv-cache`.
 pub fn playback_cache_dir(
     default_base: &Path,
     custom_base: Option<&str>,
@@ -174,7 +174,7 @@ pub fn playback_cache_dir(
             if !base.is_absolute() {
                 return Err("Playback cache folder must be an absolute path".into());
             }
-            Ok(base.join("harbor-playback-cache"))
+            Ok(base.join("havoc-playback-cache"))
         }
         None => Ok(default_base.join("mpv-cache")),
     }
@@ -184,7 +184,7 @@ pub fn playback_cache_dir(
 pub fn prepare_playback_cache_dir(dir: &Path) -> Result<(), String> {
     std::fs::create_dir_all(dir)
         .map_err(|e| format!("Cannot create playback cache folder: {e}"))?;
-    let probe = dir.join(format!(".harbor-write-check-{}", uuid::Uuid::new_v4()));
+    let probe = dir.join(format!(".havoc-write-check-{}", uuid::Uuid::new_v4()));
     std::fs::OpenOptions::new()
         .write(true)
         .create_new(true)
@@ -234,36 +234,36 @@ mod tests {
     use super::*;
 
     #[test]
-    fn matches_only_harbor_updater_dirs() {
-        assert!(is_updater_dir("Harbor-0.9.113-updater-mbbEi1"));
-        assert!(is_updater_dir("Harbor-0.9.35-updater-wTLMpQ"));
-        assert!(!is_updater_dir("Harbor-0.9.113"));
+    fn matches_only_havoc_updater_dirs() {
+        assert!(is_updater_dir("Havoc Cine-0.9.113-updater-mbbEi1"));
+        assert!(is_updater_dir("Havoc Cine-0.9.35-updater-wTLMpQ"));
+        assert!(!is_updater_dir("Havoc Cine-0.9.113"));
         assert!(!is_updater_dir("updater-cache"));
         assert!(!is_updater_dir("SomeOtherApp-updater-xyz"));
-        assert!(!is_updater_dir("harbor-trailers"));
+        assert!(!is_updater_dir("havoc-trailers"));
     }
 
     #[test]
-    fn matches_only_harbor_orphans() {
-        assert!(is_orphan_dir("harbor-hls-1234"));
-        assert!(is_orphan_dir("harbor-castsubs"));
-        assert!(is_orphan_dir("harbor-update-0.9.121"));
-        assert!(!is_orphan_dir("harbor-trailers"));
+    fn matches_only_havoc_orphans() {
+        assert!(is_orphan_dir("havoc-hls-1234"));
+        assert!(is_orphan_dir("havoc-castsubs"));
+        assert!(is_orphan_dir("havoc-update-0.9.121"));
+        assert!(!is_orphan_dir("havoc-trailers"));
         assert!(!is_orphan_dir("hls-cache"));
     }
 
     #[test]
     fn startup_sweep_removes_only_prepared_subtitle_recovery_files() {
         let root = std::env::temp_dir().join(format!(
-            "harbor-temp-prune-test-{}-{}",
+            "havoc-temp-prune-test-{}-{}",
             std::process::id(),
             SystemTime::now()
                 .duration_since(SystemTime::UNIX_EPOCH)
                 .unwrap()
                 .as_nanos()
         ));
-        let prepared = root.join("harbor-subs").join("prepared").join("private");
-        let saved = root.join("harbor-subs").join("saved");
+        let prepared = root.join("havoc-subs").join("prepared").join("private");
+        let saved = root.join("havoc-subs").join("saved");
         std::fs::create_dir_all(&prepared).unwrap();
         std::fs::create_dir_all(&saved).unwrap();
         std::fs::write(prepared.join("subtitle.srt"), b"private dialogue").unwrap();
@@ -279,7 +279,7 @@ mod tests {
             SystemTime::now() + ORPHAN_MAX_AGE + Duration::from_secs(1),
         );
 
-        assert!(!root.join("harbor-subs").join("prepared").exists());
+        assert!(!root.join("havoc-subs").join("prepared").exists());
         assert!(saved.join("kept.srt").exists());
         std::fs::remove_dir_all(root).unwrap();
     }
@@ -287,7 +287,7 @@ mod tests {
     #[test]
     fn mpv_cache_sweep_removes_only_leftovers_past_the_grace() {
         let dir = std::env::temp_dir().join(format!(
-            "harbor-mpv-cache-test-{}-{}",
+            "havoc-mpv-cache-test-{}-{}",
             std::process::id(),
             SystemTime::now()
                 .duration_since(SystemTime::UNIX_EPOCH)
@@ -313,14 +313,14 @@ mod tests {
     #[test]
     fn legacy_playback_cache_cleanup_removes_only_the_owned_subfolder() {
         let root = std::env::temp_dir().join(format!(
-            "harbor-legacy-playback-cache-test-{}-{}",
+            "havoc-legacy-playback-cache-test-{}-{}",
             std::process::id(),
             SystemTime::now()
                 .duration_since(SystemTime::UNIX_EPOCH)
                 .unwrap()
                 .as_nanos()
         ));
-        let target = root.join("harbor-playback-cache");
+        let target = root.join("havoc-playback-cache");
         std::fs::create_dir_all(&target).unwrap();
         std::fs::write(target.join("mpv-cache-old.dat"), b"leftover").unwrap();
         std::fs::create_dir_all(root.join("keep")).unwrap();
@@ -339,7 +339,7 @@ mod tests {
 
     fn unique_root(name: &str) -> PathBuf {
         std::env::temp_dir().join(format!(
-            "harbor-{name}-{}-{}",
+            "havoc-{name}-{}-{}",
             std::process::id(),
             SystemTime::now()
                 .duration_since(SystemTime::UNIX_EPOCH)
@@ -360,7 +360,7 @@ mod tests {
         let custom = unique_root("disk-cache-custom");
         assert_eq!(
             playback_cache_dir(&base, custom.to_str()).unwrap(),
-            custom.join("harbor-playback-cache")
+            custom.join("havoc-playback-cache")
         );
         assert!(playback_cache_dir(&base, Some("relative-folder")).is_err());
     }
@@ -398,7 +398,7 @@ mod tests {
     }
 }
 
-/// Removes leftover mpv demuxer-cache files. Harbor no longer writes its
+/// Removes leftover mpv demuxer-cache files. Havoc Cine no longer writes its
 /// demuxer cache to disk, so anything in this directory is from an older
 /// version or a crashed session. Keep a conservative grace: an older build may
 /// still be running (for example a debug instance, where single-instance is

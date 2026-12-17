@@ -116,7 +116,7 @@ export function mangaUpscaleProvider(): "webgpu" | "wasm" | null {
 function pageKey(key: string): string {
   // Cache keys must be absolute http(s) URLs, so pages are namespaced under a
   // fixed host instead of the page URL itself.
-  return `https://harbor.local/manga-upscale/${MANGA_UPSCALE_MODEL.id}?page=${encodeURIComponent(key)}`;
+  return `https://havoc.local/manga-upscale/${MANGA_UPSCALE_MODEL.id}?page=${encodeURIComponent(key)}`;
 }
 
 export async function cachedMangaPage(key: string): Promise<Blob | null> {
@@ -128,7 +128,7 @@ function retireIllustrationModels(): Promise<void> {
   return (retiredCleanup ??= (async () => {
     const cache = storage();
     if (!cache) return;
-    await cache.delete("harbor.manga.upscale.color.model.v1");
+    await cache.delete("havoc.manga.upscale.color.model.v1");
     await removeRetiredColorPages();
   })().catch(() => {
     retiredCleanup = undefined;

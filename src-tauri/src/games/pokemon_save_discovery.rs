@@ -89,7 +89,7 @@ pub async fn discover(
     let mut found = Vec::new();
     let mut seen = HashSet::new();
     for rom in roms {
-        // DS saves can be found alongside a ROM even though Harbor's embedded player
+        // DS saves can be found alongside a ROM even though Havoc Cine's embedded player
         // currently supports only GB/GBC/GBA. Larger DS ROMs are never hashed here.
         let extensions: &[&str] = match rom.system {
             24 => &["gba"],
@@ -129,7 +129,7 @@ pub async fn discover(
                         core,
                     )
                     .join("save");
-                    if let Some(value) = candidate(save, &profile_root, &path, "harbor").await {
+                    if let Some(value) = candidate(save, &profile_root, &path, "havoc").await {
                         found.push(value);
                     }
                 }
@@ -203,7 +203,7 @@ mod tests {
         .await
         .unwrap();
         assert_eq!(rows.len(), 2);
-        assert_eq!(rows.iter().filter(|s| s.origin == "harbor").count(), 1);
+        assert_eq!(rows.iter().filter(|s| s.origin == "havoc").count(), 1);
         assert!(rows
             .iter()
             .all(|s| !s.path.starts_with(other.canonicalize().unwrap())));

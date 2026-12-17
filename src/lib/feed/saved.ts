@@ -1,6 +1,6 @@
 import { durableSetItem } from "@/lib/durable-store";
 
-const KEY = "harbor.feed.saved";
+const KEY = "havoc.feed.saved";
 
 type Entry = { id: string; savedAt: number };
 

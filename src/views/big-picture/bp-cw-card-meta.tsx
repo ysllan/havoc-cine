@@ -34,7 +34,7 @@ const NO_KEYS: Set<string> = new Set();
 let traktKeys: Set<string> = NO_KEYS;
 let traktAt = 0;
 let traktInflight = false;
-// Trakt sessions are per profile: profiles.tsx clears harbor.trakt.session.v1
+// Trakt sessions are per profile: profiles.tsx clears havoc.trakt.session.v1
 // per id. A module cache with only a TTL therefore serves one profile's watched
 // history to the next one for up to ten minutes, painting a confident Watched
 // check on titles that profile has never seen. The cache is keyed to the owner.

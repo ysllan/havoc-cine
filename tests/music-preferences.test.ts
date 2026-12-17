@@ -239,8 +239,8 @@ function player(localStorage: unknown) {
 }
 
 test("quota failure retains the latest source preference without deleting user data", () => {
-  const key = "harbor.music.preferred-source.v1";
-  const browser = storage({ [key]: "youtube", "harbor.history": "keep" });
+  const key = "havoc.music.preferred-source.v1";
+  const browser = storage({ [key]: "youtube", "havoc.history": "keep" });
   browser.setItem = () => {
     throw new DOMException("Full", "QuotaExceededError");
   };
@@ -249,7 +249,7 @@ test("quota failure retains the latest source preference without deleting user d
   assert.doesNotThrow(() => prefs.writeMusicPreference(key, "spotify"));
   assert.equal(prefs.readMusicPreference(key), "spotify");
   assert.equal(browser.values.get(key), "youtube");
-  assert.equal(browser.values.get("harbor.history"), "keep");
+  assert.equal(browser.values.get("havoc.history"), "keep");
   assert.deepEqual(browser.removed, []);
 
   browser.setItem = (name, value) => {
@@ -269,7 +269,7 @@ test("a denied localStorage getter still supports preferences for this session",
     },
   });
   try {
-    const key = "harbor.music.denied-test";
+    const key = "havoc.music.denied-test";
     assert.equal(readMusicPreference(key), null);
     assert.doesNotThrow(() => writeMusicPreference(key, "spotify"));
     assert.equal(readMusicPreference(key), "spotify");
@@ -320,8 +320,8 @@ test("a player closed from the dock stays closed after a restart", async () => {
 
   await first.store.closeMusicPlayer();
   assert.equal(first.store.getMusicState().current, null);
-  assert.equal(first.prefs.readMusicPreference("harbor.music.player.closed.v1"), "1");
-  assert.equal(browser.values.get("harbor.music.session.v1"), "null");
+  assert.equal(first.prefs.readMusicPreference("havoc.music.player.closed.v1"), "1");
+  assert.equal(browser.values.get("havoc.music.session.v1"), "null");
 
   // A new module instance is what a reload gives us: same storage, fresh state.
   const restarted = player(browser);
@@ -332,11 +332,11 @@ test("a player closed from the dock stays closed after a restart", async () => {
 
   // Playing again explicitly reopens the dock and clears the closed flag.
   await restarted.store.playMusic(track);
-  assert.equal(restarted.prefs.readMusicPreference("harbor.music.player.closed.v1"), "0");
+  assert.equal(restarted.prefs.readMusicPreference("havoc.music.player.closed.v1"), "0");
 });
 
 test("quota failure still publishes volume and sends it to the native music engine", () => {
-  const browser = storage({ "harbor.music.volume.v1": "0.4" });
+  const browser = storage({ "havoc.music.volume.v1": "0.4" });
   browser.setItem = () => {
     throw new DOMException("Full", "QuotaExceededError");
   };
@@ -349,7 +349,7 @@ test("quota failure still publishes volume and sends it to the native music engi
   assert.doesNotThrow(() => store.setMusicVolume(0.65));
   assert.equal(store.getMusicState().volume, 0.65);
   assert.equal(updates, 1);
-  assert.equal(prefs.readMusicPreference("harbor.music.volume.v1"), "0.65");
+  assert.equal(prefs.readMusicPreference("havoc.music.volume.v1"), "0.65");
   assert.deepEqual(calls, [
     { command: "music_engine_set_volume", args: { volume: 0.65 } },
     { command: "music_deck_volume", args: { deck: 1, volume: 0.65 } },
@@ -357,7 +357,7 @@ test("quota failure still publishes volume and sends it to the native music engi
 });
 
 test("failed legacy cleanup cannot suppress a successful SQLite bootstrap", async () => {
-  const browser = storage({ "harbor.music.liked.v1": JSON.stringify([track.id]) });
+  const browser = storage({ "havoc.music.liked.v1": JSON.stringify([track.id]) });
   browser.removeItem = (key) => {
     browser.removed.push(key);
     throw new DOMException("Blocked", "SecurityError");
@@ -365,7 +365,7 @@ test("failed legacy cleanup cannot suppress a successful SQLite bootstrap", asyn
   const { store, calls } = player(browser);
   await store.initializeMusic();
   assert.deepEqual(calls[0].args.migration, { likedIds: [track.id], recents: null, queue: null });
-  assert.deepEqual(browser.removed, ["harbor.music.liked.v1"]);
+  assert.deepEqual(browser.removed, ["havoc.music.liked.v1"]);
   assert.equal(store.getMusicState().phase, "paused");
   assert.equal(store.getMusicState().error, null);
   assert.deepEqual(store.getMusicState().queue, [track]);
@@ -409,8 +409,8 @@ test("shuffle and repeat notify controls and guide queue advancement when storag
   assert.doesNotThrow(() => transport.cycleMusicRepeat());
   assert.equal(updates, 2);
   assert.deepEqual(transport.useMusicTransport(), { shuffle: true, repeat: "all" });
-  assert.equal(prefs.readMusicPreference("harbor.music.shuffle.v1"), "1");
-  assert.equal(prefs.readMusicPreference("harbor.music.repeat.v1"), "all");
+  assert.equal(prefs.readMusicPreference("havoc.music.shuffle.v1"), "1");
+  assert.equal(prefs.readMusicPreference("havoc.music.repeat.v1"), "all");
   const next = { ...track, id: "next" };
   assert.equal(transport.musicAdvance([track, next], 0, true), next);
   transport.cycleMusicRepeat();

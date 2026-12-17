@@ -1,7 +1,7 @@
 # Installer feature selection
 
 Plan for letting the user choose optional features during installation of the
-managed installer (`harbor-shipyard.exe`), and for the installed app to honor that
+managed installer (`havoc-cine-installer.exe`), and for the installed app to honor that
 choice.
 
 Feasibility is covered by two facts established from the current tree:
@@ -11,7 +11,7 @@ Feasibility is covered by two facts established from the current tree:
   games engine (`resources/pokemon-engine/`, currently not staged at all).
   The app already degrades gracefully when either is absent.
 - **UI features** (Music, eBook, Manga) are React views compiled into
-  `harbor.exe`. The installer cannot remove them from disk; a toggle can only
+  `havoc.exe`. The installer cannot remove them from disk; a toggle can only
   hide their tabs. Their views are lazy chunks and cost nothing unless opened.
 
 All five rows default to on, so a build with no selection behaves exactly like
@@ -26,16 +26,16 @@ the install marker and the app's runtime gating.
 | --------- | ------------------------------------------------------------------ | ------------------------------- |
 | `plugins` | Extension support (Capstan JVM runtime + jars) and the Plugins tab | `capstan/`                      |
 | `games`   | Games tab and the local Pokémon engine                             | `resources/pokemon-engine/`     |
-| `music`   | Music tab, dock and related entry points                           | none (UI in `harbor.exe`)       |
+| `music`   | Music tab, dock and related entry points                           | none (UI in `havoc.exe`)       |
 | `ebook`   | eBook tab                                                          | none                            |
 | `manga`   | Manga tab                                                          | none                            |
 
-Everything not listed is core and always installed: `harbor.exe`,
+Everything not listed is core and always installed: `havoc.exe`,
 `uninstall.exe`, mpv/libmpv, ffmpeg/ffprobe, yt-dlp, fonts, notices.
 
 ## Marker contract
 
-The installer already writes `harbor-install.json` next to `harbor.exe`
+The installer already writes `havoc-install.json` next to `havoc.exe`
 (`write_install_marker` in `installer/src-tauri/src/install.rs`), and the app
 already reads it (`src-tauri/src/installer_handoff.rs`). Add one key:
 
@@ -44,7 +44,7 @@ already reads it (`src-tauri/src/installer_handoff.rs`). Add one key:
   "payloadVersion": 9132,
   "version": "0.9.132",
   "installedAt": 1780000000,
-  "installer": "harbor-shipyard",
+  "installer": "havoc-cine-installer",
   "disabledFeatures": ["plugins", "music"]
 }
 ```
@@ -52,7 +52,7 @@ already reads it (`src-tauri/src/installer_handoff.rs`). Add one key:
 Rules:
 
 - **Absent key = nothing disabled.** Legacy NSIS installs, bootstrap markers
-  (`harbor-bootstrap`) and any marker written by an older setup keep every
+  (`havoc-bootstrap`) and any marker written by an older setup keep every
   feature on. This is the whole backward-compatibility story.
 - **Exclusion semantics, not inclusion.** The list records what the user took
   away. A feature added in a future release is therefore on by default for
@@ -72,7 +72,7 @@ Rules:
   (recursive copy, mirroring how fonts are copied). This is the path
   `pokemon_bank::engine_path` already resolves via `resource_dir()`.
 - Gate it like Capstan: fail the build when the directory is missing or empty
-  unless `HARBOR_POKEMON_OPTIONAL=1` is set. CI builds the engine before the
+  unless `HAVOC_POKEMON_OPTIONAL=1` is set. CI builds the engine before the
   payload step (`tauri-build.yml`), so the failure only hits checkout builds.
 - Optional: extend `scripts/verify-managed-payload.mjs` to assert the engine
   is present when staging succeeded.
@@ -151,7 +151,7 @@ silently re-add removed components.
 ### 1. Rust
 
 - New module `src-tauri/src/install_features.rs`:
-  `install_features() -> InstallFeatures` reads `<exe dir>/harbor-install.json`
+  `install_features() -> InstallFeatures` reads `<exe dir>/havoc-install.json`
   (same lookup as `installer_handoff.rs`), maps `disabledFeatures` to five
   booleans, all true when the marker or key is absent, and always true on
   macOS/Linux. Register it in `lib.rs`.
@@ -172,7 +172,7 @@ silently re-add removed components.
     must pass.
 - `src/App.tsx`: gate the lazy layers (`musicTop`, `mangaAlive`, `ebookAlive`)
   and add a central guard so navigation to a disabled view — deep links
-  (`harbor://`, `stremio://`), context menus, search commits — is dropped
+  (`havoc://`, `stremio://`), context menus, search commits — is dropped
   instead of mounting a hidden view.
 - Entry-point affordances that point at disabled tabs should disappear rather
   than dead-click: the music dock (`src/components/music/music-dock.tsx`),
@@ -200,12 +200,12 @@ silently re-add removed components.
   stays the same size; only disk usage changes. Per-feature payloads are out
   of scope.
 - **Changing your mind**: Settings → Updates & backup → **Modify installation**
-  opens Harbor Setup with the toggles seeded from the marker; enabling or
+  opens Havoc Cine Setup with the toggles seeded from the marker; enabling or
   disabling then applies through Repair. The row reuses a setup left in the
   temp folder by a previous update when its `.sig` still verifies, and asks
-  before downloading the full installer when none is usable. Harbor closes
+  before downloading the full installer when none is usable. Havoc Cine closes
   first with the same graceful flush an update uses. Re-running
-  `harbor-shipyard.exe` by hand always works too.
+  `havoc-cine-installer.exe` by hand always works too.
 - **Deep links to disabled tabs** resolve to the current view; no error UI.
 - **Repair on a damaged install with disabled features** only verifies what
   should exist; it must not flag disabled components as missing.
@@ -230,7 +230,7 @@ point sweep and manual update/repair verification.
   paths and `resources/pokemon-engine` vs unrelated `resources` files),
   marker round-trip, all-off and partial selections, unknown keys ignored.
 - `node installer/serve.mjs` preview for the welcome toggles (non-native mode
-  has no install to run; verify state wiring through `HarborInstaller.state`).
+  has no install to run; verify state wiring through `HavocInstaller.state`).
 - Manual matrix on Windows:
   - fresh install with each single feature off and with all off — inspect the
     install tree, confirm launch, confirm disabled tabs absent;
@@ -254,7 +254,7 @@ point sweep and manual update/repair verification.
    search results, entry points). A lighter v1 could hide only the nav item
    and accept reachable deep links; not recommended.
 3. **Change-later flow** — v1 re-runs setup. A follow-up can add a Settings
-   action that launches `harbor-shipyard.exe --modify` with the current selection
+   action that launches `havoc-cine-installer.exe --modify` with the current selection
    surfaced in the UI.
 4. **NSIS channel** — accepted as unaffected in v1. Adding real components to
    NSIS would require custom sections and is a separate project.

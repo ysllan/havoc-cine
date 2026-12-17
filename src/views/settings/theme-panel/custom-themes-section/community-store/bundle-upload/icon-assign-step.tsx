@@ -233,7 +233,7 @@ export function IconAssignStep({
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2.5">
-        <span className="harbor-settings-label">{t("What are you sharing?")}</span>
+        <span className="havoc-settings-label">{t("What are you sharing?")}</span>
         <div
           onKeyDown={stripArrowKeys(kindRefs, (i) => onKind(i === 0 ? "badge" : "award"))}
           className="inline-flex w-fit rounded-full bg-elevated p-1"
@@ -263,7 +263,7 @@ export function IconAssignStep({
                 "Reskin the quality chips (4K, HDR, Dolby Vision, Atmos and more) that ride each stream in the play picker. Click any slot to drop in your own PNG or animated GIF, or import a whole set at once. You do not have to fill every slot.",
               )
             : t(
-                "Reskin the award trophies shown across Harbor. Click any award to add a PNG or animated GIF, add your own custom award types, or import a whole set at once.",
+                "Reskin the award trophies shown across Havoc Cine. Click any award to add a PNG or animated GIF, add your own custom award types, or import a whole set at once.",
               )}
         </p>
       </div>
@@ -369,7 +369,7 @@ export function IconAssignStep({
       <div className="flex flex-col gap-6">
         {allGroups.map((g) => (
           <div key={g.title} className="flex flex-col gap-2.5">
-            <span className="harbor-settings-label">{t(g.title)}</span>
+            <span className="havoc-settings-label">{t(g.title)}</span>
             <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-5">
               {g.items.map((it) => (
                 <Slot

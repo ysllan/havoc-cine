@@ -85,7 +85,7 @@ export function TvStatusHeader() {
       : status.phase === "signed-out"
         ? {
             tone: "warn",
-            line: "Sign in to Harbor to sync these settings through your account.",
+            line: "Sign in to Havoc Cine to sync these settings through your account.",
             fix: "account",
           }
         : status.phase === "no-refresh"
@@ -113,7 +113,7 @@ export function TvStatusHeader() {
                   ? { tone: "on", line: `Sent to your account ${ago(status.lastPushAt, now)}.` }
                   : {
                       tone: "off",
-                      line: "Changes sync automatically through your Harbor account.",
+                      line: "Changes sync automatically through your Havoc Cine account.",
                     };
 
   return (
@@ -140,9 +140,9 @@ export function TvStatusHeader() {
         {read.fix && (
           <SButton
             variant="primary"
-            onClick={() => setActive("account", settingsAnchor("Harbor account"))}
+            onClick={() => setActive("account", settingsAnchor("Havoc Cine account"))}
           >
-            {t("Open Harbor account")}
+            {t("Open Havoc Cine account")}
           </SButton>
         )}
       </SettingRow>

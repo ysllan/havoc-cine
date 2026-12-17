@@ -114,7 +114,7 @@ test("saved plans are bounded and isolated by profile and set; stale IDs remain 
   assert.notEqual(tftPlanKey("a", "TFTSet18"), tftPlanKey("a", "TFTSet17"));
   assert.equal(
     tftPlanKey("profile:other", "TFTSet18"),
-    "harbor.games.tft.teams:profile%3Aother:TFTSet18",
+    "havoc.games.tft.teams:profile%3Aother:TFTSet18",
   );
   assert.deepEqual(parseTftPlans({ draft: Array(11).fill("unit") }).draft, []);
 });

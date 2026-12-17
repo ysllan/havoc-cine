@@ -223,8 +223,8 @@ fn split_zip_empty_volumes_and_corrupt_payload_never_publish() {
 #[ignore]
 fn official_numbered_zip_encoder_interoperability() {
     let _serial = SERIAL.lock().unwrap();
-    let tool = std::env::var_os("HARBOR_TEST_7ZIP")
-        .expect("Set HARBOR_TEST_7ZIP to the official full 7-Zip console executable");
+    let tool = std::env::var_os("HAVOC_TEST_7ZIP")
+        .expect("Set HAVOC_TEST_7ZIP to the official full 7-Zip console executable");
     for (name, options, password) in [
         ("stored", vec!["-mm=Copy"], None),
         ("deflate", vec!["-mm=Deflate"], None),

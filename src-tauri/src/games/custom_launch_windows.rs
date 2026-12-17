@@ -220,10 +220,10 @@ mod tests {
     }
     #[test]
     fn shell_process_preserves_arguments_directory_exit_and_handle_lifetime() {
-        let Ok(executable) = std::env::var("HARBOR_LAUNCH_TEST_EXE") else {
+        let Ok(executable) = std::env::var("HAVOC_LAUNCH_TEST_EXE") else {
             return;
         };
-        let root = std::env::var("HARBOR_GAME_TEST_ROOT").expect("test output root");
+        let root = std::env::var("HAVOC_GAME_TEST_ROOT").expect("test output root");
         let output =
             std::path::Path::new(&root).join(format!("launch-{}.json", uuid::Uuid::new_v4()));
         let args = vec![

@@ -141,7 +141,7 @@ export function PosterCardSection() {
                   onChange={(e) =>
                     update({ posterScale: POSTER_SIZES[Number(e.target.value)].scale })
                   }
-                  className="harbor-slider h-11 min-w-0 flex-1"
+                  className="havoc-slider h-11 min-w-0 flex-1"
                   style={fillStyle(sizeIndex(settings.posterScale), 0, POSTER_SIZES.length - 1)}
                 />
                 <span className="w-[92px] shrink-0 text-end text-[15.5px] font-semibold text-ink">
@@ -164,7 +164,7 @@ export function PosterCardSection() {
                   aria-label={t("Corner radius")}
                   value={settings.posterRadius}
                   onChange={(e) => update({ posterRadius: Number(e.target.value) })}
-                  className="harbor-slider h-11 min-w-0 flex-1"
+                  className="havoc-slider h-11 min-w-0 flex-1"
                   style={fillStyle(settings.posterRadius, 0, 40, 2)}
                 />
                 <span className="w-[124px] shrink-0 text-end text-[15.5px] font-semibold tabular-nums text-ink">
@@ -237,7 +237,7 @@ export function PosterCardSection() {
           onChange={(posterDockMagnification) => update({ posterDockMagnification })}
         />
         {settings.posterDockMagnification && (
-          <div className="harbor-cascade flex flex-col gap-1.5">
+          <div className="havoc-cascade flex flex-col gap-1.5">
             <SettingRow
               wide
               label={t("Animation speed")}
@@ -254,7 +254,7 @@ export function PosterCardSection() {
                   onChange={(event) =>
                     update({ posterDockTransitionMs: Number(event.target.value) })
                   }
-                  className="harbor-slider h-11 min-w-0 flex-1"
+                  className="havoc-slider h-11 min-w-0 flex-1"
                   style={fillStyle(settings.posterDockTransitionMs, 250, 1500, 50)}
                 />
                 <span className="w-[80px] shrink-0 text-end text-[15.5px] font-semibold tabular-nums text-ink">
@@ -318,7 +318,7 @@ function PosterDockPreview({ transitionMs }: { transitionMs: number }) {
 
   return (
     <div className="flex flex-col gap-3 rounded-[10px] bg-elevated px-5 py-5">
-      <span className="harbor-settings-label">{t("Hover the row")}</span>
+      <span className="havoc-settings-label">{t("Hover the row")}</span>
       <div className="overflow-visible px-2 pb-3 pt-1">
         <div
           ref={trackRef}

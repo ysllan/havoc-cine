@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { recordMangaChapterRead, removeMangaChapterRead } from "../src/lib/manga-progress.ts";
 
-const READ_KEY = "harbor.mangaread.chapters.v1.reader";
-const CACHE_KEY = "harbor.manga.cache.v2.detail";
+const READ_KEY = "havoc.mangaread.chapters.v1.reader";
+const CACHE_KEY = "havoc.manga.cache.v2.detail";
 
 function withQuotaStorage(seed: Map<string, string>, limit: number, run: () => void): void {
   const previous = Object.getOwnPropertyDescriptor(globalThis, "localStorage");

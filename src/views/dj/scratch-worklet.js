@@ -49,7 +49,7 @@ function ceiling(value) {
   return value < 0 ? -shaped : shaped;
 }
 
-class HarborScratchProcessor extends AudioWorkletProcessor {
+class HavocScratchProcessor extends AudioWorkletProcessor {
   constructor() {
     super();
     this.kernel = KERNEL;
@@ -260,4 +260,4 @@ class HarborScratchProcessor extends AudioWorkletProcessor {
   }
 }
 
-registerProcessor("harbor-scratch", HarborScratchProcessor);
+registerProcessor("havoc-scratch", HavocScratchProcessor);

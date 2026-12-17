@@ -95,7 +95,7 @@ const SHARE_ICON: Record<DmShare["type"], string> = {
   list: "≡",
 };
 
-/** Renders a validated Harbor reference. It is a link, never remote HTML. */
+/** Renders a validated Havoc Cine reference. It is a link, never remote HTML. */
 function ShareCard({ share }: { share: DmShare }) {
   if (share.type === "title") return <SharedTitleCard title={share} />;
   const label =

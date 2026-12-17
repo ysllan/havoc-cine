@@ -22,7 +22,7 @@ const gameHub: Record<string, string> = {
   "games.hub.communityMade": "من صنع المجتمع",
   "games.hub.title": "تعديلات ROM",
   "games.hub.note":
-    "مغامرات جديدة وكلاسيكيات بحلة مختلفة. اعثر على تعديل واحفظه والعب نسختك المعدّلة في Harbor.",
+    "مغامرات جديدة وكلاسيكيات بحلة مختلفة. اعثر على تعديل واحفظه والعب نسختك المعدّلة في Havoc Cine.",
   "games.hub.hacksFor": "تعديلات {name}",
   "games.hub.baseNote": "اكتشف ما صنعه المجتمع انطلاقًا من هذه اللعبة.",
   "games.hub.how": "كيفية لعب تعديل ROM",

@@ -113,13 +113,13 @@ export function useHdrStage(params: {
       show: hdrOverlayShow,
       close: async (id) => {
         await hdrOverlayClose(id);
-        window.dispatchEvent(new Event("harbor:mpv-force-geom"));
+        window.dispatchEvent(new Event("havoc:mpv-force-geom"));
       },
       ready: onHdrStageReady,
       dead: onHdrStageDead,
       confirmed: (active) => {
         setConfirmed(active);
-        window.dispatchEvent(new Event("harbor:mpv-force-geom"));
+        window.dispatchEvent(new Event("havoc:mpv-force-geom"));
       },
       fallback: () => {
         onFallbackRef.current?.();

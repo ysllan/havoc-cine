@@ -203,8 +203,8 @@ svg {
   width: 52px;
   height: 52px;
   background: var(--ink);
-  -webkit-mask-image: url("../assets/harbor-mark.svg");
-  mask-image: url("../assets/harbor-mark.svg");
+  -webkit-mask-image: url("../assets/havoc-mark.svg");
+  mask-image: url("../assets/havoc-mark.svg");
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   -webkit-mask-position: center;

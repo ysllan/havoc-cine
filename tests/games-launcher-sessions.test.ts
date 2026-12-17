@@ -87,7 +87,7 @@ test("native totals feed recent and duration filters without borrowing a shared-
     launchersKnown: true,
     launchers: withLauncherActivity(scan, snapshot, "one"),
   });
-  assert.deepEqual(libraryPlaytime(games[0]), { seconds: 123, source: "harbor" });
+  assert.deepEqual(libraryPlaytime(games[0]), { seconds: 123, source: "havoc" });
   assert.equal(libraryPlaytime(games[1]), undefined);
   assert.equal(games[0].lastPlayed, 300);
   assert.equal(games[1].lastPlayed, 0);

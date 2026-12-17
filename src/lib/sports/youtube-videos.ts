@@ -616,7 +616,7 @@ export function parseSportsYoutubeChannelPage(
 }
 
 type FeedCacheEntry = { at: number; videos: FeedVideo[] };
-const FEED_CACHE_KEY = "harbor:sports:youtube-feeds:v1";
+const FEED_CACHE_KEY = "havoc:sports:youtube-feeds:v1";
 const feedCache = new Map<string, FeedCacheEntry>();
 const failedUntil = new Map<string, number>();
 let cacheHydration: Promise<void> | undefined;

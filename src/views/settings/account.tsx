@@ -11,7 +11,7 @@ import { StartupDefaults } from "./account/startup-defaults";
 import { SettingsScopeCard } from "./account/settings-scope-card";
 import { StremioCard } from "./account/stremio-card";
 import { SyncedAddonsCard } from "./account/synced-addons-card";
-import { HarborAccountPanel } from "@/views/account/harbor-account-panel";
+import { HavocAccountPanel } from "@/views/account/havoc-account-panel";
 
 import { NuvioCard } from "./account/nuvio-card";
 import { NuvioSyncedAddonsCard } from "./account/nuvio-synced-addons-card";
@@ -28,7 +28,7 @@ import { ShieldAlert } from "lucide-react";
 import { getSecondaryPrivileges } from "@/lib/profiles/privileges";
 import { isStremioActivePrimary, activeProfileIsPrimary } from "@/lib/active-profile-id";
 
-type Tab = "provider" | "you" | "profiles" | "harbor" | "stremio" | "nuvio";
+type Tab = "provider" | "you" | "profiles" | "havoc" | "stremio" | "nuvio";
 
 export function AccountStub() {
   const t = useT();
@@ -50,23 +50,23 @@ export function AccountStub() {
       setTab("provider");
       setForceTick((t) => t + 1);
     };
-    window.addEventListener("harbor:account-provider-changed", onProviderChanged);
-    window.addEventListener("harbor:nuvio-state-changed", onSync);
-    window.addEventListener("harbor:nuvio-profile-changed", onSync);
-    window.addEventListener("harbor:nuvio-profiles-updated", onSync);
-    window.addEventListener("harbor:active-profile-changed", onProfileSync);
-    window.addEventListener("harbor:profiles-updated", onProfileSync);
-    window.addEventListener("harbor:secondary-privileges-changed", onProfileSync);
-    window.addEventListener("harbor:settings-changed", onProfileSync);
+    window.addEventListener("havoc:account-provider-changed", onProviderChanged);
+    window.addEventListener("havoc:nuvio-state-changed", onSync);
+    window.addEventListener("havoc:nuvio-profile-changed", onSync);
+    window.addEventListener("havoc:nuvio-profiles-updated", onSync);
+    window.addEventListener("havoc:active-profile-changed", onProfileSync);
+    window.addEventListener("havoc:profiles-updated", onProfileSync);
+    window.addEventListener("havoc:secondary-privileges-changed", onProfileSync);
+    window.addEventListener("havoc:settings-changed", onProfileSync);
     return () => {
-      window.removeEventListener("harbor:account-provider-changed", onProviderChanged);
-      window.removeEventListener("harbor:secondary-privileges-changed", onProfileSync);
-      window.removeEventListener("harbor:settings-changed", onProfileSync);
-      window.removeEventListener("harbor:nuvio-state-changed", onSync);
-      window.removeEventListener("harbor:nuvio-profile-changed", onSync);
-      window.removeEventListener("harbor:nuvio-profiles-updated", onSync);
-      window.removeEventListener("harbor:active-profile-changed", onProfileSync);
-      window.removeEventListener("harbor:profiles-updated", onProfileSync);
+      window.removeEventListener("havoc:account-provider-changed", onProviderChanged);
+      window.removeEventListener("havoc:secondary-privileges-changed", onProfileSync);
+      window.removeEventListener("havoc:settings-changed", onProfileSync);
+      window.removeEventListener("havoc:nuvio-state-changed", onSync);
+      window.removeEventListener("havoc:nuvio-profile-changed", onSync);
+      window.removeEventListener("havoc:nuvio-profiles-updated", onSync);
+      window.removeEventListener("havoc:active-profile-changed", onProfileSync);
+      window.removeEventListener("havoc:profiles-updated", onProfileSync);
     };
   }, []);
 
@@ -78,7 +78,7 @@ export function AccountStub() {
   const tabs = [
     { id: "you" as const, label: t("Your profile") },
     { id: "profiles" as const, label: t("Profiles") },
-    { id: "harbor" as const, label: t("Harbor account") },
+    { id: "havoc" as const, label: t("Havoc Cine account") },
     { id: "provider" as const, label: t("Account provider") },
     ...(isNuvio
       ? [{ id: "nuvio" as const, label: t("Nuvio") }]
@@ -96,7 +96,7 @@ export function AccountStub() {
     if (liveIsPrimary) return;
     const currentPrivs = getSecondaryPrivileges(settings, isNuvio);
     if (tab === "provider" && !currentPrivs.canViewAccountProvider) setTab("you");
-    if (tab === "harbor" && !currentPrivs.canViewHarborAccount) setTab("you");
+    if (tab === "havoc" && !currentPrivs.canViewHavocAccount) setTab("you");
     if ((tab === "stremio" || tab === "nuvio") && !currentPrivs.canViewProviderAccount)
       setTab("you");
   }, [tab, isPrimary, isNuvio, forceTick]);
@@ -134,15 +134,15 @@ export function AccountStub() {
       return;
     }
 
-    if (next === "harbor") {
-      if (currentPrivs?.canViewHarborAccount) {
+    if (next === "havoc") {
+      if (currentPrivs?.canViewHavocAccount) {
         setTab(next);
         return;
       }
       setRestrictedModal({
         title: t("Accessible for primary profile"),
         description: t(
-          "Harbor master cloud account management is restricted to the primary profile.",
+          "Havoc Cine master cloud account management is restricted to the primary profile.",
         ),
       });
       return;
@@ -173,11 +173,11 @@ export function AccountStub() {
 
   return (
     <>
-      <div key={tab} className="harbor-cascade flex flex-col gap-10">
+      <div key={tab} className="havoc-cascade flex flex-col gap-10">
         {tab === "provider" && <AccountProviderPanel />}
         {tab === "you" && <IdentityTab />}
         {tab === "profiles" && <ProfilesTab />}
-        {tab === "harbor" && <HarborAccountPanel />}
+        {tab === "havoc" && <HavocAccountPanel />}
         {tab === "stremio" && <StremioTab />}
         {tab === "nuvio" && <NuvioTab />}
       </div>
@@ -233,7 +233,7 @@ function NuvioTab() {
       </Section>
       <Section
         title={t("Synced addons")}
-        subtitle={t("Harbor pulls addons configured in your Nuvio profile.")}
+        subtitle={t("Havoc Cine pulls addons configured in your Nuvio profile.")}
       >
         <NuvioSyncedAddonsCard />
       </Section>
@@ -260,10 +260,10 @@ function ProfilesTab() {
     <Section
       title={t("Profiles")}
       subtitle={t(
-        "Create profiles for the people who use Harbor. Each can have its own appearance, settings, and PIN.",
+        "Create profiles for the people who use Havoc Cine. Each can have its own appearance, settings, and PIN.",
       )}
     >
-      <SettingGroup label={t("Everyone on this Harbor")}>
+      <SettingGroup label={t("Everyone on this Havoc Cine")}>
         <p className={`max-w-[70ch] ${ROW_DESC}`}>
           {isPrimary
             ? t(
@@ -289,7 +289,7 @@ function StremioTab() {
       <Section
         title={t("Stremio install links")}
         subtitle={t(
-          "Harbor catches stremio:// install links so the configure-and-install flow stays inside the app. Every install also syncs to your Stremio account, so the official app remains the canonical home for your library.",
+          "Havoc Cine catches stremio:// install links so the configure-and-install flow stays inside the app. Every install also syncs to your Stremio account, so the official app remains the canonical home for your library.",
         )}
       >
         <StremioDeeplinkRow />
@@ -304,7 +304,7 @@ function StremioTab() {
       <Section
         title={t("Synced addons")}
         subtitle={t(
-          "Harbor pulls your addon collection from Stremio. Manage individual addons in Streaming sources.",
+          "Havoc Cine pulls your addon collection from Stremio. Manage individual addons in Streaming sources.",
         )}
       >
         <SyncedAddonsCard />
@@ -320,9 +320,9 @@ function StremioDeeplinkRow() {
   return (
     <SettingGroup>
       <ToggleRow
-        label={t("Catch stremio:// install links inside Harbor")}
+        label={t("Catch stremio:// install links inside Havoc Cine")}
         sub={t(
-          "Harbor's in-app installer animates the manifest install and keeps you in context. Anything Harbor installs is also synced to your Stremio account, so the official app stays the canonical library. Turn this off and Stremio becomes the only handler for stremio:// links; Harbor still installs anything you trigger from inside the app (Configure & install, paste, drag-and-drop).",
+          "Havoc Cine's in-app installer animates the manifest install and keeps you in context. Anything Havoc Cine installs is also synced to your Stremio account, so the official app stays the canonical library. Turn this off and Stremio becomes the only handler for stremio:// links; Havoc Cine still installs anything you trigger from inside the app (Configure & install, paste, drag-and-drop).",
         )}
         leading={<Link2 size={18} strokeWidth={2} />}
         value={on}
@@ -333,10 +333,10 @@ function StremioDeeplinkRow() {
         <p className={`max-w-[66ch] ${ROW_DESC}`}>
           {on
             ? t(
-                "Heads up: if Stremio is also installed, Windows may ask which app to use the first time a stremio:// link fires. Pick Harbor to make it stick.",
+                "Heads up: if Stremio is also installed, Windows may ask which app to use the first time a stremio:// link fires. Pick Havoc Cine to make it stick.",
               )
             : t(
-                "stremio:// links now open in the Stremio app. Harbor will only install when you trigger it from inside Harbor.",
+                "stremio:// links now open in the Stremio app. Havoc Cine will only install when you trigger it from inside Havoc Cine.",
               )}
         </p>
       </div>

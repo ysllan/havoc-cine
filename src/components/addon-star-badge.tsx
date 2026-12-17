@@ -35,7 +35,7 @@ export function AddonStarBadge({
             size={dims.icon}
             strokeWidth={2.6}
             fill="currentColor"
-            className="harbor-rating-star"
+            className="havoc-rating-star"
           />
           {community.stars.toLocaleString()}
         </span>

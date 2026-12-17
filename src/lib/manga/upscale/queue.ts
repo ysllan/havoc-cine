@@ -3,7 +3,7 @@ import { getDownloadUpscalePolicy } from "./download-policy";
 import { gpuJobs } from "./gpu-scheduler";
 import { setItemWithRecovery } from "@/lib/storage-recovery";
 
-export const UPSCALE_QUEUE_KEY = "harbor.manga.upscale.queue.v1";
+export const UPSCALE_QUEUE_KEY = "havoc.manga.upscale.queue.v1";
 function restore(): UpscaleQueueState | undefined {
   try {
     const raw = JSON.parse(localStorage.getItem(UPSCALE_QUEUE_KEY) || "null");

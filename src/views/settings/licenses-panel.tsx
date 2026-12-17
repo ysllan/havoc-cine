@@ -6,7 +6,7 @@ import { APP_VERSION } from "@/lib/build-info";
 import { Section } from "./shared";
 import { ROW_DESC } from "./kit";
 import { AssetDownloadFeedback, useAssetDownload, type AssetDownload } from "./asset-download";
-import harborWordmark from "@/assets/harbor-wordmark.svg";
+import havocWordmark from "@/assets/havoc-wordmark.svg";
 import crowdinLogo from "@/assets/crowdin-mark.png";
 import cloudsmithLogo from "@/assets/cloudsmith.png";
 import stremioAddonsLogo from "@/assets/stremio-addons-net.png";
@@ -263,21 +263,21 @@ function LicenseRow({
 const PARTNERS: Credit[] = [
   {
     name: "Crowdin",
-    blurb: "Provides the localisation platform Harbor is translated on, free of charge.",
+    blurb: "Provides the localisation platform Havoc Cine is translated on, free of charge.",
     url: "https://crowdin.com",
     logo: crowdinLogo,
     fill: true,
   },
   {
     name: "Cloudsmith",
-    blurb: "Hosts Harbor's apt and rpm package repositories, free of charge.",
+    blurb: "Hosts Havoc Cine's apt and rpm package repositories, free of charge.",
     url: "https://cloudsmith.com",
     logo: cloudsmithLogo,
     fill: true,
   },
   {
     name: "stremio-addons.net",
-    blurb: "Provides the community addon directory used by Harbor's Addons page.",
+    blurb: "Provides the community addon directory used by Havoc Cine's Addons page.",
     url: "https://stremio-addons.net",
     logo: stremioAddonsLogo,
     fill: true,
@@ -586,7 +586,7 @@ const ADDONS: Credit[] = [
   {
     name: "Stremio",
     blurb:
-      "The open addon protocol Harbor implements. Harbor is an independent client for that protocol.",
+      "The open addon protocol Havoc Cine implements. Havoc Cine is an independent client for that protocol.",
     url: "https://www.stremio.com",
     logo: stremioLogo,
   },
@@ -625,13 +625,13 @@ const MANGA: Credit[] = [
   },
   {
     name: "Suwayomi",
-    blurb: "The manga source server Harbor connects to.",
+    blurb: "The manga source server Havoc Cine connects to.",
     url: "https://github.com/Suwayomi",
     logo: suwayomiLogo,
   },
   {
     name: "Mangayomi",
-    blurb: "Source extensions Harbor can read.",
+    blurb: "Source extensions Havoc Cine can read.",
     url: "https://github.com/kodjodevf/mangayomi",
     logo: mangayomiLogo,
   },
@@ -685,7 +685,7 @@ const NOTIFY: Credit[] = [
   },
   {
     name: "Cloudflare",
-    blurb: "Edge delivery for the services Harbor connects to.",
+    blurb: "Edge delivery for the services Havoc Cine connects to.",
     url: "https://www.cloudflare.com",
     logo: cloudflareLogo,
   },
@@ -730,15 +730,15 @@ const LICENSES: LicenseDoc[] = [
     file: "miku-visualizer",
   },
   {
-    id: "harbor",
-    title: "Harbor, MIT License",
-    used: "The licence Harbor itself is released under.",
-    file: "Harbor",
+    id: "havoc",
+    title: "Havoc Cine, MIT License",
+    used: "The licence Havoc Cine itself is released under.",
+    file: "Havoc Cine",
   },
   {
     id: "mit",
     title: "MIT License",
-    used: "Used by the majority of Harbor's bundled components, including React and Tauri.",
+    used: "Used by the majority of Havoc Cine's bundled components, including React and Tauri.",
     file: "MIT",
   },
   {
@@ -816,17 +816,17 @@ export function LicensesPanel() {
     <>
       <div className="hset-attr-hero">
         <span className="hset-attr-wordmark">
-          <img src={harborWordmark} alt="Harbor" draggable={false} />
+          <img src={havocWordmark} alt="Havoc Cine" draggable={false} />
           <span className="hset-attr-version">{APP_VERSION}</span>
         </span>
         <p className="hset-attr-license">
-          {t("Harbor is free and open source software, released under the MIT License.")}
+          {t("Havoc Cine is free and open source software, released under the MIT License.")}
         </p>
       </div>
 
       <Section
         title={t("Acknowledgements")}
-        subtitle={t("These organisations provide their services to Harbor at no cost.")}
+        subtitle={t("These organisations provide their services to Havoc Cine at no cost.")}
       >
         <div className="hset-brandgrid">
           {PARTNERS.map((c) => (
@@ -837,12 +837,12 @@ export function LicensesPanel() {
 
       <Group
         title="Metadata and artwork"
-        subtitle="Sources of the information and imagery shown in Harbor."
+        subtitle="Sources of the information and imagery shown in Havoc Cine."
         items={METADATA}
       />
       <Group
         title="Trackers and lists"
-        subtitle="Services that can record viewing activity. Harbor is not affiliated with any of them."
+        subtitle="Services that can record viewing activity. Havoc Cine is not affiliated with any of them."
         items={TRACKERS}
       />
       <Group
@@ -857,15 +857,15 @@ export function LicensesPanel() {
       />
       <Group
         title="Debrid"
-        subtitle="Services Harbor can resolve streams through."
+        subtitle="Services Havoc Cine can resolve streams through."
         items={DEBRID}
       />
       <Group
         title="Media servers"
-        subtitle="Personal media servers Harbor can play from."
+        subtitle="Personal media servers Havoc Cine can play from."
         items={SERVERS}
       />
-      <Group title="Casting" subtitle="Protocols and devices Harbor can cast to." items={CASTING} />
+      <Group title="Casting" subtitle="Protocols and devices Havoc Cine can cast to." items={CASTING} />
       <Group
         title="Addons and usenet"
         subtitle="Sources of the streams themselves."
@@ -885,7 +885,7 @@ export function LicensesPanel() {
 
       <Section
         title={t("Built on")}
-        subtitle={t("The principal open source components Harbor is built from.")}
+        subtitle={t("The principal open source components Havoc Cine is built from.")}
       >
         <div className="hset-osslist">
           {DEPS.map((d) => (
@@ -913,12 +913,12 @@ export function LicensesPanel() {
       <Section title={t("Independence")}>
         <p className={"max-w-[74ch] " + ROW_DESC}>
           {t(
-            "Harbor is an independent client. It is not affiliated with, endorsed by, or sponsored by Stremio, or by any company, addon author, or trademark holder referenced in this application. All trademarks are the property of their respective owners.",
+            "Havoc Cine is an independent client. It is not affiliated with, endorsed by, or sponsored by Stremio, or by any company, addon author, or trademark holder referenced in this application. All trademarks are the property of their respective owners.",
           )}
         </p>
         <p className="hset-attr-fineprint mt-3">
           {t(
-            "Harbor hosts no media and indexes no media. The sources and addons available to you are the ones you choose to configure, and their use is subject to the laws of your jurisdiction and the terms of the services concerned.",
+            "Havoc Cine hosts no media and indexes no media. The sources and addons available to you are the ones you choose to configure, and their use is subject to the laws of your jurisdiction and the terms of the services concerned.",
           )}
         </p>
       </Section>

@@ -71,7 +71,7 @@ pub fn run() {
         .manage(download::DownloadState::new())
         .setup(|app| {
             if let Err(error) = crash_report::initialize(app.handle()) {
-                eprintln!("[harbor::crash-report] initialization failed: {error}");
+                eprintln!("[havoc::crash-report] initialization failed: {error}");
             }
             torrent_engine::ensure_started_on_setup(app.handle());
             gamepad::spawn(app.handle().clone());
@@ -80,12 +80,12 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             lan_ip,
             crate::save_text_file,
-            crate::harbor_take_pending_file,
-            crate::harbor_set_webview_memory_low,
-            crate::harbor_set_webview_visible,
-            crate::harbor_set_context_menu,
-            crate::harbor_try_suspend_webview,
-            crate::harbor_resume_webview,
+            crate::havoc_take_pending_file,
+            crate::havoc_set_webview_memory_low,
+            crate::havoc_set_webview_visible,
+            crate::havoc_set_context_menu,
+            crate::havoc_try_suspend_webview,
+            crate::havoc_resume_webview,
             crash_report::take_startup_crash_report,
             settings_store::settings_read,
             settings_store::settings_write,
@@ -94,8 +94,8 @@ pub fn run() {
             settings_store::user_data_read,
             settings_store::user_data_write,
             media_server::media_server_request,
-            http_fetch::harbor_fetch,
-            http_fetch::harbor_upload,
+            http_fetch::havoc_fetch,
+            http_fetch::havoc_upload,
             subtitle_credentials::subtitle_credential_bind,
             subtitle_credentials::subtitle_credentials_clear,
             stream_proxy::proxy_register,
@@ -127,16 +127,16 @@ pub fn run() {
             web_server::remote_ws_require_update,
             web_server::web_remote_token,
             streams::streams_run_pipeline,
-            local_lib::harbor_scan_folder,
+            local_lib::havoc_scan_folder,
             download::download_start,
             download::download_cancel,
             crate::download_files::download_file_info,
             crate::download_files::download_delete_file,
             crate::download_files::download_remove_empty_folder,
-            crate::download_files::harbor_download_dir,
+            crate::download_files::havoc_download_dir,
             diagnostics::diagnostics_collect,
             diagnostics::diagnostics_cleanup,
-            proc_mem::harbor_process_memory,
+            proc_mem::havoc_process_memory,
             temp_prune::temp_usage_bytes,
             temp_prune::temp_clear,
             fonts::install_sub_font,

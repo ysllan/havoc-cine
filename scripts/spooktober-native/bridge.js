@@ -1,5 +1,5 @@
-const CHANNEL = "harbor-spooktober";
-export const isHarborEmbedded = true;
+const CHANNEL = "havoc-spooktober";
+export const isHavocEmbedded = true;
 function send(intent, payload = {}) {
   window.__spookIntent({ channel: CHANNEL, intent, ...payload });
   return true;
@@ -58,11 +58,11 @@ export function hostOpenVideo(video) {
 export function hostOpenPlaylist(id) {
   return typeof id === "string" && send("playlist", { id });
 }
-export function notifyHarborReady() {
+export function notifyHavocReady() {
   return send("ready");
 }
-export function initHarborBridge({ onVisibilityChange } = {}) {
-  document.body.classList.add("harbor-native");
+export function initHavocBridge({ onVisibilityChange } = {}) {
+  document.body.classList.add("havoc-native");
   document.addEventListener("visibilitychange", () => onVisibilityChange?.(document.hidden));
   function external(event) {
     if (event.type === "auxclick" && event.button !== 1) return;

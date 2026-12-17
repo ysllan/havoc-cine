@@ -43,16 +43,16 @@ const system: Record<string, string> = {
   "That pack's file isn't valid JSON": "该包的文件不是有效的 JSON",
   "The window and taskbar icon updates right away. The installed shortcut refreshes on the next update.":
     "窗口和任务栏图标会立即更新。已安装的快捷方式将在下次更新时刷新。",
-  "TMDB asks for an app URL when you create the key. Put any URL at all, like https://harbor.app. The only thing you need back is the API key.":
-    "TMDB 会在创建密钥时要求填写应用 URL。填写任意 URL 即可，例如 https://harbor.app。你只需获取 API 密钥。",
+  "TMDB asks for an app URL when you create the key. Put any URL at all, like https://havoc.app. The only thing you need back is the API key.":
+    "TMDB 会在创建密钥时要求填写应用 URL。填写任意 URL 即可，例如 https://havoc.app。你只需获取 API 密钥。",
   "v3 API key": "v3 API 密钥",
   "subscriber API key": "订阅者 API 密钥",
   "mdblist api key": "MDBList API 密钥",
-  "Export your entire Harbor setup to a single file, then restore it on a new computer or keep it as a backup.":
+  "Export your entire Havoc Cine setup to a single file, then restore it on a new computer or keep it as a backup.":
     "将整个 HAVOC CINE 配置导出为单个文件，以便在新电脑上恢复或留作备份。",
   Privacy: "隐私",
   "Stremio install links": "Stremio 安装链接",
-  "Harbor catches stremio:// install links so the configure-and-install flow stays inside the app.":
+  "Havoc Cine catches stremio:// install links so the configure-and-install flow stays inside the app.":
     "HAVOC CINE 会接管 stremio:// 安装链接，让配置和安装流程都在应用内完成。",
   "API budget": "API 配额",
   "TorBox API key": "TorBox API 密钥",
@@ -70,14 +70,14 @@ const system: Record<string, string> = {
     "打开要接收通知的 Discord 服务器。",
   "No Integrations option? You need the Manage Webhooks permission. Ask whoever owns the server.":
     "没有“集成”选项？你需要“管理 Webhook”权限。请联系服务器所有者。",
-  "Harbor finds intro and credits timing from AniSkip, TheIntroDB, and the file's own chapters, then shows a Skip button at the right moment.":
+  "Havoc Cine finds intro and credits timing from AniSkip, TheIntroDB, and the file's own chapters, then shows a Skip button at the right moment.":
     "HAVOC CINE 会从 AniSkip、TheIntroDB 和文件自带章节中查找片头与片尾字幕的时间点，并在恰当时机显示“跳过”按钮。",
   "Start server": "启动服务器",
   "Your streaming server address": "你的流媒体服务器地址",
-  "Serves this exact install of Harbor as a web app on your network. Open it on a phone, laptop, or TV browser, sign in there, and it streams through this computer.":
+  "Serves this exact install of Havoc Cine as a web app on your network. Open it on a phone, laptop, or TV browser, sign in there, and it streams through this computer.":
     "将当前安装的 HAVOC CINE 作为 Web 应用提供给同一网络中的设备。在手机、笔记本电脑或电视浏览器上打开并登录后，内容会通过此计算机播放。",
   "Couldn't import that file. {error}": "无法导入该文件。{error}",
-  "Generate a Cloudflare API token with {code1} and {code2} permissions at {code3}. Paste it into Harbor.":
+  "Generate a Cloudflare API token with {code1} and {code2} permissions at {code3}. Paste it into Havoc Cine.":
     "在 {code3} 生成具有 {code1} 和 {code2} 权限的 Cloudflare API 令牌，然后将其粘贴到 HAVOC CINE 中。",
   "Install wrangler and authenticate:": "安装 wrangler 并完成身份验证：",
   "Unlimited Durable Object storage at $0.20 per million reads.":
@@ -86,7 +86,7 @@ const system: Record<string, string> = {
   "Token name can be anything. The permission row must be exactly {b1} + {b2} + {b3}.":
     "令牌名称可随意填写。权限行必须严格设置为 {b1} + {b2} + {b3}。",
   Failed: "失败",
-  "Export your entire Harbor setup to a single file, then restore it on a new computer or keep it as a backup. Everything is included except your Stremio sign-in.":
+  "Export your entire Havoc Cine setup to a single file, then restore it on a new computer or keep it as a backup. Everything is included except your Stremio sign-in.":
     "将完整的 HAVOC CINE 配置导出为单个文件，以便在新电脑上恢复或留作备份。除 Stremio 登录信息外，其他内容均会包含。",
   "Server address": "服务器地址",
   Connection: "连接",
@@ -104,18 +104,18 @@ const system: Record<string, string> = {
   "Restore and reload": "恢复并重新加载",
   "Receive early builds with the newest fixes before they reach the stable release. Betas can be rough around the edges; switch this off to return to stable at the next update.":
     "抢先获取包含最新修复的版本，无需等到稳定版发布。测试版可能不够稳定；关闭此选项后，将在下次更新时恢复到稳定版。",
-  "Catch stremio:// install links inside Harbor": "在 HAVOC CINE 内接管 stremio:// 安装链接",
-  "stremio:// links now open in the Stremio app. Harbor will only install when you trigger it from inside Harbor.":
+  "Catch stremio:// install links inside Havoc Cine": "在 HAVOC CINE 内接管 stremio:// 安装链接",
+  "stremio:// links now open in the Stremio app. Havoc Cine will only install when you trigger it from inside Havoc Cine.":
     "stremio:// 链接现在会在 Stremio 应用中打开。仅当你从 HAVOC CINE 内触发安装时，HAVOC CINE 才会执行安装。",
   "Downloaded. Ready to install and restart.": "下载完成。可以安装并重启。",
   "Couldn't reach the update server. Try again in a moment.": "无法连接到更新服务器。请稍后重试。",
   "Update now": "立即更新",
   "Failed: {error}": "失败：{error}",
-  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Harbor servers never see any of it. Clearing your browser data wipes it.":
+  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Havoc Cine servers never see any of it. Clearing your browser data wipes it.":
     "你在此保存的所有数据都仅保留在此浏览器中，包括 Stremio 登录信息、API 密钥、观看进度、选择器缓存和已忽略的提示。HAVOC CINE 服务器绝不会接触这些数据。清除浏览器数据会将其全部删除。",
   "Test connection": "测试连接",
   "Relay version {version}. Update available.": "中继版本 {version}。有可用更新。",
-  "Cloudflare shows API tokens only once. Save a copy now or you'll lose the ability to stop or redeploy this relay from Harbor.":
+  "Cloudflare shows API tokens only once. Save a copy now or you'll lose the ability to stop or redeploy this relay from Havoc Cine.":
     "Cloudflare 只会显示 API 令牌一次。请立即保存副本，否则将无法再从 HAVOC CINE 停止或重新部署此中继。",
   "Relay test failed": "中继测试失败",
   "Relay deployment requires the Cloudflare API, which is unavailable to browser clients. Use the desktop build to deploy a Worker, then enter the resulting URL below.":
@@ -123,11 +123,11 @@ const system: Record<string, string> = {
   "Install failed": "安装失败",
   "Couldn't install. Double-check the URL and try again.": "无法安装。请仔细检查 URL 后重试。",
   "Paste the manifest URL the configure page gave you": "粘贴配置页面提供的 manifest URL",
-  "Install SVP once (the free tier is enough). It bundles VapourSynth + svpflow; Harbor reuses them, no extra setup.":
+  "Install SVP once (the free tier is enough). It bundles VapourSynth + svpflow; Havoc Cine reuses them, no extra setup.":
     "只需安装一次 SVP（免费版已足够）。其中包含 VapourSynth + svpflow，HAVOC CINE 会直接复用，无需额外设置。",
-  "SVP is installed but Harbor couldn't find its engine files (svpflow + VapourSynth). Try repairing the SVP install, or reopen SVP once.":
+  "SVP is installed but Havoc Cine couldn't find its engine files (svpflow + VapourSynth). Try repairing the SVP install, or reopen SVP once.":
     "SVP 已安装，但 HAVOC CINE 找不到其引擎文件（svpflow + VapourSynth）。请尝试修复 SVP 安装，或重新打开一次 SVP。",
-  "Finish the install above first. Flipping this on now won't do anything until Harbor can find SVP's engine.":
+  "Finish the install above first. Flipping this on now won't do anything until Havoc Cine can find SVP's engine.":
     "请先完成上方的安装。在 HAVOC CINE 找到 SVP 引擎前，现在开启此功能不会有任何效果。",
   "Slow or unstable connection": "网络连接缓慢或不稳定",
   "Turn on if you watch on a laptop or headphones and dialogue feels too quiet next to the effects. Leave off if you have a real surround setup or a soundbar.":
@@ -135,9 +135,9 @@ const system: Record<string, string> = {
   "Generate a Cloudflare API token with": "生成 Cloudflare API 令牌，并授予",
   "Failed to fetch JSON": "无法获取 JSON",
   "Suspicious file": "可疑文件",
-  "SVP's files are here but its VapourSynth engine won't load ({err}). This usually means a stale VapourSynth entry or a missing Microsoft VC++ runtime. Reinstall SVP, or install the latest \"Visual C++ Redistributable (x64)\" from Microsoft, then reopen Harbor.":
+  "SVP's files are here but its VapourSynth engine won't load ({err}). This usually means a stale VapourSynth entry or a missing Microsoft VC++ runtime. Reinstall SVP, or install the latest \"Visual C++ Redistributable (x64)\" from Microsoft, then reopen Havoc Cine.":
     "SVP 文件已就绪，但其 VapourSynth 引擎无法加载（{err}）。这通常是因为存在失效的 VapourSynth 条目，或缺少 Microsoft VC++ 运行库。请重新安装 SVP，或安装 Microsoft 最新版“Visual C++ Redistributable (x64)”，然后重新打开 HAVOC CINE。",
-  "Serve Harbor on your network": "在你的网络中提供 HAVOC CINE 服务",
+  "Serve Havoc Cine on your network": "在你的网络中提供 HAVOC CINE 服务",
   "Storage overview": "存储空间概览",
   "App storage": "应用存储空间",
   "Continue Watching suggestions cache": "继续观看建议缓存",
@@ -156,17 +156,17 @@ const system: Record<string, string> = {
   "TMDB API key": "TMDB API 密钥",
   "Turn on phone setup": "启用手机设置",
   "Manage connection": "管理连接",
-  "Couldn't reach Harbor, check your connection": "无法连接 HAVOC CINE，请检查网络连接",
+  "Couldn't reach Havoc Cine, check your connection": "无法连接 HAVOC CINE，请检查网络连接",
   "Could not update group photo.": "无法更新群组照片。",
   "Could not update photo.": "无法更新照片。",
   "Could not update banner.": "无法更新横幅。",
-  "Something went wrong reaching Harbor. Check your connection and try again.":
+  "Something went wrong reaching Havoc Cine. Check your connection and try again.":
     "连接 HAVOC CINE 时出现问题。请检查网络连接后重试。",
   "An API key is needed": "需要 API 密钥",
   "Check your connection and try again.": "请检查网络连接后重试。",
   "Could not update showcase": "无法更新展示作品",
   Reload: "重新加载",
-  "This server is too old to add repos from Harbor": "此服务器版本过旧，无法通过 HAVOC CINE 添加仓库",
+  "This server is too old to add repos from Havoc Cine": "此服务器版本过旧，无法通过 HAVOC CINE 添加仓库",
   "The server could not load that repository": "服务器无法加载该仓库",
   "Action failed": "操作失败",
   "update available": "有可用更新",
@@ -182,24 +182,24 @@ const system: Record<string, string> = {
   "Add server": "添加服务器",
   "Connect a Suwayomi server": "连接 Suwayomi 服务器",
   "1 file": "1 个文件",
-  "Moved, but Harbor couldn't confirm the result. Reload to see the current state.":
+  "Moved, but Havoc Cine couldn't confirm the result. Reload to see the current state.":
     "已移动，但 HAVOC CINE 无法确认结果。请重新加载以查看当前状态。",
   "Install an extension above to get sources": "安装上方的扩展以获取内容源",
   "Import failed, try again": "导入失败，请重试",
-  "This is a Tachiyomi / Mihon repo. Those are Android (APK) extensions, so Harbor can't run them directly. To use these sources on desktop, run a Suwayomi server and connect Harbor to it from the Servers section.":
+  "This is a Tachiyomi / Mihon repo. Those are Android (APK) extensions, so Havoc Cine can't run them directly. To use these sources on desktop, run a Suwayomi server and connect Havoc Cine to it from the Servers section.":
     "这是 Tachiyomi / Mihon 仓库。其中包含 Android (APK) 扩展，因此 HAVOC CINE 无法直接运行。要在桌面端使用这些内容源，请运行 Suwayomi 服务器，然后在“服务器”部分将 HAVOC CINE 连接到该服务器。",
-  "This is a Paperback (iOS) repo, which Harbor can't use. For desktop sources, connect a Suwayomi server from the Servers section.":
+  "This is a Paperback (iOS) repo, which Havoc Cine can't use. For desktop sources, connect a Suwayomi server from the Servers section.":
     "这是 Paperback (iOS) 仓库，HAVOC CINE 无法使用。要在桌面端使用内容源，请在“服务器”部分连接 Suwayomi 服务器。",
-  "This doesn't look like a Harbor plugin repo. Harbor expects a JSON file shaped { name, plugins: [ ... ] }.":
+  "This doesn't look like a Havoc Cine plugin repo. Havoc Cine expects a JSON file shaped { name, plugins: [ ... ] }.":
     "这似乎不是 HAVOC CINE 插件仓库。HAVOC CINE 需要结构为 { name, plugins: [ ... ] } 的 JSON 文件。",
   "https:// API or site URL": "https:// API 或网站 URL",
-  "This one also replaces Harbor's bundled players and tools, so it installs through Harbor Shipyard. Harbor closes, the installer finishes, then Harbor reopens.":
-    "此更新还会替换 HAVOC CINE 内置的播放器和工具，因此需要通过 HAVOC CINE Shipyard 安装。HAVOC CINE 会关闭，安装程序完成后将重新打开 HAVOC CINE。",
+  "This one also replaces Havoc Cine's bundled players and tools, so it installs through Havoc Cine Installer. Havoc Cine closes, the installer finishes, then Havoc Cine reopens.":
+    "此更新还会替换 HAVOC CINE 内置的播放器和工具，因此需要通过 HAVOC CINE Installer 安装。HAVOC CINE 会关闭，安装程序完成后将重新打开 HAVOC CINE。",
   "Install and reopen": "安装并重新打开",
-  "Harbor is closing. Harbor Shipyard will finish and reopen it.":
-    "HAVOC CINE 正在关闭。HAVOC CINE Shipyard 完成安装后会重新打开 HAVOC CINE。",
-  "Harbor Shipyard did not finish updating Harbor. Nothing was changed.":
-    "HAVOC CINE Shipyard 未能完成 HAVOC CINE 更新。未进行任何更改。",
+  "Havoc Cine is closing. Havoc Cine Installer will finish and reopen it.":
+    "HAVOC CINE 正在关闭。HAVOC CINE Installer 完成安装后会重新打开 HAVOC CINE。",
+  "Havoc Cine Installer did not finish updating Havoc Cine. Nothing was changed.":
+    "HAVOC CINE Installer 未能完成 HAVOC CINE 更新。未进行任何更改。",
   "Failed to load": "加载失败",
   "{shown} of {total} file from your computer": "已显示电脑中的 {shown}/{total} 个文件",
   "Failed to create thread": "创建主题失败",
@@ -223,7 +223,7 @@ const system: Record<string, string> = {
   "update.downloading": "正在下载更新",
   "update.failed": "更新失败",
   "update.available": "有可用更新",
-  "update.harborVersion": "HAVOC CINE {version}",
+  "update.havocVersion": "HAVOC CINE {version}",
   "update.fetching": "正在获取最新版本",
   "update.errorServer": "连接更新服务器时出错。",
   "update.later": "稍后",
@@ -237,15 +237,15 @@ const system: Record<string, string> = {
     "版本和功能信息直接来自插件清单。评分和分类则来自",
   "'s setup page. Pick your options, then copy the install link it gives you and paste it below to update the addon.":
     "的设置页面。选择所需选项，然后复制页面提供的安装链接并粘贴到下方，以更新插件。",
-  "'s setup page in Harbor's built-in browser. Pick your options. When you click Install on their page, Harbor catches the link automatically and updates the addon.":
+  "'s setup page in Havoc Cine's built-in browser. Pick your options. When you click Install on their page, Havoc Cine catches the link automatically and updates the addon.":
     "的设置页面将在 HAVOC CINE 内置浏览器中打开。选择所需选项。点击其页面上的“安装”后，HAVOC CINE 会自动捕获链接并更新插件。",
   "Skip setup": "跳过设置",
-  "Continue Watching, then your addon catalogs in install order. No hero, no Harbor rails.":
+  "Continue Watching, then your addon catalogs in install order. No hero, no Havoc Cine rails.":
     "先显示“继续观看”，再按安装顺序显示插件目录。不显示焦点推荐和 HAVOC CINE 内容栏。",
   "Sign-in failed": "登录失败",
   "Click to open {name}'s setup page. Pick your options, then copy the install link it gives you and paste it below to update the addon.":
     "点击打开 {name} 的设置页面。选择所需选项，然后复制页面提供的安装链接并粘贴到下方，以更新该插件。",
-  "Click to open {name}'s setup page in Harbor's built-in browser. Pick your options. When you click Install on their page, Harbor catches the link automatically and updates the addon.":
+  "Click to open {name}'s setup page in Havoc Cine's built-in browser. Pick your options. When you click Install on their page, Havoc Cine catches the link automatically and updates the addon.":
     "点击在 HAVOC CINE 内置浏览器中打开 {name} 的设置页面。选择所需选项。在其页面上点击“安装”后，HAVOC CINE 会自动获取链接并更新该插件。",
   "Manifest URL copied": "已复制 manifest URL",
   "Paste manifest URL or stremio:// link": "粘贴 manifest URL 或 stremio:// 链接",
@@ -253,7 +253,7 @@ const system: Record<string, string> = {
     "从 URL 安装：粘贴任意 manifest 或 stremio:// 链接",
   "Click below to open {name}'s setup page. Pick your options, then copy the install link it gives you and paste it below to update the addon.":
     "点击下方打开 {name} 的设置页面。选择所需选项，然后复制页面提供的安装链接并粘贴到下方，以更新该插件。",
-  "Click below to open {name}'s setup page in Harbor's built-in browser. Pick your options. When you click Install on their page, Harbor catches the link automatically and updates the addon.":
+  "Click below to open {name}'s setup page in Havoc Cine's built-in browser. Pick your options. When you click Install on their page, Havoc Cine catches the link automatically and updates the addon.":
     "点击下方在 HAVOC CINE 内置浏览器中打开 {name} 的设置页面。选择所需选项。在其页面上点击“安装”后，HAVOC CINE 会自动获取链接并更新该插件。",
   "{n} episodes · {file}": "{n} 集 · {file}",
   "Add an MDBList API key to unlock this.": "添加 MDBList API 密钥以解锁此功能。",
@@ -261,7 +261,7 @@ const system: Record<string, string> = {
   "Gemini API key": "Gemini API 密钥",
   "AudD API token": "AudD API 令牌",
   "Cache location": "缓存位置",
-  "Cap how much disk the cache can use. When it goes over, Harbor deletes the oldest files first. Enforced on launch and as streams close.":
+  "Cap how much disk the cache can use. When it goes over, Havoc Cine deletes the oldest files first. Enforced on launch and as streams close.":
     "限制缓存可占用的磁盘空间。超出限制时，HAVOC CINE 会优先删除最旧的文件。该限制会在启动时及播放任务结束时执行。",
   "Clear cache now": "立即清除缓存",
   "Could not send: {error}": "无法发送：{error}",
@@ -280,7 +280,7 @@ const system: Record<string, string> = {
   "Server couldn't start:": "服务器无法启动：",
   "Shows each episode's rating. Add your free OMDb API key for real IMDb scores; without it, ratings fall back to TMDB.":
     "显示每集的评分。添加免费的 OMDb API 密钥可获取真实的 IMDb 评分；未添加时将改用 TMDB 评分。",
-  "This usually means antivirus removed the server file (stremio-server.exe). Add Harbor's install folder to your antivirus exclusions, then reinstall.":
+  "This usually means antivirus removed the server file (stremio-server.exe). Add Havoc Cine's install folder to your antivirus exclusions, then reinstall.":
     "这通常表示杀毒软件删除了服务器文件（stremio-server.exe）。请将 HAVOC CINE 安装文件夹添加到杀毒软件的排除项，然后重新安装。",
   "unknown error": "未知错误",
   "Your network blocks UDP, so DHT is offline, but HTTPS trackers are reachable over TCP. Streams can still find peers, they may just take a little longer to start.":
@@ -290,14 +290,14 @@ const system: Record<string, string> = {
   "Page failed to load": "页面加载失败",
   "Paste your repo.json URL into Extensions above, then install. That is how you bring any site's sources back.":
     "将 repo.json URL 粘贴到上方的“扩展”中，然后安装。这样即可重新添加任意网站的来源。",
-  "Plugins run sandboxed in an isolated worker with no access to your files, accounts, or the rest of Harbor. What a plugin scrapes is between you and the site it targets. Only install plugins from repositories you trust.":
+  "Plugins run sandboxed in an isolated worker with no access to your files, accounts, or the rest of Havoc Cine. What a plugin scrapes is between you and the site it targets. Only install plugins from repositories you trust.":
     "插件在隔离的工作线程沙盒中运行，无法访问您的文件、账号或 HAVOC CINE 的其他部分。插件抓取什么内容是您与目标网站之间的事。请仅安装来自可信仓库的插件。",
-  "Prefer a server? Run every source through your own Suwayomi and point Harbor at it":
+  "Prefer a server? Run every source through your own Suwayomi and point Havoc Cine at it":
     "更喜欢使用服务器？通过您自己的 Suwayomi 运行所有来源，并让 HAVOC CINE 连接到该服务器",
   "Put your plugin file and a repo.json manifest on any static HTTPS host: GitHub Pages, a raw gist, an object store, your own server.":
     "将插件文件和 repo.json 清单放到任意静态 HTTPS 主机上，例如 GitHub Pages、原始 gist、对象存储或您自己的服务器。",
-  "Reach the network with harbor.http(url, opts) and parse HTML with harbor.parseHtml(html). There is no fetch, DOM, or storage in the sandbox.":
-    "使用 harbor.http(url, opts) 访问网络，并使用 harbor.parseHtml(html) 解析 HTML。沙盒中没有 fetch、DOM 或存储功能。",
+  "Reach the network with havoc.http(url, opts) and parse HTML with havoc.parseHtml(html). There is no fetch, DOM, or storage in the sandbox.":
+    "使用 havoc.http(url, opts) 访问网络，并使用 havoc.parseHtml(html) 解析 HTML。沙盒中没有 fetch、DOM 或存储功能。",
   "Run your own server": "运行自己的服务器",
   "Setup .txt": "设置说明 .txt",
   "Storage location": "存储位置",
@@ -318,7 +318,7 @@ const system: Record<string, string> = {
     "服务器停止响应，其余内容仍保留在此设备上。",
   "API budget (OMDb)": "API 配额（OMDb）",
   "Add a TMDB key in Setup to power this view.": "在设置向导中添加 TMDB 密钥以启用此视图。",
-  "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.":
+  "Linking your Discord account also joins you to Havoc Cine's Discord server, so the bot can send your Backup keys privately.":
     "Linking your Discord account also joins you to HAVOC CINE's Discord server, so the bot can send your Backup keys privately.",
   "AniList connection": "AniList 连接",
   "Apply and reload": "应用并重新加载",
@@ -335,7 +335,7 @@ const system: Record<string, string> = {
   "Continue Watching first, then your addon catalogs in install order.":
     "先显示“继续观看”，再按安装顺序显示插件目录。",
   'Copy the value labelled "API Key (v3 auth)".': "复制标为“API Key (v3 auth)”的值。",
-  "Could not reach Harbor. Check your phone's connection and try again.":
+  "Could not reach Havoc Cine. Check your phone's connection and try again.":
     "无法连接到 HAVOC CINE。请检查手机的网络连接后重试。",
   "Could not reach Stremio. Check your phone's connection and try again.":
     "无法连接到 Stremio。请检查手机的网络连接后重试。",
@@ -345,19 +345,19 @@ const system: Record<string, string> = {
     "拖动旋钮即可查看静止画面实时变化。每个旋钮均可单独重置。",
   "Episode titles, network info, and the alternate orderings.":
     "剧集标题、电视网信息和其他排序方式。",
-  "Every source Harbor tried failed to start. Pick a different one, or try again in a moment.":
+  "Every source Havoc Cine tried failed to start. Pick a different one, or try again in a moment.":
     "HAVOC CINE 尝试的所有片源均无法开始播放。请选择其他片源，或稍后重试。",
   "Export your setup": "导出设置",
   "Filmographies come from TMDB. Add a key in Setup to fill this page.":
     "影人作品来自 TMDB。请在“设置”中添加密钥以填充此页面。",
   "Finish setup on your phone": "在手机上完成设置",
-  "Harbor cannot find this TV's network address, so the phone hand-off is unavailable here.":
+  "Havoc Cine cannot find this TV's network address, so the phone hand-off is unavailable here.":
     "HAVOC CINE 无法找到此电视的网络地址，因此无法在此使用手机接力。",
-  "Harbor could not open its web server. Try again, or set this up on the TV.":
+  "Havoc Cine could not open its web server. Try again, or set this up on the TV.":
     "HAVOC CINE 无法启动其 Web 服务器。请重试，或在电视上进行设置。",
-  "Harbor needs to be serving on your network before a phone can reach it.":
+  "Havoc Cine needs to be serving on your network before a phone can reach it.":
     "HAVOC CINE 必须先在你的网络上启动服务，手机才能访问。",
-  "Harbors on your network": "网络上的 HAVOC CINE",
+  "Havoc Cines on your network": "网络上的 HAVOC CINE",
   "Join the same network your TV is on, not the guest one.":
     "连接到电视所在的同一网络，而不是访客网络。",
   "Leave setup": "退出设置流程",
@@ -371,9 +371,9 @@ const system: Record<string, string> = {
   "Network discovery needs the desktop app.": "网络发现功能需要桌面应用。",
   "Network's best": "电视网最佳作品",
   "No network address": "无网络地址",
-  "No other Harbor answered on this network. One shows up here a moment after it starts.":
+  "No other Havoc Cine answered on this network. One shows up here a moment after it starts.":
     "未收到此网络上其他 HAVOC CINE 的响应。其他 HAVOC CINE 启动后片刻便会显示在这里。",
-  "Nothing else answered. A Harbor shows up here a moment after it starts on this network.":
+  "Nothing else answered. A Havoc Cine shows up here a moment after it starts on this network.":
     "未收到其他响应。此网络上的 HAVOC CINE 启动后片刻便会显示在这里。",
   "Nothing has connected yet. Your phone may be on a guest network, or this TV may be on a different network from your phone.":
     "尚未连接任何设备。您的手机可能连接了访客网络，或者这台电视与手机不在同一网络。",
@@ -402,13 +402,13 @@ const system: Record<string, string> = {
   'TMDB did not accept that key. Check you copied the "API Key (v3 auth)" value, not the read access token.':
     "TMDB 不接受该密钥。请确认复制的是“API Key (v3 auth)”值，而不是读取访问令牌。",
   "Test relay connection": "测试中继连接",
-  "That Harbor is on the network but is not answering, so it cannot be driven.":
+  "That Havoc Cine is on the network but is not answering, so it cannot be driven.":
     "该 HAVOC CINE 已接入网络，但没有响应，因此无法控制。",
-  'That looks like the v4 Read Access Token. Harbor needs the shorter "API Key (v3 auth)" from the same page.':
+  'That looks like the v4 Read Access Token. Havoc Cine needs the shorter "API Key (v3 auth)" from the same page.':
     "这看起来像 v4 Read Access Token。HAVOC CINE 需要同一页面上较短的“API Key (v3 auth)”。",
   "The provider's server could not be reached. It may be offline, or you have no connection.":
     "无法连接提供商的服务器。服务器可能已离线，或你的设备未联网。",
-  "The provider's server returned an error. Nothing on Harbor's side can fix this. Pick another source.":
+  "The provider's server returned an error. Nothing on Havoc Cine's side can fix this. Pick another source.":
     "提供商的服务器返回错误。HAVOC CINE 端无法修复，请选择其他来源。",
   "This page works while your TV is showing its setup screen. Go back to that screen on the TV, then try again.":
     "此页面仅在电视显示设置界面时有效。请在电视上返回该界面，然后重试。",
@@ -422,9 +422,9 @@ const system: Record<string, string> = {
   "Addons you could install": "可安装的插件",
   "This exact install, served as a web app. Open it on a phone, laptop or TV browser and it streams through this computer.":
     "将当前安装的 HAVOC CINE 作为 Web 应用提供。在手机、笔记本电脑或电视浏览器上打开后，内容会通过此电脑播放。",
-  "One switch serves Harbor on your network. Scan a code below with your phone, or open an address on any device on the same Wi-Fi.":
+  "One switch serves Havoc Cine on your network. Scan a code below with your phone, or open an address on any device on the same Wi-Fi.":
     "只需打开一个开关，即可通过局域网使用 HAVOC CINE。用手机扫描下方二维码，或在连接同一 Wi-Fi 的任意设备上打开地址。",
-  "Export your Harbor setup to a single file — pick exactly what goes in. Restore brings back only what the file contains. Your Stremio sign-in is always left out.":
+  "Export your Havoc Cine setup to a single file — pick exactly what goes in. Restore brings back only what the file contains. Your Stremio sign-in is always left out.":
     "将 HAVOC CINE 设置导出到一个文件中，并精确选择要包含的内容。恢复时只会还原文件中包含的内容，且始终不包含你的 Stremio 登录信息。",
   "{n} episodes · {file}#one": "{n} 集 · {file}",
   "{n} episodes · {file}#few": "{n} 集 · {file}",
@@ -433,7 +433,7 @@ const system: Record<string, string> = {
     "你以“个体经营者”或自雇人士身份申报纳税。你需要按以下哪项缴税：",
   "Restart to update": "重启以更新",
   "Update ready": "更新已就绪",
-  "Harbor {version} downloaded but did not install on its own.":
+  "Havoc Cine {version} downloaded but did not install on its own.":
     "HAVOC CINE {version} 已下载，但未能自动安装。",
   "Reload original link": "重新加载原始链接",
   "Addon setup": "插件设置",
@@ -454,7 +454,7 @@ const system: Record<string, string> = {
   "Install an extension": "安装扩展",
   "Could not validate this API key.": "无法验证此 API 密钥。",
   "Google Books API key": "Google Books API 密钥",
-  "Storage is full. Clear Harbor cache storage, then try saving again.":
+  "Storage is full. Clear Havoc Cine cache storage, then try saving again.":
     "存储空间已满。请清除 HAVOC CINE 缓存存储，然后重试保存。",
   "Translation test failed": "翻译测试失败",
   "DeepSeek API key (sk-...)": "DeepSeek API 密钥（sk-...）",
@@ -463,7 +463,7 @@ const system: Record<string, string> = {
   "Translation failed": "翻译失败",
   "Edge TTS failed": "Edge TTS 失败",
   "Install ffmpeg": "安装 ffmpeg",
-  "Restart Harbor after the install completes.": "安装完成后重启 HAVOC CINE。",
+  "Restart Havoc Cine after the install completes.": "安装完成后重启 HAVOC CINE。",
   "Open a terminal and run: brew install ffmpeg": "打开终端并运行：brew install ffmpeg",
   "Install ffmpeg using your system package manager (apt, dnf, pacman, zypper, etc.).":
     "使用系统包管理器（apt、dnf、pacman、zypper 等）安装 ffmpeg。",
@@ -474,7 +474,7 @@ const system: Record<string, string> = {
     "选择“通过移动应用控制”，并将“网络访问”设为“默认”。",
   "Install Media Assistant": "安装 Media Assistant",
   "Install it.": "安装它。",
-  "Harbor uses ffmpeg to convert streams into formats TVs can play. It's a one-time install and Harbor will pick it up automatically.":
+  "Havoc Cine uses ffmpeg to convert streams into formats TVs can play. It's a one-time install and Havoc Cine will pick it up automatically.":
     "HAVOC CINE 使用 ffmpeg 将视频流转换为电视可播放的格式。只需安装一次，HAVOC CINE 就会自动检测到它。",
   "Clip save failed": "剪辑保存失败",
   "Frame grab failed": "截帧失败",
@@ -484,7 +484,7 @@ const system: Record<string, string> = {
   "large file ({size} KB)": "文件过大（{size} KB）",
   "Unexpected file contents.": "文件内容异常。",
   "Could not read the file.": "无法读取文件。",
-  "One-time setup downloads the shader pack (about 1 MB) into Harbor. No files to hunt down.":
+  "One-time setup downloads the shader pack (about 1 MB) into Havoc Cine. No files to hunt down.":
     "首次设置会将着色器包（约 1 MB）下载到 HAVOC CINE，无需自行查找文件。",
   "Couldn't read that image. Try a different file.": "无法读取该图片，请尝试其他文件。",
   "That file is {size}. Source images need to be under 16 MB before resizing.":
@@ -505,8 +505,8 @@ const system: Record<string, string> = {
   "Update queued.": "更新已加入队列。",
   "Update the look or take it down whenever you want.": "你可以随时更新此外观或将其下架。",
   "API cheat sheet": "API 速查表",
-  "window.harbor API": "window.harbor API",
-  "{file} is empty. Start typing to restyle Harbor.":
+  "window.havoc API": "window.havoc API",
+  "{file} is empty. Start typing to restyle Havoc Cine.":
     "{file} 为空。开始输入即可重新设置 HAVOC CINE 的样式。",
   "Open the TMDB API page": "打开 TMDB API 页面",
   "Use the button below. If you are not signed in yet TMDB says you do not have permission, which is normal. Click the link in that message to sign in.":
@@ -515,7 +515,7 @@ const system: Record<string, string> = {
   "Confirm personal use once more and tick the box to agree to the API terms.":
     "再次确认仅供个人使用，并勾选复选框以同意 API 条款。",
   "Copy your API Key": "复制 API Key",
-  "Back on the API page, scroll to the bottom. Copy the value under API Key and paste it into Harbor. Harbor saves it on its own.":
+  "Back on the API page, scroll to the bottom. Copy the value under API Key and paste it into Havoc Cine. Havoc Cine saves it on its own.":
     "返回 API 页面并滚动到底部。复制 API Key 下方的值并粘贴到 HAVOC CINE。HAVOC CINE 会自动保存。",
   "Take the short API Key at the very bottom, not the long API Read Access Token above it.":
     "请复制最底部较短的 API Key，而不是其上方较长的 API Read Access Token。",
@@ -527,9 +527,9 @@ const system: Record<string, string> = {
   "Something blew up while rendering. Reload to recover, or send us the technical detail.":
     "渲染时出了问题。请重新加载以恢复，或向我们发送技术详情。",
   "Resolving manifest": "正在解析清单",
-  "Harbor couldn't reach MyAnimeList or AniList. Check your connection and try again.":
+  "Havoc Cine couldn't reach MyAnimeList or AniList. Check your connection and try again.":
     "HAVOC CINE 无法连接 MyAnimeList 或 AniList。请检查网络连接后重试。",
-  "Harbor on the server display": "服务器屏幕上的 HAVOC CINE",
+  "Havoc Cine on the server display": "服务器屏幕上的 HAVOC CINE",
   "Scanning your network...": "正在扫描您的网络…",
   "unavailable: {error}": "不可用：{error}",
   "File another": "再提交一个",
@@ -539,7 +539,7 @@ const system: Record<string, string> = {
     "一个基础 RPDB 兼容服务器地址（仍会发送您的 RPDB 密钥），或使用以下格式的完整 URL 模板",
   "The number is bytes divided by the time they actually took to arrive. Cloudflare is a single origin, so on a very fast line this can read lower than a multi-server test like speedtest.net.":
     "该数值用字节数除以数据实际到达所用时间得出。Cloudflare 是单一源站，因此在网速极快时，结果可能低于 speedtest.net 这类多服务器测试。",
-  "Used to check cache and unrestrict links. Harbor never adds or removes anything on your account on its own.":
+  "Used to check cache and unrestrict links. Havoc Cine never adds or removes anything on your account on its own.":
     "用于检查缓存和解除链接限制。HAVOC CINE 绝不会自行在你的账户中添加或移除任何内容。",
   "EU-hosted, fast cache check. Same read-only usage as the others.":
     "服务器位于欧盟，可快速检查缓存。与其他服务一样，仅进行只读操作。",

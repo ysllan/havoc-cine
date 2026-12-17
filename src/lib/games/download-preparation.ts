@@ -92,7 +92,7 @@ export function preparationDraft(
     /[<>:"/\\|?*\x00-\x1f]/.test(value.name) ||
     /[. ]$/.test(value.name) ||
     value.name.length > 180 ||
-    value.name.startsWith(".harbor-")
+    value.name.startsWith(".havoc-")
   )
     return null;
   return { ...value, members: engine === "direct" ? option.members : [] };

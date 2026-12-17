@@ -18,7 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { LoaderCircle } from "@/components/icons/music-icons";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HavocMark } from "@/components/icons/havoc-mark";
 import { ModalShell, useModalExit } from "@/components/modal-shell";
 import { useSectionBack } from "@/lib/section-back";
 import { useT } from "@/lib/i18n";
@@ -768,7 +768,7 @@ export function GameSetupDialog({
                                     candidateId={entry.id}
                                   />
                                 ) : entry.kind === "torrent" ? (
-                                  <HarborMark className="games-setup-torrent-mark" />
+                                  <HavocMark className="games-setup-torrent-mark" />
                                 ) : (
                                   <GameFileIcon name={entry.relativePath} />
                                 )}

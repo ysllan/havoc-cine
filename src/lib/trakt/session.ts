@@ -4,8 +4,8 @@ import { clearPendingStops } from "./pending-sync";
 import { REFRESH_THRESHOLD_SEC } from "./config";
 import type { TraktSession } from "./types";
 
-const BASE_KEY = "harbor.trakt.session.v1";
-const LEGACY_MIGRATED_KEY = "harbor.trakt.legacy-migrated.v1";
+const BASE_KEY = "havoc.trakt.session.v1";
+const LEGACY_MIGRATED_KEY = "havoc.trakt.legacy-migrated.v1";
 
 const subscribers = new Set<() => void>();
 let cached: TraktSession | null = null;
@@ -34,7 +34,7 @@ function read(): TraktSession | null {
         return parsed;
       }
     }
-    const settingsRaw = migrateLegacy ? localStorage.getItem("harbor.settings") : null;
+    const settingsRaw = migrateLegacy ? localStorage.getItem("havoc.settings") : null;
     if (settingsRaw) {
       const s = JSON.parse(settingsRaw);
       if (

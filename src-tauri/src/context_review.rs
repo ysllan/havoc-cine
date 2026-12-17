@@ -1,7 +1,7 @@
 /// Optional developer build: separate application storage and temporary files,
 /// without changing production command or file-access semantics.
 fn is_review_identity(identifier: &str) -> bool {
-    const BASE: &str = "app.harbor.context-review";
+    const BASE: &str = "gg.havoc.cine.context-review";
     identifier == BASE
         || identifier
             .strip_prefix(&format!("{BASE}."))
@@ -18,7 +18,7 @@ pub fn prepare(config: &tauri::Config) -> Result<(), String> {
         return Ok(());
     }
     if !is_review_identity(&config.identifier)
-        || config.product_name.as_deref() != Some("Harbor Context Review")
+        || config.product_name.as_deref() != Some("Havoc Cine Context Review")
     {
         return Err("context-review requires tauri.context-review.conf.json".into());
     }
@@ -33,7 +33,7 @@ pub fn prepare(config: &tauri::Config) -> Result<(), String> {
 
 pub fn plugin<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
     tauri::plugin::Builder::new("context-review")
-        .js_init_script("Object.defineProperty(window, '__HARBOR_CONTEXT_REVIEW__', { value: true, writable: false, configurable: false });")
+        .js_init_script("Object.defineProperty(window, '__HAVOC_CONTEXT_REVIEW__', { value: true, writable: false, configurable: false });")
         .build()
 }
 
@@ -42,16 +42,16 @@ mod tests {
     #[test]
     fn independent_review_runs_use_distinct_storage_without_production_identity() {
         for identifier in [
-            "app.harbor.context-review",
-            "app.harbor.context-review.run-1",
+            "gg.havoc.cine.context-review",
+            "gg.havoc.cine.context-review.run-1",
         ] {
             assert!(super::is_review_identity(identifier));
         }
         for identifier in [
-            "app.harbor",
-            "app.harbor.context-review.",
-            "app.harbor.context-review/../harbor",
-            "app.harbor.context-review.other/path",
+            "gg.havoc.cine",
+            "gg.havoc.cine.context-review.",
+            "gg.havoc.cine.context-review/../havoc",
+            "gg.havoc.cine.context-review.other/path",
         ] {
             assert!(!super::is_review_identity(identifier));
         }

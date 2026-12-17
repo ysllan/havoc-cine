@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 use tauri::{AppHandle, Emitter, Manager, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
 
-const CAPTIONS_LABEL: &str = "harbor-captions";
+const CAPTIONS_LABEL: &str = "havoc-captions";
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -76,9 +76,9 @@ pub async fn captions_open(app: AppHandle, window: WebviewWindow) -> Result<(), 
     let app_clone = app.clone();
     let (tx, rx) = std::sync::mpsc::channel::<Result<(), String>>();
     app.run_on_main_thread(move || {
-        let url = WebviewUrl::App("index.html?harbor-captions=1".into());
+        let url = WebviewUrl::App("index.html?havoc-captions=1".into());
         let builder = WebviewWindowBuilder::new(&app_clone, CAPTIONS_LABEL, url)
-            .title("Harbor Subtitles")
+            .title("Havoc Cine Subtitles")
             .inner_size(width, height)
             .min_inner_size(280.0, 108.0)
             .position(x, y)

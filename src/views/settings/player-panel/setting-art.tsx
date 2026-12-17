@@ -15,9 +15,9 @@ export function ResumeArt() {
   return (
     <Frame>
       <div className="relative h-8 overflow-hidden rounded-[4px] bg-elevated">
-        <span className="harbor-art-fill absolute inset-y-0 start-0 bg-ink/25" />
+        <span className="havoc-art-fill absolute inset-y-0 start-0 bg-ink/25" />
         <span className="absolute inset-y-1.5 start-[92px] w-[2px] rounded-full bg-ink-subtle" />
-        <span className="harbor-art-resume absolute inset-y-0 start-0 w-[4px] rounded-full bg-ink" />
+        <span className="havoc-art-resume absolute inset-y-0 start-0 w-[4px] rounded-full bg-ink" />
       </div>
       <Caption text={t("Picks up at your saved spot instead of the start.")} />
     </Frame>
@@ -29,7 +29,7 @@ export function ResumePromptArt() {
   return (
     <Frame>
       <div className="relative grid h-[74px] place-items-center rounded-[4px] bg-elevated">
-        <div className="harbor-art-prompt flex w-[150px] flex-col gap-2 rounded-[4px] bg-canvas p-2.5">
+        <div className="havoc-art-prompt flex w-[150px] flex-col gap-2 rounded-[4px] bg-canvas p-2.5">
           <span className="h-[3px] w-16 rounded-full bg-ink-subtle" />
           <div className="flex gap-1.5">
             <span className="h-5 flex-1 rounded-[3px] bg-ink" />
@@ -54,7 +54,7 @@ export function SeasonLockArt() {
           {[0, 1, 2].map((i) => (
             <span
               key={i}
-              className="harbor-art-seq h-[3px] w-8 rounded-full bg-ink"
+              className="havoc-art-seq h-[3px] w-8 rounded-full bg-ink"
               style={{ animationDelay: `${i * 0.28}s` }}
             />
           ))}
@@ -70,7 +70,7 @@ export function StallSkipArt() {
   return (
     <Frame>
       <div className="flex h-[74px] flex-col justify-center gap-1.5 rounded-[4px] bg-elevated px-3">
-        <span className="harbor-art-stall flex h-6 items-center rounded-[3px] bg-ink px-2">
+        <span className="havoc-art-stall flex h-6 items-center rounded-[3px] bg-ink px-2">
           <span className="h-[3px] w-14 rounded-full bg-canvas" />
         </span>
         <span className="flex h-6 items-center rounded-[3px] bg-canvas px-2">

@@ -35,7 +35,7 @@ pub struct Alignment {
 }
 
 pub fn locate_fpcalc() -> Option<PathBuf> {
-    if let Ok(p) = std::env::var("HARBOR_FPCALC") {
+    if let Ok(p) = std::env::var("HAVOC_FPCALC") {
         let pb = PathBuf::from(p);
         if pb.exists() {
             return Some(pb);
@@ -106,7 +106,7 @@ async fn decode_window_wav(
     let ff = locate_ffmpeg().ok_or("ffmpeg not found")?;
     let mut out = std::env::temp_dir();
     out.push(format!(
-        "harbor-fp-{}-{}.wav",
+        "havoc-fp-{}-{}.wav",
         std::process::id(),
         start_sec as u64
     ));
@@ -114,7 +114,7 @@ async fn decode_window_wav(
     let mut cmd = Command::new(&ff);
     cmd.arg("-hide_banner").arg("-nostats").arg("-y");
     cmd.arg("-user_agent")
-        .arg(url_guard::user_agent(headers).unwrap_or_else(|| "Harbor".into()));
+        .arg(url_guard::user_agent(headers).unwrap_or_else(|| "Havoc Cine".into()));
     let blob = url_guard::safe_header_blob(headers);
     if !blob.is_empty() {
         cmd.arg("-headers").arg(blob);

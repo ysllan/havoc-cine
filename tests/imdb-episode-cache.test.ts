@@ -18,7 +18,7 @@ function fixture() {
     json: async () => ({ ratings: { "3:1": 7 } }),
   });
   const evictors = new Map<string, (aggressive: boolean) => void>();
-  // harborImdbEpisodes calls safeFetch, so the injected fetch must be what safe-fetch resolves to.
+  // havocImdbEpisodes calls safeFetch, so the injected fetch must be what safe-fetch resolves to.
   const send = () => {
     requests++;
     return response();
@@ -29,12 +29,12 @@ function fixture() {
       registerEvictable: (name: string, evict: (aggressive: boolean) => void) =>
         evictors.set(name, evict),
     },
-    "@/lib/config/endpoints": { HARBOR_API_BASE: "https://fixture.invalid" },
+    "@/lib/config/endpoints": { HAVOC_API_BASE: "https://fixture.invalid" },
     "@/lib/safe-fetch": { safeFetch: send },
     "@/lib/providers/csm": {},
   };
   const source = readFileSync(
-    new URL("../src/lib/providers/harbor-imdb.ts", import.meta.url),
+    new URL("../src/lib/providers/havoc-imdb.ts", import.meta.url),
     "utf8",
   );
   const compiled = ts.transpileModule(source, {
@@ -53,8 +53,8 @@ function fixture() {
     { now: () => now },
   );
   return {
-    get: exports.harborImdbEpisodes as (id: string) => Promise<Map<string, number>>,
-    cached: exports.harborImdbEpisodesCached as (id: string) => Map<string, number> | undefined,
+    get: exports.havocImdbEpisodes as (id: string) => Promise<Map<string, number>>,
+    cached: exports.havocImdbEpisodesCached as (id: string) => Map<string, number> | undefined,
     advance: (ms: number) => {
       now += ms;
     },
@@ -65,7 +65,7 @@ function fixture() {
     ratings: (ratings: Record<string, unknown>) => {
       response = async () => ({ ok: true, json: async () => ({ ratings }) });
     },
-    evict: (aggressive: boolean) => evictors.get("harbor-imdb-episodes")!(aggressive),
+    evict: (aggressive: boolean) => evictors.get("havoc-imdb-episodes")!(aggressive),
   };
 }
 

@@ -1,5 +1,5 @@
 import { Poster } from "@/components/poster";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HavocMark } from "@/components/icons/havoc-mark";
 import { MusicPlaylistCover } from "./music-playlist-cover";
 import "./music-mix-cover.css";
 
@@ -36,7 +36,7 @@ export function MusicMixCover({
       ) : (
         <MusicPlaylistCover artwork={artwork} seed={seed} className="rounded-md" />
       )}
-      <HarborMark className="music-mix-cover-mark" />
+      <HavocMark className="music-mix-cover-mark" />
       <span className="music-mix-cover-band" aria-hidden="true">
         <span className="music-mix-cover-name">{label}</span>
         {numbered && (

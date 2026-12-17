@@ -2,7 +2,7 @@ import { Dropdown } from "@/components/dropdown";
 import { Switch } from "@/views/settings/plugins-panel/bits";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HavocMark } from "@/components/icons/havoc-mark";
 import { Upload, X } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { validGroupImage, type LibraryGroup, type GroupPresentation } from "@/lib/library-groups";
@@ -158,7 +158,7 @@ export function GroupEditor({
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <HarborMark className="h-20 w-20 text-ink" />
+                <HavocMark className="h-20 w-20 text-ink" />
               )}
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -198,7 +198,7 @@ export function GroupEditor({
               />
             </label>
             <p className="text-[12px] leading-relaxed text-ink-subtle">
-              {t("Leave the image empty to use the Harbor logo.")}
+              {t("Leave the image empty to use the Havoc Cine logo.")}
             </p>
           </div>
           <div className="flex flex-col divide-y divide-edge-soft rounded-xl border border-edge-soft bg-canvas/40 px-4">

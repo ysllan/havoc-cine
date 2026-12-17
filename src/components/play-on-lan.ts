@@ -2,14 +2,14 @@ import { invoke } from "@tauri-apps/api/core";
 import { REMOTE_PROTO, REMOTE_WS_PATH, WEB_PORT } from "@/lib/remote/protocol";
 import { getThemeById } from "@/lib/theme";
 
-export type HarborIdentity = {
+export type HavocIdentity = {
   id: string;
   name: string;
   platform: string;
   version: string;
 };
 
-export type HarborInstance = {
+export type HavocInstance = {
   id: string;
   name: string;
   host: string;
@@ -21,11 +21,11 @@ export type HarborInstance = {
   isSelf: boolean;
 };
 
-export type HarborTrust = "unknown" | "paired" | "pairable";
+export type HavocTrust = "unknown" | "paired" | "pairable";
 
-export type HarborReach = "unknown" | "checking" | "reachable" | "unreachable";
+export type HavocReach = "unknown" | "checking" | "reachable" | "unreachable";
 
-export type HarborDeviceState =
+export type HavocDeviceState =
   | "self"
   | "paired"
   | "pairable"
@@ -45,12 +45,12 @@ const PLATFORM_LABEL: Record<string, string> = {
 };
 
 export function platformLabel(platform: string): string {
-  return PLATFORM_LABEL[platform] ?? (platform ? platform : "Harbor");
+  return PLATFORM_LABEL[platform] ?? (platform ? platform : "Havoc Cine");
 }
 
-export function describeInstance(instance: HarborInstance): string {
+export function describeInstance(instance: HavocInstance): string {
   const bits = [platformLabel(instance.platform)];
-  if (instance.version) bits.push(`Harbor ${instance.version}`);
+  if (instance.version) bits.push(`Havoc Cine ${instance.version}`);
   const theme = themeLabel(instance.theme ?? "");
   if (theme) bits.push(theme);
   return bits.join(" / ");
@@ -85,10 +85,10 @@ export function themeSwatch(id: string | null | undefined): ThemeSwatch | null {
 }
 
 export function deviceStateOf(
-  instance: HarborInstance,
-  trust: HarborTrust,
-  reach: HarborReach,
-): HarborDeviceState {
+  instance: HavocInstance,
+  trust: HavocTrust,
+  reach: HavocReach,
+): HavocDeviceState {
   if (instance.isSelf) return "self";
   if (!instance.commandable) return "remote-off";
   if (reach === "unreachable") return "unreachable";
@@ -98,27 +98,27 @@ export function deviceStateOf(
   return "ready";
 }
 
-let identityCache: HarborIdentity | null = null;
+let identityCache: HavocIdentity | null = null;
 
-export async function harborIdentity(): Promise<HarborIdentity | null> {
+export async function havocIdentity(): Promise<HavocIdentity | null> {
   if (!isTauri) return null;
   if (identityCache) return identityCache;
   try {
-    identityCache = await invoke<HarborIdentity>("harbor_lan_identity");
+    identityCache = await invoke<HavocIdentity>("havoc_lan_identity");
     return identityCache;
   } catch {
     return null;
   }
 }
 
-export async function advertiseHarbor(opts: {
+export async function advertiseHavocCine(opts: {
   commandable: boolean;
   theme?: string | null;
   port?: number;
 }): Promise<boolean> {
   if (!isTauri) return false;
   try {
-    await invoke<string>("harbor_lan_advertise", {
+    await invoke<string>("havoc_lan_advertise", {
       port: opts.port ?? WEB_PORT,
       commandable: opts.commandable,
       theme: opts.theme ?? null,
@@ -129,19 +129,19 @@ export async function advertiseHarbor(opts: {
   }
 }
 
-export async function stopAdvertisingHarbor(): Promise<void> {
+export async function stopAdvertisingHavocCine(): Promise<void> {
   if (!isTauri) return;
   try {
-    await invoke("harbor_lan_stop_advertise");
+    await invoke("havoc_lan_stop_advertise");
   } catch {
     return;
   }
 }
 
-export async function discoverHarborInstances(timeoutMs?: number): Promise<HarborInstance[]> {
+export async function discoverHavocInstances(timeoutMs?: number): Promise<HavocInstance[]> {
   if (!isTauri) return [];
   try {
-    const found = await invoke<HarborInstance[]>("harbor_lan_discover", {
+    const found = await invoke<HavocInstance[]>("havoc_lan_discover", {
       timeoutMs: timeoutMs ?? null,
     });
     return Array.isArray(found) ? found : [];
@@ -152,7 +152,7 @@ export async function discoverHarborInstances(timeoutMs?: number): Promise<Harbo
 
 const PROBE_MS = 2400;
 
-export function probeInstance(instance: HarborInstance, timeoutMs = PROBE_MS): Promise<boolean> {
+export function probeInstance(instance: HavocInstance, timeoutMs = PROBE_MS): Promise<boolean> {
   if (!instance.commandable) return Promise.resolve(false);
   return new Promise<boolean>((resolve) => {
     let socket: WebSocket;
@@ -176,7 +176,7 @@ export function probeInstance(instance: HarborInstance, timeoutMs = PROBE_MS): P
     };
     const guard = window.setTimeout(() => finish(false), timeoutMs);
     socket.onopen = () => {
-      socket.send(JSON.stringify({ t: "hello", client: "harbor-remote", proto: REMOTE_PROTO }));
+      socket.send(JSON.stringify({ t: "hello", client: "havoc-remote", proto: REMOTE_PROTO }));
     };
     socket.onmessage = (event) => {
       if (typeof event.data !== "string") return;
@@ -196,7 +196,7 @@ export type SweepHandle = { cancel: () => void };
 
 const SWEEP_WINDOWS = [800, 900, 1500];
 
-function changedFrom(prev: HarborInstance | undefined, next: HarborInstance): boolean {
+function changedFrom(prev: HavocInstance | undefined, next: HavocInstance): boolean {
   if (!prev) return true;
   return (
     prev.commandable !== next.commandable ||
@@ -208,11 +208,11 @@ function changedFrom(prev: HarborInstance | undefined, next: HarborInstance): bo
   );
 }
 
-export function sweepHarborInstances(
-  onPeers: (peers: HarborInstance[], settled: boolean) => void,
+export function sweepHavocInstances(
+  onPeers: (peers: HavocInstance[], settled: boolean) => void,
 ): SweepHandle {
   let cancelled = false;
-  const seen = new Map<string, HarborInstance>();
+  const seen = new Map<string, HavocInstance>();
 
   const run = async () => {
     if (!isTauri) {
@@ -220,7 +220,7 @@ export function sweepHarborInstances(
       return;
     }
     for (const span of SWEEP_WINDOWS) {
-      const found = await discoverHarborInstances(span);
+      const found = await discoverHavocInstances(span);
       if (cancelled) return;
       let changed = false;
       for (const instance of found) {

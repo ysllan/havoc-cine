@@ -1,7 +1,7 @@
 export type LibraryShuffle = { version: 1; seed: number; enabled: boolean };
 export const libraryShuffleKey = (profile: string) =>
-  `harbor.games.shuffle.v1:${encodeURIComponent(profile)}`;
-export const LIBRARY_SHUFFLE_CHANGED = "harbor:library-shuffle-changed";
+  `havoc.games.shuffle.v1:${encodeURIComponent(profile)}`;
+export const LIBRARY_SHUFFLE_CHANGED = "havoc:library-shuffle-changed";
 export function parseLibraryShuffle(raw: string | null): LibraryShuffle {
   if (raw === null) return { version: 1, seed: 0, enabled: false };
   if (raw.length > 256) throw Error("library_shuffle_read");

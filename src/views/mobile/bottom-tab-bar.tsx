@@ -21,17 +21,17 @@ const TABS: Array<{
 ];
 
 const TAB_BAR_SLIDE_CSS = `
-.harbor-tabbar-slide {
+.havoc-tabbar-slide {
   transition: transform 320ms var(--ease-out);
 }
-.harbor-tabbar-slide[data-hidden="true"] {
+.havoc-tabbar-slide[data-hidden="true"] {
   transform: translateY(calc(100% + 24px));
 }
 @media (prefers-reduced-motion: reduce) {
-  .harbor-tabbar-slide {
+  .havoc-tabbar-slide {
     transition: none;
   }
-  .harbor-tabbar-slide[data-hidden="true"] {
+  .havoc-tabbar-slide[data-hidden="true"] {
     transform: none;
     visibility: hidden;
   }
@@ -55,7 +55,7 @@ export function BottomTabBar({
 
   return (
     <nav
-      className="harbor-tabbar-slide pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-4"
+      className="havoc-tabbar-slide pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-4"
       data-hidden={sheetOpen ? "true" : undefined}
       style={{ paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 10px)" }}
     >

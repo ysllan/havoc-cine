@@ -333,14 +333,14 @@ export type RemoteCommand =
 
 export type RemoteServerMessage =
   | { t: "snapshot"; snapshot: RemoteSnapshot }
-  | { t: "hello"; proto: number; server: "harbor-remote"; trust?: string }
+  | { t: "hello"; proto: number; server: "havoc-remote"; trust?: string }
   | { t: "ack"; id: string; ok: boolean; code?: string }
   | { t: "pong"; at: number }
   | { t: "error"; message: string; code?: "unauthorized" | "remote-update-required" };
 
 export type RemoteClientMessage =
   | { t: "cmd"; command: RemoteCommand }
-  | { t: "hello"; client: "harbor-remote"; proto: number; mangaScope?: 1 };
+  | { t: "hello"; client: "havoc-remote"; proto: number; mangaScope?: 1 };
 
 export function idleSnapshot(partial?: Partial<RemoteSnapshot>): RemoteSnapshot {
   return {

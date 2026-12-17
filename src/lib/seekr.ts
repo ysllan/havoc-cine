@@ -238,7 +238,7 @@ export async function seekrStart(input: SeekrStartInput): Promise<void> {
     cues = parsedCues;
     scale = typeof lookup.scale === "number" && lookup.scale > 0 ? lookup.scale : 1;
     if (import.meta.env.DEV) {
-      console.info("[harbor/seekr] active", {
+      console.info("[havoc/seekr] active", {
         metaId: input.metaId,
         cues: parsedCues.length,
         scale,
@@ -250,7 +250,7 @@ export async function seekrStart(input: SeekrStartInput): Promise<void> {
     cues = [];
     scale = 1;
     if (import.meta.env.DEV) {
-      console.warn("[harbor/seekr] lookup failed", error);
+      console.warn("[havoc/seekr] lookup failed", error);
     }
     setState({
       status: "idle",

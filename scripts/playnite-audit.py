@@ -91,7 +91,7 @@ def main():
     for item in items:
         item["review"] = old.get(item["id"], {}).get("review", {
             "status": "unreviewed", "sourceInspected": [], "behavior": [],
-            "harborFiles": [], "tests": [], "gaps": [], "applicability": "undetermined"
+            "havocFiles": [], "tests": [], "gaps": [], "applicability": "undetermined"
         })
         if item["id"] in old and any(item[key] != old[item["id"]].get(key) for key in ("name", "description", "sourceUrl", "category")):
             item["review"] = {**item["review"], "status": "needs-review", "catalogChanged": True}
@@ -105,7 +105,7 @@ def main():
         "removedSincePreviousSnapshot": [item for item in previous["addons"] if item["id"] not in {entry["id"] for entry in items}]
     }
     target.write_text(json.dumps(observed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    rows = ["# Playnite non-theme add-on checklist", "", "Generated from inventory.json. Every row stays open until its behavior and applicable Harbor acceptance are evidenced. Theme exclusions do not exclude functionality merely packaged as a generic add-on.", "", "| Check | Category | Add-on | Review |", "| --- | --- | --- | --- |"]
+    rows = ["# Playnite non-theme add-on checklist", "", "Generated from inventory.json. Every row stays open until its behavior and applicable Havoc Cine acceptance are evidenced. Theme exclusions do not exclude functionality merely packaged as a generic add-on.", "", "| Check | Category | Add-on | Review |", "| --- | --- | --- | --- |"]
     for item in items:
         name = item["name"].replace("|", "\\|")
         checked = "x" if item["review"]["status"] == "proven" else " "

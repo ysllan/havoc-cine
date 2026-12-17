@@ -483,10 +483,10 @@ test("profile preferences isolate favorites, sanitize identifiers, and tolerate 
   assert.equal(readDiscoveryPreferences("one").options.history, false);
   assert.deepEqual(readDiscoveryPreferences("one").options.tags, [1199779, 9000000]);
   assert.equal(readDiscoveryPreferences("two").favorites.length, 0);
-  records.set("harbor.games.discovery-picker.v1:one", "broken");
+  records.set("havoc.games.discovery-picker.v1:one", "broken");
   assert.deepEqual(readDiscoveryPreferences("one"), discoveryPreferences());
   records.set(
-    "harbor.games.discovery-picker.v1:one",
+    "havoc.games.discovery-picker.v1:one",
     JSON.stringify({
       version: 1,
       options: { tags: [-1, 0, "1", 1199779, 1199779], scope: "secret" },

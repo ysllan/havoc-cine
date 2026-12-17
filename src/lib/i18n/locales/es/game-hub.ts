@@ -25,7 +25,7 @@ const gameHub: Record<string, string> = {
   "games.hub.communityMade": "Creado por la comunidad",
   "games.hub.title": "ROM hacks",
   "games.hub.note":
-    "Nuevas aventuras y clásicos reinventados. Encuentra un hack, guárdalo y juega tu copia parcheada en Harbor.",
+    "Nuevas aventuras y clásicos reinventados. Encuentra un hack, guárdalo y juega tu copia parcheada en Havoc Cine.",
   "games.hub.hacksFor": "Hacks de {name}",
   "games.hub.baseNote": "Descubre lo que la comunidad ha creado a partir de este juego.",
   "games.hub.how": "Cómo jugar un ROM hack",

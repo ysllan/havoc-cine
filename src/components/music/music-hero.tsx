@@ -237,7 +237,7 @@ function ConnectHero({
         ) : status === "loading" ? (
           <ul className="flex flex-col gap-2">
             {FAST_KINDS.map((kind) => (
-              <li key={kind} className="harbor-shimmer h-[52px] rounded-md" />
+              <li key={kind} className="havoc-shimmer h-[52px] rounded-md" />
             ))}
           </ul>
         ) : fastest.length === 0 ? (

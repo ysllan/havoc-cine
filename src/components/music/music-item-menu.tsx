@@ -26,7 +26,7 @@ type Handlers = {
 type Copy = (key: string, vars?: Record<string, string | number>) => string;
 
 /**
- * Harbor's generic item entries: the same list wherever one catalog item
+ * Havoc Cine's generic item entries: the same list wherever one catalog item
  * appears, so a card menu never drifts from a row menu.
  */
 export function musicItemMenuItems({
@@ -112,7 +112,7 @@ export function useMusicItemMenu(handlers: Handlers) {
   const item = target?.item ?? null;
   const index = target?.index ?? 0;
   const track = item?.kind === "track" ? item : null;
-  // Only Harbor's own playlists have a playlist page to pin; catalog playlists
+  // Only Havoc Cine's own playlists have a playlist page to pin; catalog playlists
   // live in whichever service they came from.
   const localPlaylist = item?.kind === "playlist" && item.connectorId === "local" ? item : null;
   const pinned = useMusicPlaylistPinned(localPlaylist?.id ?? "");

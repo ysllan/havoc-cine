@@ -16,8 +16,8 @@ import {
 } from "./player";
 
 const IS_TAURI = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-const EVENT = "harbor://taskbar-button";
-const MEDIA_KEY_EVENT = "harbor://media-key";
+const EVENT = "havoc://taskbar-button";
+const MEDIA_KEY_EVENT = "havoc://media-key";
 const STEP_SECONDS = 30;
 
 let muted = 0;
@@ -84,7 +84,7 @@ function mediaKey(action: string): void {
   }
 }
 
-/** Without this the OS never learns Harbor is playing music, so the media keys go elsewhere. */
+/** Without this the OS never learns Havoc Cine is playing music, so the media keys go elsewhere. */
 function pushSession(): void {
   if (videoOwnsMediaKeys()) return;
   const state = getMusicState();
@@ -123,7 +123,7 @@ function push(): void {
 
 function appIconFollowsArtwork(): boolean {
   try {
-    const raw = localStorage.getItem("harbor.settings");
+    const raw = localStorage.getItem("havoc.settings");
     return raw ? JSON.parse(raw).musicArtworkAppIcon === true : false;
   } catch {
     return false;
@@ -132,7 +132,7 @@ function appIconFollowsArtwork(): boolean {
 
 async function restoreAppIcon(): Promise<void> {
   try {
-    const raw = localStorage.getItem("harbor.settings");
+    const raw = localStorage.getItem("havoc.settings");
     const chosen = raw ? (JSON.parse(raw).customAppIcon as string | undefined) : undefined;
     const { applyAppIcon } = await import("@/lib/app-icon");
     await applyAppIcon(chosen ?? "");
@@ -146,7 +146,7 @@ function pushArtwork(artwork: string | null): void {
   if (key === lastArt) return;
   lastArt = key;
   invoke("media_controls_music_art", { artUrl: url, appIcon }).catch(() => {});
-  // Disabling album-art icons must restore Harbor's configured window icon,
+  // Disabling album-art icons must restore Havoc Cine's configured window icon,
   // even when a song is still playing and its artwork URL remains available.
   if (!url || !appIcon) void restoreAppIcon();
 }

@@ -173,7 +173,7 @@ fn an_hour_later() -> SystemTime {
 }
 
 fn fixture() -> PathBuf {
-    let root = std::env::temp_dir().join(format!("harbor-ytdlp-sweep-{}", uuid::Uuid::new_v4()));
+    let root = std::env::temp_dir().join(format!("havoc-ytdlp-sweep-{}", uuid::Uuid::new_v4()));
     std::fs::create_dir_all(&root).unwrap();
     root
 }
@@ -190,7 +190,7 @@ fn extraction(root: &Path, name: &str, contents: &[&str]) -> PathBuf {
 #[test]
 fn only_prefixed_directories_are_swept() {
     let root = fixture();
-    let cache = extraction(&root, "harbor-trailers", YT_DLP_EXTRACTION);
+    let cache = extraction(&root, "havoc-trailers", YT_DLP_EXTRACTION);
     let unprefixed = extraction(&root, "MEI42", YT_DLP_EXTRACTION);
     let infixed = extraction(&root, "tmp_MEI42", YT_DLP_EXTRACTION);
     let orphan = extraction(&root, "_MEI42", YT_DLP_EXTRACTION);
@@ -232,7 +232,7 @@ fn attribution_reads_only_the_names_a_real_bundle_leaves_at_the_top_level() {
 }
 
 #[test]
-fn harbors_own_directory_is_swept_without_attribution() {
+fn havocs_own_directory_is_swept_without_attribution() {
     let root = fixture();
     let foreign = extraction(&root, "_MEIfmpeg", FOREIGN_EXTRACTION);
     let ours = extraction(&root, "_MEIours", YT_DLP_EXTRACTION);
@@ -340,7 +340,7 @@ fn a_symlinked_extraction_is_neither_followed_nor_removed() {
 fn a_symlinked_sweep_root_is_refused() {
     let real = fixture();
     let victim = extraction(&real, "_MEIvictim", YT_DLP_EXTRACTION);
-    let link = std::env::temp_dir().join(format!("harbor-ytdlp-root-{}", uuid::Uuid::new_v4()));
+    let link = std::env::temp_dir().join(format!("havoc-ytdlp-root-{}", uuid::Uuid::new_v4()));
     std::os::unix::fs::symlink(&real, &link).unwrap();
 
     assert_eq!(purge_extractions(&link, AN_HOUR, false, an_hour_later()), 0);
@@ -424,14 +424,14 @@ async fn timed_out_process_guard_kills_child() {
 #[test]
 fn ffmpeg_lookup_resolves_a_command_name_to_an_absolute_path() {
     let root = fixture();
-    let name = "harbor-test-ffmpeg.exe";
+    let name = "havoc-test-ffmpeg.exe";
     let executable = root.join(name);
     std::fs::write(&executable, b"binary").unwrap();
     let search = std::env::join_paths([&root]).unwrap();
     let resolved = resolve_ffmpeg_path(Path::new(name), &search).unwrap();
     assert!(resolved.is_absolute());
     assert_eq!(resolved, executable.canonicalize().unwrap());
-    assert!(resolve_ffmpeg_path(Path::new("missing-harbor-ffmpeg"), &search).is_none());
+    assert!(resolve_ffmpeg_path(Path::new("missing-havoc-ffmpeg"), &search).is_none());
     assert_eq!(resolve_ffmpeg_path(&root, &search), None);
     std::fs::remove_dir_all(root).unwrap();
 }
@@ -441,7 +441,7 @@ fn completed_metadata_reports_actual_resolution_instead_of_requested_quality() {
     let output = YtDlpOutput {
         success: true,
         exit_code: Some(0),
-        stdout: b"other output\nHARBOR_TRAILER:{\"title\":\"Trailer\",\"duration\":123.5,\"height\":360}\n".to_vec(),
+        stdout: b"other output\nHAVOC_TRAILER:{\"title\":\"Trailer\",\"duration\":123.5,\"height\":360}\n".to_vec(),
         stderr: vec![],
     };
     let metadata = download_metadata(&output).unwrap();
@@ -474,7 +474,7 @@ fn adaptive_selection_and_cache_version_do_not_reuse_legacy_720p_files() {
     );
     assert!(args
         .iter()
-        .any(|arg| arg.starts_with("after_move:HARBOR_TRAILER:")));
+        .any(|arg| arg.starts_with("after_move:HAVOC_TRAILER:")));
     assert!(args.iter().any(|arg| arg == "--no-simulate"));
     assert!(!args.iter().any(|arg| arg == "--skip-download"));
 }

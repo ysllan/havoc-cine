@@ -16,7 +16,7 @@ export function ActiveBanner({
     return (
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-[10px] bg-elevated px-5 py-4">
         <div className="min-w-0">
-          <span className="harbor-settings-label">{t("Now using")}</span>
+          <span className="havoc-settings-label">{t("Now using")}</span>
           <h3 className="mt-1 text-[16.5px] font-semibold leading-[24px] text-ink">
             {t("Custom palette")}
           </h3>
@@ -27,7 +27,7 @@ export function ActiveBanner({
         <button
           type="button"
           onClick={onCustomize}
-          className="harbor-press-pop h-11 shrink-0 rounded-[8px] bg-ink px-4 text-[15.5px] font-semibold text-canvas transition-opacity hover:opacity-90"
+          className="havoc-press-pop h-11 shrink-0 rounded-[8px] bg-ink px-4 text-[15.5px] font-semibold text-canvas transition-opacity hover:opacity-90"
         >
           {t("Edit colors")}
         </button>
@@ -39,7 +39,7 @@ export function ActiveBanner({
   const bg =
     theme.background?.image ?? `linear-gradient(135deg, ${theme.swatch[0]}, ${theme.swatch[1]})`;
   return (
-    <div className="relative overflow-hidden rounded-[10px] harbor-float">
+    <div className="relative overflow-hidden rounded-[10px] havoc-float">
       <div
         className="pointer-events-none absolute inset-0"
         aria-hidden
@@ -80,14 +80,14 @@ export function ActiveBanner({
           <button
             type="button"
             onClick={onCustomize}
-            className="harbor-press-pop flex h-11 items-center gap-2 rounded-[8px] bg-ink/[0.08] px-4 text-[15.5px] font-semibold text-ink transition-colors hover:bg-ink/[0.14]"
+            className="havoc-press-pop flex h-11 items-center gap-2 rounded-[8px] bg-ink/[0.08] px-4 text-[15.5px] font-semibold text-ink transition-colors hover:bg-ink/[0.14]"
           >
             {t("Edit colors")}
           </button>
           <button
             type="button"
             onClick={onExport}
-            className="harbor-press-pop flex h-11 items-center gap-2 rounded-[8px] bg-ink px-4 text-[15.5px] font-semibold text-canvas transition-opacity hover:opacity-90"
+            className="havoc-press-pop flex h-11 items-center gap-2 rounded-[8px] bg-ink px-4 text-[15.5px] font-semibold text-canvas transition-opacity hover:opacity-90"
           >
             <Copy size={18} strokeWidth={2.2} />
             {t("Copy theme")}

@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 import { hydrateJsonStore, readJsonStore, writeLocalJson } from "./local-store";
 import type { MusicArtistRef } from "./types";
 
-const KEY = "harbor.music.liked-artists.v1";
+const KEY = "havoc.music.liked-artists.v1";
 
 export type LikedArtist = {
   key: string;

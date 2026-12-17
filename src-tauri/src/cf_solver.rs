@@ -7,8 +7,8 @@ use std::time::{Duration, Instant};
 use tauri::{AppHandle, Manager, Url, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
 use tokio::sync::{oneshot, Mutex as AsyncMutex};
 
-const SOLVER_LABEL: &str = "harbor-cf-solver";
-const IMAGE_SOLVER_LABEL: &str = "harbor-image-solver";
+const SOLVER_LABEL: &str = "havoc-cf-solver";
+const IMAGE_SOLVER_LABEL: &str = "havoc-image-solver";
 const CF_TTL: Duration = Duration::from_secs(20 * 60);
 const SOLVER_RETRY_COOLDOWN: Duration = Duration::from_secs(30);
 
@@ -213,7 +213,7 @@ fn solver_starts_visible(label: &str) -> bool {
 
 /// Must already be on the main thread. Topmost is set before the window is shown
 /// because Windows refuses SetForegroundWindow to a process that does not own the
-/// current foreground window, which left the check sitting behind Harbor.
+/// current foreground window, which left the check sitting behind Havoc Cine.
 fn raise_window(w: &tauri::WebviewWindow) {
     let _ = w.unminimize();
     let _ = w.set_always_on_top(true);
@@ -282,7 +282,7 @@ fn harvest(app: &AppHandle, label: &str, url: &str, ua: &str, require_guard: boo
     true
 }
 
-// Native WebView evaluation avoids exposing Harbor IPC to arbitrary Cloudflare
+// Native WebView evaluation avoids exposing Havoc Cine IPC to arbitrary Cloudflare
 // pages. Do not grant remote HTTP(S) origins Tauri command permissions.
 const PROBE_SCRIPT: &str = r#"(() => {
   const title = (document.title || '').toLowerCase();
@@ -513,7 +513,7 @@ async fn browser_navigation_fetch(
 
 pub async fn cf_browser_fetch(
     app: &AppHandle,
-    args: &crate::http_fetch::HarborFetchArgs,
+    args: &crate::http_fetch::HavocFetchArgs,
     _request_id: uuid::Uuid,
 ) -> Result<Option<BrowserTextResponse>, String> {
     let Some(request) = crate::http_fetch::browser_request(args) else {
@@ -562,7 +562,7 @@ pub async fn cf_browser_fetch(
         const cap = {};
         const request = {};
         const allowNavigation = {};
-        const results = window.__harborCfBrowserResults ||= Object.create(null);
+        const results = window.__havocCfBrowserResults ||= Object.create(null);
         results[key] = null;
         (async () => {{
           let controller = new AbortController();
@@ -648,7 +648,7 @@ pub async fn cf_browser_fetch(
         .map_err(|error| format!("browser request: {error}"))?;
 
     let read_script = format!(
-        "(() => {{ const map = window.__harborCfBrowserResults; const key = {}; if (!map || !map[key]) return null; const value = map[key]; delete map[key]; return value; }})()",
+        "(() => {{ const map = window.__havocCfBrowserResults; const key = {}; if (!map || !map[key]) return null; const value = map[key]; delete map[key]; return value; }})()",
         serde_json::to_string(&id).map_err(|e| e.to_string())?
     );
     let deadline = Instant::now();
@@ -722,10 +722,10 @@ pub async fn cf_browser_fetch(
 }
 
 // Only chapter images explicitly opted into recovery can be read through the
-// verified same-origin WebView. Remote pages never receive Harbor IPC rights.
+// verified same-origin WebView. Remote pages never receive Havoc Cine IPC rights.
 // Image documents on signed CDNs often allow a top-level navigation from the
 // source site while rejecting a JS fetch from the image host itself. Keep the
-// verification and per-page navigation in a dedicated WebView, never in Harbor's
+// verification and per-page navigation in a dedicated WebView, never in Havoc Cine's
 // privileged app window or the unrelated text-source solver.
 const IMAGE_READ_TTL: Duration = Duration::from_secs(75);
 const MAX_CACHED_IMAGE_BYTES: usize = 48 * 1024 * 1024;
@@ -748,8 +748,8 @@ fn browser_image_cache() -> &'static Mutex<HashMap<String, CachedBrowserImage>> 
     CACHE.get_or_init(|| Mutex::new(HashMap::new()))
 }
 
-fn image_response(url: &str, content_type: String, body: String) -> crate::http_fetch::HarborFetchResponse {
-    crate::http_fetch::HarborFetchResponse {
+fn image_response(url: &str, content_type: String, body: String) -> crate::http_fetch::HavocFetchResponse {
+    crate::http_fetch::HavocFetchResponse {
         status: 200,
         ok: true,
         body,
@@ -760,7 +760,7 @@ fn image_response(url: &str, content_type: String, body: String) -> crate::http_
     }
 }
 
-fn cached_browser_image(url: &str, cap: u64) -> Option<crate::http_fetch::HarborFetchResponse> {
+fn cached_browser_image(url: &str, cap: u64) -> Option<crate::http_fetch::HavocFetchResponse> {
     let mut cache = browser_image_cache().lock().unwrap();
     cache.retain(|_, entry| entry.at.elapsed() <= IMAGE_READ_TTL);
     let entry = cache.get(url)?;
@@ -771,7 +771,7 @@ fn cached_browser_image(url: &str, cap: u64) -> Option<crate::http_fetch::Harbor
     Some(image_response(url, entry.content_type.clone(), entry.body.clone()))
 }
 
-fn cache_browser_image(response: &crate::http_fetch::HarborFetchResponse) {
+fn cache_browser_image(response: &crate::http_fetch::HavocFetchResponse) {
     if response.body.len() > MAX_CACHED_IMAGE_BYTES / 4 {
         return;
     }
@@ -800,12 +800,12 @@ async fn read_navigated_image(
     target: &Url,
     cap: u64,
     _request_id: uuid::Uuid,
-) -> Result<Option<crate::http_fetch::HarborFetchResponse>, String> {
+) -> Result<Option<crate::http_fetch::HavocFetchResponse>, String> {
     if window.url().ok().is_none_or(|address| address != *target) {
         return Ok(None);
     }
     // Read only the exact image document already navigated to. Capturing its
-    // pixels avoids CORS and never allows remote pages to invoke Harbor IPC.
+    // pixels avoids CORS and never allows remote pages to invoke Havoc Cine IPC.
     let script = r#"(() => {
       const address = __ADDRESS__;
       const cap = __CAP__;
@@ -908,9 +908,9 @@ async fn navigate_image_from_source(
 
 pub async fn cf_browser_fetch_image(
     app: &AppHandle,
-    args: &crate::http_fetch::HarborFetchArgs,
+    args: &crate::http_fetch::HavocFetchArgs,
     request_id: uuid::Uuid,
-) -> Result<Option<crate::http_fetch::HarborFetchResponse>, String> {
+) -> Result<Option<crate::http_fetch::HavocFetchResponse>, String> {
     let target = Url::parse(&args.url).map_err(|error| format!("image url: {error}"))?;
     let host = target.host_str().ok_or("image URL has no host")?;
     let cap = args.max_response_bytes.unwrap_or(0);
@@ -1000,7 +1000,7 @@ fn open_solver(app: &AppHandle, url: &str, label: &'static str) -> Result<(), St
     app.run_on_main_thread(move || {
         let builder =
             WebviewWindowBuilder::new(&app_main, label, WebviewUrl::External(parsed))
-                .title("Harbor · checking source")
+                .title("Havoc Cine · checking source")
                 .incognito(false)
                 .inner_size(480.0, 640.0)
                 .center()
@@ -1242,7 +1242,7 @@ async fn source_session(
                     // Keep sign-in available if the foreground request times out.
                     // The site's persistent cookies remain in the WebView profile.
                     dismiss.1 = false;
-                    let _ = window.set_title("Harbor - sign in to source, then retry if needed");
+                    let _ = window.set_title("Havoc Cine - sign in to source, then retry if needed");
                 }
                 let stage = if probe.authentication_required {
                     "sign-in-required"

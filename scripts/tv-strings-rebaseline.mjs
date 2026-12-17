@@ -2,7 +2,7 @@ import { readFile, readdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { scanKotlin, hitsFor, boundToResource, STRICT, WIDE } from "./tv-strings-scan.mjs";
 
-const sourceDir = resolve("android-native/app/src/main/java/com/harbor/tv");
+const sourceDir = resolve("android-native/app/src/main/java/com/havoc/tv");
 const oldBaselinePath = process.argv[2] ?? resolve("scripts/tv-strings-baseline-previous.json");
 const outPath = process.argv[3] ?? resolve("scripts/tv-strings-rebaseline.json");
 

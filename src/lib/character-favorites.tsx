@@ -19,7 +19,7 @@ export type CharacterFavoritesStore = {
   count: number;
 };
 
-const PREFIX = "harbor.charfavorites.v1.";
+const PREFIX = "havoc.charfavorites.v1.";
 const keyFor = (pid: string) => PREFIX + pid;
 
 function readMap(key: string): Map<string, CharacterEntry> {

@@ -9,17 +9,17 @@ import { watchMinutes } from "../src/lib/profile-card-layout.ts";
 const now = Date.now();
 
 localStorage.setItem(
-  "harbor.playback-history.v1",
+  "havoc.playback-history.v1",
   JSON.stringify({
     tt_opened: { savedAt: now },
     tt_movie: { savedAt: now },
     "tt_series|s1e2": { savedAt: now },
   }),
 );
-localStorage.setItem("harbor.moviewatched.v1", JSON.stringify(["tt_movie"]));
-localStorage.setItem("harbor.manualwatched.v1", JSON.stringify(["tt_series|1|2"]));
+localStorage.setItem("havoc.moviewatched.v1", JSON.stringify(["tt_movie"]));
+localStorage.setItem("havoc.manualwatched.v1", JSON.stringify(["tt_series|1|2"]));
 localStorage.setItem(
-  "harbor.resume",
+  "havoc.resume",
   JSON.stringify({
     "tt_series|s1e2": { ms: 600000, t: now },
     "tt_other_profile|s1e1": { ms: 7200000, t: now },

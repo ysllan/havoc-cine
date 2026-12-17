@@ -1,7 +1,7 @@
 import { libraryGetOneStrict, libraryPut, type LibraryItem } from "@/lib/stremio";
 import { isNuvioProviderActive } from "./active-profile-id";
 
-const KEY = "harbor.stremio.write-queue.v1";
+const KEY = "havoc.stremio.write-queue.v1";
 
 type Pending = { authKey: string; item: LibraryItem };
 
@@ -164,7 +164,7 @@ export function startWriteQueueFlusher(): void {
   window.setInterval(() => {
     if (!isNuvioProviderActive()) void flushWriteQueue();
   }, 60000);
-  window.addEventListener("harbor:account-provider-changed", (e) => {
+  window.addEventListener("havoc:account-provider-changed", (e) => {
     const detail = (e as CustomEvent)?.detail;
     if (detail?.provider === "stremio" || !isNuvioProviderActive()) {
       void flushWriteQueue();

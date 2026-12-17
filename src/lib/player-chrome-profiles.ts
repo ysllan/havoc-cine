@@ -31,9 +31,9 @@ export type ProfileDb = {
   active: Partial<Record<ThemeId, string>>;
 };
 
-export const PROFILE_DB_KEY = "harbor.player.chrome.profiles.v1";
-const LEGACY_KEY_DEFAULT = "harbor.player.chrome.default.v1";
-const LEGACY_KEY_STREMIO = "harbor.player.chrome.stremio.v1";
+export const PROFILE_DB_KEY = "havoc.player.chrome.profiles.v1";
+const LEGACY_KEY_DEFAULT = "havoc.player.chrome.default.v1";
+const LEGACY_KEY_STREMIO = "havoc.player.chrome.stremio.v1";
 
 const ASSUMED_QUOTA_BYTES = 5 * 1024 * 1024;
 const SAFE_PAYLOAD_BYTES = 4_800_000;
@@ -336,7 +336,7 @@ export function exportProfileJson(profileId: string): string | null {
   const p = db.profiles.find((x) => x.id === profileId);
   if (!p) return null;
   return JSON.stringify(
-    { harborProfileVersion: 1, name: p.name, themeId: p.themeId, config: p.config },
+    { havocProfileVersion: 1, name: p.name, themeId: p.themeId, config: p.config },
     null,
     2,
   );
@@ -352,14 +352,14 @@ export function importProfileJson(
     return { ok: false, error: t("Not valid JSON. The file may be corrupted.") };
   }
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-    return { ok: false, error: t("File is not a Harbor layout profile.") };
+    return { ok: false, error: t("File is not a Havoc Cine layout profile.") };
   }
   const obj = parsed as Record<string, unknown>;
-  if (obj.harborProfileVersion !== undefined && obj.harborProfileVersion !== 1) {
+  if (obj.havocProfileVersion !== undefined && obj.havocProfileVersion !== 1) {
     return {
       ok: false,
-      error: t("Unsupported profile version ({version}). Update Harbor or use an older profile.", {
-        version: String(obj.harborProfileVersion),
+      error: t("Unsupported profile version ({version}). Update Havoc Cine or use an older profile.", {
+        version: String(obj.havocProfileVersion),
       }),
     };
   }

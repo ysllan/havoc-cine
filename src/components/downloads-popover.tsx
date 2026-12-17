@@ -1,7 +1,7 @@
 import { Download, Ellipsis, FolderOpen, Trash2 } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { DownloadCancelIcon, DownloadPauseResumeIcon } from "@/components/download-action-icons";
-import { HarborLoader } from "@/components/harbor-loader";
+import { HavocLoader } from "@/components/havoc-loader";
 import { DownloadDeleteButton } from "@/components/download-delete-button";
 import { Play } from "@/components/icons/play-filled";
 import type { Meta } from "@/lib/cinemeta";
@@ -76,14 +76,14 @@ export function DownloadsButton() {
         aria-expanded={open}
         aria-controls={popoverId}
         onClick={() => setOpen((v) => !v)}
-        className={`harbor-navbtn relative flex h-11 w-11 items-center justify-center rounded-xl transition-[color,background-color,transform] duration-200 ease-out active:scale-[0.96] motion-reduce:transition-none ${
+        className={`havoc-navbtn relative flex h-11 w-11 items-center justify-center rounded-xl transition-[color,background-color,transform] duration-200 ease-out active:scale-[0.96] motion-reduce:transition-none ${
           downloadingCount > 0
             ? "bg-transparent text-accent hover:bg-elevated/50"
             : "bg-elevated/70 text-ink-muted hover:bg-elevated hover:text-ink"
         }`}
       >
         {downloadingCount > 0 ? (
-          <HarborLoader size="xs" />
+          <HavocLoader size="xs" />
         ) : (
           <Download size={17} strokeWidth={1.9} />
         )}

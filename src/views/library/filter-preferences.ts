@@ -15,7 +15,7 @@ export function readLibraryFilterPreferences(
   section: "local" | "media-servers",
 ): Partial<LibraryFilterPreferences> {
   try {
-    const raw = localStorage.getItem(`harbor.library.filters.${section}.${activeProfileId()}`);
+    const raw = localStorage.getItem(`havoc.library.filters.${section}.${activeProfileId()}`);
     if (!raw) return {};
     const value = JSON.parse(raw) as Partial<LibraryFilterPreferences>;
     return value && typeof value === "object" ? value : {};
@@ -30,7 +30,7 @@ export function writeLibraryFilterPreferences(
 ): void {
   try {
     localStorage.setItem(
-      `harbor.library.filters.${section}.${activeProfileId()}`,
+      `havoc.library.filters.${section}.${activeProfileId()}`,
       JSON.stringify(value),
     );
   } catch {

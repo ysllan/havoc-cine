@@ -191,7 +191,7 @@ export function AddStreamDialog({
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-6">
         <p className="rounded-lg bg-canvas/50 p-3.5 text-[12px] leading-relaxed text-ink-muted">
           {t(
-            "Harbor opens only the address you paste here and lists the media it finds in that page's own source. It does not search anywhere else.",
+            "Havoc Cine opens only the address you paste here and lists the media it finds in that page's own source. It does not search anywhere else.",
           )}
         </p>
 
@@ -222,7 +222,7 @@ export function AddStreamDialog({
             type="button"
             onClick={run}
             disabled={!target || phase.kind === "resolving"}
-            className="harbor-press-pop h-10 shrink-0 rounded-lg bg-ink px-4 text-[12.5px] font-medium text-canvas transition-opacity hover:opacity-90 disabled:opacity-40"
+            className="havoc-press-pop h-10 shrink-0 rounded-lg bg-ink px-4 text-[12.5px] font-medium text-canvas transition-opacity hover:opacity-90 disabled:opacity-40"
           >
             {t("Find streams")}
           </button>
@@ -266,7 +266,7 @@ export function AddStreamDialog({
                 {t("{n} found", { n: result.candidates.length })}
               </span>
             </div>
-            <div key={result.pageUrl} className="harbor-cascade flex flex-col gap-1">
+            <div key={result.pageUrl} className="havoc-cascade flex flex-col gap-1">
               {result.candidates.map((candidate) => (
                 <CandidateRow
                   key={candidate.url}
@@ -285,7 +285,7 @@ export function AddStreamDialog({
         <button
           type="button"
           onClick={close}
-          className="harbor-press-pop h-9 rounded-md bg-elevated px-4 text-[12.5px] font-semibold text-ink-muted transition-colors hover:text-ink"
+          className="havoc-press-pop h-9 rounded-md bg-elevated px-4 text-[12.5px] font-semibold text-ink-muted transition-colors hover:text-ink"
         >
           {t("Cancel")}
         </button>
@@ -294,7 +294,7 @@ export function AddStreamDialog({
             type="button"
             onClick={attach}
             disabled={!chosen}
-            className="harbor-press-pop h-9 rounded-md bg-elevated px-4 text-[12.5px] font-semibold text-ink-muted transition-colors hover:bg-raised hover:text-ink disabled:opacity-40"
+            className="havoc-press-pop h-9 rounded-md bg-elevated px-4 text-[12.5px] font-semibold text-ink-muted transition-colors hover:bg-raised hover:text-ink disabled:opacity-40"
           >
             {t("Use for this fixture")}
           </button>
@@ -303,7 +303,7 @@ export function AddStreamDialog({
           type="button"
           onClick={play}
           disabled={!chosen}
-          className="harbor-press-pop flex h-9 items-center gap-1.5 rounded-md bg-ink px-4 text-[12.5px] font-semibold text-canvas transition-opacity hover:opacity-90 disabled:opacity-40"
+          className="havoc-press-pop flex h-9 items-center gap-1.5 rounded-md bg-ink px-4 text-[12.5px] font-semibold text-canvas transition-opacity hover:opacity-90 disabled:opacity-40"
         >
           <Play size={12} strokeWidth={2.6} />
           {t("Play now")}
@@ -348,7 +348,7 @@ function CandidateRow({
         {Math.round(candidate.confidence * 100)}%
       </span>
       {selected ? (
-        <span className="harbor-pop grid h-4 w-4 shrink-0 place-items-center rounded-full bg-accent text-canvas">
+        <span className="havoc-pop grid h-4 w-4 shrink-0 place-items-center rounded-full bg-accent text-canvas">
           <Check size={9} strokeWidth={3} />
         </span>
       ) : (

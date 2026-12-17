@@ -137,9 +137,9 @@ test("offline validation rejects corrupt bytes and a valid but modified page", a
   };
   assert.notEqual(fingerprint.source, await d.pageSourceKey("https://example.org/revised/1"));
   const values = new Map([
-    ["harbor.manga.downloads.v1", JSON.stringify({ ch: ["0001.png", "0002.png"] })],
+    ["havoc.manga.downloads.v1", JSON.stringify({ ch: ["0001.png", "0002.png"] })],
     [
-      "harbor.manga.downloads.meta.v1",
+      "havoc.manga.downloads.meta.v1",
       JSON.stringify({ ch: { mangaId: "m", at: 0, pageFingerprints: [fingerprint, fingerprint] } }),
     ],
   ]);
@@ -166,7 +166,7 @@ test("offline validation rejects corrupt bytes and a valid but modified page", a
     assert.equal(await m.downloadedPages("ch"), null);
     assert.equal(m.mangaDownloadStatus("ch").status, "error");
     assert.equal(m.mangaDownloadStatus("ch").done, 1);
-    assert.deepEqual(JSON.parse(values.get("harbor.manga.downloads.v1")).ch, [
+    assert.deepEqual(JSON.parse(values.get("havoc.manga.downloads.v1")).ch, [
       "0001.png",
       "0002.png",
     ]);
@@ -201,9 +201,9 @@ test("repair keeps healthy matching pages and refetches both corrupt and revised
   const disk = new Map(paths.map((path) => [path, bytes]));
   disk.set(paths[1], new Uint8Array([1, 2, 3]));
   const values = new Map([
-    ["harbor.manga.downloads.v1", JSON.stringify({ ch: paths })],
+    ["havoc.manga.downloads.v1", JSON.stringify({ ch: paths })],
     [
-      "harbor.manga.downloads.meta.v1",
+      "havoc.manga.downloads.meta.v1",
       JSON.stringify({ ch: { mangaId: "m", at: 0, pageFingerprints: fingerprints } }),
     ],
   ]);
@@ -265,7 +265,7 @@ test("repair keeps healthy matching pages and refetches both corrupt and revised
     assert.equal(disk.has(paths[2]), false);
     assert.deepEqual(disk.get("/fixture/ch/0003.jpg"), jpeg);
     assert.equal(
-      JSON.parse(values.get("harbor.manga.downloads.meta.v1")).ch.pageFingerprints[2].source,
+      JSON.parse(values.get("havoc.manga.downloads.meta.v1")).ch.pageFingerprints[2].source,
       await d.pageSourceKey(revised[2]),
     );
   } finally {

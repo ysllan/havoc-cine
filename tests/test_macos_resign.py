@@ -19,8 +19,8 @@ class ResignTests(unittest.TestCase):
     def test_library_signing_error_stops_before_signing_app(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            app = root / "Harbor.app"
-            binary = app / "Contents/MacOS/harbor"
+            app = root / "Havoc Cine.app"
+            binary = app / "Contents/MacOS/havoc"
             library = app / "Contents/Frameworks/libmpv.2.dylib"
             for path in (binary, library):
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -41,7 +41,7 @@ class ResignTests(unittest.TestCase):
             with patch.dict(os.environ, {"APPLE_SIGNING_IDENTITY": "", "APPLE_CERTIFICATE": ""}), \
                  patch.object(resign, "run") as run:
                 with self.assertRaisesRegex(RuntimeError, "disable-library-validation"):
-                    resign.resign(Path(directory) / "Harbor.app", entitlements)
+                    resign.resign(Path(directory) / "Havoc Cine.app", entitlements)
                 run.assert_not_called()
 
 

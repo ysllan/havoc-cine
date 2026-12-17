@@ -7,7 +7,7 @@ const controllers: Record<string, string> = {
   "Controller support": "Controller-Unterstützung",
   Controllers: "Controller",
   "Controllers / gamepad": "Controller / Gamepad",
-  "Controllers Harbor can see right now. Connect one over USB or Bluetooth and it shows up here.":
+  "Controllers Havoc Cine can see right now. Connect one over USB or Bluetooth and it shows up here.":
     "Controller, die HAVOC CINE gerade erkennt. Verbinde einen per USB oder Bluetooth, dann wird er hier angezeigt.",
   "D-pad": "Steuerkreuz",
   "D-pad up / down": "Steuerkreuz nach oben/unten",
@@ -16,7 +16,7 @@ const controllers: Record<string, string> = {
   "Exit player": "Player beenden",
   "Fine-tune how far you push the stick before it registers and how quickly held directions repeat.":
     "Stelle genau ein, wie weit du den Stick bewegen musst, bevor die Eingabe erkannt wird, und wie schnell gehaltene Richtungen wiederholt werden.",
-  "How far you push the stick before Harbor reacts. Raise it if the focus drifts on its own.":
+  "How far you push the stick before Havoc Cine reacts. Raise it if the focus drifts on its own.":
     "Wie weit du den Stick bewegen musst, bevor HAVOC CINE reagiert. Erhöhe den Wert, wenn der Fokus von selbst wandert.",
   "How fast a held direction keeps moving the focus.":
     "Wie schnell sich der Fokus weiterbewegt, wenn du eine Richtung gedrückt hältst.",
@@ -36,12 +36,12 @@ const controllers: Record<string, string> = {
   "Stats overlay": "Statistik-Overlay",
   "Stick and timing": "Fixierung und Timing",
   "Triggers (LT / RT)": "Trigger (LT / RT)",
-  "Use a game controller to browse Harbor and control playback. Tune the sticks and see the button map.":
+  "Use a game controller to browse Havoc Cine and control playback. Tune the sticks and see the button map.":
     "Verwende einen Gamecontroller, um HAVOC CINE zu durchsuchen und die Wiedergabe zu steuern. Stelle die Sticks ein und sieh dir die Tastenbelegung an.",
-  "Use a game controller to browse Harbor and control playback. Works with Xbox, PlayStation, and most USB or Bluetooth gamepads.":
+  "Use a game controller to browse Havoc Cine and control playback. Works with Xbox, PlayStation, and most USB or Bluetooth gamepads.":
     "Verwende einen Gamecontroller, um in HAVOC CINE zu navigieren und die Wiedergabe zu steuern. Funktioniert mit Xbox, PlayStation und den meisten USB- oder Bluetooth-Gamepads.",
   "Volume up or down": "Lautstärke erhöhen oder verringern",
-  "When on, a connected controller moves focus around Harbor and drives the player. Turn it off to ignore all controllers.":
+  "When on, a connected controller moves focus around Havoc Cine and drives the player. Turn it off to ignore all controllers.":
     "Wenn aktiviert, kannst du mit einem verbundenen Controller durch HAVOC CINE navigieren und den Player steuern. Deaktiviere dies, um alle Controller zu ignorieren.",
   "X / Square": "X / Quadrat",
   "Y / Triangle": "Y / Dreieck",

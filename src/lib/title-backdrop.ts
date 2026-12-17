@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-const STORAGE_KEY = "harbor:title-backdrops";
+const STORAGE_KEY = "havoc:title-backdrops";
 
 type Store = Record<string, string>;
 

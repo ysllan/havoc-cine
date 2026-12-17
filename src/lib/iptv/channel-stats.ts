@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import type { IptvChannel } from "./types";
 
-const KEY = "harbor.iptv.stats.v1";
+const KEY = "havoc.iptv.stats.v1";
 const MAX_ENTRIES = 600;
 export const MOST_WATCHED_MIN = 3;
 

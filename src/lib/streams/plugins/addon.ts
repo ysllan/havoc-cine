@@ -13,7 +13,7 @@ import { installedStreamPluginsSync } from "./store";
 import type { InstalledStreamPlugin } from "./types";
 import { CAPSTAN_ID_PREFIX } from "./extension/detail";
 
-export const PLUGIN_ADDON_PREFIX = "harbor-plugin://";
+export const PLUGIN_ADDON_PREFIX = "havoc-plugin://";
 const REPO_ADDON_PREFIX = `${PLUGIN_ADDON_PREFIX}repo/`;
 
 let tmdbKey: string | undefined;
@@ -27,7 +27,7 @@ export function isPluginAddon(addon: Pick<Addon, "transportUrl">): boolean {
 }
 
 /** The plugin a catalogue base belongs to. A row's base names the plugin and the provider
- * (`harbor-plugin://plugin/provider`), while the stream addon is per plugin, so the provider part
+ * (`havoc-plugin://plugin/provider`), while the stream addon is per plugin, so the provider part
  * tells one plugin's rows from another's and the match is on the plugin. A repository grouping is
  * not a plugin and pins nothing. */
 export function pluginIdFromCatalogueBase(base: string): string | undefined {

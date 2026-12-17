@@ -1,7 +1,7 @@
 import { usePreviewNavCustomization } from "@/lib/theme-preview";
 import { Lock } from "lucide-react";
 import { useState } from "react";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HavocMark } from "@/components/icons/havoc-mark";
 import { useAvailableNavItems, applyNavCustomization, type NavItem } from "@/chrome/nav-items";
 import { ProfileChip } from "@/chrome/sidebar/profile-chip";
 import { CollapseToggle } from "@/chrome/sidebar/collapse-toggle";
@@ -69,7 +69,7 @@ export function DraculaSidebar() {
       <aside
         data-tv-focus-scope={editing || undefined}
         aria-hidden={chromeHidden}
-        data-harbor-sidebar
+        data-havoc-sidebar
         className={`relative z-[60] flex w-[78px] shrink-0 flex-col transition-[opacity,transform,width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           collapsed ? "" : "lg:w-64"
         } ${
@@ -106,10 +106,10 @@ export function DraculaSidebar() {
             <button
               type="button"
               onClick={() => setView("home")}
-              aria-label={t("chrome.harborHome")}
+              aria-label={t("chrome.havocHome")}
               className="flex items-center gap-2 text-ink"
             >
-              <HarborMark className="harbor-dracula-moon h-7 w-7 shrink-0 text-accent drop-shadow-[0_0_10px_var(--color-accent-soft)] lg:h-[26px] lg:w-[26px]" />
+              <HavocMark className="havoc-dracula-moon h-7 w-7 shrink-0 text-accent drop-shadow-[0_0_10px_var(--color-accent-soft)] lg:h-[26px] lg:w-[26px]" />
               {!collapsed && (
                 <span
                   className="hidden text-[18px] font-bold tracking-[0.08em] leading-none lg:inline"
@@ -235,7 +235,7 @@ function NavPill({
             onOpen: onClick,
           })
         }
-        data-harbor-nav={item.id}
+        data-havoc-nav={item.id}
         data-tauri-drag-region={editing ? "false" : undefined}
         onPointerDown={drag.onPointerDown}
         onKeyDown={drag.onKeyDown}

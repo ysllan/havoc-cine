@@ -177,7 +177,7 @@ async function fixture() {
     "./manga-favorites": favorites,
     "./manga-progress": {
       listMangaProgress: (pid: string) =>
-        JSON.parse(localStorage.getItem(`harbor.mangaread.v1.${pid}`) ?? "[]"),
+        JSON.parse(localStorage.getItem(`havoc.mangaread.v1.${pid}`) ?? "[]"),
     },
     "./manga/sources": sourceModule,
     "./manga-context-actions": domain,
@@ -294,7 +294,7 @@ test("favorite failures name the actual cause and only mention storage when quot
 test("registered manga actions persist favorites, read only that manga's progress and invalidate after profile changes", async () => {
   const f = await fixture();
   try {
-    localStorage.setItem("harbor.mangaread.v1.one", JSON.stringify([entry()]));
+    localStorage.setItem("havoc.mangaread.v1.one", JSON.stringify([entry()]));
     const a = f.target("alpha::one"),
       b = f.target("beta::one");
     assert.ok(a.actions().find((action: any) => action.id === "manga:resume:alpha::one"));
@@ -302,7 +302,7 @@ test("registered manga actions persist favorites, read only that manga's progres
     await React.act(async () => {
       await executeContextAction(a, "manga:favorite:alpha::one");
     });
-    assert.equal(JSON.parse(localStorage.getItem("harbor.mangafav.v1.one")!)[0].id, "alpha::one");
+    assert.equal(JSON.parse(localStorage.getItem("havoc.mangafav.v1.one")!)[0].id, "alpha::one");
     assert.equal(
       a.actions().find((action: any) => action.id.startsWith("manga:favorite:")).label,
       "Remove from favorites",
@@ -333,7 +333,7 @@ test("registered manga actions persist favorites, read only that manga's progres
       ok: false,
       reason: "profile-changed",
     });
-    assert.equal(localStorage.getItem("harbor.mangafav.v1.two"), null);
+    assert.equal(localStorage.getItem("havoc.mangafav.v1.two"), null);
     assert.equal(
       f
         .target("alpha::one")
@@ -363,7 +363,7 @@ test("a favorite persistence failure is reported instead of menu success", async
         /Could not save this favorite\. Check available storage/,
       );
     });
-    assert.equal(localStorage.getItem("harbor.mangafav.v1.one"), null);
+    assert.equal(localStorage.getItem("havoc.mangafav.v1.one"), null);
     assert.equal(f.store().has("alpha::one"), false);
     assert.deepEqual(f.remoteWrites, []);
   } finally {
@@ -380,7 +380,7 @@ test("a failed favorite write preserves data and a later retry succeeds without 
         added: true,
       });
     });
-    const before = localStorage.getItem("harbor.mangafav.v1.one");
+    const before = localStorage.getItem("havoc.mangafav.v1.one");
     f.failStorage();
     await React.act(async () => {
       assert.deepEqual(f.store().toggle({ id: "beta::one", title: "Two" }), {
@@ -389,7 +389,7 @@ test("a failed favorite write preserves data and a later retry succeeds without 
         quota: true,
       });
     });
-    assert.equal(localStorage.getItem("harbor.mangafav.v1.one"), before);
+    assert.equal(localStorage.getItem("havoc.mangafav.v1.one"), before);
     assert.equal(f.store().has("beta::one"), false);
     f.recoverStorage();
     await React.act(async () => {
@@ -444,7 +444,7 @@ test("saved raw progress uses its own source when another provider is selected",
   const f = await fixture();
   try {
     localStorage.setItem(
-      "harbor.mangaread.v1.one",
+      "havoc.mangaread.v1.one",
       JSON.stringify([entry("raw", "chapter-three")]),
     );
     f.setSource("beta");
@@ -456,7 +456,7 @@ test("saved raw progress uses its own source when another provider is selected",
       await executeContextAction(saved, "manga:favorite:raw");
     });
     assert.deepEqual(f.remoteWrites, [["raw", true, "alpha", "https://a.invalid"]]);
-    assert.equal(JSON.parse(localStorage.getItem("harbor.mangafav.v1.one")!)[0].sourceId, "alpha");
+    assert.equal(JSON.parse(localStorage.getItem("havoc.mangafav.v1.one")!)[0].sourceId, "alpha");
     await executeContextAction(saved, "manga:download:raw");
     assert.deepEqual(f.downloads, ["raw"]);
     assert.ok(
@@ -486,7 +486,7 @@ test("favorites with the same raw ID on two providers remain independent in the 
     assert.equal(f.store().has("shared", "alpha"), true);
     assert.equal(f.store().has("shared", "beta"), true);
     assert.deepEqual(
-      JSON.parse(localStorage.getItem("harbor.mangafav.v1.one")!).map((item: any) => item.id),
+      JSON.parse(localStorage.getItem("havoc.mangafav.v1.one")!).map((item: any) => item.id),
       ["alpha::shared", "beta::shared"],
     );
     await React.act(async () => {
@@ -499,7 +499,7 @@ test("favorites with the same raw ID on two providers remain independent in the 
     assert.equal(f.store().has("shared", "beta"), true);
     await f.setProfile("two");
     localStorage.setItem(
-      "harbor.mangafav.v1.one",
+      "havoc.mangafav.v1.one",
       JSON.stringify([
         { id: "legacy-bound", title: "A", sourceId: "alpha", addedAt: 0 },
         { id: "legacy-unknown", title: "Unknown", addedAt: 0 },
@@ -581,13 +581,13 @@ test("existing chapter downloader keeps provider headers, rejects unsupported pa
     urls = ["https://provider.invalid/page1.jpg"];
     const originalSetItem = dom.window.Storage.prototype.setItem;
     dom.window.Storage.prototype.setItem = function (key: string, value: string) {
-      if (key === "harbor.manga.downloads.v1") throw new Error("fixture quota");
+      if (key === "havoc.manga.downloads.v1") throw new Error("fixture quota");
       return originalSetItem.call(this, key, value);
     };
     assert.equal(await api.downloadChapter("alpha::one", "alpha::chapter-2"), false);
     assert.equal(api.mangaDownloadStatus("alpha::chapter-2").status, "error");
     assert.equal(
-      JSON.parse(localStorage.getItem("harbor.manga.downloads.v1")!)["alpha::chapter-2"],
+      JSON.parse(localStorage.getItem("havoc.manga.downloads.v1")!)["alpha::chapter-2"],
       undefined,
     );
   } finally {

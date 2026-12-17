@@ -9,7 +9,7 @@ export type AnilistWatched = { watchedKeys: Set<string>; completed: boolean };
 
 const EMPTY: AnilistWatched = { watchedKeys: new Set(), completed: false };
 
-export function useAnilistWatched(harborId: string, episodes: KitsuEpisode[]): AnilistWatched {
+export function useAnilistWatched(havocId: string, episodes: KitsuEpisode[]): AnilistWatched {
   const { isConnected } = useAnilist();
   const [result, setResult] = useState<AnilistWatched>(EMPTY);
   const epSig = useMemo(
@@ -23,13 +23,13 @@ export function useAnilistWatched(harborId: string, episodes: KitsuEpisode[]): A
   episodesRef.current = episodes;
 
   useEffect(() => {
-    if (!isConnected || !harborId) {
+    if (!isConnected || !havocId) {
       setResult(EMPTY);
       return;
     }
     let cancelled = false;
     void (async () => {
-      const mediaId = await resolveAnilistMediaId(harborId).catch(() => null);
+      const mediaId = await resolveAnilistMediaId(havocId).catch(() => null);
       if (cancelled || mediaId == null) return;
       const info = await fetchListEntry(mediaId).catch(() => null);
       if (cancelled || !info) return;
@@ -59,7 +59,7 @@ export function useAnilistWatched(harborId: string, episodes: KitsuEpisode[]): A
     return () => {
       cancelled = true;
     };
-  }, [harborId, isConnected, epSig]);
+  }, [havocId, isConnected, epSig]);
 
   return result;
 }

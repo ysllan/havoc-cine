@@ -79,7 +79,7 @@ function serializeSupport(): string {
 }
 
 function serializeProfiler(): string {
-  const api = typeof window !== "undefined" ? window.__harborProfiler : undefined;
+  const api = typeof window !== "undefined" ? window.__havocProfiler : undefined;
   if (!api) return "(profiler unavailable)";
   try {
     const samples = api.getSamples();

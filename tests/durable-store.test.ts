@@ -24,7 +24,7 @@ let writes = 0;
   transformCallback: () => 0,
 };
 
-const KEY = "harbor.watchevents.v1.p1";
+const KEY = "havoc.watchevents.v1.p1";
 const fresh = () => import(`../src/lib/durable-store.ts?case=${Math.random()}`);
 const fileKeys = () => JSON.parse(userDataFile ?? "{}") as Record<string, string>;
 
@@ -42,25 +42,25 @@ test("first launch after the update copies existing localStorage into a new file
   ]);
   const old: Record<string, string> = {
     [KEY]: history,
-    "harbor.watchevents.v1.p2": "[]",
-    "harbor.watchevents.v1": '[{"id":"legacy"}]',
-    "harbor.settings": '{"region":"US"}',
+    "havoc.watchevents.v1.p2": "[]",
+    "havoc.watchevents.v1": '[{"id":"legacy"}]',
+    "havoc.settings": '{"region":"US"}',
   };
   for (const [key, value] of Object.entries(old)) localStorage.setItem(key, value);
   await (await fresh()).loadDurableStore();
   for (const [key, value] of Object.entries(old)) assert.equal(localStorage.getItem(key), value);
   assert.deepEqual(fileKeys(), {
     [KEY]: history,
-    "harbor.watchevents.v1.p2": "[]",
-    "harbor.watchevents.v1": '[{"id":"legacy"}]',
+    "havoc.watchevents.v1.p2": "[]",
+    "havoc.watchevents.v1": '[{"id":"legacy"}]',
   });
 });
 
 test("a cleared WebView gets its durable keys back from user-data.json", async () => {
-  reset(JSON.stringify({ [KEY]: '[{"id":"tt1"}]', "harbor.other": "x" }));
+  reset(JSON.stringify({ [KEY]: '[{"id":"tt1"}]', "havoc.other": "x" }));
   await (await fresh()).loadDurableStore();
   assert.equal(localStorage.getItem(KEY), '[{"id":"tt1"}]');
-  assert.equal(localStorage.getItem("harbor.other"), null, "only listed prefixes are restored");
+  assert.equal(localStorage.getItem("havoc.other"), null, "only listed prefixes are restored");
 });
 
 test("existing localStorage wins over an older file", async () => {
@@ -99,8 +99,8 @@ test("durableSetItem writes localStorage at once and a burst reaches the file on
 });
 
 for (const [name, corrupt] of [
-  ["truncated JSON", '{"harbor.watchevents.v1.p1": "[{\\"id'],
-  ["an array", '["harbor.watchevents.v1.p1"]'],
+  ["truncated JSON", '{"havoc.watchevents.v1.p1": "[{\\"id'],
+  ["an array", '["havoc.watchevents.v1.p1"]'],
   ["an empty file", ""],
 ] as const) {
   test(`a corrupt user-data.json (${name}) keeps localStorage and is rewritten from it`, async () => {
@@ -115,12 +115,12 @@ for (const [name, corrupt] of [
 test("an unreadable file leaves localStorage alone and is never overwritten", async () => {
   reset(JSON.stringify({ [KEY]: "on disk" }));
   readFails = true;
-  localStorage.setItem("harbor.watchevents.v1.p2", "local");
+  localStorage.setItem("havoc.watchevents.v1.p2", "local");
   const store = await fresh();
   await store.loadDurableStore();
   store.durableSetItem(KEY, "x");
   await store.flushDurableStore();
-  assert.equal(localStorage.getItem("harbor.watchevents.v1.p2"), "local");
+  assert.equal(localStorage.getItem("havoc.watchevents.v1.p2"), "local");
   assert.deepEqual(fileKeys(), { [KEY]: "on disk" });
 });
 
@@ -130,15 +130,15 @@ test("setItemWithRecovery reaches user-data.json for durable keys only", async (
   await store.loadDurableStore();
   const { setItemWithRecovery } = await import("../src/lib/storage-recovery.ts");
   assert.equal(setItemWithRecovery(KEY, "via recovery"), true);
-  assert.equal(setItemWithRecovery("harbor.omdb.v1", "cache"), true);
+  assert.equal(setItemWithRecovery("havoc.omdb.v1", "cache"), true);
   await store.flushDurableStore();
   assert.deepEqual(fileKeys(), { [KEY]: "via recovery" });
 });
 
 test("profile keys separated by a colon are durable too", async () => {
   const { isDurableKey } = await fresh();
-  assert.equal(isDurableKey("harbor.watchevents.v1"), true);
-  assert.equal(isDurableKey("harbor.watchevents.v1.p1"), true);
-  assert.equal(isDurableKey("harbor.watchevents.v1:p1"), true);
-  assert.equal(isDurableKey("harbor.watchevents.v10"), false);
+  assert.equal(isDurableKey("havoc.watchevents.v1"), true);
+  assert.equal(isDurableKey("havoc.watchevents.v1.p1"), true);
+  assert.equal(isDurableKey("havoc.watchevents.v1:p1"), true);
+  assert.equal(isDurableKey("havoc.watchevents.v10"), false);
 });

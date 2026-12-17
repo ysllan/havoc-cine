@@ -4,7 +4,7 @@ use serde_json::json;
 
 struct Fixture { base: PathBuf, root: PathBuf }
 impl Fixture {
-    fn new() -> Self { let base = std::env::var_os("HARBOR_GAME_TEST_ROOT").map(PathBuf::from).unwrap_or_else(std::env::temp_dir); fs::create_dir_all(&base).unwrap(); let root = base.join(format!("minecraft-pack-state-{}", uuid::Uuid::new_v4())); fs::create_dir(&root).unwrap(); Self { base, root } }
+    fn new() -> Self { let base = std::env::var_os("HAVOC_GAME_TEST_ROOT").map(PathBuf::from).unwrap_or_else(std::env::temp_dir); fs::create_dir_all(&base).unwrap(); let root = base.join(format!("minecraft-pack-state-{}", uuid::Uuid::new_v4())); fs::create_dir(&root).unwrap(); Self { base, root } }
     fn file(&self, path: &str, bytes: &[u8]) { let mut target = instances::create_file(&self.root, path).unwrap(); target.write_all(bytes).unwrap(); }
 }
 impl Drop for Fixture { fn drop(&mut self) { let root = self.root.canonicalize().unwrap(); assert!(root.starts_with(self.base.canonicalize().unwrap())); assert!(root.file_name().unwrap().to_string_lossy().starts_with("minecraft-pack-state-")); fs::remove_dir_all(root).unwrap(); } }
@@ -35,7 +35,7 @@ fn pack_update_conflicts_never_claim_modified_or_unmanaged_code() {
 
 #[test]
 fn pack_receipts_reject_traversal_collisions_reserved_metadata_and_changed_hash_input() {
-    for paths in [vec!["../escape"], vec!["mods/X.jar", "mods/x.jar"], vec!["mods", "mods/test.jar"], vec!["mods/.harbor-mods.json"], vec![".harbor-test/value"]] { assert!(validate(&state(paths.iter().map(|p| file(p, b"x")).collect())).is_err()); }
+    for paths in [vec!["../escape"], vec!["mods/X.jar", "mods/x.jar"], vec!["mods", "mods/test.jar"], vec!["mods/.havoc-mods.json"], vec![".havoc-test/value"]] { assert!(validate(&state(paths.iter().map(|p| file(p, b"x")).collect())).is_err()); }
     assert!(hash(Cursor::new(b"longer"), 3, &AtomicBool::new(false)).is_err()); assert!(hash(Cursor::new(b"short"), 20, &AtomicBool::new(false)).is_err());
     assert_eq!(hash(Cursor::new(b"x"), 1, &AtomicBool::new(true)), Err("instance_canceled"));
     let f = Fixture::new(); f.file("mods", b"file, not folder"); assert!(observed(&f.root, "mods/new.jar", &AtomicBool::new(false)).is_err());

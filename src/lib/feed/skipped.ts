@@ -1,7 +1,7 @@
 import { durableSetItem } from "@/lib/durable-store";
 
-const SNOOZE_KEY = "harbor.feed.skipped";
-const BLOCK_KEY = "harbor.feed.blocked";
+const SNOOZE_KEY = "havoc.feed.skipped";
+const BLOCK_KEY = "havoc.feed.blocked";
 const SNOOZE_MS = 14 * 24 * 60 * 60 * 1000;
 
 type SnoozeMap = Record<string, number>;

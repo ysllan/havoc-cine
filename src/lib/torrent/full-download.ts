@@ -2,7 +2,7 @@ const controllers = new Map<string, AbortController>();
 
 export function fullDownloadEnabled(): boolean {
   try {
-    const raw = localStorage.getItem("harbor.settings");
+    const raw = localStorage.getItem("havoc.settings");
     if (!raw) return false;
     return (JSON.parse(raw) as { torrentFullDownload?: boolean }).torrentFullDownload === true;
   } catch {

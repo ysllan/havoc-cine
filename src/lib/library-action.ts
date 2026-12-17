@@ -34,7 +34,7 @@ export type LibraryActionResult = MediaActionResult & {
 
 type ProviderOutcome = MediaActionResult["outcomes"][number];
 
-const SCOPE_PREFIX = "harbor.libraryAddScope.v1.";
+const SCOPE_PREFIX = "havoc.libraryAddScope.v1.";
 const scopeSubs = new Set<() => void>();
 let scopeCache: { key: string; value: LibraryAddScope } | null = null;
 
@@ -159,7 +159,7 @@ async function additiveAnimeTrackers(
   return Promise.all(jobs);
 }
 
-/** Save/remove through Harbor plus every connected tracker. Simkl existing statuses are never changed. */
+/** Save/remove through Havoc Cine plus every connected tracker. Simkl existing statuses are never changed. */
 export async function setLibraryMembership(
   input: LibraryActionInput,
   on: boolean,
@@ -168,11 +168,11 @@ export async function setLibraryMembership(
 ): Promise<LibraryActionResult> {
   const base = await setContextWatchlist(input, on, policy);
   const localUpdated = base.outcomes.some(
-    (outcome) => outcome.provider === "Harbor" && outcome.status === "updated",
+    (outcome) => outcome.provider === "Havoc Cine" && outcome.status === "updated",
   );
   if (!on && localUpdated) clearWatchlistAggregate(input);
   const localFailed = base.outcomes.some(
-    (outcome) => outcome.provider === "Harbor" && outcome.status === "failed",
+    (outcome) => outcome.provider === "Havoc Cine" && outcome.status === "failed",
   );
   const extras =
     !localFailed && scope === "all" && isAnimeInput(input)
@@ -196,8 +196,8 @@ if (typeof window !== "undefined") {
     scopeCache = null;
     notifyScope();
   };
-  window.addEventListener("harbor:active-profile-changed", onScopeReset);
-  window.addEventListener("harbor:profiles-updated", onScopeReset);
-  window.addEventListener("harbor:nuvio-profile-changed", onScopeReset);
-  window.addEventListener("harbor:nuvio-state-changed", onScopeReset);
+  window.addEventListener("havoc:active-profile-changed", onScopeReset);
+  window.addEventListener("havoc:profiles-updated", onScopeReset);
+  window.addEventListener("havoc:nuvio-profile-changed", onScopeReset);
+  window.addEventListener("havoc:nuvio-state-changed", onScopeReset);
 }

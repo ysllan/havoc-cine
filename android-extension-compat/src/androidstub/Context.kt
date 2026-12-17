@@ -5,7 +5,7 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.content.res.Resources
 import android.net.ConnectivityManager
-import harbor.compat.host.PlatformHost
+import havoc.compat.host.PlatformHost
 import java.io.File
 
 open class Context {

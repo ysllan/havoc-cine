@@ -40,7 +40,7 @@ function harness() {
 
 test("beta 0.9.125 notes are available without a GitHub request", async () => {
   const h = harness();
-  assert.equal((await h.api.releaseNote("0.9.125"))?.title, "Harbor Beta 0.9.125");
+  assert.equal((await h.api.releaseNote("0.9.125"))?.title, "Havoc Cine Beta 0.9.125");
   assert.equal(h.requests().length, 0);
   assert.equal(await h.api.releaseNote(null), null);
 });
@@ -66,6 +66,6 @@ test("beta notes include Talal's note and credits without advertising the privat
   const note = bundled.notes["0.9.125"];
   assert.ok(note.sections.some((s: { heading: string }) => s.heading === "A note from Talal"));
   assert.match(JSON.stringify(note), /stable release will be published soon/);
-  assert.doesNotMatch(JSON.stringify(note), /harborsystem\.online/i);
+  assert.doesNotMatch(JSON.stringify(note), /havocsystem\.online/i);
   assert.match(JSON.stringify(note), /Thunderhawkk/);
 });

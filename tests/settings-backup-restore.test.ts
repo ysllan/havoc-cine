@@ -88,7 +88,7 @@ test("full backup preserves all profile settings and trusts canonical active blo
 });
 
 test("legacy mirror and v1 blobs restore even when an existing canonical key would otherwise shadow them", () => {
-  for (const key of [MIRROR_KEY, "harbor.settings.v1"]) {
+  for (const key of [MIRROR_KEY, "havoc.settings.v1"]) {
     const plan = planSettingsRestore(
       {
         [key]: JSON.stringify({ tmdbKey: "legacy" }),
@@ -101,8 +101,8 @@ test("legacy mirror and v1 blobs restore even when an existing canonical key wou
 });
 
 test("no settings in the selected backup means no settings write", () => {
-  assert.equal(planSettingsRestore({ "harbor.parental": "{}" }, linked), null);
-  assert.equal(isSettingsBackupBlob("harbor.settingsNew.v1"), false);
+  assert.equal(planSettingsRestore({ "havoc.parental": "{}" }, linked), null);
+  assert.equal(isSettingsBackupBlob("havoc.settingsNew.v1"), false);
 });
 
 test("invalid or ambiguous settings do not silently become defaults or choose another profile", () => {
@@ -196,7 +196,7 @@ function fixture(failNative = false) {
     "@/lib/local-library": {},
   });
   const incoming = {
-    format: "harbor-backup",
+    format: "havoc-backup",
     version: 1,
     app: "test",
     exportedAt: "",

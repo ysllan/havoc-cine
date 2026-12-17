@@ -1,6 +1,6 @@
 import { durableSetItem } from "@/lib/durable-store";
 
-const KEY = "harbor.ratings.imports.v1";
+const KEY = "havoc.ratings.imports.v1";
 const KEEP = 10;
 const SLACK_MS = 5000;
 

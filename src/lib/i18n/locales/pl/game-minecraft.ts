@@ -299,7 +299,7 @@ export default {
   "games.minecraft.instances.phase.overrides": "Stosowanie konfiguracji paczki…",
   "games.minecraft.instances.phase.done": "Pliki zainstalowane",
   "games.minecraft.instances.folderError":
-    "Wybierz dostępny lokalny folder dla tego profilu Harbor.",
+    "Wybierz dostępny lokalny folder dla tego profilu Havoc Cine.",
   "games.minecraft.instances.writeError":
     "Nie można zapisać instancji. Sprawdź uprawnienia folderu i wolne miejsce.",
   "games.minecraft.instances.readError":
@@ -315,7 +315,7 @@ export default {
   "games.minecraft.instances.formatError": "To nie jest poprawne, obsługiwane archiwum .mrpack.",
   "games.minecraft.instances.loaderError": "Ta paczka używa nieznanego lub sprzecznego loadera.",
   "games.minecraft.instances.sourceError":
-    "Ta paczka wymaga źródła pobierania nieobsługiwanego przez Harbor.",
+    "Ta paczka wymaga źródła pobierania nieobsługiwanego przez Havoc Cine.",
   "games.minecraft.instances.limitError":
     "Paczka lub biblioteka przekracza obsługiwany limit rozmiaru.",
   "games.minecraft.instances.busyError":
@@ -371,7 +371,7 @@ export default {
     "Połącz Microsoft, aby zobaczyć skórkę i peleryny Minecraft oraz zastosować własne projekty.",
   "games.minecraft.account.desktop": "Otwórz HAVOC CINE na komputerze, aby połączyć konto Minecraft.",
   "games.minecraft.account.setup":
-    "Logowanie Microsoft nie jest jeszcze skonfigurowane w tej wersji Harbor. Nadal możesz edytować skórki lokalnie.",
+    "Logowanie Microsoft nie jest jeszcze skonfigurowane w tej wersji Havoc Cine. Nadal możesz edytować skórki lokalnie.",
   "games.minecraft.account.codeNote": "Wpisz ten kod na stronie logowania Microsoft.",
   "games.minecraft.account.copy": "Kopiuj kod",
   "games.minecraft.account.openMicrosoft": "Kontynuuj w Microsoft",
@@ -434,7 +434,7 @@ export default {
   "games.minecraft.editHint":
     "Strzałki przesuwają między pikselami. Enter maluje. Ctrl / ⌘ Z cofa.",
   "games.minecraft.library": "Twoje skórki",
-  "games.minecraft.localNote": "Zapisane na tym urządzeniu dla tego profilu Harbor.",
+  "games.minecraft.localNote": "Zapisane na tym urządzeniu dla tego profilu Havoc Cine.",
   "games.minecraft.new": "Nowa skórka",
   "games.minecraft.empty":
     "Importuj skórkę lub zacznij malować. Zmiany zapisują się automatycznie.",

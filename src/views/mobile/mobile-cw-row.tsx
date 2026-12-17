@@ -167,18 +167,18 @@ export function useMobileCw(limit = 14, includeAdvanceSources = false): LibraryI
   useEffect(() => {
     const bump = () => setLocalVersion((v) => v + 1);
     const unsub = subscribeLocalCw(bump);
-    window.addEventListener("harbor:account-provider-changed", bump);
-    window.addEventListener("harbor:nuvio-progress-pushed", bump);
-    window.addEventListener("harbor:nuvio-progress-deleted", bump);
-    window.addEventListener("harbor:nuvio-playback-synced", bump);
-    window.addEventListener("harbor:nuvio-profile-changed", bump);
+    window.addEventListener("havoc:account-provider-changed", bump);
+    window.addEventListener("havoc:nuvio-progress-pushed", bump);
+    window.addEventListener("havoc:nuvio-progress-deleted", bump);
+    window.addEventListener("havoc:nuvio-playback-synced", bump);
+    window.addEventListener("havoc:nuvio-profile-changed", bump);
     return () => {
       unsub();
-      window.removeEventListener("harbor:account-provider-changed", bump);
-      window.removeEventListener("harbor:nuvio-progress-pushed", bump);
-      window.removeEventListener("harbor:nuvio-progress-deleted", bump);
-      window.removeEventListener("harbor:nuvio-playback-synced", bump);
-      window.removeEventListener("harbor:nuvio-profile-changed", bump);
+      window.removeEventListener("havoc:account-provider-changed", bump);
+      window.removeEventListener("havoc:nuvio-progress-pushed", bump);
+      window.removeEventListener("havoc:nuvio-progress-deleted", bump);
+      window.removeEventListener("havoc:nuvio-playback-synced", bump);
+      window.removeEventListener("havoc:nuvio-profile-changed", bump);
     };
   }, []);
 

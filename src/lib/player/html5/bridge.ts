@@ -1096,7 +1096,7 @@ export function createHtml5Bridge(): PlayerBridge {
       try {
         navigator.mediaSession.metadata = new MediaMetadata({
           title: info.title,
-          artist: info.artist ?? "Harbor",
+          artist: info.artist ?? "Havoc Cine",
           artwork: info.artwork ? [{ src: info.artwork, sizes: "512x512" }] : [],
         });
       } catch {}
@@ -1125,7 +1125,7 @@ export function createHtml5Bridge(): PlayerBridge {
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = path.split(/[\\/]/).pop() || "harbor-frame.png";
+        a.download = path.split(/[\\/]/).pop() || "havoc-frame.png";
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
         return { ok: true, path };

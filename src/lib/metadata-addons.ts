@@ -15,7 +15,7 @@ export function metadataAddonKey(addon: Addon): string {
 
 export function readMetadataAddonOrder(): string[] {
   try {
-    const value = JSON.parse(localStorage.getItem("harbor.settings") ?? "{}").metadataAddonOrder;
+    const value = JSON.parse(localStorage.getItem("havoc.settings") ?? "{}").metadataAddonOrder;
     return Array.isArray(value)
       ? value.filter((key): key is string => typeof key === "string")
       : [];

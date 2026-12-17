@@ -1,11 +1,11 @@
 use serde_json::Value;
 
-/// Match Harbor's supported UI language codes, rather than the Windows locale.
+/// Match Havoc Cine's supported UI language codes, rather than the Windows locale.
 /// The app saves its active profile's settings to the same settings.json file.
 fn saved_ui_language(contents: &str) -> Option<&'static str> {
     let settings: Value = serde_json::from_str(contents).ok()?;
     let raw = settings.get("uiLanguage")?.as_str()?.trim();
-    // Match Harbor's normalizeLanguage() behavior for a regional language code.
+    // Match Havoc Cine's normalizeLanguage() behavior for a regional language code.
     let base = raw.split(['-', '_']).next()?.to_ascii_lowercase();
     match base.as_str() {
         "en" => Some("en"),
@@ -28,16 +28,16 @@ fn saved_ui_language(contents: &str) -> Option<&'static str> {
     }
 }
 
-/// Returns the language configured in an *installed* copy of Harbor.
+/// Returns the language configured in an *installed* copy of Havoc Cine.
 /// This is a read-only best-effort lookup; a fresh install or an unavailable
-/// settings file leaves Shipyard's normal English default intact.
+/// settings file leaves Installer's normal English default intact.
 #[tauri::command]
-pub fn installed_harbor_language() -> Option<String> {
-    // Do not take a stale settings file to mean Harbor is still installed.
+pub fn installed_havoc_language() -> Option<String> {
+    // Do not take a stale settings file to mean Havoc Cine is still installed.
     crate::install::scan_uninstall_roots()?;
     let roaming = std::env::var_os("APPDATA")?;
     let path = std::path::PathBuf::from(roaming)
-        .join("app.harbor")
+        .join("gg.havoc.cine")
         .join("settings.json");
     let contents = std::fs::read_to_string(path).ok()?;
     saved_ui_language(&contents).map(str::to_owned)
@@ -48,7 +48,7 @@ mod tests {
     use super::saved_ui_language;
 
     #[test]
-    fn reads_existing_harbor_ui_language() {
+    fn reads_existing_havoc_ui_language() {
         assert_eq!(saved_ui_language(r#"{"uiLanguage":"ja","region":"JP"}"#), Some("ja"));
         assert_eq!(saved_ui_language(r#"{"uiLanguage":"hi"}"#), Some("hi"));
         assert_eq!(saved_ui_language(r#"{"uiLanguage":"pt-BR"}"#), Some("pt"));

@@ -17,7 +17,7 @@ import { TabBtn, type Tab } from "@/views/library/shared";
 import { TraktTab } from "@/views/library/trakt-tab";
 import { WatchlistTab } from "@/views/library/watchlist-tab";
 
-const TAB_KEY = "harbor.library.tab";
+const TAB_KEY = "havoc.library.tab";
 
 function readSavedTab(): Tab {
   try {

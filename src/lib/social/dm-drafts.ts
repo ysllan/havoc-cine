@@ -2,7 +2,7 @@ import type { DmMessage } from "./dm";
 
 // An unsent message per conversation: its text, the message it answers and the picture it holds,
 // so closing or minimizing Messages does not throw it away. Held in memory only: it is gone when
-// Harbor closes or the account changes. A picture's preview lives as long as its draft.
+// Havoc Cine closes or the account changes. A picture's preview lives as long as its draft.
 export type DmDraft = {
   text: string;
   replyTo: DmMessage | null;

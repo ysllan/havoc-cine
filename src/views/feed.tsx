@@ -80,7 +80,7 @@ export function FeedView({ onOpenProfile }: { onOpenProfile?: (handle: string) =
             {Array.from({ length: 6 }).map((_, i) => (
               <div
                 key={i}
-                className="harbor-shimmer relative h-[88px] rounded-lg ring-1 ring-edge-soft"
+                className="havoc-shimmer relative h-[88px] rounded-lg ring-1 ring-edge-soft"
                 style={{ ["--ai-delay" as string]: `${i * 90}ms` }}
               />
             ))}

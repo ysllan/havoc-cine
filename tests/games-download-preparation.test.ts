@@ -91,7 +91,7 @@ test("unsafe destination names cannot be submitted; legitimate Unicode stays int
     "a/b",
     "a\\b",
     "a".repeat(181),
-    ".harbor-stage",
+    ".havoc-stage",
     "bad\0name",
   ])
     assert.equal(

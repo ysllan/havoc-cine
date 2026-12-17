@@ -17,11 +17,11 @@ def resign(app: Path, entitlements: Path) -> None:
     values = plistlib.loads(entitlements.read_bytes())
     if values.get("com.apple.security.cs.disable-library-validation") is not True:
         raise RuntimeError("Entitlements must enable disable-library-validation for bundled ad-hoc libraries")
-    executable = app / "Contents/MacOS/harbor"
+    executable = app / "Contents/MacOS/havoc"
     frameworks = app / "Contents/Frameworks"
     libraries = sorted(frameworks.glob("*.dylib"))
     if not executable.is_file() or not any(path.name.startswith("libmpv.") for path in libraries):
-        raise RuntimeError("A complete Harbor executable and bundled libmpv are required before signing")
+        raise RuntimeError("A complete Havoc Cine executable and bundled libmpv are required before signing")
     # No --deep signing: it can re-sign nested code with unintended entitlements.
     # Every command must succeed; never turn a codesign failure into a warning.
     for binary in [*libraries, *sidecars(executable)]:

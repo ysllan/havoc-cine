@@ -20,9 +20,9 @@ pub async fn music_audio_settings_set(
     settings: MusicAudioSettings,
 ) -> Result<MusicAudioSettings, String> {
     if state.active_engine() == ACTIVE_MODULE {
-        // Harbor retains the original settings file and is authoritative for persistence.
+        // Havoc Cine retains the original settings file and is authoritative for persistence.
         // Apply the native settings before committing them to disk, restoring the prior
-        // sidecar configuration if Harbor fails to persist the update.
+        // sidecar configuration if Havoc Cine fails to persist the update.
         let previous = state.engine.audio_settings()?;
         let applied: MusicAudioSettings = serde_json::from_value(
             m3u::module_request_async(serde_json::json!({
@@ -113,7 +113,7 @@ pub async fn music_broadcast_start(
     device: Option<String>,
 ) -> Result<super::super::engine::BroadcastStatus, String> {
     if state.active_engine()==ACTIVE_MODULE {
-        // Retain Harbor's established virtual-device classification and
+        // Retain Havoc Cine's established virtual-device classification and
         // interactive device selection instead of trusting arbitrary paths.
         let targets=state.engine.broadcast_targets().await?;
         let choice=device.or_else(||targets.devices.first().map(|d|d.name.clone()))

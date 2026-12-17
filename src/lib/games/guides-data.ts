@@ -214,7 +214,7 @@ const discard = new Set([
   "meta",
   "template",
 ]);
-/** Reconstruct provider content; remote CSS, scripts, attributes and frames never enter Harbor. */
+/** Reconstruct provider content; remote CSS, scripts, attributes and frames never enter Havoc Cine. */
 export function sanitizeGuideHtml(html: string, base: string): string {
   const source = document.createElement("template"),
     result = document.createElement("template");

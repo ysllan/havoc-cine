@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { HarborMark, HavocWordmark } from "@/components/icons/harbor-mark";
+import { HavocMark, HavocWordmark } from "@/components/icons/havoc-mark";
 import { CustomArtwork } from "@/components/custom-artwork";
 import { Poster } from "@/components/poster";
 import { topMovies, topSeries, type Meta } from "@/lib/cinemeta";
@@ -56,7 +56,7 @@ export function SplashStep({ onAdvance }: { onAdvance: () => void }) {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(139,15,27,0.22) 0%, rgba(7,7,9,0.88) 54%, rgba(7,7,9,0.98) 100%)",
+            "radial-gradient(ellipse at center, rgba(124,58,237,0.22) 0%, rgba(7,7,9,0.88) 54%, rgba(7,7,9,0.98) 100%)",
         }}
       />
       <div className="relative flex h-full flex-col items-center justify-center gap-4 text-center">
@@ -65,7 +65,7 @@ export function SplashStep({ onAdvance }: { onAdvance: () => void }) {
           className="h-44 w-64"
           fallback={
             <h1 className="animate-splash-title flex items-center gap-4 font-display leading-none text-ink">
-              <HarborMark className="h-16 w-16 shrink-0 drop-shadow-[0_0_28px_rgba(225,29,46,0.35)] sm:h-20 sm:w-20" />
+              <HavocMark className="h-16 w-16 shrink-0 drop-shadow-[0_0_28px_rgba(0,255,135,0.35)] sm:h-20 sm:w-20" />
               <HavocWordmark size="xl" />
             </h1>
           }
@@ -74,7 +74,7 @@ export function SplashStep({ onAdvance }: { onAdvance: () => void }) {
           className="animate-splash-title text-[12px] font-semibold uppercase tracking-[0.42em] text-ink-muted"
           style={{ animationDelay: "260ms" }}
         >
-          {t("Built for Adventure!")}
+          {t("Your movie night starts now")}
         </p>
       </div>
     </div>

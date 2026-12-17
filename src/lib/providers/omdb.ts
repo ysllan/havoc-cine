@@ -38,9 +38,9 @@ export type OmdbBudget = {
   keyInvalid: boolean;
 };
 
-const CACHE_KEY = "harbor.omdb.v1";
-const BUDGET_KEY = "harbor.omdb.budget";
-const MISS_KEY = "harbor.omdb.misses";
+const CACHE_KEY = "havoc.omdb.v1";
+const BUDGET_KEY = "havoc.omdb.budget";
+const MISS_KEY = "havoc.omdb.misses";
 const STALE_MS = 90 * 24 * 60 * 60 * 1000;
 const MISS_TTL_MS = 24 * 60 * 60 * 1000;
 const PREFETCH_THRESHOLD = 0.9;

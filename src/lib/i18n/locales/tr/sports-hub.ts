@@ -122,7 +122,7 @@ export default {
   Constructors: "Takımlar",
   "Coverage varies by league. Streams depend on your available sources.":
     "Kapsam lige göre değişir. Yayınlar mevcut kaynaklarınıza bağlıdır.",
-  "Delivery failed. Retrying while Harbor is open.":
+  "Delivery failed. Retrying while Havoc Cine is open.":
     "Gönderilemedi. HAVOC CINE açıkken tekrar denenecek.",
   Driver: "Pilot",
   Drivers: "Pilotlar",
@@ -157,7 +157,7 @@ export default {
   "From the biggest leagues to a new favorite sport.": "En büyük liglerden yeni favori sporunuza.",
   "Inside the paddock": "Padokta",
   "Jump to today": "Bugüne git",
-  "Keep Harbor open to deliver reminders.": "Hatırlatıcıları göndermek için HAVOC CINE’ı açık tutun.",
+  "Keep Havoc Cine open to deliver reminders.": "Hatırlatıcıları göndermek için HAVOC CINE’ı açık tutun.",
   "Last saved score": "Son kaydedilen skor",
   "Last update": "Son güncelleme",
   "Latest saved scores": "Son kaydedilen skorlar",
@@ -279,9 +279,9 @@ export default {
     "Başka bir spor veya tarih deneyin. Kaynak kullanılamadığında kaydedilmiş takvimler burada görünür.",
   "Up to date": "Güncel",
   "Updating schedules…": "Takvimler güncelleniyor…",
-  "Use only sources you are authorized to access. Harbor does not bypass subscriptions or access restrictions.":
+  "Use only sources you are authorized to access. Havoc Cine does not bypass subscriptions or access restrictions.":
     "Yalnızca erişim yetkiniz olan kaynakları kullanın. HAVOC CINE abonelikleri veya erişim kısıtlamalarını aşmaz.",
-  "Use streams, M3U playlists and Xtream accounts you are authorized to access. Harbor does not provide subscriptions or bypass paywalls, DRM or access restrictions.":
+  "Use streams, M3U playlists and Xtream accounts you are authorized to access. Havoc Cine does not provide subscriptions or bypass paywalls, DRM or access restrictions.":
     "Erişim yetkiniz olan yayınları, M3U listelerini ve Xtream hesaplarını kullanın. HAVOC CINE abonelik sağlamaz; ödeme duvarlarını, DRM’yi veya erişim kısıtlamalarını aşmaz.",
   "View match statistics": "Maç istatistiklerini gör",
   "Watch with your sources": "Kendi kaynaklarınızla izleyin",

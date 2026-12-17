@@ -23,7 +23,7 @@ export type SubPreset = {
   >;
 };
 
-const KEY = "harbor.sub.presets.v1";
+const KEY = "havoc.sub.presets.v1";
 
 export const SEED_PRESETS: SubPreset[] = [
   {

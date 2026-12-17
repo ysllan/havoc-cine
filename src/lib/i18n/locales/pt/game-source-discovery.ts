@@ -42,12 +42,12 @@ export default {
 
   "games.sources.site.title": "Abrir um site",
   "games.sources.site.note":
-    "Cole uma página de download de qualquer site. O HAVOC CINE abre-a numa janela própria, escolhe lá o ficheiro, e ele é transferido para o Harbor.",
+    "Cole uma página de download de qualquer site. O HAVOC CINE abre-a numa janela própria, escolhe lá o ficheiro, e ele é transferido para o Havoc Cine.",
   "games.sources.site.url": "Ligação da página",
   "games.sources.site.open": "Abrir site",
   "games.sources.site.invalid": "Tem de ser uma ligação https pública.",
   "games.sources.browser.intro":
-    "Não precisa de conta de debrid. Escolha um arquivo no {host} e depois onde salvá-lo no Harbor.",
+    "Não precisa de conta de debrid. Escolha um arquivo no {host} e depois onde salvá-lo no Havoc Cine.",
   "games.sources.browser.fallback":
     "Se o download não começar sozinho, use o link alternativo que o {host} mostra na página. O HAVOC CINE captura o ficheiro na mesma.",
 
@@ -61,7 +61,7 @@ export default {
   "games.sources.browser.another": "Escolher outro arquivo",
 
   "games.sources.browser.failed":
-    "O {host} não conseguiu enviar o arquivo ao Harbor. Tente novamente ou abra no {host}.",
+    "O {host} não conseguiu enviar o arquivo ao Havoc Cine. Tente novamente ou abra no {host}.",
 
   "games.sources.browser.timeout":
     "O tempo para escolher o arquivo acabou. Abra o {host} novamente.",
@@ -196,7 +196,7 @@ export default {
 
   "games.sources.discovery.change": "Alterar link",
 
-  "games.sources.discovery.harbor": "Catálogo HAVOC CINE",
+  "games.sources.discovery.havoc": "Catálogo HAVOC CINE",
 
   "games.sources.discovery.community": "Catálogo compatível com Hydra",
 

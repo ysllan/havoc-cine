@@ -1,8 +1,8 @@
 import { fillStyle, SliderReset } from "@/components/slider";
-import { DEFAULT, HARBOR_CURSOR_SCALE } from "@/lib/settings/defaults";
+import { DEFAULT, HAVOC_CURSOR_SCALE } from "@/lib/settings/defaults";
 import { Dropdown } from "@/components/dropdown";
 import { GamesIcon } from "@/components/icons/games-icon";
-import harborCursorIcon from "@/assets/harbor-cursor.svg";
+import havocCursorIcon from "@/assets/havoc-cursor.svg";
 import {
   Droplet,
   Hourglass,
@@ -58,13 +58,13 @@ export function AmbienceSection() {
       <Section
         title={t("Screensaver")}
         subtitle={t(
-          "When Harbor sits idle in the foreground, it drifts through cinematic backdrops with a clock and what's trending. Any movement or key brings you back. Off by default.",
+          "When Havoc Cine sits idle in the foreground, it drifts through cinematic backdrops with a clock and what's trending. Any movement or key brings you back. Off by default.",
         )}
       >
         <SettingGroup>
           <ToggleRow
             label={t("Ambient screensaver")}
-            sub={t("Drift through cinematic backdrops while Harbor sits idle.")}
+            sub={t("Drift through cinematic backdrops while Havoc Cine sits idle.")}
             value={settings.screensaver}
             onChange={(v) => update({ screensaver: v })}
             leading={<Moon size={18} strokeWidth={2} />}
@@ -104,7 +104,7 @@ export function AmbienceSection() {
               <SettingRow
                 icon={<Hourglass size={18} strokeWidth={2} />}
                 label={t("Start after")}
-                desc={t("How long Harbor waits before drifting off.")}
+                desc={t("How long Havoc Cine waits before drifting off.")}
               >
                 <Picker
                   value={String(settings.screensaverDelayMin)}
@@ -312,32 +312,32 @@ export function DisplaySection() {
         </SettingGroup>
       </Section>
 
-      <Section title={t("Harbor cursor")} bare>
+      <Section title={t("Havoc Cine cursor")} bare>
         <SettingGroup>
           <ToggleRow
-            label={t("Harbor cursor")}
-            sub={t("Use Harbor's anchor as your mouse pointer.")}
-            value={settings.harborCursor}
-            onChange={(harborCursor) => update({ harborCursor })}
+            label={t("Havoc Cine cursor")}
+            sub={t("Use Havoc Cine's anchor as your mouse pointer.")}
+            value={settings.havocCursor}
+            onChange={(havocCursor) => update({ havocCursor })}
             leading={
               <img
-                src={harborCursorIcon}
+                src={havocCursorIcon}
                 alt=""
                 draggable={false}
-                className={`size-[18px] object-contain ${settings.harborCursor ? "" : "grayscale"}`}
+                className={`size-[18px] object-contain ${settings.havocCursor ? "" : "grayscale"}`}
               />
             }
           />
-          {settings.harborCursor && (
+          {settings.havocCursor && (
             <SliderRow
-              label={t("settings.harborCursor.scale")}
-              desc={t("Adjust the size of Harbor's mouse pointer.")}
+              label={t("settings.havocCursor.scale")}
+              desc={t("Adjust the size of Havoc Cine's mouse pointer.")}
               icon={<ZoomIn size={18} strokeWidth={2} />}
-              value={settings.harborCursorScale}
-              {...HARBOR_CURSOR_SCALE}
-              readout={`${Math.round(settings.harborCursorScale * 100)}%`}
-              resetTo={DEFAULT.harborCursorScale}
-              onChange={(harborCursorScale) => update({ harborCursorScale })}
+              value={settings.havocCursorScale}
+              {...HAVOC_CURSOR_SCALE}
+              readout={`${Math.round(settings.havocCursorScale * 100)}%`}
+              resetTo={DEFAULT.havocCursorScale}
+              onChange={(havocCursorScale) => update({ havocCursorScale })}
             />
           )}
         </SettingGroup>
@@ -345,14 +345,14 @@ export function DisplaySection() {
 
       <Section
         title={t("Liquid Glass")}
-        subtitle={t("Frosted, refractive surfaces on Harbor's floating controls.")}
+        subtitle={t("Frosted, refractive surfaces on Havoc Cine's floating controls.")}
       >
         <SettingGroup>
           <ToggleRow
             label={t("Use liquid glass")}
             newId="theme:liquid-glass"
             sub={t(
-              "Use liquid glass for the search pill and row scroll arrows. The appearance settings below are shared by glass surfaces across Harbor.",
+              "Use liquid glass for the search pill and row scroll arrows. The appearance settings below are shared by glass surfaces across Havoc Cine.",
             )}
             value={settings.liquidGlass}
             onChange={(v) => update({ liquidGlass: v })}
@@ -481,7 +481,7 @@ export function SliderRow({
           step={step}
           value={value}
           onChange={(e) => onChange(Number(e.target.value))}
-          className="harbor-slider h-11 min-w-0 flex-1"
+          className="havoc-slider h-11 min-w-0 flex-1"
           style={fillStyle(value, min, max, step)}
         />
         <span className="w-[64px] shrink-0 text-end text-[15.5px] font-semibold tabular-nums text-ink">

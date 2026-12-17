@@ -223,7 +223,7 @@ mod tests {
         bytes[140..144].copy_from_slice(&131072u32.to_le_bytes());
         bytes[156..158].copy_from_slice(&4u16.to_le_bytes());
         bytes[168..176].copy_from_slice(&96u64.to_le_bytes());
-        let base = std::env::var_os("HARBOR_GAME_TEST_ROOT")
+        let base = std::env::var_os("HAVOC_GAME_TEST_ROOT")
             .map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir);
         fs::create_dir_all(&base).unwrap();

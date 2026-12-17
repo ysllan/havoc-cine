@@ -4,7 +4,7 @@
  */
 
 import {
-  getNuvioProfileIndexForHarborProfile,
+  getNuvioProfileIndexForHavocProfile,
   getNuvioAccountId,
   getOrCreateSyncClientId,
   isNuvioSignedIn,
@@ -57,8 +57,8 @@ export { isNuvioProviderActive };
  * If this profile has uses_primary_addons set to true (the default for secondary profiles),
  * it returns slot 1 (Primary). If uses_primary_addons is false, it maintains its own slot (e.g. 2..6).
  */
-export function resolveEffectiveNuvioAddonSlot(harborProfileId?: string | number): number {
-  const slot = resolveNuvioProfileIndex(harborProfileId);
+export function resolveEffectiveNuvioAddonSlot(havocProfileId?: string | number): number {
+  const slot = resolveNuvioProfileIndex(havocProfileId);
   if (slot === 1) return 1;
   const state = loadNuvioState();
   const profile = state.profiles.find((p) => p.profile_index === slot);
@@ -68,35 +68,35 @@ export function resolveEffectiveNuvioAddonSlot(harborProfileId?: string | number
   return slot;
 }
 
-export function resolveNuvioProfileIndex(harborProfileId?: string | number): number {
-  if (typeof harborProfileId === "number") {
-    if (Number.isInteger(harborProfileId) && harborProfileId >= 1 && harborProfileId <= 6)
-      return harborProfileId;
-    if (harborProfileId === 0) return 1;
+export function resolveNuvioProfileIndex(havocProfileId?: string | number): number {
+  if (typeof havocProfileId === "number") {
+    if (Number.isInteger(havocProfileId) && havocProfileId >= 1 && havocProfileId <= 6)
+      return havocProfileId;
+    if (havocProfileId === 0) return 1;
   }
-  if (typeof harborProfileId === "string") {
-    const num = parseInt(harborProfileId, 10);
-    if (!isNaN(num) && num >= 1 && num <= 6 && String(num) === harborProfileId) {
+  if (typeof havocProfileId === "string") {
+    const num = parseInt(havocProfileId, 10);
+    if (!isNaN(num) && num >= 1 && num <= 6 && String(num) === havocProfileId) {
       return num;
     }
-    if (harborProfileId === "0") {
+    if (havocProfileId === "0") {
       return 1;
     }
-    if (harborProfileId.startsWith("nuvio-")) {
-      const idx = parseInt(harborProfileId.replace("nuvio-", ""), 10);
+    if (havocProfileId.startsWith("nuvio-")) {
+      const idx = parseInt(havocProfileId.replace("nuvio-", ""), 10);
       if (idx >= 1 && idx <= 6) return idx;
     }
   }
   if (isNuvioProviderActive()) {
     return getNuvioActiveSlot();
   }
-  if (typeof harborProfileId === "string" && harborProfileId) {
-    return getNuvioProfileIndexForHarborProfile(harborProfileId);
+  if (typeof havocProfileId === "string" && havocProfileId) {
+    return getNuvioProfileIndexForHavocProfile(havocProfileId);
   }
   return getNuvioActiveSlot();
 }
 
-const WATCH_PROGRESS_CACHE_PREFIX = "harbor.nuvio.watch_progress.";
+const WATCH_PROGRESS_CACHE_PREFIX = "havoc.nuvio.watch_progress.";
 // Full-table snapshots are the only way to confirm remote deletions, but they
 // are also the most expensive path. Routine pulls use the RPC batch; a full
 // snapshot is forced by a pending mutation or by this interval.
@@ -120,7 +120,7 @@ function coordinate(row: NuvioCoordinate): string {
 }
 
 export function getPendingSyncKey(slot: number, accountId: string): string {
-  return `harbor.nuvio.pending-sync.v1.${accountId}.slot.${slot}`;
+  return `havoc.nuvio.pending-sync.v1.${accountId}.slot.${slot}`;
 }
 const pendingKey = getPendingSyncKey;
 
@@ -203,7 +203,7 @@ function recordPending(
     };
   }
   persistCritical(pendingKey(slot, accountId), JSON.stringify(changes));
-  window.dispatchEvent(new CustomEvent("harbor:nuvio-mutations-pending"));
+  window.dispatchEvent(new CustomEvent("havoc:nuvio-mutations-pending"));
   return Object.fromEntries(Object.entries(changes).filter(([, change]) => change.token === token));
 }
 
@@ -388,11 +388,11 @@ function applyPending<T extends NuvioCoordinate>(
 
 export function applyPendingWatchedItems(
   items: NuvioWatchedItem[],
-  harborProfileId?: string | number,
+  havocProfileId?: string | number,
 ): NuvioWatchedItem[] {
   const accountId = getNuvioAccountId();
   if (!accountId) return items;
-  const slot = resolveNuvioProfileIndex(harborProfileId);
+  const slot = resolveNuvioProfileIndex(havocProfileId);
   const pending = readPending(slot, accountId);
   return applyPending(items, slot, accountId, "watched", false, pending).items;
 }
@@ -641,13 +641,13 @@ export function startNuvioMutationRetry(): () => void {
     if (document.visibilityState === "visible") wake();
   };
   const events = [
-    "harbor:nuvio-state-changed",
-    "harbor:nuvio-profile-changed",
-    "harbor:account-provider-changed",
+    "havoc:nuvio-state-changed",
+    "havoc:nuvio-profile-changed",
+    "havoc:account-provider-changed",
   ];
   for (const event of events) window.addEventListener(event, onOwner);
   window.addEventListener("online", wake);
-  window.addEventListener("harbor:nuvio-mutations-pending", wake);
+  window.addEventListener("havoc:nuvio-mutations-pending", wake);
   document.addEventListener("visibilitychange", onVisible);
   onOwner();
   return () => {
@@ -655,7 +655,7 @@ export function startNuvioMutationRetry(): () => void {
     if (timer) clearTimeout(timer);
     for (const event of events) window.removeEventListener(event, onOwner);
     window.removeEventListener("online", wake);
-    window.removeEventListener("harbor:nuvio-mutations-pending", wake);
+    window.removeEventListener("havoc:nuvio-mutations-pending", wake);
     document.removeEventListener("visibilitychange", onVisible);
   };
 }
@@ -841,8 +841,8 @@ export function clearCachedWatchProgress(): void {
       const key = localStorage.key(i);
       if (
         key &&
-        (key.startsWith("harbor.nuvio.watch_progress.") ||
-          key.startsWith("harbor.nuvio.watch_progress.slot."))
+        (key.startsWith("havoc.nuvio.watch_progress.") ||
+          key.startsWith("havoc.nuvio.watch_progress.slot."))
       ) {
         toRemove.push(key);
       }
@@ -852,11 +852,11 @@ export function clearCachedWatchProgress(): void {
 }
 
 /**
- * Pushes watch progress to Nuvio for the active Harbor profile.
+ * Pushes watch progress to Nuvio for the active Havoc Cine profile.
  * Progress is saved in integer seconds.
  */
 export async function pushWatchProgressToNuvio(
-  harborProfileId: string | number | undefined,
+  havocProfileId: string | number | undefined,
   contentId: string,
   progressSeconds: number,
   durationSeconds: number,
@@ -868,7 +868,7 @@ export async function pushWatchProgressToNuvio(
 
   const accountId = getNuvioAccountId();
   if (!accountId) return false;
-  const profileIndex = resolveNuvioProfileIndex(harborProfileId);
+  const profileIndex = resolveNuvioProfileIndex(havocProfileId);
   const progSec = Math.max(0, Math.round(progressSeconds));
   const durSec = Math.max(0, Math.round(durationSeconds));
 
@@ -948,7 +948,7 @@ export async function pushWatchProgressToNuvio(
     );
 
     window.dispatchEvent(
-      new CustomEvent("harbor:nuvio-progress-pushed", { detail: { profileIndex, progressKey } }),
+      new CustomEvent("havoc:nuvio-progress-pushed", { detail: { profileIndex, progressKey } }),
     );
   } catch {}
 
@@ -959,7 +959,7 @@ export async function pushWatchProgressToNuvio(
  * Pushes watched items to Nuvio cloud via RPC or table fallback
  */
 export async function pushWatchedItemToNuvio(
-  harborProfileId: string | number | undefined,
+  havocProfileId: string | number | undefined,
   items: Array<{
     contentId: string;
     contentType?: string;
@@ -972,7 +972,7 @@ export async function pushWatchedItemToNuvio(
   if (!isNuvioSignedIn() || items.length === 0) return false;
   const accountId = getNuvioAccountId();
   if (!accountId) return false;
-  const profileIndex = resolveNuvioProfileIndex(harborProfileId);
+  const profileIndex = resolveNuvioProfileIndex(havocProfileId);
 
   // Update local watched cache immediately for instant snappy responsiveness
   try {
@@ -1029,7 +1029,7 @@ export async function pushWatchedItemToNuvio(
  * Deletes watched items from Nuvio cloud via RPC or table fallback
  */
 export async function deleteWatchedItemFromNuvio(
-  harborProfileId: string | number | undefined,
+  havocProfileId: string | number | undefined,
   keys: Array<{
     contentId: string;
     season?: number | null;
@@ -1039,7 +1039,7 @@ export async function deleteWatchedItemFromNuvio(
   if (!isNuvioSignedIn() || keys.length === 0) return false;
   const accountId = getNuvioAccountId();
   if (!accountId) return false;
-  const profileIndex = resolveNuvioProfileIndex(harborProfileId);
+  const profileIndex = resolveNuvioProfileIndex(havocProfileId);
 
   const seenKey = new Set<string>();
   const expandedKeys: Array<{
@@ -1094,7 +1094,7 @@ export function getDismissedNextUpStorageKey(
   accountId?: string | null,
 ): string {
   const acc = accountId || getNuvioAccountId() || "anon";
-  return `harbor.nuvio.dismissedNextUp.v1.${acc}.${profileIndex}`;
+  return `havoc.nuvio.dismissedNextUp.v1.${acc}.${profileIndex}`;
 }
 
 /**
@@ -1109,7 +1109,7 @@ export function readCachedDismissedNextUpKeys(
     let raw = localStorage.getItem(scopedKey);
     if (!raw) {
       // Migrate legacy unscoped storage key if present
-      const legacyKey = `harbor.nuvio.dismissedNextUp.v1.${profileIndex}`;
+      const legacyKey = `havoc.nuvio.dismissedNextUp.v1.${profileIndex}`;
       raw = localStorage.getItem(legacyKey);
       if (raw) {
         localStorage.setItem(scopedKey, raw);
@@ -1137,12 +1137,12 @@ export function writeCachedDismissedNextUpKeys(
   try {
     const scopedKey = getDismissedNextUpStorageKey(profileIndex, accountId);
     localStorage.setItem(scopedKey, JSON.stringify(Array.from(keys)));
-    localStorage.removeItem(`harbor.nuvio.dismissedNextUp.v1.${profileIndex}`);
+    localStorage.removeItem(`havoc.nuvio.dismissedNextUp.v1.${profileIndex}`);
   } catch {}
 }
 
 function getPendingDismissedNextUpKey(profileIndex: number, accountId: string): string {
-  return `harbor.nuvio.dismissedNextUp.pending.v1.${accountId}.slot.${profileIndex}`;
+  return `havoc.nuvio.dismissedNextUp.pending.v1.${accountId}.slot.${profileIndex}`;
 }
 
 function readPendingDismissedNextUpKeys(profileIndex: number, accountId: string): Set<string> {
@@ -1240,12 +1240,12 @@ const dismissedPullInflight = new Map<string, Promise<Set<string>>>();
  * reconcile mutates its working copy.
  */
 export async function pullDismissedNextUpKeysFromNuvio(
-  harborProfileId?: string | number,
+  havocProfileId?: string | number,
 ): Promise<Set<string>> {
   if (!isNuvioSignedIn()) return Promise.resolve(new Set());
   const originatingAccountId = getNuvioAccountId();
   if (!originatingAccountId) return Promise.resolve(new Set());
-  const profileIndex = resolveNuvioProfileIndex(harborProfileId);
+  const profileIndex = resolveNuvioProfileIndex(havocProfileId);
   const key = `${originatingAccountId}:${profileIndex}`;
   const existing = dismissedPullInflight.get(key);
   if (existing) return existing.then((keys) => new Set(keys));
@@ -1330,14 +1330,14 @@ async function pullDismissedNextUpKeysOnce(
  * when a user watches or marks a new episode of that series.
  */
 export async function undismissNextUpInNuvioCloud(
-  harborProfileId: string | number | undefined,
+  havocProfileId: string | number | undefined,
   contentId: string,
 ): Promise<boolean> {
   if (!isNuvioSignedIn()) return false;
   const accountId = getNuvioAccountId();
   if (!accountId) return false;
   const sameAccount = () => isNuvioSignedIn() && getNuvioAccountId() === accountId;
-  const profileIndex = resolveNuvioProfileIndex(harborProfileId);
+  const profileIndex = resolveNuvioProfileIndex(havocProfileId);
   const normalizedContentId = contentId.trim();
   if (!normalizedContentId) return false;
 
@@ -1428,7 +1428,7 @@ export async function undismissNextUpInNuvioCloud(
  * so that Nuvio Mobile's Next-Up engine never resurrects the card.
  */
 export async function dismissNextUpInNuvioCloud(
-  harborProfileId: string | number | undefined,
+  havocProfileId: string | number | undefined,
   contentId: string,
   season?: number | null,
   episode?: number | null,
@@ -1437,7 +1437,7 @@ export async function dismissNextUpInNuvioCloud(
   const accountId = getNuvioAccountId();
   if (!accountId) return false;
   const sameAccount = () => isNuvioSignedIn() && getNuvioAccountId() === accountId;
-  const profileIndex = resolveNuvioProfileIndex(harborProfileId);
+  const profileIndex = resolveNuvioProfileIndex(havocProfileId);
   const normalizedContentId = contentId.trim();
   if (!normalizedContentId) return false;
 
@@ -1531,13 +1531,13 @@ export async function dismissNextUpInNuvioCloud(
  * Marks an episode or movie as fully watched in Nuvio
  */
 export async function markWatchedInNuvio(
-  harborProfileId: string | number | undefined,
+  havocProfileId: string | number | undefined,
   contentId: string,
   season?: number | null,
   episode?: number | null,
   title?: string,
 ): Promise<boolean> {
-  return pushWatchedItemToNuvio(harborProfileId, [
+  return pushWatchedItemToNuvio(havocProfileId, [
     {
       contentId,
       contentType: season != null && episode != null ? "series" : "movie",
@@ -1549,7 +1549,7 @@ export async function markWatchedInNuvio(
   ]);
 }
 
-const WATCHED_ITEMS_CACHE_PREFIX = "harbor.nuvio.watched_items.";
+const WATCHED_ITEMS_CACHE_PREFIX = "havoc.nuvio.watched_items.";
 
 export function getWatchedItemsKey(slot: number, accountId?: string): string {
   const acc = accountId || getNuvioAccountId() || "anon";
@@ -1586,13 +1586,13 @@ export function writeCachedWatchedItems(
 const watchedPullInflight = new Map<string, Promise<NuvioWatchedItem[] | null>>();
 
 export function pullWatchedItemsFromNuvio(
-  harborProfileId?: string | number,
+  havocProfileId?: string | number,
   options?: { force?: boolean; allowInactiveSlot?: boolean },
 ): Promise<NuvioWatchedItem[] | null> {
   if (!isNuvioSignedIn() || !isNuvioProviderActive()) return Promise.resolve(null);
   const accountId = getNuvioAccountId();
   if (!accountId) return Promise.resolve(null);
-  const slot = resolveNuvioProfileIndex(harborProfileId);
+  const slot = resolveNuvioProfileIndex(havocProfileId);
   const key = `${accountId}:${slot}:${options?.force ? "force" : "normal"}:${
     options?.allowInactiveSlot ? "any" : "active"
   }`;
@@ -1832,13 +1832,13 @@ export function shouldAdvanceContentWatchedCard(
 
 // export async function reconcileNuvioWatched
 export function reconcileNuvioWatched(
-  harborProfileId?: string | number,
+  havocProfileId?: string | number,
   options?: { force?: boolean; skipPlaybackRebuild?: boolean },
 ): Promise<void> {
   if (!isNuvioSignedIn() || !isNuvioProviderActive()) return Promise.resolve();
   const accountId = getNuvioAccountId();
   if (!accountId) return Promise.resolve();
-  const slot = resolveNuvioProfileIndex(harborProfileId);
+  const slot = resolveNuvioProfileIndex(havocProfileId);
   const key = `${accountId}:${slot}:${options?.force ? "force" : "normal"}`;
   const existing = watchedReconcileInflight.get(key);
   if (existing) return existing;
@@ -1854,21 +1854,21 @@ export function reconcileNuvioWatched(
 }
 
 async function reconcileNuvioWatchedOnce(
-  harborProfileId?: string | number,
+  havocProfileId?: string | number,
   force = false,
   skipPlaybackRebuild = false,
 ): Promise<void> {
   if (!isNuvioSignedIn() || !isNuvioProviderActive()) return;
-  const profileIndex = resolveNuvioProfileIndex(harborProfileId);
+  const profileIndex = resolveNuvioProfileIndex(havocProfileId);
   const accountId = getNuvioAccountId();
   if (!accountId) return;
   const pending = readPending(profileIndex, accountId);
   const pendingWatched = Object.values(pending).some((change) => change.kind === "watched");
   const keys = [
-    `harbor.watchedFlag.${nuvioWatchedScope(profileIndex, accountId)}`,
-    `harbor.moviewatched.${nuvioWatchedScope(profileIndex, accountId)}`,
-    `harbor.manualwatched.v1.${nuvioWatchedScope(profileIndex, accountId)}`,
-    `harbor.manualunwatched.v1.${nuvioWatchedScope(profileIndex, accountId)}`,
+    `havoc.watchedFlag.${nuvioWatchedScope(profileIndex, accountId)}`,
+    `havoc.moviewatched.${nuvioWatchedScope(profileIndex, accountId)}`,
+    `havoc.manualwatched.v1.${nuvioWatchedScope(profileIndex, accountId)}`,
+    `havoc.manualunwatched.v1.${nuvioWatchedScope(profileIndex, accountId)}`,
   ];
   const before = keys.map((key) => localStorage.getItem(key));
   const pulled = await pullWatchedItemsFromNuvio(profileIndex, {
@@ -1940,8 +1940,8 @@ async function reconcileNuvioWatchedOnce(
   }
 
   try {
-    const scopedFlagKey = `harbor.watchedFlag.${nuvioWatchedScope(profileIndex, accountId)}`;
-    const scopedMovieKey = `harbor.moviewatched.${nuvioWatchedScope(profileIndex, accountId)}`;
+    const scopedFlagKey = `havoc.watchedFlag.${nuvioWatchedScope(profileIndex, accountId)}`;
+    const scopedMovieKey = `havoc.moviewatched.${nuvioWatchedScope(profileIndex, accountId)}`;
     for (const key of [scopedFlagKey, scopedMovieKey]) {
       const raw = localStorage.getItem(key);
       if (raw) {
@@ -2315,12 +2315,12 @@ async function reconcileNuvioWatchedOnce(
         cwKeepsCaughtUpForTimer(),
       );
       writeCachedNuvioPlaybackItems(profileIndex, built);
-      window.dispatchEvent(new CustomEvent("harbor:continue-watching-updated"));
+      window.dispatchEvent(new CustomEvent("havoc:continue-watching-updated"));
     }
   } catch {}
 
   window.dispatchEvent(
-    new CustomEvent("harbor:nuvio-watched-reconciled", { detail: { profileIndex } }),
+    new CustomEvent("havoc:nuvio-watched-reconciled", { detail: { profileIndex } }),
   );
 }
 
@@ -2329,7 +2329,7 @@ async function reconcileNuvioWatchedOnce(
  * Does NOT touch other episodes or dismiss the series from Up Next.
  */
 export async function deleteEpisodeWatchProgressFromNuvio(
-  harborProfileId: string | number | undefined,
+  havocProfileId: string | number | undefined,
   contentId: string,
   season: number,
   episode: number,
@@ -2337,7 +2337,7 @@ export async function deleteEpisodeWatchProgressFromNuvio(
   if (!isNuvioSignedIn()) return false;
   const accountId = getNuvioAccountId();
   if (!accountId) return false;
-  const profileIndex = resolveNuvioProfileIndex(harborProfileId);
+  const profileIndex = resolveNuvioProfileIndex(havocProfileId);
   const normalizedContentId = contentId.trim();
   if (!normalizedContentId) return false;
   const recorded = recordPending(
@@ -2388,7 +2388,7 @@ export async function deleteEpisodeWatchProgressFromNuvio(
 
   // 3. Dispatch local event
   window.dispatchEvent(
-    new CustomEvent("harbor:nuvio-progress-deleted", {
+    new CustomEvent("havoc:nuvio-progress-deleted", {
       detail: {
         profileIndex,
         contentId: normalizedContentId,
@@ -2404,7 +2404,7 @@ export async function deleteEpisodeWatchProgressFromNuvio(
 }
 
 export async function deleteWatchProgressFromNuvio(
-  harborProfileId: string | number | undefined,
+  havocProfileId: string | number | undefined,
   contentId: string,
   progressKey?: string,
   season?: number | null,
@@ -2414,7 +2414,7 @@ export async function deleteWatchProgressFromNuvio(
   const accountId = getNuvioAccountId();
   if (!accountId) return false;
 
-  const profileIndex = resolveNuvioProfileIndex(harborProfileId);
+  const profileIndex = resolveNuvioProfileIndex(havocProfileId);
   const normalizedContentId = contentId.trim();
   if (!normalizedContentId) return false;
 
@@ -2462,16 +2462,16 @@ export async function deleteWatchProgressFromNuvio(
       const filteredItems = existing.filter((i: any) => !idVariants.includes(i._id));
       writeCachedNuvioPlaybackItems(profileIndex, filteredItems);
     }
-    localStorage.removeItem(`harbor.nuvio.playback_items.slot.${profileIndex}`);
+    localStorage.removeItem(`havoc.nuvio.playback_items.slot.${profileIndex}`);
   } catch {}
 
   // Dispatch events to notify all UI stores immediately
   window.dispatchEvent(
-    new CustomEvent("harbor:nuvio-progress-deleted", {
+    new CustomEvent("havoc:nuvio-progress-deleted", {
       detail: { profileIndex, contentId: normalizedContentId, keys: Array.from(keysToDelete) },
     }),
   );
-  window.dispatchEvent(new CustomEvent("harbor:continue-watching-updated"));
+  window.dispatchEvent(new CustomEvent("havoc:continue-watching-updated"));
 
   const inClause = idVariants.map((id) => encodeURIComponent(id)).join(",");
   try {
@@ -2609,13 +2609,13 @@ function saveLatestNuvioLocalProgress(items: NuvioWatchProgress[], profileIndex:
 const progressPullInflight = new Map<string, Promise<NuvioWatchProgress[]>>();
 
 export function pullWatchProgressFromNuvio(
-  harborProfileId?: string | number,
+  havocProfileId?: string | number,
   options?: { force?: boolean },
 ): Promise<NuvioWatchProgress[]> {
   if (!isNuvioSignedIn() || !isNuvioProviderActive()) return Promise.resolve([]);
   const accountId = getNuvioAccountId();
   if (!accountId) return Promise.resolve([]);
-  const slot = resolveNuvioProfileIndex(harborProfileId);
+  const slot = resolveNuvioProfileIndex(havocProfileId);
   const activeSlot = resolveNuvioProfileIndex();
   const key = `${accountId}:${slot}:${activeSlot}:${options?.force ? "force" : "normal"}`;
   const existing = progressPullInflight.get(key);
@@ -2642,13 +2642,13 @@ export function pullWatchProgressFromNuvio(
  * the cloud snapshot is provably complete, never the local cache.
  */
 export function pullWatchProgressSnapshotFromNuvio(
-  harborProfileId: string | number,
+  havocProfileId: string | number,
   accountId?: string,
 ): Promise<NuvioWatchProgress[] | null> {
   if (!isNuvioSignedIn() || !isNuvioProviderActive()) return Promise.resolve(null);
   const resolvedAccountId = accountId || getNuvioAccountId();
   if (!resolvedAccountId) return Promise.resolve(null);
-  const slot = resolveNuvioProfileIndex(harborProfileId);
+  const slot = resolveNuvioProfileIndex(havocProfileId);
   const stillCurrent = () =>
     isNuvioSignedIn() && isNuvioProviderActive() && getNuvioAccountId() === resolvedAccountId;
   return pullWatchProgressOnce(slot, resolvedAccountId, stillCurrent, true, true);
@@ -2836,7 +2836,7 @@ async function pullWatchProgressOnce(
         ),
         accountId,
       );
-      localStorage.removeItem(`harbor.nuvio.playback_items.slot.${slot}`);
+      localStorage.removeItem(`havoc.nuvio.playback_items.slot.${slot}`);
     } catch {
       // A disposable playback cache cannot reject a verified progress snapshot.
     }
@@ -2846,7 +2846,7 @@ async function pullWatchProgressOnce(
   if (state.session?.user?.id === accountId)
     saveNuvioState({ ...state, lastSyncedAt: Date.now() }, { silent: true });
   window.dispatchEvent(
-    new CustomEvent("harbor:nuvio-progress-reconciled", {
+    new CustomEvent("havoc:nuvio-progress-reconciled", {
       detail: { profileIndex: slot, count: items.length },
     }),
   );
@@ -2860,7 +2860,7 @@ const memoryAddonCache = new Map<string, NuvioAddonItem[]>();
 
 export function getNuvioAddonsCacheKey(slot?: number, accountId?: string): string {
   const acc = accountId || getNuvioAccountId() || "default";
-  return `harbor.nuvio.addons.v1.${acc}.slot.${slot ?? 1}`;
+  return `havoc.nuvio.addons.v1.${acc}.slot.${slot ?? 1}`;
 }
 
 export function readCachedNuvioAddons(slot?: number, accountId?: string): NuvioAddonItem[] {
@@ -2896,7 +2896,7 @@ export function clearCachedNuvioAddons(): void {
     const toRemove: string[] = [];
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i);
-      if (key && key.startsWith("harbor.nuvio.addons.v1.")) {
+      if (key && key.startsWith("havoc.nuvio.addons.v1.")) {
         toRemove.push(key);
       }
     }
@@ -2909,11 +2909,11 @@ export function clearCachedNuvioAddons(): void {
  * If uses_primary_addons is enabled on this profile, pulls profile 1's addons.
  */
 export async function pullAddonsFromNuvio(
-  harborProfileId?: string | number,
+  havocProfileId?: string | number,
 ): Promise<NuvioAddonItem[]> {
   if (!isNuvioSignedIn()) return [];
 
-  const profileIndex = resolveEffectiveNuvioAddonSlot(harborProfileId);
+  const profileIndex = resolveEffectiveNuvioAddonSlot(havocProfileId);
 
   try {
     const res = await nuvioFetch(
@@ -2937,7 +2937,7 @@ export async function pullAddonsFromNuvio(
   }
 }
 
-const NUVIO_MANIFEST_CACHE_PREFIX = "harbor.nuvio.manifest_cache.v1.";
+const NUVIO_MANIFEST_CACHE_PREFIX = "havoc.nuvio.manifest_cache.v1.";
 const inflightAddonFetch = new Map<string, Promise<Addon[]>>();
 
 function getCachedNuvioManifest(url: string): Addon["manifest"] | null {
@@ -2961,13 +2961,13 @@ function setCachedNuvioManifest(url: string, manifest: Addon["manifest"]): void 
 }
 
 /**
- * Resolves full Harbor Addon objects from Nuvio for the given profile.
+ * Resolves full Havoc Cine Addon objects from Nuvio for the given profile.
  * Falls back to cache if network is unavailable or slow.
  */
-export function fetchNuvioAddons(harborProfileId?: string | number): Promise<Addon[]> {
+export function fetchNuvioAddons(havocProfileId?: string | number): Promise<Addon[]> {
   if (!isNuvioSignedIn()) return Promise.resolve([]);
 
-  const profileIndex = resolveEffectiveNuvioAddonSlot(harborProfileId);
+  const profileIndex = resolveEffectiveNuvioAddonSlot(havocProfileId);
   // A provider switch wakes home, the picker and the addons manager at once.
   // They all want the same list, so share one fetch (and its manifest burst).
   const key = `${getNuvioAccountId() ?? ""}:${profileIndex}`;
@@ -3031,12 +3031,12 @@ export function fetchNuvioAddons(harborProfileId?: string | number): Promise<Add
  * Pushes installed addons to Nuvio using the `sync_push_addons` RPC
  */
 export async function pushAddonsToNuvio(
-  harborProfileId: string | number,
+  havocProfileId: string | number,
   addons: NuvioAddonItem[],
 ): Promise<boolean> {
   if (!isNuvioSignedIn()) return false;
 
-  const profileIndex = resolveEffectiveNuvioAddonSlot(harborProfileId);
+  const profileIndex = resolveEffectiveNuvioAddonSlot(havocProfileId);
   writeCachedNuvioAddons(profileIndex, addons);
 
   try {
@@ -3070,11 +3070,11 @@ export async function pushAddonsToNuvio(
  * Adds an addon URL to the effective Nuvio profile's collection and syncs to Nuvio cloud.
  */
 export async function addAddonToNuvio(
-  harborProfileId: string | number,
+  havocProfileId: string | number,
   item: { url: string; name?: string },
 ): Promise<boolean> {
   if (!isNuvioSignedIn()) return false;
-  const slot = resolveEffectiveNuvioAddonSlot(harborProfileId);
+  const slot = resolveEffectiveNuvioAddonSlot(havocProfileId);
   const current = readCachedNuvioAddons(slot);
   const existingIdx = current.findIndex((a) => a.url === item.url);
   const updated = [...current];
@@ -3100,11 +3100,11 @@ export async function addAddonToNuvio(
  * Deletes an addon URL from the effective Nuvio profile's collection and syncs deletion to Nuvio cloud.
  */
 export async function deleteAddonFromNuvio(
-  harborProfileId: string | number,
+  havocProfileId: string | number,
   manifestUrl: string,
 ): Promise<boolean> {
   if (!isNuvioSignedIn()) return false;
-  const slot = resolveEffectiveNuvioAddonSlot(harborProfileId);
+  const slot = resolveEffectiveNuvioAddonSlot(havocProfileId);
   const current = readCachedNuvioAddons(slot);
   const remaining = current.filter(
     (a) => a.url !== manifestUrl && !a.url.endsWith(manifestUrl) && !manifestUrl.endsWith(a.url),

@@ -133,7 +133,7 @@ mod tests {
     use super::*;
     #[test] fn minecraft_launch_process_identity_is_stable() { let a=marker(std::process::id()).unwrap().unwrap();assert_eq!(Some(a),marker(std::process::id()).unwrap()); }
     #[test] fn minecraft_launch_restored_session_checks_creation_time() {
-        let base=PathBuf::from(std::env::var_os("HARBOR_GAME_TEST_ROOT").expect("QA directory"));fs::create_dir_all(&base).unwrap();let root=base.join(format!("launch-session-qa-{}",uuid::Uuid::new_v4()));fs::create_dir(&root).unwrap();
+        let base=PathBuf::from(std::env::var_os("HAVOC_GAME_TEST_ROOT").expect("QA directory"));fs::create_dir_all(&base).unwrap();let root=base.join(format!("launch-session-qa-{}",uuid::Uuid::new_v4()));fs::create_dir(&root).unwrap();
         let mut saved=Session{schema:1,id:uuid::Uuid::new_v4().to_string(),pid:std::process::id(),marker:marker(std::process::id()).unwrap().unwrap(),started_at:instances::now(),ended_at:None,exit_code:None};
         instances::write(&root,"session.json",&saved).unwrap();assert!(state(&root,true).unwrap().running);assert_eq!(idle(&root).unwrap_err(),"launch_running");assert!(state(&root,true).unwrap().log.is_none());
         saved.marker="0".into();instances::write(&root,"session.json",&saved).unwrap();let restored=state(&root,false).unwrap();assert!(!restored.running);assert!(restored.session.unwrap().ended_at.is_some());

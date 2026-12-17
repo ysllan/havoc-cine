@@ -41,7 +41,7 @@ export function AioStatusModal({
         role="dialog"
         aria-label={t("Service status")}
         onMouseDown={(e) => e.stopPropagation()}
-        className={`${closing ? "animate-dialog-out" : "animate-dialog-in"} flex max-h-[86vh] w-[min(640px,100%)] flex-col overflow-hidden rounded-md bg-surface harbor-float`}
+        className={`${closing ? "animate-dialog-out" : "animate-dialog-in"} flex max-h-[86vh] w-[min(640px,100%)] flex-col overflow-hidden rounded-md bg-surface havoc-float`}
       >
         <header className="flex items-start justify-between gap-4 px-6 pb-5 pt-5">
           <div className="flex min-w-0 items-center gap-3">
@@ -57,7 +57,7 @@ export function AioStatusModal({
               </span>
             )}
             <div className="flex min-w-0 flex-col gap-1">
-              <span className="harbor-settings-label">{t("Service status")}</span>
+              <span className="havoc-settings-label">{t("Service status")}</span>
               <span className="truncate text-[19px] font-semibold leading-[26px] tracking-tight text-ink">
                 {snapshot.addonName}
               </span>

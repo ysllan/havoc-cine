@@ -125,7 +125,7 @@ export default {
   Constructors: "Constructores",
   "Coverage varies by league. Streams depend on your available sources.":
     "La cobertura varía según la liga. Las transmisiones dependen de tus fuentes disponibles.",
-  "Delivery failed. Retrying while Harbor is open.":
+  "Delivery failed. Retrying while Havoc Cine is open.":
     "No se pudo entregar. Se reintentará mientras HAVOC CINE esté abierto.",
   Driver: "Piloto",
   Drivers: "Pilotos",
@@ -161,7 +161,7 @@ export default {
     "De las grandes ligas a tu nuevo deporte favorito.",
   "Inside the paddock": "Dentro del paddock",
   "Jump to today": "Ir a hoy",
-  "Keep Harbor open to deliver reminders.": "Mantén HAVOC CINE abierto para enviar los recordatorios.",
+  "Keep Havoc Cine open to deliver reminders.": "Mantén HAVOC CINE abierto para enviar los recordatorios.",
   "Last saved score": "Último marcador guardado",
   "Last update": "Última actualización",
   "Latest saved scores": "Últimos marcadores guardados",
@@ -286,9 +286,9 @@ export default {
     "Prueba otro deporte o fecha. Los calendarios guardados aparecerán aquí si una fuente no está disponible.",
   "Up to date": "Actualizado",
   "Updating schedules…": "Actualizando calendarios…",
-  "Use only sources you are authorized to access. Harbor does not bypass subscriptions or access restrictions.":
+  "Use only sources you are authorized to access. Havoc Cine does not bypass subscriptions or access restrictions.":
     "Usa solo fuentes a las que tengas acceso autorizado. HAVOC CINE no elude suscripciones ni restricciones de acceso.",
-  "Use streams, M3U playlists and Xtream accounts you are authorized to access. Harbor does not provide subscriptions or bypass paywalls, DRM or access restrictions.":
+  "Use streams, M3U playlists and Xtream accounts you are authorized to access. Havoc Cine does not provide subscriptions or bypass paywalls, DRM or access restrictions.":
     "Usa transmisiones, listas M3U y cuentas Xtream a las que tengas acceso autorizado. HAVOC CINE no proporciona suscripciones ni elude muros de pago, DRM o restricciones de acceso.",
   "View match statistics": "Ver estadísticas del partido",
   "Watch with your sources": "Ver con tus fuentes",

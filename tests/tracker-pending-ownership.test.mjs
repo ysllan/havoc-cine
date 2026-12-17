@@ -6,7 +6,7 @@ import * as trakt from "../src/lib/trakt/pending-sync.ts";
 import * as simkl from "../src/lib/simkl/pending-sync.ts";
 
 const profile = (id) =>
-  localStorage.setItem("harbor.profiles.v1", JSON.stringify({ activeId: id }));
+  localStorage.setItem("havoc.profiles.v1", JSON.stringify({ activeId: id }));
 for (const [service, queue, record, list, clear, flush] of [
   [
     "trakt",

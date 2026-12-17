@@ -73,9 +73,9 @@ test("watchlist sync with Stremio is disabled in Nuvio mode", () => {
 
 test("nuvio-client exports collectAllNuvioItemIds scanning all Nuvio storage prefixes", () => {
   assert.match(nuvioClient, /export function collectAllNuvioItemIds\(\): Set<string>/);
-  assert.match(nuvioClient, /key\.startsWith\("harbor\.nuvio\."\)/);
+  assert.match(nuvioClient, /key\.startsWith\("havoc\.nuvio\."\)/);
   assert.match(nuvioClient, /key\.includes\("\.nuvio\."\)/);
-  assert.match(nuvioClient, /key\.startsWith\("harbor\.watchedFlag\.nuvio"\)/);
+  assert.match(nuvioClient, /key\.startsWith\("havoc\.watchedFlag\.nuvio"\)/);
 });
 
 test("automatic expungement runs on startup, Nuvio activation, and provider switch", () => {

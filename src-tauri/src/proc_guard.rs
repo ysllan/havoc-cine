@@ -55,16 +55,16 @@ pub fn reap_orphans() {
     reap_platform();
 }
 
-/// IPC pipe-name marker of the thumbnail helper: `harbor-thumbs-<owner pid>-<session>`.
-const THUMBS_PIPE_PREFIX: &str = "harbor-thumbs-";
-/// IPC pipe-name marker of a multiview helper: `harbor-mv-<slot>-<owner pid>`.
-const MULTIVIEW_PIPE_PREFIX: &str = "harbor-mv-";
+/// IPC pipe-name marker of the thumbnail helper: `havoc-thumbs-<owner pid>-<session>`.
+const THUMBS_PIPE_PREFIX: &str = "havoc-thumbs-";
+/// IPC pipe-name marker of a multiview helper: `havoc-mv-<slot>-<owner pid>`.
+const MULTIVIEW_PIPE_PREFIX: &str = "havoc-mv-";
 
 /// Who started an mpv helper, as read from its IPC pipe name.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum HelperOwner {
     Pid(u32),
-    /// No owner pid in the name, which only a Harbor without pid-scoped names writes.
+    /// No owner pid in the name, which only a Havoc Cine without pid-scoped names writes.
     Unknown,
 }
 
@@ -75,7 +75,7 @@ fn leading_number(text: &str) -> Option<(u32, &str)> {
     Some((text[..end].parse().ok()?, &text[end..]))
 }
 
-/// The owner of the helper this command-line argument names, or `None` for no Harbor helper pipe.
+/// The owner of the helper this command-line argument names, or `None` for no Havoc Cine helper pipe.
 pub(crate) fn helper_owner(arg: &str) -> Option<HelperOwner> {
     let arg = arg.to_ascii_lowercase();
     let owner = match arg.find(THUMBS_PIPE_PREFIX) {
@@ -285,7 +285,7 @@ mod tests {
         for name in ["mpv.exe", "MPV.EXE", "mpv", "mpvnet.exe"] {
             assert!(is_mpv_image(OsStr::new(name)), "{name}");
         }
-        for name in ["harbor.exe", "ffmpeg.exe", "smpv.exe", ""] {
+        for name in ["havoc.exe", "ffmpeg.exe", "smpv.exe", ""] {
             assert!(!is_mpv_image(OsStr::new(name)), "{name}");
         }
     }
@@ -293,19 +293,19 @@ mod tests {
     #[test]
     fn helper_pipe_names_yield_their_owner_pid() {
         assert_eq!(
-            helper_owner(r"--input-ipc-server=\\.\pipe\harbor-thumbs-4242-0123abcd"),
+            helper_owner(r"--input-ipc-server=\\.\pipe\havoc-thumbs-4242-0123abcd"),
             Some(HelperOwner::Pid(4242))
         );
         assert_eq!(
-            helper_owner("--input-ipc-server=/tmp/harbor-thumbs-77-9f9f.sock"),
+            helper_owner("--input-ipc-server=/tmp/havoc-thumbs-77-9f9f.sock"),
             Some(HelperOwner::Pid(77))
         );
         assert_eq!(
-            helper_owner(r"--input-ipc-server=\\.\pipe\HARBOR-MV-3-4242"),
+            helper_owner(r"--input-ipc-server=\\.\pipe\HAVOC CINE-MV-3-4242"),
             Some(HelperOwner::Pid(4242))
         );
         assert_eq!(
-            helper_owner("--input-ipc-server=/tmp/harbor-mv-0-77.sock"),
+            helper_owner("--input-ipc-server=/tmp/havoc-mv-0-77.sock"),
             Some(HelperOwner::Pid(77))
         );
     }
@@ -314,11 +314,11 @@ mod tests {
     fn old_helper_pipe_names_have_no_owner() {
         // A uuid session can start with digits, so only digits followed by `-` count as a pid.
         for arg in [
-            r"--input-ipc-server=\\.\pipe\harbor-thumbs-1a2b",
-            r"--input-ipc-server=\\.\pipe\harbor-thumbs-0123abcd",
-            "--input-ipc-server=/tmp/harbor-thumbs-abcd.sock",
-            r"--input-ipc-server=\\.\pipe\harbor-mv-7",
-            "--input-ipc-server=/tmp/harbor-mv-.sock",
+            r"--input-ipc-server=\\.\pipe\havoc-thumbs-1a2b",
+            r"--input-ipc-server=\\.\pipe\havoc-thumbs-0123abcd",
+            "--input-ipc-server=/tmp/havoc-thumbs-abcd.sock",
+            r"--input-ipc-server=\\.\pipe\havoc-mv-7",
+            "--input-ipc-server=/tmp/havoc-mv-.sock",
         ] {
             assert_eq!(helper_owner(arg), Some(HelperOwner::Unknown), "{arg}");
         }
@@ -327,8 +327,8 @@ mod tests {
     #[test]
     fn non_helper_arguments_name_no_owner() {
         for arg in [
-            r"--input-ipc-server=\\.\pipe\harbor-external-mpv-9-abcd",
-            "/tmp/harbor-external-mpv-9-abcd.sock",
+            r"--input-ipc-server=\\.\pipe\havoc-external-mpv-9-abcd",
+            "/tmp/havoc-external-mpv-9-abcd.sock",
             "movie.mkv",
             "",
         ] {
@@ -339,7 +339,7 @@ mod tests {
         assert_eq!(
             command_line_owner(&args(&[
                 "mpv.exe",
-                r"--input-ipc-server=\\.\pipe\harbor-thumbs-12-ab",
+                r"--input-ipc-server=\\.\pipe\havoc-thumbs-12-ab",
                 "--vo=null",
             ])),
             Some(HelperOwner::Pid(12))
@@ -348,25 +348,25 @@ mod tests {
 
     #[test]
     fn helper_with_a_live_owner_is_left_alone() {
-        assert!(!reaped(r"\\.\pipe\harbor-thumbs-4242-0123abcd", &[4242]));
-        assert!(!reaped(r"\\.\pipe\harbor-mv-1-4242", &[1, 4242]));
+        assert!(!reaped(r"\\.\pipe\havoc-thumbs-4242-0123abcd", &[4242]));
+        assert!(!reaped(r"\\.\pipe\havoc-mv-1-4242", &[1, 4242]));
     }
 
     #[test]
     fn helper_with_a_dead_owner_is_reaped() {
-        assert!(reaped(r"\\.\pipe\harbor-thumbs-4242-0123abcd", &[1, 99]));
-        assert!(reaped("/tmp/harbor-mv-1-4242.sock", &[1]));
+        assert!(reaped(r"\\.\pipe\havoc-thumbs-4242-0123abcd", &[1, 99]));
+        assert!(reaped("/tmp/havoc-mv-1-4242.sock", &[1]));
     }
 
     #[test]
     fn old_format_helper_without_an_owner_is_reaped() {
-        assert!(reaped(r"\\.\pipe\harbor-thumbs-0123abcd", &[123]));
-        assert!(reaped(r"\\.\pipe\harbor-mv-7", &[7]));
+        assert!(reaped(r"\\.\pipe\havoc-thumbs-0123abcd", &[123]));
+        assert!(reaped(r"\\.\pipe\havoc-mv-7", &[7]));
     }
 
     #[test]
     fn unrelated_mpv_is_never_reaped() {
-        assert!(!reaped(r"\\.\pipe\harbor-external-mpv-9-abcd", &[]));
+        assert!(!reaped(r"\\.\pipe\havoc-external-mpv-9-abcd", &[]));
         assert!(!reaped("movie.mkv", &[]));
         assert!(!should_reap(None, |_| false));
     }

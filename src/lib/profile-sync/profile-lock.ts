@@ -7,7 +7,7 @@ export function isProfileLocked(profile: LockableProfile | null | undefined): bo
 /**
  * selectProfile does not check passwordHash today. The gate is duplicated in two UI call
  * sites (picker-modal.tsx and use-account-menu.ts), and there is a third caller that has
- * neither: RemoteOpenBridge calls selectProfile(id) straight off a harbor:remote-set-profile
+ * neither: RemoteOpenBridge calls selectProfile(id) straight off a havoc:remote-set-profile
  * event, so a paired phone walks past every profile PIN including a kid profile's.
  *
  * Move the gate into selectProfile and this helper is the whole decision:

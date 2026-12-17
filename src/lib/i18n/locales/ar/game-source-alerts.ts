@@ -4,7 +4,7 @@ export default {
   "games.sourceAlerts.on": "التنبيه مفعّل",
   "games.sourceAlerts.found": "تم العثور على إصدار",
   "games.sourceAlerts.note":
-    "يفحص مصادرك المفعّلة كل 30 دقيقة أثناء فتح Harbor. تظهر التنبيهات في الإشعارات.",
+    "يفحص مصادرك المفعّلة كل 30 دقيقة أثناء فتح Havoc Cine. تظهر التنبيهات في الإشعارات.",
   "games.sourceAlerts.noSources": "أضف مصدرًا أو فعّله لبدء الفحص. سيظل تنبيهك محفوظًا.",
   "games.sourceAlerts.foundNote":
     "تم العثور على إصدار مطابق. راجع نسخته وملفاته ضمن الإصدارات المتاحة.",

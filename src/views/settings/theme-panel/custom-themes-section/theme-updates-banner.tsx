@@ -31,7 +31,7 @@ export function ThemeUpdatesBanner() {
     <section className="animate-lift-in flex flex-col gap-3 rounded-md bg-elevated px-4 py-4">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5">
         <span className="flex items-center gap-2">
-          <span className="harbor-settings-label">{t("Updates")}</span>
+          <span className="havoc-settings-label">{t("Updates")}</span>
           <span className={`animate-badge-pop ${COUNT_BADGE}`}>{updates.length}</span>
         </span>
         <span className="min-w-0 flex-1 max-w-[66ch] text-[15.5px] leading-[22px] text-ink-subtle">
@@ -45,7 +45,7 @@ export function ThemeUpdatesBanner() {
         )}
       </div>
 
-      <div className="harbor-cascade harbor-settings-group">
+      <div className="havoc-cascade havoc-settings-group">
         {updates.map((u) => {
           const working = busy === u.storeId;
           const finished = done.includes(u.storeId);

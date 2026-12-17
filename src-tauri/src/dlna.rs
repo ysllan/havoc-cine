@@ -98,7 +98,7 @@ HOST: 239.255.255.250:1900\r\n\
 MAN: \"ssdp:discover\"\r\n\
 MX: 1\r\n\
 ST: {st}\r\n\
-USER-AGENT: Harbor/1.0 UPnP/1.0\r\n\r\n"
+USER-AGENT: Havoc Cine/1.0 UPnP/1.0\r\n\r\n"
     )
     .into_bytes()
 }
@@ -141,7 +141,7 @@ pub async fn discover(timeout_ms: u64) -> Vec<DlnaDevice> {
     for h in handles {
         if let Ok(Some(device)) = h.await {
             eprintln!(
-                "[harbor::dlna] resolved {} ({}) → {}",
+                "[havoc::dlna] resolved {} ({}) → {}",
                 device.name, device.id, device.control_url
             );
             out.push(device);
@@ -175,7 +175,7 @@ async fn resolve_device(id: String, candidate_locations: Vec<String>) -> Option<
                 );
                 remember_vendor(control, vendor);
                 eprintln!(
-                    "[harbor::dlna] classified {} as {:?} (manufacturer={:?} model={:?})",
+                    "[havoc::dlna] classified {} as {:?} (manufacturer={:?} model={:?})",
                     name, vendor, manufacturer, model
                 );
                 return Some(DlnaDevice {
@@ -189,7 +189,7 @@ async fn resolve_device(id: String, candidate_locations: Vec<String>) -> Option<
                 });
             }
             Err(e) => {
-                eprintln!("[harbor::dlna] desc fail {location}: {e}");
+                eprintln!("[havoc::dlna] desc fail {location}: {e}");
             }
         }
     }
@@ -241,7 +241,7 @@ fn ssdp_search(timeout_ms: u64) -> Vec<(String, String)> {
                 let _ = socket2::SockRef::from(&s).set_multicast_if_v4(&iface);
                 sockets.push(s);
             }
-            Err(e) => eprintln!("[harbor::dlna] bind {iface} failed: {e}"),
+            Err(e) => eprintln!("[havoc::dlna] bind {iface} failed: {e}"),
         }
     }
     if sockets.is_empty() {
@@ -252,7 +252,7 @@ fn ssdp_search(timeout_ms: u64) -> Vec<(String, String)> {
         }
     }
     if sockets.is_empty() {
-        eprintln!("[harbor::dlna] no usable sockets");
+        eprintln!("[havoc::dlna] no usable sockets");
         return Vec::new();
     }
 
@@ -269,7 +269,7 @@ fn ssdp_search(timeout_ms: u64) -> Vec<(String, String)> {
             notify_socket = Some(s);
         }
         Err(e) => {
-            eprintln!("[harbor::dlna] port 1900 bind failed ({e}); passive NOTIFY listener off, active M-SEARCH still runs");
+            eprintln!("[havoc::dlna] port 1900 bind failed ({e}); passive NOTIFY listener off, active M-SEARCH still runs");
         }
     }
 
@@ -447,7 +447,7 @@ pub async fn rediscover(uuid: &str) -> Option<String> {
         if let Ok((name, model, manufacturer, control)) = fetch_device(&location).await {
             let vendor = classify_vendor(&name, model.as_deref().unwrap_or(""), manufacturer.as_deref().unwrap_or(""));
             remember_vendor(&control, vendor);
-            eprintln!("[harbor::dlna] rediscovered {name} → {control}");
+            eprintln!("[havoc::dlna] rediscovered {name} → {control}");
             return Some(control);
         }
     }
@@ -628,7 +628,7 @@ pub async fn load(
     is_live: bool,
     seekable_sec: Option<f64>,
 ) -> Result<(), String> {
-    let display_title = title.unwrap_or_else(|| "Harbor".into());
+    let display_title = title.unwrap_or_else(|| "Havoc Cine".into());
     let vendor = recall_vendor(&control_url);
     let mime = dlna_mime(&content_type.unwrap_or_else(|| pick_vendor_mime(is_live)));
     let metadata = build_didl(&url, &display_title, &mime, is_live, vendor, seekable_sec);
@@ -673,9 +673,9 @@ pub async fn load(
                 ),
             );
             match soap_action(&control_url, "Seek", &seek_body).await {
-                Ok(()) => eprintln!("[harbor::dlna] seek to {} OK", hms),
+                Ok(()) => eprintln!("[havoc::dlna] seek to {} OK", hms),
                 Err(e) => {
-                    eprintln!("[harbor::dlna] seek to {} failed: {}", hms, e);
+                    eprintln!("[havoc::dlna] seek to {} failed: {}", hms, e);
                     tokio::time::sleep(Duration::from_millis(700)).await;
                     let _ = soap_action(&control_url, "Seek", &seek_body).await;
                 }
@@ -789,7 +789,7 @@ pub(crate) async fn load_audio_route(control_url: &str, url: String, session_id:
     Ok(())
 }
 
-/// Never stop a source the user selected independently while Harbor was waiting.
+/// Never stop a source the user selected independently while Havoc Cine was waiting.
 pub(crate) async fn stop_audio_if_owned(control_url: &str, session_id: &str) -> Result<(), String> {
     let uncertain = || "CAST_AUDIO_STOP_UNCONFIRMED: Could not confirm the speaker stopped; keep local audio paused".to_string();
     if !uri_has_audio_session(&current_uri(control_url).await.map_err(|_| uncertain())?, session_id) { return Ok(()); }
@@ -865,7 +865,7 @@ fn dlna_mime(mime: &str) -> String {
     }
 }
 
-/// `seekable_sec` marks a stream Harbor can time-seek; a TV offers seeking only with `OP=10` and a duration.
+/// `seekable_sec` marks a stream Havoc Cine can time-seek; a TV offers seeking only with `OP=10` and a duration.
 fn build_didl(url: &str, title: &str, mime: &str, is_live: bool, vendor: DlnaVendor, seekable_sec: Option<f64>) -> String {
     let audio = mime.trim().to_ascii_lowercase().starts_with("audio/");
     let class = if audio {
@@ -1092,7 +1092,7 @@ mod rediscovery_tests {
             Some("http://192.168.1.15:49152/description.xml".into())
         );
         assert!(matching_location(&reply(&usn.to_uppercase(), "http://192.168.1.15:1/d.xml"), uuid, tv).is_some(), "UUIDs compare without case");
-        // Another machine answering for the TV, or pointing Harbor somewhere else, is ignored.
+        // Another machine answering for the TV, or pointing Havoc Cine somewhere else, is ignored.
         assert_eq!(matching_location(&reply(&usn, "http://192.168.1.15:49152/d.xml"), uuid, "192.168.1.66".parse().unwrap()), None);
         assert_eq!(matching_location(&reply(&usn, "http://127.0.0.1:8080/admin"), uuid, tv), None);
         assert_eq!(matching_location(&reply(&usn, "http://example.com/d.xml"), uuid, tv), None);

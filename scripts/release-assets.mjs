@@ -8,7 +8,7 @@ if (!repo || !tag || !names.length) {
 
 const base = `https://github.com/${repo}/releases/download/${encodeURIComponent(tag)}`;
 const ROWS = [
-  ["Windows (x64)", "Harbor Shipyard installer", /^harbor-shipyard-v.+-windows\.exe$/],
+  ["Windows (x64)", "Havoc Cine Installer installer", /^havoc-cine-installer-v.+-windows\.exe$/],
   ["macOS (Apple silicon)", "Disk image", /_macos-apple-silicon-aarch64\.dmg$/],
   ["macOS (Intel)", "Disk image", /_macos-intel-x64\.dmg$/],
   ["Linux (x86_64)", "AppImage", /_amd64\.AppImage$/],

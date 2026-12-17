@@ -13,7 +13,7 @@ export default {
   "games.cleanup.uncertainNote":
     "HAVOC CINE non ha potuto confermare il risultato. Controlla la cartella originale e il cestino prima di continuare.",
   "games.cleanup.recoveryNote":
-    "Alcune parti potrebbero essere nella cartella temporanea di Harbor. Continua la pulizia o ripristinale senza sostituire file esistenti.",
+    "Alcune parti potrebbero essere nella cartella temporanea di Havoc Cine. Continua la pulizia o ripristinale senza sostituire file esistenti.",
   "games.cleanup.working": "Controllo dei file archivio",
   "games.cleanup.restore": "Ripristina file conservati",
   "games.cleanup.resume": "Continua pulizia",
@@ -122,7 +122,7 @@ export default {
   "games.archive.openFolder": "Mostra cartella",
   "games.archive.localLibrary": "Giochi locali",
   "games.archive.archive_profile":
-    "Impossibile identificare questo profilo Harbor. Riapri Giochi e riprova.",
+    "Impossibile identificare questo profilo Havoc Cine. Riapri Giochi e riprova.",
   "games.archive.archive_busy":
     "Un'altra operazione su un archivio è in corso. Completala o annullala prima.",
   "games.archive.archive_canceled":
@@ -131,7 +131,7 @@ export default {
     "Impossibile leggere l'archivio. Verifica che il file sia ancora disponibile e riprova.",
   "games.archive.archive_links":
     "Questo archivio contiene collegamenti o file speciali. Segui invece le istruzioni d'installazione del progetto.",
-  "games.archive.archive_limit": "Questo archivio supera i limiti di estrazione attuali di Harbor.",
+  "games.archive.archive_limit": "Questo archivio supera i limiti di estrazione attuali di Havoc Cine.",
   "games.archive.archive_changed":
     "L'archivio è cambiato dopo la verifica. Esaminalo di nuovo prima di estrarlo.",
   "games.archive.archive_path":
@@ -201,7 +201,7 @@ export default {
   "games.archive.continueSetup": "Configura gioco",
   "games.archive.dismissRecord": "Rimuovi voce · conserva file",
   "games.archive.archive_multipart":
-    "Questo formato di archivio diviso non è ancora supportato. Estrailo con un’app per archivi, poi apri la cartella estratta in Harbor.",
+    "Questo formato di archivio diviso non è ancora supportato. Estrailo con un’app per archivi, poi apri la cartella estratta in Havoc Cine.",
   "games.archive.partsCount": "{count} parti dell’archivio",
   "games.archive.partsNote":
     "Tieni tutte le parti nella stessa cartella. HAVOC CINE le estrae insieme.",

@@ -1,7 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import type { MonitorInfo } from "@/lib/monitors";
 
-/** Where the video lands: inside Harbor's window, or in mpv's own window on a chosen display. */
+/** Where the video lands: inside Havoc Cine's window, or in mpv's own window on a chosen display. */
 export type DisplayHdrTarget = { embed: boolean; monitor: MonitorInfo | null };
 
 export const DISPLAY_HDR_POLL_MS = 4000;
@@ -21,7 +21,7 @@ const sameTarget = (a: DisplayHdrTarget, b: DisplayHdrTarget) =>
 
 /**
  * Whether the display the video is on has HDR turned on in Windows, kept up to
- * date while someone listens. Windows sends no event Harbor already receives
+ * date while someone listens. Windows sends no event Havoc Cine already receives
  * when HDR is switched, so the answer is polled, and re-read early on a hint.
  */
 export function createDisplayHdrWatch(deps: Dependencies) {

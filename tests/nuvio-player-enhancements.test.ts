@@ -64,15 +64,15 @@ test("Player Nuvio Enhancements", async (t) => {
   const { gatherSubtitleAddons } = await import("../src/lib/subtitles/addon-source");
 
   await t.test("Scrobbler isolation: isNuvioProviderActive suppresses stremio cloud writes", () => {
-    localStorage.setItem("harbor.account-provider", "nuvio");
+    localStorage.setItem("havoc.account-provider", "nuvio");
     assert.strictEqual(isNuvioProviderActive(), true);
 
-    localStorage.setItem("harbor.account-provider", "stremio");
+    localStorage.setItem("havoc.account-provider", "stremio");
     assert.strictEqual(isNuvioProviderActive(), false);
   });
 
   await t.test("Nuvio Watched Episodes calculation from cached watch progress", () => {
-    localStorage.setItem("harbor.account-provider", "nuvio");
+    localStorage.setItem("havoc.account-provider", "nuvio");
     const slot = 1;
     writeCachedWatchProgress(slot, [
       {
@@ -112,8 +112,8 @@ test("Player Nuvio Enhancements", async (t) => {
   await t.test(
     "Subtitle Addons isolation: gatherSubtitleAddons separates nuvio and stremio cache keys",
     async () => {
-      localStorage.setItem("harbor.account-provider", "nuvio");
-      mockStorage.set("harbor.settings", JSON.stringify({ nuvioAddonMode: "separate" }));
+      localStorage.setItem("havoc.account-provider", "nuvio");
+      mockStorage.set("havoc.settings", JSON.stringify({ nuvioAddonMode: "separate" }));
 
       // Test that gatherSubtitleAddons handles nuvio mode gracefully
       const addons = await gatherSubtitleAddons("stremio-key");

@@ -19,7 +19,7 @@ export function resetReconciledStremioWatched(): void {
 }
 
 if (typeof window !== "undefined") {
-  window.addEventListener("harbor:watched-changed", resetReconciledStremioWatched);
+  window.addEventListener("havoc:watched-changed", resetReconciledStremioWatched);
 }
 const ANIME_ID = /^(kitsu|mal|anilist|anidb):/;
 

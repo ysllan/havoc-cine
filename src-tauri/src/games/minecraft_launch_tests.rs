@@ -1,11 +1,11 @@
 use super::{minecraft_instances as instances, minecraft_launch_data as data, minecraft_launch_process as process, minecraft_runtime_data::Runtime};
 use std::{fs, io::Write, path::PathBuf, process::Stdio, sync::atomic::AtomicBool, time::Duration};
 
-fn account() -> data::Credentials { data::Credentials{name:"HarborTest".into(),uuid:"123456781234123412341234567890ab".into(),access:"native-only-test-token".into(),client:"12345678-1234-1234-1234-1234567890ab".into(),xuid:"1234567890123456".into()} }
-fn runtime()->Runtime {Runtime{schema:1,game:"1.21.1".into(),loader:"vanilla".into(),loader_version:String::new(),java:17,version:"1.21.1".into(),version_type:"snapshot".into(),main:"HarborLaunchFixture".into(),asset_index:"17".into(),jvm:vec!["-cp".into(),"${classpath}".into(),"-Dfixture=space and \"quotes\"".into()],args:vec!["${auth_player_name}".into(),"${auth_access_token}".into(),"${version_type}".into(),"${game_directory}".into()],classpath:vec!["fixture".into()],natives:vec![],files:vec![],platform:super::minecraft_runtime_data::platform()}}
+fn account() -> data::Credentials { data::Credentials{name:"HavocTest".into(),uuid:"123456781234123412341234567890ab".into(),access:"native-only-test-token".into(),client:"12345678-1234-1234-1234-1234567890ab".into(),xuid:"1234567890123456".into()} }
+fn runtime()->Runtime {Runtime{schema:1,game:"1.21.1".into(),loader:"vanilla".into(),loader_version:String::new(),java:17,version:"1.21.1".into(),version_type:"snapshot".into(),main:"HavocLaunchFixture".into(),asset_index:"17".into(),jvm:vec!["-cp".into(),"${classpath}".into(),"-Dfixture=space and \"quotes\"".into()],args:vec!["${auth_player_name}".into(),"${auth_access_token}".into(),"${version_type}".into(),"${game_directory}".into()],classpath:vec!["fixture".into()],natives:vec![],files:vec![],platform:super::minecraft_runtime_data::platform()}}
 struct Fixture {base:PathBuf,root:PathBuf}
 impl Fixture {
-    fn new()->Self {let base=PathBuf::from(std::env::var_os("HARBOR_GAME_TEST_ROOT").expect("Set HARBOR_GAME_TEST_ROOT to a disposable QA directory"));fs::create_dir_all(&base).unwrap();let root=base.join(format!("launch-qa-{} space-世界",uuid::Uuid::new_v4()));fs::create_dir(&root).unwrap();Self{base,root}}
+    fn new()->Self {let base=PathBuf::from(std::env::var_os("HAVOC_GAME_TEST_ROOT").expect("Set HAVOC_GAME_TEST_ROOT to a disposable QA directory"));fs::create_dir_all(&base).unwrap();let root=base.join(format!("launch-qa-{} space-世界",uuid::Uuid::new_v4()));fs::create_dir(&root).unwrap();Self{base,root}}
 }
 impl Drop for Fixture {fn drop(&mut self){let root=self.root.canonicalize().unwrap();assert!(root.starts_with(self.base.canonicalize().unwrap()));assert!(root.file_name().unwrap().to_string_lossy().starts_with("launch-qa-"));fs::remove_dir_all(root).unwrap();}}
 
@@ -39,15 +39,15 @@ fn minecraft_launch_native_extraction_rejects_escape_and_preserves_game_files() 
 async fn minecraft_launch_actual_java_process_and_failure_log() {
     let fixture=Fixture::new();let profile="launch-process-qa";let path=fixture.root.to_str().unwrap();let instance=instances::create(profile,path,"Launch fixture","1.21.1").unwrap();
     let root=instances::library(profile,path).unwrap();let(folder,_)=instances::load(&root,profile,&instance.id).unwrap();let game=folder.join("game");fs::write(game.join("world-marker.txt"),b"keep world").unwrap();
-    let java=PathBuf::from(std::env::var_os("HARBOR_MINECRAFT_JAVA_PROBE").expect("Set Java executable"));let compiler=java.with_file_name(if cfg!(windows){"javac.exe"}else{"javac"});
-    let dir=folder.join(".runtime/fixture");fs::create_dir_all(&dir).unwrap();let source=dir.join("HarborLaunchFixture.java");
-    fs::write(&source,r#"public class HarborLaunchFixture { public static void main(String[] args) throws Exception {
+    let java=PathBuf::from(std::env::var_os("HAVOC_MINECRAFT_JAVA_PROBE").expect("Set Java executable"));let compiler=java.with_file_name(if cfg!(windows){"javac.exe"}else{"javac"});
+    let dir=folder.join(".runtime/fixture");fs::create_dir_all(&dir).unwrap();let source=dir.join("HavocLaunchFixture.java");
+    fs::write(&source,r#"public class HavocLaunchFixture { public static void main(String[] args) throws Exception {
       if (!System.getProperty("fixture").equals("space and \"quotes\"")) System.exit(31);
-      if (args.length != 4 || !args[0].equals("HarborTest") || !args[2].equals("snapshot") || !new java.io.File(args[3],"world-marker.txt").isFile()) System.exit(32);
+      if (args.length != 4 || !args[0].equals("HavocTest") || !args[2].equals("snapshot") || !new java.io.File(args[3],"world-marker.txt").isFile()) System.exit(32);
       System.out.print("TOKEN "+args[1].substring(0,8));System.out.flush();Thread.sleep(200);
       System.out.println(args[1].substring(8));System.err.println("Fixture diagnostic");Thread.sleep(600);System.exit(7);
     } }"#).unwrap();
-    let mut compile=tokio::process::Command::new(compiler);compile.arg("HarborLaunchFixture.java").current_dir(&dir).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::piped());#[cfg(windows)] compile.creation_flags(0x08000000);
+    let mut compile=tokio::process::Command::new(compiler);compile.arg("HavocLaunchFixture.java").current_dir(&dir).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::piped());#[cfg(windows)] compile.creation_flags(0x08000000);
     let compiled=compile.output().await.unwrap();assert!(compiled.status.success(),"Fixture compilation {}: {}",compiled.status,String::from_utf8_lossy(&compiled.stderr));
     let workspace=process::Workspace::new(&folder).unwrap();let workspace_path=workspace.path.clone();let account=account();let args=data::arguments(&runtime(),&game,&workspace.id,1024,&account).unwrap();
     let body=data::argument_file(&args.jvm).unwrap();assert!(!body.contains(&account.access));fs::write(workspace.path.join("jvm.args"),body).unwrap();

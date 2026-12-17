@@ -24,7 +24,7 @@ const NEAREST_WINDOW = 15;
 
 function traceThumbnail(stage: string, details: Record<string, number | boolean>): void {
   if (import.meta.env.DEV) {
-    console.info(`[harbor/thumbs-ui] ${stage} ${JSON.stringify(details)}`);
+    console.info(`[havoc/thumbs-ui] ${stage} ${JSON.stringify(details)}`);
   }
 }
 

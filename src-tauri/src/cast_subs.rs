@@ -167,7 +167,7 @@ fn ensure_utf8(path: &Path, declared: &str, dir: &Path) -> PathBuf {
     let ext = path.extension().and_then(|e| e.to_str()).unwrap_or("srt");
     let out = dir.join(format!("{}.{ext}", Uuid::new_v4()));
     if std::fs::write(&out, text.as_bytes()).is_ok() {
-        eprintln!("[harbor::cast-subs] re-encoded subtitle from {} to UTF-8", encoding.name());
+        eprintln!("[havoc::cast-subs] re-encoded subtitle from {} to UTF-8", encoding.name());
         out
     } else {
         path.to_path_buf()
@@ -242,7 +242,7 @@ mod filter_tests {
 }
 
 fn castsubs_dir() -> PathBuf {
-    let dir = std::env::temp_dir().join("harbor-castsubs");
+    let dir = std::env::temp_dir().join("havoc-castsubs");
     let _ = std::fs::create_dir_all(&dir);
     dir
 }
@@ -304,14 +304,14 @@ async fn download_remote(url: &str, declared_format: Option<&str>, encoding: &st
         .map(|s| s.to_lowercase());
     let fmt = sniff_format(url, ct.as_deref(), declared_format);
     if res.content_length().is_some_and(|len| len > MAX_SUBTITLE_BYTES as u64) {
-        eprintln!("[harbor::cast-subs] subtitle download refused: larger than {MAX_SUBTITLE_BYTES} bytes");
+        eprintln!("[havoc::cast-subs] subtitle download refused: larger than {MAX_SUBTITLE_BYTES} bytes");
         return None;
     }
     let mut res = res;
     let mut raw: Vec<u8> = Vec::new();
     while let Some(chunk) = res.chunk().await.ok()? {
         if raw.len() + chunk.len() > MAX_SUBTITLE_BYTES {
-            eprintln!("[harbor::cast-subs] subtitle download stopped: larger than {MAX_SUBTITLE_BYTES} bytes");
+            eprintln!("[havoc::cast-subs] subtitle download stopped: larger than {MAX_SUBTITLE_BYTES} bytes");
             return None;
         }
         raw.extend_from_slice(&chunk);
@@ -360,12 +360,12 @@ async fn run_ffmpeg(args: Vec<std::ffi::OsString>, out: PathBuf, timeout: Durati
         Ok(result) if result.status.success() && out.is_file() => Some(out),
         Ok(result) => {
             let detail = String::from_utf8_lossy(&result.stderr);
-            eprintln!("[harbor::cast-subs] ffmpeg failed: {}", detail.lines().last().unwrap_or("").trim());
+            eprintln!("[havoc::cast-subs] ffmpeg failed: {}", detail.lines().last().unwrap_or("").trim());
             let _ = std::fs::remove_file(&out);
             None
         }
         Err(error) => {
-            eprintln!("[harbor::cast-subs] ffmpeg did not finish: {error}");
+            eprintln!("[havoc::cast-subs] ffmpeg did not finish: {error}");
             let _ = std::fs::remove_file(&out);
             None
         }
@@ -490,7 +490,7 @@ mod encoding_tests {
 
     #[test]
     fn arabic_windows_1256_subtitles_become_utf8() {
-        let dir = std::env::temp_dir().join(format!("harbor-castsubs-test-{}", Uuid::new_v4()));
+        let dir = std::env::temp_dir().join(format!("havoc-castsubs-test-{}", Uuid::new_v4()));
         std::fs::create_dir_all(&dir).unwrap();
         let text = "1\r\n00:00:01,000 --> 00:00:02,000\r\nمرحبا بكم في الفيلم الجديد\r\n";
         let (bytes, _, _) = encoding_rs::WINDOWS_1256.encode(text);
@@ -554,7 +554,7 @@ mod encoding_tests {
             eprintln!("ffmpeg not found; skipping the subtitle shift check");
             return;
         }
-        let dir = std::env::temp_dir().join(format!("harbor-shift-{}", Uuid::new_v4()));
+        let dir = std::env::temp_dir().join(format!("havoc-shift-{}", Uuid::new_v4()));
         std::fs::create_dir_all(&dir).unwrap();
         let input = dir.join("in.srt");
         // The 18 s gap before the target is what an input seek snapped back across.

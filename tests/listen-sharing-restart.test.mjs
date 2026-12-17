@@ -69,7 +69,7 @@ test("restarting Listen Along and re-enabling Discord sharing each advertise a f
       onListenInvite: noop,
       buildInviteUrl: (_relay, _room, _origin, id) => id,
     },
-    "@/lib/together/relay-version": { HARBOR_PUBLIC_RELAY: "wss://example.test" },
+    "@/lib/together/relay-version": { HAVOC_PUBLIC_RELAY: "wss://example.test" },
     "@/lib/music/player": {
       subscribeMusic: noop,
       getMusicState: () => ({ current: { id: "track" }, phase: "playing" }),

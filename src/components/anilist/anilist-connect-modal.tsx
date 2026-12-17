@@ -40,7 +40,7 @@ export function AnilistConnectModal({ onClose }: { onClose: () => void }) {
       ? t("Connected")
       : connectState.kind === "verifying"
         ? t("Verifying")
-        : t("Authorize Harbor on AniList");
+        : t("Authorize Havoc Cine on AniList");
 
   return (
     <ModalShell closing={closing} onDismiss={onCancel}>
@@ -73,7 +73,7 @@ export function AnilistConnectModal({ onClose }: { onClose: () => void }) {
           <>
             <p className="text-[13px] leading-relaxed text-ink-muted">
               {t(
-                "A browser tab opened on AniList. Approve Harbor there, then copy the text it shows and paste it below.",
+                "A browser tab opened on AniList. Approve Havoc Cine there, then copy the text it shows and paste it below.",
               )}
             </p>
             <textarea
@@ -123,7 +123,7 @@ export function AnilistConnectModal({ onClose }: { onClose: () => void }) {
           <button
             type="button"
             onClick={beginConnect}
-            className="harbor-press-pop flex h-9 items-center gap-1.5 rounded-md bg-elevated px-4 text-[12.5px] font-semibold text-ink-muted transition-colors hover:text-ink"
+            className="havoc-press-pop flex h-9 items-center gap-1.5 rounded-md bg-elevated px-4 text-[12.5px] font-semibold text-ink-muted transition-colors hover:text-ink"
           >
             {t("Open AniList again")}
             <ExternalLink size={12} strokeWidth={2.2} />
@@ -132,7 +132,7 @@ export function AnilistConnectModal({ onClose }: { onClose: () => void }) {
             type="button"
             onClick={verify}
             disabled={!draftCode.trim()}
-            className="harbor-press-pop h-9 rounded-md bg-ink px-4 text-[12.5px] font-semibold text-canvas transition-colors hover:opacity-90 disabled:opacity-40"
+            className="havoc-press-pop h-9 rounded-md bg-ink px-4 text-[12.5px] font-semibold text-canvas transition-colors hover:opacity-90 disabled:opacity-40"
           >
             {t("Connect")}
           </button>
@@ -144,14 +144,14 @@ export function AnilistConnectModal({ onClose }: { onClose: () => void }) {
           <button
             type="button"
             onClick={onCancel}
-            className="harbor-press-pop h-9 rounded-md bg-elevated px-4 text-[12.5px] font-semibold text-ink-muted transition-colors hover:text-ink"
+            className="havoc-press-pop h-9 rounded-md bg-elevated px-4 text-[12.5px] font-semibold text-ink-muted transition-colors hover:text-ink"
           >
             {t("Cancel")}
           </button>
           <button
             type="button"
             onClick={beginConnect}
-            className="harbor-press-pop h-9 rounded-md bg-ink px-4 text-[12.5px] font-semibold text-canvas transition-colors hover:opacity-90"
+            className="havoc-press-pop h-9 rounded-md bg-ink px-4 text-[12.5px] font-semibold text-canvas transition-colors hover:opacity-90"
           >
             {t("Try again")}
           </button>

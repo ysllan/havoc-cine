@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { durableSetItem } from "@/lib/durable-store";
 
-const STORE_KEY = "harbor.sports.sources.v1";
+const STORE_KEY = "havoc.sports.sources.v1";
 
 export type AttachedStream = {
   url: string;

@@ -123,7 +123,7 @@ export function CustomSource() {
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
             <span className="text-[16px] font-semibold text-ink">{t("Custom source")}</span>
             <span className="truncate text-[13px] text-ink-muted">
-              {t("Point Harbor's built-in scraper at any HTML site with a config")}
+              {t("Point Havoc Cine's built-in scraper at any HTML site with a config")}
             </span>
           </div>
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-raised text-ink-muted ring-1 ring-edge-soft transition-colors group-hover/byos:text-ink">
@@ -136,13 +136,13 @@ export function CustomSource() {
         </div>
       </button>
       {open && (
-        <div className="harbor-rise flex flex-col gap-5 border-t border-edge-soft p-5">
+        <div className="havoc-rise flex flex-col gap-5 border-t border-edge-soft p-5">
           <div className="flex gap-3 rounded-xl bg-danger/10 p-4 text-[12.5px] leading-relaxed text-ink-muted ring-1 ring-danger/25">
             <AlertTriangle size={18} strokeWidth={2.2} className="mt-0.5 shrink-0 text-danger" />
             <p>
               <b className="text-ink">{t("Publicly accessible pages only.")}</b>{" "}
               {t(
-                "Harbor logs into nothing and bypasses no password, paywall, or access control, and must not be used to attempt it. Point it only at content you are legally allowed to read, and never at official or licensed publisher sites. You alone are responsible for what you connect and for following copyright and each site's terms. Harbor bundles and endorses no sites.",
+                "Havoc Cine logs into nothing and bypasses no password, paywall, or access control, and must not be used to attempt it. Point it only at content you are legally allowed to read, and never at official or licensed publisher sites. You alone are responsible for what you connect and for following copyright and each site's terms. Havoc Cine bundles and endorses no sites.",
               )}
             </p>
           </div>
@@ -164,7 +164,7 @@ export function CustomSource() {
                 label={t("Template")}
                 sub={t("Editable .json")}
                 onClick={() =>
-                  void downloadText("harbor-manga-source-template.json", EXAMPLE, ["json"])
+                  void downloadText("havoc-manga-source-template.json", EXAMPLE, ["json"])
                 }
               />
               <ResourceChip
@@ -172,7 +172,7 @@ export function CustomSource() {
                 label={t("Guide")}
                 sub={t("Setup .txt")}
                 onClick={() =>
-                  void downloadText("harbor-manga-source-guide.txt", GUIDE_TXT, ["txt"])
+                  void downloadText("havoc-manga-source-guide.txt", GUIDE_TXT, ["txt"])
                 }
               />
               <ResourceChip
@@ -180,7 +180,7 @@ export function CustomSource() {
                 label={t("AI prompt")}
                 sub={t("For an AI agent")}
                 onClick={() =>
-                  void downloadText("harbor-manga-source-ai-prompt.txt", AI_PROMPT, ["txt"])
+                  void downloadText("havoc-manga-source-ai-prompt.txt", AI_PROMPT, ["txt"])
                 }
               />
             </div>

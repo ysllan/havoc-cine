@@ -23,7 +23,7 @@ const playlist: MusicPlaylist = {
   source: { connectorId: "youtube", sourceId: "PLw-VjHDlEOgtH-Ce-dJzPOtIm5xTVC4t2", syncedAt: "2" },
 };
 
-test("linked playlist confirmations use Harbor's in-app prompt instead of native dialogs", async () => {
+test("linked playlist confirmations use Havoc Cine's in-app prompt instead of native dialogs", async () => {
   const previous = globalThis.window;
   const calls: string[] = [];
   Object.defineProperty(globalThis, "window", {
@@ -78,7 +78,7 @@ test("linked playlist operations expose native results and notify the library on
   const calls: { command: string; args: unknown }[] = [];
   const target = new EventTarget();
   let failure = false;
-  target.addEventListener("harbor:music-library-changed", (event) => events.push(event.type));
+  target.addEventListener("havoc:music-library-changed", (event) => events.push(event.type));
   Object.defineProperty(globalThis, "window", {
     configurable: true,
     writable: true,
@@ -114,7 +114,7 @@ test("linked playlist operations expose native results and notify the library on
       command: "music_unlink_playlist",
       args: { playlistId: "local-playlist" },
     });
-    assert.deepEqual(events, Array(3).fill("harbor:music-library-changed"));
+    assert.deepEqual(events, Array(3).fill("havoc:music-library-changed"));
     failure = true;
     await assert.rejects(library.syncLinkedMusicPlaylist(playlist.id), /Network unavailable/);
     await assert.rejects(
@@ -140,7 +140,7 @@ test("pending linked results are discarded after a profile switch but kept when 
     activeId: "default",
     profiles: [{ id: "default" }, { id: "other" }],
   });
-  target.addEventListener("harbor:music-library-changed", () => {
+  target.addEventListener("havoc:music-library-changed", () => {
     notices += 1;
   });
   Object.defineProperty(globalThis, "localStorage", {
@@ -148,7 +148,7 @@ test("pending linked results are discarded after a profile switch but kept when 
     writable: true,
     value: {
       getItem: (key: string) =>
-        key === "harbor.profiles.v1" ? profiles.replace('"default"', `"${active}"`) : null,
+        key === "havoc.profiles.v1" ? profiles.replace('"default"', `"${active}"`) : null,
     },
   });
   Object.defineProperty(globalThis, "window", {

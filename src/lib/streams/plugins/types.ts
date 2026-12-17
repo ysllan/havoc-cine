@@ -1,6 +1,6 @@
 import type { MetaType } from "@/lib/cinemeta";
 
-export type StreamPluginFormat = "harbor" | "provider-script" | "android-extension";
+export type StreamPluginFormat = "havoc" | "provider-script" | "android-extension";
 
 /** One browsable row a plugin offers of its own, named the way the plugin names it. */
 export type PluginCatalogue = {
@@ -37,7 +37,7 @@ export type StreamRepoEntry = {
   nsfw: boolean;
   enabled: boolean;
   platforms?: string[];
-  minHarbor?: string;
+  minHavocCine?: string;
   timeoutMs?: number;
   format: StreamPluginFormat;
   note?: string;

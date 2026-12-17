@@ -11,7 +11,7 @@ function countdown(expiresAt: number, now: number): string {
   return `${Math.floor(left / 60)}:${secs < 10 ? "0" : ""}${secs}`;
 }
 
-/** Shows the code another computer must type to pair with this Harbor, while a pairing is open. */
+/** Shows the code another computer must type to pair with this Havoc Cine, while a pairing is open. */
 export function PlayOnHostPairDialog() {
   const pairing = hostPairing();
   const pending = useSyncExternalStore(pairing.subscribe, pairing.current, () => null);
@@ -71,7 +71,7 @@ function HostPairPanel({
       className="fixed inset-0 z-[250] flex items-center justify-center bg-canvas/75 p-6 backdrop-blur-[3px] animate-fade-in motion-reduce:animate-none"
       role="dialog"
       aria-modal="true"
-      aria-label={t("Pair {name} with this Harbor?", { name })}
+      aria-label={t("Pair {name} with this Havoc Cine?", { name })}
       onMouseDown={onCancel}
     >
       <div
@@ -86,7 +86,7 @@ function HostPairPanel({
           </span>
           <div className="min-w-0 flex-1">
             <h2 className="truncate text-[15px] font-semibold text-ink">
-              {t("Pair {name} with this Harbor?", { name })}
+              {t("Pair {name} with this Havoc Cine?", { name })}
             </h2>
             <p className="truncate text-[12.5px] text-ink-subtle">
               {platformLabel(pending.peer.platform)}

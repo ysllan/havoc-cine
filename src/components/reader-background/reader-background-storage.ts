@@ -1,4 +1,4 @@
-export const READER_BACKGROUND_KEY = "harbor.ebook.reader.background.v1";
+export const READER_BACKGROUND_KEY = "havoc.ebook.reader.background.v1";
 
 type BackgroundStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 

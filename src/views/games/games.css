@@ -47,7 +47,7 @@
   outline-offset: 3px;
 }
 /* Controls clear the app chrome; hero art extends through this inset behind it. */
-[data-harbor-shell] .games-view {
+[data-havoc-shell] .games-view {
   --games-chrome-inset: 80px;
   scroll-padding-block-start: 92px;
 }
@@ -435,7 +435,7 @@
   -webkit-app-region: no-drag;
 }
 .games-view button {
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
 }
 .games-view button:disabled {
   opacity: 0.3;

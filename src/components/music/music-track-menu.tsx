@@ -274,7 +274,7 @@ export function MusicTrackMenu({
             anchorRef.current?.focus();
           }
         }}
-        className="harbor-float animate-menu-in overflow-hidden rounded-md bg-elevated p-1 ring-1 ring-edge-soft"
+        className="havoc-float animate-menu-in overflow-hidden rounded-md bg-elevated p-1 ring-1 ring-edge-soft"
       >
         {actionFailed && (
           <p role="alert" className="p-2 text-xs text-ink-muted">

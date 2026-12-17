@@ -116,7 +116,7 @@ export function refreshMusicPlaylistIndex(): void {
 }
 
 if (typeof window !== "undefined") {
-  window.addEventListener("harbor:music-library-changed", refreshMusicPlaylistIndex);
+  window.addEventListener("havoc:music-library-changed", refreshMusicPlaylistIndex);
 }
 
 function subscribe(listener: () => void): () => void {

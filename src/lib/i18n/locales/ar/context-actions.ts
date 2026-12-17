@@ -118,24 +118,24 @@ const contextActions: Record<string, string> = {
     "تمت مشاهدة {watched} من أصل {total} حلقة صدرت وفق البيانات المتاحة",
   "Could not check watched status: {providers}": "تعذّر التحقّق من حالة المشاهدة لدى: {providers}",
   "Delete local copy only": "حذف النسخة المحلية فقط",
-  "Harbor will check your account and remove this collection there if it exists, then remove the local collection. Other account collections are preserved.":
+  "Havoc Cine will check your account and remove this collection there if it exists, then remove the local collection. Other account collections are preserved.":
     "سيتحقّق HAVOC CINE من حسابك ويحذف هذه المجموعة منه إن كانت موجودة، ثم يحذف المجموعة المحلية. ستبقى المجموعات الأخرى في حسابك كما هي.",
-  "Local-only deletion removes this collection from this device. Any copy in your Harbor account remains unchanged; its current status has not been verified.":
+  "Local-only deletion removes this collection from this device. Any copy in your Havoc Cine account remains unchanged; its current status has not been verified.":
     "يؤدي الحذف المحلي فقط إلى إزالة هذه المجموعة من هذا الجهاز. ستبقى أي نسخة في حسابك على HAVOC CINE كما هي؛ لم يتم التحقّق من حالتها الحالية.",
   "Retry account check": "إعادة التحقّق من الحساب",
   "The account collection data could not be read safely.":
     "تعذّرت قراءة بيانات مجموعات الحساب بأمان.",
-  "The Harbor account changed while reading its collections.":
+  "The Havoc Cine account changed while reading its collections.":
     "تغيّر حساب HAVOC CINE أثناء قراءة مجموعاته.",
-  "The Harbor account collections could not be read.": "تعذّرت قراءة مجموعات حساب Harbor.",
-  "The Harbor account could not be verified.": "تعذّر التحقّق من حساب Harbor.",
+  "The Havoc Cine account collections could not be read.": "تعذّرت قراءة مجموعات حساب Havoc Cine.",
+  "The Havoc Cine account could not be verified.": "تعذّر التحقّق من حساب Havoc Cine.",
   "The server did not confirm access to your complete account collections.":
     "لم يؤكّد الخادم إمكانية الوصول إلى جميع مجموعات حسابك.",
-  "Your Harbor account copy could not be checked. Nothing was deleted. You can retry, or delete only the local copy and leave any account copy unchanged.":
-    "تعذّر التحقّق من نسختك في حساب Harbor. لم يُحذف أي شيء. يمكنك إعادة المحاولة، أو حذف النسخة المحلية فقط والإبقاء على أي نسخة في الحساب كما هي.",
+  "Your Havoc Cine account copy could not be checked. Nothing was deleted. You can retry, or delete only the local copy and leave any account copy unchanged.":
+    "تعذّر التحقّق من نسختك في حساب Havoc Cine. لم يُحذف أي شيء. يمكنك إعادة المحاولة، أو حذف النسخة المحلية فقط والإبقاء على أي نسخة في الحساب كما هي.",
   "Updated: {providers}.": "تم التحديث لدى: {providers}.",
   "No changes were made.": "لم تُجرَ أي تغييرات.",
-  "Harbor watchlist cache": "ذاكرة قائمة المشاهدة المؤقتة في HAVOC CINE",
+  "Havoc Cine watchlist cache": "ذاكرة قائمة المشاهدة المؤقتة في HAVOC CINE",
   "Stremio cleared this title's history for the previous account. The active profile or account changed; the current view was kept.":
     "مسح Stremio سجل هذا العمل للحساب السابق. تغيّر الملف الشخصي النشط أو الحساب؛ بقي العرض الحالي كما هو.",
   "Simkl removal also deletes watched history. Manage this title in Simkl.":
@@ -176,10 +176,10 @@ const contextActions: Record<string, string> = {
   "Your profile items could not be read safely. No changes were made.":
     "تعذّرت قراءة عناصر ملفك الشخصي بأمان. لم تُجرَ أي تغييرات.",
   "Sign in to publish your collections.": "سجّل الدخول لنشر مجموعاتك.",
-  "The active profile or Harbor account changed. Reopen the collection action.":
-    "تغيّر الملف الشخصي النشط أو حساب Harbor. أعد فتح إجراء المجموعة.",
-  "The Harbor account changed. Reopen the collection action.":
-    "تغيّر حساب Harbor. أعد فتح إجراء المجموعة.",
+  "The active profile or Havoc Cine account changed. Reopen the collection action.":
+    "تغيّر الملف الشخصي النشط أو حساب Havoc Cine. أعد فتح إجراء المجموعة.",
+  "The Havoc Cine account changed. Reopen the collection action.":
+    "تغيّر حساب Havoc Cine. أعد فتح إجراء المجموعة.",
   "The server response did not confirm the requested collections. Your local collections were kept; refresh the published collection before retrying.":
     "لم تؤكّد استجابة الخادم المجموعات المطلوبة. بقيت مجموعاتك المحلية محفوظة؛ حدّث المجموعة المنشورة قبل إعادة المحاولة.",
   "The server accepted the collection changes, but the local profile or account changed. Reopen the collection to reconcile its state.":
@@ -349,7 +349,7 @@ const contextActions: Record<string, string> = {
   "Refresh history": "تحديث السجل",
   "Remove {count} downloads and delete their saved or partial files? Folders are kept.\n\n{details}":
     "هل تريد إزالة {count} تنزيلًا وحذف ملفاتها المحفوظة أو غير المكتملة؟ ستبقى المجلدات.\n\n{details}",
-  "Remove {count} PDF print records from Downloads? Harbor did not save these PDF files.":
+  "Remove {count} PDF print records from Downloads? Havoc Cine did not save these PDF files.":
     "هل تريد إزالة {count} سجل طباعة PDF من التنزيلات؟ لم يحفظ HAVOC CINE ملفات PDF هذه.",
   "Remove @{handle} from your friends?": "هل تريد إزالة @{handle} من أصدقائك؟",
   "Remove friend…": "إزالة الصديق…",
@@ -362,9 +362,9 @@ const contextActions: Record<string, string> = {
   "Save image…": "حفظ الصورة…",
   "Shared copies on your profile are preserved.": "تبقى النسخ المشتركة على ملفك الشخصي محفوظة.",
   "Sign in and reopen the share dialog.": "سجّل الدخول ثم أعد فتح نافذة المشاركة.",
-  "Sign in to Harbor to add items to your profile.":
+  "Sign in to Havoc Cine to add items to your profile.":
     "سجّل الدخول إلى HAVOC CINE لإضافة عناصر إلى ملفك الشخصي.",
-  "Sign in to Harbor to open your profile.": "سجّل الدخول إلى HAVOC CINE لفتح ملفك الشخصي.",
+  "Sign in to Havoc Cine to open your profile.": "سجّل الدخول إلى HAVOC CINE لفتح ملفك الشخصي.",
   "Sign in to perform this action.": "سجّل الدخول لتنفيذ هذا الإجراء.",
   "Simkl did not confirm plan-to-watch status.": "لم يؤكّد Simkl حالة التخطيط للمشاهدة.",
   "Simkl disconnected.": "انقطع اتصال Simkl.",
@@ -381,8 +381,8 @@ const contextActions: Record<string, string> = {
   "The active profile could not be read.": "تعذّرت قراءة الملف الشخصي النشط.",
   "The active profile or account changed. Reopen the comment menu.":
     "تغيّر الملف الشخصي النشط أو الحساب. أعد فتح قائمة التعليق.",
-  "The active profile or Harbor account changed. Reopen the share dialog.":
-    "تغيّر الملف الشخصي النشط أو حساب Harbor. أعد فتح نافذة المشاركة.",
+  "The active profile or Havoc Cine account changed. Reopen the share dialog.":
+    "تغيّر الملف الشخصي النشط أو حساب Havoc Cine. أعد فتح نافذة المشاركة.",
   "The active profile or Stremio account changed. Reopen the menu.":
     "تغيّر الملف الشخصي النشط أو حساب Stremio. أعد فتح القائمة.",
   "The browser could not copy this image.": "تعذّر على المتصفح نسخ هذه الصورة.",
@@ -405,8 +405,8 @@ const contextActions: Record<string, string> = {
   "The downloaded file is missing or no longer exists.": "الملف المنزّل مفقود أو لم يعد موجودًا.",
   "The episode identity is invalid.": "معرّف الحلقة غير صالح.",
   "The friend request is no longer available.": "لم يعد طلب الصداقة متاحًا.",
-  "The Harbor account changed. Reopen the delete confirmation.":
-    "تغيّر حساب Harbor. أعد فتح نافذة تأكيد الحذف.",
+  "The Havoc Cine account changed. Reopen the delete confirmation.":
+    "تغيّر حساب Havoc Cine. أعد فتح نافذة تأكيد الحذف.",
   "The image content does not match its reported format.": "محتوى الصورة لا يطابق تنسيقها المعلن.",
   "The image is too large (maximum 32 MB).": "الصورة كبيرة جدًا (الحد الأقصى 32 ميغابايت).",
   "The image is too large to copy. Save the original image instead.":
@@ -467,7 +467,7 @@ const contextActions: Record<string, string> = {
   "This image source is not supported.": "مصدر هذه الصورة غير مدعوم.",
   "This item is no longer available.": "لم يعد هذا العنصر متاحًا.",
   "This item is no longer in the source.": "لم يعد هذا العنصر موجودًا في المصدر.",
-  "This item opened a PDF print dialog; Harbor has no saved file to open.":
+  "This item opened a PDF print dialog; Havoc Cine has no saved file to open.":
     "فتح هذا العنصر نافذة طباعة PDF؛ لا يملك HAVOC CINE ملفًا محفوظًا لفتحه.",
   "This page is already refreshing.": "يجري تحديث هذه الصفحة بالفعل.",
   "This page refresh is no longer available.": "لم يعد تحديث هذه الصفحة متاحًا.",
@@ -508,7 +508,7 @@ const contextActions: Record<string, string> = {
   "This home-server copy is no longer available.": "لم تعد هذه النسخة متاحة على الخادم المنزلي.",
   "Open the menu again to continue playback.": "افتح القائمة مجددًا لاستئناف المشاهدة.",
   "Playback continuation is already opening.": "يجري فتح آخر مشاهدة بالفعل.",
-  "Local playback requires the Harbor desktop application.":
+  "Local playback requires the Havoc Cine desktop application.":
     "يتطلب تشغيل الملفات المحلية تطبيق HAVOC CINE لسطح المكتب.",
   "The last video file could not be accessed.": "تعذّر الوصول إلى ملف الفيديو الأخير.",
   "Last playback changed. Open the menu again.": "تغيّرت آخر مشاهدة. افتح القائمة مجددًا.",

@@ -62,12 +62,12 @@ fn policies(
 // renderer shutdown can accidentally make the recovery proof pass.
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn acquisition_exit_child() {
-    let Some(root) = std::env::var_os("HARBOR_PREPARATION_EXIT_ROOT") else {
+    let Some(root) = std::env::var_os("HAVOC_PREPARATION_EXIT_ROOT") else {
         return;
     };
     let root = PathBuf::from(root);
-    let engine = std::env::var("HARBOR_PREPARATION_EXIT_ENGINE").unwrap();
-    let phase = std::env::var("HARBOR_PREPARATION_EXIT_PHASE").unwrap();
+    let engine = std::env::var("HAVOC_PREPARATION_EXIT_ENGINE").unwrap();
+    let phase = std::env::var("HAVOC_PREPARATION_EXIT_PHASE").unwrap();
     let direct = Transfers::load(root.join("http"), |_| {}).unwrap();
     let torrent = Torrents::new(root.join("torrent"), Arc::new(|_| {})).unwrap();
     let (bytes, _) = archive();
@@ -198,9 +198,9 @@ async fn six_real_process_exit_boundaries_recover_one_operation_without_renderer
                     format!("{module}::acquisition_exit_child"),
                     "--nocapture".into(),
                 ])
-                .env("HARBOR_PREPARATION_EXIT_ROOT", &root)
-                .env("HARBOR_PREPARATION_EXIT_ENGINE", engine)
-                .env("HARBOR_PREPARATION_EXIT_PHASE", phase)
+                .env("HAVOC_PREPARATION_EXIT_ROOT", &root)
+                .env("HAVOC_PREPARATION_EXIT_ENGINE", engine)
+                .env("HAVOC_PREPARATION_EXIT_PHASE", phase)
                 .stdout(Stdio::from(output.try_clone().unwrap()))
                 .stderr(Stdio::from(output))
                 .spawn()

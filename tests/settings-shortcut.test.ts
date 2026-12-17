@@ -38,7 +38,7 @@ test("open settings is a configurable Global Ctrl+S command", () => {
     scope: "Global",
     group: "Navigation",
     label: "Open settings",
-    description: "Open Harbor's settings outside playback.",
+    description: "Open Havoc Cine's settings outside playback.",
     defaultBinding: "ctrl+s",
   });
 });
@@ -252,7 +252,7 @@ test("global fallbacks yield to exact shortcuts only while their view owns the k
   try {
     const main = document.querySelector("main")!;
     const reader = document.createElement("div");
-    reader.setAttribute("data-harbor-manga-reader", "");
+    reader.setAttribute("data-havoc-manga-reader", "");
     document.body.append(reader);
     const cyrillic = { code: "KeyS", ctrlKey: true };
     assert.equal(globalMatch(reader, "ы", cyrillic), null);
@@ -260,7 +260,7 @@ test("global fallbacks yield to exact shortcuts only while their view owns the k
     assert.equal(globalMatch(main, "ы", cyrillic), "globalSettingsOpen");
 
     const player = document.createElement("div");
-    player.setAttribute("data-harbor-player", "");
+    player.setAttribute("data-havoc-player", "");
     const control = player.appendChild(document.createElement("button"));
     document.body.append(player);
     const slash = { code: "Digit7", shiftKey: true };
@@ -337,7 +337,7 @@ test("the player lock listener ignores competing player actions while locked", a
 });
 
 test("supported catalogs translate the open-settings description", () => {
-  const source = "Open Harbor's settings outside playback.";
+  const source = "Open Havoc Cine's settings outside playback.";
   for (const [locale, catalog] of [
     ["ar", arSettings],
     ["pt", ptSettings],
@@ -382,7 +382,7 @@ test("Shell consumes save before playback guards and navigates only outside play
     effect.indexOf('"globalSettingsOpen"'),
     effect.indexOf("e.preventDefault();"),
     effect.indexOf("player ||"),
-    effect.indexOf("document.querySelector('[data-harbor-multiview-active=\"true\"]')"),
+    effect.indexOf("document.querySelector('[data-havoc-multiview-active=\"true\"]')"),
     effect.indexOf("e.stopPropagation();"),
     effect.indexOf("if (e.repeat) return;"),
     effect.indexOf("openSettings();"),
@@ -425,5 +425,5 @@ test("Shell defers implicit zoom aliases owned by a Settings rebind", () => {
 
 test("Multiview marks only its active mounted root", () => {
   const multiview = readFileSync(new URL("../src/views/multiview.tsx", import.meta.url), "utf8");
-  assert.match(multiview, /data-harbor-multiview-active=\{active \? "true" : undefined\}/);
+  assert.match(multiview, /data-havoc-multiview-active=\{active \? "true" : undefined\}/);
 });

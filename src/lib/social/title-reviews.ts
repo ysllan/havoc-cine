@@ -24,7 +24,7 @@ import { getTmdbKey } from "@/lib/settings/tmdb-key";
 import { meta as cinemetaMeta } from "@/lib/cinemeta";
 
 /**
- * Harbor now publishes a review hub at GET /social/reviews, which filters by title on the
+ * Havoc Cine now publishes a review hub at GET /social/reviews, which filters by title on the
  * server. It is the primary read path: one paginated request instead of one history scan per
  * person. Older deployments answer 404, so the history scan below remains the fallback and
  * the panel is never worse than it was before the route existed.
@@ -184,7 +184,7 @@ async function readHubTitleRatings(
 }
 
 /**
- * Harbor's older social API has no per-title review route: GET /social/ratings,
+ * Havoc Cine's older social API has no per-title review route: GET /social/ratings,
  * /social/ratings/{itemKey} and /social/u/{handle}/ratings/{itemKey} answer 404. On those
  * deployments reviews are only readable through a person's public rating history
  * (GET /social/u/{handle}/ratings), so a title's reviews are assembled from the people this
@@ -306,7 +306,7 @@ export type TitleRatingsSnapshot = {
   /** False when a history or the author list was cut short, so a review may still be missing. */
   complete: boolean;
   scanned: number;
-  /** The viewer has no Harbor account, so there is no friend list to read. */
+  /** The viewer has no Havoc Cine account, so there is no friend list to read. */
   signedOut: boolean;
   /** "hub" is the server-side review list; "scan" is the older per-profile fallback. */
   source?: "hub" | "scan";

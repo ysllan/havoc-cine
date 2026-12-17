@@ -3,22 +3,22 @@ import { profilesForSessionAdoption } from "./active-profile-id";
 import { SETTINGS_SECRETS_PREFIX } from "./settings/secret-fields";
 
 // Xtream logins by playlist id; global like the playlists list itself, so a restore never retargets it to a profile.
-export const IPTV_CREDENTIALS_KEY = "harbor.iptv.credentials.v1";
-// Mirror of each harbor.auth.<profile> Stremio session, kept by stremio-session.ts; never exported in backups.
-export const STREMIO_SESSION_SECRET_PREFIX = "harbor.stremio.session.v1";
+export const IPTV_CREDENTIALS_KEY = "havoc.iptv.credentials.v1";
+// Mirror of each havoc.auth.<profile> Stremio session, kept by stremio-session.ts; never exported in backups.
+export const STREMIO_SESSION_SECRET_PREFIX = "havoc.stremio.session.v1";
 
 const SECRET_PREFIXES = [
   STREMIO_SESSION_SECRET_PREFIX,
-  "harbor.lastfm.v1",
-  "harbor.sports.api-sports.v1",
-  "harbor.simkl.session.v1",
-  "harbor.trakt.session.v1",
-  "harbor.mal.session.v1",
-  "harbor.anilist.session.v1",
-  "harbor.media-server.token.v1",
-  "harbor.plex-auth.device.v1",
-  "harbor.publicmetadb.session.v1",
-  "harbor.refract.key.v1",
+  "havoc.lastfm.v1",
+  "havoc.sports.api-sports.v1",
+  "havoc.simkl.session.v1",
+  "havoc.trakt.session.v1",
+  "havoc.mal.session.v1",
+  "havoc.anilist.session.v1",
+  "havoc.media-server.token.v1",
+  "havoc.plex-auth.device.v1",
+  "havoc.publicmetadb.session.v1",
+  "havoc.refract.key.v1",
   IPTV_CREDENTIALS_KEY,
   SETTINGS_SECRETS_PREFIX,
 ];
@@ -73,16 +73,16 @@ function recordSecretsWrite(error: string | null): void {
  */
 const IMMEDIATE_KEY_PREFIXES = [
   STREMIO_SESSION_SECRET_PREFIX,
-  "harbor.lastfm.v1",
-  "harbor.sports.api-sports.v1",
-  "harbor.simkl.session.v1",
-  "harbor.trakt.session.v1",
-  "harbor.mal.session.v1",
-  "harbor.anilist.session.v1",
-  "harbor.media-server.token.v1",
-  "harbor.plex-auth.device.v1",
-  "harbor.publicmetadb.session.v1",
-  "harbor.refract.key.v1",
+  "havoc.lastfm.v1",
+  "havoc.sports.api-sports.v1",
+  "havoc.simkl.session.v1",
+  "havoc.trakt.session.v1",
+  "havoc.mal.session.v1",
+  "havoc.anilist.session.v1",
+  "havoc.media-server.token.v1",
+  "havoc.plex-auth.device.v1",
+  "havoc.publicmetadb.session.v1",
+  "havoc.refract.key.v1",
 ];
 
 function isImmediateKey(key: string): boolean {
@@ -281,7 +281,7 @@ export async function loadSecrets(): Promise<void> {
 }
 
 /** Fires once the persisted store is in memory, so session readers can re-read. */
-export const SECRETS_READY = "harbor:secrets-ready";
+export const SECRETS_READY = "havoc:secrets-ready";
 
 export function subscribeSecretsReady(fn: () => void): () => void {
   if (loaded && rustAvailable) fn();

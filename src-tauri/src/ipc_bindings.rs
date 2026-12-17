@@ -2,20 +2,20 @@
 
 use std::path::Path;
 
-/// Compares `src/lib/generated/<file>` with the declarations (`source` is relative to src-tauri/), or rewrites it under HARBOR_WRITE_BINDINGS.
+/// Compares `src/lib/generated/<file>` with the declarations (`source` is relative to src-tauri/), or rewrites it under HAVOC_WRITE_BINDINGS.
 pub fn check(file: &str, source: &str, decls: &[String]) {
     let body: Vec<String> = decls
         .iter()
         .map(|d| format!("export {}", strip_doc_comments(d)))
         .collect();
     let expected = format!(
-        "// Generated from src-tauri/{source}; do not edit. Regenerate: HARBOR_WRITE_BINDINGS=1 cargo test export_bindings\n\n{}\n",
+        "// Generated from src-tauri/{source}; do not edit. Regenerate: HAVOC_WRITE_BINDINGS=1 cargo test export_bindings\n\n{}\n",
         body.join("\n\n")
     );
     let path = Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../src/lib/generated")
         .join(file);
-    if std::env::var_os("HARBOR_WRITE_BINDINGS").is_some() {
+    if std::env::var_os("HAVOC_WRITE_BINDINGS").is_some() {
         std::fs::create_dir_all(path.parent().unwrap()).unwrap();
         std::fs::write(&path, &expected).unwrap();
         return;
@@ -25,7 +25,7 @@ pub fn check(file: &str, source: &str, decls: &[String]) {
         .replace("\r\n", "\n");
     assert_eq!(
         current, expected,
-        "src/lib/generated/{file} is stale; rerun its export_bindings test with HARBOR_WRITE_BINDINGS=1"
+        "src/lib/generated/{file} is stale; rerun its export_bindings test with HAVOC_WRITE_BINDINGS=1"
     );
 }
 

@@ -1,5 +1,5 @@
 import { kitsuToMal, kitsuToTvdb } from "@/lib/providers/anime-mapping";
-import { harborImdbEpisodes } from "@/lib/providers/harbor-imdb";
+import { havocImdbEpisodes } from "@/lib/providers/havoc-imdb";
 import { fillerEpisodes } from "@/lib/anime-fillers";
 import { fetchTvdbThumbs } from "@/lib/providers/anime-tvdb-thumbs";
 import { meta as fetchCinemetaMeta } from "@/lib/cinemeta";
@@ -208,9 +208,9 @@ export function withEpisodeImdbRatings(
   return changed ? out : episodes;
 }
 
-async function enrichHarborImdb(episodes: KitsuEpisode[], imdbId: string | null): Promise<void> {
+async function enrichHavocImdb(episodes: KitsuEpisode[], imdbId: string | null): Promise<void> {
   if (!imdbId || !imdbId.startsWith("tt")) return;
-  const map = await harborImdbEpisodes(imdbId).catch(() => null);
+  const map = await havocImdbEpisodes(imdbId).catch(() => null);
   if (!map || map.size === 0) return;
   const unaired = unairedIndexes(episodes);
   for (const [i, ep] of episodes.entries()) {
@@ -233,7 +233,7 @@ export async function enrichEpisodes(
 ): Promise<void> {
   await Promise.all([
     enrichFiller(episodes, kitsuId),
-    enrichHarborImdb(episodes, imdbId),
+    enrichHavocImdb(episodes, imdbId),
     (async () => {
       await enrichCinemetaThumbs(episodes, imdbId);
       await enrichTvdbThumbs(episodes, settings, kitsuId);

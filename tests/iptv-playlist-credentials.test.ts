@@ -32,8 +32,8 @@ const events = new EventTarget();
   dispatchEvent: events.dispatchEvent.bind(events),
 };
 
-const PLAYLISTS_KEY = "harbor.iptv.playlists.v1";
-const CREDENTIALS_KEY = "harbor.iptv.credentials.v1";
+const PLAYLISTS_KEY = "havoc.iptv.playlists.v1";
+const CREDENTIALS_KEY = "havoc.iptv.credentials.v1";
 const SERVER = "http://iptv.example:8080";
 
 const secretStore = await import("../src/lib/secret-store.ts");
@@ -273,7 +273,7 @@ test("restoring an older backup with plaintext Xtream logins moves them into the
   const backup = await loadBackup();
   const old = xtream("xt-old", "erin", "old-pass");
   await backup.applyBackup({
-    format: "harbor-backup",
+    format: "havoc-backup",
     version: 1,
     app: "old",
     exportedAt: "",

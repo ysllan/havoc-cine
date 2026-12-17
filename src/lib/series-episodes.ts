@@ -305,7 +305,7 @@ registerCache("episodes:cinemetaList", () => cinemetaListCache.size);
 
 function readAuthKey(): string | null {
   try {
-    const raw = localStorage.getItem("harbor.auth");
+    const raw = localStorage.getItem("havoc.auth");
     return raw ? ((JSON.parse(raw) as { authKey?: string }).authKey ?? null) : null;
   } catch {
     return null;
@@ -358,7 +358,7 @@ function episodeSourceOptions(opts: EpisodeSourceOptions) {
   let seasonType = opts.tvdbSeasonType;
   if (!sources || tvdbKey == null || !seasonType) {
     try {
-      const raw = JSON.parse(localStorage.getItem("harbor.settings") ?? "{}") as {
+      const raw = JSON.parse(localStorage.getItem("havoc.settings") ?? "{}") as {
         metadataSources?: { episodes?: unknown };
         tvdbKey?: unknown;
         tvdbSeasonType?: unknown;
@@ -432,7 +432,7 @@ async function configuredEpisodeSource(
   let stored: Partial<MetadataSourceSettings> = {};
   try {
     stored = JSON.parse(
-      localStorage.getItem("harbor.settings") ?? "{}",
+      localStorage.getItem("havoc.settings") ?? "{}",
     ) as Partial<MetadataSourceSettings>;
   } catch {
     stored = {};

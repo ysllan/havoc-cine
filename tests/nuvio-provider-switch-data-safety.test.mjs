@@ -62,7 +62,7 @@ test("pending Stremio writes survive a Nuvio session and replay afterwards", asy
     _mtime: "2026-01-02",
     state: { timeOffset: 60000 },
   });
-  assert.equal(JSON.parse(data.get("harbor.stremio.write-queue.v1")).length, 1);
+  assert.equal(JSON.parse(data.get("havoc.stremio.write-queue.v1")).length, 1);
 
   state.nuvio = true;
   state.offline = false;
@@ -70,7 +70,7 @@ test("pending Stremio writes survive a Nuvio session and replay afterwards", asy
 
   assert.equal(state.writes.length, 0, "Nuvio mode must not write to the Stremio cloud");
   assert.equal(
-    JSON.parse(data.get("harbor.stremio.write-queue.v1")).length,
+    JSON.parse(data.get("havoc.stremio.write-queue.v1")).length,
     1,
     "flushing in Nuvio mode must keep the pending write",
   );
@@ -82,12 +82,12 @@ test("pending Stremio writes survive a Nuvio session and replay afterwards", asy
 
   assert.equal(state.writes.length, 1);
   assert.equal(state.writes[0].state.timeOffset, 60000);
-  assert.equal(JSON.parse(data.get("harbor.stremio.write-queue.v1")).length, 0);
+  assert.equal(JSON.parse(data.get("havoc.stremio.write-queue.v1")).length, 0);
 });
 
 test("Stremio CW sanitation removes only Nuvio-origin cards", () => {
   const data = new Map();
-  const key = "harbor.localcw.v1.primary";
+  const key = "havoc.localcw.v1.primary";
   data.set(
     key,
     JSON.stringify({

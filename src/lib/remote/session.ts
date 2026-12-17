@@ -437,7 +437,7 @@ export async function dispatchRemoteCommand(command: RemoteCommand): Promise<voi
     }
     case "openSearch": {
       if (typeof window === "undefined") return;
-      window.dispatchEvent(new Event("harbor:open-search"));
+      window.dispatchEvent(new Event("havoc:open-search"));
       let tries = 0;
       const focusSearchField = () => {
         const el = document.querySelector<HTMLInputElement>(
@@ -457,7 +457,7 @@ export async function dispatchRemoteCommand(command: RemoteCommand): Promise<voi
     case "openService":
     case "goView": {
       if (typeof window === "undefined") return;
-      window.dispatchEvent(new CustomEvent("harbor:remote-open", { detail: command }));
+      window.dispatchEvent(new CustomEvent("havoc:remote-open", { detail: command }));
       return;
     }
     case "setSpeed": {
@@ -474,7 +474,7 @@ export async function dispatchRemoteCommand(command: RemoteCommand): Promise<voi
     }
     case "setProfile": {
       if (typeof window === "undefined") return;
-      window.dispatchEvent(new CustomEvent("harbor:remote-set-profile", { detail: command.id }));
+      window.dispatchEvent(new CustomEvent("havoc:remote-set-profile", { detail: command.id }));
       return;
     }
     case "toggleSubtitles": {

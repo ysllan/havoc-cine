@@ -1,4 +1,4 @@
-package com.harbor.capstan
+package com.havoc.capstan
 
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.lagradost.cloudstream3.amap
@@ -10,7 +10,7 @@ internal object Mirrors {
 
     private val registries = mapOf("invidious" to "https://api.invidious.io/instances.json")
 
-    private val probePaths = mapOf("invidious" to "/api/v1/search?q=harbor&type=video")
+    private val probePaths = mapOf("invidious" to "/api/v1/search?q=havoc&type=video")
 
     private const val PROBE_TIMEOUT_SECONDS = 8L
 

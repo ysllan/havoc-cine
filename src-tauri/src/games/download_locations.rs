@@ -117,7 +117,7 @@ mod tests {
     fn folder_browser_returns_child_directories_without_files() {
         let unique = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos();
-        let root = std::env::temp_dir().join(format!("harbor-folder-browser-{}-{unique}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("havoc-folder-browser-{}-{unique}", std::process::id()));
         std::fs::create_dir_all(root.join("Games")).unwrap();
         std::fs::create_dir_all(root.join("Repack")).unwrap();
         std::fs::write(root.join("not-a-folder.zip"), b"archive").unwrap();

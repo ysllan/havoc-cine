@@ -236,7 +236,7 @@ test("the anime TVDB panel uses the selected language on matched franchise episo
           return pickPreferredEpisodeTitle(...args);
         },
       },
-      "@/lib/providers/harbor-imdb": {},
+      "@/lib/providers/havoc-imdb": {},
       "@/lib/providers/tvdb-order": { seasonDateRange: () => ({}) },
       "@/lib/streams/anime-identity": {},
       "./anime-slot-match": { resolveAnimeSlotMatch },
@@ -545,13 +545,13 @@ test("persisted ordering carries provenance, ignores old entries, and separates 
   });
   try {
     const cache = load("src/lib/providers/tvdb-order-cache.ts", {});
-    entries.set("harbor.tvdbo.v5.42:aired:tur", JSON.stringify({ t: Date.now() }));
+    entries.set("havoc.tvdbo.v5.42:aired:tur", JSON.stringify({ t: Date.now() }));
     assert.equal(cache.readOrderCache(42, "aired:tur"), null);
-    entries.set("harbor.tvdbo.v8.42:aired:tur", JSON.stringify({ t: Date.now() }));
+    entries.set("havoc.tvdbo.v8.42:aired:tur", JSON.stringify({ t: Date.now() }));
     assert.equal(cache.readOrderCache(42, "aired:tur"), null);
     const snapshot = order(turkishTitle, finaleTitle, turkishOverview, "tr");
     entries.set(
-      "harbor.tvdbo.v9.42:aired:tur",
+      "havoc.tvdbo.v9.42:aired:tur",
       JSON.stringify({
         t: Date.now(),
         textEvidenceVersion: 1,
@@ -594,7 +594,7 @@ test("the anime TVDB panel keeps Turkish source metadata when TVDB only has Engl
     "@/lib/providers/tvdb": {},
     "@/lib/providers/tmdb/tmdb-client": { tmdbLanguageIso: () => "tr" },
     "@/lib/localized-text": text,
-    "@/lib/providers/harbor-imdb": {},
+    "@/lib/providers/havoc-imdb": {},
     "@/lib/providers/tvdb-order": { seasonDateRange: () => ({}) },
     "@/lib/streams/anime-identity": {},
     "./anime-slot-match": { resolveAnimeSlotMatch },
@@ -841,7 +841,7 @@ test("TVDB response parsing honors missing translations separately for names and
       lruSet: (cache: Map<string, unknown>, key: string, value: unknown) => cache.set(key, value),
     },
     "@/lib/memory-profiler": { registerCache: () => {} },
-    "@/lib/config/endpoints": { HARBOR_TVDB_BASE: "https://fixture.invalid" },
+    "@/lib/config/endpoints": { HAVOC_TVDB_BASE: "https://fixture.invalid" },
     "@/lib/episode-text-language": { episodeTextLanguage },
     "@/lib/safe-fetch": {
       safeFetch: async () => {
@@ -954,7 +954,7 @@ test("English titles and descriptions survive original-language fallbacks in ani
     "@/lib/providers/tvdb": {},
     "@/lib/providers/tmdb/tmdb-client": { tmdbLanguageIso: () => "en" },
     "@/lib/localized-text": text,
-    "@/lib/providers/harbor-imdb": {},
+    "@/lib/providers/havoc-imdb": {},
     "@/lib/providers/tvdb-order": { seasonDateRange: () => ({}) },
     "@/lib/streams/anime-identity": {},
     "./anime-slot-match": { resolveAnimeSlotMatch },
@@ -986,7 +986,7 @@ test("legacy order caches retain their data but downgrade unreliable language ev
   try {
     const cache = load("src/lib/providers/tvdb-order-cache.ts", {});
     const snapshot = order("Le début", "物語", "Une description", "tr");
-    const key = "harbor.tvdbo.v9.42:aired:tur";
+    const key = "havoc.tvdbo.v9.42:aired:tur";
     const legacy = {
       t: Date.now(),
       textEvidenceVersion: 1,

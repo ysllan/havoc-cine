@@ -9,21 +9,21 @@ const read = (path) => readFileSync(new URL("../" + path, import.meta.url));
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const version = JSON.parse(read("src-tauri/tauri.conf.json")).version;
 assert.equal(read("installer/src-tauri/payload/version.txt").toString().trim(), version);
-const payload = read("installer/src-tauri/payload/harbor-payload.zip");
-const experimentalCore = process.env.HARBOR_MUSIC_CORE_EXE;
-const skipMusic = process.env.HARBOR_SKIP_MUSIC === "1";
-const musicBinary = "components/music/harbor-music-module.exe";
-const musicModuleExe = process.env.HARBOR_MUSIC_MODULE_DIR
-  ? resolve(process.env.HARBOR_MUSIC_MODULE_DIR, "harbor-music-module.exe")
-  : new URL("../src-tauri/resources/music-module/harbor-music-module.exe", import.meta.url);
+const payload = read("installer/src-tauri/payload/havoc-payload.zip");
+const experimentalCore = process.env.HAVOC_MUSIC_CORE_EXE;
+const skipMusic = process.env.HAVOC_SKIP_MUSIC === "1";
+const musicBinary = "components/music/havoc-music-module.exe";
+const musicModuleExe = process.env.HAVOC_MUSIC_MODULE_DIR
+  ? resolve(process.env.HAVOC_MUSIC_MODULE_DIR, "havoc-music-module.exe")
+  : new URL("../src-tauri/resources/music-module/havoc-music-module.exe", import.meta.url);
 const isOrtRuntime = isOrtRuntimeFile;
-const extensionsBinary = "capstan/harbor-extensions-module.exe";
+const extensionsBinary = "capstan/havoc-extensions-module.exe";
 const extensionsManifest = "capstan/extensions-module.json";
 const entries = unzipSync(payload, {
   filter: ({ name }) => {
     const canonical = name.replaceAll("\\", "/");
     return (
-      canonical === "harbor.exe" ||
+      canonical === "havoc.exe" ||
       canonical === "uninstall.exe" ||
       isOrtRuntime(canonical) ||
       canonical === musicBinary ||
@@ -37,18 +37,18 @@ const entries = unzipSync(payload, {
 const canonicalEntries = Object.fromEntries(
   Object.entries(entries).map(([name, bytes]) => [name.replaceAll("\\", "/"), bytes]),
 );
-assert.ok(canonicalEntries["harbor.exe"], "Missing Harbor Core executable");
+assert.ok(canonicalEntries["havoc.exe"], "Missing Havoc Cine Core executable");
 assert.ok(canonicalEntries["uninstall.exe"], "Missing uninstaller");
 assert.equal(
-  hash(canonicalEntries["harbor.exe"]),
+  hash(canonicalEntries["havoc.exe"]),
   hash(
-    experimentalCore ? readFileSync(experimentalCore) : read("src-tauri/target/release/harbor.exe"),
+    experimentalCore ? readFileSync(experimentalCore) : read("src-tauri/target/release/havoc.exe"),
   ),
-  "Stale or wrong Harbor Core payload",
+  "Stale or wrong Havoc Cine Core payload",
 );
 assert.equal(
   hash(canonicalEntries["uninstall.exe"]),
-  hash(read("installer/src-tauri/target/release/harbor-uninstall.exe")),
+  hash(read("installer/src-tauri/target/release/havoc-cine-uninstall.exe")),
   "Stale uninstaller payload",
 );
 if (experimentalCore) {
@@ -65,13 +65,13 @@ if (experimentalCore) {
 }
 assert.ok(
   !Object.keys(canonicalEntries).some((name) => name.startsWith("variants/")),
-  "A second Harbor executable variant was accidentally embedded",
+  "A second Havoc Cine executable variant was accidentally embedded",
 );
 if (canonicalEntries["capstan/capstan.jar"]) {
   assert.ok(canonicalEntries[extensionsBinary], "Optional native Extensions module is missing");
   assert.ok(canonicalEntries[extensionsManifest], "Extensions module manifest is missing");
   const manifest = JSON.parse(Buffer.from(canonicalEntries[extensionsManifest]).toString("utf8"));
-  assert.equal(manifest.kind, "harbor-extensions");
+  assert.equal(manifest.kind, "havoc-extensions");
   assert.equal(manifest.abi, 2);
   assert.equal(manifest.version, version);
   assert.equal(manifest.target, "x86_64-pc-windows-msvc");
@@ -82,7 +82,7 @@ if (canonicalEntries["capstan/capstan.jar"]) {
   );
   assert.equal(
     hash(canonicalEntries[extensionsBinary]),
-    hash(read("src-tauri/resources/capstan/harbor-extensions-module.exe")),
+    hash(read("src-tauri/resources/capstan/havoc-extensions-module.exe")),
     "Stale Extensions module payload",
   );
 }
@@ -98,7 +98,7 @@ if (skipMusic) {
   assert.ok(!canonicalEntries[musicBinary], "Music payload present even though Music was skipped");
 }
 if (process.argv.includes("--embedded")) {
-  const installer = read("installer/src-tauri/target/release/harbor-shipyard.exe");
+  const installer = read("installer/src-tauri/target/release/havoc-cine-installer.exe");
   assert.ok(installer.indexOf(payload) >= 0, "Installer does not embed the verified payload");
 }
 console.log("Managed payload verified for " + version + "; SHA-256 " + hash(payload));

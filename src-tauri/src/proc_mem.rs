@@ -2,8 +2,8 @@ use serde::Serialize;
 
 #[derive(Serialize, Default, Clone, Copy)]
 pub struct ProcMem {
-    #[serde(rename = "harborRss")]
-    pub harbor_rss: u64,
+    #[serde(rename = "havocRss")]
+    pub havoc_rss: u64,
     #[serde(rename = "webviewRss")]
     pub webview_rss: u64,
     pub total: u64,
@@ -119,13 +119,13 @@ fn is_webkit_process(process: &LinuxProcess) -> bool {
 }
 
 #[cfg(target_os = "linux")]
-fn discover_webkit_processes(harbor_pid: u32) -> Vec<LinuxProcess> {
+fn discover_webkit_processes(havoc_pid: u32) -> Vec<LinuxProcess> {
     let processes = linux_processes();
-    let descendants = descendant_pids(&processes, harbor_pid);
+    let descendants = descendant_pids(&processes, havoc_pid);
     processes
         .into_iter()
         .filter(|process| {
-            process.pid != harbor_pid
+            process.pid != havoc_pid
                 && descendants.contains(&process.pid)
                 && is_webkit_process(process)
         })
@@ -158,10 +158,10 @@ fn discovery_due(sampler: &LinuxSampler, now: std::time::Instant) -> bool {
 #[cfg(target_os = "linux")]
 fn refresh_webkit_processes(
     sampler: &mut LinuxSampler,
-    harbor_pid: u32,
+    havoc_pid: u32,
     now: std::time::Instant,
 ) -> u64 {
-    let webkit = discover_webkit_processes(harbor_pid);
+    let webkit = discover_webkit_processes(havoc_pid);
     sampler.webkit_pids = webkit.iter().map(|process| process.pid).collect();
     sampler.last_discovery = Some(now);
     webkit
@@ -171,8 +171,8 @@ fn refresh_webkit_processes(
 
 #[cfg(target_os = "linux")]
 fn read_linux() -> ProcMem {
-    let harbor_pid = std::process::id();
-    let harbor_rss = read_linux_process(harbor_pid).map_or(0, |process| process.rss);
+    let havoc_pid = std::process::id();
+    let havoc_rss = read_linux_process(havoc_pid).map_or(0, |process| process.rss);
     let now = std::time::Instant::now();
     let sampler = LINUX_SAMPLER.get_or_init(|| std::sync::Mutex::new(LinuxSampler::default()));
     let mut sampler = sampler
@@ -180,7 +180,7 @@ fn read_linux() -> ProcMem {
         .unwrap_or_else(|poisoned| poisoned.into_inner());
 
     let webview_rss = if discovery_due(&sampler, now) {
-        refresh_webkit_processes(&mut sampler, harbor_pid, now)
+        refresh_webkit_processes(&mut sampler, havoc_pid, now)
     } else {
         let cached: Vec<_> = sampler
             .webkit_pids
@@ -189,7 +189,7 @@ fn read_linux() -> ProcMem {
             .filter(is_webkit_process)
             .collect();
         if cached.len() != sampler.webkit_pids.len() {
-            refresh_webkit_processes(&mut sampler, harbor_pid, now)
+            refresh_webkit_processes(&mut sampler, havoc_pid, now)
         } else {
             cached
                 .iter()
@@ -198,9 +198,9 @@ fn read_linux() -> ProcMem {
     };
 
     ProcMem {
-        harbor_rss,
+        havoc_rss,
         webview_rss,
-        total: harbor_rss.saturating_add(webview_rss),
+        total: havoc_rss.saturating_add(webview_rss),
         total_phys: linux_total_phys(),
     }
 }
@@ -240,15 +240,15 @@ fn read_macos() -> ProcMem {
             size,
         )
     };
-    let harbor_rss = if written == size {
+    let havoc_rss = if written == size {
         info.pti_resident_size
     } else {
         0
     };
     ProcMem {
-        harbor_rss,
+        havoc_rss,
         webview_rss: 0,
-        total: harbor_rss,
+        total: havoc_rss,
         total_phys: macos_total_phys(),
     }
 }
@@ -296,8 +296,8 @@ fn read() -> ProcMem {
     use windows::Win32::System::Threading::GetCurrentProcessId;
 
     let mut out = ProcMem::default();
-    let harbor_pid = unsafe { GetCurrentProcessId() };
-    out.harbor_rss = working_set(harbor_pid);
+    let havoc_pid = unsafe { GetCurrentProcessId() };
+    out.havoc_rss = working_set(havoc_pid);
 
     unsafe {
         let mut status: MEMORYSTATUSEX = std::mem::zeroed();
@@ -310,7 +310,7 @@ fn read() -> ProcMem {
     let snapshot = match unsafe { CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0) } {
         Ok(h) => h,
         Err(_) => {
-            out.total = out.harbor_rss + out.webview_rss;
+            out.total = out.havoc_rss + out.webview_rss;
             return out;
         }
     };
@@ -335,7 +335,7 @@ fn read() -> ProcMem {
     }
 
     let mut tree: HashSet<u32> = HashSet::new();
-    tree.insert(harbor_pid);
+    tree.insert(havoc_pid);
     loop {
         let mut added = false;
         for (pid, parent, _) in &procs {
@@ -350,7 +350,7 @@ fn read() -> ProcMem {
     }
 
     for (pid, _, name) in &procs {
-        if *pid == harbor_pid {
+        if *pid == havoc_pid {
             continue;
         }
         if tree.contains(pid) && name.contains("webview") {
@@ -358,12 +358,12 @@ fn read() -> ProcMem {
         }
     }
 
-    out.total = out.harbor_rss + out.webview_rss;
+    out.total = out.havoc_rss + out.webview_rss;
     out
 }
 
 #[tauri::command]
-pub async fn harbor_process_memory() -> ProcMem {
+pub async fn havoc_process_memory() -> ProcMem {
     #[cfg(windows)]
     {
         read()
@@ -442,8 +442,8 @@ mod tests {
     #[test]
     fn reads_current_process_and_physical_memory() {
         let memory = read_linux();
-        assert!(memory.harbor_rss > 0);
-        assert!(memory.total >= memory.harbor_rss);
+        assert!(memory.havoc_rss > 0);
+        assert!(memory.total >= memory.havoc_rss);
         assert!(memory.total_phys > 0);
     }
 }

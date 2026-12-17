@@ -8,14 +8,14 @@ import { tmdbIdFromImdb, tmdbImdbId, useTmdbVote } from "@/lib/providers/tmdb";
 import { needsImdbForPoster, needsTmdbForPoster } from "@/lib/providers/rpdb";
 import { useSimklCardScores, useSimklCardScoresByAnimeId } from "@/lib/simkl/ratings";
 import type { CardBadge } from "@/components/card-score-stack";
-import { harborImdbTitle } from "@/lib/providers/harbor-imdb";
+import { havocImdbTitle } from "@/lib/providers/havoc-imdb";
 import { isCardAnimeId } from "@/lib/card-anime";
 import { observe, observeSettled } from "@/lib/visibility";
 import { useProfiledEffect } from "@/components/profiled";
 import { createRequestScheduler } from "@/lib/request-scheduler";
 import { runAfterScroll } from "@/lib/scroll-activity";
 
-// A row can reveal a dozen cards in one frame. The Harbor title endpoint is
+// A row can reveal a dozen cards in one frame. The Havoc Cine title endpoint is
 // useful but not urgent, so keep its bursts serialized instead of firing one
 // request per card at once.
 const ratingLookups = createRequestScheduler({ concurrency: 4 });
@@ -44,7 +44,7 @@ export function useCardScoreState<T extends HTMLElement>({
   const wantAnimeImdb =
     isAnime && settings.showMalBadge && settings.animeCardRating === "imdb" && !!animeImdbId;
   const ratingTt = isAnime ? (wantAnimeImdb ? animeImdbId : undefined) : imdbId;
-  const [harborRating, setHarborRating] = useState<string>();
+  const [havocRating, setHavocRating] = useState<string>();
   const wantBatchScores =
     settings.showPopcornBadge ||
     settings.showMetacriticBadge ||
@@ -74,10 +74,10 @@ export function useCardScoreState<T extends HTMLElement>({
   useProfiledEffect(
     "card.rating",
     () => {
-      setHarborRating(undefined);
+      setHavocRating(undefined);
       if (!ratingTt?.startsWith("tt")) return;
       if (isAnime ? !settings.showMalBadge : !settings.showImdbBadge) return;
-      // A Cinemeta card (`tt` id) displays its own inline rating, so the Harbor
+      // A Cinemeta card (`tt` id) displays its own inline rating, so the Havoc Cine
       // request adds nothing. A TMDB/addon card can carry an imdbRating it cannot
       // display; skipping the fallback there left the IMDb badge empty.
       if (!isAnime && hasInlineImdb) return;
@@ -86,11 +86,11 @@ export function useCardScoreState<T extends HTMLElement>({
       let cancelled = false;
       const off = observeSettled(element, () => {
         ratingLookups
-          .schedule(ratingTt, () => harborImdbTitle(ratingTt))
+          .schedule(ratingTt, () => havocImdbTitle(ratingTt))
           .then((rating) => {
             if (!cancelled && rating != null) {
               runAfterScroll(() => {
-                if (!cancelled) startTransition(() => setHarborRating(rating.toFixed(1)));
+                if (!cancelled) startTransition(() => setHavocRating(rating.toFixed(1)));
               });
             }
           })
@@ -176,15 +176,15 @@ export function useCardScoreState<T extends HTMLElement>({
 
   const cardImdbValue = isAnime
     ? undefined
-    : (harborRating ??
+    : (havocRating ??
       omdb?.imdbRating ??
       cinemetaRating ??
       (meta.id.startsWith("tt") ? meta.imdbRating : undefined));
   const resolvedAnimeRating = wantAnimeImdb
-    ? (harborRating ?? animeOmdb?.imdbRating ?? animeCinemeta ?? meta.imdbRating)
+    ? (havocRating ?? animeOmdb?.imdbRating ?? animeCinemeta ?? meta.imdbRating)
     : animeRating;
   const resolvedAnimeSource: "imdb" | "mal" =
-    wantAnimeImdb && (harborRating || animeOmdb?.imdbRating || animeCinemeta) ? "imdb" : "mal";
+    wantAnimeImdb && (havocRating || animeOmdb?.imdbRating || animeCinemeta) ? "imdb" : "mal";
   const cardRating = isAnime
     ? settings.showMalBadge
       ? resolvedAnimeRating

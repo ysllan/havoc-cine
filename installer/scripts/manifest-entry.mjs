@@ -11,8 +11,8 @@ function flag(name, fallback) {
   return i >= 0 && argv[i + 1] ? argv[i + 1] : fallback;
 }
 
-const exe = resolve(flag("exe", join(SETUP, "target", "release", "harbor-shipyard.exe")));
-const base = flag("base", "https://harborcommunity.site/updates").replace(/\/+$/, "");
+const exe = resolve(flag("exe", join(SETUP, "target", "release", "havoc-cine-installer.exe")));
+const base = flag("base", "https://havoc.gg/updates").replace(/\/+$/, "");
 const platform = flag("platform", "windows-x86_64");
 const versionFile = join(SETUP, "payload", "version.txt");
 
@@ -34,16 +34,16 @@ const [major = 0, minor = 0, patch = 0] = version.split(/[.\-+]/).map((n) => par
 const payloadVersion = major * 1_000_000 + minor * 1_000 + patch;
 
 const setupStat = statSync(exe);
-const zip = join(SETUP, "payload", "harbor-payload.zip");
+const zip = join(SETUP, "payload", "havoc-payload.zip");
 if (existsSync(zip) && statSync(zip).mtimeMs > setupStat.mtimeMs) {
   console.error("The payload is newer than the installer, so this exe does not carry it.");
   console.error(
-    "Rebuild with: cd installer/src-tauri && cargo build --release --bin harbor-shipyard",
+    "Rebuild with: cd installer/src-tauri && cargo build --release --bin havoc-cine-installer",
   );
   process.exit(1);
 }
 
-const name = `Harbor_${version}_x64-installer.exe`;
+const name = `Havoc Cine_${version}_x64-installer.exe`;
 const block = {
   installer: {
     [platform]: {

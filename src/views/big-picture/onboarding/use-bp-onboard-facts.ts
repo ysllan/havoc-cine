@@ -9,8 +9,8 @@ export type BpOnboardFacts = {
   tmdbKey: string;
   stremioName: string | null;
   stremioEmail: string | null;
-  harborName: string | null;
-  homeMode: "harbor" | "classic";
+  havocName: string | null;
+  homeMode: "havoc" | "classic";
   servicesOn: number;
   subLangs: string[];
   tastePicks: number;
@@ -32,7 +32,7 @@ export function useBpOnboardFacts(): BpOnboardFacts {
     tmdbKey: settings.tmdbKey,
     stremioName: user ? user.fullname || user.email || null : null,
     stremioEmail: user ? user.email || null : null,
-    harborName: author ? author.handle || author.username : null,
+    havocName: author ? author.handle || author.username : null,
     homeMode: settings.homeMode,
     servicesOn: Object.values(settings.streaming).filter(Boolean).length,
     subLangs: settings.preferredSubLangs,

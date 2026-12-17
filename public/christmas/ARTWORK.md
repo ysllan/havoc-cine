@@ -1,6 +1,6 @@
 # Christmas festival artwork
 
-The Christmas scenery and icons are the original SVG designs from the approved Harbor prototype. Movie and television artwork is loaded from the existing MetaHub provider; book covers are loaded from Open Library and manga covers from AniList. No third-party photographs or cover images are bundled.
+The Christmas scenery and icons are the original SVG designs from the approved Havoc Cine prototype. Movie and television artwork is loaded from the existing MetaHub provider; book covers are loaded from Open Library and manga covers from AniList. No third-party photographs or cover images are bundled.
 
 ## Portrait sources
 

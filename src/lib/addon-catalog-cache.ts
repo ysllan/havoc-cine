@@ -122,7 +122,7 @@ export function invalidateCatalogRows(): void {
 }
 
 if (typeof window !== "undefined") {
-  window.addEventListener("harbor:addons-changed", invalidateCatalogRows);
+  window.addEventListener("havoc:addons-changed", invalidateCatalogRows);
 }
 
 export function cachedCatalogRow<T>(

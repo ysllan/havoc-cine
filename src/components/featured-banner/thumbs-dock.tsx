@@ -1,5 +1,5 @@
 import { X } from "lucide-react";
-import { ThumbsDownIcon, ThumbsUpIcon } from "@/components/icons/harbor-glyphs";
+import { ThumbsDownIcon, ThumbsUpIcon } from "@/components/icons/havoc-glyphs";
 import { useEffect, useState } from "react";
 import type { Meta } from "@/lib/cinemeta";
 import { trackEvent } from "@/lib/discover/store";

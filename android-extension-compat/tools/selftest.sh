@@ -10,7 +10,7 @@ cp "$R/test/shape/spec.json" "$T/spec/required.json"
 "$JAVA_HOME/bin/javac" -nowarn -d "$(cygpath -w "$T/classes")" "$(cygpath -w "$R/test/shape/Probe.java")"
 (cd "$T/classes" && "$JAVA_HOME/bin/jar" cf "$(cygpath -w "$T/out/probe.jar")" .)
 "$JAVA_HOME/bin/java" -Xmx${CAPSTAN_XMX:-2g} -cp "$(cygpath -w "$R/tools/verifier");$(cygpath -w "$R/libs/gson-2.11.0.jar")" \
-  harbor.Contract "$(cygpath -w "$T")"
+  havoc.Contract "$(cygpath -w "$T")"
 echo "--- reasons ---"
 tr -d '\r' < "$T/out/shape.txt"
 echo "--- checks ---"

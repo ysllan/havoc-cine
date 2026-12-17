@@ -205,7 +205,7 @@ test("an unverified result remains visible and is exported as a classified outco
   );
   assert.match(popover, /return null;[\s\S]*?function AutosyncPopover/);
   assert.doesNotMatch(popover, /phase === "declined" \|\| phase === "error"\) return 7000/);
-  assert.match(hook, /\[harbor\/autosync\] result=\$\{dec\} gate=\$\{o\.decision\.bindingRule\}/);
+  assert.match(hook, /\[havoc\/autosync\] result=\$\{dec\} gate=\$\{o\.decision\.bindingRule\}/);
   assert.match(hook, /if \(dec === "refuse"\) \{[\s\S]*?setStatus\("declined"\)/);
 });
 

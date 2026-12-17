@@ -11,13 +11,13 @@ export function LanguagePanel() {
   const t = useT();
   const [tab, setTab] = useState<Tab>("app");
   const tabs = [
-    { id: "app" as const, label: t("Harbor") },
+    { id: "app" as const, label: t("Havoc Cine") },
     { id: "audio" as const, label: t("Audio") },
     { id: "discovery" as const, label: t("What you see") },
   ];
   useSubTabs(tabs, tab, (id) => setTab(id as Tab));
   return (
-    <div key={tab} className="harbor-cascade flex flex-col gap-10">
+    <div key={tab} className="havoc-cascade flex flex-col gap-10">
       {tab === "app" && <AppLanguageTab />}
       {tab === "audio" && <AudioLanguageTab />}
       {tab === "discovery" && <DiscoveryLanguageTab />}

@@ -25,7 +25,7 @@ const PIP: HotkeyId[] = [
 function withStorage(value: string | null, run: () => void) {
   const g = globalThis as { localStorage?: unknown };
   const previous = g.localStorage;
-  g.localStorage = { getItem: (k: string) => (k === "harbor.settings" ? value : null) };
+  g.localStorage = { getItem: (k: string) => (k === "havoc.settings" ? value : null) };
   try {
     run();
   } finally {

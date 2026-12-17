@@ -37,15 +37,15 @@ const GENRE_TMDB: Record<string, { movie?: number; tv?: number }> = {
 };
 
 const GENRE_MOTION_CSS = `
-.harbor-genre-page {
-  animation: harbor-genre-page 320ms var(--ease-out) both;
+.havoc-genre-page {
+  animation: havoc-genre-page 320ms var(--ease-out) both;
 }
-@keyframes harbor-genre-page {
+@keyframes havoc-genre-page {
   from { opacity: 0; transform: translate3d(0, 14px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .harbor-genre-page { animation: none; }
+  .havoc-genre-page { animation: none; }
 }
 `;
 
@@ -88,7 +88,7 @@ export function MobileGenrePage({
 
   return (
     <div
-      className="harbor-genre-page flex flex-col gap-6"
+      className="havoc-genre-page flex flex-col gap-6"
       style={{ paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 40px)" }}
     >
       <style>{GENRE_MOTION_CSS}</style>

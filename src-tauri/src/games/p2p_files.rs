@@ -112,7 +112,7 @@ pub fn component(value: &str) -> Result<()> {
         || value
             .chars()
             .any(|c| c.is_control() || "<>:\"/\\|?*".contains(c))
-        || value.starts_with(".harbor-")
+        || value.starts_with(".havoc-")
         || ["CON", "PRN", "AUX", "NUL"].contains(&stem.as_str())
         || ((stem.starts_with("COM") || stem.starts_with("LPT"))
             && stem.len() == 4
@@ -391,7 +391,7 @@ pub fn atomic(root: &Path, name: &str, bytes: &[u8]) -> Result<()> {
 }
 pub fn verify_destination(record: &TorrentRecord, files: &[TorrentFile]) -> Result<()> {
     let root = plain_dir(Path::new(&record.destination))?;
-    let marker = read(&root.join(".harbor-torrent"), 2048)?;
+    let marker = read(&root.join(".havoc-torrent"), 2048)?;
     let expected = format!(
         "{}\n{}\n{}",
         record.id,

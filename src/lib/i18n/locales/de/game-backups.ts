@@ -8,7 +8,7 @@ export default {
   "games.backups.save_recovery":
     "Schließe die Wiederherstellung ab, bevor du diesen Spielstandordner sicherst oder wiederherstellst.",
   "games.backups.save_recovery_scope":
-    "Öffne diese Wiederherstellung mit dem Harbor-Profil und dem Spiel, mit denen sie begonnen wurde.",
+    "Öffne diese Wiederherstellung mit dem Havoc Cine-Profil und dem Spiel, mit denen sie begonnen wurde.",
   "games.backups.result.keptCurrent": "Deine aktuellen Spielstände sind unverändert",
   "games.backups.resultNote.keptCurrent":
     "Die Wiederherstellung wurde abgeschlossen, ohne die aktuellen Spielstände in diesem Ordner zu ersetzen.",
@@ -16,7 +16,7 @@ export default {
   "games.backups.intro":
     "Halte einen Moment fest, zu dem du zurückkehren kannst. Wähle den Spielstandordner dieses Spiels und einen separaten Sicherungsordner. Schließe das Spiel vor dem Sichern oder Wiederherstellen.",
   "games.backups.desktop":
-    "Spielstand-Sicherungen sind in der Harbor-Desktop-App verfügbar. Sie verwenden Ordner, die du auf deinem Computer auswählst.",
+    "Spielstand-Sicherungen sind in der Havoc Cine-Desktop-App verfügbar. Sie verwenden Ordner, die du auf deinem Computer auswählst.",
   "games.backups.folder.source": "Spielstände",
   "games.backups.folder.vault": "Sicherungsordner",
   "games.backups.choose.source": "Spielstandordner auswählen",
@@ -53,7 +53,7 @@ export default {
   "games.backups.restore": "Sicherung wiederherstellen",
   "games.backups.recoveryNote":
     "HAVOC CINE bewahrt eine Wiederherstellungskopie und den Originalordner auf, bevor Spielstände ersetzt werden.",
-  "games.backups.localNote": "Im gewählten Ordner gespeichert, getrennt für jedes Harbor-Profil.",
+  "games.backups.localNote": "Im gewählten Ordner gespeichert, getrennt für jedes Havoc Cine-Profil.",
   "games.backups.openRecovery": "Originalordner anzeigen",
   "games.backups.reviewUndo": "Rückgängig machen prüfen",
   "games.backups.result.restored": "Deine Sicherung wurde wiederhergestellt",

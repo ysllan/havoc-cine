@@ -4,7 +4,7 @@ import { tmdbDiscover, tmdbSeriesRow, tmdbTrending } from "@/lib/providers/tmdb"
 
 const HERO_POOL_TARGET = 6;
 const HERO_CANDIDATE_TARGET = 240;
-const POOL_CACHE_KEY = "harbor.shows.hero.pool.v2";
+const POOL_CACHE_KEY = "havoc.shows.hero.pool.v2";
 const POOL_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 
 export type DayBucket = "morning" | "afternoon" | "evening" | "night";

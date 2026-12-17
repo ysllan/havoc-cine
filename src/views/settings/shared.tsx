@@ -292,7 +292,7 @@ export function Section({
           className={
             bare
               ? "scroll-mt-[72px]"
-              : "harbor-settings-section scroll-mt-[72px] flex flex-col gap-[11px]"
+              : "havoc-settings-section scroll-mt-[72px] flex flex-col gap-[11px]"
           }
         >
           {showHeading && (
@@ -302,7 +302,7 @@ export function Section({
             </div>
           )}
           {!bare && subtitle && <p className={`-mt-0.5 max-w-[70ch] ${ROW_DESC}`}>{subtitle}</p>}
-          <div className={bare ? undefined : "harbor-settings-group"}>{children}</div>
+          <div className={bare ? undefined : "havoc-settings-group"}>{children}</div>
         </section>
       </SectionFlagsContext.Provider>
     </SectionRegistryContext.Provider>
@@ -371,7 +371,7 @@ export function KeyField({
     <div className="flex flex-col gap-2.5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <label htmlFor={fieldId} className="harbor-settings-label">
+          <label htmlFor={fieldId} className="havoc-settings-label">
             {label}
           </label>
           {badge && (

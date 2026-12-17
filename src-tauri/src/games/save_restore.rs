@@ -40,7 +40,7 @@ fn target_path(target: &Path) -> SaveResult<PathBuf> {
         .file_name()
         .and_then(|v| v.to_str())
         .ok_or("save_name")?;
-    if name.starts_with(".harbor-") || name.len() > 240 || name.contains(['/', '\\', ':']) {
+    if name.starts_with(".havoc-") || name.len() > 240 || name.contains(['/', '\\', ':']) {
         return Err("save_folder");
     }
     Ok(parent.join(name))
@@ -59,7 +59,7 @@ pub fn journal_path(target: &Path) -> SaveResult<PathBuf> {
     Ok(target
         .parent()
         .ok_or("save_folder")?
-        .join(format!(".harbor-save-restore-{}.json", identity(&target)?)))
+        .join(format!(".havoc-save-restore-{}.json", identity(&target)?)))
 }
 pub fn pending(target: &Path) -> SaveResult<bool> {
     match fs::symlink_metadata(journal_path(target)?) {
@@ -125,7 +125,7 @@ impl Transaction {
     pub fn acquire(target: &Path) -> SaveResult<Self> {
         let target = target_path(target)?;
         let parent = target.parent().ok_or("save_folder")?;
-        let lock = parent.join(format!(".harbor-save-lock-{}", identity(&target)?));
+        let lock = parent.join(format!(".havoc-save-lock-{}", identity(&target)?));
         if let Ok(meta) = fs::symlink_metadata(&lock) {
             if files::reparse(&meta) || !meta.is_file() {
                 return Err("save_links");
@@ -163,9 +163,9 @@ impl Transaction {
         {
             return Err("save_record");
         }
-        owned_name(&record.stage, ".harbor-save-stage-")?;
+        owned_name(&record.stage, ".havoc-save-stage-")?;
         if let Some(name) = &record.recovery {
-            owned_name(name, ".harbor-save-recovery-")?;
+            owned_name(name, ".havoc-save-recovery-")?;
         }
         if let Some(id) = &record.recovery_snapshot {
             uuid::Uuid::parse_str(id).map_err(|_| "save_record")?;
@@ -185,7 +185,7 @@ impl Transaction {
             return Err("save_limit");
         }
         let temp = self.journal.with_file_name(format!(
-            ".harbor-save-journal-stage-{}",
+            ".havoc-save-journal-stage-{}",
             uuid::Uuid::new_v4()
         ));
         let result = (|| {

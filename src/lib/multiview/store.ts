@@ -16,12 +16,12 @@ export type MultiviewState = {
   split3b: number;
 };
 
-const LAYOUT_KEY = "harbor.multiview.layout";
-const SPLIT_KEY = "harbor.multiview.split";
-const SPLIT_ROW_KEY = "harbor.multiview.split-row";
-const SPLIT_ROW2_KEY = "harbor.multiview.split-row2";
-const SPLIT3A_KEY = "harbor.multiview.split3a";
-const SPLIT3B_KEY = "harbor.multiview.split3b";
+const LAYOUT_KEY = "havoc.multiview.layout";
+const SPLIT_KEY = "havoc.multiview.split";
+const SPLIT_ROW_KEY = "havoc.multiview.split-row";
+const SPLIT_ROW2_KEY = "havoc.multiview.split-row2";
+const SPLIT3A_KEY = "havoc.multiview.split3a";
+const SPLIT3B_KEY = "havoc.multiview.split3b";
 
 export const SPLIT_MIN = 28;
 export const SPLIT_MAX = 72;

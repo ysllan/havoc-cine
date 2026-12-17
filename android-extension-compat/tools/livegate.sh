@@ -9,4 +9,4 @@ R=$(cd "$(dirname "$0")/.." && pwd)
 CP="$(cygpath -w "$R/out/test-classes");$(cygpath -w "$R/out/capstan.jar")"
 for j in "$R"/libs/*.jar; do CP="$CP;$(cygpath -w "$j")"; done
 exec "$JAVA_HOME/bin/java" -Xmx${CAPSTAN_XMX:-2g} -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp "$CP" \
-  harbor.capstan.test.LiveGateKt "$(cygpath -w "$R")" "$@"
+  havoc.capstan.test.LiveGateKt "$(cygpath -w "$R")" "$@"

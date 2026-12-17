@@ -54,7 +54,7 @@ import { isNuvioProviderActive } from "./active-profile-id";
 export function readActiveStremioAuthKey(): string | null {
   if (isNuvioProviderActive()) return null;
   try {
-    const raw = localStorage.getItem("harbor.profiles.v1");
+    const raw = localStorage.getItem("havoc.profiles.v1");
     if (!raw) return null;
     const state = JSON.parse(raw) as { profiles?: Profile[]; activeId?: string | null };
     const profiles = Array.isArray(state.profiles) ? state.profiles : [];
@@ -69,7 +69,7 @@ export function readActiveStremioAuthKey(): string | null {
 
 export function readPrimaryStremioSession(): Session | null {
   try {
-    const raw = localStorage.getItem("harbor.profiles.v1");
+    const raw = localStorage.getItem("havoc.profiles.v1");
     if (raw) {
       const state = JSON.parse(raw) as { profiles?: Profile[]; activeId?: string | null };
       const profiles = Array.isArray(state.profiles) ? state.profiles : [];
@@ -118,55 +118,55 @@ export function purgeStremioAccountData(profileId?: string): void {
 
   try {
     const keys = [
-      `harbor.watchedFlag.v1.${pid}`,
-      "harbor.watchedFlag.v1",
-      `harbor.moviewatched.v1.${pid}`,
-      "harbor.moviewatched.v1",
-      `harbor.manualwatched.v1.${pid}`,
-      "harbor.manualwatched.v1",
-      `harbor.manualunwatched.v1.${pid}`,
-      "harbor.manualunwatched.v1",
-      `harbor.manualwatched.meta.v1.${pid}`,
-      "harbor.manualwatched.meta.v1",
-      `harbor.manualwatched.dismissed.v1.${pid}`,
-      "harbor.manualwatched.dismissed.v1",
-      `harbor.manualunwatched.at.v1.${pid}`,
-      "harbor.manualunwatched.at.v1",
-      `harbor.manualwatched.fromremote.v1.${pid}`,
-      "harbor.manualwatched.fromremote.v1",
-      `harbor.stremio.freshwatched.v1.${pid}`,
-      "harbor.stremio.freshwatched.v1",
-      `harbor.localcw.v1.${pid}`,
-      "harbor.localcw.v1",
-      `harbor.localcw.private.v1.${pid}`,
-      `harbor.resume.private.v1.${pid}`,
-      "harbor.resume",
-      `harbor.cw.dismissed.${pid}`,
-      `harbor.cw.dismissed.private.v1.${pid}`,
-      `harbor.watchevents.v1.${pid}`,
-      `harbor.playback-history.v1.${pid}`,
-      `harbor.watchlist.v1.${pid}`,
-      "harbor.watchlist.v1",
-      `harbor.watchlist.aggregate.v1.${pid}`,
-      "harbor.watchlist.aggregate.v1",
-      `harbor.watchlistSeriesFinished.v1.${pid}`,
-      "harbor.watchlistSeriesFinished.v1",
-      `harbor.newEpisodes.dismissed.${pid}`,
+      `havoc.watchedFlag.v1.${pid}`,
+      "havoc.watchedFlag.v1",
+      `havoc.moviewatched.v1.${pid}`,
+      "havoc.moviewatched.v1",
+      `havoc.manualwatched.v1.${pid}`,
+      "havoc.manualwatched.v1",
+      `havoc.manualunwatched.v1.${pid}`,
+      "havoc.manualunwatched.v1",
+      `havoc.manualwatched.meta.v1.${pid}`,
+      "havoc.manualwatched.meta.v1",
+      `havoc.manualwatched.dismissed.v1.${pid}`,
+      "havoc.manualwatched.dismissed.v1",
+      `havoc.manualunwatched.at.v1.${pid}`,
+      "havoc.manualunwatched.at.v1",
+      `havoc.manualwatched.fromremote.v1.${pid}`,
+      "havoc.manualwatched.fromremote.v1",
+      `havoc.stremio.freshwatched.v1.${pid}`,
+      "havoc.stremio.freshwatched.v1",
+      `havoc.localcw.v1.${pid}`,
+      "havoc.localcw.v1",
+      `havoc.localcw.private.v1.${pid}`,
+      `havoc.resume.private.v1.${pid}`,
+      "havoc.resume",
+      `havoc.cw.dismissed.${pid}`,
+      `havoc.cw.dismissed.private.v1.${pid}`,
+      `havoc.watchevents.v1.${pid}`,
+      `havoc.playback-history.v1.${pid}`,
+      `havoc.watchlist.v1.${pid}`,
+      "havoc.watchlist.v1",
+      `havoc.watchlist.aggregate.v1.${pid}`,
+      "havoc.watchlist.aggregate.v1",
+      `havoc.watchlistSeriesFinished.v1.${pid}`,
+      "havoc.watchlistSeriesFinished.v1",
+      `havoc.newEpisodes.dismissed.${pid}`,
     ];
     for (const k of keys) localStorage.removeItem(k);
   } catch {}
 
   if (typeof window !== "undefined") {
-    window.dispatchEvent(new CustomEvent("harbor:watched-changed"));
-    window.dispatchEvent(new CustomEvent("harbor:continue-watching-updated"));
-    window.dispatchEvent(new CustomEvent("harbor:library-changed"));
-    window.dispatchEvent(new CustomEvent("harbor:watchlist-changed"));
+    window.dispatchEvent(new CustomEvent("havoc:watched-changed"));
+    window.dispatchEvent(new CustomEvent("havoc:continue-watching-updated"));
+    window.dispatchEvent(new CustomEvent("havoc:library-changed"));
+    window.dispatchEvent(new CustomEvent("havoc:watchlist-changed"));
   }
 }
 
 export function clearPrimaryStremioSession(): void {
   try {
-    const raw = localStorage.getItem("harbor.profiles.v1");
+    const raw = localStorage.getItem("havoc.profiles.v1");
     if (raw) {
       const state = JSON.parse(raw) as { profiles?: Profile[]; activeId?: string | null };
       const profiles = Array.isArray(state.profiles) ? state.profiles : [];
@@ -191,7 +191,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
   const [provider, setProvider] = useState<string>(() =>
     typeof localStorage !== "undefined"
-      ? localStorage.getItem("harbor.account-provider") || "stremio"
+      ? localStorage.getItem("havoc.account-provider") || "stremio"
       : "stremio",
   );
 
@@ -199,14 +199,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const handler = () => {
       setProvider(
         typeof localStorage !== "undefined"
-          ? localStorage.getItem("harbor.account-provider") || "stremio"
+          ? localStorage.getItem("havoc.account-provider") || "stremio"
           : "stremio",
       );
     };
-    window.addEventListener("harbor:account-provider-changed", handler);
+    window.addEventListener("havoc:account-provider-changed", handler);
     window.addEventListener("storage", handler);
     return () => {
-      window.removeEventListener("harbor:account-provider-changed", handler);
+      window.removeEventListener("havoc:account-provider-changed", handler);
       window.removeEventListener("storage", handler);
     };
   }, []);
@@ -221,7 +221,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // event. The owner key reads the session for this exact source profile, so the
   // stored write must land before subscribers recompute it.
   useEffect(() => {
-    window.dispatchEvent(new CustomEvent("harbor:stremio-account-changed"));
+    window.dispatchEvent(new CustomEvent("havoc:stremio-account-changed"));
   }, [session, sourceId]);
 
   const commitSession = useCallback(

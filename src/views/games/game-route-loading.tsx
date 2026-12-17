@@ -11,7 +11,7 @@ import "./games-discovery-refinement.css";
 import "./games-loading.css";
 import "./game-library-sidebar.css";
 // Shell geometry must load before the lazy Games route, including its navigation swap.
-import "./game-harbor-menu.css";
+import "./game-havoc-menu.css";
 
 /** The route chunk and its hero data share the same first-paint geometry. */
 export function GameRouteLoading() {

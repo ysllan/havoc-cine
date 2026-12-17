@@ -70,7 +70,7 @@ export function Inspector({
                 type="button"
                 onClick={() => setTab(item.id)}
                 aria-pressed={active}
-                className={`harbor-studio-tab flex h-11 flex-1 items-center justify-center rounded-md text-[15.5px] font-semibold transition-colors ${
+                className={`havoc-studio-tab flex h-11 flex-1 items-center justify-center rounded-md text-[15.5px] font-semibold transition-colors ${
                   active
                     ? "bg-canvas text-ink ring-1 ring-edge"
                     : "text-ink-muted hover:bg-surface hover:text-ink"
@@ -78,7 +78,7 @@ export function Inspector({
               >
                 <span
                   key={active ? "on" : "off"}
-                  className={active ? "harbor-studio-pop" : undefined}
+                  className={active ? "havoc-studio-pop" : undefined}
                 >
                   {t(item.label)}
                 </span>
@@ -89,7 +89,7 @@ export function Inspector({
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <div key={tab} className="harbor-studio-body px-5 py-4">
+        <div key={tab} className="havoc-studio-body px-5 py-4">
           {tab === "look" && (
             <div className="flex flex-col">
               <IdentityRow name={draft.name} blurb={draft.blurb} onChange={(p) => onPatch(p)} />

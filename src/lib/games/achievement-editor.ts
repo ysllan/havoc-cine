@@ -23,7 +23,7 @@ export function editAchievementDraft(
 
 const accepted = new Set<string>();
 export const achievementNoticeKey = (profile: string) =>
-  `harbor.games.achievement-notice.v1:${encodeURIComponent(profile)}`;
+  `havoc.games.achievement-notice.v1:${encodeURIComponent(profile)}`;
 export function hasAchievementNotice(profile: string): boolean {
   if (accepted.has(profile)) return true;
   try {

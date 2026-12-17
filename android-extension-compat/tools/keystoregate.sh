@@ -9,7 +9,7 @@ CP="$(cygpath -w "$R/out/test-classes");$(cygpath -w "$R/out/capstan.jar")"
 for j in "$R"/libs/*.jar; do CP="$CP;$(cygpath -w "$j")"; done
 run() {
   "$JAVA_HOME/bin/java" -Xmx${CAPSTAN_XMX:-2g} -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp "$CP" \
-    harbor.capstan.test.KeyStoreGateKt "$(cygpath -w "$R")" "$@"
+    havoc.capstan.test.KeyStoreGateKt "$(cygpath -w "$R")" "$@"
 }
 FIRST="$R/out/keystore-gate-first.txt"
 run first | tee "$FIRST"

@@ -1,6 +1,6 @@
-export const EXTERNAL_LINK_PREFERENCE_KEY = "harbor.external-link-destination.v1";
+export const EXTERNAL_LINK_PREFERENCE_KEY = "havoc.external-link-destination.v1";
 
-export type ExternalLinkDestinationPreference = "browser" | "harbor";
+export type ExternalLinkDestinationPreference = "browser" | "havoc";
 export type ExternalLinkPreferenceStorage = Pick<Storage, "getItem" | "setItem">;
 
 function browserStorage(): ExternalLinkPreferenceStorage | null {
@@ -17,7 +17,7 @@ export function readExternalLinkDestinationPreference(
 ): ExternalLinkDestinationPreference {
   if (!storage) return "browser";
   try {
-    return storage.getItem(EXTERNAL_LINK_PREFERENCE_KEY) === "harbor" ? "harbor" : "browser";
+    return storage.getItem(EXTERNAL_LINK_PREFERENCE_KEY) === "havoc" ? "havoc" : "browser";
   } catch {
     return "browser";
   }
@@ -37,13 +37,13 @@ export function writeExternalLinkDestinationPreference(
 
 export function resolveExternalLinkActionLayout(
   preference: ExternalLinkDestinationPreference,
-  canOpenInHarbor: boolean,
+  canOpenInHavocCine: boolean,
 ): {
   main: ExternalLinkDestinationPreference;
   alternate: ExternalLinkDestinationPreference | null;
 } {
-  if (!canOpenInHarbor) return { main: "browser", alternate: null };
-  return preference === "harbor"
-    ? { main: "harbor", alternate: "browser" }
-    : { main: "browser", alternate: "harbor" };
+  if (!canOpenInHavocCine) return { main: "browser", alternate: null };
+  return preference === "havoc"
+    ? { main: "havoc", alternate: "browser" }
+    : { main: "browser", alternate: "havoc" };
 }

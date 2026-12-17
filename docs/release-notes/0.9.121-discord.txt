@@ -1,4 +1,4 @@
-# <:harbor:1528569473659834459> Harbor Update
+# <:havoc:1528569473659834459> Havoc Cine Update
 
 **Hey @everyone!**
 [Beta] v0.9.121 is live. <:hooray:1528571878866948258>
@@ -17,13 +17,13 @@
 > - Your latest selected subtitle and saved Live Sync correction return immediately
 > - Continue Watching, Simkl, trailers, source filtering, calendar, themes, controllers, and Live TV received major fixes
 
-**Updating Harbor**
+**Updating Havoc Cine**
 
 > - The new Windows installer is ready while older NSIS installations remain fully supported
 
 The full details and contributor credits are available in the in-app changelog.
 
--# [STABLE] Download the latest stable [here](https://github.com/harborstremio/harbor/releases)
+-# [STABLE] Download the latest stable [here](https://github.com/havocstremio/havoc/releases)
 -# [BETA] Download the latest beta using the in-app updater (Settings --> Advanced --> Updates)
 
 -# Thanks for all the testing and feedback — it really helps us improve.

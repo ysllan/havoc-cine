@@ -7,7 +7,7 @@ use std::{fs, io::Write};
 struct Fixture(PathBuf);
 impl Fixture {
     fn new() -> Self {
-        let path = std::env::var_os("HARBOR_GAME_TEST_ROOT")
+        let path = std::env::var_os("HAVOC_GAME_TEST_ROOT")
             .map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir)
             .join(format!("disc-{}", uuid::Uuid::new_v4()));
@@ -237,7 +237,7 @@ fn truncated_disc_extents_cannot_publish_partial_output() {
 fn iso_and_udf_above_four_gib_stream_exactly_through_worker() {
     let _guard = SERIAL.lock().unwrap();
     let root = PathBuf::from(
-        std::env::var_os("HARBOR_DISC_LARGE_FIXTURES").expect("large disc fixture root"),
+        std::env::var_os("HAVOC_DISC_LARGE_FIXTURES").expect("large disc fixture root"),
     );
     for name in [
         "independently-encoded-large-iso.iso",

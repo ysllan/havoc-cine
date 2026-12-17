@@ -172,7 +172,7 @@
 
 /* The shared settings slider has a canvas border around its handle. Playback
    keeps the fill continuous beneath it, including at the maximum volume. */
-.music-dock-volume .harbor-slider {
+.music-dock-volume .havoc-slider {
   height: 44px;
   margin: 0;
 }
@@ -217,22 +217,22 @@
     transition: background 140ms ease-out;
   }
 }
-.music-dock-volume .harbor-slider::-webkit-slider-runnable-track {
+.music-dock-volume .havoc-slider::-webkit-slider-runnable-track {
   background: transparent;
   background-image: none;
 }
-.music-dock-volume .harbor-slider::-moz-range-track {
+.music-dock-volume .havoc-slider::-moz-range-track {
   background: transparent;
   background-image: none;
 }
-.music-dock-volume .harbor-slider::-moz-range-progress {
+.music-dock-volume .havoc-slider::-moz-range-progress {
   background: transparent;
 }
-.music-dock-volume .harbor-slider {
+.music-dock-volume .havoc-slider {
   position: relative;
   z-index: 1;
 }
-.music-dock-volume .harbor-slider::-webkit-slider-thumb {
+.music-dock-volume .havoc-slider::-webkit-slider-thumb {
   width: 14px;
   height: 14px;
   margin-top: 0;
@@ -245,7 +245,7 @@
     opacity 140ms ease-out,
     transform 140ms ease-out;
 }
-.music-dock-volume .harbor-slider::-moz-range-thumb {
+.music-dock-volume .havoc-slider::-moz-range-thumb {
   width: 14px;
   height: 14px;
   border: 2px solid var(--color-canvas);
@@ -257,30 +257,30 @@
     opacity 140ms ease-out,
     transform 140ms ease-out;
 }
-.music-dock-volume:is(:hover, :focus-within) .harbor-slider::-webkit-slider-thumb,
-.music-dock-volume .harbor-slider:active::-webkit-slider-thumb {
+.music-dock-volume:is(:hover, :focus-within) .havoc-slider::-webkit-slider-thumb,
+.music-dock-volume .havoc-slider:active::-webkit-slider-thumb {
   opacity: 1;
 }
-.music-dock-volume:is(:hover, :focus-within) .harbor-slider::-moz-range-thumb,
-.music-dock-volume .harbor-slider:active::-moz-range-thumb {
+.music-dock-volume:is(:hover, :focus-within) .havoc-slider::-moz-range-thumb,
+.music-dock-volume .havoc-slider:active::-moz-range-thumb {
   opacity: 1;
 }
-.music-dock-volume .harbor-slider:is(:active, :focus-visible)::-webkit-slider-thumb {
+.music-dock-volume .havoc-slider:is(:active, :focus-visible)::-webkit-slider-thumb {
   transform: scale(1.15);
 }
-.music-dock-volume .harbor-slider:is(:active, :focus-visible)::-moz-range-thumb {
+.music-dock-volume .havoc-slider:is(:active, :focus-visible)::-moz-range-thumb {
   transform: scale(1.15);
 }
-.music-dock-volume .harbor-slider:disabled {
+.music-dock-volume .havoc-slider:disabled {
   cursor: default;
 }
 @media (prefers-reduced-motion: reduce) {
   .music-dock-seek-track,
   .music-dock-seek-thumb,
-  .music-dock-volume .harbor-slider::-webkit-slider-thumb {
+  .music-dock-volume .havoc-slider::-webkit-slider-thumb {
     transition: none;
   }
-  .music-dock-volume .harbor-slider::-moz-range-thumb {
+  .music-dock-volume .havoc-slider::-moz-range-thumb {
     transition: none;
   }
 }
@@ -533,7 +533,7 @@
   will-change: transform;
 }
 .music-dock-auto-hide[data-auto-hidden] {
-  transform: translateY(calc(100% + var(--harbor-viewport-bottom, 0px)));
+  transform: translateY(calc(100% + var(--havoc-viewport-bottom, 0px)));
   pointer-events: none;
 }
 /* Fixed Now Playing content must use the viewport, not the 76px dock as its
@@ -548,7 +548,7 @@
 .music-dock-reveal-zone {
   position: fixed;
   z-index: 121;
-  cursor: var(--harbor-cursor-default, default);
+  cursor: var(--havoc-cursor-default, default);
 }
 .music-dock-reveal-zone::after {
   content: "";

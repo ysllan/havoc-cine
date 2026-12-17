@@ -111,7 +111,7 @@ test("favorite persistence rejection leaves the saved collection unchanged", () 
 
 test("watchlist mutation rejects malformed data and storage failures without a memory-only success", () => {
   const h = storageHarness();
-  const key = "harbor.watchlist.v1";
+  const key = "havoc.watchlist.v1";
   h.data.set(key, '[{"id":"one","type":"movie"}]');
   h.rejected.add(key);
   const store = h.load<typeof import("../src/lib/watchlist.ts")>("../src/lib/watchlist.ts");
@@ -125,8 +125,8 @@ test("watchlist mutation rejects malformed data and storage failures without a m
 
 test("manual episode write failure reloads accepted partial storage before retry", () => {
   const h = storageHarness();
-  const on = "harbor.manualwatched.v1";
-  const off = "harbor.manualunwatched.v1";
+  const on = "havoc.manualwatched.v1";
+  const off = "havoc.manualunwatched.v1";
   h.data.set(on, '["tt123|1|1"]');
   h.data.set(off, "[]");
   h.rejected.add(off);

@@ -27,7 +27,7 @@ test("background plugin lookups cannot use the interactive text transport", asyn
   const response = () => new Response("catalog", { headers: { "content-type": "text/html" } });
   const { runPluginHttp } = load("src/lib/manga/plugins/host-http.ts", {
     "@/lib/safe-fetch": {
-      FINAL_URL_HEADER: "x-harbor-final-url",
+      FINAL_URL_HEADER: "x-havoc-final-url",
       safeFetch: async (...args) => {
         calls.push(["interactive", ...args]);
         return response();

@@ -70,8 +70,8 @@ export function WatchlistSync() {
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
 
   const signIn = isNuvio
-    ? t("Sign in to Nuvio first so Harbor knows which watchlist to sync.")
-    : t("Sign in to Stremio first so Harbor knows which watchlist to sync.");
+    ? t("Sign in to Nuvio first so Havoc Cine knows which watchlist to sync.")
+    : t("Sign in to Stremio first so Havoc Cine knows which watchlist to sync.");
   const locked = isNuvio ? !isNuvioConnected : !authKey;
   const busy = phase.kind !== "idle" && phase.kind !== "result";
 
@@ -182,21 +182,21 @@ export function WatchlistSync() {
           });
         }
         void flushNuvioLibraryMutations(nuvioSlot);
-        window.dispatchEvent(new CustomEvent("harbor:watchlist-updated"));
+        window.dispatchEvent(new CustomEvent("havoc:watchlist-updated"));
         setPhase({
           kind: "result",
           tone: "ok",
-          message: t("Added {n} to your Harbor watchlist", { n: added }),
+          message: t("Added {n} to your Havoc Cine watchlist", { n: added }),
         });
       } else if (authKey) {
         const r = await runImport(authKey, items, (done, total) =>
           setPhase({ kind: "running", label: t("Importing {done} / {total}", { done, total }) }),
         );
-        window.dispatchEvent(new CustomEvent("harbor:watchlist-updated"));
+        window.dispatchEvent(new CustomEvent("havoc:watchlist-updated"));
         setPhase({
           kind: "result",
           tone: "ok",
-          message: t("Added {n} to your Harbor watchlist", { n: r.added }),
+          message: t("Added {n} to your Havoc Cine watchlist", { n: r.added }),
         });
       }
     } catch (err) {
@@ -229,10 +229,10 @@ export function WatchlistSync() {
           <p className={`max-w-[66ch] ${ROW_DESC}`}>
             {isExport
               ? t(
-                  "Add {n} titles from your Harbor watchlist to Trakt? Trakt skips any it already has.",
+                  "Add {n} titles from your Havoc Cine watchlist to Trakt? Trakt skips any it already has.",
                   { n: count },
                 )
-              : t("Add {n} titles from your Trakt watchlist to Harbor?", { n: count })}
+              : t("Add {n} titles from your Trakt watchlist to Havoc Cine?", { n: count })}
           </p>
           {skipped > 0 && (
             <p className={`max-w-[66ch] ${ROW_DESC}`}>
@@ -294,7 +294,7 @@ export function WatchlistSync() {
       <SettingRow
         label={t("Export to Trakt")}
         desc={t(
-          "Send every title in your Harbor watchlist up to Trakt. Safe to run again, Trakt skips anything it already has.",
+          "Send every title in your Havoc Cine watchlist up to Trakt. Safe to run again, Trakt skips anything it already has.",
         )}
         lockReason={locked ? signIn : undefined}
       >
@@ -316,7 +316,7 @@ export function WatchlistSync() {
       <SettingRow
         label={t("Import from Trakt")}
         desc={t(
-          "Pull every title on your Trakt watchlist into Harbor. Anything already saved is left alone.",
+          "Pull every title on your Trakt watchlist into Havoc Cine. Anything already saved is left alone.",
         )}
         lockReason={locked ? signIn : undefined}
       >

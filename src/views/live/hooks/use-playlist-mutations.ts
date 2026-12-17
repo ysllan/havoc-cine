@@ -34,7 +34,7 @@ export function usePlaylistMutations(params: {
       const carriesVod = entry.kind === "xtream" || entry.kind === "m3u";
       const persisted = writePlaylists([...playlists, built]);
       if (!persisted) {
-        console.warn("harbor: playlist not persisted (storage quota)", id);
+        console.warn("havoc: playlist not persisted (storage quota)", id);
         void alertDialog(
           t("Couldn't save the playlist. Free up storage space in Settings and try again."),
         );

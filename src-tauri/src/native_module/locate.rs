@@ -10,7 +10,7 @@ struct Manifest {
     sha256: String,
 }
 
-// Where the staged directory can be, on every platform Harbor ships to. resource_dir() is the
+// Where the staged directory can be, on every platform Havoc Cine ships to. resource_dir() is the
 // answer for an installed app: the executable's own directory on Windows, /usr/lib/<app> or the
 // AppImage mount on Linux, Contents/Resources inside the bundle on macOS. The rest are walked
 // because that function resolves to a path that does not exist when the app runs from a cargo

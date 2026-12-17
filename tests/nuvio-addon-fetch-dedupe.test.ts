@@ -104,7 +104,7 @@ import { fetchInstalledAddons } from "@/lib/addon-store";
 
 test("concurrent Nuvio addon fetches across profiles share one manifest burst", async () => {
   localStorage.clear();
-  localStorage.setItem("harbor.account-provider", "nuvio");
+  localStorage.setItem("havoc.account-provider", "nuvio");
   saveNuvioState({
     activeProfileIndex: 1,
     session: {

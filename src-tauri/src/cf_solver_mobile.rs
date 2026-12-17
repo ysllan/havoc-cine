@@ -5,7 +5,7 @@
 // interstitial. Android has one webview and no second window, so the capability
 // is genuinely absent rather than merely unported. These are real bodies, not
 // placeholders: the cache is always empty and cf_fetch reports the failure so
-// harbor_fetch surfaces the original Cloudflare response instead of silently
+// havoc_fetch surfaces the original Cloudflare response instead of silently
 // returning a challenge page as if it were content.
 
 use tauri::AppHandle;
@@ -65,7 +65,7 @@ pub struct BrowserTextResponse {
 
 pub async fn cf_browser_fetch(
     _app: &AppHandle,
-    _args: &crate::http_fetch::HarborFetchArgs,
+    _args: &crate::http_fetch::HavocFetchArgs,
     _request_id: uuid::Uuid,
 ) -> Result<Option<BrowserTextResponse>, String> {
     Ok(None)
@@ -73,9 +73,9 @@ pub async fn cf_browser_fetch(
 
 pub async fn cf_browser_fetch_image(
     _app: &AppHandle,
-    _args: &crate::http_fetch::HarborFetchArgs,
+    _args: &crate::http_fetch::HavocFetchArgs,
     _request_id: uuid::Uuid,
-) -> Result<Option<crate::http_fetch::HarborFetchResponse>, String> {
+) -> Result<Option<crate::http_fetch::HavocFetchResponse>, String> {
     // Android cannot share a second verified WebView for image recovery.
     Ok(None)
 }

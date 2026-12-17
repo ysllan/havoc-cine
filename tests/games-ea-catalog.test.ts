@@ -151,7 +151,7 @@ test("EA registration continuity uses current aliases while Saved and collection
     },
   } as Storage;
   const old = { id: "ea:sims3_dd", name: "The Sims 3", capsule: "", platforms: ["Windows"] };
-  memory.set("harbor.games.saved.v1:ea-catalog", JSON.stringify([old]));
+  memory.set("havoc.games.saved.v1:ea-catalog", JSON.stringify([old]));
   assert.equal(readSavedGames("ea-catalog")[0].igdbId, 260);
   const stale = detailEditionTarget({ ...old, steamId: 47890, igdbId: 3212 });
   assert.equal(stale.igdbId, 260);

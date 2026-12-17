@@ -9,7 +9,7 @@ pub struct PlaybackSpeech {
 
 #[cfg(feature = "silero-vad")]
 fn prepared_path(input: &str) -> Result<std::path::PathBuf, String> {
-    let root = std::fs::canonicalize(std::env::temp_dir().join("harbor-subs/live"))
+    let root = std::fs::canonicalize(std::env::temp_dir().join("havoc-subs/live"))
         .map_err(|_| "cache-audio-temp-dir-unavailable")?;
     let path = std::fs::canonicalize(input).map_err(|_| "cache-audio-output-missing")?;
     if path.parent() != Some(root.as_path())

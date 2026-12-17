@@ -4,8 +4,8 @@ use std::{fs, path::PathBuf};
 
 fn fixture(name: &str) -> PathBuf {
     PathBuf::from(
-        std::env::var_os("HARBOR_RAR_FIXTURES")
-            .expect("Set HARBOR_RAR_FIXTURES to the pinned upstream fixture corpus"),
+        std::env::var_os("HAVOC_RAR_FIXTURES")
+            .expect("Set HAVOC_RAR_FIXTURES to the pinned upstream fixture corpus"),
     )
     .join(name)
 }
@@ -343,9 +343,9 @@ fn rar_cancel_and_source_replacement_preserve_destination() {
 #[ignore = "requires an explicitly supplied, bounded source download"]
 fn rar_actual_source_package() {
     let _serial = SERIAL.lock().unwrap();
-    let path = PathBuf::from(std::env::var_os("HARBOR_RAR_SOURCE").expect("HARBOR_RAR_SOURCE"));
-    let parent = PathBuf::from(std::env::var_os("HARBOR_RAR_OUTPUT").expect("HARBOR_RAR_OUTPUT"));
-    let report = PathBuf::from(std::env::var_os("HARBOR_RAR_REPORT").expect("HARBOR_RAR_REPORT"));
+    let path = PathBuf::from(std::env::var_os("HAVOC_RAR_SOURCE").expect("HAVOC_RAR_SOURCE"));
+    let parent = PathBuf::from(std::env::var_os("HAVOC_RAR_OUTPUT").expect("HAVOC_RAR_OUTPUT"));
+    let report = PathBuf::from(std::env::var_os("HAVOC_RAR_REPORT").expect("HAVOC_RAR_REPORT"));
     assert!(path.is_absolute() && parent.is_absolute() && report.is_absolute());
     assert!(fs::metadata(&path).unwrap().len() < 128 * 1024 * 1024);
     let plan = review(&path, None).unwrap();

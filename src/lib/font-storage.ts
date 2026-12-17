@@ -1,4 +1,4 @@
-const DB_NAME = "harbor-fonts";
+const DB_NAME = "havoc-fonts";
 const STORE = "fonts";
 const VERSION = 1;
 

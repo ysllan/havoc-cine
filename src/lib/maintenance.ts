@@ -154,7 +154,7 @@ export function startMaintenance(): () => void {
   started = true;
 
   const heapDelta = (): number => {
-    const api = window.__harborProfiler;
+    const api = window.__havocProfiler;
     return api ? api.getHeapMB() - api.getBaselineMB() : 0;
   };
 

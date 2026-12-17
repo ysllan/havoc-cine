@@ -37,7 +37,7 @@ import {
   unpinMusicPlaylist,
   useMusicPlaylistPinned,
 } from "@/lib/music/pinned-playlists";
-import { harborPlaylistMenuItems } from "./music-playlist-menu-items";
+import { havocPlaylistMenuItems } from "./music-playlist-menu-items";
 import { useMusicConnections } from "./music-connections";
 import { MusicPlaylistGridSkeleton } from "@/components/music/music-skeletons";
 import { MusicServiceLogo } from "./music-service-logo";
@@ -173,8 +173,8 @@ export function MusicLibrary({
 
   useEffect(() => {
     const changed = () => setRevision((value) => value + 1);
-    window.addEventListener("harbor:music-library-changed", changed);
-    return () => window.removeEventListener("harbor:music-library-changed", changed);
+    window.addEventListener("havoc:music-library-changed", changed);
+    return () => window.removeEventListener("havoc:music-library-changed", changed);
   }, []);
 
   // Only the first page of each, so the unified view stays a shelf you can scan rather
@@ -359,7 +359,7 @@ export function MusicLibrary({
     });
     if (playlist) {
       contextItems.push(
-        ...harborPlaylistMenuItems({
+        ...havocPlaylistMenuItems({
           t,
           name: playlist.name,
           pinned: contextPlaylistPinned,

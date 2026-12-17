@@ -24,7 +24,7 @@ export type SteamShortcutScan = {
 };
 export type SteamShortcutSettings = { root: string | null; accountId: number | null };
 export const steamShortcutKey = (profile: string) =>
-  `harbor.games.steam-shortcuts.v1:${encodeURIComponent(profile)}`;
+  `havoc.games.steam-shortcuts.v1:${encodeURIComponent(profile)}`;
 export function isSteamShortcutId(value: string) {
   const found = /^steam-shortcut:([1-9]\d{0,9}):([1-9]\d{0,9}|local-[0-9a-f]{22})$/.exec(value);
   return (

@@ -1,10 +1,10 @@
-package harbor.capstan.test
+package havoc.capstan.test
 
-import com.harbor.capstan.HttpCall
-import com.harbor.capstan.LinkSet
-import com.harbor.capstan.MediaItem
-import com.harbor.capstan.ResolveAttempt
-import com.harbor.capstan.SearchItem
+import com.havoc.capstan.HttpCall
+import com.havoc.capstan.LinkSet
+import com.havoc.capstan.MediaItem
+import com.havoc.capstan.ResolveAttempt
+import com.havoc.capstan.SearchItem
 
 class Candidate(
     val hit: SearchItem,

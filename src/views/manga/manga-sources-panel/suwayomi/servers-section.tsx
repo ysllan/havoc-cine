@@ -74,7 +74,7 @@ function ServerRow({ server, active }: { server: SuwayomiServer; active: boolean
         </button>
       </div>
       {editing && (
-        <div className="harbor-rise border-t border-edge-soft p-5">
+        <div className="havoc-rise border-t border-edge-soft p-5">
           <ServerForm edit={server} onDone={() => setEditing(false)} />
         </div>
       )}
@@ -100,7 +100,7 @@ function AddServerCard() {
             {t("Connect a Suwayomi server")}
           </span>
           <span className="truncate text-[13px] text-ink-muted">
-            {t("Point Harbor at your self-hosted library to browse and install sources")}
+            {t("Point Havoc Cine at your self-hosted library to browse and install sources")}
           </span>
         </span>
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-raised text-ink-muted ring-1 ring-edge-soft">
@@ -112,7 +112,7 @@ function AddServerCard() {
         </span>
       </button>
       {open && (
-        <div className="harbor-rise border-t border-edge-soft p-5">
+        <div className="havoc-rise border-t border-edge-soft p-5">
           <ServerForm onDone={() => setOpen(false)} />
         </div>
       )}

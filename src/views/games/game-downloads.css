@@ -1192,7 +1192,7 @@
   border: 0;
   background: transparent;
   padding: 0;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
 }
 .games-download-bundle-expand > .games-download-art {
   flex: none;
@@ -1265,7 +1265,7 @@
   border: 0;
   color: inherit;
   background: transparent;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
 }
 .games-download-bundle-progress-action .games-download-bundle-progress-label {
   display: flex;
@@ -1363,10 +1363,10 @@
 }
 
 .games-download-bundle {
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
 }
 .games-download-bundle-files {
-  cursor: var(--harbor-cursor-default, default);
+  cursor: var(--havoc-cursor-default, default);
 }
 
 /* Restore the full-width hero art and logo from the former featured download

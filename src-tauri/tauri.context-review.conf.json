@@ -1,12 +1,12 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Harbor Context Review",
-  "identifier": "app.harbor.context-review",
+  "productName": "Havoc Cine Context Review",
+  "identifier": "gg.havoc.cine.context-review",
   "app": {
     "windows": [
       {
         "label": "main",
-        "title": "Harbor Context Review",
+        "title": "Havoc Cine Context Review",
         "url": "index.html",
         "width": 1280,
         "height": 800,

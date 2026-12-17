@@ -23,7 +23,7 @@ fn minecraft_forge_requirement_is_bound_to_instance_profile_version_and_platform
 #[tokio::test]
 #[ignore = "Runs official Forge and NeoForge Java processors in isolated fixtures; no account or Minecraft launch"]
 async fn minecraft_forge_runtime_install_java_receipt_repair_and_launch_integration() {
-    let fixtures=PathBuf::from(std::env::var_os("HARBOR_MINECRAFT_FORGE_FIXTURES").expect("official fixture root"));
+    let fixtures=PathBuf::from(std::env::var_os("HAVOC_MINECRAFT_FORGE_FIXTURES").expect("official fixture root"));
     let destination=fixtures.join(format!("runtime-integration-{}",id()));fs::create_dir(&destination).unwrap();
     let profile="forge-runtime-integration";let path=destination.to_str().unwrap();
     for (kind,game,version,java) in [

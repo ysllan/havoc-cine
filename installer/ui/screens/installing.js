@@ -1,7 +1,7 @@
 import { t } from "../i18n.js";
 import { isNative, install as runInstall, repair as runRepair } from "../bridge.js";
 export const id = "installing";
-export const title = "Installing Harbor";
+export const title = "Installing Havoc Cine";
 export const label = "Installing";
 
 const SLIDE_MS = 3300;
@@ -87,7 +87,7 @@ export function render(mount, ctx) {
 
   if (repairing) {
     const titleLine = document.getElementById("hb-title-line");
-    if (titleLine) titleLine.textContent = t("Repairing Harbor");
+    if (titleLine) titleLine.textContent = t("Repairing Havoc Cine");
   }
 
   const band = document.createElement("div");

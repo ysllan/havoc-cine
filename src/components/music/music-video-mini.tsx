@@ -14,7 +14,7 @@ import {
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import "./music-video-mini.css";
 
-const SIZE_KEY = "harbor.music.video-mini.size.v1";
+const SIZE_KEY = "havoc.music.video-mini.size.v1";
 const MIN_WIDTH = 180;
 const MIN_HEIGHT = 102;
 const MAX_WIDTH = 640;

@@ -351,11 +351,11 @@ test("in a low window the description goes, with the left column beside the list
   }
 });
 
-test("the left column shows with Harbor's own thin scrollbar that it goes on", async () => {
+test("the left column shows with Havoc Cine's own thin scrollbar that it goes on", async () => {
   const view = await renderModern({ streams: episodeSources(), meta: SHOW, episode: EPISODE });
   try {
     const classes = [...document.querySelector("section")!.classList];
-    assert.ok(classes.includes("harbor-scroll"));
+    assert.ok(classes.includes("havoc-scroll"));
     assert.ok(classes.includes("@min-[1084px]/modern:overflow-y-auto"));
     assert.ok(
       classes.includes("@min-[1084px]/modern:[scrollbar-gutter:stable]"),

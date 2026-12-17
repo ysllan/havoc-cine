@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 import { readMusicPreference, writeMusicPreference } from "./preferences";
 
 export type MusicVideoQuality = "auto" | "2160" | "1440" | "1080" | "720" | "480" | "360";
-const KEY = "harbor.music.video-quality.v1";
+const KEY = "havoc.music.video-quality.v1";
 export const MUSIC_VIDEO_QUALITIES: MusicVideoQuality[] = [
   "auto",
   "2160",

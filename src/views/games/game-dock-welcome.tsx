@@ -24,7 +24,7 @@ export function GameDockWelcome({ eligible }: { eligible: boolean }) {
       const target =
         origin.current?.isConnected && origin.current !== document.body
           ? origin.current
-          : document.querySelector<HTMLElement>('[data-harbor-nav="games"]');
+          : document.querySelector<HTMLElement>('[data-havoc-nav="games"]');
       requestAnimationFrame(() => target?.focus({ preventScroll: true }));
     }
     setOpen(false);

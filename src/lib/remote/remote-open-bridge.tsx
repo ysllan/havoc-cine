@@ -46,7 +46,7 @@ function toMeta(d: MetaOpen): Meta {
 
 /**
  * Host-side bridge: when a connected phone remote sends openMeta/playMeta, the
- * session dispatches a `harbor:remote-open` event; this drives the host's own
+ * session dispatches a `havoc:remote-open` event; this drives the host's own
  * ViewProvider so the desktop opens the detail page or starts playback.
  */
 export function RemoteOpenBridge() {
@@ -58,8 +58,8 @@ export function RemoteOpenBridge() {
       const id = (e as CustomEvent<string>).detail;
       if (id) selectProfile(id);
     };
-    window.addEventListener("harbor:remote-set-profile", onSetProfile);
-    return () => window.removeEventListener("harbor:remote-set-profile", onSetProfile);
+    window.addEventListener("havoc:remote-set-profile", onSetProfile);
+    return () => window.removeEventListener("havoc:remote-set-profile", onSetProfile);
   }, [selectProfile]);
   useEffect(() => {
     const onOpen = (e: Event) => {
@@ -154,8 +154,8 @@ export function RemoteOpenBridge() {
         });
       })().catch(stream);
     };
-    window.addEventListener("harbor:remote-open", onOpen);
-    return () => window.removeEventListener("harbor:remote-open", onOpen);
+    window.addEventListener("havoc:remote-open", onOpen);
+    return () => window.removeEventListener("havoc:remote-open", onOpen);
   }, [openMeta, openPerson, openPicker, openPlayer, openService, setView, settings]);
   return null;
 }

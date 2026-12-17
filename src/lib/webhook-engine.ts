@@ -144,7 +144,7 @@ function matchesTrigger(
 
 function loadIptvFavorites(): Set<string> {
   try {
-    const raw = localStorage.getItem("harbor.iptv.favorites.v2");
+    const raw = localStorage.getItem("havoc.iptv.favorites.v2");
     if (!raw) return new Set();
     const parsed = JSON.parse(raw) as Record<string, { id?: string } | unknown>;
     const ids = new Set<string>();
@@ -373,7 +373,7 @@ export async function runWebhookTick(
     if (aborted) return aborted;
     for (const channel of targets) {
       const url = channel === "discord" ? discordUrl! : channel === "telegram" ? telegramUrl! : "";
-      const text = `Harbor rule "${rule.name}": ${newMatched.length} new ${newMatched.length === 1 ? "release" : "releases"}`;
+      const text = `Havoc Cine rule "${rule.name}": ${newMatched.length} new ${newMatched.length === 1 ? "release" : "releases"}`;
       const result = await fireWebhook(channel, url, { text, items: newMatched });
       channelResults.push({ kind: `rule:${rule.id}/${channel}`, ...result });
       if (result.ok) totalFired += newMatched.length;
@@ -388,15 +388,15 @@ function headlineForSource(source: SourceKey, count: number): string {
   const noun = count === 1 ? "release" : "releases";
   switch (source) {
     case "library":
-      return `Harbor: ${count} upcoming ${noun} from your library`;
+      return `Havoc Cine: ${count} upcoming ${noun} from your library`;
     case "all":
-      return `Harbor: ${count} new upcoming ${noun}`;
+      return `Havoc Cine: ${count} new upcoming ${noun}`;
     case "trakt":
-      return `Harbor: ${count} upcoming ${noun} from your Trakt watchlist`;
+      return `Havoc Cine: ${count} upcoming ${noun} from your Trakt watchlist`;
     case "anticipated":
-      return `Harbor: ${count} new entries on Trakt Anticipated`;
+      return `Havoc Cine: ${count} new entries on Trakt Anticipated`;
     case "custom":
-      return `Harbor: ${count} new ${noun} in your custom feed`;
+      return `Havoc Cine: ${count} new ${noun} in your custom feed`;
   }
 }
 

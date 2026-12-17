@@ -4,7 +4,7 @@ import { safeFetch as fetch, safeFetchLocal, safeFetchWithTimeout } from "@/lib/
 import type { Addon } from "@/lib/addons";
 import { clearPrefetchedRequests, prefetchRequest } from "./prefetch-request";
 import { dlog, dwarn } from "@/lib/debug";
-import { isHarborFetchPolicyError } from "@/lib/fetch-fallback-policy";
+import { isHavocFetchPolicyError } from "@/lib/fetch-fallback-policy";
 import { isLocalNetworkUrl } from "@/lib/local-network";
 import {
   detectAddonFamily,
@@ -609,7 +609,7 @@ function failureCodeFor(e: unknown): AddonFailureCode {
   const message = e instanceof Error ? `${e.name}: ${e.message}` : String(e);
   if (/blocked internal target/i.test(message)) return "blocked";
   if (/TimeoutError|timed? ?out|deadline/i.test(message)) return "timeout";
-  if (isHarborFetchPolicyError(e)) return "http";
+  if (isHavocFetchPolicyError(e)) return "http";
   return "unreachable";
 }
 

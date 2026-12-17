@@ -289,7 +289,7 @@ test("rejects every credential-bearing URL even on a permitted host", () => {
 
 test("rejects unsupported schemes and scheme-less links rather than guessing", () => {
   for (const raw of [
-    ...["ftp", "file", "javascript", "data", "harbor"].map(
+    ...["ftp", "file", "javascript", "data", "havoc"].map(
       (scheme) => `${scheme}://youtube.com/playlist?list=${playlistId}`,
     ),
     `https:youtube.com/playlist?list=${playlistId}`,

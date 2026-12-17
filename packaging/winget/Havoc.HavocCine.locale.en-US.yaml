@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.10.0.schema.json
+
+PackageIdentifier: Havoc.HavocCine
+PackageVersion: 1.0.4
+PackageLocale: en-US
+Publisher: Havoc Cine
+PublisherUrl: https://harborcommunity.site/
+PublisherSupportUrl: https://github.com/harborstremio/harbor/issues
+PackageName: Havoc Cine
+PackageUrl: https://harborcommunity.site/
+License: MIT
+LicenseUrl: https://github.com/harborstremio/harbor/blob/main/LICENSE
+Copyright: Copyright (c) Havoc Cine contributors
+ShortDescription: A Stremio client built for adventure
+Description: Havoc Cine is a desktop media client for browsing and playing content from Stremio addons.
+Moniker: harbor
+Tags:
+  - media
+  - mpv
+  - player
+  - stremio
+  - video
+ReleaseNotesUrl: https://github.com/harborstremio/harbor/releases/tag/V0.9.21
+ManifestType: defaultLocale
+ManifestVersion: 1.10.0

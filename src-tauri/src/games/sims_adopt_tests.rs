@@ -43,7 +43,7 @@ fn adoption_review_cancel_then_full_managed_lifecycle_preserves_settings_and_unr
     .unwrap();
     assert_eq!(review.files.len(), 2);
     assert!(review.source_folder.unwrap().ends_with("My CC"));
-    assert!(review.destination_folder.unwrap().contains("Harbor-"));
+    assert!(review.destination_folder.unwrap().contains("Havoc Cine-"));
     assert!(!f.0.join(STORE).exists());
     sims_reviews::discard("adopt-proof", &review.token);
     assert_eq!(
@@ -164,7 +164,7 @@ fn adoption_rejects_changed_duplicate_outside_mixed_managed_and_root_config_sele
         "sims_adopt_managed"
     );
     assert!(selection(&f, vec![sources[0].clone(), sources[0].clone()]).is_err());
-    let old = f.0.join("Mods/Harbor-old");
+    let old = f.0.join("Mods/Havoc Cine-old");
     fs::create_dir(&old).unwrap();
     fs::write(old.join("other.package"), dbpf(2)).unwrap();
     assert_eq!(
@@ -181,8 +181,8 @@ fn adoption_rejects_changed_duplicate_outside_mixed_managed_and_root_config_sele
 #[test]
 #[ignore = "Owned subprocess worker for selected-file adoption interruption"]
 fn adoption_interruption_worker() {
-    let root = std::env::var("HARBOR_ADOPT_ROOT").unwrap();
-    if std::env::var("HARBOR_ADOPT_RECOVER").ok().as_deref() == Some("1") {
+    let root = std::env::var("HAVOC_ADOPT_ROOT").unwrap();
+    if std::env::var("HAVOC_ADOPT_RECOVER").ok().as_deref() == Some("1") {
         Store::connect(&root).unwrap().recover().unwrap();
     } else {
         let sources = ["settings.cfg", "test.package"]
@@ -226,10 +226,10 @@ fn interrupt(f: &Fixture, phase: &str, recover: bool) {
     );
     let mut cmd = Command::new(std::env::current_exe().unwrap());
     cmd.args(["--exact", &worker, "--ignored", "--nocapture"])
-        .env("HARBOR_ADOPT_ROOT", f.path())
-        .env("HARBOR_ADOPT_RECOVER", if recover { "1" } else { "0" })
-        .env("HARBOR_SAVE_INTERRUPT_PHASE", phase)
-        .env("HARBOR_SAVE_INTERRUPT_MARKER", &marker)
+        .env("HAVOC_ADOPT_ROOT", f.path())
+        .env("HAVOC_ADOPT_RECOVER", if recover { "1" } else { "0" })
+        .env("HAVOC_SAVE_INTERRUPT_PHASE", phase)
+        .env("HAVOC_SAVE_INTERRUPT_MARKER", &marker)
         .stdout(Stdio::null())
         .stderr(Stdio::inherit());
     #[cfg(windows)]

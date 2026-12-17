@@ -28,7 +28,7 @@ impl Fixture {
     pub(crate) fn new(multipart: bool) -> Self {
         let serial = SERIAL.lock().unwrap_or_else(PoisonError::into_inner);
         let base = PathBuf::from(
-            std::env::var_os("HARBOR_GAME_TEST_ROOT").expect("explicit fixture root"),
+            std::env::var_os("HAVOC_GAME_TEST_ROOT").expect("explicit fixture root"),
         );
         let root = base.join(format!("archive-cleanup-{}", uuid::Uuid::new_v4()));
         fs::create_dir(&root).unwrap();

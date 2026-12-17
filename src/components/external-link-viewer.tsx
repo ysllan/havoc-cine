@@ -1,7 +1,7 @@
 import { ExternalLink, Loader2, RotateCw, X } from "lucide-react";
 import { useLayoutEffect, useState } from "react";
 import { useT } from "@/lib/i18n";
-import { HarborLoader } from "@/components/harbor-loader";
+import { HavocLoader } from "@/components/havoc-loader";
 import {
   EXTERNAL_LINK_FRAME_PERMISSIONS,
   EXTERNAL_LINK_FRAME_SANDBOX,
@@ -59,7 +59,7 @@ function ExternalLinkViewerFrame({
           aria-label={t("Loading {hostname}", { hostname: link.hostname })}
           className="absolute inset-0 z-10 flex items-center justify-center bg-canvas"
         >
-          <HarborLoader size="lg" caption={t("Loading {hostname}", { hostname: link.hostname })} />
+          <HavocLoader size="lg" caption={t("Loading {hostname}", { hostname: link.hostname })} />
         </div>
       )}
       {slow && (
@@ -68,7 +68,7 @@ function ExternalLinkViewerFrame({
             <p className="text-[14px] font-semibold text-ink">{t("Still loading?")}</p>
             <p className="max-w-[44ch] text-[12.5px] text-ink-muted">
               {t(
-                "This site may not support Harbor's temporary viewer. Retry the original link or open it in your browser.",
+                "This site may not support Havoc Cine's temporary viewer. Retry the original link or open it in your browser.",
               )}
             </p>
           </div>

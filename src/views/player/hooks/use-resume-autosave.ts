@@ -91,10 +91,10 @@ type ResumeSession = {
 function getNuvioOwnerId(): string | undefined {
   try {
     const explicit =
-      typeof localStorage !== "undefined" ? localStorage.getItem("harbor.account-provider") : null;
+      typeof localStorage !== "undefined" ? localStorage.getItem("havoc.account-provider") : null;
     let isNuvio = explicit === "nuvio";
     if (!isNuvio && explicit !== "stremio" && typeof localStorage !== "undefined") {
-      for (const key of ["harbor.settings.shared", "harbor.settings", "harbor.settings.v1"]) {
+      for (const key of ["havoc.settings.shared", "havoc.settings", "havoc.settings.v1"]) {
         const raw = localStorage.getItem(key);
         if (raw) {
           try {
@@ -108,7 +108,7 @@ function getNuvioOwnerId(): string | undefined {
     }
     if (isNuvio && typeof localStorage !== "undefined") {
       const stateRaw =
-        localStorage.getItem("harbor.nuvio.state.v1") || localStorage.getItem("harbor.nuvio.state");
+        localStorage.getItem("havoc.nuvio.state.v1") || localStorage.getItem("havoc.nuvio.state");
       const slot = stateRaw ? (JSON.parse(stateRaw).activeProfileIndex ?? 1) : 1;
       return `nuvio-${slot}`;
     }
@@ -316,7 +316,7 @@ export function useResumeAutosave(params: ResumeAutosaveParams) {
         at: Date.now(),
       });
     }
-    // Refract's optional early threshold must not alter Harbor's activity or watched state.
+    // Refract's optional early threshold must not alter Havoc Cine's activity or watched state.
     const refractKind = s.meta.type === "movie" ? "movie" : "episode";
     const externalId = rv && rid && parseRefractHistoryId(rid, refractKind) ? rid : undefined;
     const nativeNumbering = ANIME_CLOUD_ID.test(id) || !!s.episode?.kitsuStreamId;

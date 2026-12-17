@@ -381,7 +381,7 @@ pub fn parse(html: &str, id: &str) -> Result<Detail> {
 }
 fn client(page: bool) -> Result<reqwest::Client> {
     reqwest::Client::builder()
-        .user_agent("Harbor/1.0")
+        .user_agent("Havoc Cine/1.0")
         .timeout(Duration::from_secs(45))
         .redirect(reqwest::redirect::Policy::custom(move |attempt| {
             let allowed = if page {

@@ -103,7 +103,7 @@ function archive(entries) {
 function writeArchive(t, entries) {
   const dir = mkdtempSync(join(tmpdir(), "macos-verify-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  const file = join(dir, "Harbor_0.0.0_aarch64.app.tar.gz");
+  const file = join(dir, "Havoc Cine_0.0.0_aarch64.app.tar.gz");
   writeFileSync(file, archive(entries));
   return file;
 }
@@ -111,24 +111,24 @@ function writeArchive(t, entries) {
 function healthyEntries() {
   return [
     [
-      "Harbor.app/Contents/Frameworks/libmpv.2.dylib",
+      "Havoc Cine.app/Contents/Frameworks/libmpv.2.dylib",
       slice(["@rpath/libass.9.dylib", "/usr/lib/libSystem.B.dylib"], ["@loader_path/../lib"]),
     ],
-    ["Harbor.app/Contents/Frameworks/libass.9.dylib", slice(["/usr/lib/libSystem.B.dylib"])],
+    ["Havoc Cine.app/Contents/Frameworks/libass.9.dylib", slice(["/usr/lib/libSystem.B.dylib"])],
     [
-      "Harbor.app/Contents/MacOS/harbor",
+      "Havoc Cine.app/Contents/MacOS/havoc",
       slice(
         ["@rpath/libmpv.2.dylib", "/usr/lib/libSystem.B.dylib"],
         ["@executable_path/../Frameworks"],
       ),
     ],
-    ["Harbor.app/Contents/MacOS/yt-dlp", Buffer.from("#!/usr/bin/env python3\n", "utf8")],
+    ["Havoc Cine.app/Contents/MacOS/yt-dlp", Buffer.from("#!/usr/bin/env python3\n", "utf8")],
   ];
 }
 
 test("accepts an app whose executable loads the bundled libmpv", async (t) => {
   const result = await verifyMacAppArchive(writeArchive(t, healthyEntries()));
-  assert.equal(result.app, "Harbor.app");
+  assert.equal(result.app, "Havoc Cine.app");
   assert.equal(result.frameworks, 2);
   assert.equal(result.binaries, 3);
 });
@@ -136,7 +136,7 @@ test("accepts an app whose executable loads the bundled libmpv", async (t) => {
 test("rejects an executable that still links the Homebrew libmpv (0.9.132)", async (t) => {
   const entries = healthyEntries();
   entries[2] = [
-    "Harbor.app/Contents/MacOS/harbor",
+    "Havoc Cine.app/Contents/MacOS/havoc",
     slice(["/opt/homebrew/opt/mpv/lib/libmpv.2.dylib"], ["@executable_path/../Frameworks"]),
   ];
   await assert.rejects(verifyMacAppArchive(writeArchive(t, entries)), /machine-local library/);
@@ -145,7 +145,7 @@ test("rejects an executable that still links the Homebrew libmpv (0.9.132)", asy
 test("rejects a relative dependency the archive does not ship", async (t) => {
   const entries = healthyEntries();
   entries[2] = [
-    "Harbor.app/Contents/MacOS/harbor",
+    "Havoc Cine.app/Contents/MacOS/havoc",
     slice(["@rpath/libmissing.dylib"], ["@executable_path/../Frameworks"]),
   ];
   await assert.rejects(verifyMacAppArchive(writeArchive(t, entries)), /does not ship/);
@@ -162,7 +162,7 @@ test("rejects an app without a bundled libmpv", async (t) => {
 test("rejects a sidecar with a machine-local dependency", async (t) => {
   const entries = healthyEntries();
   entries.push([
-    "Harbor.app/Contents/MacOS/ffmpeg",
+    "Havoc Cine.app/Contents/MacOS/ffmpeg",
     slice(["/usr/local/opt/x264/lib/libx264.dylib"]),
   ]);
   await assert.rejects(verifyMacAppArchive(writeArchive(t, entries)), /machine-local library/);
@@ -171,7 +171,7 @@ test("rejects a sidecar with a machine-local dependency", async (t) => {
 test("rejects an executable whose rpaths cannot reach the bundled frameworks", async (t) => {
   const entries = healthyEntries();
   entries[2] = [
-    "Harbor.app/Contents/MacOS/harbor",
+    "Havoc Cine.app/Contents/MacOS/havoc",
     slice(["@rpath/libmpv.2.dylib"], ["@executable_path/elsewhere"]),
   ];
   await assert.rejects(verifyMacAppArchive(writeArchive(t, entries)), /LC_RPATH/);
@@ -180,7 +180,7 @@ test("rejects an executable whose rpaths cannot reach the bundled frameworks", a
 test("accepts an executable that loads Frameworks directly (0.9.131 shape)", async (t) => {
   const entries = healthyEntries();
   entries[2] = [
-    "Harbor.app/Contents/MacOS/harbor",
+    "Havoc Cine.app/Contents/MacOS/havoc",
     slice(["@executable_path/../Frameworks/libmpv.2.dylib", "/usr/lib/libSystem.B.dylib"]),
   ];
   await verifyMacAppArchive(writeArchive(t, entries));
@@ -192,7 +192,7 @@ test("reads both slices of a fat library", async (t) => {
     slice(["@rpath/libass.9.dylib"], [], 1_500_000),
     slice(["@rpath/libass.9.dylib"]),
   ];
-  entries[0] = ["Harbor.app/Contents/Frameworks/libmpv.2.dylib", fat(bodies)];
+  entries[0] = ["Havoc Cine.app/Contents/Frameworks/libmpv.2.dylib", fat(bodies)];
   const result = await verifyMacAppArchive(writeArchive(t, entries));
   assert.equal(result.binaries, 3);
 });
@@ -203,6 +203,6 @@ test("rejects a fat library whose other slice links a machine-local dylib", asyn
     slice(["@rpath/libass.9.dylib"], [], 1_500_000),
     slice(["/opt/homebrew/opt/mpv/lib/libmpv.2.dylib"]),
   ];
-  entries[0] = ["Harbor.app/Contents/Frameworks/libmpv.2.dylib", fat(bodies)];
+  entries[0] = ["Havoc Cine.app/Contents/Frameworks/libmpv.2.dylib", fat(bodies)];
   await assert.rejects(verifyMacAppArchive(writeArchive(t, entries)), /machine-local library/);
 });

@@ -36,9 +36,9 @@ async fn root(app: &tauri::AppHandle, profile: &str) -> Result<PathBuf, String> 
 }
 fn engine_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
     let name = if cfg!(windows) {
-        "Harbor.PokemonEngine.exe"
+        "Havoc Cine.PokemonEngine.exe"
     } else {
-        "Harbor.PokemonEngine"
+        "Havoc Cine.PokemonEngine"
     };
     #[cfg(debug_assertions)]
     {

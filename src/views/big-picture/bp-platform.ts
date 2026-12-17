@@ -5,7 +5,7 @@ export type BpPlatform = {
   fetchImageBytes: (url: string) => Promise<Blob | null>;
 };
 
-type HarborFetchResponse = { ok: boolean; body: string; contentType?: string | null };
+type HavocFetchResponse = { ok: boolean; body: string; contentType?: string | null };
 
 const hasTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
@@ -37,7 +37,7 @@ const desktop: BpPlatform = {
   fetchImageBytes: async (url) => {
     if (!hasTauri) return null;
     try {
-      const resp = await invoke<HarborFetchResponse>("harbor_fetch", {
+      const resp = await invoke<HavocFetchResponse>("havoc_fetch", {
         args: { url, method: "GET", responseType: "base64", timeoutMs: 15000 },
       });
       if (!resp?.ok || !resp.body) return null;

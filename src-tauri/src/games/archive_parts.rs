@@ -245,7 +245,7 @@ pub(super) fn digest(parts: &[ArchivePart]) -> String {
         return parts[0].sha256.clone();
     }
     let mut sha = Sha256::new();
-    sha.update(b"Harbor archive set v1\0");
+    sha.update(b"Havoc Cine archive set v1\0");
     for part in parts {
         sha.update((part.name.len() as u64).to_le_bytes());
         sha.update(part.name.as_bytes());

@@ -52,7 +52,7 @@ export function ModernSide({
   const title = named ? named.name || t("Episode {n}", { n: named.number }) : meta.name;
 
   return (
-    <section className="harbor-scroll grid min-w-0 grid-cols-[250px_minmax(0,1fr)] items-center gap-x-6 gap-y-[18px] @max-[1084px]/modern:[@media(max-height:760px)]:grid-cols-[auto_minmax(0,1fr)] @max-[1084px]/modern:[@media(max-height:760px)]:gap-y-3 @min-[1084px]/modern:sticky @min-[1084px]/modern:top-[calc(var(--modern-top)+20px)] @min-[1084px]/modern:-ms-1 @min-[1084px]/modern:-me-[14px] @min-[1084px]/modern:flex @min-[1084px]/modern:max-h-[calc(100vh-40px-var(--modern-top))] @min-[1084px]/modern:flex-col @min-[1084px]/modern:items-stretch @min-[1084px]/modern:gap-5 @min-[1084px]/modern:overflow-y-auto @min-[1084px]/modern:px-1 @min-[1084px]/modern:pb-1 @min-[1084px]/modern:[scrollbar-gutter:stable] @min-[1084px]/modern:[@media(max-height:940px)]:gap-[14px]">
+    <section className="havoc-scroll grid min-w-0 grid-cols-[250px_minmax(0,1fr)] items-center gap-x-6 gap-y-[18px] @max-[1084px]/modern:[@media(max-height:760px)]:grid-cols-[auto_minmax(0,1fr)] @max-[1084px]/modern:[@media(max-height:760px)]:gap-y-3 @min-[1084px]/modern:sticky @min-[1084px]/modern:top-[calc(var(--modern-top)+20px)] @min-[1084px]/modern:-ms-1 @min-[1084px]/modern:-me-[14px] @min-[1084px]/modern:flex @min-[1084px]/modern:max-h-[calc(100vh-40px-var(--modern-top))] @min-[1084px]/modern:flex-col @min-[1084px]/modern:items-stretch @min-[1084px]/modern:gap-5 @min-[1084px]/modern:overflow-y-auto @min-[1084px]/modern:px-1 @min-[1084px]/modern:pb-1 @min-[1084px]/modern:[scrollbar-gutter:stable] @min-[1084px]/modern:[@media(max-height:940px)]:gap-[14px]">
       {picture && (
         <div
           data-picture={widePicture ? "wide" : "tall"}

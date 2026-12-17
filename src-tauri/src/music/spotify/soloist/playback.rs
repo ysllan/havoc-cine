@@ -1,5 +1,5 @@
 //! Soloist playback adapter. The only WebSocket peer is the native process,
-//! bound to loopback; the webview only receives Harbor's normal music events.
+//! bound to loopback; the webview only receives Havoc Cine's normal music events.
 use super::{data_dir, endpoint, running};
 use crate::music::MusicTrack;
 use futures_util::{SinkExt, StreamExt};
@@ -30,7 +30,7 @@ struct Current {
     ended: bool,
     displaced: bool,
     // A single-track subprocess can briefly advertise Spotify's *next*
-    // autoplay URI while exiting. Do not let it displace Harbor's track.
+    // autoplay URI while exiting. Do not let it displace Havoc Cine's track.
     awaiting_process_exit: bool,
     paused: bool,
     anchor_ms: f64,
@@ -130,13 +130,13 @@ async fn authenticate(socket: &mut Socket) -> Result<(), String> {
     match decided {
         Ok(Ok(())) => Ok(()),
         Ok(Err(error)) => Err(error),
-        Err(_) => Err("Pair Harbor Soloist from the official Spotify app before playing.".into()),
+        Err(_) => Err("Pair Havoc Cine Soloist from the official Spotify app before playing.".into()),
     }
 }
 /// Reuse a private native control connection instead of establishing a new
 /// WebSocket for every volume-slider update. All commands remain ordered.
 // A new local play must never race the pause that hands a finished Soloist
-// track back to Harbor's queue.
+// track back to Havoc Cine's queue.
 fn playback_handoff() -> &'static tokio::sync::Mutex<()> {
     static GATE: OnceLock<tokio::sync::Mutex<()>> = OnceLock::new();
     GATE.get_or_init(|| tokio::sync::Mutex::new(()))
@@ -230,13 +230,13 @@ fn set_playback_paused(current: &mut Current, paused: bool) {
     current.paused = paused;
 }
 /// While paused, ignore moving Soloist anchors; a seek with speed zero is
-/// still valid. Otherwise a stale sync can make the Harbor clock advance.
+/// still valid. Otherwise a stale sync can make the Havoc Cine clock advance.
 fn should_apply_position_sync(current: &Current, event: &Value) -> bool {
     !current.paused || event["position"]["speed"].as_f64().unwrap_or(0.0) <= 0.0
 }
 /// A changed Spotify URI does not imply natural completion. Soloist sends
 /// track_changed for manual skips and remote actions too; only an idle state
-/// at the known track end can produce Harbor's EOF/queue advance.
+/// at the known track end can produce Havoc Cine's EOF/queue advance.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum TrackTransition {
     Same,
@@ -265,7 +265,7 @@ fn track_transition_for_mode(
     if single_track {
         // In single-track mode Soloist's own process exit is the only EOF.
         // It may publish idle or a transient device state before the last
-        // audio buffer has finished, so never cut Harbor's track short.
+        // audio buffer has finished, so never cut Havoc Cine's track short.
         if kind == "device_changed" {
             return TrackTransition::Ignore;
         }
@@ -315,7 +315,7 @@ fn track_transition_for_mode(
     }
     if !current.loaded {
         // The event socket can initially report the previous Spotify song,
-        // before Soloist accepts Harbor's new play(uri) command.
+        // before Soloist accepts Havoc Cine's new play(uri) command.
         return TrackTransition::Ignore;
     }
     if kind == "playback_state" {
@@ -331,8 +331,8 @@ fn track_transition_for_mode(
         }
     }
     // Soloist can autoplay its next Spotify track without ever emitting idle.
-    // When the previous Harbor track actually reached its end, advance
-    // Harbor's own queue rather than treating Spotify's new URI as a takeover.
+    // When the previous Havoc Cine track actually reached its end, advance
+    // Havoc Cine's own queue rather than treating Spotify's new URI as a takeover.
     // Mid-track remote skips remain external actions, not queue advancement.
     if !current.paused
         && current.duration > 0.0
@@ -501,7 +501,7 @@ fn process(app: &AppHandle, generation: u64, event: &Value) {
             Action::Duration(track, value) => property(app, &track, "duration", json!(value)),
             Action::Volume(track, value) => property(app, &track, "volume", json!(value)),
             // External Spotify actions do not imply EOF or player failure.
-            // Report the previous track as paused; never invalidate Harbor's
+            // Report the previous track as paused; never invalidate Havoc Cine's
             // global play request or advance a queue from this notification.
             Action::Displaced(track) => {
                 video_paused().store(false, Ordering::SeqCst);
@@ -515,14 +515,14 @@ fn process(app: &AppHandle, generation: u64, event: &Value) {
                         return;
                     }
                     // Spotify may already be playing an unrelated autoplay
-                    // track. Silence it BEFORE Harbor receives EOF and starts
+                    // track. Silence it BEFORE Havoc Cine receives EOF and starts
                     // the next song from its own queue.
                     let mut force_stopped = false;
                     if command(&app, "pause", json!({})).await.is_err() {
                         reset_control().await;
                         if command(&app, "pause", json!({})).await.is_err() {
                             // Failing closed is safer than leaving Soloist
-                            // playing independently of Harbor's queue.
+                            // playing independently of Havoc Cine's queue.
                             if let Err(error) = super::terminate_managed() {
                                 emit(&app, &track, "player-failure", json!({"reason":error}));
                                 return;
@@ -531,7 +531,7 @@ fn process(app: &AppHandle, generation: u64, event: &Value) {
                         }
                     }
                     // A user-initiated stop invalidates this handoff. Only
-                    // our own verified force-stop may still emit Harbor EOF.
+                    // our own verified force-stop may still emit Havoc Cine EOF.
                     if watch().lock().generation != generation && !force_stopped {
                         return;
                     }
@@ -647,7 +647,7 @@ fn finish_single_track(app: &AppHandle, generation: u64, exit_code: i32) {
 }
 // Do not depend on the WebSocket being closed at precisely the same time as
 // the single-track subprocess. Soloist may leave its socket alive after audio
-// finishes, so checking only *after* socket.next() breaks leaves Harbor stuck
+// finishes, so checking only *after* socket.next() breaks leaves Havoc Cine stuck
 // on the last song and never advances its own queue.
 fn process_single_track_exit(app: &AppHandle, generation: u64) -> bool {
     if let Some(code) = super::single_track_exit() {
@@ -764,9 +764,9 @@ pub async fn play(app: &AppHandle, track: MusicTrack, volume: f64) -> Result<(),
         .ok_or("Spotify track is missing a valid URI")?
         .to_owned();
     // Spotify Connect mode carries an autonomous recommendation queue.
-    // Harbor must own queue advancement, so play this URI in a dedicated
+    // Havoc Cine must own queue advancement, so play this URI in a dedicated
     // single-track subprocess instead (Spotify-supported --single-track).
-    super::start_harbor_track(app, &uri, percent(volume)).await?;
+    super::start_havoc_track(app, &uri, percent(volume)).await?;
     observe(app.clone(), track, uri);
     // The process starts its URI and volume itself. Never send play(uri) or
     // activate a separate Connect context that could restore Spotify autoplay.
@@ -819,14 +819,14 @@ pub async fn stop(app: &AppHandle, resume: bool) -> Result<(), String> {
     }
     // Finish any pending end-of-track handoff before stopping the daemon.
     let _handoff = playback_handoff().lock().await;
-    // If another Spotify client has taken over, closing Harbor must not
-    // pause the new song or deactivate a device that Harbor no longer owns.
+    // If another Spotify client has taken over, closing Havoc Cine must not
+    // pause the new song or deactivate a device that Havoc Cine no longer owns.
     let owned = owns_output();
     super::capture::release_process();
     cancel();
     if super::single_track_mode() {
         // Does not advertise a Connect device and has no autonomous queue.
-        // Terminate only Harbor's own process, not another Spotify device.
+        // Terminate only Havoc Cine's own process, not another Spotify device.
         return super::terminate_managed();
     }
     if !owned || !running() {
@@ -834,7 +834,7 @@ pub async fn stop(app: &AppHandle, resume: bool) -> Result<(), String> {
     }
     // A cached WebSocket can go stale even while the Soloist child is alive.
     // Retry once with a fresh connection before falling back to terminating
-    // only Harbor's managed child. Never block the next audio engine merely
+    // only Havoc Cine's managed child. Never block the next audio engine merely
     // because Soloist is no longer answering its pause command.
     if command(app, "pause", json!({})).await.is_err() {
         reset_control().await;
@@ -898,7 +898,7 @@ mod tests {
             TrackTransition::NaturalEnd
         );
         // In a single-track process, Soloist can advertise the next Spotify
-        // autoplay URI just before exit. Never mark Harbor as displaced:
+        // autoplay URI just before exit. Never mark Havoc Cine as displaced:
         // doing that suppresses the process-exit EOF and stalls the queue.
         assert_eq!(
             track_transition_for_mode(&current, &new_song, true),
@@ -982,7 +982,7 @@ mod tests {
     }
 
     #[test]
-    fn external_song_changes_never_advance_the_harbor_queue() {
+    fn external_song_changes_never_advance_the_havoc_queue() {
         let current = test_current();
         let switched = json!({"type":"track_changed","item":{"uri":"spotify:track:other"}});
         assert_eq!(
@@ -1011,7 +1011,7 @@ mod tests {
             TrackTransition::Displaced
         );
 
-        // A mid-song remote skip does not advance Harbor's queue.
+        // A mid-song remote skip does not advance Havoc Cine's queue.
         let mut not_finished = test_current();
         not_finished.anchor_ms = 170_000.0;
         not_finished.timestamp_ms = now_ms();

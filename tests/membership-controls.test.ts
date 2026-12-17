@@ -107,10 +107,10 @@ test("membership creation cancels and saves back into the same stable destinatio
     toJSON() {},
   });
   localStorage.setItem(
-    "harbor.profiles.v1",
+    "havoc.profiles.v1",
     JSON.stringify({ activeId: "fixture", profiles: [{ id: "fixture", settingsLinked: false }] }),
   );
-  const key = "harbor.customlists.v1.fixture";
+  const key = "havoc.customlists.v1.fixture";
   const item = { id: "tt-fixture", name: "Fixture title", type: "movie" };
   localStorage.setItem(key, JSON.stringify([{ id: "existing", name: "Existing", items: [item] }]));
   const MyListSubmenu = loadControl();

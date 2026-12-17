@@ -56,7 +56,7 @@ export function compileMpvOptions(
 export function svpMpvLines(s: Settings, svpActive: boolean): string {
   if (!svpActive || !s.svpVpyPath) return "";
   const vpy = s.svpVpyPath.replace(/\\/g, "/");
-  return [`vf=@harbor-svp:vapoursynth=[${vpy}]`, "hwdec=auto-copy", "hr-seek-framedrop=no"].join(
+  return [`vf=@havoc-svp:vapoursynth=[${vpy}]`, "hwdec=auto-copy", "hr-seek-framedrop=no"].join(
     "\n",
   );
 }
@@ -101,9 +101,9 @@ const RISKY =
 export type MpvLineCheck = { valid: number; skipped: number; risky: string[] };
 
 /**
- * Keys the user set explicitly in Advanced (mpv.conf). Harbor still owns every
+ * Keys the user set explicitly in Advanced (mpv.conf). Havoc Cine still owns every
  * playback property it writes at runtime, except these: the panel promises the
- * user's values override Harbor's settings, so runtime passes must not reset
+ * user's values override Havoc Cine's settings, so runtime passes must not reset
  * them.
  */
 export function mpvExtraOptionKeys(raw: string | undefined | null): Set<string> {

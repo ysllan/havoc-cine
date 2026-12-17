@@ -83,7 +83,7 @@
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
-/* The search shell owns the visible ring, including Harbor's keyboard mode. */
+/* The search shell owns the visible ring, including Havoc Cine's keyboard mode. */
 .games-wow.games-wow-classic .games-wow-classic-search input:focus {
   outline: none !important;
   box-shadow: none !important;

@@ -13,7 +13,7 @@ export default {
   "games.cleanup.uncertainNote":
     "HAVOC CINE konnte das Ergebnis nicht bestätigen. Prüfe den ursprünglichen Ordner und den Papierkorb, bevor du fortfährst.",
   "games.cleanup.recoveryNote":
-    "Einige Teile liegen möglicherweise im Zwischenordner von Harbor. Bereinigung fortsetzen oder Dateien ohne Überschreiben wiederherstellen.",
+    "Einige Teile liegen möglicherweise im Zwischenordner von Havoc Cine. Bereinigung fortsetzen oder Dateien ohne Überschreiben wiederherstellen.",
   "games.cleanup.working": "Archivdateien werden geprüft",
   "games.cleanup.restore": "Zurückgehaltene Dateien wiederherstellen",
   "games.cleanup.resume": "Bereinigung fortsetzen",
@@ -123,7 +123,7 @@ export default {
   "games.archive.openFolder": "Ordner anzeigen",
   "games.archive.localLibrary": "Lokale Spiele",
   "games.archive.archive_profile":
-    "Dieses Harbor-Profil konnte nicht ermittelt werden. Öffne Spiele erneut und versuche es noch einmal.",
+    "Dieses Havoc Cine-Profil konnte nicht ermittelt werden. Öffne Spiele erneut und versuche es noch einmal.",
   "games.archive.archive_busy":
     "Ein anderer Archivvorgang läuft bereits. Beende ihn oder brich ihn zuerst ab.",
   "games.archive.archive_canceled":
@@ -133,7 +133,7 @@ export default {
   "games.archive.archive_links":
     "Dieses Archiv enthält Verknüpfungen oder spezielle Dateien. Folge stattdessen der Installationsanleitung des Projekts.",
   "games.archive.archive_limit":
-    "Dieses Archiv überschreitet die aktuellen Entpacklimits von Harbor.",
+    "Dieses Archiv überschreitet die aktuellen Entpacklimits von Havoc Cine.",
   "games.archive.archive_changed":
     "Das Archiv wurde nach deiner Prüfung geändert. Prüfe es vor dem Entpacken erneut.",
   "games.archive.archive_path":
@@ -163,7 +163,7 @@ export default {
   "games.archive.space.checking": "Speicherplatz am Ziel wird geprüft…",
   "games.archive.space.free": "{size} verfügbar",
   "games.archive.space.required": "{size} zum Entpacken",
-  "games.archive.space.reserved": "{size} durch andere Harbor-Vorgänge reserviert",
+  "games.archive.space.reserved": "{size} durch andere Havoc Cine-Vorgänge reserviert",
   "games.archive.space.after": "{size} nach dem Entpacken verfügbar",
   "games.archive.space.shortfall": "{size} zusätzlicher Speicherplatz nötig",
   "games.archive.space.unknown":
@@ -205,7 +205,7 @@ export default {
   "games.archive.continueSetup": "Spiel einrichten",
   "games.archive.dismissRecord": "Eintrag entfernen · Dateien behalten",
   "games.archive.archive_multipart":
-    "Dieses geteilte Archivformat wird noch nicht unterstützt. Entpacke es mit einem Archivprogramm und öffne den entpackten Ordner in Harbor.",
+    "Dieses geteilte Archivformat wird noch nicht unterstützt. Entpacke es mit einem Archivprogramm und öffne den entpackten Ordner in Havoc Cine.",
   "games.archive.partsCount": "{count} Archivteile",
   "games.archive.partsNote": "Lass alle Teile im selben Ordner. HAVOC CINE entpackt sie gemeinsam.",
   "games.archive.partsMore": "Weitere Teile anzeigen",

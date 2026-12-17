@@ -7,13 +7,13 @@ names to use the application Frameworks directory, stages the CLIs as sidecars,
 stages the rewritten libmpv again as the plain `libmpv.dylib` that the linker's
 `-lmpv` looks for (in its own `link/` directory, which is never bundled), and
 writes a small Tauri overlay config whose minimumSystemVersion is raised to the
-highest minos in that closure. Point HARBOR_MACOS_LIB_DIR at the printed link
+highest minos in that closure. Point HAVOC_MACOS_LIB_DIR at the printed link
 directory so a release build links the bundled copy instead of the machine's
 Homebrew one. A closure that raises the floor past HIGHEST_ALLOWED_MINIMUM_MAJOR
 fails the build instead, because that is Homebrew moving its bottle to a newer
 macOS and stranding every Mac below the new floor.
 
-The finalize command runs through Tauri's beforeBundleCommand after the Harbor
+The finalize command runs through Tauri's beforeBundleCommand after the Havoc Cine
 binary has been linked. It rewrites the binary's Homebrew load commands, drops
 any repeated LC_RPATH, and runs verify-app's Mach-O and minimum-OS checks over
 the binary and the staged libraries against the floor prepare computed, so a
@@ -205,7 +205,7 @@ def stage_link_shim(destination: Path, libmpv: Path) -> Path:
     the already-rewritten library into its own `link/` directory (which the
     overlay config never lists, so it cannot end up in the app) lets a release
     build record @rpath/libmpv.2.dylib at link time instead of the build
-    machine's Homebrew path. Returns the directory HARBOR_MACOS_LIB_DIR must
+    machine's Homebrew path. Returns the directory HAVOC_MACOS_LIB_DIR must
     point at.
     """
     link_dir = destination / "link"
@@ -266,12 +266,12 @@ def write_config(
 
 def release_binary(root: Path, triple: str) -> Path:
     target_root = Path(os.environ.get("CARGO_TARGET_DIR", root / "src-tauri" / "target"))
-    candidate = target_root / triple / "release" / "harbor"
+    candidate = target_root / triple / "release" / "havoc"
     if candidate.is_file():
         return candidate.resolve()
     # Local native builds deliberately omit --target to reuse the warm cache.
     # Never fall back to a different target directory; finalize verifies lipo.
-    native = target_root / "release" / "harbor"
+    native = target_root / "release" / "havoc"
     if native.is_file():
         return native.resolve()
     raise RuntimeError(f"Could not locate {candidate}; build with --target {triple}")
@@ -284,7 +284,7 @@ def rewrite_executable(binary: Path, frameworks_dir: Path) -> None:
             continue
         name = Path(load).name
         if name not in available:
-            raise RuntimeError(f"Harbor requires {load}, but {name} was not bundled")
+            raise RuntimeError(f"Havoc Cine requires {load}, but {name} was not bundled")
         replacement = f"@rpath/{name}"
         if load != replacement:
             run(
@@ -350,7 +350,7 @@ def prepare(args: argparse.Namespace) -> None:
     print(
         f"[macos-bundle] collected {len(collected)} dynamic libraries from {source.resolve()} "
         f"into {destination}; staged {', '.join(path.name for path in staged)}; "
-        f"link libmpv with HARBOR_MACOS_LIB_DIR={link_dir}"
+        f"link libmpv with HAVOC_MACOS_LIB_DIR={link_dir}"
     )
     if raised_by:
         print(f"[macos-bundle] {raised_by} raises minimumSystemVersion to {version_text(minimum)}")
@@ -360,7 +360,7 @@ def finalize(args: argparse.Namespace) -> None:
     if sys.platform != "darwin":
         return
     root = Path(__file__).resolve().parents[1]
-    frameworks_dir = Path(os.environ["HARBOR_MACOS_FRAMEWORKS_DIR"]).resolve()
+    frameworks_dir = Path(os.environ["HAVOC_MACOS_FRAMEWORKS_DIR"]).resolve()
     binary = release_binary(root, args.target)
     architecture = {"aarch64-apple-darwin": "arm64", "x86_64-apple-darwin": "x86_64"}[args.target]
     run("lipo", str(binary), "-verify_arch", architecture)
@@ -380,10 +380,10 @@ def finalize(args: argparse.Namespace) -> None:
 
 def verify_app(args: argparse.Namespace) -> None:
     app = args.app.resolve()
-    executable = app / "Contents" / "MacOS" / "harbor"
+    executable = app / "Contents" / "MacOS" / "havoc"
     frameworks_dir = app / "Contents" / "Frameworks"
     if not executable.is_file():
-        raise RuntimeError(f"Harbor executable is missing from {app}")
+        raise RuntimeError(f"Havoc Cine executable is missing from {app}")
     if not frameworks_dir.is_dir():
         raise RuntimeError(f"Frameworks directory is missing from {app}")
     if not any(frameworks_dir.glob("libmpv*.dylib")):

@@ -104,7 +104,7 @@ export default {
   "games.sims.mtsCatMisc": "Khác",
   "games.sims.mtsCatTools": "Công cụ",
   "games.sims.mtsIntro":
-    "Nhập bản mod hoặc nội dung tùy chỉnh vào Harbor. Dán trang The Sims 4 của nội dung đó, rồi chọn tệp bạn muốn.",
+    "Nhập bản mod hoặc nội dung tùy chỉnh vào Havoc Cine. Dán trang The Sims 4 của nội dung đó, rồi chọn tệp bạn muốn.",
   "games.sims.mtsPage": "Trang tải xuống",
   "games.sims.mtsLoad": "Tìm tệp",
   "games.sims.mtsBrowse": "Khám phá Mod The Sims",

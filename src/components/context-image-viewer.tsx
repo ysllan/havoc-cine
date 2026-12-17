@@ -89,7 +89,7 @@ export function ContextImageViewer({
     });
     const onKey = (event: KeyboardEvent) => {
       const active = event.target instanceof Element ? event.target : document.activeElement;
-      if (active?.closest("[data-harbor-context-layer]")) return;
+      if (active?.closest("[data-havoc-context-layer]")) return;
       if (event.key === "Escape") {
         event.preventDefault();
         event.stopImmediatePropagation();
@@ -184,7 +184,7 @@ export function ContextImageViewer({
       ref={dialog}
       role="dialog"
       data-bp-overlay
-      data-harbor-image-viewer
+      data-havoc-image-viewer
       aria-modal="true"
       aria-label={image.label || t("Image viewer")}
       tabIndex={-1}

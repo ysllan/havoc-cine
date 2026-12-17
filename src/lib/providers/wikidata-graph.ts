@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { lruSet } from "../cache";
 import { safeFetch } from "@/lib/safe-fetch";
 
-const CACHE_KEY = "harbor.graph.wikidata.v2";
+const CACHE_KEY = "havoc.graph.wikidata.v2";
 const STALE_MS = 30 * 24 * 60 * 60 * 1000;
 const CACHE_MAX = 80;
 const QUERY_TIMEOUT_MS = 12000;

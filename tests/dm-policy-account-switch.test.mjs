@@ -81,7 +81,7 @@ test("a rejected old-account DM policy save cannot roll back the new account", a
     await assert.rejects(oldSave, /Account changed/);
 
     assert.equal(f.api.currentDmPolicy(), "everyone");
-    assert.equal(f.storage.get("harbor.dm.policy"), "everyone");
+    assert.equal(f.storage.get("havoc.dm.policy"), "everyone");
   } finally {
     f.cleanup();
   }
@@ -95,7 +95,7 @@ test("a failed DM policy save still rolls back for the current account", async (
     f.patches[0].reject(new Error("Server rejected update"));
     await assert.rejects(save, /Server rejected update/);
     assert.equal(f.api.currentDmPolicy(), "friends");
-    assert.equal(f.storage.get("harbor.dm.policy"), "friends");
+    assert.equal(f.storage.get("havoc.dm.policy"), "friends");
   } finally {
     f.cleanup();
   }
@@ -108,7 +108,7 @@ test("a successful DM policy save remains selected and persisted", async () => {
     f.patches[0].resolve({});
     await save;
     assert.equal(f.api.currentDmPolicy(), "everyone");
-    assert.equal(f.storage.get("harbor.dm.policy"), "everyone");
+    assert.equal(f.storage.get("havoc.dm.policy"), "everyone");
   } finally {
     f.cleanup();
   }

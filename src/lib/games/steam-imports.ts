@@ -11,8 +11,8 @@ export type SteamImports = { version: 1; games: ImportedSteamGame[]; excluded?: 
 export type SteamImportExclusionChange = { add: number[]; remove: number[] };
 export const emptySteamImports = (): SteamImports => ({ version: 1, games: [] });
 export const steamImportsKey = (profile: string) =>
-  `harbor.games.steam-imports.v1:${encodeURIComponent(profile)}`;
-export const STEAM_IMPORTS_CHANGED = "harbor:steam-imports-changed";
+  `havoc.games.steam-imports.v1:${encodeURIComponent(profile)}`;
+export const STEAM_IMPORTS_CHANGED = "havoc:steam-imports-changed";
 const MAX_BYTES = 4 * 1024 * 1024;
 
 export function parseSteamImports(raw: string | null): SteamImports {

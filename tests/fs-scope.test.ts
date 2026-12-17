@@ -16,17 +16,17 @@ function storage(items: Record<string, string>) {
 test("collects user-chosen folders and files kept only in localStorage", () => {
   const paths = collectStoredPaths(
     storage({
-      "harbor.music.download-dir.v1": "D:\\Music",
-      "harbor.manga.downloads.dir.v1": "/mnt/manga",
-      "harbor.ebook.sources.v1": JSON.stringify([
+      "havoc.music.download-dir.v1": "D:\\Music",
+      "havoc.manga.downloads.dir.v1": "/mnt/manga",
+      "havoc.ebook.sources.v1": JSON.stringify([
         { id: "local:1", name: "Books", kind: "local", location: "E:\\Books" },
         { id: "html:1", name: "Site", kind: "html", location: "https://example.test" },
       ]),
-      "harbor.manga.sources.v1": JSON.stringify([
+      "havoc.manga.sources.v1": JSON.stringify([
         { id: "a", baseUrl: "F:\\Comics", kind: "local" },
         { id: "b", baseUrl: "https://suwayomi.test", kind: "suwayomi" },
       ]),
-      "harbor.games.custom.v1:default": JSON.stringify({
+      "havoc.games.custom.v1:default": JSON.stringify({
         version: 1,
         games: [
           { id: "g", artwork: "G:\\Art\\cover.png" },
@@ -34,16 +34,16 @@ test("collects user-chosen folders and files kept only in localStorage", () => {
         ],
         sessions: [],
       }),
-      "harbor.games.presentation.v1:kid": JSON.stringify({
+      "havoc.games.presentation.v1:kid": JSON.stringify({
         version: 1,
         entries: { "steam:1": { cover: "/home/me/covers/one.jpg" }, "steam:2": { cover: null } },
       }),
-      "harbor.subtitle.memory.v1": JSON.stringify({
+      "havoc.subtitle.memory.v1": JSON.stringify({
         movie: { source: "H:\\Subs\\movie.srt", imported: true, updatedAt: 1 },
         other: { source: "https://subs.test/a.srt", imported: true, updatedAt: 1 },
         addon: { source: "I:\\not-imported.srt", updatedAt: 1 },
       }),
-      "harbor.unrelated": "J:\\Elsewhere",
+      "havoc.unrelated": "J:\\Elsewhere",
     }),
   );
   assert.deepEqual(paths.sort(), [
@@ -60,10 +60,10 @@ test("collects user-chosen folders and files kept only in localStorage", () => {
 test("ignores relative values, broken JSON and duplicates", () => {
   const paths = collectStoredPaths(
     storage({
-      "harbor.music.download-dir.v1": "relative/music",
-      "harbor.manga.downloads.dir.v1": "",
-      "harbor.ebook.sources.v1": "{broken",
-      "harbor.manga.sources.v1": JSON.stringify([
+      "havoc.music.download-dir.v1": "relative/music",
+      "havoc.manga.downloads.dir.v1": "",
+      "havoc.ebook.sources.v1": "{broken",
+      "havoc.manga.sources.v1": JSON.stringify([
         { baseUrl: "C:\\Same", kind: "local" },
         { baseUrl: "C:\\Same", kind: "local" },
       ]),

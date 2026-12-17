@@ -16,7 +16,7 @@ export default {
   "games.backups.intro":
     "Guarde um momento ao qual possa voltar. Escolha a pasta de partidas deste jogo e outra pasta separada para os backups. Feche o jogo antes de criar um backup ou restaurar.",
   "games.backups.desktop":
-    "Os backups de partidas estão disponíveis no aplicativo desktop do Harbor. Eles usam as pastas que você escolher no computador.",
+    "Os backups de partidas estão disponíveis no aplicativo desktop do Havoc Cine. Eles usam as pastas que você escolher no computador.",
   "games.backups.folder.source": "Partidas salvas",
   "games.backups.folder.vault": "Pasta de backups",
   "games.backups.choose.source": "Escolher a pasta de partidas do jogo",
@@ -53,7 +53,7 @@ export default {
   "games.backups.recoveryNote":
     "O HAVOC CINE guarda um backup de recuperação e a pasta original antes de substituir as partidas.",
   "games.backups.localNote":
-    "Armazenados na pasta escolhida, separadamente para cada perfil do Harbor.",
+    "Armazenados na pasta escolhida, separadamente para cada perfil do Havoc Cine.",
   "games.backups.openRecovery": "Mostrar pasta original",
   "games.backups.reviewUndo": "Revisar desfazer",
   "games.backups.result.restored": "Seu backup foi restaurado",

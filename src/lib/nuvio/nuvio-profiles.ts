@@ -56,7 +56,7 @@ export const NUVIO_PROFILE_COLORS = [
   "#6D4C41",
 ];
 
-const AVATAR_CATALOG_STORAGE_KEY = "harbor.nuvio.avatar_catalog";
+const AVATAR_CATALOG_STORAGE_KEY = "havoc.nuvio.avatar_catalog";
 
 function loadInitialAvatarCatalog(): AvatarCatalogItem[] {
   if (typeof window !== "undefined") {
@@ -102,7 +102,7 @@ export function resolveNuvioAvatar(
 ): string | null {
   if (!profile) return null;
   try {
-    const kidRaw = localStorage.getItem(`harbor.nuvio.kid.${profile.profile_index}`);
+    const kidRaw = localStorage.getItem(`havoc.nuvio.kid.${profile.profile_index}`);
     if (kidRaw) {
       const parsed = JSON.parse(kidRaw);
       if (parsed?.avatar) return parsed.avatar;
@@ -133,7 +133,7 @@ export function resolveNuvioAvatar(
     return getNuvioAvatarUrl(avatarId);
   }
   try {
-    const local = localStorage.getItem(`harbor.nuvio.local-avatar.${profile.profile_index}`);
+    const local = localStorage.getItem(`havoc.nuvio.local-avatar.${profile.profile_index}`);
     if (local?.trim()) return local.trim();
   } catch {}
   return null;
@@ -163,13 +163,13 @@ export async function pullNuvioProfiles(): Promise<NuvioProfile[]> {
       const merged = sorted.map((p) => {
         if (!p.avatar_url && !p.avatar_id) {
           try {
-            const local = localStorage.getItem(`harbor.nuvio.local-avatar.${p.profile_index}`);
+            const local = localStorage.getItem(`havoc.nuvio.local-avatar.${p.profile_index}`);
             if (local?.trim()) return { ...p, avatar_url: local.trim() };
           } catch {}
         } else if (p.avatar_url?.trim()) {
           try {
             localStorage.setItem(
-              `harbor.nuvio.local-avatar.${p.profile_index}`,
+              `havoc.nuvio.local-avatar.${p.profile_index}`,
               p.avatar_url.trim(),
             );
           } catch {}
@@ -188,7 +188,7 @@ export async function pullNuvioProfiles(): Promise<NuvioProfile[]> {
         activeProfileIndex: activeIdx,
         lastSyncedAt: Date.now(),
       });
-      window.dispatchEvent(new CustomEvent("harbor:nuvio-profiles-updated", { detail: merged }));
+      window.dispatchEvent(new CustomEvent("havoc:nuvio-profiles-updated", { detail: merged }));
       return merged;
     }
     return [];
@@ -239,7 +239,7 @@ export async function pushNuvioProfiles(payloads: ProfilePushPayload[]): Promise
     };
   });
 
-  const clientId = "harbor-desktop-sync-client-01";
+  const clientId = "havoc-desktop-sync-client-01";
 
   try {
     // 1. Try standard Nuvio signature (p_client_max_profiles, p_profiles, p_origin_client_id)
@@ -503,7 +503,7 @@ export async function createNuvioProfile(opts: {
   let avatarId = opts.avatarId ?? null;
   if (avatarUrl) {
     try {
-      localStorage.setItem(`harbor.nuvio.local-avatar.${nextIndex}`, avatarUrl);
+      localStorage.setItem(`havoc.nuvio.local-avatar.${nextIndex}`, avatarUrl);
     } catch {}
   }
   if (avatarUrl && (avatarUrl.startsWith("data:") || avatarUrl.startsWith("/"))) {
@@ -512,7 +512,7 @@ export async function createNuvioProfile(opts: {
       avatarUrl = uploaded;
       avatarId = null;
       try {
-        localStorage.setItem(`harbor.nuvio.local-avatar.${nextIndex}`, uploaded);
+        localStorage.setItem(`havoc.nuvio.local-avatar.${nextIndex}`, uploaded);
       } catch {}
     }
     if (nextIndex === 1 && avatarUrl) {
@@ -563,9 +563,9 @@ export async function createNuvioProfile(opts: {
   updatedProfiles.sort((a, b) => a.profile_index - b.profile_index);
   saveNuvioState({ ...state, profiles: updatedProfiles });
   window.dispatchEvent(
-    new CustomEvent("harbor:nuvio-profiles-updated", { detail: updatedProfiles }),
+    new CustomEvent("havoc:nuvio-profiles-updated", { detail: updatedProfiles }),
   );
-  window.dispatchEvent(new CustomEvent("harbor:nuvio-profile-changed"));
+  window.dispatchEvent(new CustomEvent("havoc:nuvio-profile-changed"));
 
   return pushNuvioProfiles(payloads);
 }
@@ -593,51 +593,51 @@ export async function updateNuvioProfile(
       resolvedAvatarUrl = null;
       resolvedAvatarId = null;
       try {
-        localStorage.removeItem(`harbor.nuvio.local-avatar.${profileIndex}`);
+        localStorage.removeItem(`havoc.nuvio.local-avatar.${profileIndex}`);
       } catch {}
       const optimisticProfiles = existing.map((p) =>
         p.profile_index === profileIndex ? { ...p, avatar_url: null, avatar_id: null } : p,
       );
       saveNuvioState({ ...state, profiles: optimisticProfiles });
       window.dispatchEvent(
-        new CustomEvent("harbor:nuvio-profiles-updated", { detail: optimisticProfiles }),
+        new CustomEvent("havoc:nuvio-profiles-updated", { detail: optimisticProfiles }),
       );
-      window.dispatchEvent(new CustomEvent("harbor:nuvio-profile-changed"));
+      window.dispatchEvent(new CustomEvent("havoc:nuvio-profile-changed"));
     } else if (typeof rawAvatarUrl === "string") {
       const trimmed = rawAvatarUrl.trim();
       if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
         resolvedAvatarUrl = trimmed;
         resolvedAvatarId = null;
         try {
-          localStorage.setItem(`harbor.nuvio.local-avatar.${profileIndex}`, trimmed);
+          localStorage.setItem(`havoc.nuvio.local-avatar.${profileIndex}`, trimmed);
         } catch {}
         const optimisticProfiles = existing.map((p) =>
           p.profile_index === profileIndex ? { ...p, avatar_url: trimmed, avatar_id: null } : p,
         );
         saveNuvioState({ ...state, profiles: optimisticProfiles });
         window.dispatchEvent(
-          new CustomEvent("harbor:nuvio-profiles-updated", { detail: optimisticProfiles }),
+          new CustomEvent("havoc:nuvio-profiles-updated", { detail: optimisticProfiles }),
         );
-        window.dispatchEvent(new CustomEvent("harbor:nuvio-profile-changed"));
+        window.dispatchEvent(new CustomEvent("havoc:nuvio-profile-changed"));
       } else if (trimmed.startsWith("/kids/avatars/")) {
         resolvedAvatarUrl = trimmed;
         resolvedAvatarId = null;
         try {
-          localStorage.setItem(`harbor.nuvio.local-avatar.${profileIndex}`, trimmed);
+          localStorage.setItem(`havoc.nuvio.local-avatar.${profileIndex}`, trimmed);
         } catch {}
         const optimisticProfiles = existing.map((p) =>
           p.profile_index === profileIndex ? { ...p, avatar_url: trimmed, avatar_id: null } : p,
         );
         saveNuvioState({ ...state, profiles: optimisticProfiles });
         window.dispatchEvent(
-          new CustomEvent("harbor:nuvio-profiles-updated", { detail: optimisticProfiles }),
+          new CustomEvent("havoc:nuvio-profiles-updated", { detail: optimisticProfiles }),
         );
-        window.dispatchEvent(new CustomEvent("harbor:nuvio-profile-changed"));
+        window.dispatchEvent(new CustomEvent("havoc:nuvio-profile-changed"));
         // Attempt upload in background to get permanent HTTPS URL for cloud
         void uploadNuvioCustomAvatar(trimmed, profileIndex).then((uploadedUrl) => {
           if (uploadedUrl) {
             try {
-              localStorage.setItem(`harbor.nuvio.local-avatar.${profileIndex}`, uploadedUrl);
+              localStorage.setItem(`havoc.nuvio.local-avatar.${profileIndex}`, uploadedUrl);
             } catch {}
             const currentProfiles = loadNuvioState().profiles.map((p) =>
               p.profile_index === profileIndex
@@ -660,18 +660,18 @@ export async function updateNuvioProfile(
       } else if (trimmed.startsWith("data:") || trimmed.startsWith("/")) {
         // Optimistically apply local dataUrl or path to state so UI updates instantly (0ms)
         try {
-          localStorage.setItem(`harbor.nuvio.local-avatar.${profileIndex}`, trimmed);
+          localStorage.setItem(`havoc.nuvio.local-avatar.${profileIndex}`, trimmed);
         } catch {}
         const optimisticProfiles = existing.map((p) =>
           p.profile_index === profileIndex ? { ...p, avatar_url: trimmed, avatar_id: null } : p,
         );
         saveNuvioState({ ...state, profiles: optimisticProfiles });
         window.dispatchEvent(
-          new CustomEvent("harbor:nuvio-profiles-updated", { detail: optimisticProfiles }),
+          new CustomEvent("havoc:nuvio-profiles-updated", { detail: optimisticProfiles }),
         );
-        window.dispatchEvent(new CustomEvent("harbor:nuvio-profile-changed"));
+        window.dispatchEvent(new CustomEvent("havoc:nuvio-profile-changed"));
 
-        // If primary profile (slot 1), also push to Harbor ecosystem pfp
+        // If primary profile (slot 1), also push to Havoc Cine ecosystem pfp
         if (profileIndex === 1) {
           void pushAvatarToEcosystem(trimmed);
         }
@@ -682,7 +682,7 @@ export async function updateNuvioProfile(
           resolvedAvatarUrl = uploadedUrl;
           resolvedAvatarId = null;
           try {
-            localStorage.setItem(`harbor.nuvio.local-avatar.${profileIndex}`, uploadedUrl);
+            localStorage.setItem(`havoc.nuvio.local-avatar.${profileIndex}`, uploadedUrl);
           } catch {}
           const updatedWithRemoteUrl = loadNuvioState().profiles.map((p) =>
             p.profile_index === profileIndex
@@ -691,14 +691,14 @@ export async function updateNuvioProfile(
           );
           saveNuvioState({ ...loadNuvioState(), profiles: updatedWithRemoteUrl });
           window.dispatchEvent(
-            new CustomEvent("harbor:nuvio-profiles-updated", { detail: updatedWithRemoteUrl }),
+            new CustomEvent("havoc:nuvio-profiles-updated", { detail: updatedWithRemoteUrl }),
           );
-          window.dispatchEvent(new CustomEvent("harbor:nuvio-profile-changed"));
+          window.dispatchEvent(new CustomEvent("havoc:nuvio-profile-changed"));
           if (profileIndex === 1) {
             void pushAvatarToEcosystem(uploadedUrl);
           }
         } else {
-          // Keep local dataUrl in Harbor so Harbor never loses the pfp!
+          // Keep local dataUrl in Havoc Cine so Havoc Cine never loses the pfp!
           resolvedAvatarUrl = trimmed;
         }
       }
@@ -782,13 +782,13 @@ export async function updateNuvioProfile(
   });
   saveNuvioState({ ...state, profiles: optimisticProfiles });
   window.dispatchEvent(
-    new CustomEvent("harbor:nuvio-profiles-updated", { detail: optimisticProfiles }),
+    new CustomEvent("havoc:nuvio-profiles-updated", { detail: optimisticProfiles }),
   );
-  window.dispatchEvent(new CustomEvent("harbor:nuvio-profile-changed"));
+  window.dispatchEvent(new CustomEvent("havoc:nuvio-profile-changed"));
 
   const ok = await pushNuvioProfiles(payloads);
   if (ok) {
-    window.dispatchEvent(new CustomEvent("harbor:nuvio-profiles-updated"));
+    window.dispatchEvent(new CustomEvent("havoc:nuvio-profiles-updated"));
   }
   return ok;
 }
@@ -814,7 +814,7 @@ export async function transferPrimaryNuvioProfile(
   }
   // A child profile cannot become the primary profile
   try {
-    const rawKid = localStorage.getItem(`harbor.nuvio.kid.${targetSlotIndex}`);
+    const rawKid = localStorage.getItem(`havoc.nuvio.kid.${targetSlotIndex}`);
     if (rawKid && JSON.parse(rawKid)) return false;
   } catch {}
 
@@ -947,26 +947,26 @@ export async function transferPrimaryNuvioProfile(
 
   // 3. BACKUP SNAPSHOT FOR ROLLBACK IN CASE CLOUD DATA MIGRATION FAILS
   const slotKeyPrefixes = [
-    "harbor.localcw.v1.nuvio-",
-    "harbor.localcw.private.v1.nuvio-",
-    "harbor.resume.private.v1.nuvio-",
-    "harbor.manualwatched.v1.nuvio.",
-    "harbor.manualwatched.v1.nuvio.v2.",
-    "harbor.manualunwatched.v1.nuvio.",
-    "harbor.manualunwatched.v1.nuvio.v2.",
-    "harbor.watchlist.v1.nuvio.",
-    "harbor.cw.dismissed.private.v1.nuvio-",
-    "harbor.installed-addons.nuvio-",
-    "harbor.nuvio.playback_items.slot.",
-    "harbor.nuvio.watch_progress.slot.",
-    "harbor.nuvio.watched_items.slot.",
-    "harbor.nuvio.addons.v1.slot.",
-    "harbor.nuvio.dismissedNextUp.v1.",
-    "harbor.nuvio.local_progress.",
-    "harbor.moviewatched.nuvio.",
-    "harbor.watchedFlag.nuvio.",
-    "harbor.nuvio.local-avatar.",
-    "harbor.nuvio.locked-tabs.",
+    "havoc.localcw.v1.nuvio-",
+    "havoc.localcw.private.v1.nuvio-",
+    "havoc.resume.private.v1.nuvio-",
+    "havoc.manualwatched.v1.nuvio.",
+    "havoc.manualwatched.v1.nuvio.v2.",
+    "havoc.manualunwatched.v1.nuvio.",
+    "havoc.manualunwatched.v1.nuvio.v2.",
+    "havoc.watchlist.v1.nuvio.",
+    "havoc.cw.dismissed.private.v1.nuvio-",
+    "havoc.installed-addons.nuvio-",
+    "havoc.nuvio.playback_items.slot.",
+    "havoc.nuvio.watch_progress.slot.",
+    "havoc.nuvio.watched_items.slot.",
+    "havoc.nuvio.addons.v1.slot.",
+    "havoc.nuvio.dismissedNextUp.v1.",
+    "havoc.nuvio.local_progress.",
+    "havoc.moviewatched.nuvio.",
+    "havoc.watchedFlag.nuvio.",
+    "havoc.nuvio.local-avatar.",
+    "havoc.nuvio.locked-tabs.",
   ];
 
   const keyPairs: Array<[string, string]> = [];
@@ -1088,8 +1088,8 @@ export async function transferPrimaryNuvioProfile(
     if (un1) nuvioSessionUnlockedIndices.add(targetSlotIndex);
     else nuvioSessionUnlockedIndices.delete(targetSlotIndex);
 
-    localStorage.removeItem("harbor.nuvio.kid.1");
-    localStorage.removeItem(`harbor.nuvio.kid.${targetSlotIndex}`);
+    localStorage.removeItem("havoc.nuvio.kid.1");
+    localStorage.removeItem(`havoc.nuvio.kid.${targetSlotIndex}`);
 
     for (const [k1, kTarget] of keyPairs) {
       const v1 = storageBackup.get(k1);
@@ -1153,13 +1153,13 @@ export async function transferPrimaryNuvioProfile(
     // 8. DISPATCH SYNC EVENTS
     if (typeof window !== "undefined") {
       window.dispatchEvent(
-        new CustomEvent("harbor:nuvio-profiles-updated", { detail: updatedProfiles }),
+        new CustomEvent("havoc:nuvio-profiles-updated", { detail: updatedProfiles }),
       );
-      window.dispatchEvent(new CustomEvent("harbor:nuvio-profile-changed"));
-      window.dispatchEvent(new CustomEvent("harbor:active-profile-changed"));
-      window.dispatchEvent(new CustomEvent("harbor:secondary-privileges-changed"));
-      window.dispatchEvent(new CustomEvent("harbor:nuvio-playback-updated"));
-      window.dispatchEvent(new CustomEvent("harbor:local-cw-changed"));
+      window.dispatchEvent(new CustomEvent("havoc:nuvio-profile-changed"));
+      window.dispatchEvent(new CustomEvent("havoc:active-profile-changed"));
+      window.dispatchEvent(new CustomEvent("havoc:secondary-privileges-changed"));
+      window.dispatchEvent(new CustomEvent("havoc:nuvio-playback-updated"));
+      window.dispatchEvent(new CustomEvent("havoc:local-cw-changed"));
     }
 
     return true;
@@ -1220,8 +1220,8 @@ export async function transferPrimaryNuvioProfile(
     await pushNuvioProfiles(rollbackPayloads).catch(() => {});
 
     if (typeof window !== "undefined") {
-      window.dispatchEvent(new CustomEvent("harbor:nuvio-playback-updated"));
-      window.dispatchEvent(new CustomEvent("harbor:local-cw-changed"));
+      window.dispatchEvent(new CustomEvent("havoc:nuvio-playback-updated"));
+      window.dispatchEvent(new CustomEvent("havoc:local-cw-changed"));
     }
 
     return false;
@@ -1230,7 +1230,7 @@ export async function transferPrimaryNuvioProfile(
 
 export function getPinCacheKey(profileIndex: number, accountId?: string | null): string {
   const accountIdVal = accountId || getNuvioAccountId() || "anon";
-  return `harbor.nuvio.pin_cache.${accountIdVal}.${profileIndex}`;
+  return `havoc.nuvio.pin_cache.${accountIdVal}.${profileIndex}`;
 }
 
 export function getCachedNuvioPinHash(profileIndex: number): string | null {
@@ -1246,7 +1246,7 @@ export function clearAllNuvioPinCaches(): void {
     const keysToRemove: string[] = [];
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i);
-      if (key && key.startsWith("harbor.nuvio.pin_cache.")) {
+      if (key && key.startsWith("havoc.nuvio.pin_cache.")) {
         keysToRemove.push(key);
       }
     }
@@ -1420,20 +1420,20 @@ export async function deleteNuvioProfile(profileIndex: number): Promise<boolean>
   forgetNuvioPin(profileIndex);
 
   try {
-    localStorage.removeItem(`harbor.nuvio.kid.${profileIndex}`);
-    localStorage.removeItem(`harbor.nuvio.locked-tabs.${profileIndex}`);
-    sessionStorage.removeItem(`harbor.nuvio.unlocked.${profileIndex}`);
+    localStorage.removeItem(`havoc.nuvio.kid.${profileIndex}`);
+    localStorage.removeItem(`havoc.nuvio.locked-tabs.${profileIndex}`);
+    sessionStorage.removeItem(`havoc.nuvio.unlocked.${profileIndex}`);
   } catch {}
 
-  window.dispatchEvent(new CustomEvent("harbor:nuvio-profiles-updated", { detail: remaining }));
-  window.dispatchEvent(new CustomEvent("harbor:nuvio-profile-changed"));
+  window.dispatchEvent(new CustomEvent("havoc:nuvio-profiles-updated", { detail: remaining }));
+  window.dispatchEvent(new CustomEvent("havoc:nuvio-profile-changed"));
 
   if (!isNuvioSignedIn()) {
     return true;
   }
 
   // 2. BACKGROUND CLOUD SYNC: Propagate deletion to Supabase and other devices asynchronously
-  const clientId = "harbor-desktop-sync-client-01";
+  const clientId = "havoc-desktop-sync-client-01";
   (async () => {
     try {
       let res = await nuvioFetch("/rest/v1/rpc/sync_delete_profile_data", {
@@ -1653,8 +1653,8 @@ export async function clearNuvioPin(
 
     await pullNuvioProfiles();
     if (typeof window !== "undefined") {
-      window.dispatchEvent(new CustomEvent("harbor:nuvio-profile-changed"));
-      window.dispatchEvent(new CustomEvent("harbor:nuvio-profiles-updated"));
+      window.dispatchEvent(new CustomEvent("havoc:nuvio-profile-changed"));
+      window.dispatchEvent(new CustomEvent("havoc:nuvio-profiles-updated"));
     }
     return { unlocked: true };
   } catch (err) {
@@ -1745,10 +1745,10 @@ export function setActiveNuvioProfile(
 
   saveNuvioState({ ...state, activeProfileIndex: bounded });
   window.dispatchEvent(
-    new CustomEvent("harbor:nuvio-profile-changed", { detail: { profileIndex: bounded } }),
+    new CustomEvent("havoc:nuvio-profile-changed", { detail: { profileIndex: bounded } }),
   );
   void fetchNuvioAddons(bounded).then(() => {
-    window.dispatchEvent(new CustomEvent("harbor:nuvio-addons-changed"));
+    window.dispatchEvent(new CustomEvent("havoc:nuvio-addons-changed"));
   });
   return true;
 }

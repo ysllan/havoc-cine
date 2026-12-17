@@ -16,9 +16,9 @@ test("changelog downloads use the in-app installer controls", () => {
 });
 
 test("rollback release actions open the official repository", () => {
-  assert.equal(GITHUB_REPOSITORY_URL, "https://github.com/HarborCommunity/Harbor");
-  assert.equal(GITHUB_RELEASES_API_URL, "https://api.github.com/repos/HarborCommunity/Harbor/releases");
-  assert.equal(RELEASES_URL, "https://github.com/HarborCommunity/Harbor/releases");
+  assert.equal(GITHUB_REPOSITORY_URL, "https://github.com/Havoc/HavocCine");
+  assert.equal(GITHUB_RELEASES_API_URL, "https://api.github.com/repos/Havoc/HavocCine/releases");
+  assert.equal(RELEASES_URL, "https://github.com/Havoc/HavocCine/releases");
 
   for (const path of [
     "rollback-row.tsx",
@@ -28,6 +28,6 @@ test("rollback release actions open the official repository", () => {
     const source = readFileSync(new URL(`../src/views/settings/${path}`, import.meta.url), "utf8");
     assert.match(source, /import \{ RELEASES_URL \} from "@\/lib\/updater\/release-links"/);
     assert.match(source, /openUrl\(RELEASES_URL\)/);
-    assert.doesNotMatch(source, /github\.com\/harborstremio\/harbor\/releases/i);
+    assert.doesNotMatch(source, /github\.com\/havocstremio\/havoc\/releases/i);
   }
 });

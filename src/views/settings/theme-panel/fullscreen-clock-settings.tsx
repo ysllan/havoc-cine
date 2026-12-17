@@ -49,7 +49,7 @@ export function FullscreenClockSettings() {
       {settings.fullscreenClockEnabled && (
         <SettingGroup>
           <div className="flex flex-col gap-3">
-            <span className="harbor-settings-label">{t("Live preview")}</span>
+            <span className="havoc-settings-label">{t("Live preview")}</span>
             <div className="relative flex min-h-32 items-center justify-center overflow-hidden rounded-[10px] bg-canvas">
               <div className="relative">
                 <FullscreenClock variant="preview" />

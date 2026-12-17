@@ -42,12 +42,12 @@ export default {
 
   "games.sources.site.title": "Website öffnen",
   "games.sources.site.note":
-    "Füge eine Download-Seite von einer beliebigen Website ein. HAVOC CINE öffnet sie in einem eigenen Fenster, du wählst dort die Datei, und sie landet in Harbor.",
+    "Füge eine Download-Seite von einer beliebigen Website ein. HAVOC CINE öffnet sie in einem eigenen Fenster, du wählst dort die Datei, und sie landet in Havoc Cine.",
   "games.sources.site.url": "Seitenlink",
   "games.sources.site.open": "Website öffnen",
   "games.sources.site.invalid": "Das muss ein öffentlicher https-Link sein.",
   "games.sources.browser.intro":
-    "Kein Debrid-Konto nötig. Wähle eine Datei auf {host} und anschließend den Speicherort in Harbor.",
+    "Kein Debrid-Konto nötig. Wähle eine Datei auf {host} und anschließend den Speicherort in Havoc Cine.",
   "games.sources.browser.fallback":
     "Startet der Download nicht von selbst, nutze den Ersatzlink von {host} auf der Seite. HAVOC CINE nimmt die Datei trotzdem an.",
 
@@ -143,7 +143,7 @@ export default {
 
   "games.sources.art.torrent": "Torrent-Download",
 
-  "games.sources.art.engine": "Harbor-Torrent-Engine",
+  "games.sources.art.engine": "Havoc Cine-Torrent-Engine",
 
   "games.sources.art.reviewTorrent": "In HAVOC CINE herunterladen",
 
@@ -199,7 +199,7 @@ export default {
 
   "games.sources.discovery.change": "Link ändern",
 
-  "games.sources.discovery.harbor": "Harbor-Katalog",
+  "games.sources.discovery.havoc": "Havoc Cine-Katalog",
 
   "games.sources.discovery.community": "Hydra-kompatibler Katalog",
 

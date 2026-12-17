@@ -293,7 +293,7 @@ function checkOne(
     if (!ok) return "anime-title-mismatch";
   }
 
-  // A native library row's fileIdx is Harbor's own guess, so its filename is still checked.
+  // A native library row's fileIdx is Havoc Cine's own guess, so its filename is still checked.
   const hasFileIdx = s.fileIdx != null && !s.addonId?.endsWith("-library");
   if (
     strict &&

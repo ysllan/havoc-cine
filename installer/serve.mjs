@@ -76,5 +76,5 @@ createServer(async (req, res) => {
     res.end("404 " + url);
   }
 }).listen(PORT, () => {
-  console.log("Harbor Shipyard prototype: http://127.0.0.1:" + PORT + "/");
+  console.log("Havoc Cine Installer prototype: http://127.0.0.1:" + PORT + "/");
 });

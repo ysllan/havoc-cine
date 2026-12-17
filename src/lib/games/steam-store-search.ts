@@ -227,7 +227,7 @@ export function decodeSteamStoreSearch(key: string, value: unknown): SteamStoreP
 
 export type SteamStorePreferences = { country: string; showLibrary: boolean };
 export const steamStorePreferencesKey = (profile: string) =>
-  `harbor.games.steam-store.v1:${encodeURIComponent(profile)}`;
+  `havoc.games.steam-store.v1:${encodeURIComponent(profile)}`;
 export function readSteamStorePreferences(profile: string): SteamStorePreferences {
   const raw = localStorage.getItem(steamStorePreferencesKey(profile));
   if (raw === null) return { country: "auto", showLibrary: true };
@@ -242,6 +242,6 @@ export function writeSteamStorePreferences(profile: string, patch: Partial<Steam
   if (!validStoreCountry(next.country) || typeof next.showLibrary !== "boolean")
     throw Error("steam_store_preferences");
   localStorage.setItem(steamStorePreferencesKey(profile), JSON.stringify(next));
-  window.dispatchEvent(new CustomEvent("harbor:steam-store-preferences", { detail: profile }));
+  window.dispatchEvent(new CustomEvent("havoc:steam-store-preferences", { detail: profile }));
   return next;
 }

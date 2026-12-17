@@ -3,11 +3,11 @@ import test from "node:test";
 
 const values = new Map<string, string>([
   [
-    "harbor.tmdb.imdb.v1",
+    "havoc.tmdb.imdb.v1",
     JSON.stringify({ "tmdb:movie:600001": "tt9900001", "tmdb:tv:600002": "tt9900002" }),
   ],
   [
-    "harbor.imdb.tmdb.v1",
+    "havoc.imdb.tmdb.v1",
     JSON.stringify({ tt9900001: "tmdb:movie:600001", tt9900002: "tmdb:tv:600002" }),
   ],
 ]);

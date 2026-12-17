@@ -1,6 +1,6 @@
 import { User } from "lucide-react";
 import { pushBigPicture } from "@/lib/big-picture";
-import type { HarborRankExplanation } from "@/lib/harbor-rank";
+import type { HavocRankExplanation } from "@/lib/havoc-rank";
 import { SFX } from "@/lib/sfx";
 import { bpBoxCss, bpBoxPx, bpCardArt, type BpArtBox } from "./bp-art";
 import { BpArt } from "./bp-art-img";
@@ -11,7 +11,7 @@ const TMDB_IMG = "https://image.tmdb.org/t/p/w342";
 const BOX: BpArtBox = { min: 124, vw: 10, max: 196 };
 const CELL = bpBoxCss(BOX);
 
-function BpPersonCell({ person }: { person: HarborRankExplanation }) {
+function BpPersonCell({ person }: { person: HavocRankExplanation }) {
   const t = useBpT();
   return (
     <button
@@ -66,7 +66,7 @@ function BpPersonCell({ person }: { person: HarborRankExplanation }) {
   );
 }
 
-export function BpPeopleBand({ people }: { people: HarborRankExplanation[] }) {
+export function BpPeopleBand({ people }: { people: HavocRankExplanation[] }) {
   const t = useBpT();
   if (people.length === 0) return null;
 

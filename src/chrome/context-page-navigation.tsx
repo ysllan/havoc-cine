@@ -206,7 +206,7 @@ export function usePageContextTarget({ includePlayer = false } = {}): ContextMen
     const isPrimary = activeProfile ? activeProfile.isPrimary !== false : true;
     const canOpen = isNuvioActive
       ? typeof localStorage !== "undefined" &&
-        Boolean(localStorage.getItem("harbor.nuvio.state.v1")?.includes('"access_token"'))
+        Boolean(localStorage.getItem("havoc.nuvio.state.v1")?.includes('"access_token"'))
       : !!author;
     if (
       isPrimary &&
@@ -223,7 +223,7 @@ export function usePageContextTarget({ includePlayer = false } = {}): ContextMen
         reason: !canOpen
           ? isNuvioActive
             ? t("Sign in to Nuvio to open your profile.")
-            : t("Sign in to Harbor to open your profile.")
+            : t("Sign in to Havoc Cine to open your profile.")
           : undefined,
         group: "pages",
         restoreFocus: false,
@@ -233,7 +233,7 @@ export function usePageContextTarget({ includePlayer = false } = {}): ContextMen
             throw new Error(
               isNuvioActive
                 ? t("Sign in to Nuvio to open your profile.")
-                : t("Sign in to Harbor to open your profile."),
+                : t("Sign in to Havoc Cine to open your profile."),
             );
         },
       });

@@ -1,11 +1,11 @@
 const plurals: Record<string, string> = {
-  "Add {n} titles from your Harbor watchlist to Trakt? Trakt skips any it already has.#few":
+  "Add {n} titles from your Havoc Cine watchlist to Trakt? Trakt skips any it already has.#few":
     "إضافة {n} عنوان من قائمة مشاهدة HAVOC CINE إلى Trakt؟ يتخطّى Trakt أي عنوان موجود لديه بالفعل.",
-  "Add {n} titles from your Harbor watchlist to Trakt? Trakt skips any it already has.#one":
+  "Add {n} titles from your Havoc Cine watchlist to Trakt? Trakt skips any it already has.#one":
     "إضافة {n} عنوان من قائمة مشاهدة HAVOC CINE إلى Trakt؟ يتخطّى Trakt أي عنوان موجود لديه بالفعل.",
-  "Add {n} titles from your Trakt watchlist to Harbor?#few":
+  "Add {n} titles from your Trakt watchlist to Havoc Cine?#few":
     "إضافة {n} عنوان من قائمة مشاهدة Trakt إلى HAVOC CINE؟",
-  "Add {n} titles from your Trakt watchlist to Harbor?#one":
+  "Add {n} titles from your Trakt watchlist to Havoc Cine?#one":
     "إضافة {n} عنوان من قائمة مشاهدة Trakt إلى HAVOC CINE؟",
   "After {n} episodes#few": "بعد {n} حلقات",
   "After {n} episodes#one": "بعد {n} حلقات",
@@ -47,10 +47,10 @@ const plurals: Record<string, string> = {
   "Rising · +{n} star in 24h#one": "صاعدة · +{n} نجمة خلال 24 ساعة",
   "Rising · +{n} stars in 24h#few": "صاعدة · +{n} نجوم خلال 24 ساعة",
   "Rising · +{n} stars in 24h#one": "صاعدة · +{n} نجوم خلال 24 ساعة",
-  "Saved harbor-anime-diagnostics.txt ({n} entries). Send us that file.#few":
-    "تم حفظ harbor-anime-diagnostics.txt وفيه {n} إدخال. أرسل إلينا هذا الملف.",
-  "Saved harbor-anime-diagnostics.txt ({n} entries). Send us that file.#one":
-    "تم حفظ harbor-anime-diagnostics.txt وفيه {n} إدخال. أرسل إلينا هذا الملف.",
+  "Saved havoc-anime-diagnostics.txt ({n} entries). Send us that file.#few":
+    "تم حفظ havoc-anime-diagnostics.txt وفيه {n} إدخال. أرسل إلينا هذا الملف.",
+  "Saved havoc-anime-diagnostics.txt ({n} entries). Send us that file.#one":
+    "تم حفظ havoc-anime-diagnostics.txt وفيه {n} إدخال. أرسل إلينا هذا الملف.",
   "Saved {n} entries to {path}. Send us that file.#few":
     "تم حفظ {n} إدخال في {path}. أرسل إلينا هذا الملف.",
   "Saved {n} entries to {path}. Send us that file.#one":
@@ -201,9 +201,9 @@ const plurals: Record<string, string> = {
   "{n} titles together#one": "{n} أعمال مشتركة",
   "{n} titles#few": "{n} عنوان",
   "{n} titles#one": "{n} عنوان",
-  "{n} tracker request blocked this session. Harbor itself sends zero telemetry.#few":
+  "{n} tracker request blocked this session. Havoc Cine itself sends zero telemetry.#few":
     "حُظر {n} طلب تعقّب في هذه الجلسة. ولا يرسل HAVOC CINE نفسه أي قياسات.",
-  "{n} tracker request blocked this session. Harbor itself sends zero telemetry.#one":
+  "{n} tracker request blocked this session. Havoc Cine itself sends zero telemetry.#one":
     "حُظر {n} طلب تعقّب في هذه الجلسة. ولا يرسل HAVOC CINE نفسه أي قياسات.",
   "{n} votes#few": "{n} صوت",
   "{n} votes#one": "{n} صوت",

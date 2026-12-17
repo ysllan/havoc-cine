@@ -47,7 +47,7 @@ const addons: Record<string, string> = {
   "Re-configure this addon and apply the updated link": "أعد تهيئة هذه الإضافة وطبّق الرابط المحدّث",
 
   "Sign in to sync your addons across devices": "سجّل الدخول لمزامنة إضافاتك عبر الأجهزة",
-  "Anything you install in Harbor pushes back to your Stremio account so it shows up on mobile too. Sign in via the avatar in the bottom-left of the sidebar.":
+  "Anything you install in Havoc Cine pushes back to your Stremio account so it shows up on mobile too. Sign in via the avatar in the bottom-left of the sidebar.":
     "أي شيء تثبّته في HAVOC CINE يُدفع إلى حساب Stremio الخاص بك ليظهر على الجوال أيضًا. سجّل الدخول عبر الصورة الرمزية أسفل الشريط الجانبي.",
   Starters: "البدايات",
   "Common picks for a fresh setup.": "اختيارات شائعة لإعداد جديد.",
@@ -84,7 +84,7 @@ const addons: Record<string, string> = {
   "Configure on the addon's setup page": "التهيئة في صفحة إعداد الإضافة",
   "Click to open {name}'s setup page. Pick your options, then copy the install link it gives you and paste it below to update the addon.":
     "انقر لفتح صفحة إعداد {name}. اختر خياراتك، ثم انسخ رابط التثبيت الذي تمنحك إياه والصقه أدناه لتحديث الإضافة.",
-  "Click to open {name}'s setup page in Harbor's built-in browser. Pick your options. When you click Install on their page, Harbor catches the link automatically and updates the addon.":
+  "Click to open {name}'s setup page in Havoc Cine's built-in browser. Pick your options. When you click Install on their page, Havoc Cine catches the link automatically and updates the addon.":
     "انقر لفتح صفحة إعداد {name} في متصفّح HAVOC CINE المدمج. اختر خياراتك. عند النقر على تثبيت في صفحتها، يلتقط HAVOC CINE الرابط تلقائيًا ويحدّث الإضافة.",
   "Open setup page": "فتح صفحة الإعداد",
   'Heads-up: a few addons (like AIOStatus) don\'t pre-fill from the URL. If the form loads blank, paste the existing manifest URL into their "Import from URL" field to restore your settings.':
@@ -144,7 +144,7 @@ const addons: Record<string, string> = {
     "قد تحمل الروابط مفاتيح debrid أو رموزًا؛ أظهرها عندما تحتاج إلى النسخ",
   "Hidden by default. Manifest paths often carry API keys (debrid tokens, OMDB keys, etc.) you don't want over a shoulder.":
     "مخفي افتراضيًا. غالبًا ما تحمل مسارات الـ manifest مفاتيح API (رموز debrid، مفاتيح OMDB، إلخ) لا تريد أن تُرى من فوق كتفك.",
-  "Stremio addon, packaged into Harbor's catalog.": "إضافة Stremio، مُدمجة في كتالوج Harbor.",
+  "Stremio addon, packaged into Havoc Cine's catalog.": "إضافة Stremio، مُدمجة في كتالوج Havoc Cine.",
   "Version and capabilities come straight from the addon's manifest. Ratings and categories come from the":
     "يأتي الإصدار والإمكانات مباشرة من manifest الإضافة. وتأتي التقييمات والفئات من",
   "community API. Star, browse, and contribute on their site.":
@@ -164,8 +164,8 @@ const addons: Record<string, string> = {
 
   "You've reached the end · {n} addons": "لقد وصلت إلى النهاية · {n} إضافة",
   "No velocity data yet": "لا توجد بيانات سرعة بعد",
-  "Trending tracks star growth across your Harbor visits. Open the addons page again tomorrow and the top risers will appear here.":
-    "يتتبّع الرائج نمو النجوم عبر زياراتك لـ Harbor. افتح صفحة الإضافات مرة أخرى غدًا وستظهر هنا أكثر الإضافات صعودًا.",
+  "Trending tracks star growth across your Havoc Cine visits. Open the addons page again tomorrow and the top risers will appear here.":
+    "يتتبّع الرائج نمو النجوم عبر زياراتك لـ Havoc Cine. افتح صفحة الإضافات مرة أخرى غدًا وستظهر هنا أكثر الإضافات صعودًا.",
   New: "جديد",
 
   "Organize addons": "تنظيم الإضافات",
@@ -189,7 +189,7 @@ const addons: Record<string, string> = {
     "يتزامن هذا الترتيب مع كل تطبيق Stremio مسجّل الدخول بهذا الحساب.",
   "No addons are synced to this account yet.": "لا توجد إضافات متزامنة مع هذا الحساب بعد.",
   "On this device only": "على هذا الجهاز فقط",
-  "These live in Harbor on this computer and never touch your account.":
+  "These live in Havoc Cine on this computer and never touch your account.":
     "توجد هذه في HAVOC CINE على هذا الحاسوب ولا تمسّ حسابك أبدًا.",
   "On this device": "على هذا الجهاز",
   "Sign in to Stremio to organize the addons synced to your account.":
@@ -203,7 +203,7 @@ const addons: Record<string, string> = {
     "لا يتغيّر شيء حتى تضغط حفظ. مغادرة هذه الصفحة تتجاهل التعديلات.",
   "The Backups button at the top keeps your last five orders. One click restores any of them.":
     "يحتفظ زرّ النسخ الاحتياطية في الأعلى بآخر خمسة ترتيبات. نقرة واحدة تستعيد أيًّا منها.",
-  "Harbor double-checks with Stremio after saving, so a half-written order can't slip through.":
+  "Havoc Cine double-checks with Stremio after saving, so a half-written order can't slip through.":
     "يتحقّق HAVOC CINE مرتين مع Stremio بعد الحفظ، حتى لا يتسلّل ترتيب مكتوب جزئيًا.",
 
   "{n} addon": "{n} إضافة",
@@ -222,11 +222,11 @@ const addons: Record<string, string> = {
     "تغيّرت مجموعة إضافاتك على جهاز آخر. لم يُكتب أي شيء.",
   "Stremio didn't confirm the save. Your collection may be unchanged. Retry will re-check before writing again.":
     "لم يؤكّد Stremio الحفظ. قد تكون مجموعتك دون تغيير. ستُعيد المحاولة التحقّق قبل الكتابة مرة أخرى.",
-  "Saved, but Harbor couldn't confirm the new order. Retry to re-check.":
+  "Saved, but Havoc Cine couldn't confirm the new order. Retry to re-check.":
     "تم الحفظ، لكن تعذّر على HAVOC CINE تأكيد الترتيب الجديد. أعد المحاولة للتحقّق.",
   "Stremio reports a different order than was saved.": "يُبلّغ Stremio عن ترتيب مختلف عمّا حُفظ.",
 
-  "A safety copy of your addon order. One is saved automatically before Harbor writes any change, and you can save one yourself any time. The five most recent are kept.":
+  "A safety copy of your addon order. One is saved automatically before Havoc Cine writes any change, and you can save one yourself any time. The five most recent are kept.":
     "نسخة أمان من ترتيب إضافاتك. تُحفظ واحدة تلقائيًا قبل أن يكتب HAVOC CINE أي تغيير، ويمكنك حفظ واحدة بنفسك في أي وقت. يُحتفظ بأحدث خمس نسخ.",
   "Back up current order": "نسخ الترتيب الحالي احتياطيًا",
   "No backups yet. Press the button above to save your first one.":
@@ -256,7 +256,7 @@ const addons: Record<string, string> = {
     "التثبيت من رابط: الصق أي manifest أو رابط //:stremio",
   "Click below to open {name}'s setup page. Pick your options, then copy the install link it gives you and paste it below to update the addon.":
     "انقر أدناه لفتح صفحة إعداد {name}. اختر خياراتك، ثم انسخ رابط التثبيت الذي تمنحك إياه والصقه أدناه لتحديث الإضافة.",
-  "Click below to open {name}'s setup page in Harbor's built-in browser. Pick your options. When you click Install on their page, Harbor catches the link automatically and updates the addon.":
+  "Click below to open {name}'s setup page in Havoc Cine's built-in browser. Pick your options. When you click Install on their page, Havoc Cine catches the link automatically and updates the addon.":
     "انقر أدناه لفتح صفحة إعداد {name} في متصفّح HAVOC CINE المدمج. اختر خياراتك. عند النقر على تثبيت في صفحتها، يلتقط HAVOC CINE الرابط تلقائيًا ويحدّث الإضافة.",
 
   "Essential addons": "إضافات أساسية",

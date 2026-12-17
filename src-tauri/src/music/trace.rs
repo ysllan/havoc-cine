@@ -1,5 +1,5 @@
 //! Opt-in playback trace for stalls the interface can only show as "loading".
-//! Enable with `HARBOR_MUSIC_TRACE=1`; lines land in `music-trace.log` beside the app logs.
+//! Enable with `HAVOC_MUSIC_TRACE=1`; lines land in `music-trace.log` beside the app logs.
 
 use std::collections::VecDeque;
 use std::io::Write;
@@ -147,7 +147,7 @@ pub async fn music_playback_diagnostics(
     });
     let report = serde_json::json!({
         "schema": 1,
-        "harborVersion": env!("CARGO_PKG_VERSION"),
+        "havocVersion": env!("CARGO_PKG_VERSION"),
         "platform": std::env::consts::OS,
         "architecture": std::env::consts::ARCH,
         "connector": connector.as_deref().map(safe_text),
@@ -366,7 +366,7 @@ pub(super) fn process_output(engine: &'static str, line: &str) {
 }
 
 pub(crate) fn enabled() -> bool {
-    std::env::var("HARBOR_MUSIC_TRACE").as_deref() == Ok("1")
+    std::env::var("HAVOC_MUSIC_TRACE").as_deref() == Ok("1")
 }
 
 pub(crate) fn configure(app: &tauri::AppHandle) {

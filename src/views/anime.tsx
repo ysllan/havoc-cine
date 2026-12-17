@@ -847,7 +847,7 @@ export function AnimeView({ active = true }: { active?: boolean }) {
     if (active && !prevActiveRef.current) {
       const fire = () =>
         window.dispatchEvent(
-          new CustomEvent("harbor:reset-row-scrolls", { detail: { prefix: "anime:" } }),
+          new CustomEvent("havoc:reset-row-scrolls", { detail: { prefix: "anime:" } }),
         );
       fire();
       const r1 = requestAnimationFrame(fire);
@@ -895,8 +895,8 @@ export function AnimeView({ active = true }: { active?: boolean }) {
         if (tryScroll() || attempts > 20) window.clearInterval(id);
       }, 150);
     };
-    window.addEventListener("harbor:anime-focus-row", handler as EventListener);
-    return () => window.removeEventListener("harbor:anime-focus-row", handler as EventListener);
+    window.addEventListener("havoc:anime-focus-row", handler as EventListener);
+    return () => window.removeEventListener("havoc:anime-focus-row", handler as EventListener);
   }, []);
 
   return (
@@ -910,7 +910,7 @@ export function AnimeView({ active = true }: { active?: boolean }) {
               onDismiss={announcementDismiss}
             />
           ) : heroMetas.length > 0 ? (
-            <div data-scroll-anchor="hero" className="relative harbor-anime-hero hero-reveal">
+            <div data-scroll-anchor="hero" className="relative havoc-anime-hero hero-reveal">
               <AnimeHero
                 slides={heroSlides}
                 topPicks={topPicks}
@@ -940,7 +940,7 @@ export function AnimeView({ active = true }: { active?: boolean }) {
               </button>
             </div>
           ) : (
-            <div className="harbor-anime-hero">
+            <div className="havoc-anime-hero">
               <AnimeHeroSkeleton />
             </div>
           )}

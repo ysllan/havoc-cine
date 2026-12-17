@@ -94,7 +94,7 @@ function harness(
     exports,
   );
   const AnilistMenuItems = exports.AnilistMenuItems as React.ComponentType<{
-    harborId: string;
+    havocId: string;
     onAction: () => void;
   }>;
   assert.ok(AnilistMenuItems, "AniList overflow items are exported");
@@ -110,7 +110,7 @@ function harness(
       await React.act(async () => {
         root.render(
           jsx.jsx(AnilistMenuItems, {
-            harborId: "kitsu:11459",
+            havocId: "kitsu:11459",
             onAction: () => calls.push("close"),
           }),
         );

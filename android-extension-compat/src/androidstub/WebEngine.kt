@@ -1,6 +1,6 @@
 package android.webkit
 
-import harbor.compat.host.HostLink
+import havoc.compat.host.HostLink
 import java.io.ByteArrayOutputStream
 import java.io.InputStream
 import java.net.HttpURLConnection

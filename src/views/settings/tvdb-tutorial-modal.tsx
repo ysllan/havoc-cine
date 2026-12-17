@@ -19,7 +19,7 @@ const STEPS: { title: string; body: string; img: string; callout?: boolean }[] =
   },
   {
     title: "Fill the form on the free tier",
-    body: "For Company / Project Revenue pick 'Less than $50k per year' (Free). Company or Project Name can be anything, like Harbor, and 'This is an application that is open sourced!' works for the description.",
+    body: "For Company / Project Revenue pick 'Less than $50k per year' (Free). Company or Project Name can be anything, like Havoc Cine, and 'This is an application that is open sourced!' works for the description.",
     img: tvdb2,
     callout: true,
   },
@@ -30,7 +30,7 @@ const STEPS: { title: string; body: string; img: string; callout?: boolean }[] =
   },
   {
     title: "Copy your key",
-    body: "The success page shows your secret API key in a box. Copy it (it is also saved in your TheTVDB dashboard), then paste it into the TVDB field in Harbor.",
+    body: "The success page shows your secret API key in a box. Copy it (it is also saved in your TheTVDB dashboard), then paste it into the TVDB field in Havoc Cine.",
     img: tvdb4,
   },
 ];
@@ -80,12 +80,12 @@ export function TvdbGuideModal({ open, onClose }: { open: boolean; onClose: () =
       <div
         role="dialog"
         aria-modal="true"
-        className={`${closing ? "animate-dialog-out" : "animate-dialog-in"} flex max-h-[86vh] w-[min(640px,100%)] flex-col overflow-hidden rounded-md bg-surface harbor-float`}
+        className={`${closing ? "animate-dialog-out" : "animate-dialog-in"} flex max-h-[86vh] w-[min(640px,100%)] flex-col overflow-hidden rounded-md bg-surface havoc-float`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 px-6 pb-5 pt-5">
           <div className="flex min-w-0 flex-col gap-1">
-            <span className="harbor-settings-label">TheTVDB</span>
+            <span className="havoc-settings-label">TheTVDB</span>
             <h2 className="text-[19px] font-semibold leading-[26px] tracking-tight text-ink">
               {t("Get your free TheTVDB key")}
             </h2>

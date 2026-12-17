@@ -1,4 +1,4 @@
-const DATABASE = "harbor-sports-teams";
+const DATABASE = "havoc-sports-teams";
 const STORE = "catalog";
 let connection: Promise<IDBDatabase | null> | undefined;
 

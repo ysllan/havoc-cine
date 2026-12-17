@@ -146,11 +146,11 @@ export function EditorView({
   const [, setPrivVersion] = useState(0);
   useEffect(() => {
     const onSync = () => setPrivVersion((v) => v + 1);
-    window.addEventListener("harbor:secondary-privileges-changed", onSync);
-    window.addEventListener("harbor:settings-changed", onSync);
+    window.addEventListener("havoc:secondary-privileges-changed", onSync);
+    window.addEventListener("havoc:settings-changed", onSync);
     return () => {
-      window.removeEventListener("harbor:secondary-privileges-changed", onSync);
-      window.removeEventListener("harbor:settings-changed", onSync);
+      window.removeEventListener("havoc:secondary-privileges-changed", onSync);
+      window.removeEventListener("havoc:settings-changed", onSync);
     };
   }, []);
 
@@ -337,8 +337,8 @@ export function EditorView({
     if (list.includes("settings") && editing.settingsLinked !== false) {
       updateProfile(editing.id, { settingsLinked: false });
     }
-    window.dispatchEvent(new Event("harbor:addons-changed"));
-    window.dispatchEvent(new Event("harbor:active-profile-changed"));
+    window.dispatchEvent(new Event("havoc:addons-changed"));
+    window.dispatchEvent(new Event("havoc:active-profile-changed"));
     emitListToast(t("Data copied from {name}", { name: primary.name }));
     resetImportChoice();
     setConfirmingImport(false);
@@ -449,7 +449,7 @@ export function EditorView({
         if (avatar === null) {
           finalAvatarUrl = null;
           try {
-            localStorage.removeItem(`harbor.nuvio.local-avatar.${targetSlot}`);
+            localStorage.removeItem(`havoc.nuvio.local-avatar.${targetSlot}`);
           } catch {}
         } else if (pendingAvatarFile) {
           try {
@@ -486,12 +486,12 @@ export function EditorView({
           }
           if (anyTabLocked(draftLockedTabs)) {
             localStorage.setItem(
-              `harbor.nuvio.locked-tabs.${targetSlot}`,
+              `havoc.nuvio.locked-tabs.${targetSlot}`,
               JSON.stringify(draftLockedTabs),
             );
           }
           if (kidToSave) {
-            localStorage.setItem(`harbor.nuvio.kid.${targetSlot}`, JSON.stringify(kidToSave));
+            localStorage.setItem(`havoc.nuvio.kid.${targetSlot}`, JSON.stringify(kidToSave));
           }
           selectProfile(`nuvio-${targetSlot}`, { unlocked: true });
         } else {
@@ -506,16 +506,16 @@ export function EditorView({
           }
           if (anyTabLocked(draftLockedTabs)) {
             localStorage.setItem(
-              `harbor.nuvio.locked-tabs.${nuvioSlot}`,
+              `havoc.nuvio.locked-tabs.${nuvioSlot}`,
               JSON.stringify(draftLockedTabs),
             );
           } else {
-            localStorage.removeItem(`harbor.nuvio.locked-tabs.${nuvioSlot}`);
+            localStorage.removeItem(`havoc.nuvio.locked-tabs.${nuvioSlot}`);
           }
           if (kidToSave && !isPrimary) {
-            localStorage.setItem(`harbor.nuvio.kid.${nuvioSlot}`, JSON.stringify(kidToSave));
+            localStorage.setItem(`havoc.nuvio.kid.${nuvioSlot}`, JSON.stringify(kidToSave));
           } else {
-            localStorage.removeItem(`harbor.nuvio.kid.${nuvioSlot}`);
+            localStorage.removeItem(`havoc.nuvio.kid.${nuvioSlot}`);
           }
         }
         if (avatarSource && (isOwnProfile || mode.kind === "create")) {
@@ -525,8 +525,8 @@ export function EditorView({
             useSimklAvatar: avatarSource === "simkl",
           });
         }
-        window.dispatchEvent(new CustomEvent("harbor:nuvio-profile-changed"));
-        window.dispatchEvent(new CustomEvent("harbor:nuvio-profiles-updated"));
+        window.dispatchEvent(new CustomEvent("havoc:nuvio-profile-changed"));
+        window.dispatchEvent(new CustomEvent("havoc:nuvio-profiles-updated"));
         onDone();
         return;
       }
@@ -689,10 +689,10 @@ export function EditorView({
         }}
         onComplete={async () => {
           if (isNuvio && nuvioSlot) {
-            localStorage.removeItem(`harbor.nuvio.kid.${nuvioSlot}`);
-            localStorage.removeItem(`harbor.nuvio.locked-tabs.${nuvioSlot}`);
+            localStorage.removeItem(`havoc.nuvio.kid.${nuvioSlot}`);
+            localStorage.removeItem(`havoc.nuvio.locked-tabs.${nuvioSlot}`);
             await deleteNuvioProfile(nuvioSlot);
-            window.dispatchEvent(new CustomEvent("harbor:nuvio-profile-changed"));
+            window.dispatchEvent(new CustomEvent("havoc:nuvio-profile-changed"));
             onDone();
           } else {
             deleteProfile(editing.id);

@@ -1,8 +1,8 @@
 import type { PlayerSnapshot } from "../bridge";
 import { t } from "@/lib/i18n";
 import { matchPlayerKey, storedHotkeyOverrides } from "@/lib/hotkeys";
-import { observeStoredHarborCursor } from "@/lib/harbor-cursor";
-import cursorCss from "@/harbor-cursor.css?inline";
+import { observeStoredHavocCursor } from "@/lib/havoc-cursor";
+import cursorCss from "@/havoc-cursor.css?inline";
 
 export function mountCustomPip(
   pipWin: Window,
@@ -17,7 +17,7 @@ export function mountCustomPip(
   const style = doc.createElement("style");
   style.textContent = cursorCss + PIP_CSS;
   doc.head.appendChild(style);
-  const stopCursor = observeStoredHarborCursor(pipWin);
+  const stopCursor = observeStoredHavocCursor(pipWin);
 
   const root = doc.createElement("div");
   root.className = "pip-root";
@@ -199,7 +199,7 @@ const PIP_CSS = `
     border: 1px solid rgba(255,255,255,0.16);
     background: rgba(0,0,0,0.55); backdrop-filter: blur(10px);
     color: #fafafa; font-size: 12px; font-weight: 600;
-    letter-spacing: 0.04em; cursor: var(--harbor-cursor-pointer, pointer);
+    letter-spacing: 0.04em; cursor: var(--havoc-cursor-pointer, pointer);
     transition: background-color 150ms ease, border-color 150ms ease;
   }
   .pip-exit:hover { background: rgba(0,0,0,0.8); border-color: rgba(255,255,255,0.28); }
@@ -215,7 +215,7 @@ const PIP_CSS = `
     position: relative;
     display: inline-flex; align-items: center; justify-content: center;
     height: 38px; width: 38px;
-    border: none; background: transparent; color: #fafafa; cursor: var(--harbor-cursor-pointer, pointer);
+    border: none; background: transparent; color: #fafafa; cursor: var(--havoc-cursor-pointer, pointer);
     border-radius: 999px;
     transition: background-color 150ms ease;
   }
@@ -229,7 +229,7 @@ const PIP_CSS = `
   .pip-play {
     display: inline-flex; align-items: center; justify-content: center;
     height: 50px; width: 50px;
-    border: none; background: rgba(255,255,255,0.14); color: #fafafa; cursor: var(--harbor-cursor-pointer, pointer);
+    border: none; background: rgba(255,255,255,0.14); color: #fafafa; cursor: var(--havoc-cursor-pointer, pointer);
     border-radius: 999px; backdrop-filter: blur(10px);
     transition: background-color 150ms ease, transform 100ms ease;
   }
@@ -242,7 +242,7 @@ const PIP_CSS = `
   }
   .pip-volume::-webkit-slider-thumb {
     appearance: none; height: 11px; width: 11px; border-radius: 999px;
-    background: #fafafa; cursor: var(--harbor-cursor-pointer, pointer);
+    background: #fafafa; cursor: var(--havoc-cursor-pointer, pointer);
   }
   .pip-progress {
     position: absolute; left: 0; right: 0; bottom: 0;

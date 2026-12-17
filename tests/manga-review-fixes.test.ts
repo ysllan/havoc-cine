@@ -50,8 +50,8 @@ test("large history migration preserves all titles and marks, and updates only o
       "./durable-store": { syncDurableStore() {} },
       "./manga/sources/suwayomi/progress-bridge": { queueSuwayomiProgress() {} },
     });
-    const key = "harbor.mangaread.v1.fixture";
-    const readKey = "harbor.mangaread.chapters.v1.fixture";
+    const key = "havoc.mangaread.v1.fixture";
+    const readKey = "havoc.mangaread.chapters.v1.fixture";
     const titles = Array.from({ length: 600 }, (_, i) => ({
       id: `m${i}`,
       title: "Long title ".repeat(10),

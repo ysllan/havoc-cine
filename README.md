@@ -1,103 +1,49 @@
-<div align="center">
-<a name="readme-top"></a>
+# Havoc Cine
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/docs/media/harbor-wordmark-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="/docs/media/harbor-wordmark-light.svg">
-  <img src="/docs/media/harbor-wordmark-light.svg" width="320">
-</picture>
+![Havoc Cine](docs/media/havoc-wordmark-dark.svg)
 
-### A Stremio Client Built for Adventure!
+**Sua sessão de cinema começa agora.** O Havoc Cine é o cliente de streaming da **HAVOC**: catálogo, player e biblioteca em um app desktop rápido, com visual Full Black (preto puro, verde neon e roxo) e foco em uso diário — abrir, escolher e assistir.
 
-Offering things like a native player, a stream ranking engine, Wikidata, watch parties, PiP, DVR, Live TV, anime, a theme engine, and much more. A new website will launch soon for an immersive experience.
+O Havoc Cine é baseado no [Harbor](https://github.com/HarborCommunity/Harbor), cliente open-source do protocolo Stremio, e mantém compatibilidade com o ecossistema de addons do Stremio: você instala os addons que quiser, pela URL do manifesto. O app não hospeda nem fornece conteúdo; ele organiza catálogos e reproduz as fontes que você configurar.
 
-<br/>
+## Rodando em desenvolvimento
 
-[![Version][badge-version]][releases] &nbsp;
-[![License][badge-license]][license] &nbsp;
-[![Tauri][badge-tauri]][tauri] &nbsp;
-[![React][badge-react]][react] &nbsp;
-[![Rust core][badge-rust]][rust] &nbsp;
-[![Platforms][badge-platforms]][releases] &nbsp;
-[![Linux packages][badge-linux-packages]][linux-packages]
+Pré-requisitos: Node + pnpm, Rust (stable) e as dependências do Tauri 2 para o seu sistema.
 
-<br/>
+```bash
+pnpm install
+pnpm tauri dev        # app desktop em modo dev
+pnpm build            # build do frontend (tsc + vite)
+cargo check --manifest-path src-tauri/Cargo.toml
+cargo test --manifest-path havoc-cine-core/Cargo.toml
+```
 
-[Why Harbor](#why-harbor) &middot; [Features](#feature-tour) &middot; [Home servers](#home-server-integrations) &middot; [Install](#install) &middot; [Configuration](#configuration) &middot; [Architecture](#architecture) &middot; [FAQ](#faq) &middot; [Contributing](#contributing)
+## Estrutura
 
-</div>
+- `src/` — frontend React + TypeScript (interface, player, catálogo, configurações)
+- `src-tauri/` — shell desktop Tauri 2 + Rust (janelas, player nativo, cast, downloads)
+- `havoc-cine-core/` — crate Rust de streams (parse, confiança, ranking), também compilada para WASM
+- `havoc-cine-install-recovery/` — transações de instalação/atualização recuperáveis
+- `installer/` — instalador próprio (Havoc Cine Installer)
+- `havoc-cine-audio-plugin/` — plugin de áudio (macOS)
 
-> [!NOTE]
-> Some information in this README is outdated. Please visit our [community Discord](https://discord.gg/yvafyeZmXh) for the latest updates and project information. It will be updated later.
+## Licença e créditos
 
-<p align="center">
-  <img src="/docs/media/hero.png" width="900">
-  <br/>
-  <sub>Harbor on launch: a rotating hero, Continue Watching, and full width rails. Works on Cinemeta out of the box; richer with a free TMDB key.</sub>
-</p>
+O Havoc Cine é distribuído sob a licença MIT (veja `LICENSE`). Ele é um trabalho derivado do **Harbor** (© Harbor contributors, licença MIT), que por sua vez conversa com o ecossistema **Stremio**. Os avisos de copyright e permissão originais são mantidos neste repositório, como a licença exige. Componentes de terceiros estão listados em `src-tauri/THIRD-PARTY-NOTICES.txt` e na tela de licenças do app.
 
-> [!IMPORTANT]
-> Harbor is a media player and a client for the open Stremio addon protocol. It hosts, indexes, and ships no media, and it bundles no content addons. Use it with your own media and sources you are authorized to access. See the [Disclaimer](#disclaimer).
-> Harbor is not for-profit and is a passion project. Please leave an issue if you have feedback or a bug, so we can better address you. It is HIGHLY recommended that you build your OWN Harbor from the latest source when available, as our bundled releases will not include windows/os certification/sig (it is a free project) so to avoid any popups we suggest building it yourself. We will try to push updates frequently but we are sometimes segmented by our timezones so it may take some time for your bugs to be rolled into the update endpoint and for us to test it! Thank you for trying it out and helping us make it a better project!
-> **Mobile and TV apps are on the horizon.** Follow our [community Discord](https://discord.gg/yvafyeZmXh) for updates on their progress and availability.
-> <br/>
+HAVOC — construir, testar com uso próprio e só depois vender.
 
-> [!NOTE]
-> Unofficial Linux `.deb`, `.rpm`, and Flatpak packages are maintained at [Thunderhawkk/harbor-linux](https://github.com/Thunderhawkk/harbor-linux). Official Linux packages are coming soon.
+## Why Havoc Cine
 
-ATTENTION: HARBOR DOES NOT AND WILL NOT ASK YOU FOR DONATIONS! If someone claims to be us and asks you for donations, IT IS NOT US. Have an issue? Open it on GitHub so everyone can see the report and follow its resolution. Want to donate to a good cause? Consider the National Pediatric Cancer Foundation (https://nationalpcf.org/), Electronic Frontier Foundation (https://www.eff.org/), or St. Jude's (https://www.stjude.org/). You can also find a charity at https://www.charitynavigator.org/.
-<br/>
-<br/>
-HARBOR IS AN OPEN CONCEPT AND NOT AN ENTITY. WE DO NOT PROFIT OR ACCEPT MONEY FOR IT. WE DO NOT PROVIDE ANY CONTENT OR TELL YOU HOW TO DO IT. IT IS JUST CODE ON A REPO. ITS CONTRIBUTORS ARE NOT RESPONSIBLE FOR WHAT YOU DO WITH IT OR WHAT STREMIO ADDONS AND SOURCES YOU ALREADY HAVE. FOLLOW ALL LAWS OF YOUR JURISDICTION.
-<br/>
-<br/>
-
-<details>
-<summary><kbd>Table of contents</kbd></summary>
-
-<br/>
-
-- [Why Harbor](#why-harbor)
-- [Feature Tour](#feature-tour)
-  - [Rooms and views](#rooms-and-views)
-  - [The stream engine](#the-stream-engine)
-  - [Home-server integrations](#home-server-integrations)
-  - [The player](#the-player)
-  - [Casting](#casting)
-  - [Together: watch parties](#together-watch-parties)
-  - [Live TV and Multiview](#live-tv-and-multiview)
-  - [Anime](#anime)
-  - [Addons](#addons)
-  - [Themes and customization](#themes-and-customization)
-  - [Integrations](#integrations)
-  - [Quality of life extras](#quality-of-life-extras)
-- [Privacy](#privacy)
-- [Install](#install)
-- [Configuration](#configuration)
-- [Build from source](#build-from-source)
-- [Architecture](#architecture)
-- [Roadmap](#roadmap)
-- [FAQ](#faq)
-- [Contributing](#contributing)
-- [Disclaimer](#disclaimer)
-- [Acknowledgements](#acknowledgements)
-- [License](#license)
-
-</details>
-
-<br/>
-
-## Why Harbor
-
-**Harbor** is a self-contained desktop client for the Stremio ecosystem. Out of the box it runs on Cinemeta. Add a free TMDB key and it blossoms into your ultimate companion for discovering and watching content. Harbor was built around the Stremio addon ecosystem with deep native integration of popular services and features into the UI.
+**Havoc Cine** is a self-contained desktop client for the Stremio ecosystem. Out of the box it runs on Cinemeta. Add a free TMDB key and it blossoms into your ultimate companion for discovering and watching content. Havoc Cine was built around the Stremio addon ecosystem with deep native integration of popular services and features into the UI.
 
 - **A native player.** libmpv decodes virtually any codec and container, with HDR passthrough, skip intro/outro, Anime4K upscaling shaders, and more. Delivering the same quality you are used to, but on a native custom player.
-- **Customize it your way.** Harbor is built in Rust and Tauri, allowing full on-demand customization of the entire application. Harbor does not inject into Stremio Web; it is its own from-scratch shell, layered over the Stremio ecosystem, allowing you to go beyond traditional theming. Customize the player's UI, your fonts, seek bar, colors or the entire thing!
+- **Customize it your way.** Havoc Cine is built in Rust and Tauri, allowing full on-demand customization of the entire application. Havoc Cine does not inject into Stremio Web; it is its own from-scratch shell, layered over the Stremio ecosystem, allowing you to go beyond traditional theming. Customize the player's UI, your fonts, seek bar, colors or the entire thing!
 - **Theme Studio & Editor** Noob friendly theme studio lets anyone create their own custom theme with no code. Those that want control over every file can use a built in code editor for your themes.
 - **Intelligent stream ranking.** A pure Rust engine (compiled to WASM, with a TypeScript fallback) that parses every stream, filters out scams and fakes, and ranks high quality sources first.
-- **Stream consistency checks.** Harbor compares file size, quality signals, year, and metadata across results to help identify mislabeled or unreliable sources.
+- **Stream consistency checks.** Havoc Cine compares file size, quality signals, year, and metadata across results to help identify mislabeled or unreliable sources.
 - **Go Deep.** Dive deep into your favorite shows, actors, genres and more. View lists of award recipients for the Oscars, BAFTA, Cannes, SAG, and more. Anime cast and award metadata, along with Episode/Season Deduplication and Merge. Your rows learn from your watch history and likes, to always suggest you your next best watch.
-- **Robust Appstore.** Harbor allows you to configure and install addons without leaving the desktop client by allowing you to natively install third-party addons via a built-in viewport. Easily manage your installed addons and browse for new ones in a bespoke experience that merges the Stremio Community Addons API with the [Stremio-addons.net](https://stremio-addons.net) API, giving you wide coverage and custom recommendations.
+- **Robust Appstore.** Havoc Cine allows you to configure and install addons without leaving the desktop client by allowing you to natively install third-party addons via a built-in viewport. Easily manage your installed addons and browse for new ones in a bespoke experience that merges the Stremio Community Addons API with the [Stremio-addons.net](https://stremio-addons.net) API, giving you wide coverage and custom recommendations.
 - **Stremio-addons.net Integration.** The first platform with direct community ratings, top trending, and manifest feed to the [Stremio-addons.net](https://stremio-addons.net) API
 - **Watch together, on your own relay.** A synced watch party with live on-screen cursors and drawing, on a relay that deploys to your own Cloudflare account in one click. No central server.
 - **Live TV and Multiview.** Bring M3U or Xtream playlists and get a real EPG grid guide, favorites, catch-up, and up to four channels at once in a grid. Missed the show? Play a rerun or record the next episode using built-in DVR. Switch channels in the live player at any time with the TV Guide.
@@ -180,7 +126,7 @@ Eleven themes and seven font pairings, a live theme studio for every token, cust
 
 ### Rooms and views
 
-Harbor is organized into ten primary rooms, each with its own cinematic hero and curated rails, plus per title flows layered on top.
+Havoc Cine is organized into ten primary rooms, each with its own cinematic hero and curated rails, plus per title flows layered on top.
 
 | Room           | What you get                                                                                                                                                                                                                                                                                                                                                   |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -207,7 +153,7 @@ Per title flows add **Detail**, **Person**, **Award**, **Service**, and **Filter
 
 ### The stream engine
 
-When you press play, Harbor collects stream offers from every installed addon in parallel and runs them through a four stage pipeline. Inside the desktop app this runs in **harbor-core**, a pure Rust crate compiled to WASM and invoked from the UI, with a TypeScript fallback if it is ever unavailable.
+When you press play, Havoc Cine collects stream offers from every installed addon in parallel and runs them through a four stage pipeline. Inside the desktop app this runs in **havoc-cine-core**, a pure Rust crate compiled to WASM and invoked from the UI, with a TypeScript fallback if it is ever unavailable.
 
 ```
 parse  ->  trust  ->  score  ->  rank
@@ -220,13 +166,13 @@ parse  ->  trust  ->  score  ->  rank
 | **Score** | Weighs availability, resolution, HDR, audio quality, source reliability, and preferred language matches; penalizes mismatches and implausible sizes. Every signal is recorded so the reason is inspectable                                                                                                         |
 | **Rank**  | Sorts into quality tiers (4K DV, 4K HDR, 4K, 1080p HDR, 1080p, 720p, SD) and surfaces the best cached pick first, with partial results streamed to the UI as addons respond                                                                                                                                        |
 
-Optional debrid integrations support **Real-Debrid, AllDebrid, Premiumize, Debrid-Link, and TorBox**. Harbor checks availability through your configured services and reads cache metadata supplied by addons. These services are not required to play local files or supported streams. All keys stay on your device. Use connected services only for content you are authorized to access.
+Optional debrid integrations support **Real-Debrid, AllDebrid, Premiumize, Debrid-Link, and TorBox**. Havoc Cine checks availability through your configured services and reads cache metadata supplied by addons. These services are not required to play local files or supported streams. All keys stay on your device. Use connected services only for content you are authorized to access.
 
 <p align="right"><a href="#readme-top">&#9650; back to top</a></p>
 
 ### Home-server integrations
 
-Harbor can now work as a client for your existing media server. Connect a server once, then browse and play its versions alongside Harbor's local library and online sources—without moving or re-importing your files.
+Havoc Cine can now work as a client for your existing media server. Connect a server once, then browse and play its versions alongside Havoc Cine's local library and online sources—without moving or re-importing your files.
 
 <p align="center">
   <a href="https://www.plex.tv/"><img src="https://cdn.simpleicons.org/plex/E5A00D" height="42" alt="Plex"></a>
@@ -236,10 +182,10 @@ Harbor can now work as a client for your existing media server. Connect a server
   <a href="https://emby.media/"><img src="https://cdn.simpleicons.org/emby/52B54B" height="42" alt="Emby"></a>
 </p>
 
-- **[Plex](https://www.plex.tv/), [Jellyfin](https://jellyfin.org/), and [Emby](https://emby.media/).** Add and manage connections from Harbor, then synchronize their libraries into one source-aware view.
+- **[Plex](https://www.plex.tv/), [Jellyfin](https://jellyfin.org/), and [Emby](https://emby.media/).** Add and manage connections from Havoc Cine, then synchronize their libraries into one source-aware view.
 - **One title, every available copy.** A movie or episode can show local files, server versions, and online streams together, with provider, connection, quality, and direct-play/transcode context before playback.
-- **Reliable episode matching.** Harbor uses exact server episode items first and filename matching as a fallback. Dual-episode files are deduplicated while remaining available from each covered episode.
-- **Progress that follows you.** Resume and watched state synchronize with the home-server items Harbor can identify, while retaining Harbor's existing Stremio, Trakt, and Simkl tracking.
+- **Reliable episode matching.** Havoc Cine uses exact server episode items first and filename matching as a fallback. Dual-episode files are deduplicated while remaining available from each covered episode.
+- **Progress that follows you.** Resume and watched state synchronize with the home-server items Havoc Cine can identify, while retaining Havoc Cine's existing Stremio, Trakt, and Simkl tracking.
 - **Choose how Play behaves.** Ask every time, prefer this device, prefer online streams, or prefer a connected home server.
 
 <p align="right"><a href="#readme-top">&#9650; back to top</a></p>
@@ -266,7 +212,7 @@ A native libmpv player, with HLS and MPEG-TS engines for live and broadcast sour
 
 Send any playback across the room through a bundled Rust cast server and a web cast receiver.
 
-- **Chromecast** via Harbor's own CAF receiver (HLS, MP4, and unknown formats). (Visit harborstremio/cast-receiver-chrome)
+- **Chromecast** via Havoc Cine's own CAF receiver (HLS, MP4, and unknown formats). (Visit havocstremio/cast-receiver-chrome)
 - **DLNA / UPnP** with vendor aware handling for Samsung, Sony, LG, Panasonic, and Hisense.
 - **AirPlay** discovery and playback.
 - **Roku** via the ECP protocol, with guidance for network access and Media Assistant. (Pre and post roku update) Does require Roku tv addons
@@ -283,7 +229,7 @@ Send any playback across the room through a bundled Rust cast server and a web c
 - Synced play, pause, and seek with RTT adjusted clock alignment so everyone stays together.
 - Live chat, **on screen cursors** with named colors, and **collaborative drawing** over the video.
 - A host can summon everyone to a view or a title and send play invites that late joiners receive on connect.
-- The relay deploys to **your own Cloudflare account in one click** (deploy, check, and delete from inside Harbor). There is no central Harbor server in the loop.
+- The relay deploys to **your own Cloudflare account in one click** (deploy, check, and delete from inside Havoc Cine). There is no central Havoc Cine server in the loop.
 
 <p align="right"><a href="#readme-top">&#9650; back to top</a></p>
 
@@ -313,8 +259,8 @@ The Addons room is a full browser and installer for the Stremio ecosystem.
 
 - **Discover** trending and top community addons via the [stremio-addons.net](https://stremio-addons.net) index.
 - **Browse** by category and open an addon's detail page with related and recommended addons.
-- **Install** from the catalog, add by URL, or follow a `harbor://` / `stremio://` deep link.
-- **Configure** addons that require setup: Harbor opens the addon's own configuration view rather than installing without it.
+- **Install** from the catalog, add by URL, or follow a `havoc://` / `stremio://` deep link.
+- **Configure** addons that require setup: Havoc Cine opens the addon's own configuration view rather than installing without it.
 - **Manage** installed addons, which also sync to your Stremio account collection.
 - An age gate keeps adult addons behind an explicit opt in.
 
@@ -322,16 +268,16 @@ The Addons room is a full browser and installer for the Stremio ecosystem.
 
 ### Themes and customization
 
-Harbor's theme engine changes more than colors. A theme can reshape the entire navigation layout.
+Havoc Cine's theme engine changes more than colors. A theme can reshape the entire navigation layout.
 
 |                  |                                                                                                                                                                |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **11 presets**   | Harbor (default), Nord, Stremio, Crunchy, Royal, Dracula, Forest, Noir, Aurora, MinUI, Velvet                                                                  |
+| **11 presets**   | Havoc Cine (default), Nord, Stremio, Crunchy, Royal, Dracula, Forest, Noir, Aurora, MinUI, Velvet                                                                  |
 | **Layouts**      | Left sidebar, top dock, icon rail, Stremio rail, floating dock, or fully custom HTML/CSS chrome                                                                |
 | **Fonts**        | Seven pairings plus custom TTF/OTF/WOFF/WOFF2 upload                                                                                                           |
 | **Surfaces**     | Five card styles, four button styles, an optional animated bokeh layer, and a full bleed background image with a dim slider                                    |
 | **Theme Studio** | A live slide in editor with Look, Layout, and Code tabs; a 10 swatch color editor; a custom chrome builder; raw CSS/HTML/JS layers; and a built in cheat sheet |
-| **Library**      | Import and export `.harborstyle` files, manage a personal theme library, and apply, copy, download, or delete any theme, with a badge marking imported themes  |
+| **Library**      | Import and export `.havocstyle` files, manage a personal theme library, and apply, copy, download, or delete any theme, with a badge marking imported themes  |
 
 <p align="right"><a href="#readme-top">&#9650; back to top</a></p>
 
@@ -371,7 +317,7 @@ Awards laurels surface across detail pages, covering Oscar, Emmy, BAFTA, Golden 
 - **A built in bug reporter** that auto collects safe diagnostics (no secret values).
 - **Backup and restore** of your full setup to a `.harbx` file.
 - **Classic Stremio home mode** that renders every addon catalog row.
-- **Deep links** for `harbor://` and `stremio://`, with single instance focus.
+- **Deep links** for `havoc://` and `stremio://`, with single instance focus.
 - **Custom CSS, JS, and HTML overlays** for power users.
 - **Trickplay scrub previews** decoded on the fly for torrents and local files, so the seek bar shows the exact frame you are hovering.
 
@@ -391,50 +337,50 @@ Awards laurels surface across detail pages, covering Oscar, Emmy, BAFTA, Golden 
 
 ## Privacy
 
-Harbor is built to keep your data on your machine.
+Havoc Cine is built to keep your data on your machine.
 
-- **No telemetry.** Harbor collects no analytics, usage tracking or crash telemetry.
+- **No telemetry.** Havoc Cine collects no analytics, usage tracking or crash telemetry.
 - **Your keys stay local.** TMDB, RPDB, OMDB and debrid credentials live on your device and go only to those providers.
 - **Watch parties and casting stay yours.** Watch party relays deploy to your own Cloudflare account, and casting runs on your own network.
 - **A built in privacy blocker** at the WebView level, with a live counter.
-- **You choose your sources.** What metadata and streams Harbor sees is entirely determined by the addons and services you configure.
+- **You choose your sources.** What metadata and streams Havoc Cine sees is entirely determined by the addons and services you configure.
 
-Some features do use Harbor's community backend at `harborcommunity.site`:
+Some features do use Havoc Cine's community backend at `harborcommunity.site`:
 
-- **Harbor account (optional).** Signing in stores your profile, social features (friends, ratings, reviews, messages) and profile sync on the backend. The app uploads recent activity, watch counts and live watching status only while **Share watch activity** is on and your profile is not private. The Simkl and Letterboxd profile cards publish their own watch counts and lists under their own switches.
+- **Havoc Cine account (optional).** Signing in stores your profile, social features (friends, ratings, reviews, messages) and profile sync on the backend. The app uploads recent activity, watch counts and live watching status only while **Share watch activity** is on and your profile is not private. The Simkl and Letterboxd profile cards publish their own watch counts and lists under their own switches.
 - **Update checks and curated feeds** (rankings, award lists, hero art, logos) are fetched from it, and some metadata lookups (IGDB, TVDB, IMDb ratings, Simkl ratings) are proxied through it so no API keys ship in the app.
 - **Trakt, MyAnimeList and AniList sign in** exchange the OAuth code through a small proxy that holds the app secret; your tokens pass through it.
 - **Subtitle autosync** looks up and shares timing corrections keyed by the subtitle timing, the video duration and the OpenSubtitles file hash, which identifies the release; no account is involved. Turn it off with the autosync community opt out.
 - **Bug, crash and ad-segment reports** are sent only when you submit them. Crash reports carry the app and OS version plus scrubbed error text. The bug form also sends your user agent, screen size, language and a count of configured services, plus anything you type or attach.
-- **Support bundles** are uploaded only when Harbor staff request one and you accept: a scrubbed zip of runtime diagnostics and logs.
+- **Support bundles** are uploaded only when Havoc Cine staff request one and you accept: a scrubbed zip of runtime diagnostics and logs.
 - Once the matching backend update is deployed, turning off **Share watch activity** or making your profile private also clears stored activity and counts, reporter IP hashes change daily and old reports are deleted.
 
 <p align="right"><a href="#readme-top">&#9650; back to top</a></p>
 
 ## Install
 
-Download the latest build for macOS or Windows from the [Releases page](https://github.com/HarborCommunity/Harbor/releases), use the [unofficial Linux packages](https://github.com/Thunderhawkk/harbor-linux), or open Harbor in your browser.
+Download the latest build for macOS or Windows from the [Releases page](https://github.com/HarborCommunity/Harbor/releases), use the [unofficial Linux packages](https://github.com/Thunderhawkk/havoc-linux), or open Havoc Cine in your browser.
 
 | Platform    | Format                                                                                          |
 | ----------- | ----------------------------------------------------------------------------------------------- |
 | **macOS**   | `.dmg` (macOS 15.0 or newer, Apple silicon)                                                     |
-| **Windows** | Harbor Shipyard installer (current user install), or `winget install HarborStremio.Harbor`      |
+| **Windows** | Havoc Cine Installer installer (current user install), or `winget install HavocStremio.Havoc Cine`      |
 | **Web**     | Open in any modern browser, nothing to install                                                  |
-| **Linux**   | [Unofficial `.deb`, `.rpm`, and Flatpak packages](https://github.com/Thunderhawkk/harbor-linux) |
+| **Linux**   | [Unofficial `.deb`, `.rpm`, and Flatpak packages](https://github.com/Thunderhawkk/havoc-linux) |
 
 > [!NOTE]
-> Linux packages above are community-maintained. Official Harbor Linux packages are coming soon.
+> Linux packages above are community-maintained. Official Havoc Cine Linux packages are coming soon.
 
 > [!NOTE]
-> **First launch on macOS.** Harbor's macOS builds carry an ad-hoc code signature rather than an Apple Developer ID, so Gatekeeper reports it as coming from an unidentified developer and some antivirus tools flag the download. Drag Harbor to Applications, then either run `xattr -dr com.apple.quarantine /Applications/Harbor.app` in Terminal, or open **System Settings > Privacy & Security** and choose **Open Anyway**. If you would rather not trust a binary, [build from source](#build-from-source).
+> **First launch on macOS.** Havoc Cine's macOS builds carry an ad-hoc code signature rather than an Apple Developer ID, so Gatekeeper reports it as coming from an unidentified developer and some antivirus tools flag the download. Drag Havoc Cine to Applications, then either run `xattr -dr com.apple.quarantine /Applications/Havoc Cine.app` in Terminal, or open **System Settings > Privacy & Security** and choose **Open Anyway**. If you would rather not trust a binary, [build from source](#build-from-source).
 
-**Out of the box, Harbor lets you browse Cinemeta's metadata catalog.** Playback and casting require your own media or a configured source you are authorized to access. Adding a free **TMDB key** in Settings is optional and unlocks the richer trending, theaters, per service, and Watch on experiences described above. Your installed Stremio addons merge in automatically when you sign in, deduplicated against the built in rails.
+**Out of the box, Havoc Cine lets you browse Cinemeta's metadata catalog.** Playback and casting require your own media or a configured source you are authorized to access. Adding a free **TMDB key** in Settings is optional and unlocks the richer trending, theaters, per service, and Watch on experiences described above. Your installed Stremio addons merge in automatically when you sign in, deduplicated against the built in rails.
 
 <p align="right"><a href="#readme-top">&#9650; back to top</a></p>
 
 ## Configuration
 
-All keys and preferences live in **Settings** and persist locally. None of these keys is sent to a Harbor server; see [Privacy](#privacy) for what optional features do send.
+All keys and preferences live in **Settings** and persist locally. None of these keys is sent to a Havoc Cine server; see [Privacy](#privacy) for what optional features do send.
 
 | Setting                | Default      | What it does                                                                                |
 | ---------------------- | ------------ | ------------------------------------------------------------------------------------------- |
@@ -453,7 +399,7 @@ All keys and preferences live in **Settings** and persist locally. None of these
 
 ## Build from source
 
-Harbor is a Tauri 2 app: a React + TypeScript frontend and a Rust shell, with the stream engine living in the `harbor-core` Rust crate.
+Havoc Cine is a Tauri 2 app: a React + TypeScript frontend and a Rust shell, with the stream engine living in the `havoc-cine-core` Rust crate.
 
 **Prerequisites**
 
@@ -493,21 +439,21 @@ pnpm dev
 pnpm install
 pnpm run setup
 pnpm tauri build --no-bundle   # the app binary
-pnpm shipyard                  # Harbor Shipyard, the Windows installer
+pnpm installer                  # Havoc Cine Installer, the Windows installer
 ```
 
-Bundles are emitted for macOS and Linux (dmg, deb, rpm, and AppImage). Windows installs through Harbor Shipyard.
+Bundles are emitted for macOS and Linux (dmg, deb, rpm, and AppImage). Windows installs through Havoc Cine Installer.
 
 </details>
 
 <details>
-<summary><b>Rebuild the Rust stream core (harbor-core)</b></summary>
+<summary><b>Rebuild the Rust stream core (havoc-cine-core)</b></summary>
 
 <br/>
 
 ```bash
-cargo test --manifest-path harbor-core/Cargo.toml
-wasm-pack build harbor-core --target web
+cargo test --manifest-path havoc-cine-core/Cargo.toml
+wasm-pack build havoc-cine-core --target web
 ```
 
 </details>
@@ -518,9 +464,9 @@ wasm-pack build harbor-core --target web
 
 ```mermaid
 flowchart TD
-  subgraph Window["Harbor window (WebView2)"]
+  subgraph Window["Havoc Cine window (WebView2)"]
     UI["React 19 + TypeScript + Tailwind v4"]
-    Core["harbor-core (Rust to WASM)<br/>parse to trust to score to rank"]
+    Core["havoc-cine-core (Rust to WASM)<br/>parse to trust to score to rank"]
     UI --> Core
   end
 
@@ -558,7 +504,7 @@ flowchart TD
 
 - **Shell:** Tauri 2 (Rust + WebView2), frameless Mica window
 - **Frontend:** React 19, TypeScript 5.8, Tailwind v4 (`@theme` tokens), Vite 7, Lucide icons
-- **Stream core:** `harbor-core`, a pure Rust crate compiled to WASM and rlib
+- **Stream core:** `havoc-cine-core`, a pure Rust crate compiled to WASM and rlib
 - **Player:** native libmpv, with hls.js and mpegts.js for live
 - **Casting:** a bundled Rust cast server plus a web cast receiver
 - **Torrent engine:** native Rust, using `librqbit`
@@ -570,7 +516,7 @@ flowchart TD
 src/                 React frontend (views, chrome, components, lib)
 src-tauri/           Rust shell, player, casting, sidecars
   src/               cast.rs, dlna.rs, roku.rs, airplay.rs, transcode.rs, discord_rp.rs, ...
-harbor-core/         pure Rust stream engine (parse, trust, score) -> WASM
+havoc-cine-core/         pure Rust stream engine (parse, trust, score) -> WASM
 cast-receiver/       web cast receiver app
 docs/media/          logos and screenshots
 ```
@@ -584,7 +530,7 @@ docs/media/          logos and screenshots
 Directional, not a set of promises. Priorities shift with feedback.
 
 - [x] Native libmpv player with trickplay and skip segments
-- [x] Rust stream ranking core (`harbor-core`) compiled to WASM
+- [x] Rust stream ranking core (`havoc-cine-core`) compiled to WASM
 - [x] Watch parties with cursors and drawing on a self hosted relay
 - [x] Live TV EPG guide and Multiview
 - [x] First class anime room with Kitsu and AniZip
@@ -599,20 +545,20 @@ Directional, not a set of promises. Priorities shift with feedback.
 
 ## FAQ
 
-**Does Harbor provide content?**
-No. Harbor hosts and indexes nothing. It is a client for the Stremio addon protocol, with a metadata catalog for discovery. Playback depends on your own media and the addons and services you configure. Only use sources you are authorized to access.
+**Does Havoc Cine provide content?**
+No. Havoc Cine hosts and indexes nothing. It is a client for the Stremio addon protocol, with a metadata catalog for discovery. Playback depends on your own media and the addons and services you configure. Only use sources you are authorized to access.
 
 **Do I need a TMDB key?**
-No. Harbor works out of the box on Cinemeta. A free TMDB key is recommended because it unlocks trending rails, in theaters, top rated, per service rows, and Watch on chips.
+No. Havoc Cine works out of the box on Cinemeta. A free TMDB key is recommended because it unlocks trending rails, in theaters, top rated, per service rows, and Watch on chips.
 
-**Is Harbor affiliated with Stremio?**
-No. Harbor is an independent open source client built on the open Stremio addon protocol, by someone who loves the ecosystem.
+**Is Havoc Cine affiliated with Stremio?**
+No. Havoc Cine is an independent open source client built on the open Stremio addon protocol, by someone who loves the ecosystem.
 
 **Why Tauri instead of Electron?**
 Tauri uses the system WebView and a Rust backend, which keeps the app small and lets the stream ranking core run as compiled WebAssembly.
 
 **Do I need a debrid account?**
-No. Harbor supports local files and compatible streams without a debrid account. Debrid integrations are optional; use them only for content you are authorized to access and in accordance with the service's terms.
+No. Havoc Cine supports local files and compatible streams without a debrid account. Debrid integrations are optional; use them only for content you are authorized to access and in accordance with the service's terms.
 
 <p align="right"><a href="#readme-top">&#9650; back to top</a></p>
 
@@ -629,7 +575,7 @@ Contributions are very welcome, whether that is code, a bug report, a theme, or 
 
 **Filing issues**
 
-- Found a bug? Open an [issue][issues] with steps to reproduce. Harbor also has a built in **Report a Bug** form in Settings that attaches safe diagnostics for you.
+- Found a bug? Open an [issue][issues] with steps to reproduce. Havoc Cine also has a built in **Report a Bug** form in Settings that attaches safe diagnostics for you.
 - Have an idea? Start a [discussion][discussions] or open a feature request issue.
 
 We aim to respond to issues and pull requests promptly. Be kind, be specific, and assume good faith. We are glad you are here.
@@ -639,13 +585,13 @@ We aim to respond to issues and pull requests promptly. Be kind, be specific, an
 ## Disclaimer
 
 > [!IMPORTANT]
-> Harbor is an independent, open source media player and a client for the open Stremio addon protocol. It is not affiliated with, endorsed by, or associated with Stremio Ltd. Harbor hosts no media, indexes no media, and ships no content addons. It provides no streams of its own and does not endorse piracy or unauthorized access to copyrighted content. Use Harbor only with media you own or are otherwise authorized to access. You choose which addons and sources to configure, and you are responsible for ensuring that your use complies with the laws of your jurisdiction and with the terms of any service you connect.
+> Havoc Cine is an independent, open source media player and a client for the open Stremio addon protocol. It is not affiliated with, endorsed by, or associated with Stremio Ltd. Havoc Cine hosts no media, indexes no media, and ships no content addons. It provides no streams of its own and does not endorse piracy or unauthorized access to copyrighted content. Use Havoc Cine only with media you own or are otherwise authorized to access. You choose which addons and sources to configure, and you are responsible for ensuring that your use complies with the laws of your jurisdiction and with the terms of any service you connect.
 
 <p align="right"><a href="#readme-top">&#9650; back to top</a></p>
 
 ## Acknowledgements
 
-Harbor stands on the shoulders of a generous open ecosystem and the people who build it.
+Havoc Cine stands on the shoulders of a generous open ecosystem and the people who build it.
 
 - The **Stremio addon protocol** and the **Stremio** team, for an open, well designed standard worth building on.
 - The **[Stremio-addons.net](https://stremio-addons.net) Team** for providing an excellent service (please consider supporting them).
@@ -656,20 +602,20 @@ Harbor stands on the shoulders of a generous open ecosystem and the people who b
 - **Tauri**, **React**, **Vite**, **Tailwind CSS**, **Rust**, and **Lucide** for the foundation.
 - **OpenSubtitles**, **Wyzie**, **AniSkip**, and **TheIntroDB** for subtitles and skip data.
 
-Thank you to everyone, named and unnamed, whose open work Harbor builds upon.
+Thank you to everyone, named and unnamed, whose open work Havoc Cine builds upon.
 
 <p align="right"><a href="#readme-top">&#9650; back to top</a></p>
 
 ## License
 
-[MIT](./LICENSE) &copy; 2026 Harbor contributors. Free Speech!
+[MIT](./LICENSE) &copy; 2026 Havoc Cine contributors. Free Speech!
 
 <br/>
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/docs/media/harbor-mark.svg">
-  <img src="/docs/media/harbor-mark.svg" width="48">
+  <source media="(prefers-color-scheme: dark)" srcset="/docs/media/havoc-mark.svg">
+  <img src="/docs/media/havoc-mark.svg" width="48">
 </picture>
 <br/><br/>
 <sub>Built with care for the people who love good cinema and an open web. <a href="#readme-top">&#9650; back to top</a></sub>
@@ -678,7 +624,7 @@ Thank you to everyone, named and unnamed, whose open work Harbor builds upon.
 <!-- reference links -->
 
 [releases]: https://github.com/HarborCommunity/Harbor/releases
-[linux-packages]: https://github.com/AdityaHebballe/harbor-linux-builds
+[linux-packages]: https://github.com/AdityaHebballe/havoc-linux-builds
 [issues]: https://github.com/HarborCommunity/Harbor/issues
 [discussions]: https://github.com/HarborCommunity/Harbor/discussions
 [license]: ./LICENSE

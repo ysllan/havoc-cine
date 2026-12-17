@@ -106,11 +106,11 @@ function LengthPicker({
     >
       <span
         aria-hidden
-        className="harbor-seg-thumb absolute bottom-1 top-1 rounded-[6px] bg-ink"
+        className="havoc-seg-thumb absolute bottom-1 top-1 rounded-[6px] bg-ink"
         style={{
           left: 4 + index * (SEG_W + SEG_GAP),
           width: SEG_W,
-          animation: `${flip ? "harbor-seg-b" : "harbor-seg-a"} 300ms ease-in-out`,
+          animation: `${flip ? "havoc-seg-b" : "havoc-seg-a"} 300ms ease-in-out`,
         }}
       />
       {LENGTHS.map((n) => (
@@ -154,7 +154,7 @@ function ThemeTile({
       type="button"
       disabled={disabled}
       onClick={onPick}
-      className="voyage-theme-tile harbor-tile group relative h-[132px] w-full overflow-hidden rounded-md text-start ring-1 ring-edge-soft hover:shadow-[0_26px_50px_-24px_rgba(0,0,0,0.7)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/60 disabled:pointer-events-none disabled:opacity-70"
+      className="voyage-theme-tile havoc-tile group relative h-[132px] w-full overflow-hidden rounded-md text-start ring-1 ring-edge-soft hover:shadow-[0_26px_50px_-24px_rgba(0,0,0,0.7)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/60 disabled:pointer-events-none disabled:opacity-70"
       style={{ background: `linear-gradient(150deg, ${pal.from}, ${pal.to})` }}
     >
       {theme.backdrop && (
@@ -165,7 +165,7 @@ function ThemeTile({
             draggable={false}
             loading="lazy"
             onLoad={() => setLoaded(true)}
-            className={`harbor-tile-art absolute inset-0 h-full w-full object-cover object-[center_30%] ${
+            className={`havoc-tile-art absolute inset-0 h-full w-full object-cover object-[center_30%] ${
               loaded ? "opacity-100" : "opacity-0"
             }`}
           />
@@ -190,12 +190,12 @@ function ThemeTile({
       />
       <span
         aria-hidden
-        className="harbor-tile-keel absolute inset-x-0 bottom-0 h-0.5"
+        className="havoc-tile-keel absolute inset-x-0 bottom-0 h-0.5"
         style={{ background: theme.accent }}
       />
       <span className="absolute inset-x-4 bottom-3.5 flex min-w-0 flex-col gap-0.5">
         <span
-          className="harbor-tile-genre text-[10px] font-semibold uppercase tracking-[0.18em]"
+          className="havoc-tile-genre text-[10px] font-semibold uppercase tracking-[0.18em]"
           style={{ "--tile-accent": theme.accent } as CSSProperties}
         >
           {theme.genre ?? "Wildcard"}

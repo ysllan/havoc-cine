@@ -83,7 +83,7 @@ test("New episodes row dismissal isolates by profile scopeKey", () => {
 
 test("openMyProfile in Nuvio mode resolves primary profile handle directly", async () => {
   localStorage.clear();
-  localStorage.setItem("harbor.account-provider", "nuvio");
+  localStorage.setItem("havoc.account-provider", "nuvio");
   saveNuvioState({
     session: {
       access_token: "mock-nuvio-token",
@@ -116,11 +116,11 @@ test("openMyProfile in Nuvio mode resolves primary profile handle directly", asy
 
 test("signOutNuvio purges all nuvio cache, resets provider to stremio, and dispatches change events", async () => {
   localStorage.clear();
-  localStorage.setItem("harbor.account-provider", "nuvio");
-  localStorage.setItem("harbor.settings", JSON.stringify({ accountProvider: "nuvio" }));
-  localStorage.setItem("harbor.settings.shared", JSON.stringify({ accountProvider: "nuvio" }));
-  localStorage.setItem("harbor.nuvio.local-cw.1", JSON.stringify([{ id: "tt123" }]));
-  localStorage.setItem("harbor.newEpisodes.dismissed.nuvio.1", JSON.stringify(["tt123:1:1"]));
+  localStorage.setItem("havoc.account-provider", "nuvio");
+  localStorage.setItem("havoc.settings", JSON.stringify({ accountProvider: "nuvio" }));
+  localStorage.setItem("havoc.settings.shared", JSON.stringify({ accountProvider: "nuvio" }));
+  localStorage.setItem("havoc.nuvio.local-cw.1", JSON.stringify([{ id: "tt123" }]));
+  localStorage.setItem("havoc.newEpisodes.dismissed.nuvio.1", JSON.stringify(["tt123:1:1"]));
 
   saveNuvioState({
     session: {
@@ -139,27 +139,27 @@ test("signOutNuvio purges all nuvio cache, resets provider to stremio, and dispa
   const onProvider = (e: Event) => {
     providerChanged = (e as CustomEvent)?.detail?.provider;
   };
-  window.addEventListener("harbor:account-provider-changed", onProvider);
+  window.addEventListener("havoc:account-provider-changed", onProvider);
 
   await signOutNuvio();
-  window.removeEventListener("harbor:account-provider-changed", onProvider);
+  window.removeEventListener("havoc:account-provider-changed", onProvider);
 
   // Must reset accountProvider to stremio
-  assert.equal(localStorage.getItem("harbor.account-provider"), "stremio");
+  assert.equal(localStorage.getItem("havoc.account-provider"), "stremio");
   assert.equal(
-    JSON.parse(localStorage.getItem("harbor.settings") || "{}").accountProvider,
+    JSON.parse(localStorage.getItem("havoc.settings") || "{}").accountProvider,
     "stremio",
   );
   assert.equal(providerChanged, "stremio");
 
   // Nuvio cache keys must be purged
-  assert.equal(localStorage.getItem("harbor.nuvio.local-cw.1"), null);
-  assert.equal(localStorage.getItem("harbor.newEpisodes.dismissed.nuvio.1"), null);
+  assert.equal(localStorage.getItem("havoc.nuvio.local-cw.1"), null);
+  assert.equal(localStorage.getItem("havoc.newEpisodes.dismissed.nuvio.1"), null);
 });
 
 test("Trakt watchlist export and import work with Nuvio library in Nuvio mode", async () => {
   localStorage.clear();
-  localStorage.setItem("harbor.account-provider", "nuvio");
+  localStorage.setItem("havoc.account-provider", "nuvio");
   saveNuvioState({
     session: {
       access_token: "mock-token",
@@ -220,7 +220,7 @@ test("View my profile is restricted to primary profile in Stremio and Nuvio", as
     await import("../src/lib/active-profile-id.ts");
 
   // Nuvio mode: slot 1 is primary, slot 2 is secondary
-  localStorage.setItem("harbor.account-provider", "nuvio");
+  localStorage.setItem("havoc.account-provider", "nuvio");
   saveNuvioState({ activeProfileIndex: 1, profiles: [], lastSyncedAt: Date.now() });
   assert.equal(activeProfileIsPrimary(), true);
 
@@ -228,7 +228,7 @@ test("View my profile is restricted to primary profile in Stremio and Nuvio", as
   assert.equal(activeProfileIsPrimary(), false);
 
   // Stremio mode: primary flag or first profile
-  localStorage.setItem("harbor.account-provider", "stremio");
+  localStorage.setItem("havoc.account-provider", "stremio");
   const profiles = [
     { id: "p1", name: "Captain", isPrimary: true },
     { id: "p2", name: "Guest", isPrimary: false },
@@ -237,16 +237,16 @@ test("View my profile is restricted to primary profile in Stremio and Nuvio", as
   assert.equal(isStremioActivePrimary(profiles[1], profiles), false);
 });
 
-test("openMyProfile prioritizes Harbor-authorized handle over profile name in Nuvio mode", async () => {
+test("openMyProfile prioritizes Havoc Cine-authorized handle over profile name in Nuvio mode", async () => {
   localStorage.clear();
-  localStorage.setItem("harbor.account-provider", "nuvio");
+  localStorage.setItem("havoc.account-provider", "nuvio");
   saveNuvioState({
     session: {
       access_token: "tok",
       refresh_token: "ref",
       expires_at: Date.now() + 3600,
       token_type: "bearer",
-      user: { id: "u1", email: "nuvio@harbor.local" },
+      user: { id: "u1", email: "nuvio@havoc.local" },
     },
     profiles: [
       { profile_index: 1, name: "Heisenberg" },
@@ -258,12 +258,12 @@ test("openMyProfile prioritizes Harbor-authorized handle over profile name in Nu
 
   const { reloadSession } = await import("../src/lib/theme-auth.ts");
 
-  // 1. With Harbor authorized session, handle must be author.handle ("walter_harbor"), NOT profile name ("heisenberg")
+  // 1. With Havoc Cine authorized session, handle must be author.handle ("walter_havoc"), NOT profile name ("heisenberg")
   localStorage.setItem(
-    "harbor.theme-session.nuvio",
+    "havoc.theme-session.nuvio",
     JSON.stringify({
-      token: "tok_harbor",
-      user: { id: "auth1", username: "Walter", handle: "walter_harbor" },
+      token: "tok_havoc",
+      user: { id: "auth1", username: "Walter", handle: "walter_havoc" },
     }),
   );
   reloadSession(true);
@@ -282,11 +282,11 @@ test("openMyProfile prioritizes Harbor-authorized handle over profile name in Nu
   unsub();
 
   assert.equal(ok, true);
-  assert.equal(openedHandle, "walter_harbor");
+  assert.equal(openedHandle, "walter_havoc");
   assert.equal(isMyProfileOpt, true);
 
-  // 2. Without Harbor session, handle falls back to primary profile name ("heisenberg")
-  localStorage.removeItem("harbor.theme-session.nuvio");
+  // 2. Without Havoc Cine session, handle falls back to primary profile name ("heisenberg")
+  localStorage.removeItem("havoc.theme-session.nuvio");
   reloadSession(true);
 
   unsub = subscribeOpenProfile((h, opts) => {
@@ -333,7 +333,7 @@ test("transferPrimaryNuvioProfile rolls back and leaves data intact if backend r
       refresh_token: "ref",
       expires_at: Date.now() + 3600,
       token_type: "bearer",
-      user: { id: "u_test", email: "test@harbor.local" },
+      user: { id: "u_test", email: "test@havoc.local" },
     },
     profiles: [
       { profile_index: 1, name: "Profile 1 Original" },
@@ -344,8 +344,8 @@ test("transferPrimaryNuvioProfile rolls back and leaves data intact if backend r
   });
 
   // Store slot-specific data for slot 1 and slot 2
-  localStorage.setItem("harbor.localcw.v1.nuvio-1", JSON.stringify([{ id: "item1" }]));
-  localStorage.setItem("harbor.localcw.v1.nuvio-2", JSON.stringify([{ id: "item2" }]));
+  localStorage.setItem("havoc.localcw.v1.nuvio-1", JSON.stringify([{ id: "item1" }]));
+  localStorage.setItem("havoc.localcw.v1.nuvio-2", JSON.stringify([{ id: "item2" }]));
 
   // Mock global fetch to reject sync_push_profiles
   const originalFetch = globalThis.fetch;
@@ -367,8 +367,8 @@ test("transferPrimaryNuvioProfile rolls back and leaves data intact if backend r
     assert.equal(success, false, "Transfer must fail when backend rejects push");
 
     // Local data must NOT be swapped!
-    const cw1 = localStorage.getItem("harbor.localcw.v1.nuvio-1");
-    const cw2 = localStorage.getItem("harbor.localcw.v1.nuvio-2");
+    const cw1 = localStorage.getItem("havoc.localcw.v1.nuvio-1");
+    const cw2 = localStorage.getItem("havoc.localcw.v1.nuvio-2");
     assert.match(cw1 ?? "", /item1/, "Slot 1 data must remain intact and not swapped on failure");
     assert.match(cw2 ?? "", /item2/, "Slot 2 data must remain intact and not swapped on failure");
   } finally {

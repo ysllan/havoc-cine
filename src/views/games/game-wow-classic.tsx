@@ -48,7 +48,7 @@ export function GameWowClassicCompanion({
   active: boolean;
   profile: string;
 }) {
-  const key = `harbor.games.wow.region:${profile}:${edition}`;
+  const key = `havoc.games.wow.region:${profile}:${edition}`;
   const [region, setRegion] = useState(() => readRegion(key));
   return (
     <ClassicRealms

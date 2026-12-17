@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { scanKotlin, hitsFor, STRICT, WIDE } from "./tv-strings-scan.mjs";
 
-const sourceDir = resolve("android-native/app/src/main/java/com/harbor/tv");
+const sourceDir = resolve("android-native/app/src/main/java/com/havoc/tv");
 if (!existsSync(sourceDir)) {
   console.log("check-tv-strings: skipped, android-native/ is not in this checkout");
   process.exit(0);
@@ -126,7 +126,7 @@ if (strictAdded.length) {
     strictAdded.map((item) => `${item.name}: ${JSON.stringify(item.value)}`).join("\n"),
   );
   console.error("");
-  console.error("Move each to res/values/strings.xml and read it through HarborText.get,");
+  console.error("Move each to res/values/strings.xml and read it through HavocText.get,");
   console.error("or if it is not user-facing copy, record it with --update and say why.");
   process.exitCode = 1;
 } else {

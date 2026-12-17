@@ -9,7 +9,7 @@ export default {
   "Beta version": "إصدار بيتا",
   "Choose a tested beta": "اختر إصدار بيتا مختبَرًا",
   "Beta {version}": "بيتا {version}",
-  "Harbor saves a local recovery backup before installing. It can contain account details. Old backups are not restored automatically, and recovery files use extra disk space.":
+  "Havoc Cine saves a local recovery backup before installing. It can contain account details. Old backups are not restored automatically, and recovery files use extra disk space.":
     "يحفظ HAVOC CINE نسخة استرداد محلية قبل التثبيت. قد تحتوي على بيانات حسابات. لا تُستعاد النسخ القديمة تلقائيًا، وتستهلك ملفات الاسترداد مساحة إضافية.",
   "Install beta {version} and restart? This replaces the experimental app, not your current settings.":
     "هل تريد تثبيت بيتا {version} وإعادة التشغيل؟ سيُستبدل التطبيق التجريبي المبكر، وليس إعداداتك الحالية.",
@@ -34,16 +34,16 @@ export default {
   Beta: "بيتا",
   Stable: "مستقر",
   "Test upcoming changes": "اختبر التغييرات القادمة",
-  "Available to Harbor accounts with a Tester, Moderator, Admin, or Dev badge.":
+  "Available to Havoc Cine accounts with a Tester, Moderator, Admin, or Dev badge.":
     "متاح لحسابات HAVOC CINE التي تحمل شارة المختبِر أو المشرف أو المسؤول أو المطوّر.",
   "Return to a regular build": "العودة إلى إصدار عادي",
-  "Experimental access requires a Harbor account with a Tester, Moderator, Admin, or Dev badge.":
+  "Experimental access requires a Havoc Cine account with a Tester, Moderator, Admin, or Dev badge.":
     "يتطلب الوصول إلى الإصدارات التجريبية حساب HAVOC CINE يحمل شارة المختبِر أو المشرف أو المسؤول أو المطوّر.",
   "Public test builds for anyone who wants to try upcoming fixes. No invitation or special account is needed.":
     "إصدارات اختبار عامة لكل من يريد تجربة الإصلاحات القادمة. لا تحتاج إلى دعوة أو حساب خاص.",
-  "These builds may crash or change your settings. Back up Harbor before installing. Downloads and installation still require your approval.":
+  "These builds may crash or change your settings. Back up Havoc Cine before installing. Downloads and installation still require your approval.":
     "قد تتعطل هذه الإصدارات أو تغيّر إعداداتك. احفظ نسخة احتياطية من HAVOC CINE قبل التثبيت. لن يبدأ التنزيل أو التثبيت إلا بموافقتك.",
-  "Installed: Harbor {version}": "المثبّت: HAVOC CINE {version}",
+  "Installed: Havoc Cine {version}": "المثبّت: HAVOC CINE {version}",
   "Update channel: {channel}": "قناة التحديث: {channel}",
   "Experimental in-app updates are available only in the Windows and macOS desktop apps.":
     "التحديثات التجريبية المبكرة داخل التطبيق متاحة فقط في تطبيقي Windows وmacOS لسطح المكتب.",
@@ -75,8 +75,8 @@ export default {
     "تغيّر الإصدار التجريبي المبكر أثناء التحقق. تحقّق مجددًا قبل التنزيل.",
   "Couldn't check experimental builds. Check your connection and try again.":
     "تعذّر التحقق من الإصدارات التجريبية المبكرة. تحقّق من اتصالك وحاول مجددًا.",
-  "Couldn't verify your Harbor account access. Check your connection and try again.":
-    "تعذّر التحقق من صلاحية حساب Harbor. تحقّق من اتصالك وحاول مجددًا.",
-  "Harbor Shipyard did not finish updating Harbor. Check for updates to try again.":
+  "Couldn't verify your Havoc Cine account access. Check your connection and try again.":
+    "تعذّر التحقق من صلاحية حساب Havoc Cine. تحقّق من اتصالك وحاول مجددًا.",
+  "Havoc Cine Installer did not finish updating Havoc Cine. Check for updates to try again.":
     "لم يُكمل مثبّت HAVOC CINE التحديث. تحقّق من التحديثات للمحاولة مجددًا.",
 };

@@ -110,8 +110,8 @@ export function PortHoverCard({
     const rtl = document.documentElement.dir === "rtl";
     const style = getComputedStyle(document.documentElement);
     const dock =
-      (parseFloat(style.getPropertyValue("--harbor-music-dock")) || 0) +
-      (parseFloat(style.getPropertyValue("--harbor-viewport-bottom")) || 0);
+      (parseFloat(style.getPropertyValue("--havoc-music-dock")) || 0) +
+      (parseFloat(style.getPropertyValue("--havoc-viewport-bottom")) || 0);
     setSpot(
       placeBeside(
         anchor,

@@ -9,7 +9,7 @@ pub(crate) static SERIAL: Mutex<()> = Mutex::new(());
 struct Fixture(PathBuf);
 impl Fixture {
     fn new() -> Self {
-        let root = std::env::var_os("HARBOR_GAME_TEST_ROOT")
+        let root = std::env::var_os("HAVOC_GAME_TEST_ROOT")
             .map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir)
             .join(format!("archive-{}", uuid::Uuid::new_v4()));
@@ -197,7 +197,7 @@ fn external_disk_use_stops_extraction_cleans_stage_and_allows_reviewed_retry() {
         .unwrap()
         .file_name()
         .to_string_lossy()
-        .starts_with(".harbor-extract-")));
+        .starts_with(".havoc-extract-")));
     assert_eq!(storage.other_reserved("drive", &[]), 0);
     assert_eq!(fs::read(&source).unwrap(), original);
     assert!(prepared("fixture", &plan.token).is_ok());
@@ -341,7 +341,7 @@ fn cancellation_and_destination_race_remove_only_the_owned_stage() {
         .unwrap()
         .file_name()
         .to_string_lossy()
-        .starts_with(".harbor-extract-")));
+        .starts_with(".havoc-extract-")));
     let plan = review(&path).unwrap();
     let target = f.0.join("Race");
     let result = extract(
@@ -513,7 +513,7 @@ fn tar_revalidates_reviewed_content_and_does_not_publish_on_cancel() {
         .unwrap()
         .file_name()
         .to_string_lossy()
-        .starts_with(".harbor-extract-")));
+        .starts_with(".havoc-extract-")));
     let plan = review(&source).unwrap();
     fs::write(&source, b"changed after review").unwrap();
     assert_eq!(run(&f, &plan, "Changed").err(), Some("archive_changed"));

@@ -171,7 +171,7 @@ export default {
 
   "games.sources.discovery.change": "更改链接",
 
-  "games.sources.discovery.harbor": "HAVOC CINE 目录",
+  "games.sources.discovery.havoc": "HAVOC CINE 目录",
 
   "games.sources.discovery.community": "兼容 Hydra 的目录",
 

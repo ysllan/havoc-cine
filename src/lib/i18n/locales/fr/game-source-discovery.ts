@@ -42,12 +42,12 @@ export default {
 
   "games.sources.site.title": "Ouvrir un site",
   "games.sources.site.note":
-    "Collez une page de téléchargement de n'importe quel site. HAVOC CINE l'ouvre dans sa propre fenêtre, vous y choisissez le fichier, et il arrive dans Harbor.",
+    "Collez une page de téléchargement de n'importe quel site. HAVOC CINE l'ouvre dans sa propre fenêtre, vous y choisissez le fichier, et il arrive dans Havoc Cine.",
   "games.sources.site.url": "Lien de la page",
   "games.sources.site.open": "Ouvrir le site",
   "games.sources.site.invalid": "Ce doit être un lien https public.",
   "games.sources.browser.intro":
-    "Aucun compte de débridage nécessaire. Choisissez un fichier sur {host}, puis son emplacement dans Harbor.",
+    "Aucun compte de débridage nécessaire. Choisissez un fichier sur {host}, puis son emplacement dans Havoc Cine.",
   "games.sources.browser.fallback":
     "Si le téléchargement ne démarre pas tout seul, utilisez le lien de secours affiché par {host}. HAVOC CINE récupère quand même le fichier.",
 
@@ -61,7 +61,7 @@ export default {
   "games.sources.browser.another": "Choisir un autre fichier",
 
   "games.sources.browser.failed":
-    "{host} n’a pas pu transmettre ce fichier à Harbor. Réessayez ou ouvrez-le sur {host}.",
+    "{host} n’a pas pu transmettre ce fichier à Havoc Cine. Réessayez ou ouvrez-le sur {host}.",
 
   "games.sources.browser.timeout":
     "Le délai de sélection a expiré. Rouvrez {host} pour choisir un fichier.",
@@ -198,7 +198,7 @@ export default {
 
   "games.sources.discovery.change": "Modifier le lien",
 
-  "games.sources.discovery.harbor": "Catalogue HAVOC CINE",
+  "games.sources.discovery.havoc": "Catalogue HAVOC CINE",
 
   "games.sources.discovery.community": "Catalogue compatible avec Hydra",
 
@@ -208,7 +208,7 @@ export default {
     "Seules les entrées du catalogue sont enregistrées. Les fichiers sont téléchargés quand vous les choisissez.",
 
   "games.sources.source_no_catalog":
-    "Ce site ne publie aucun lien de catalogue lisible par Harbor. Collez plutôt le lien de son catalogue JSON.",
+    "Ce site ne publie aucun lien de catalogue lisible par Havoc Cine. Collez plutôt le lien de son catalogue JSON.",
 
   "games.sources.source_url":
     "Saisissez une adresse web, une URL HTTP(S) de catalogue ou un lien d’installation Hydra.",

@@ -3,9 +3,9 @@ const ebookSources: Record<string, string> = {
     "Uzantıları yalnızca yasal olarak erişebileceğiniz içerikler için kullanın: kamu malı kitaplar, lisanslı içerikler veya yasaların izin verdiği kullanımlar.",
   "You are responsible for checking copyright status, local law, and each source’s terms.":
     "Telif hakkı durumunu, yerel yasaları ve her kaynağın koşullarını kontrol etmek sizin sorumluluğunuzdadır.",
-  "Extensions come from repositories you add. Harbor does not verify their content rights.":
+  "Extensions come from repositories you add. Havoc Cine does not verify their content rights.":
     "Uzantılar, eklediğiniz depolardan gelir. HAVOC CINE, içeriklerinin kullanım haklarını doğrulamaz.",
-  "Harbor does not support copyright infringement.": "HAVOC CINE, telif hakkı ihlallerini desteklemez.",
+  "Havoc Cine does not support copyright infringement.": "HAVOC CINE, telif hakkı ihlallerini desteklemez.",
   "Copyright & third-party sources": "Telif hakkı ve üçüncü taraf kaynakları",
   "Build a source for a library you are authorized to access.":
     "Erişim yetkiniz olan bir kitaplık için kaynak oluşturun.",

@@ -57,13 +57,13 @@ export function detailImdbRating(input: {
   detailSource?: "imdb" | "tmdb";
   cinemeta?: unknown;
   omdb?: unknown;
-  harbor?: unknown;
+  havoc?: unknown;
 }): string | undefined {
   const imdbId = input.id.startsWith("tt") ? input.id : input.detailId;
   // Services first, matching the order the shared src/lib/imdb-rating.ts uses for the hero cards, so
   // one title cannot show two different IMDb numbers. The metadata terms stay as fallbacks.
   const candidates = [
-    input.harbor,
+    input.havoc,
     input.omdb,
     input.cinemeta,
     input.id.startsWith("tt") ? input.inline : undefined,

@@ -26,14 +26,14 @@ function stepsFor(kind: BundleKind, t: Translate): Step[] {
       icon: Wand2,
       title: t("Any size works, we optimize it"),
       body: t(
-        "Drop in art at any resolution. Harbor resizes and compresses anything oversized for you, so nothing gets skipped for being too big. Square PNGs with a transparent background look best.",
+        "Drop in art at any resolution. Havoc Cine resizes and compresses anything oversized for you, so nothing gets skipped for being too big. Square PNGs with a transparent background look best.",
       ),
     },
     {
       icon: Film,
       title: t("Animated GIFs are welcome"),
       body: t(
-        "Want a badge that moves? Drop in a GIF up to 8 MB. Harbor shrinks it down and converts it to a lightweight animated format so it stays crisp and loads fast. Keep it small and looping.",
+        "Want a badge that moves? Drop in a GIF up to 8 MB. Havoc Cine shrinks it down and converts it to a lightweight animated format so it stays crisp and loads fast. Keep it small and looping.",
       ),
     },
     {
@@ -158,7 +158,7 @@ export function NamingGuideModal({
             <div className="flex flex-col gap-4">
               {groups.map((g) => (
                 <div key={g.title} className="flex flex-col gap-2">
-                  <span className="harbor-settings-label">{t(g.title)}</span>
+                  <span className="havoc-settings-label">{t(g.title)}</span>
                   <div className="flex flex-wrap gap-2">
                     {g.items.map((it) => {
                       const file = `${it.key}.png`;

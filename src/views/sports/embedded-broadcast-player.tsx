@@ -94,7 +94,7 @@ function BroadcastPlayer({
           stream.platform === "youtube" ? "autoplay=1" : "autoplay=true",
         )
       : rawEmbed;
-  // Twitch refuses an iframe at Harbor's packaged origin, so the channel plays top-level.
+  // Twitch refuses an iframe at Havoc Cine's packaged origin, so the channel plays top-level.
   const windowUrl = playback?.mode === "window" ? playback.url : null;
   const external = esportsExternalUrl(stream.url);
   const chatPopoutUrl = esportsChatPopoutUrl(stream);
@@ -159,8 +159,8 @@ function BroadcastPlayer({
       if (detached || docked) close();
       else restoreDock();
     };
-    window.addEventListener("harbor:local-back", back);
-    return () => window.removeEventListener("harbor:local-back", back);
+    window.addEventListener("havoc:local-back", back);
+    return () => window.removeEventListener("havoc:local-back", back);
   }, [detached, docked, close, restoreDock]);
   useEffect(() => {
     const element = root.current;
@@ -204,7 +204,7 @@ function BroadcastPlayer({
       if ("__TAURI_INTERNALS__" in window) {
         await invoke("browser_open", { url: chatPopoutUrl });
         const { Window: NativeWindow, LogicalSize } = await import("@tauri-apps/api/window");
-        const chatWindow = await NativeWindow.getByLabel("harbor-browser");
+        const chatWindow = await NativeWindow.getByLabel("havoc-browser");
         await chatWindow?.setSize(new LogicalSize(400, 640)).catch(() => {});
       } else openUrl(chatPopoutUrl);
     } catch {

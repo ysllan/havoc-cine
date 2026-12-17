@@ -139,7 +139,7 @@ test("Japanese animation needs no mapping request and repeated concurrent IDs sh
 
 test("old negative classifications cannot suppress the corrected mapping check", async () => {
   const h = fixture({
-    "harbor.anime.notanime.v1": JSON.stringify({ t: Date.now(), ids: ["tt105"] }),
+    "havoc.anime.notanime.v1": JSON.stringify({ t: Date.now(), ids: ["tt105"] }),
   });
   h.metadata.set("tt105", { genres: ["Animation"], country: "China" });
   h.mapping.set("tt105", 505);
@@ -179,13 +179,13 @@ test("detected anime are written in one batch and flushed when the page goes awa
     { _id: "tt201", type: "series" },
     { _id: "tt202", type: "series" },
   ]);
-  assert.equal(h.storage.has("harbor.anime.detected.v2"), false);
+  assert.equal(h.storage.has("havoc.anime.detected.v2"), false);
   h.pageListeners.get("pagehide")?.();
-  assert.deepEqual(JSON.parse(h.storage.get("harbor.anime.detected.v2") ?? "[]").sort(), [
+  assert.deepEqual(JSON.parse(h.storage.get("havoc.anime.detected.v2") ?? "[]").sort(), [
     "tt201",
     "tt202",
   ]);
-  assert.equal(h.writes.filter((k) => k === "harbor.anime.detected.v2").length, 1);
+  assert.equal(h.writes.filter((k) => k === "havoc.anime.detected.v2").length, 1);
 });
 
 test("a failed batch write of detected anime is retried when the page goes away", async () => {
@@ -194,10 +194,10 @@ test("a failed batch write of detected anime is retried when the page goes away"
   await h.api.detectAnimeForCw([{ _id: "tt301", type: "series" }]);
   h.io.failWrites = true;
   for (const run of h.timers.splice(0)) run();
-  assert.equal(h.storage.has("harbor.anime.detected.v2"), false);
+  assert.equal(h.storage.has("havoc.anime.detected.v2"), false);
   h.io.failWrites = false;
   h.pageListeners.get("pagehide")?.();
-  assert.deepEqual(JSON.parse(h.storage.get("harbor.anime.detected.v2") ?? "[]"), ["tt301"]);
+  assert.deepEqual(JSON.parse(h.storage.get("havoc.anime.detected.v2") ?? "[]"), ["tt301"]);
   // Once written, a later pagehide has nothing left to write.
   const count = h.writes.length;
   h.pageListeners.get("pagehide")?.();

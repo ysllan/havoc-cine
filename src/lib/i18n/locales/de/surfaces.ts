@@ -21,7 +21,7 @@ const surfaces: Record<string, string> = {
   "Add a custom award type": "Benutzerdefinierten Auszeichnungstyp hinzufügen",
   "Add a display name first. It is the name shown on your profile.":
     "Füge zuerst einen Anzeigenamen hinzu. Dieser Name wird in deinem Profil angezeigt.",
-  "Add a series above and Harbor will grab each new episode as it airs, on your terms.":
+  "Add a series above and Havoc Cine will grab each new episode as it airs, on your terms.":
     "Füge oben eine Serie hinzu, und HAVOC CINE lädt jede neue Folge nach deinen Vorgaben herunter, sobald sie erscheint.",
   "Add a series to auto-download": "Serie zum automatischen Herunterladen hinzufügen",
   "Add art to at least one slot to continue.":
@@ -86,8 +86,8 @@ const surfaces: Record<string, string> = {
     "Bücher, die du deinem Regal hinzufügst, werden hier angezeigt.",
   "Books you save will appear here": "Bücher, die du speicherst, erscheinen hier",
   "Brand name": "Markenname",
-  "Bring trusted source packages aboard through Harbor’s isolated extension worker.":
-    "Hole vertrauenswürdige Quellpakete über Harbors isolierten Erweiterungs-Worker an Bord.",
+  "Bring trusted source packages aboard through Havoc Cine’s isolated extension worker.":
+    "Hole vertrauenswürdige Quellpakete über Havoc Cines isolierten Erweiterungs-Worker an Bord.",
   "Browse community": "Community durchsuchen",
   "Browse eBooks": "eBooks durchsuchen",
   "Browsing {section}. Change section": "Du durchsuchst {section}. Bereich wechseln",
@@ -99,8 +99,8 @@ const surfaces: Record<string, string> = {
   "CSS {css} · HTML {html} · JS {js}": "CSS {css} · HTML {html} · JS {js}",
   "CSS, HTML and JS layered over the whole app. Optional for built-in layouts, required for custom chrome.":
     "CSS, HTML und JS über der gesamten App. Optional für integrierte Layouts, erforderlich für eine benutzerdefinierte Oberfläche.",
-  "Call these from onclick handlers or your theme JS. They are stable and safe: each one drives the real Harbor feature, so your chrome never goes stale when Harbor adds menu items.":
-    "Rufe diese über onclick-Handler oder das JS deines Themes auf. Sie sind stabil und sicher: Jede Funktion steuert die echte Harbor-Funktion, sodass deine Oberfläche immer aktuell bleibt, wenn HAVOC CINE Menüpunkte hinzufügt.",
+  "Call these from onclick handlers or your theme JS. They are stable and safe: each one drives the real Havoc Cine feature, so your chrome never goes stale when Havoc Cine adds menu items.":
+    "Rufe diese über onclick-Handler oder das JS deines Themes auf. Sie sind stabil und sicher: Jede Funktion steuert die echte Havoc Cine-Funktion, sodass deine Oberfläche immer aktuell bleibt, wenn HAVOC CINE Menüpunkte hinzufügt.",
   "Cancel Edge TTS generation": "Edge-TTS-Erzeugung abbrechen",
   "Cancel audio generation": "Audiogenerierung abbrechen",
   "Celebrated works of literary fiction": "Gefeierte Werke der anspruchsvollen Literatur",
@@ -133,7 +133,7 @@ const surfaces: Record<string, string> = {
   "Complete-chapter generation progress":
     "Fortschritt bei der Erzeugung des vollständigen Kapitels",
   "Congrats! Tap to view your badges.": "Glückwunsch! Tippe, um deine Abzeichen anzusehen.",
-  "Connect books you own, trusted reading sources, and metadata services. Harbor keeps the shelf coherent while every source stays under your control.":
+  "Connect books you own, trusted reading sources, and metadata services. Havoc Cine keeps the shelf coherent while every source stays under your control.":
     "Verbinde Bücher, die dir gehören, vertrauenswürdige Lesequellen und Metadatendienste. HAVOC CINE hält das Bücherregal übersichtlich, während jede Quelle unter deiner Kontrolle bleibt.",
   "Connect to your computer to manage your library.":
     "Verbinde dich mit deinem Computer, um deine Mediathek zu verwalten.",
@@ -188,8 +188,8 @@ const surfaces: Record<string, string> = {
   "Delete saved audio": "Gespeichertes Audio löschen",
   "Diacritic-insensitive · results ahead stay sealed":
     "Unabhängig von Diakritika · nachfolgende Ergebnisse bleiben verborgen",
-  "Dispatched on window. Listen from your theme JS to react to Harbor's lifecycle.":
-    "Wird auf window ausgelöst. Lausche im JS deines Themes auf das Ereignis, um auf Harbors Lebenszyklus zu reagieren.",
+  "Dispatched on window. Listen from your theme JS to react to Havoc Cine's lifecycle.":
+    "Wird auf window ausgelöst. Lausche im JS deines Themes auf das Ereignis, um auf Havoc Cines Lebenszyklus zu reagieren.",
   "Distinguished fiction honored by the Pulitzer Prize":
     "Herausragende, mit dem Pulitzer-Preis ausgezeichnete Belletristik",
   "Dolby Vision unsupported": "Dolby Vision nicht unterstützt",
@@ -198,7 +198,7 @@ const surfaces: Record<string, string> = {
   "Download interrupted": "Download unterbrochen",
   "Download {file}": "{file} herunterladen",
   "Downloading shaders…": "Shader werden heruntergeladen…",
-  "Drop in art at any resolution. Harbor resizes and compresses anything oversized for you, so nothing gets skipped for being too big. Square PNGs with a transparent background look best.":
+  "Drop in art at any resolution. Havoc Cine resizes and compresses anything oversized for you, so nothing gets skipped for being too big. Square PNGs with a transparent background look best.":
     "Füge eine Grafik in beliebiger Auflösung hinzu. HAVOC CINE verkleinert und komprimiert alles, was zu groß ist, sodass nichts allein wegen seiner Größe übersprungen wird. Quadratische PNGs mit transparentem Hintergrund sehen am besten aus.",
   "Drop many images, GIFs, or a .zip at once. Name each file after its slot ({example}) and we match them. Any size is fine, we resize big images and keep animated GIFs light.":
     "Lege mehrere Bilder, GIFs oder eine .zip-Datei auf einmal ab. Benenne jede Datei nach ihrem Platz ({example}), dann ordnen wir sie zu. Die Größe spielt keine Rolle: Wir verkleinern große Bilder und halten animierte GIFs kompakt.",
@@ -219,7 +219,7 @@ const surfaces: Record<string, string> = {
   "Even after auto-shrinking this image is still too big to store. Try one with a tighter crop.":
     "Selbst nach der automatischen Verkleinerung ist dieses Bild noch zu groß zum Speichern. Versuche es mit einem engeren Ausschnitt.",
   "Every slot name": "Alle Slotnamen",
-  "Every surface in Harbor maps to one of these 12 variables.":
+  "Every surface in Havoc Cine maps to one of these 12 variables.":
     "Jede Oberfläche in HAVOC CINE ist einer dieser 12 Variablen zugeordnet.",
   "Every theme is sandboxed, scanned, and reviewed before it reaches the library, so you can try any look without a second thought.":
     "Jedes Design läuft in einer Sandbox und wird gescannt sowie geprüft, bevor es in die Mediathek gelangt. So kannst du jedes Erscheinungsbild bedenkenlos ausprobieren.",
@@ -231,18 +231,18 @@ const surfaces: Record<string, string> = {
   "Featured pick": "Besondere Empfehlung",
   "Featured theme": "Hervorgehobenes Design",
   Fiction: "Belletristik",
-  "File is not a Harbor layout profile.": "Die Datei ist kein Harbor-Layoutprofil.",
+  "File is not a Havoc Cine layout profile.": "Die Datei ist kein Havoc Cine-Layoutprofil.",
   "Filter eBooks": "eBooks filtern",
   "Find a word or passage": "Wort oder Passage suchen",
   "Floating orbs over the canvas.": "Schwebende Kugeln über der Zeichenfläche.",
   Folder: "Ordner",
-  "Folder selection is available in the Harbor app":
-    "Ordnerauswahl ist in der Harbor-App verfügbar",
+  "Folder selection is available in the Havoc Cine app":
+    "Ordnerauswahl ist in der Havoc Cine-App verfügbar",
   "Follow them out?": "Willst du ihnen nach draußen folgen?",
   "Font tokens": "Schriftart-Tokens",
   "Fresh from the community": "Neu aus der Community",
   "From the Installed Source": "Aus der installierten Quelle",
-  "GPU shaders that sharpen lines and clean up gradients on anime as it plays. Pick a mode, Harbor handles the shaders.":
+  "GPU shaders that sharpen lines and clean up gradients on anime as it plays. Pick a mode, Havoc Cine handles the shaders.":
     "GPU-Shader, die beim Abspielen von Anime Linien schärfen und Verläufe glätten. Wähle einen Modus, HAVOC CINE kümmert sich um die Shader.",
   "Get theme": "Design herunterladen",
   "Get your free TheTVDB key": "Hol dir deinen kostenlosen TheTVDB-Schlüssel",
@@ -260,13 +260,13 @@ const surfaces: Record<string, string> = {
   "HEVC unsupported": "HEVC nicht unterstützt",
   "HTML and CSS are each capped at 16,384 characters.":
     "HTML und CSS sind jeweils auf 16.384 Zeichen begrenzt.",
-  "Harbor Reader": "HAVOC CINE Reader",
-  "Harbor Staff": "Harbor-Team",
-  "Harbor eBook": "Harbor-E-Book",
-  "Harbor never hosts your books.": "HAVOC CINE speichert deine Bücher nie auf eigenen Servern.",
-  "Harbor snippet": "Harbor-Codeausschnitt",
-  "Harbor theme": "Harbor-Design",
-  "Harbor, from a public domain frame": "HAVOC CINE, aus einem gemeinfreien Einzelbild",
+  "Havoc Cine Reader": "HAVOC CINE Reader",
+  "Havoc Cine Staff": "Havoc Cine-Team",
+  "Havoc Cine eBook": "Havoc Cine-E-Book",
+  "Havoc Cine never hosts your books.": "HAVOC CINE speichert deine Bücher nie auf eigenen Servern.",
+  "Havoc Cine snippet": "Havoc Cine-Codeausschnitt",
+  "Havoc Cine theme": "Havoc Cine-Design",
+  "Havoc Cine, from a public domain frame": "HAVOC CINE, aus einem gemeinfreien Einzelbild",
   "Help & feedback": "Hilfe & Feedback",
   "Here for the late-night sci-fi": "Für Science-Fiction bis spät in die Nacht",
   "Hidden from visitors": "Für Besucher ausgeblendet",
@@ -346,7 +346,7 @@ const surfaces: Record<string, string> = {
   "Made a look you love? Share it with the community in a couple of clicks and watch the downloads roll in.":
     "Du hast ein Design erstellt, das dir richtig gut gefällt? Teile es mit wenigen Klicks mit der Community und sieh zu, wie die Downloadzahlen steigen.",
   "Manage eBook sources": "eBook-Quellen verwalten",
-  "Manage every place Harbor can read from, whether it lives on disk or across the web.":
+  "Manage every place Havoc Cine can read from, whether it lives on disk or across the web.":
     "Verwalte alle Quellen, aus denen HAVOC CINE lesen kann, ob auf der Festplatte oder im Web.",
   "Manga adaptation": "Manga-Adaption",
   "Mark as Read": "Als gelesen markieren",
@@ -437,12 +437,12 @@ const surfaces: Record<string, string> = {
   "Offline Reading": "Offline lesen",
   "On Shelf": "Im Regal",
   "One line shown under the name.": "Eine Zeile wird unter dem Namen angezeigt.",
-  "One-time setup downloads the shader pack (about 1 MB) into Harbor. No files to hunt down.":
+  "One-time setup downloads the shader pack (about 1 MB) into Havoc Cine. No files to hunt down.":
     "Bei der einmaligen Einrichtung wird das Shader-Paket (ca. 1 MB) in HAVOC CINE heruntergeladen. Du musst keine Dateien suchen.",
   "Only you can see your friends, badges, activity, and comments. Your name and avatar stay visible.":
     "Nur du kannst deine Freunde, Abzeichen, Aktivitäten und Kommentare sehen. Dein Name und dein Avatar bleiben sichtbar.",
   "Open TheTVDB": "TheTVDB öffnen",
-  "Open a manga on Harbor to control the reader from here.":
+  "Open a manga on Havoc Cine to control the reader from here.":
     "Öffne einen Manga in HAVOC CINE, um die Leseansicht von hier aus zu steuern.",
   "Open a terminal and run: brew install ffmpeg":
     "Öffne ein Terminal und führe Folgendes aus: brew install ffmpeg",
@@ -523,8 +523,8 @@ const surfaces: Record<string, string> = {
   "Rate this pack": "Dieses Paket bewerten",
   "Rate this theme": "Dieses Design bewerten",
   "Rate {count} stars": "Mit {count} Sternen bewerten",
-  "Re-sync from your Harbor profile picture":
-    "Erneut anhand deines Harbor-Profilbilds synchronisieren",
+  "Re-sync from your Havoc Cine profile picture":
+    "Erneut anhand deines Havoc Cine-Profilbilds synchronisieren",
   "Read chapter with Edge TTS": "Kapitel mit Edge TTS vorlesen",
   "Read eBook files you already have": "Bereits vorhandene eBook-Dateien lesen",
   "Read from": "Lesen ab",
@@ -581,7 +581,7 @@ const surfaces: Record<string, string> = {
     "{count} Bild passend skaliert. Nichts wurde wegen der Größe übersprungen.",
   "Resized {count} images to fit. Nothing was skipped for size.":
     "{count} Bilder passend skaliert. Nichts wurde wegen der Größe übersprungen.",
-  "Reskin the award trophies shown across Harbor. Click any award to add a PNG or animated GIF, add your own custom award types, or import a whole set at once.":
+  "Reskin the award trophies shown across Havoc Cine. Click any award to add a PNG or animated GIF, add your own custom award types, or import a whole set at once.":
     "Gestalte die in HAVOC CINE angezeigten Auszeichnungstrophäen neu. Klicke auf eine Auszeichnung, um ein PNG oder animiertes GIF hinzuzufügen, erstelle eigene Auszeichnungstypen oder importiere ein ganzes Set auf einmal.",
   "Reskin the quality chips (4K, HDR, Dolby Vision, Atmos and more) that ride each stream in the play picker. Click any slot to drop in your own PNG or animated GIF, or import a whole set at once. You do not have to fill every slot.":
     "Gestalte die Qualitätskennzeichen (4K, HDR, Dolby Vision, Atmos und mehr) neu, die bei jedem Stream in der Wiedergabeauswahl angezeigt werden. Klicke auf einen beliebigen Platz, um dein eigenes PNG oder animiertes GIF hinzuzufügen, oder importiere ein ganzes Set auf einmal. Du musst nicht jeden Platz belegen.",
@@ -622,17 +622,17 @@ const surfaces: Record<string, string> = {
   "Select a passage to add a highlight, note, or reference.":
     "Wähle eine Textstelle aus, um eine Markierung, Notiz oder Referenz hinzuzufügen.",
   "Select a volume to see its chapters.": "Wähle einen Band aus, um seine Kapitel anzusehen.",
-  "Send this title to your Harbor app": "Diesen Titel an deine Harbor-App senden",
+  "Send this title to your Havoc Cine app": "Diesen Titel an deine Havoc Cine-App senden",
   "Sends only the chapter you open to DeepSeek. Volumes, chapters, and metadata stay unchanged.":
     "Sendet nur das geöffnete Kapitel an DeepSeek. Bände, Kapitel und Metadaten bleiben unverändert.",
-  "Set a Harbor profile picture first": "Lege zuerst ein Harbor-Profilbild fest",
+  "Set a Havoc Cine profile picture first": "Lege zuerst ein Havoc Cine-Profilbild fest",
   "Set on <html>. Use them to scope styles to a specific layout/card/button choice.":
     "Wird auf <html> gesetzt. Verwende sie, um Stile auf eine bestimmte Layout-, Karten- oder Schaltflächenauswahl zu beschränken.",
   "Set on the root. Override any to swap typography.":
     "Auf Root-Ebene festlegen. Überschreibe einzelne Werte, um die Typografie zu ändern.",
   "Set your status": "Deinen Status festlegen",
   "Shaders installed": "Shader installiert",
-  "Shape the metadata and reading language Harbor uses without changing your original files.":
+  "Shape the metadata and reading language Havoc Cine uses without changing your original files.":
     "Passe die von HAVOC CINE verwendeten Metadaten und die Lesesprache an, ohne deine Originaldateien zu verändern.",
   "Share a pack": "Paket teilen",
   "Share a theme": "Design teilen",
@@ -659,8 +659,8 @@ const surfaces: Record<string, string> = {
   "Show them anyway": "Trotzdem anzeigen",
   "Show translation": "Übersetzung anzeigen",
   "Show up to 6 of your lists on your profile": "Bis zu 6 deiner Listen in deinem Profil anzeigen",
-  "Show your Harbor profile picture on the community":
-    "Dein Harbor-Profilbild in der Community anzeigen",
+  "Show your Havoc Cine profile picture on the community":
+    "Dein Havoc Cine-Profilbild in der Community anzeigen",
   "Shows as a bubble on your profile": "Wird als Blase in deinem Profil angezeigt",
   "Shows in the browser tab; defaults to your avatar":
     "Wird im Browser-Tab angezeigt; standardmäßig wird dein Avatar verwendet",
@@ -687,8 +687,8 @@ const surfaces: Record<string, string> = {
   "Stop auto-downloading {title}": "Automatisches Herunterladen von {title} beenden",
   "Stop sample": "Hörprobe stoppen",
   "Stop {voice} sample": "Stimmprobe von {voice} stoppen",
-  "Storage is full. Clear Harbor cache storage, then try saving again.":
-    "Der Speicher ist voll. Leere den Harbor-Cache und versuche dann erneut zu speichern.",
+  "Storage is full. Clear Havoc Cine cache storage, then try saving again.":
+    "Der Speicher ist voll. Leere den Havoc Cine-Cache und versuche dann erneut zu speichern.",
   "Stories you love": "Geschichten, die du liebst",
   Strong: "Stark",
   "Style {selector} and the posters on the right update live. Hit Insert starter for a head start.":
@@ -768,7 +768,7 @@ const surfaces: Record<string, string> = {
   "Unknown author": "Unbekannter Autor",
   "Unlock controls": "Bedienelemente entsperren",
   "Unlock player controls ({binding})": "Player-Steuerung entsperren ({binding})",
-  "Unsupported profile version ({version}). Update Harbor or use an older profile.":
+  "Unsupported profile version ({version}). Update Havoc Cine or use an older profile.":
     "Nicht unterstützte Profilversion ({version}). Aktualisiere HAVOC CINE oder verwende ein älteres Profil.",
   "Update password": "Passwort aktualisieren",
   "Update photo": "Foto aktualisieren",
@@ -796,7 +796,7 @@ const surfaces: Record<string, string> = {
   "Volume {volume}": "Lautstärke {volume}",
   Volumes: "Bände",
   "Volumes not reported": "Bände nicht angegeben",
-  "Want a badge that moves? Drop in a GIF up to 8 MB. Harbor shrinks it down and converts it to a lightweight animated format so it stays crisp and loads fast. Keep it small and looping.":
+  "Want a badge that moves? Drop in a GIF up to 8 MB. Havoc Cine shrinks it down and converts it to a lightweight animated format so it stays crisp and loads fast. Keep it small and looping.":
     "Möchtest du ein animiertes Abzeichen? Füge ein GIF mit bis zu 8 MB hinzu. HAVOC CINE verkleinert es und wandelt es in ein kompaktes animiertes Format um, damit es scharf bleibt und schnell lädt. Halte es klein und nutze eine Endlosschleife.",
   "Watch Live TV?": "Live-TV ansehen?",
   Weak: "Schwach",
@@ -822,7 +822,7 @@ const surfaces: Record<string, string> = {
   "You're editing the chrome by hand, so the visual builder stays out of your way.":
     "Du bearbeitest die Oberfläche von Hand, daher hält sich der visuelle Editor zurück.",
   "YouTube, SoundCloud or Spotify link": "YouTube-, SoundCloud- oder Spotify-Link",
-  "Your HTML and CSS render inside a sandboxed frame, fully isolated from the rest of Harbor. Write it like a tiny self-contained page. Font and page background are separate controls above, applied to the whole profile.":
+  "Your HTML and CSS render inside a sandboxed frame, fully isolated from the rest of Havoc Cine. Write it like a tiny self-contained page. Font and page background are separate controls above, applied to the whole profile.":
     "Dein HTML und CSS werden in einem Sandbox-Frame dargestellt, vollständig vom restlichen HAVOC CINE isoliert. Schreibe den Code wie für eine kleine, eigenständige Seite. Schriftart und Seitenhintergrund sind separate Einstellungen oben und gelten für das gesamte Profil.",
   "Your award pack": "Dein Auszeichnungspaket",
   "Your badge pack": "Dein Abzeichenpaket",
@@ -851,8 +851,8 @@ const surfaces: Record<string, string> = {
     "passte in keinen Slot (benenne es nach dem Slot um)",
   "download error": "Downloadfehler",
   "eBook actions": "eBook-Aktionen",
-  "eBook extensions use Harbor’s isolated worker, HTTP bridge, and HTML parser—the same sandbox used by Manga extensions. Only add repositories you trust.":
-    "E-Book-Erweiterungen nutzen Harbors isolierten Worker, die HTTP-Bridge und den HTML-Parser, also dieselbe Sandbox wie Manga-Erweiterungen. Füge nur Repositorys hinzu, denen du vertraust.",
+  "eBook extensions use Havoc Cine’s isolated worker, HTTP bridge, and HTML parser—the same sandbox used by Manga extensions. Only add repositories you trust.":
+    "E-Book-Erweiterungen nutzen Havoc Cines isolierten Worker, die HTTP-Bridge und den HTML-Parser, also dieselbe Sandbox wie Manga-Erweiterungen. Füge nur Repositorys hinzu, denen du vertraust.",
   "eBook source settings": "Einstellungen für eBook-Quellen",
   episodes: "Folgen",
   example: "Beispiel",
@@ -888,7 +888,7 @@ const surfaces: Record<string, string> = {
   "until the season ends": "bis zum Ende der Staffel",
   "up to date": "aktuell",
   voices: "Stimmen",
-  "window.harbor API": "window.harbor-API",
+  "window.havoc API": "window.havoc-API",
   you: "du",
   "{actor} commented on {name}": "{actor} hat {name} kommentiert",
   "{actor} left a comment": "{actor} hat einen Kommentar hinterlassen",
@@ -946,7 +946,7 @@ const surfaces: Record<string, string> = {
   "{count}w": "{count} Wo.",
   "{count}w ago": "vor {count} Wo.",
   "{count}y ago": "vor {count} J.",
-  "{file} is empty. Start typing to restyle Harbor.":
+  "{file} is empty. Start typing to restyle Havoc Cine.":
     "{file} ist leer. Beginne zu tippen, um HAVOC CINE neu zu gestalten.",
   "{first} and {second}": "{first} und {second}",
   "{format} added to Downloads": "{format} wurde den Downloads hinzugefügt",

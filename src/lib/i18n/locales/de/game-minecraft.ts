@@ -45,7 +45,7 @@ export default {
   "games.minecraft.lifecycle.exportNote":
     "Erstelle eine portable .mrpack-Datei mit deinen Mods und Einstellungen.",
   "games.minecraft.lifecycle.privateNote":
-    "Harbor-Kontodaten, Laufzeitdateien und Protokolle werden ausgeschlossen. Prüfe Mod-Einstellungen vor dem Teilen.",
+    "Havoc Cine-Kontodaten, Laufzeitdateien und Protokolle werden ausgeschlossen. Prüfe Mod-Einstellungen vor dem Teilen.",
   "games.minecraft.lifecycle.included": "Enthaltene Dateien",
   "games.minecraft.lifecycle.referenced": "Download-Verweise",
   "games.minecraft.lifecycle.referenceNote":
@@ -298,7 +298,7 @@ export default {
   "games.minecraft.instances.loadingVersions": "Minecraft-Versionen werden geladen…",
   "games.minecraft.instances.added": "Zu deinen Instanzen hinzugefügt",
   "games.minecraft.instances.storageNote":
-    "Wähle einen Speicherort für Minecraft-Instanzen. Jedes Harbor-Profil erhält hier einen eigenen Ordner.",
+    "Wähle einen Speicherort für Minecraft-Instanzen. Jedes Havoc Cine-Profil erhält hier einen eigenen Ordner.",
   "games.minecraft.instances.isolated": "Wird in einer neuen, separaten Instanz installiert.",
   "games.minecraft.instances.cancelling": "Wird abgebrochen…",
   "games.minecraft.instances.install": "Paketdateien installieren",
@@ -311,7 +311,7 @@ export default {
   "games.minecraft.instances.phase.overrides": "Paketkonfiguration wird angewendet…",
   "games.minecraft.instances.phase.done": "Dateien installiert",
   "games.minecraft.instances.folderError":
-    "Wähle einen zugänglichen lokalen Ordner für dieses Harbor-Profil.",
+    "Wähle einen zugänglichen lokalen Ordner für dieses Havoc Cine-Profil.",
   "games.minecraft.instances.writeError":
     "Die Instanz konnte nicht geschrieben werden. Prüfe Ordnerrechte und freien Speicherplatz.",
   "games.minecraft.instances.readError":
@@ -387,7 +387,7 @@ export default {
     "Verbinde Microsoft, um deinen Skin und deine Umhänge zu sehen und eigene Designs anzuwenden.",
   "games.minecraft.account.desktop": "Öffne HAVOC CINE Desktop, um dein Minecraft-Konto zu verbinden.",
   "games.minecraft.account.setup":
-    "Die Microsoft-Anmeldung ist in dieser Harbor-Version noch nicht eingerichtet. Skins kannst du weiterhin lokal bearbeiten.",
+    "Die Microsoft-Anmeldung ist in dieser Havoc Cine-Version noch nicht eingerichtet. Skins kannst du weiterhin lokal bearbeiten.",
   "games.minecraft.account.codeNote": "Gib diesen Code auf der Microsoft-Anmeldeseite ein.",
   "games.minecraft.account.copy": "Code kopieren",
   "games.minecraft.account.openMicrosoft": "Bei Microsoft fortfahren",
@@ -452,7 +452,7 @@ export default {
   "games.minecraft.editHint":
     "Pfeiltasten bewegen den Cursor. Eingabe malt. Strg / ⌘ Z macht rückgängig.",
   "games.minecraft.library": "Deine Skins",
-  "games.minecraft.localNote": "Auf diesem Gerät für dieses Harbor-Profil gespeichert.",
+  "games.minecraft.localNote": "Auf diesem Gerät für dieses Havoc Cine-Profil gespeichert.",
   "games.minecraft.new": "Neuer Skin",
   "games.minecraft.empty":
     "Importiere einen Skin oder male los. Änderungen werden automatisch gespeichert.",

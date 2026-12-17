@@ -12,7 +12,7 @@ export type AwardPack = {
 
 type State = { packs: AwardPack[]; custom: Record<string, string> };
 
-const KEY = "harbor.awardpacks.v1";
+const KEY = "havoc.awardpacks.v1";
 
 function load(): State {
   try {

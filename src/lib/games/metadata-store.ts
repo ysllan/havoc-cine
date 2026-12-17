@@ -1,6 +1,6 @@
 export type MetadataEntry = { at: number; data: unknown };
 type EntryIndex = { key: string; used: number; bytes: number };
-const DATABASE = "harbor-game-metadata-v1";
+const DATABASE = "havoc-game-metadata-v1";
 const MAX_RECORDS = 180,
   MAX_BYTES = 12 * 1024 * 1024,
   MAX_ENTRY = 512 * 1024;

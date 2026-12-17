@@ -24,7 +24,7 @@ const catalogSymbols: Record<string, string> = {
   "#{rank} in Movies Today": "आज फ़िल्मों में #{rank}",
   "#{rank} in Series Today": "आज सीरीज़ में #{rank}",
   "${n} for {days} days": "{days} दिनों के लिए ${n}",
-  "'s setup page in Harbor's built-in browser. Pick your options. When you click Install on their page, Harbor catches the link automatically and updates the addon.":
+  "'s setup page in Havoc Cine's built-in browser. Pick your options. When you click Install on their page, Havoc Cine catches the link automatically and updates the addon.":
     " का सेटअप पेज HAVOC CINE के बिल्ट-इन ब्राउज़र में खोलें। अपने विकल्प चुनें। जब आप उसके पेज पर Install पर क्लिक करेंगे, तो HAVOC CINE लिंक अपने-आप पहचानकर ऐडऑन अपडेट कर देगा।",
   "'s setup page. Pick your options, then copy the install link it gives you and paste it below to update the addon.":
     " का सेटअप पेज खोलें। अपने विकल्प चुनें, फिर उससे मिला इंस्टॉल लिंक कॉपी करके ऐडऑन अपडेट करने के लिए नीचे पेस्ट करें।",
@@ -69,7 +69,7 @@ const catalogSymbols: Record<string, string> = {
   "1 month ago": "1 महीने पहले",
   "1 new episode since you last watched": "पिछली बार देखने के बाद से 1 नया एपिसोड",
   "1 option active": "1 विकल्प सक्रिय",
-  "1 other Harbor": "1 अन्य HAVOC CINE",
+  "1 other Havoc Cine": "1 अन्य HAVOC CINE",
   "1 selected": "1 चुना गया",
   "1 source · 0 made it through": "1 स्रोत · 0 पास हुए",
   "1 title needs review — help us identify it.":
@@ -283,7 +283,7 @@ const catalogSymbols: Record<string, string> = {
     "{count} शीर्षकों पर कॉन्टेंट संबंधी चेतावनी दोबारा कभी नहीं दिखेगी।",
   "{count} titles will never show the content advisory again.#one":
     "{count} शीर्षक पर कॉन्टेंट संबंधी चेतावनी दोबारा कभी नहीं दिखेगी।",
-  "{count} tracker request blocked this session. Harbor itself sends zero telemetry.":
+  "{count} tracker request blocked this session. Havoc Cine itself sends zero telemetry.":
     "इस सत्र में {count} ट्रैकर अनुरोध ब्लॉक किए गए। HAVOC CINE खुद कोई टेलीमेट्री नहीं भेजता।",
   "{count} views": "{count} व्यू",
   "{count} vols": "{count} वॉल्यूम",
@@ -305,13 +305,13 @@ const catalogSymbols: Record<string, string> = {
   "{count}w": "{count} हफ़्ते",
   "{count}w ago": "{count} हफ़्ते पहले",
   "{count}y ago": "{count} साल पहले",
-  "{deviceLabel} can't decode this stream natively ({reasons}). Harbor uses ffmpeg to convert it into a format your TV understands.":
+  "{deviceLabel} can't decode this stream natively ({reasons}). Havoc Cine uses ffmpeg to convert it into a format your TV understands.":
     "{deviceLabel} इस स्ट्रीम को सीधे डीकोड नहीं कर सकता ({reasons}). HAVOC CINE इसे ffmpeg की मदद से ऐसे फ़ॉर्मैट में बदलता है जिसे आपका TV समझ सके.",
   "{deviceLabel} can't play this stream ({reasons}) and none of the {count} available alternatives match its capabilities.":
     "{deviceLabel} यह स्ट्रीम नहीं चला सकता ({reasons}) और उपलब्ध {count} विकल्पों में से कोई भी इसकी क्षमताओं से मेल नहीं खाता.",
   '{deviceLabel} can\'t play this stream ({reasons}). Click "Pick another" first to load alternatives, then try casting again.':
     '{deviceLabel} यह स्ट्रीम नहीं चला सकता ({reasons}). पहले विकल्प लोड करने के लिए "कोई दूसरा चुनें" पर क्लिक करें, फिर दोबारा कास्ट करने की कोशिश करें.',
-  "{deviceName} is an audio-only device. Harbor can't transcode video to audio yet, so this device can only stream audio files. Pick a TV, Chromecast, or display-equipped device to stream video.":
+  "{deviceName} is an audio-only device. Havoc Cine can't transcode video to audio yet, so this device can only stream audio files. Pick a TV, Chromecast, or display-equipped device to stream video.":
     "{deviceName} सिर्फ़ ऑडियो चलाने वाला डिवाइस है. HAVOC CINE अभी वीडियो को ऑडियो में ट्रांसकोड नहीं कर सकता, इसलिए इस डिवाइस पर सिर्फ़ ऑडियो फ़ाइलें स्ट्रीम की जा सकती हैं. वीडियो स्ट्रीम करने के लिए TV, Chromecast या डिस्प्ले वाला डिवाइस चुनें.",
   "{done} of {total}": "{total} में से {done}",
   "{done} of {total} films picked.": "{total} में से {done} फ़िल्में चुनी गईं।",
@@ -320,7 +320,7 @@ const catalogSymbols: Record<string, string> = {
   "{done} of {total} watched so far.": "अब तक {total} में से {done} देखे गए।",
   "{d}d ago": "{d} दिन पहले",
   "{facet} filter: {value}": "{facet} फ़िल्टर: {value}",
-  "{file} is empty. Start typing to restyle Harbor.":
+  "{file} is empty. Start typing to restyle Havoc Cine.":
     "{file} खाली है. HAVOC CINE की शैली बदलने के लिए टाइप करना शुरू करें.",
   "{first} and {second}": "{first} और {second}",
   "{format} added to Downloads": "{format} को डाउनलोड में जोड़ा गया",
@@ -377,11 +377,11 @@ const catalogSymbols: Record<string, string> = {
   "{name} is over 100 MB.": "{name} का आकार 100 MB से अधिक है.",
   "{name} is taken": "{name} पहले से इस्तेमाल में है",
   "{name} left the video": "{name} वीडियो से बाहर निकले",
-  "{name} on Harbor": "HAVOC CINE पर {name}",
+  "{name} on Havoc Cine": "HAVOC CINE पर {name}",
   "{name} reached {count} five-star ratings": "{name} को {count} पाँच-स्टार रेटिंग मिलीं",
   "{name} started watching": "{name} ने देखना शुरू किया",
   "{name} wants you here": "आपको {name} ने यहाँ बुलाया है",
-  "{name} will be removed from Harbor. Anything you've set to use it will fall back to Inter.":
+  "{name} will be removed from Havoc Cine. Anything you've set to use it will fall back to Inter.":
     "{name} को HAVOC CINE से हटा दिया जाएगा। जिन चीज़ों के लिए आपने इसे सेट किया है, वे फिर से Inter का उपयोग करेंगी।",
   "{name} · since {year}": "{name} · {year} से",
   "{name}'s ratings": "{name} की रेटिंग",
@@ -394,7 +394,7 @@ const catalogSymbols: Record<string, string> = {
   "{n} / {max} lists": "{n} / {max} सूचियाँ",
   "{n} / {max} titles": "{n} / {max} शीर्षक",
   "{n} GB": "{n} GB",
-  "{n} Harbor icons": "{n} HAVOC CINE आइकन",
+  "{n} Havoc Cine icons": "{n} HAVOC CINE आइकन",
   "{n} LIVE": "{n} LIVE",
   "{n} active": "{n} सक्रिय",
   "{n} addon": "{n} ऐडऑन",
@@ -544,7 +544,7 @@ const catalogSymbols: Record<string, string> = {
   "{n} options active": "{n} विकल्प सक्रिय",
   "{n} options#few": "{n} विकल्प#few",
   "{n} options#one": "{n} विकल्प#one",
-  "{n} other Harbors": "{n} अन्य HAVOC CINE",
+  "{n} other Havoc Cines": "{n} अन्य HAVOC CINE",
   "{n} pages": "{n} पेज",
   "{n} pages#few": "{n} पेज#few",
   "{n} pages#one": "{n} पेज#one",
@@ -628,13 +628,13 @@ const catalogSymbols: Record<string, string> = {
   "{n} titles you like": "आपके पसंदीदा {n} टाइटल",
   "{n} titles#few": "{n} टाइटल#few",
   "{n} titles#one": "{n} टाइटल#one",
-  "{n} tracker request blocked this session. Harbor itself sends zero telemetry.":
+  "{n} tracker request blocked this session. Havoc Cine itself sends zero telemetry.":
     "इस सेशन में {n} ट्रैकर अनुरोध ब्लॉक किया गया। HAVOC CINE खुद कोई टेलीमेट्री नहीं भेजता।",
-  "{n} tracker request blocked this session. Harbor itself sends zero telemetry.#few":
+  "{n} tracker request blocked this session. Havoc Cine itself sends zero telemetry.#few":
     "इस सेशन में {n} ट्रैकर अनुरोध ब्लॉक किया गया। HAVOC CINE खुद कोई टेलीमेट्री नहीं भेजता।#few",
-  "{n} tracker request blocked this session. Harbor itself sends zero telemetry.#one":
+  "{n} tracker request blocked this session. Havoc Cine itself sends zero telemetry.#one":
     "इस सेशन में {n} ट्रैकर अनुरोध ब्लॉक किया गया। HAVOC CINE खुद कोई टेलीमेट्री नहीं भेजता।#one",
-  "{n} tracker requests blocked this session. Harbor itself sends zero telemetry.":
+  "{n} tracker requests blocked this session. Havoc Cine itself sends zero telemetry.":
     "इस सेशन में {n} ट्रैकर अनुरोध ब्लॉक किए गए। HAVOC CINE खुद कोई टेलीमेट्री नहीं भेजता।",
   "{n} tracks": "{n} ट्रैक",
   "{n} uncached hidden": "{n} अनकैश्ड आइटम छिपाए गए",
@@ -710,12 +710,12 @@ const catalogSymbols: Record<string, string> = {
   "{title} cover": "{title} का कवर",
   "{title} image viewer": "{title} इमेज व्यूअर",
   "{title} internal cover": "{title} का आंतरिक कवर",
-  "{title} on Harbor": "HAVOC CINE पर {title}",
+  "{title} on Havoc Cine": "HAVOC CINE पर {title}",
   "{title} overview": "{title} का अवलोकन",
   "{title} poster": "{title} का पोस्टर",
   "{title} trailer": "{title} का ट्रेलर",
   "{title} will not come back in the Discovery Queue.": "{title} फिर से डिस्कवरी क्यू में नहीं आएगा।",
-  "{title} won't load inside Harbor.": "{title} HAVOC CINE के अंदर लोड नहीं होगा.",
+  "{title} won't load inside Havoc Cine.": "{title} HAVOC CINE के अंदर लोड नहीं होगा.",
   "{title} · Episode {episode}": "{title} · एपिसोड {episode}",
   "{total} found across 1 source": "1 स्रोत में कुल {total} मिले",
   "{total} found across {n} sources": "{n} स्रोतों में कुल {total} मिले",
@@ -754,7 +754,7 @@ const catalogSymbols: Record<string, string> = {
   "التنس (WTA)": "टेनिस (WTA)",
   "بطولة PGA": "PGA चैंपियनशिप",
   "دوري MLS": "MLS लीग",
-  "“Cached” just means your addon thinks that file is already saved on your debrid, ready to play instantly. That flag isn’t always right: sometimes the file isn’t actually there yet. When that happens the source won’t start, or it plays a short broken clip. It’s not a Harbor problem: pick another source, or give it a minute to finish caching and try again.":
+  "“Cached” just means your addon thinks that file is already saved on your debrid, ready to play instantly. That flag isn’t always right: sometimes the file isn’t actually there yet. When that happens the source won’t start, or it plays a short broken clip. It’s not a Havoc Cine problem: pick another source, or give it a minute to finish caching and try again.":
     "“कैश्ड” का बस यह मतलब है कि आपके ऐडऑन के अनुसार वह फ़ाइल आपके डीब्रिड पर पहले से सेव है और तुरंत चलने के लिए तैयार है। यह संकेत हमेशा सही नहीं होता: कभी-कभी फ़ाइल वास्तव में अभी वहाँ नहीं होती। ऐसा होने पर स्रोत शुरू नहीं होगा या एक छोटी-सी खराब क्लिप चलेगी। यह HAVOC CINE की समस्या नहीं है: कोई दूसरा स्रोत चुनें या कैशिंग पूरी होने के लिए एक मिनट रुककर फिर कोशिश करें।",
   "← folder or .cbz / .zip": "← फ़ोल्डर या .cbz / .zip",
   "← name it like the manga": "← इसे मंगा के नाम जैसा नाम दें",

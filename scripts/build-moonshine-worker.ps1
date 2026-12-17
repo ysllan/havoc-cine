@@ -32,8 +32,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Moonshine build dependency installation failed
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $exe)) {
   throw 'Self-contained Moonshine worker build failed'
 }
-$check = & $exe 'status' (Join-Path $env:TEMP 'harbor-moonshine-build-smoke') 'en'
-if ($LASTEXITCODE -ne 0 -or -not (($check -join [Environment]::NewLine) -match 'HARBOR_MOONSHINE_RESULT=.*"runtimeInstalled": true')) {
+$check = & $exe 'status' (Join-Path $env:TEMP 'havoc-moonshine-build-smoke') 'en'
+if ($LASTEXITCODE -ne 0 -or -not (($check -join [Environment]::NewLine) -match 'HAVOC_MOONSHINE_RESULT=.*"runtimeInstalled": true')) {
   throw 'Bundled Moonshine worker failed its runtime self-test'
 }
 Write-Host "Bundled Moonshine worker ready: $exe"

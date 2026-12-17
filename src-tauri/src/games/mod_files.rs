@@ -11,8 +11,8 @@ use std::{
     path::{Path, PathBuf},
 };
 
-pub const MANIFEST: &str = ".harbor-mods.json";
-const JOURNAL: &str = ".harbor-mods-transaction.json";
+pub const MANIFEST: &str = ".havoc-mods.json";
+const JOURNAL: &str = ".havoc-mods-transaction.json";
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Workspace {
@@ -187,7 +187,7 @@ pub fn current_name(p: &Package) -> String {
     if p.enabled {
         p.filename.clone()
     } else {
-        format!("{}.harbor-disabled", p.filename)
+        format!("{}.havoc-disabled", p.filename)
     }
 }
 pub fn matches(root: &Path, p: &Package) -> Result<()> {
@@ -197,20 +197,20 @@ pub fn matches(root: &Path, p: &Package) -> Result<()> {
     Ok(())
 }
 pub fn internal(suffix: &str) -> String {
-    format!(".harbor-mods-{}.{}", uuid::Uuid::new_v4(), suffix)
+    format!(".havoc-mods-{}.{}", uuid::Uuid::new_v4(), suffix)
 }
 fn internal_name(value: &str, suffix: &str) -> bool {
     value
-        .strip_prefix(".harbor-mods-")
+        .strip_prefix(".havoc-mods-")
         .and_then(|v| v.strip_suffix(&format!(".{suffix}")))
         .is_some_and(|id| uuid::Uuid::parse_str(id).is_ok())
 }
 fn safe_name(value: &str) -> bool {
     modrinth::filename(value)
         || value
-            .strip_suffix(".harbor-disabled")
+            .strip_suffix(".havoc-disabled")
             .is_some_and(modrinth::filename)
-        || value.strip_prefix(".harbor-mods-").is_some_and(|v| {
+        || value.strip_prefix(".havoc-mods-").is_some_and(|v| {
             v.rsplit_once('.').is_some_and(|(id, ext)| {
                 ["part", "remove", "rollback"].contains(&ext) && uuid::Uuid::parse_str(id).is_ok()
             })

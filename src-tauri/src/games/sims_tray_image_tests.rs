@@ -159,8 +159,8 @@ fn tray_cover_is_owned_sharp_and_stable_through_remove_restore() {
 #[test]
 fn tray_real_creator_lot_and_household_covers_decode_and_survive_lifecycle() {
     for (env, category, count) in [
-        ("HARBOR_SIMS_TRAY_ARCHIVE", "lot", 7),
-        ("HARBOR_SIMS_HOUSEHOLD_ARCHIVE", "household", 4),
+        ("HAVOC_SIMS_TRAY_ARCHIVE", "lot", 7),
+        ("HAVOC_SIMS_HOUSEHOLD_ARCHIVE", "household", 4),
     ] {
         let Ok(archive) = std::env::var(env) else {
             continue;
@@ -205,7 +205,7 @@ fn tray_real_creator_lot_and_household_covers_decode_and_survive_lifecycle() {
 #[test]
 fn tray_review_picture_matches_applied_bytes_after_download_moves() {
     use super::super::super::sims_reviews;
-    let Ok(archive) = std::env::var("HARBOR_SIMS_TRAY_ARCHIVE") else {
+    let Ok(archive) = std::env::var("HAVOC_SIMS_TRAY_ARCHIVE") else {
         return;
     };
     let f = Fixture::new();

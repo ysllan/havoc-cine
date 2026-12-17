@@ -4,7 +4,7 @@ import type { GameSummary } from "./types";
 import type { GameSource, SourceRelease } from "./sources";
 import { sourceMatch, sourceUrl } from "./sources";
 
-export const SOURCE_ALERT_PREFIX = "harbor.games.source-alerts.v1:";
+export const SOURCE_ALERT_PREFIX = "havoc.games.source-alerts.v1:";
 export const SOURCE_ALERT_LIMIT = 200;
 export type SourceAlertWatch = {
   id: string;

@@ -12,7 +12,7 @@ import {
 } from "@/lib/media-cache";
 
 // Preserve existing entries; older language evidence is normalized on read.
-const PREFIX = "harbor.tvdbo.v9.";
+const PREFIX = "havoc.tvdbo.v9.";
 const MEDIA_CACHE_NAMESPACE = "tvdb-order-v2";
 const TTL = 3 * 24 * 60 * 60 * 1000;
 onMediaCacheClear(() => {
@@ -20,7 +20,7 @@ onMediaCacheClear(() => {
     const keys: string[] = [];
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i);
-      if (key?.startsWith("harbor.tvdbo.")) keys.push(key);
+      if (key?.startsWith("havoc.tvdbo.")) keys.push(key);
     }
     for (const key of keys) localStorage.removeItem(key);
   } catch {

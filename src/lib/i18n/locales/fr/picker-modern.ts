@@ -1,4 +1,4 @@
-// The Harbor Modern picker look.
+// The Havoc Cine Modern picker look.
 const pickerModern: Record<string, string> = {
   "Single episode": "Épisode seul",
   Batch: "Lot",
@@ -15,13 +15,13 @@ const pickerModern: Record<string, string> = {
   "No source matches these filters.": "Aucune source ne correspond à ces filtres.",
   "None of the {n} sources match these filters.":
     "Aucune des {n} sources ne correspond à ces filtres.",
-  "Harbor's pick is {name} in {resolution}, {size}.":
+  "Havoc Cine's pick is {name} in {resolution}, {size}.":
     "Le choix de HAVOC CINE est {name} en {resolution}, {size}.",
-  "With these filters, Harbor's pick is {name} in {resolution}, {size}.":
+  "With these filters, Havoc Cine's pick is {name} in {resolution}, {size}.":
     "Avec ces filtres, le choix de HAVOC CINE est {name} en {resolution}, {size}.",
-  "Harbor's pick comes from {addon}, in {resolution}, {size}.":
+  "Havoc Cine's pick comes from {addon}, in {resolution}, {size}.":
     "Le choix de HAVOC CINE vient de {addon}, en {resolution}, {size}.",
-  "With these filters, Harbor's pick comes from {addon}, in {resolution}, {size}.":
+  "With these filters, Havoc Cine's pick comes from {addon}, in {resolution}, {size}.":
     "Avec ces filtres, le choix de HAVOC CINE vient de {addon}, en {resolution}, {size}.",
   "unknown quality": "qualité inconnue",
   "size unknown": "taille inconnue",
@@ -39,7 +39,7 @@ const pickerModern: Record<string, string> = {
   "A batch.": "Un lot.",
   "With {first} and {second}.": "Avec {first} et {second}.",
   "With {format}.": "Avec {format}.",
-  "In Harbor ranking order.": "Dans l’ordre du classement Harbor.",
+  "In Havoc Cine ranking order.": "Dans l’ordre du classement Havoc Cine.",
   "In addon order.": "Dans l’ordre des extensions.",
   "In Watch Together order, the host's source first.":
     "Dans l’ordre de Regarder ensemble, la source de l’hôte en premier.",
@@ -52,19 +52,19 @@ const pickerModern: Record<string, string> = {
   "Sorted by seeders, fewest first.": "Trié par seeders, du moins au plus.",
   "Sorted by size, largest first.": "Trié par taille, la plus grande d’abord.",
   "Sorted by size, smallest first.": "Trié par taille, la plus petite d’abord.",
-  "Back to Harbor ranking": "Revenir au classement HAVOC CINE",
+  "Back to Havoc Cine ranking": "Revenir au classement HAVOC CINE",
   "Back to addon order": "Revenir à l’ordre des extensions",
   "Back to Watch Together order": "Revenir à l’ordre de Regarder ensemble",
   "The list has changed.": "La liste a changé.",
   Seeders: "Seeders",
-  "Harbor's pick": "Choix de HAVOC CINE",
-  "Harbor Modern": "HAVOC CINE Modern",
-  "Harbor Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
+  "Havoc Cine's pick": "Choix de HAVOC CINE",
+  "Havoc Cine Modern": "HAVOC CINE Modern",
+  "Havoc Cine Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
     "HAVOC CINE Modern place l’image et les filtres sur le côté et toutes les sources dans une seule liste que vous triez par ses en-têtes de colonnes.",
-  "In Harbor Modern it shows file names in full, and the addon's whole description where there is no file name.":
+  "In Havoc Cine Modern it shows file names in full, and the addon's whole description where there is no file name.":
     "Dans HAVOC CINE Modern, cette option affiche les noms de fichiers en entier et, lorsqu’il n’y a pas de nom de fichier, la description complète de l’extension.",
   "Artwork behind the picker": "Illustration derrière le sélecteur",
-  "Fades the title's artwork in behind the whole picker. Harbor Modern only.":
+  "Fades the title's artwork in behind the whole picker. Havoc Cine Modern only.":
     "Fait apparaître en fondu l’illustration du titre derrière tout le sélecteur. HAVOC CINE Modern uniquement.",
 };
 

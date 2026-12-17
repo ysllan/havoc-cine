@@ -2,7 +2,7 @@ import { t } from "../i18n.js";
 import { openExternal, uninstallFacts } from "../bridge.js";
 
 export const id = "uninstall";
-export const title = "Uninstall Harbor";
+export const title = "Uninstall Havoc Cine";
 export const label = "Uninstall";
 
 const KEPT = [
@@ -84,7 +84,7 @@ export function render(mount, ctx) {
 
   const lead = document.createElement("p");
   lead.className = "hb-un-lead t-body";
-  lead.textContent = t("This removes the Harbor app from this computer. Nothing else is touched.");
+  lead.textContent = t("This removes the Havoc Cine app from this computer. Nothing else is touched.");
 
   const grid = document.createElement("div");
   grid.className = "hb-un-grid";
@@ -147,7 +147,7 @@ export function render(mount, ctx) {
 
   const altHead = document.createElement("p");
   altHead.className = "hb-un-head t-eyebrow hb-alt-head";
-  altHead.textContent = t("If Harbor was not for you");
+  altHead.textContent = t("If Havoc Cine was not for you");
 
   const alts = document.createElement("div");
   alts.className = "hb-alts";
@@ -161,7 +161,7 @@ export function render(mount, ctx) {
 
     const versionEl = document.getElementById("hb-version");
     if (versionEl && f.version) versionEl.textContent = f.version;
-    item(goesList, t("Harbor {version} and its player files", { version: f.version }));
+    item(goesList, t("Havoc Cine {version} and its player files", { version: f.version }));
     item(goesList, t("{size} in {path}", { size: mb(f.program_bytes), path: f.dest }));
     item(goesList, t("Start Menu and desktop shortcuts"));
     KEPT.forEach((line) => item(staysList, t(line)));
@@ -171,7 +171,7 @@ export function render(mount, ctx) {
   });
 
   ctx.setFooter({
-    backLabel: t("Keep Harbor"),
+    backLabel: t("Keep Havoc Cine"),
     nextLabel: t("Uninstall"),
     nextEnabled: true,
     onBack: () => document.getElementById("hb-close").click(),

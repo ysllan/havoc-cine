@@ -836,7 +836,7 @@
   }
 }
 .gam-step {
-  animation: harbor-step-in 240ms var(--ease-out) backwards;
+  animation: havoc-step-in 240ms var(--ease-out) backwards;
 }
 @media (prefers-reduced-motion: reduce) {
   .gam-step {

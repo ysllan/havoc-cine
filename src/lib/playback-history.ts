@@ -85,10 +85,10 @@ export type PlaybackContinuation = {
   audioDelaySec?: number;
 };
 
-const STORAGE_KEY_PREFIX = "harbor.playback-history.v1.";
-const ONLINE_SOURCE_KEY_PREFIX = "harbor.playback-online-source.v1.";
-const LEGACY_STORAGE_KEY = "harbor.playback-history.v1";
-const PROFILES_KEY = "harbor.profiles.v1";
+const STORAGE_KEY_PREFIX = "havoc.playback-history.v1.";
+const ONLINE_SOURCE_KEY_PREFIX = "havoc.playback-online-source.v1.";
+const LEGACY_STORAGE_KEY = "havoc.playback-history.v1";
+const PROFILES_KEY = "havoc.profiles.v1";
 const TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const MAX_ENTRIES = 200;
 
@@ -108,7 +108,7 @@ function notifyPlayback(): void {
 function nuvioAccountId(): string | null {
   try {
     const raw =
-      localStorage.getItem("harbor.nuvio.state.v1") ?? localStorage.getItem("harbor.nuvio.state");
+      localStorage.getItem("havoc.nuvio.state.v1") ?? localStorage.getItem("havoc.nuvio.state");
     const userId = JSON.parse(raw ?? "null")?.session?.user?.id;
     return typeof userId === "string" && userId ? userId : null;
   } catch {
@@ -132,7 +132,7 @@ export function capturePlaybackActor(): PlaybackActor {
       activeId?: string;
     } | null;
     const session = JSON.parse(
-      localStorage.getItem(`harbor.auth.${storageProfileId}`) ?? "null",
+      localStorage.getItem(`havoc.auth.${storageProfileId}`) ?? "null",
     ) as {
       user?: { _id?: string };
     } | null;
@@ -262,12 +262,12 @@ function migrateLegacy(): void {
 
 const scopeEvents = [
   "storage",
-  "harbor:active-profile-changed",
-  "harbor:profiles-updated",
-  "harbor:settings-changed",
-  "harbor:nuvio-profile-changed",
-  "harbor:nuvio-state-changed",
-  "harbor:account-provider-changed",
+  "havoc:active-profile-changed",
+  "havoc:profiles-updated",
+  "havoc:settings-changed",
+  "havoc:nuvio-profile-changed",
+  "havoc:nuvio-state-changed",
+  "havoc:account-provider-changed",
 ];
 let stopScopeEvents: (() => void) | null = null;
 

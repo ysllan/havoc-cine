@@ -357,7 +357,7 @@ fn extraction_error(stderr: &[u8]) -> String {
             .to_string();
     }
     if message.contains("javascript runtime") || message.contains("challenge solving failed") {
-        return "YouTube extraction needs a supported JavaScript runtime. Install Deno or Node.js 22 or newer, restart Harbor, and retry.".to_string();
+        return "YouTube extraction needs a supported JavaScript runtime. Install Deno or Node.js 22 or newer, restart Havoc Cine, and retry.".to_string();
     }
     if message.contains("private video") || message.contains("sign in to confirm your age") {
         return "This YouTube video requires account access. Open it on YouTube.".to_string();
@@ -445,7 +445,7 @@ async fn read_limited(path: &Path, limit: usize) -> Option<Vec<u8>> {
 async fn refresh(directory: &Path, cached: Option<&CachedRelease>) -> Result<PathBuf, ()> {
     let asset_name = platform_asset().ok_or(())?;
     let client = reqwest::Client::builder()
-        .user_agent("Harbor-Music")
+        .user_agent("Havoc Cine-Music")
         .connect_timeout(Duration::from_secs(3))
         .timeout(UPDATE_TIMEOUT)
         .redirect(reqwest::redirect::Policy::custom(|attempt| {
@@ -829,7 +829,7 @@ mod tests {
     #[tokio::test]
     async fn a_cached_release_is_verified_again_before_use() {
         let directory =
-            std::env::temp_dir().join(format!("harbor-ytdlp-test-{}", uuid::Uuid::new_v4()));
+            std::env::temp_dir().join(format!("havoc-ytdlp-test-{}", uuid::Uuid::new_v4()));
         tokio::fs::create_dir_all(&directory)
             .await
             .expect("fixture directory");

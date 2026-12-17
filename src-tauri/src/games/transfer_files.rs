@@ -12,7 +12,7 @@ pub fn destination(value: &str) -> Result<PathBuf, &'static str> {
         return Err("transfer_destination");
     }
     let name = input.file_name().ok_or("transfer_destination")?;
-    if name.to_string_lossy().starts_with(".harbor-") {
+    if name.to_string_lossy().starts_with(".havoc-") {
         return Err("transfer_destination");
     }
     let parent = fs::canonicalize(input.parent().ok_or("transfer_destination")?)
@@ -27,7 +27,7 @@ pub fn partial(dest: &Path, id: &str) -> Result<PathBuf, &'static str> {
     Ok(dest
         .parent()
         .ok_or("transfer_destination")?
-        .join(format!(".harbor-{id}.part")))
+        .join(format!(".havoc-{id}.part")))
 }
 pub fn ensure_regular(path: &Path) -> Result<Option<u64>, &'static str> {
     match fs::symlink_metadata(path) {

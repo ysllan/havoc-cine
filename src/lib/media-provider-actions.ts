@@ -1017,9 +1017,9 @@ export function watchedProviderWrites(
               await deleteWatchProgressFromNuvio(slot, cid);
             }
           }
-          window.dispatchEvent(new CustomEvent("harbor:continue-watching-updated"));
-          window.dispatchEvent(new CustomEvent("harbor:watched-changed"));
-          window.dispatchEvent(new CustomEvent("harbor:series-watched-changed"));
+          window.dispatchEvent(new CustomEvent("havoc:continue-watching-updated"));
+          window.dispatchEvent(new CustomEvent("havoc:watched-changed"));
+          window.dispatchEvent(new CustomEvent("havoc:series-watched-changed"));
         } else {
           if (watched) {
             const itemsToPush = options.episodes.map((ep) => ({
@@ -1110,9 +1110,9 @@ export function watchedProviderWrites(
                   "nuvio",
                   `nuvio-${slot}`,
                 );
-                window.dispatchEvent(new CustomEvent("harbor:continue-watching-updated"));
-                window.dispatchEvent(new CustomEvent("harbor:watched-changed"));
-                window.dispatchEvent(new CustomEvent("harbor:series-watched-changed"));
+                window.dispatchEvent(new CustomEvent("havoc:continue-watching-updated"));
+                window.dispatchEvent(new CustomEvent("havoc:watched-changed"));
+                window.dispatchEvent(new CustomEvent("havoc:series-watched-changed"));
               } else if (videosToScan && videosToScan.length > 0) {
                 const settings = loadStoredSettings();
                 const keepForTimer = settings.animeCwEnd === "timer";
@@ -1159,7 +1159,7 @@ export function watchedProviderWrites(
                 );
                 writeCachedNuvioPlaybackItems(slot, built);
               } catch {}
-              window.dispatchEvent(new CustomEvent("harbor:continue-watching-updated"));
+              window.dispatchEvent(new CustomEvent("havoc:continue-watching-updated"));
             }
           } else {
             const keysToDelete = options.episodes.flatMap((ep) =>
@@ -1224,10 +1224,10 @@ export function watchedProviderWrites(
                 writeCachedNuvioPlaybackItems(slot, built);
               } catch {}
 
-              window.dispatchEvent(new CustomEvent("harbor:continue-watching-updated"));
-              window.dispatchEvent(new CustomEvent("harbor:watched-changed"));
-              window.dispatchEvent(new CustomEvent("harbor:manual-watched-changed"));
-              window.dispatchEvent(new CustomEvent("harbor:series-watched-changed"));
+              window.dispatchEvent(new CustomEvent("havoc:continue-watching-updated"));
+              window.dispatchEvent(new CustomEvent("havoc:watched-changed"));
+              window.dispatchEvent(new CustomEvent("havoc:manual-watched-changed"));
+              window.dispatchEvent(new CustomEvent("havoc:series-watched-changed"));
             }
           }
         }

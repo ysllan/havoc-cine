@@ -17,7 +17,7 @@ export function ReactionLayer({
       {reactions.map((r) => (
         <span
           key={r.id}
-          className="harbor-reaction-rise absolute bottom-0 flex flex-col items-center gap-0.5"
+          className="havoc-reaction-rise absolute bottom-0 flex flex-col items-center gap-0.5"
           style={side === "left" ? { left: r.lane * 26 } : { right: r.lane * 26 }}
         >
           <span className="text-[30px] leading-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)]">

@@ -75,10 +75,10 @@ static gboolean stop(gpointer d){(void)d;gtk_main_quit();return G_SOURCE_REMOVE;
 int main(int argc,char **argv){
     if(argc!=2)return 2;
     path=argv[1];
-    void *lib=dlopen("./libharbor-linux-hdr.so",RTLD_NOW|RTLD_LOCAL);
+    void *lib=dlopen("./libhavoc-linux-hdr.so",RTLD_NOW|RTLD_LOCAL);
     if(!lib){fprintf(stderr,"%s\n",dlerror());return 2;}
-    attach=dlsym(lib,"harbor_hdr_attach");detach=dlsym(lib,"harbor_hdr_detach");
-    supported=dlsym(lib,"harbor_hdr_supported");
+    attach=dlsym(lib,"havoc_hdr_attach");detach=dlsym(lib,"havoc_hdr_detach");
+    supported=dlsym(lib,"havoc_hdr_supported");
     if(!attach||!detach||!supported)return 2;
     gtk_init(NULL,NULL);
     window=gtk_window_new(GTK_WINDOW_TOPLEVEL);

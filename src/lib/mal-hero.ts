@@ -1,5 +1,5 @@
 import { animeCatalogRequest } from "./providers/anime-catalog-client";
-const CACHE_KEY = "harbor.mal.hero.v1";
+const CACHE_KEY = "havoc.mal.hero.v1";
 const TTL_MS = 6 * 60 * 60 * 1000;
 
 export type MalHeroItem = {

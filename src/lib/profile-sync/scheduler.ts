@@ -179,11 +179,11 @@ export function startProfileSync(): () => void {
 
   window.addEventListener("visibilitychange", onVisibility);
   window.addEventListener("pagehide", onHide);
-  window.addEventListener("harbor:active-profile-changed", onProfileChanged);
+  window.addEventListener("havoc:active-profile-changed", onProfileChanged);
   cleanups.push(
     () => window.removeEventListener("visibilitychange", onVisibility),
     () => window.removeEventListener("pagehide", onHide),
-    () => window.removeEventListener("harbor:active-profile-changed", onProfileChanged),
+    () => window.removeEventListener("havoc:active-profile-changed", onProfileChanged),
     offAuthor,
   );
 

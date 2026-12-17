@@ -1,11 +1,11 @@
 const plurals: Record<string, string> = {
-  "Add {n} titles from your Harbor watchlist to Trakt? Trakt skips any it already has.#few":
+  "Add {n} titles from your Havoc Cine watchlist to Trakt? Trakt skips any it already has.#few":
     "Ajouter {n} titres de votre liste de suivi HAVOC CINE à Trakt ? Trakt ignore ceux qui y figurent déjà.",
-  "Add {n} titles from your Harbor watchlist to Trakt? Trakt skips any it already has.#one":
+  "Add {n} titles from your Havoc Cine watchlist to Trakt? Trakt skips any it already has.#one":
     "Ajouter {n} titre de votre liste de suivi HAVOC CINE à Trakt ? Trakt l’ignore s’il y figure déjà.",
-  "Add {n} titles from your Trakt watchlist to Harbor?#few":
+  "Add {n} titles from your Trakt watchlist to Havoc Cine?#few":
     "Ajouter {n} titres de votre liste de suivi Trakt à HAVOC CINE ?",
-  "Add {n} titles from your Trakt watchlist to Harbor?#one":
+  "Add {n} titles from your Trakt watchlist to Havoc Cine?#one":
     "Ajouter {n} titre de votre liste de suivi Trakt à HAVOC CINE ?",
   "After {n} episodes#few": "Après {n} épisodes",
   "After {n} episodes#one": "Après {n} épisode",
@@ -49,10 +49,10 @@ const plurals: Record<string, string> = {
   "Rising · +{n} star in 24h#one": "En hausse · +{n} étoile en 24 h",
   "Rising · +{n} stars in 24h#few": "En hausse · +{n} étoiles en 24 h",
   "Rising · +{n} stars in 24h#one": "En hausse · +{n} étoile en 24 h",
-  "Saved harbor-anime-diagnostics.txt ({n} entries). Send us that file.#few":
-    "Fichier harbor-anime-diagnostics.txt enregistré ({n} entrées). Envoyez-nous ce fichier.",
-  "Saved harbor-anime-diagnostics.txt ({n} entries). Send us that file.#one":
-    "Fichier harbor-anime-diagnostics.txt enregistré ({n} entrée). Envoyez-nous ce fichier.",
+  "Saved havoc-anime-diagnostics.txt ({n} entries). Send us that file.#few":
+    "Fichier havoc-anime-diagnostics.txt enregistré ({n} entrées). Envoyez-nous ce fichier.",
+  "Saved havoc-anime-diagnostics.txt ({n} entries). Send us that file.#one":
+    "Fichier havoc-anime-diagnostics.txt enregistré ({n} entrée). Envoyez-nous ce fichier.",
   "Saved {n} entries to {path}. Send us that file.#few":
     "{n} entrées enregistrées dans {path}. Envoyez-nous ce fichier.",
   "Saved {n} entries to {path}. Send us that file.#one":
@@ -205,9 +205,9 @@ const plurals: Record<string, string> = {
   "{n} titles together#one": "{n} titre en commun",
   "{n} titles#few": "{n} titres",
   "{n} titles#one": "{n} titre",
-  "{n} tracker request blocked this session. Harbor itself sends zero telemetry.#few":
+  "{n} tracker request blocked this session. Havoc Cine itself sends zero telemetry.#few":
     "{n} requêtes de traqueurs bloquées pendant cette session. HAVOC CINE n’envoie aucune donnée de télémétrie.",
-  "{n} tracker request blocked this session. Harbor itself sends zero telemetry.#one":
+  "{n} tracker request blocked this session. Havoc Cine itself sends zero telemetry.#one":
     "{n} requête de traqueur bloquée pendant cette session. HAVOC CINE n’envoie aucune donnée de télémétrie.",
   "{n} votes#few": "{n} votes",
   "{n} votes#one": "{n} vote",

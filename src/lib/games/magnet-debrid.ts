@@ -5,7 +5,7 @@ export const connectedMagnetProviders = (keys: CloudKeys): SourceLinkProvider[] 
   SOURCE_LINK_PROVIDERS.filter((provider) => !!keys[provider]?.trim());
 
 const preferenceKey = (profile: string) =>
-  "harbor.games.magnet-provider.v1." + encodeURIComponent(profile);
+  "havoc.games.magnet-provider.v1." + encodeURIComponent(profile);
 
 export function preferredMagnetProvider(
   profile: string,

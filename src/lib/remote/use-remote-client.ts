@@ -116,7 +116,7 @@ export function useRemoteClient(initialHost?: string) {
       ws.onopen = () => {
         if (wsRef.current !== ws) return;
         lastMessageRef.current = Date.now();
-        send({ t: "hello", client: "harbor-remote", proto: REMOTE_PROTO, mangaScope: 1 });
+        send({ t: "hello", client: "havoc-remote", proto: REMOTE_PROTO, mangaScope: 1 });
         // Do not castDiscover here — reconnect/refresh storms overlap native
         // DLNA discovery and have hard-crashed the host (heap corruption).
       };
@@ -151,7 +151,7 @@ export function useRemoteClient(initialHost?: string) {
       ws.onerror = () => {
         if (wsRef.current !== ws || ignoreClose.current.has(ws) || parkedRef.current) return;
         readyRef.current = false;
-        setError("Could not reach Harbor remote WebSocket.");
+        setError("Could not reach Havoc Cine remote WebSocket.");
         setStatus("error");
       };
 

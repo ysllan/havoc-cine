@@ -232,7 +232,7 @@ export function StoreBrowse({
                     width: filterBox.width,
                     maxHeight: filterBox.maxHeight,
                   }}
-                  className={`z-[10000] overflow-y-auto overscroll-contain rounded-xl border border-edge bg-elevated p-1.5 harbor-float [scrollbar-width:thin] ${
+                  className={`z-[10000] overflow-y-auto overscroll-contain rounded-xl border border-edge bg-elevated p-1.5 havoc-float [scrollbar-width:thin] ${
                     filterBox.dropUp ? "animate-menu-in-up" : "animate-menu-in"
                   }`}
                 >

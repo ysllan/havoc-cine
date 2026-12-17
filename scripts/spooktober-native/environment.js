@@ -183,7 +183,7 @@ export function createSpooktoberEnvironment({ root, scroller, body, overlay, onI
       return currentUrl.hash;
     },
     reload() {
-      onIntent({ channel: "harbor-spooktober", intent: "reload" });
+      onIntent({ channel: "havoc-spooktober", intent: "reload" });
     },
   };
   function scheduleTimer(timer) {

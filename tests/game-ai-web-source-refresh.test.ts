@@ -9,7 +9,7 @@ import * as jsxRuntime from "react/jsx-runtime";
 import ts from "typescript";
 
 test("Games AI search refreshes a submitted query after changing web source, not an idle query", async () => {
-  const dom = new JSDOM('<div id="root"></div>', { url: "https://harbor.test" });
+  const dom = new JSDOM('<div id="root"></div>', { url: "https://havoc.test" });
   Object.assign(globalThis, {
     window: dom.window,
     document: dom.window.document,

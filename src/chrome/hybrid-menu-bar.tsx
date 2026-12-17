@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HavocMark } from "@/components/icons/havoc-mark";
 import { APP_VERSION } from "@/lib/build-info";
 import { close, openUrl } from "@/lib/window";
 import { toggleWindowFullscreen } from "@/lib/fullscreen-state";
@@ -8,7 +8,7 @@ import { checkForUpdate } from "@/lib/updater/use-update";
 import { useSettings } from "@/lib/settings";
 import { useView } from "@/lib/view";
 import { useT } from "@/lib/i18n";
-import { HARBOR_BUGS_BASE } from "@/lib/config/endpoints";
+import { HAVOC_BUGS_BASE } from "@/lib/config/endpoints";
 import { reloadAppWindow } from "@/lib/app-reload";
 
 type Item =
@@ -90,7 +90,7 @@ export function HybridMenuBar() {
       label: t("Help"),
       items: [
         { kind: "action", label: t("Check for Updates"), onClick: () => void checkForUpdate(true) },
-        { kind: "action", label: t("Report a Bug"), onClick: () => openUrl(HARBOR_BUGS_BASE) },
+        { kind: "action", label: t("Report a Bug"), onClick: () => openUrl(HAVOC_BUGS_BASE) },
         { kind: "sep" },
         { kind: "label", label: `HAVOC CINE ${APP_VERSION}` },
       ],
@@ -99,7 +99,7 @@ export function HybridMenuBar() {
 
   return (
     <div data-tauri-drag-region="false" className="flex h-full items-center gap-0.5 ps-3 pe-1">
-      <HarborMark className="me-1.5 h-[15px] w-[15px] shrink-0 text-ink-subtle opacity-45" />
+      <HavocMark className="me-1.5 h-[15px] w-[15px] shrink-0 text-ink-subtle opacity-45" />
       {menus.map((m) => (
         <div key={m.id} className="relative flex h-full items-center">
           <button

@@ -8,12 +8,12 @@ import { scanTheme } from "@/lib/theme-scan";
 import { safeFetch } from "@/lib/safe-fetch";
 import { authToken } from "./theme-auth";
 import { getDownloadRecords, recordDownloadedTheme } from "@/lib/theme-updates";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 
-const ORIGIN = HARBOR_API_BASE;
+const ORIGIN = HAVOC_API_BASE;
 const API = `${ORIGIN}/themes/api`;
-const UPLOADS_KEY = "harbor.theme-uploads.v1";
-const CLIENT_KEY = "harbor.theme-client-id";
+const UPLOADS_KEY = "havoc.theme-uploads.v1";
+const CLIENT_KEY = "havoc.theme-client-id";
 
 export type StoreTheme = {
   id: string;
@@ -122,7 +122,7 @@ export async function downloadTheme(
   return theme;
 }
 
-const UNSEEN_KEY = "harbor.theme-unseen.v1";
+const UNSEEN_KEY = "havoc.theme-unseen.v1";
 const unseenSubs = new Set<() => void>();
 
 function readUnseen(): string[] {

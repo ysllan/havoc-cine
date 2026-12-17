@@ -31,7 +31,7 @@ export type ShortcutActivitySnapshot = {
 };
 type Storage = Pick<globalThis.Storage, "getItem" | "setItem">;
 export const shortcutActivityKey = (profile: string) =>
-  `harbor.games.shortcut-activity.v1:${encodeURIComponent(profile)}`;
+  `havoc.games.shortcut-activity.v1:${encodeURIComponent(profile)}`;
 const text = (value: unknown, limit: number) =>
   typeof value === "string" ? value.replace(/[\x00-\x1f\x7f]/g, " ").slice(0, limit) : undefined;
 const integer = (value: unknown, max: number) =>

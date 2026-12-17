@@ -8,7 +8,7 @@ import test from "node:test";
 import { emptySnapshot, initialPlayerSnapshot } from "../src/lib/player/bridge.ts";
 
 test("the initial player snapshot uses the saved volume and mute preference", () => {
-  localStorage.setItem("harbor.player.volume.v1", JSON.stringify({ volume: 0.42, muted: true }));
+  localStorage.setItem("havoc.player.volume.v1", JSON.stringify({ volume: 0.42, muted: true }));
   const snapshot = initialPlayerSnapshot();
   assert.equal(snapshot.volume, 0.42);
   assert.equal(snapshot.muted, true);

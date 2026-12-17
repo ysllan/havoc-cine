@@ -19,7 +19,7 @@ export function AudioLanguageTab() {
       <Section
         title={t("Audio languages")}
         subtitle={t(
-          "When a release ships multiple audio tracks, Harbor selects the first match from this list.",
+          "When a release ships multiple audio tracks, Havoc Cine selects the first match from this list.",
         )}
       >
         <LanguagesPicker

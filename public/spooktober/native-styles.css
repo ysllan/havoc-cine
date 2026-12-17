@@ -365,8 +365,8 @@ dialog::backdrop { background:color-mix(in srgb,var(--color-canvas) 79.6%,transp
  .media-card:hover,.media-card:focus-visible { transform:none; }
 }
 
-/* Harbor edge rails. Poster-aligned controls, exact card stops, native touch. */
-.harbor-rail { position:relative; min-width:0; }
+/* Havoc Cine edge rails. Poster-aligned controls, exact card stops, native touch. */
+.havoc-rail { position:relative; min-width:0; }
 .rail-track { scroll-snap-type:x mandatory; scroll-padding-inline:8px; overflow-anchor:none; overscroll-behavior-x:contain; }
 .rail-track>* { scroll-snap-align:start; }
 .rail-track { --rail-min:156; --rail-max:6; }
@@ -442,7 +442,7 @@ dialog::backdrop { background:color-mix(in srgb,var(--color-canvas) 79.6%,transp
  .director-row { margin-right:-7px; padding-right:7px; }
  .rail-edge { width:37px; } .rail-edge svg { width:35px; height:35px; }
  .rail-left { left:-24px; } .rail-right { right:-24px; }
- .harbor-rail:focus-within .rail-edge:enabled>span { opacity:.9; transform:none; }
+ .havoc-rail:focus-within .rail-edge:enabled>span { opacity:.9; transform:none; }
  .section-top .section-cta { margin-left:0; }
  .section-top:has(.section-cta) .section-actions { flex-basis:100%; justify-content:flex-start; padding-left:40px; }
  .event-charm { width:55px; height:73px; right:4px; }
@@ -524,7 +524,7 @@ dialog:has(.dialog-back:not([hidden])) .detail-layout { padding-top:64px; }
  .director-films { grid-template-columns:1fr; }
 }
 
-/* Spookfest: a midnight screening in Harbor's illustrated graveyard. */
+/* Spookfest: a midnight screening in Havoc Cine's illustrated graveyard. */
 .sr-only { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0; }
 .hero { height:clamp(675px,53cqw,790px); background:var(--color-canvas); }
 .hero::after { content:'';position:absolute;bottom:0;left:0;right:0;height:150px;pointer-events:none;z-index:3;background:linear-gradient(transparent,var(--canvas)); }
@@ -900,7 +900,7 @@ dialog:has(.dialog-back:not([hidden])) .detail-layout { padding-top:64px; }
 .queue-top { margin-bottom:8px;color:var(--color-ink-muted);min-height:25px; }
 .feature-controller { max-width:960px; }
 .feature-queue { display:block; }
-.feature-queue .harbor-rail { min-width:0; }
+.feature-queue .havoc-rail { min-width:0; }
 .feature-selectors { overflow:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding:6px 3px 9px;margin:-6px -3px -9px;gap:12px; }
 .feature-selector { flex:0 0 calc((100% - 36px) / 4);min-width:0;scroll-snap-align:start;min-height:83px;align-items:center;padding:10px 9px 13px; }
 .feature-selector>img { width:48px;height:47px; }
@@ -1016,7 +1016,7 @@ dialog:has(.dialog-back:not([hidden])) .detail-layout { padding-top:64px; }
 .back-to-top:hover { background:var(--color-raised); }.back-to-top:hover svg { translate:0 -2px; }
 @container spooktober (max-width:600px){.mix-albums>img{width:38%;right:5%;bottom:13%}.mix-albums>img:first-child{right:23%;bottom:18%}.back-to-top{right:16px;bottom:16px}}
 @media(prefers-reduced-motion:reduce){.back-to-top,.back-to-top svg,.mix-albums>img{transition:none}.playlist-card:is(.intent-active,:focus-visible) .mix-albums>img{translate:none}.back-to-top:hover svg{translate:none}}
-.harbor-rail>.rail-edge { top:var(--rail-art-top,0px);height:var(--rail-art-height,240px); }
+.havoc-rail>.rail-edge { top:var(--rail-art-top,0px);height:var(--rail-art-height,240px); }
 .shudder-intro { align-items:center; }.shudder-intro .service-heading { margin-bottom:10px; }
 .imdb-rating { display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:11px;color:var(--color-ink-muted);vertical-align:middle; }
 .imdb-rating>img { display:block;width:28px;height:14px;object-fit:contain;border-radius:2px; }
@@ -1235,7 +1235,7 @@ dialog:has(.dialog-back:not([hidden])) .detail-layout { padding-top:64px; }
 .playlist-page .playlist-page__actions { display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:26px; }
 .playlist-page .playlist-page__actions .playlist-page__save { margin:0;background:var(--playlist-fill);color:var(--ink); }
 .playlist-page .playlist-page__actions .playlist-page__save:hover:enabled { background:var(--playlist-hover); }
-/* Geometry and interaction states match Harbor's music-collection-controls.css. */
+/* Geometry and interaction states match Havoc Cine's music-collection-controls.css. */
 .playlist-page .playlist-page__play { display:grid;place-items:center;inline-size:56px;block-size:56px;padding:0;border-radius:50%;color:var(--canvas);background:var(--ink);transition:transform 180ms cubic-bezier(.22,.61,.36,1),background-color 180ms ease-out; }
 .playlist-page .playlist-page__play:hover:enabled { transform:scale(1.055); }
 .playlist-page .playlist-page__play:active:enabled { transform:scale(.97); }
@@ -1479,11 +1479,11 @@ dialog:has(.dialog-back:not([hidden])) .detail-layout { padding-top:64px; }
 .encounter-craft { position:absolute;z-index:0;right:16%;top:22px;width:156px;transform:translate(var(--craft-x,0px),var(--craft-y,0px));pointer-events:none; }
 .encounter-craft svg { position:relative;display:block;width:100%;opacity:.8; }
 .encounter-beam { position:absolute;top:48px;left:-55%;width:210%;height:330px;clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);background:linear-gradient(color-mix(in srgb,var(--color-ink) 30.2%,transparent),transparent 90%);opacity:var(--beam-opacity,.3); }
-.encounter-world>.harbor-rail { position:relative;opacity:.8;transform:translateY(9px);transition:opacity 420ms ease,transform 540ms cubic-bezier(.2,.7,.3,1); }
-.encounter-ready>.harbor-rail { opacity:1;transform:none; }
+.encounter-world>.havoc-rail { position:relative;opacity:.8;transform:translateY(9px);transition:opacity 420ms ease,transform 540ms cubic-bezier(.2,.7,.3,1); }
+.encounter-ready>.havoc-rail { opacity:1;transform:none; }
 @container spooktober (max-width:700px) { .encounter-world .section-top { min-height:76px;padding-right:92px; }.encounter-world h2 { max-width:230px;font-size:25px; }.encounter-craft { width:95px;right:10%;top:10px; }.encounter-beam { top:30px;height:230px; }.encounter-tree { width:50%;left:-20%; } }
-@media(prefers-reduced-motion:reduce) { .encounter-craft { transform:none; }.encounter-world>.harbor-rail { transition:none;transform:none;opacity:1; } }
-.motion-off .encounter-craft { transform:none; }.motion-off .encounter-world>.harbor-rail { transition:none;transform:none;opacity:1; }
+@media(prefers-reduced-motion:reduce) { .encounter-craft { transform:none; }.encounter-world>.havoc-rail { transition:none;transform:none;opacity:1; } }
+.motion-off .encounter-craft { transform:none; }.motion-off .encounter-world>.havoc-rail { transition:none;transform:none;opacity:1; }
 
 .shudder-knife-scene { position:absolute;z-index:0;pointer-events:none;left:-12px;top:-50px;width:350px;height:430px;opacity:.39;mask-image:linear-gradient(90deg,#000 64%,#000c 82%,transparent),linear-gradient(#000 55%,transparent 97%);mask-composite:intersect; }
 .shudder-figure { position:relative;width:216px;height:402px;transform:translateY(var(--slasher-y,0px)) scaleX(-1); }
@@ -1495,7 +1495,7 @@ dialog:has(.dialog-back:not([hidden])) .detail-layout { padding-top:64px; }
 .slasher-upper-arm { transform:rotate(var(--upper-angle,32deg)); }
 .slasher-forearm { transform:rotate(var(--forearm-angle,-22deg)); }
 .slasher-grip { transform:rotate(var(--grip-angle,-10deg)); }
-.shudder-shelf>.shudder-intro,.shudder-shelf>.harbor-rail,.shudder-shelf>.availability-note { position:relative;z-index:1; }
+.shudder-shelf>.shudder-intro,.shudder-shelf>.havoc-rail,.shudder-shelf>.availability-note { position:relative;z-index:1; }
 .shudder-splatter-scene { position:absolute;z-index:0;pointer-events:none;left:calc(var(--blood-left,80px) - 26px);right:calc(var(--blood-left,80px) - 26px);top:calc(var(--blood-top,138px) - 24px);height:calc(var(--blood-height,260px) + 29px);overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 15px,#000 calc(100% - 15px),transparent),linear-gradient(transparent,#000 9px,#000 calc(100% - 9px),transparent);mask-composite:intersect; }
 .shudder-blood-hit { position:absolute;width:260px;height:260px;color:#79212c;transform-origin:50% 50%; }
 .shudder-blood-hit svg { display:block;width:100%;height:100%; }
@@ -1509,7 +1509,7 @@ dialog:has(.dialog-back:not([hidden])) .detail-layout { padding-top:64px; }
 @media(prefers-reduced-motion:reduce) { .shudder-figure { transform:scaleX(-1); } }
 .motion-off .shudder-figure { transform:scaleX(-1); }
 
-/* These variables cross the shadow boundary from Harbor's selected theme. */
+/* These variables cross the shadow boundary from Havoc Cine's selected theme. */
 :is(.spook-native-body,.spook-native-viewport) {
   --canvas:var(--color-canvas);
   --ink:var(--color-ink);
@@ -1550,7 +1550,7 @@ main::after {display:none}
 @keyframes music-eq-bounce {0%,100%{height:22%}50%{height:92%}}
 .skip,.text-button-filled {background:var(--color-ink);color:var(--color-canvas)}
 .feature-slide::after {background:linear-gradient(90deg,color-mix(in srgb,var(--color-canvas) 94%,transparent),color-mix(in srgb,var(--color-canvas) 65%,transparent) 32%,transparent 65%),linear-gradient(transparent 60%,var(--color-canvas) 99%)}
-/* Leave room for Harbor's global controls without adding a second navbar. */
+/* Leave room for Havoc Cine's global controls without adding a second navbar. */
 .festival-title {top:80px}
 .page-tools {top:80px}
 .hero {height:auto;min-height:680px}
@@ -1626,7 +1626,7 @@ main::after {display:none}
   .feature-selector { transition: none; }
 }
 
-/* Book and manga details share Harbor's quiet cover-and-copy composition. */
+/* Book and manga details share Havoc Cine's quiet cover-and-copy composition. */
 .inline-detail .detail-layout {
   grid-template-columns:clamp(170px,22cqw,260px) minmax(0,1fr);
   align-items:center;
@@ -1676,4 +1676,4 @@ main::after {display:none}
   .inline-detail .detail-layout .save-title { padding-inline:14px; }
 }
 
-.spook-native-body{padding:0;border:0;border-radius:0}.spook-native-viewport{background:transparent!important}.harbor-native .page-navigation{display:none}.harbor-native .route-page-content{padding-top:28px}
+.spook-native-body{padding:0;border:0;border-radius:0}.spook-native-viewport{background:transparent!important}.havoc-native .page-navigation{display:none}.havoc-native .route-page-content{padding-top:28px}

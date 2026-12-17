@@ -1,10 +1,10 @@
 import { safeFetch } from "@/lib/safe-fetch";
 import { authToken, captureSessionScope } from "@/lib/theme-auth";
 import type { ProfileSummary } from "@/views/profile/profile-types";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 import { reportOwnProfile } from "./own-profile-sink";
 
-const ENDPOINT = `${HARBOR_API_BASE}/themes/api/social/me/profile`;
+const ENDPOINT = `${HAVOC_API_BASE}/themes/api/social/me/profile`;
 
 export async function setPrivate(next: boolean): Promise<ProfileSummary> {
   const isCurrent = captureSessionScope();

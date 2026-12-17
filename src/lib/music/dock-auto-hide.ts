@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { readMusicPreference, writeMusicPreference } from "./preferences";
 
-const PREFERENCE_KEY = "harbor.music.dock-auto-hide.v1";
+const PREFERENCE_KEY = "havoc.music.dock-auto-hide.v1";
 // Existing users retain the visible dock until they opt in.
 let autoHideEnabled = readMusicPreference(PREFERENCE_KEY) === "true";
 const listeners = new Set<() => void>();

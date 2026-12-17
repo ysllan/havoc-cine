@@ -2,13 +2,13 @@ package android.os
 
 object Build {
 
-    @JvmField val BRAND: String = "harbor"
+    @JvmField val BRAND: String = "havoc"
 
     @JvmField val DEVICE: String = "capstan"
 
     @JvmField val MODEL: String = "capstan"
 
-    @JvmField val MANUFACTURER: String = "harbor"
+    @JvmField val MANUFACTURER: String = "havoc"
 
     @JvmField val PRODUCT: String = "capstan"
 

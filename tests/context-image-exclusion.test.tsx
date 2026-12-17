@@ -188,7 +188,7 @@ test("book-view reader pages remain a trusted reader target without image action
     await React.act(() =>
       window.dispatchEvent(
         new dom.window.CustomEvent("r3d-pagechange", {
-          detail: { page: "1", name: "harborBook" },
+          detail: { page: "1", name: "havocBook" },
         }),
       ),
     );

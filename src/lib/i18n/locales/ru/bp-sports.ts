@@ -16,7 +16,7 @@ const bpSports: Record<string, string> = {
   "Following {name}": "Вы подписаны на {name}",
   "Game finished": "Игра завершена",
   "Grand Prix weekend": "Уикенд Гран-при",
-  "Harbor couldn't reach the sports servers. Check the connection and open the event again.":
+  "Havoc Cine couldn't reach the sports servers. Check the connection and open the event again.":
     "HAVOC CINE не смог связаться со спортивными серверами. Проверьте подключение и откройте событие заново.",
   "Hide bench": "Скрыть запасных",
   "Hot right now": "Сейчас в топе",
@@ -39,7 +39,7 @@ const bpSports: Record<string, string> = {
     "Ни одно из установленных дополнений пока не предлагает спортивный каталог.",
   "No matching addon listing yet. Browse every addon channel to look for the broadcast.":
     "В дополнениях пока нет подходящих результатов. Просмотрите все каналы дополнений, чтобы найти трансляцию.",
-  "No playlists yet. Add one in Live TV and Harbor will match its channels to fixtures.":
+  "No playlists yet. Add one in Live TV and Havoc Cine will match its channels to fixtures.":
     "Плейлистов пока нет. Добавьте плейлист в разделе «Прямой эфир», и HAVOC CINE сопоставит его каналы с матчами.",
   "No venue page published": "Страница места проведения не опубликована",
   "None of your channels match this fixture. Search your channels and pin the one that carries it.":

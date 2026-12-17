@@ -21,7 +21,7 @@ import {
 import { useT } from "@/lib/i18n";
 
 type WatchlistScope = {
-  harborId: string;
+  havocId: string;
   type: "movie" | "series";
   listId: string | null;
   session: PmdbSession | null;
@@ -29,14 +29,14 @@ type WatchlistScope = {
 
 function sameScope(previous: WatchlistScope | undefined, current: WatchlistScope): boolean {
   return (
-    previous?.harborId === current.harborId &&
+    previous?.havocId === current.havocId &&
     previous.type === current.type &&
     previous.listId === current.listId &&
     previous.session === current.session
   );
 }
 
-export function usePmdbWatchlist(harborId: string, type: "movie" | "series") {
+export function usePmdbWatchlist(havocId: string, type: "movie" | "series") {
   const { isConnected, session, resolveTargetAsync } = usePublicMetaDb();
   const version = usePmdbListsVersion();
   const listId = getPmdbDefaultListId();
@@ -47,9 +47,9 @@ export function usePmdbWatchlist(harborId: string, type: "movie" | "series") {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const running = useRef(false);
-  const current = useRef<WatchlistScope>({ harborId, type, listId, session });
+  const current = useRef<WatchlistScope>({ havocId, type, listId, session });
   const loaded = useRef<{ scope: WatchlistScope; target: PmdbTarget } | null>(null);
-  current.current = { harborId, type, listId, session };
+  current.current = { havocId, type, listId, session };
 
   useEffect(() => {
     if (!isConnected) {
@@ -61,7 +61,7 @@ export function usePmdbWatchlist(harborId: string, type: "movie" | "series") {
     }
     let cancelled = false;
     const guard = capturePmdbListOwner();
-    const scope = { harborId, type, listId, session };
+    const scope = { havocId, type, listId, session };
     const previous = loaded.current;
     const refresh = sameScope(previous?.scope, scope);
     if (!refresh) {
@@ -76,7 +76,7 @@ export function usePmdbWatchlist(harborId: string, type: "movie" | "series") {
       let tgt =
         refresh && previous
           ? previous.target
-          : await resolveTargetAsync(harborId, undefined, type).catch(() => null);
+          : await resolveTargetAsync(havocId, undefined, type).catch(() => null);
       if (!cancelled && tgt && tgt.tmdb_id == null && tgt.id_type && tgt.id_value) {
         const found = await getTmdbForExternal(tgt.id_type, tgt.id_value).catch(() => null);
         tgt = found ? { ...tgt, tmdb_id: found.tmdb_id } : null;
@@ -112,7 +112,7 @@ export function usePmdbWatchlist(harborId: string, type: "movie" | "series") {
     return () => {
       cancelled = true;
     };
-  }, [harborId, isConnected, session, listId, version, resolveTargetAsync, type]);
+  }, [havocId, isConnected, session, listId, version, resolveTargetAsync, type]);
 
   const toggle = useCallback(async () => {
     if (!target || running.current || !sameScope(loaded.current?.scope, current.current))
@@ -159,17 +159,17 @@ export function usePmdbWatchlist(harborId: string, type: "movie" | "series") {
 }
 
 export function AddToPmdbButton({
-  harborId,
+  havocId,
   title,
   type,
 }: {
-  harborId: string;
+  havocId: string;
   title: string;
   type: "movie" | "series";
 }) {
   const t = useT();
   const { isConnected, target, inList, ready, busy, error, toggle, listName } = usePmdbWatchlist(
-    harborId,
+    havocId,
     type,
   );
 

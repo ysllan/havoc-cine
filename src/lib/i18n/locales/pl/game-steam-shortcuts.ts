@@ -7,7 +7,7 @@ export default {
   "games.shortcuts.activity.open": "Aktywność",
   "games.shortcuts.activity.title": "Aktywność skrótów",
   "games.shortcuts.activity.note":
-    "Ostatnie skanowania i uruchomienia dla tego profilu Harbor. Do 300 wpisów.",
+    "Ostatnie skanowania i uruchomienia dla tego profilu Havoc Cine. Do 300 wpisów.",
   "games.shortcuts.activity.remember": "Zachowuj między sesjami",
   "games.shortcuts.activity.detailed": "Uwzględniaj szczegóły skanowania",
   "games.shortcuts.activity.storageError":

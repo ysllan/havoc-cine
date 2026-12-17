@@ -36,7 +36,7 @@ export function MpvPanel() {
       <Section
         title={t("Desktop only")}
         subtitle={t(
-          "These tune the bundled mpv engine, which runs in the Harbor desktop app. They have no effect in the browser.",
+          "These tune the bundled mpv engine, which runs in the Havoc Cine desktop app. They have no effect in the browser.",
         )}
       >
         <div className="flex items-start gap-2.5 rounded-[10px] bg-elevated px-4 py-3">
@@ -50,7 +50,7 @@ export function MpvPanel() {
   }
 
   return (
-    <div key={tab} className="harbor-cascade flex flex-col gap-10">
+    <div key={tab} className="havoc-cascade flex flex-col gap-10">
       {tab === "quality" && (
         <>
           <Section

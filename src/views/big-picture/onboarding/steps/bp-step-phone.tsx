@@ -27,12 +27,12 @@ export function BpStepPhone({ setSatisfied }: BpOnboardStepProps) {
   const settled: Record<HandoffStepId, string | null> = {
     tmdb: facts.tmdbKey.trim() ? t("TMDB connected") : null,
     stremio: facts.stremioName ? t("Signed in as {name}", { name: facts.stremioName }) : null,
-    harbor: facts.harborName ? t("Signed in as {name}", { name: facts.harborName }) : null,
+    havoc: facts.havocName ? t("Signed in as {name}", { name: facts.havocName }) : null,
   };
   const waiting: Record<HandoffStepId, string> = {
     tmdb: t("Artwork and rows"),
     stremio: t("Your Stremio library"),
-    harbor: t("A Harbor account"),
+    havoc: t("A Havoc Cine account"),
   };
 
   return (

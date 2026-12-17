@@ -55,7 +55,7 @@ function buttons(config: ChromeConfig): string {
       const iconVal = config.icons?.[id];
       const iconMarkup = iconVal ? resolveIconMarkup(iconVal) : undefined;
       const inner = iconMarkup ? `${iconMarkup}<span>${esc(label)}</span>` : esc(label);
-      return `    <button data-harbor-nav="${id}" onclick="window.harbor.navigate('${id}')">${inner}</button>`;
+      return `    <button data-havoc-nav="${id}" onclick="window.havoc.navigate('${id}')">${inner}</button>`;
     })
     .join("\n");
 }
@@ -94,7 +94,7 @@ html[data-theme-layout="custom"] .myc-nav button {
   font-family: var(--font-sans, sans-serif);
   font-size: 15px;
   font-weight: 500;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
   transition: background 0.15s ease, color 0.15s ease;
 }
 html[data-theme-layout="custom"] .myc-nav button:hover { background: var(--color-raised); color: var(--color-ink); }
@@ -112,7 +112,7 @@ html[data-theme-layout="custom"] .myc-iconbtn {
   border-radius: 999px;
   background: transparent;
   color: var(--color-ink-muted);
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
   transition: background 0.15s ease, color 0.15s ease;
 }
 html[data-theme-layout="custom"] .myc-iconbtn:hover { background: var(--color-raised); color: var(--color-ink); }
@@ -133,7 +133,7 @@ html[data-theme-layout="custom"] .myc-badge {
   font-weight: 700;
 }
 html[data-theme-layout="custom"] .myc-badge[data-empty] { display: none; }
-html[data-theme-layout="custom"] .myc-iconbtn[data-harbor-bigpicture][data-empty] { display: none; }
+html[data-theme-layout="custom"] .myc-iconbtn[data-havoc-bigpicture][data-empty] { display: none; }
 html[data-theme-layout="custom"]:not([data-chrome-hidden]) main { padding-left: 248px !important; }
 html:not([data-theme-layout="custom"]) .myc-rail,
 html[data-chrome-hidden] .myc-rail { display: none !important; }`;
@@ -171,7 +171,7 @@ html[data-theme-layout="custom"] .myc-bar button {
   font-weight: 600;
   padding: 8px 12px;
   border-radius: 10px;
-  cursor: var(--harbor-cursor-pointer, pointer);
+  cursor: var(--havoc-cursor-pointer, pointer);
   transition: background 0.15s ease, color 0.15s ease;
 }
 html[data-theme-layout="custom"] .myc-bar button:hover { background: var(--color-raised); color: var(--color-ink); }
@@ -205,7 +205,7 @@ html[data-theme-layout="custom"] .myc-bar .myc-badge {
   font-weight: 700;
 }
 html[data-theme-layout="custom"] .myc-bar .myc-badge[data-empty] { display: none; }
-html[data-theme-layout="custom"] .myc-bar .myc-iconbtn[data-harbor-bigpicture][data-empty] { display: none; }
+html[data-theme-layout="custom"] .myc-bar .myc-iconbtn[data-havoc-bigpicture][data-empty] { display: none; }
 html[data-theme-layout="custom"]:not([data-chrome-hidden]) main { padding-top: 92px !important; }
 html:not([data-theme-layout="custom"]) .myc-bar,
 html[data-chrome-hidden] .myc-bar { display: none !important; }`;
@@ -221,9 +221,9 @@ function quickCluster(): string {
   return [
     `  <div class="myc-spacer"></div>`,
     `  <div class="myc-quick">`,
-    `    <button class="myc-iconbtn" data-harbor-bigpicture aria-label="${bigPicture}">${MONITOR_SVG}</button>`,
-    `    <button class="myc-iconbtn" data-harbor-notifications aria-label="${notifications}">${BELL_SVG}<span class="myc-badge" data-harbor-unread data-empty></span></button>`,
-    `    <button class="myc-iconbtn" data-harbor-account aria-label="${account}">${USER_SVG}</button>`,
+    `    <button class="myc-iconbtn" data-havoc-bigpicture aria-label="${bigPicture}">${MONITOR_SVG}</button>`,
+    `    <button class="myc-iconbtn" data-havoc-notifications aria-label="${notifications}">${BELL_SVG}<span class="myc-badge" data-havoc-unread data-empty></span></button>`,
+    `    <button class="myc-iconbtn" data-havoc-account aria-label="${account}">${USER_SVG}</button>`,
     `  </div>`,
   ].join("\n");
 }

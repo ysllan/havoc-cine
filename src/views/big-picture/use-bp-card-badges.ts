@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type RefObject } from "react";
 import type { Meta } from "@/lib/cinemeta";
 import { externalToKitsu, kitsuToImdb } from "@/lib/providers/anime-mapping";
 import { cinemetaRatingPrefetch, useCinemetaRating } from "@/lib/providers/cinemeta-rating";
-import { harborImdbTitle } from "@/lib/providers/harbor-imdb";
+import { havocImdbTitle } from "@/lib/providers/havoc-imdb";
 import { mdblistCardPrefetch, useMdblistCardScores } from "@/lib/providers/mdblist-batch";
 import { omdbPrefetch, useOmdbScores } from "@/lib/providers/omdb";
 import { tmdbImdbId, useTmdbImdbId, useTmdbVote } from "@/lib/providers/tmdb";
@@ -35,7 +35,7 @@ export type BpCardBadges = { badges: readonly BpCardBadge[]; imdbId: string | un
 /**
  * Which settings family answers "is this provider on".
  *
- * Harbor ships two independent sets, showXBadge for cards and showXDetail for
+ * Havoc Cine ships two independent sets, showXBadge for cards and showXDetail for
  * detail pages, and they diverge on stock defaults: TMDB, RT audience,
  * Metacritic, Letterboxd, MDBList and Trakt are all off for cards and on for
  * detail. Reading the card family on a detail page drops six of the ten
@@ -173,7 +173,7 @@ export function useBpCardBadges(
 
   const visible = useBpCardVisible(ref);
   const [animeImdb, setAnimeImdb] = useState<string>();
-  const [harborRating, setHarborRating] = useState<string>();
+  const [havocRating, setHavocRating] = useState<string>();
 
   // A card shows one anime score and animeCardRating picks which. A detail page
   // shows both, so there the IMDb chip alone is enough to want the mapping.
@@ -187,7 +187,7 @@ export function useBpCardBadges(
 
   useEffect(() => {
     setAnimeImdb(undefined);
-    setHarborRating(undefined);
+    setHavocRating(undefined);
   }, [meta.id]);
 
   useEffect(() => {
@@ -206,9 +206,9 @@ export function useBpCardBadges(
   useEffect(() => {
     if (!visible || !ratingTt || !ratingTt.startsWith("tt")) return;
     let cancelled = false;
-    harborImdbTitle(ratingTt)
+    havocImdbTitle(ratingTt)
       .then((r) => {
-        if (!cancelled && r != null) setHarborRating(r.toFixed(1));
+        if (!cancelled && r != null) setHavocRating(r.toFixed(1));
       })
       .catch(() => {});
     return () => {
@@ -268,7 +268,7 @@ export function useBpCardBadges(
 
   const imdbValue = isAnime
     ? undefined
-    : (harborRating ??
+    : (havocRating ??
       omdb?.imdbRating ??
       cinemetaRating ??
       (meta.id.startsWith("tt") ? meta.imdbRating : undefined));
@@ -286,13 +286,13 @@ export function useBpCardBadges(
   // an IMDb one. Drawing it beside the IMDb mark is what BP did before.
   const animeValue =
     isAnime && gate.mal
-      ? animeWantsImdb && harborRating && !gate.pairAnimeImdb
-        ? harborRating
+      ? animeWantsImdb && havocRating && !gate.pairAnimeImdb
+        ? havocRating
         : meta.imdbRating
       : undefined;
   const animeSource: "imdb" | "mal" =
-    animeWantsImdb && harborRating && !gate.pairAnimeImdb ? "imdb" : "mal";
-  const animeImdbValue = isAnime && gate.pairAnimeImdb && gate.imdb ? harborRating : undefined;
+    animeWantsImdb && havocRating && !gate.pairAnimeImdb ? "imdb" : "mal";
+  const animeImdbValue = isAnime && gate.pairAnimeImdb && gate.imdb ? havocRating : undefined;
 
   const rtCritics = omdb?.rtCritics ?? null;
   const omdbFirst =

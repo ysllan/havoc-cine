@@ -77,7 +77,7 @@ export function saveChangeSide(
 export const saveDisplayPath = (path: string) =>
   path.replace(/^\\\\\?\\UNC\\/, "\\\\").replace(/^\\\\\?\\/, "");
 export const saveFoldersKey = (profile: string, game: string) =>
-  `harbor.games.save-folders.v1.${encodeURIComponent(profile)}.${encodeURIComponent(game)}`;
+  `havoc.games.save-folders.v1.${encodeURIComponent(profile)}.${encodeURIComponent(game)}`;
 export function parseSaveFolders(raw: string | null): SaveFolders {
   if (!raw) return { version: 1, source: "", vault: "" };
   try {

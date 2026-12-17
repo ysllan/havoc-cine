@@ -4,7 +4,7 @@ import { lyricOffsetKey } from "./lyric-offset";
 import { readMusicPreference, writeMusicPreference } from "./preferences";
 import type { MusicTrack } from "./types";
 
-const KEY = "harbor.music.lyric-sync.v1";
+const KEY = "havoc.music.lyric-sync.v1";
 const LIMIT = 200;
 const listeners = new Set<() => void>();
 

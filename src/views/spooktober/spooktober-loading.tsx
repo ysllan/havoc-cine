@@ -1,4 +1,4 @@
-import { HarborLoader } from "@/components/harbor-loader";
+import { HavocLoader } from "@/components/havoc-loader";
 import { useT } from "@/lib/i18n";
 import { useSectionBack } from "@/lib/section-back";
 import graveyardScenery from "@/assets/spooktober-graveyard.svg?raw";
@@ -22,7 +22,7 @@ export function SpooktoberLoadingScene({ onBack }: { onBack?: () => void }) {
         Spooktober
       </h1>
       <div className="spooktober-loading-boat" aria-hidden>
-        <HarborLoader size="sm" />
+        <HavocLoader size="sm" />
         <p>{t("spooktober.loading")}</p>
       </div>
     </section>

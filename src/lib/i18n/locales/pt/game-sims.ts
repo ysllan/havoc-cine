@@ -108,7 +108,7 @@ export default {
   "games.sims.mtsCatMisc": "Diversos",
   "games.sims.mtsCatTools": "Ferramentas",
   "games.sims.mtsIntro":
-    "Importe um mod ou conteúdo personalizado para o Harbor. Cole a página do The Sims 4 e escolha o arquivo.",
+    "Importe um mod ou conteúdo personalizado para o Havoc Cine. Cole a página do The Sims 4 e escolha o arquivo.",
   "games.sims.mtsPage": "Página de download",
   "games.sims.mtsLoad": "Encontrar arquivos",
   "games.sims.mtsBrowse": "Explorar Mod The Sims",
@@ -181,7 +181,7 @@ export default {
   "games.sims.creatorExisting": "Instalação existente",
   "games.sims.creatorManage": "Rever ficheiros existentes",
   "games.sims.creatorAdoptNote":
-    "Primeiro, passe a gerir estes ficheiros no Harbor. Depois escolha uma versão do criador para os atualizar.",
+    "Primeiro, passe a gerir estes ficheiros no Havoc Cine. Depois escolha uma versão do criador para os atualizar.",
   "games.sims.creatorLinkNote":
     "Reveja a atualização deste grupo. O HAVOC CINE conserva os ficheiros anteriores e as suas definições.",
   "games.sims.creatorTarget":

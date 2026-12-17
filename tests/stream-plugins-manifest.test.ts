@@ -101,10 +101,10 @@ test("provider-script manifests map scrapers to entries", () => {
   );
 });
 
-test("harbor manifests keep their richer fields", () => {
+test("havoc manifests keep their richer fields", () => {
   const parsed = parseStreamRepoManifest(
     {
-      name: "Harbor Repo",
+      name: "Havoc Cine Repo",
       type: "stream",
       homepage: "https://example.com",
       plugins: [
@@ -117,14 +117,14 @@ test("harbor manifests keep their richer fields", () => {
           hosts: ["Example-Site.to"],
           idPrefixes: ["tt"],
           nsfw: true,
-          minHarbor: "0.9.130",
+          minHavocCine: "0.9.130",
           timeoutMs: 90_000,
         },
       ],
     },
-    "https://example.com/harbor/manifest.json",
+    "https://example.com/havoc/manifest.json",
   );
-  assert.equal(parsed.format, "harbor");
+  assert.equal(parsed.format, "havoc");
   assert.equal(parsed.homepage, "https://example.com");
   const e = parsed.entries[0];
   assert.equal(e.sha256, "a".repeat(64));

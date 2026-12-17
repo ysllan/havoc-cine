@@ -152,20 +152,20 @@ test("acknowledged dismissal preserves other episodes/history and survives a fre
     "older-b|s2e4": { ms: 22000, t: 3 },
     newestA: { ms: 30000, t: 4 },
   };
-  h.data.set("harbor.resume", JSON.stringify(resume));
-  h.data.set("harbor.playback-history.v1", "unchanged-actual-playback");
+  h.data.set("havoc.resume", JSON.stringify(resume));
+  h.data.set("havoc.playback-history.v1", "unchanged-actual-playback");
   const cw = h.load("cw-dismiss");
   const result = await cw.dismissCw(entry(), "fixture-auth", { acknowledged: true });
   assert.deepEqual(result, { sync: "synced" });
   assert.equal(cw.isCwDismissed(entry()), true);
-  assert.deepEqual(JSON.parse(h.data.get("harbor.resume")!), {
+  assert.deepEqual(JSON.parse(h.data.get("havoc.resume")!), {
     "older-b|s2e4": resume["older-b|s2e4"],
     newestA: resume.newestA,
   });
   assert.equal(h.writes.length, 1);
   assert.equal(h.writes[0].item.state.timeOffset, 0);
   assert.equal(h.writes[0].item.removed, false);
-  assert.equal(h.data.get("harbor.playback-history.v1"), "unchanged-actual-playback");
+  assert.equal(h.data.get("havoc.playback-history.v1"), "unchanged-actual-playback");
   const fresh = harness();
   h.data.forEach((value, key) => fresh.data.set(key, value));
   assert.equal(fresh.load("cw-dismiss").isCwDismissed(entry()), true);
@@ -173,13 +173,13 @@ test("acknowledged dismissal preserves other episodes/history and survives a fre
 
 test("external dismissal keeps official local resume clearing without writing to a provider", async () => {
   const h = harness();
-  h.data.set("harbor.resume", '{"older-b|s2e3":{"ms":90000,"t":2}}');
+  h.data.set("havoc.resume", '{"older-b|s2e3":{"ms":90000,"t":2}}');
   const result = await h
     .load("cw-dismiss")
     .dismissCw({ ...entry(), external: "trakt" }, "fixture-auth", { acknowledged: true });
   assert.deepEqual(result, { sync: "not-required" });
   assert.equal(h.writes.length, 0);
-  assert.deepEqual(JSON.parse(h.data.get("harbor.resume")!), {});
+  assert.deepEqual(JSON.parse(h.data.get("havoc.resume")!), {});
 });
 
 test("the master toggle clears provider playback even when no provider feeds the row", async () => {
@@ -265,7 +265,7 @@ test("a stale provider member cannot authorize clearing another episode", async 
 test("acknowledged dismissal persists official progress tombstones and newer progress restores the card", async () => {
   const h = harness();
   await h.load("cw-dismiss").dismissCw(entry(), null, { acknowledged: true });
-  const tombstone = JSON.parse(h.data.get("harbor.cw.dismissed.v1")!)["older-b"];
+  const tombstone = JSON.parse(h.data.get("havoc.cw.dismissed.v1")!)["older-b"];
   assert.equal(tombstone.v, "older-b:2:3");
   assert.equal(tombstone.s, 2);
   assert.equal(tombstone.e, 3);
@@ -319,15 +319,15 @@ test("removing older B preserves the canonical global last actual playback A", a
 
 test("failed dismissal persistence does not publish a memory-only tombstone or clear resume", async () => {
   const h = harness();
-  h.data.set("harbor.resume", "original-resume");
-  h.failure = "harbor.cw.dismissed.v1";
+  h.data.set("havoc.resume", "original-resume");
+  h.failure = "havoc.cw.dismissed.v1";
   const cw = h.load("cw-dismiss");
   await assert.rejects(
     async () => cw.dismissCw(entry(), "fixture-auth", { acknowledged: true }),
     /storage/i,
   );
   assert.equal(cw.isCwDismissed(entry()), false);
-  assert.equal(h.data.get("harbor.resume"), "original-resume");
+  assert.equal(h.data.get("havoc.resume"), "original-resume");
   assert.equal(h.writes.length, 0);
 });
 
@@ -338,7 +338,7 @@ test("offline removal acknowledges durable queued synchronization, not a remote 
     .load("cw-dismiss")
     .dismissCw(entry(), "fixture-auth", { acknowledged: true });
   assert.deepEqual(result, { sync: "queued" });
-  const queued = JSON.parse(h.data.get("harbor.stremio.write-queue.v1")!);
+  const queued = JSON.parse(h.data.get("havoc.stremio.write-queue.v1")!);
   assert.equal(queued[0].item._id, "older-b");
   assert.equal(queued[0].item.state.timeOffset, 0);
 });
@@ -346,7 +346,7 @@ test("offline removal acknowledges durable queued synchronization, not a remote 
 test("a failed queue write reports partial dismissal instead of claiming pending synchronization is durable", async () => {
   const h = harness();
   h.online = false;
-  h.failure = "harbor.stremio.write-queue.v1";
+  h.failure = "havoc.stremio.write-queue.v1";
   await assert.rejects(
     async () => h.load("cw-dismiss").dismissCw(entry(), "fixture-auth", { acknowledged: true }),
     /sync/i,
@@ -364,12 +364,12 @@ test("local and manual dismissal failures leave their previous canonical and cac
     durationMs: 600000,
     t: 2,
   });
-  const previous = h.data.get("harbor.localcw.v1");
-  h.failure = "harbor.localcw.v1";
+  const previous = h.data.get("havoc.localcw.v1");
+  h.failure = "havoc.localcw.v1";
   assert.throws(() => local.clearLocalCw("older-b", { acknowledged: true }), /storage/i);
   assert.equal(local.localCwEntry("older-b")?.id, "older-b");
-  assert.equal(h.data.get("harbor.localcw.v1"), previous);
-  h.failure = "harbor.manualwatched.dismissed.v1";
+  assert.equal(h.data.get("havoc.localcw.v1"), previous);
+  h.failure = "havoc.manualwatched.dismissed.v1";
   const manual = h.load("manual-watched");
   assert.throws(() => manual.dismissManualWatched("older-b", { acknowledged: true }), /storage/i);
   assert.equal(manual.isManualWatchedDismissed("older-b"), false);
@@ -388,7 +388,7 @@ test("a previous account's delayed queue write cannot replace the new account's 
   );
   h.release();
   await old;
-  const pending = JSON.parse(h.data.get("harbor.stremio.write-queue.v1")!);
+  const pending = JSON.parse(h.data.get("havoc.stremio.write-queue.v1")!);
   assert.equal(pending.length, 2);
   assert.equal(
     pending.find((value: any) => value.authKey === "fixture-account-b").item.state.timeOffset,
@@ -414,7 +414,7 @@ test("an old successful request cannot delete a newer queued record with the sam
   h.release();
   await old;
   assert.equal(queue.queuedWatched("older-b", "fixture-auth")?.watched, "newer-state");
-  assert.equal(JSON.parse(h.data.get("harbor.stremio.write-queue.v1")!).length, 1);
+  assert.equal(JSON.parse(h.data.get("havoc.stremio.write-queue.v1")!).length, 1);
 });
 
 test("an old failure cannot resurrect a queue entry after the newer request completed", async () => {
@@ -453,14 +453,14 @@ test("repaired display proxy dismisses its real source only and stays dismissed 
     cwMembers: [original],
   };
   const playbackHistory = "preserve-other-viewings";
-  h.data.set("harbor.playback-history.v1", playbackHistory);
+  h.data.set("havoc.playback-history.v1", playbackHistory);
   const cw = h.load("cw-dismiss");
   const result = await cw.dismissCw(repaired, "fixture-auth", { acknowledged: true });
   assert.equal(result.sync, "synced");
   assert.equal(h.writes.length, 1, "only one genuine library source is cleared");
   assert.equal(h.writes[0].item._id, "mal:14719");
   assert.equal(h.writes[0].item.state.timeOffset, 0);
-  assert.equal(h.data.get("harbor.playback-history.v1"), playbackHistory);
+  assert.equal(h.data.get("havoc.playback-history.v1"), playbackHistory);
   assert.equal(cw.isCwDismissed(original), true);
   assert.equal(cw.isCwDismissed(repaired), true);
 

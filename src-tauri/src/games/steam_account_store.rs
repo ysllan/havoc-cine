@@ -171,7 +171,7 @@ mod tests {
     use super::*;
     #[test]
     fn stored_accounts_roundtrip_with_profile_binding_and_removal() {
-        let root = std::env::var_os("HARBOR_GAME_TEST_ROOT")
+        let root = std::env::var_os("HAVOC_GAME_TEST_ROOT")
             .map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir)
             .join(format!("account-{}", uuid::Uuid::new_v4()));

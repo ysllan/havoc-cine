@@ -99,7 +99,7 @@ export function TweakSlider({
           value={value}
           onChange={onSlide}
           aria-label={label}
-          className="harbor-slider w-full"
+          className="havoc-slider w-full"
           style={{ ...fill, blockSize: "44px" }}
         />
       </div>
@@ -116,7 +116,7 @@ export function TweakSlider({
           value={value}
           onChange={onSlide}
           aria-label={label}
-          className="harbor-slider min-w-0 flex-1"
+          className="havoc-slider min-w-0 flex-1"
           style={{ ...fill, blockSize: "44px" }}
         />
         <span
@@ -246,7 +246,7 @@ function PicturePreview({ tweaks }: { tweaks: Record<string, string> }) {
   const { background: pictureStill } = useSampleArtwork(6);
   const t = useT();
   const rawId = useId();
-  const filterId = `harbor-mpv-eq-${rawId.replace(/[^a-zA-Z0-9]/g, "")}`;
+  const filterId = `havoc-mpv-eq-${rawId.replace(/[^a-zA-Z0-9]/g, "")}`;
   const brightness = tweakNumber(tweaks, "brightness");
   const contrast = tweakNumber(tweaks, "contrast");
   const saturation = tweakNumber(tweaks, "saturation");

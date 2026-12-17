@@ -30,7 +30,7 @@ export type StoredPlaylist = {
   epgHeaderChecked?: boolean;
 };
 
-const STORAGE_KEY = "harbor.iptv.playlists.v1";
+const STORAGE_KEY = "havoc.iptv.playlists.v1";
 
 let migrated = false;
 let hydrated = false;
@@ -48,7 +48,7 @@ function ensureMigrated(): void {
 }
 
 /**
- * Moves playlists out of the settings blob (harbor.settings.*) into their own
+ * Moves playlists out of the settings blob (havoc.settings.*) into their own
  * key. Runs once per session. Legacy lists are merged from every settings blob
  * (deduped by id, stored entries win) and the legacy field is stripped only
  * after the dedicated key has been persisted, so a failed write never destroys
@@ -64,7 +64,7 @@ export function migrateLegacyPlaylists(): void {
   }
   const candidates: string[] = [];
   const seen = new Set<string>();
-  for (const key of ["harbor.settings.shared", "harbor.settings"]) {
+  for (const key of ["havoc.settings.shared", "havoc.settings"]) {
     if (!seen.has(key)) {
       seen.add(key);
       candidates.push(key);
@@ -73,7 +73,7 @@ export function migrateLegacyPlaylists(): void {
   try {
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i);
-      if (key && key.startsWith("harbor.settings.") && !seen.has(key)) {
+      if (key && key.startsWith("havoc.settings.") && !seen.has(key)) {
         seen.add(key);
         candidates.push(key);
       }

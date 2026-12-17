@@ -64,15 +64,15 @@ export function BpAnime({ onSelect }: { onSelect: (m: Meta) => void }) {
       const cell = section?.querySelector<HTMLElement>("[data-bp-focusable]");
       if (cell) setBpFocus(cell, { silent: true });
     };
-    window.addEventListener("harbor:anime-focus-row", handler as EventListener);
-    return () => window.removeEventListener("harbor:anime-focus-row", handler as EventListener);
+    window.addEventListener("havoc:anime-focus-row", handler as EventListener);
+    return () => window.removeEventListener("havoc:anime-focus-row", handler as EventListener);
   }, [data.cwRow, data.rows]);
 
   if (settings.hideContent.anime) {
     return (
       <BpPageMessage
         title={t("Anime is hidden")}
-        body={t("Turn anime back on in Harbor's content settings to browse it here.")}
+        body={t("Turn anime back on in Havoc Cine's content settings to browse it here.")}
       />
     );
   }
@@ -82,7 +82,7 @@ export function BpAnime({ onSelect }: { onSelect: (m: Meta) => void }) {
       <BpPageMessage
         title={t("Couldn't load anime")}
         body={t(
-          "Harbor couldn't reach MyAnimeList or AniList. Check the connection and reopen Big Picture.",
+          "Havoc Cine couldn't reach MyAnimeList or AniList. Check the connection and reopen Big Picture.",
         )}
       />
     );

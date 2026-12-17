@@ -24,7 +24,7 @@ static PENDING_CLICK_WAITS: AtomicUsize = AtomicUsize::new(0);
 const MAX_CACHED_POSTERS: usize = 200;
 
 fn poster_cache_dir() -> std::path::PathBuf {
-    std::env::temp_dir().join("harbor-notify-posters")
+    std::env::temp_dir().join("havoc-notify-posters")
 }
 
 fn image_extension(bytes: &[u8]) -> &'static str {
@@ -63,7 +63,7 @@ fn cache_poster_image(bytes: &[u8]) -> Option<std::path::PathBuf> {
 
 // A Windows toast must use an AUMID registered in a Start Menu shortcut.
 // Installed apps use Tauri's app identity. Unpackaged development builds now
-// register their own Harbor identity instead of displaying "Windows PowerShell".
+// register their own Havoc Cine identity instead of displaying "Windows PowerShell".
 #[cfg(windows)]
 fn windows_app_id(app: &tauri::AppHandle) -> Result<String, String> {
     use std::path::MAIN_SEPARATOR as SEP;
@@ -95,11 +95,11 @@ fn windows_app_id(app: &tauri::AppHandle) -> Result<String, String> {
             }
         }
     }
-    // A developer with Harbor already installed can use its registered AUMID.
+    // A developer with Havoc Cine already installed can use its registered AUMID.
     // An unregistered identity is an error, not notify-rust's PowerShell fallback.
     ensure_windows_enabled(
         windows_notification_setting(&installed_id)
-            .map_err(|e| format!("Windows could not open Harbor's notification identity: {e}"))?,
+            .map_err(|e| format!("Windows could not open Havoc Cine's notification identity: {e}"))?,
     )?;
     Ok(installed_id)
 }
@@ -121,7 +121,7 @@ fn ensure_windows_enabled(
     if setting == NotificationSetting::Enabled {
         Ok(())
     } else {
-        Err("Windows notifications are disabled for Harbor. Check Settings > System > Notifications.".into())
+        Err("Windows notifications are disabled for Havoc Cine. Check Settings > System > Notifications.".into())
     }
 }
 
@@ -161,7 +161,7 @@ pub fn send_clickable_notification(
             std::thread::spawn(move || {
                 let _ = handle.wait_for_response(move |response: &NotificationResponse| {
                     if response.is_default_action() {
-                        let _ = app.emit("harbor:notification-click", link);
+                        let _ = app.emit("havoc:notification-click", link);
                     }
                 });
                 PENDING_CLICK_WAITS.fetch_sub(1, Ordering::SeqCst);

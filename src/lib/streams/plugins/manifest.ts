@@ -135,7 +135,7 @@ function entryUrl(file: string, manifestUrl: string): string | null {
   }
 }
 
-function harborEntry(v: unknown, manifestUrl: string): StreamRepoEntry | null {
+function havocEntry(v: unknown, manifestUrl: string): StreamRepoEntry | null {
   if (!v || typeof v !== "object") return null;
   const o = v as Record<string, unknown>;
   const id = str(o.id);
@@ -161,12 +161,12 @@ function harborEntry(v: unknown, manifestUrl: string): StreamRepoEntry | null {
     nsfw: o.nsfw === true,
     enabled: o.enabled !== false,
     platforms: strList(o.platforms).length ? strList(o.platforms) : undefined,
-    minHarbor: str(o.minHarbor) || undefined,
+    minHavocCine: str(o.minHavocCine) || undefined,
     timeoutMs:
       typeof o.timeoutMs === "number" && o.timeoutMs > 0
         ? Math.min(o.timeoutMs, 60_000)
         : undefined,
-    format: "harbor",
+    format: "havoc",
   };
 }
 
@@ -375,12 +375,12 @@ export function parseStreamRepoManifest(parsed: unknown, manifestUrl: string): P
     if (type && type !== "stream")
       throw new PluginError(type === "ebook" ? "ebook-repo" : "manga-repo");
     const entries = json.plugins
-      .map((p) => harborEntry(p, manifestUrl))
+      .map((p) => havocEntry(p, manifestUrl))
       .filter((e): e is StreamRepoEntry => !!e);
     return {
       name: repoTitle(str(json.name), manifestUrl),
       homepage: str(json.homepage) || undefined,
-      format: "harbor",
+      format: "havoc",
       entries,
     };
   }

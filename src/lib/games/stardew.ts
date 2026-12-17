@@ -119,7 +119,7 @@ export function stardewError(error: unknown) {
   };
   return `games.stardew.${manager[code] ?? "readError"}`;
 }
-const key = (profile: string) => `harbor:stardew-folder:${profile}`;
+const key = (profile: string) => `havoc:stardew-folder:${profile}`;
 export function readStardewFolder(profile: string) {
   try {
     return localStorage.getItem(key(profile)) ?? "";

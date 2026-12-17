@@ -1,4 +1,4 @@
-// The Harbor Modern picker look.
+// The Havoc Cine Modern picker look.
 const pickerModern: Record<string, string> = {
   "Single episode": "単話",
   Batch: "まとめ",
@@ -13,13 +13,13 @@ const pickerModern: Record<string, string> = {
   "No source matches these filters.": "このフィルターに一致するソースはありません。",
   "None of the {n} sources match these filters.":
     "{n}件のソースのうち、このフィルターに一致するものはありません。",
-  "Harbor's pick is {name} in {resolution}, {size}.":
+  "Havoc Cine's pick is {name} in {resolution}, {size}.":
     "HAVOC CINEのおすすめは{name}、{resolution}、{size}です。",
-  "With these filters, Harbor's pick is {name} in {resolution}, {size}.":
+  "With these filters, Havoc Cine's pick is {name} in {resolution}, {size}.":
     "このフィルターでのHAVOC CINEのおすすめは{name}、{resolution}、{size}です。",
-  "Harbor's pick comes from {addon}, in {resolution}, {size}.":
+  "Havoc Cine's pick comes from {addon}, in {resolution}, {size}.":
     "HAVOC CINEのおすすめは{addon}のソース、{resolution}、{size}です。",
-  "With these filters, Harbor's pick comes from {addon}, in {resolution}, {size}.":
+  "With these filters, Havoc Cine's pick comes from {addon}, in {resolution}, {size}.":
     "このフィルターでのHAVOC CINEのおすすめは{addon}のソース、{resolution}、{size}です。",
   "unknown quality": "画質不明",
   "size unknown": "サイズ不明",
@@ -37,7 +37,7 @@ const pickerModern: Record<string, string> = {
   "A batch.": "複数話のまとめです。",
   "With {first} and {second}.": "{first}と{second}に対応。",
   "With {format}.": "{format}に対応。",
-  "In Harbor ranking order.": "HAVOC CINEの順位付け順です。",
+  "In Havoc Cine ranking order.": "HAVOC CINEの順位付け順です。",
   "In addon order.": "アドオン順です。",
   "In Watch Together order, the host's source first.": "同時視聴の順で、ホストのソースが先頭です。",
   "Click a heading to sort by it.": "列の見出しをクリックすると、その列で並べ替えます。",
@@ -49,19 +49,19 @@ const pickerModern: Record<string, string> = {
   "Sorted by seeders, fewest first.": "シーダーの少ない順に並べ替え中。",
   "Sorted by size, largest first.": "サイズの大きい順に並べ替え中。",
   "Sorted by size, smallest first.": "サイズの小さい順に並べ替え中。",
-  "Back to Harbor ranking": "HAVOC CINEの順位付けに戻す",
+  "Back to Havoc Cine ranking": "HAVOC CINEの順位付けに戻す",
   "Back to addon order": "アドオン順に戻す",
   "Back to Watch Together order": "同時視聴の順に戻す",
   "The list has changed.": "リストに変更があります。",
   Seeders: "シーダー",
-  "Harbor's pick": "HAVOC CINEのおすすめ",
-  "Harbor Modern": "HAVOC CINE Modern",
-  "Harbor Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
+  "Havoc Cine's pick": "HAVOC CINEのおすすめ",
+  "Havoc Cine Modern": "HAVOC CINE Modern",
+  "Havoc Cine Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
     "「HAVOC CINE Modern」では画像とフィルターを横に置き、すべてのソースを列の見出しで並べ替えられる1つのリストにまとめます。",
-  "In Harbor Modern it shows file names in full, and the addon's whole description where there is no file name.":
+  "In Havoc Cine Modern it shows file names in full, and the addon's whole description where there is no file name.":
     "「HAVOC CINE Modern」ではファイル名を省略せずに表示し、ファイル名がない場合はアドオンの説明を全文表示します。",
   "Artwork behind the picker": "選択画面の背景にアートワークを表示",
-  "Fades the title's artwork in behind the whole picker. Harbor Modern only.":
+  "Fades the title's artwork in behind the whole picker. Havoc Cine Modern only.":
     "作品のアートワークを選択画面全体の背景にフェードインさせます。「HAVOC CINE Modern」のみ。",
 };
 

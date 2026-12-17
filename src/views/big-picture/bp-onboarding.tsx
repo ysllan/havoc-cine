@@ -17,10 +17,10 @@ import { BpHandoffProvider } from "./onboarding/bp-handoff-context";
 import { useBpPageModal } from "./use-bp-page-modal";
 import { currentBpFocus, setBpFocus } from "./use-bp-focus";
 
-// Its own key, never harbor.onboarding. That record has no profile id and is
+// Its own key, never havoc.onboarding. That record has no profile id and is
 // shared with the desktop modal, so parking a Big Picture cursor inside it
 // would collide with both the desktop flow and the profiles workflow.
-const RESUME_KEY = "harbor.onboarding.bp";
+const RESUME_KEY = "havoc.onboarding.bp";
 
 type BpOnboardResume = { step: BpOnboardStepId; at: number };
 
@@ -116,7 +116,7 @@ function BpOnboardLeave({
           </h2>
           <p className="text-[clamp(17px,2.2vh,22px)] leading-relaxed text-ink-subtle">
             {t(
-              "Nothing you have already set is lost. Harbor picks this back up where you left it.",
+              "Nothing you have already set is lost. Havoc Cine picks this back up where you left it.",
             )}
           </p>
         </div>
@@ -155,7 +155,7 @@ function BpOnboardLeave({
         </div>
 
         {/* Its own row, and never the default. This is the only path other than
-            the last screen that marks Harbor onboarded, and the desktop modal's
+            the last screen that marks Havoc Cine onboarded, and the desktop modal's
             close button doing it silently on step two is the bug being fixed. */}
         <div
           data-bp-row
@@ -185,7 +185,7 @@ export type BpOnboardingGate = {
   resumeIndex: number;
   /** Finish later. This session only, and the next launch resumes in place. */
   suspend: () => void;
-  /** Mark Harbor onboarded. Only the last screen and Do not show this again. */
+  /** Mark Havoc Cine onboarded. Only the last screen and Do not show this again. */
   complete: () => void;
 };
 
@@ -340,7 +340,7 @@ export function BpOnboarding({
       ref={setModalNode}
       role="dialog"
       aria-modal="true"
-      aria-label={t("Set up Harbor")}
+      aria-label={t("Set up Havoc Cine")}
       data-bp-dialog
       // No entry animation on the layer itself. An [animation] class here loses
       // to the [dir=rtl] [role=dialog] rule in bp-tokens, which would translate

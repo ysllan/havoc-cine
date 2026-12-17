@@ -61,7 +61,7 @@ export function LibraryPlaytimeLabel({
       title={
         time.source === "hydra"
           ? t("games.hydra.includesTime")
-          : time.source === "harbor"
+          : time.source === "havoc"
             ? t("games.playtime.tracked")
             : undefined
       }
@@ -70,7 +70,7 @@ export function LibraryPlaytimeLabel({
         ? t(
             time.source === "steam"
               ? "games.unified.playtime.zeroSteam"
-              : "games.unified.playtime.zeroHarbor",
+              : "games.unified.playtime.zeroHavocCine",
           )
         : t(time.source === "steam" ? "games.unified.playtime.steam" : "games.playtime.card", {
             time: duration,

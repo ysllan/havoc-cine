@@ -60,7 +60,7 @@ const TRACKERS: Array<{ id: TrackerId; name: string; logo: string; blurb: string
     id: "mal",
     name: "MyAnimeList",
     logo: malLogo,
-    blurb: "Syncs anime progress and lets you browse your MAL list inside Harbor.",
+    blurb: "Syncs anime progress and lets you browse your MAL list inside Havoc Cine.",
   },
   {
     id: "letterboxd",
@@ -97,8 +97,8 @@ export function TrackersPanel() {
   const [refractConnected, setRefractConnected] = useState(() => getRefractKey() !== null);
   useEffect(() => {
     const update = () => setRefractConnected(getRefractKey() !== null);
-    window.addEventListener("harbor:refract-auth-changed", update);
-    return () => window.removeEventListener("harbor:refract-auth-changed", update);
+    window.addEventListener("havoc:refract-auth-changed", update);
+    return () => window.removeEventListener("havoc:refract-auth-changed", update);
   }, []);
   const connected: Record<TrackerId, boolean> = {
     trakt: trakt.isConnected,
@@ -126,7 +126,7 @@ export function TrackersPanel() {
         </p>
       )}
 
-      <div key={active} className="harbor-cascade flex flex-col gap-10">
+      <div key={active} className="havoc-cascade flex flex-col gap-10">
         <Suspense
           fallback={
             <div className="h-40 rounded-[10px] bg-elevated" aria-label={t("Loading settings")} />

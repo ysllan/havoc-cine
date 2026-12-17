@@ -23,7 +23,7 @@ const smartPicture: Record<string, string> = {
   "A lighter neural upscaler. Runs on most graphics cards.":
     "Облегчённый нейросетевой апскейлер. Работает на большинстве видеокарт.",
   "The full chain. Needs a strong graphics card.": "Полная цепочка. Нужна мощная видеокарта.",
-  "Harbor picks the shaders for each video by itself: one set for anime, one for films and series, matched to the video's resolution.":
+  "Havoc Cine picks the shaders for each video by itself: one set for anime, one for films and series, matched to the video's resolution.":
     "HAVOC CINE сам подбирает шейдеры для каждого видео: один набор для аниме, другой для фильмов и сериалов, с учётом разрешения видео.",
   "Enable Smart picture": "Включить «Умное изображение»",
   "Downloads the shader files it needs once. Your own Anime4K and shader choices rest while this is on.":

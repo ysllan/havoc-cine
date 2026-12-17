@@ -9,7 +9,7 @@ export function AdSkipShowcase() {
         <span className="absolute start-2.5 top-2.5 rounded-md bg-accent px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em] text-canvas">
           {t("Ad")}
         </span>
-        <span className="harbor-adskip-pill absolute bottom-2.5 end-2.5 flex items-center gap-1.5 rounded-full bg-ink px-2.5 py-1.5 text-[10.5px] font-semibold text-canvas">
+        <span className="havoc-adskip-pill absolute bottom-2.5 end-2.5 flex items-center gap-1.5 rounded-full bg-ink px-2.5 py-1.5 text-[10.5px] font-semibold text-canvas">
           <AdSkipIcon className="h-3 w-3" />
           {t("Skip injected ad")}
         </span>

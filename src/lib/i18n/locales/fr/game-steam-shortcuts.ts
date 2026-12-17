@@ -7,7 +7,7 @@ export default {
   "games.shortcuts.activity.open": "Activité",
   "games.shortcuts.activity.title": "Activité des raccourcis",
   "games.shortcuts.activity.note":
-    "Analyses et lancements récents pour ce profil Harbor. Jusqu’à 300 entrées.",
+    "Analyses et lancements récents pour ce profil Havoc Cine. Jusqu’à 300 entrées.",
   "games.shortcuts.activity.remember": "Conserver entre les sessions",
   "games.shortcuts.activity.detailed": "Inclure les détails d’analyse",
   "games.shortcuts.activity.storageError":

@@ -290,7 +290,7 @@ export const Hero = memo(function Hero({
       onContextMenu={onContextMenu}
       ref={sectionRef}
       onClick={() => openMeta({ ...meta, logo: logo ?? meta.logo })}
-      className={`harbor-hero-stage group relative cursor-pointer overflow-hidden bg-canvas ${full ? "h-[78vh] min-h-[640px] rounded-none" : "h-[560px] rounded-2xl"}`}
+      className={`havoc-hero-stage group relative cursor-pointer overflow-hidden bg-canvas ${full ? "h-[78vh] min-h-[640px] rounded-none" : "h-[560px] rounded-2xl"}`}
       style={{ isolation: "isolate" }}
     >
       {bg && loadBackdrop && (
@@ -342,12 +342,12 @@ export const Hero = memo(function Hero({
       <MetaAwardsCorner meta={meta} imdbId={resolvedImdb} />
 
       <div
-        className={`harbor-hero-content relative flex h-full flex-col p-14 ${bottomAlign ? "justify-end pb-24" : "justify-center"} ${full ? "pt-28 lg:pt-32" : ""}`}
+        className={`havoc-hero-content relative flex h-full flex-col p-14 ${bottomAlign ? "justify-end pb-24" : "justify-center"} ${full ? "pt-28 lg:pt-32" : ""}`}
       >
         <div className="max-w-2xl">
           {rank && (
             <div className="group/rank relative mb-5 inline-flex self-start">
-              <div className="inline-flex cursor-help items-center gap-1.5 rounded-md border border-accent/35 bg-canvas/90 px-2.5 py-1 text-[12px] font-semibold text-ink shadow-[0_6px_18px_-8px_rgba(225,29,46,0.35)]">
+              <div className="inline-flex cursor-help items-center gap-1.5 rounded-md border border-accent/35 bg-canvas/90 px-2.5 py-1 text-[12px] font-semibold text-ink shadow-[0_6px_18px_-8px_rgba(0,255,135,0.35)]">
                 <TrendingUp size={12} className="text-accent" />
                 <span>
                   {t("#{position} in {label} Today", {
@@ -430,7 +430,7 @@ export const Hero = memo(function Hero({
                 e.stopPropagation();
                 openMeta({ ...meta, logo: logo ?? meta.logo });
               }}
-              className={`flex h-12 items-center gap-2.5 ${actionRadius} bg-accent px-7 text-[15px] font-semibold text-white shadow-[0_12px_30px_-8px_rgba(225,29,46,0.55)] transition-all duration-200 hover:scale-[1.03] hover:brightness-110 active:scale-[0.98]`}
+              className={`flex h-12 items-center gap-2.5 ${actionRadius} bg-accent px-7 text-[15px] font-semibold text-white shadow-[0_12px_30px_-8px_rgba(0,255,135,0.55)] transition-all duration-200 hover:scale-[1.03] hover:brightness-110 active:scale-[0.98]`}
             >
               <Play size={18} fill="currentColor" />
               {t("Play")}
@@ -520,7 +520,7 @@ function HeroTitlePlate({
       ) : resolved ? (
         <h2
           className="font-display text-[68px] font-medium leading-[0.98] tracking-tight text-ink"
-          style={{ animation: "harbor-fade-in 420ms cubic-bezier(0.32, 0.72, 0.24, 1) both" }}
+          style={{ animation: "havoc-fade-in 420ms cubic-bezier(0.32, 0.72, 0.24, 1) both" }}
         >
           {name}
         </h2>

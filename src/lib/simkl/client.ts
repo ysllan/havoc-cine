@@ -142,7 +142,7 @@ async function sendRequest<T>(
   const data = (await res.json()) as T;
   const jsonMs = performance.now() - jsonStarted;
   if (typeof window !== "undefined" && jsonMs >= 16) {
-    window.__harborProfiler?.mark("simkl:response-json", {
+    window.__havocProfiler?.mark("simkl:response-json", {
       path: path.split("?")[0],
       durationMs: Math.round(jsonMs),
     });

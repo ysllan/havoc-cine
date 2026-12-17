@@ -5,7 +5,7 @@ import { parseCapstanId } from "./extension/detail";
 import { settingsValuesFor } from "./source";
 import type { InstalledStreamPlugin, StreamPluginRequest } from "./types";
 
-const MAP_KEY = "harbor.plugins.tmdb.v1";
+const MAP_KEY = "havoc.plugins.tmdb.v1";
 const MAP_MAX = 500;
 const MISS_TTL_MS = 10 * 60_000;
 const misses = new Map<string, number>();

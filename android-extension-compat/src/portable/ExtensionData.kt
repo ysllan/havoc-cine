@@ -1,4 +1,4 @@
-package com.harbor.capstan
+package com.havoc.capstan
 
 data class ProviderInfo(
     val name: String,

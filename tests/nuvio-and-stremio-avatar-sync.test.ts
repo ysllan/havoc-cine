@@ -77,7 +77,7 @@ test("Nuvio profile avatar resolution and persistence", async (t) => {
   await t.test(
     "resolveNuvioAvatar falls back to local-avatar when cloud avatar_url is missing",
     () => {
-      localStorage.setItem("harbor.nuvio.local-avatar.2", "data:image/webp;base64,AAAA");
+      localStorage.setItem("havoc.nuvio.local-avatar.2", "data:image/webp;base64,AAAA");
       const profile: NuvioProfile = {
         id: "test-2",
         user_id: "u1",
@@ -124,7 +124,7 @@ test("Nuvio profile avatar resolution and persistence", async (t) => {
 
       const updated = loadNuvioState().profiles.find((p) => p.profile_index === 1);
       assert.equal(updated?.avatar_url, newAvatar);
-      assert.equal(localStorage.getItem("harbor.nuvio.local-avatar.1"), newAvatar);
+      assert.equal(localStorage.getItem("havoc.nuvio.local-avatar.1"), newAvatar);
       assert.equal(resolveNuvioAvatar(updated), newAvatar);
     },
   );
@@ -133,7 +133,7 @@ test("Nuvio profile avatar resolution and persistence", async (t) => {
     await updateNuvioProfile(1, { avatar_url: null });
     const updated = loadNuvioState().profiles.find((p) => p.profile_index === 1);
     assert.equal(updated?.avatar_url, null);
-    assert.equal(localStorage.getItem("harbor.nuvio.local-avatar.1"), null);
+    assert.equal(localStorage.getItem("havoc.nuvio.local-avatar.1"), null);
     assert.equal(resolveNuvioAvatar(updated), null);
   });
 });
@@ -141,18 +141,18 @@ test("Nuvio profile avatar resolution and persistence", async (t) => {
 test("Stremio primary profile avatar sync with settings", async () => {
   localStorage.clear();
   localStorage.setItem(
-    "harbor.settings",
-    JSON.stringify({ harborAvatar: "https://old.avatar.png" }),
+    "havoc.settings",
+    JSON.stringify({ havocAvatar: "https://old.avatar.png" }),
   );
 
   // Simulate updateProfile logic in Stremio mode
-  const raw = localStorage.getItem("harbor.settings");
+  const raw = localStorage.getItem("havoc.settings");
   const parsed = JSON.parse(raw!);
-  parsed.harborAvatar = "https://new.stremio.avatar.png";
-  localStorage.setItem("harbor.settings", JSON.stringify(parsed));
+  parsed.havocAvatar = "https://new.stremio.avatar.png";
+  localStorage.setItem("havoc.settings", JSON.stringify(parsed));
 
   assert.equal(
-    JSON.parse(localStorage.getItem("harbor.settings")!).harborAvatar,
+    JSON.parse(localStorage.getItem("havoc.settings")!).havocAvatar,
     "https://new.stremio.avatar.png",
   );
 });

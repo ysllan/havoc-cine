@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import snip404 from "@/assets/snip404.svg";
-import { HarborMark, HavocWordmark } from "@/components/icons/harbor-mark";
+import { HavocMark, HavocWordmark } from "@/components/icons/havoc-mark";
 import { submitErrorReport } from "@/lib/bug-report";
-import { loadStartupCrashReport, startupCrashToHarborError } from "@/lib/startup-crash";
+import { loadStartupCrashReport, startupCrashToHavocError } from "@/lib/startup-crash";
 import { isStaleTauriListenerError } from "@/lib/tauri-unlisten";
 import { t as translate, useT } from "@/lib/i18n";
 
-export type HarborError = {
+export type HavocError = {
   code: string;
   title: string;
   message: string;
@@ -14,8 +14,8 @@ export type HarborError = {
   fatal?: boolean;
 };
 
-export function showHarborError(error: HarborError): void {
-  window.dispatchEvent(new CustomEvent("harbor:error", { detail: error }));
+export function showHavocError(error: HavocError): void {
+  window.dispatchEvent(new CustomEvent("havoc:error", { detail: error }));
 }
 
 const APP_VERSION = __APP_VERSION__;
@@ -48,19 +48,19 @@ type ReportState =
 
 export function ErrorView() {
   const t = useT();
-  const [error, setError] = useState<HarborError | null>(null);
+  const [error, setError] = useState<HavocError | null>(null);
   const [report, setReport] = useState<ReportState>({ kind: "idle" });
 
   useEffect(() => {
     let cancelled = false;
     const onError = (e: Event) => {
-      const ce = e as CustomEvent<HarborError>;
+      const ce = e as CustomEvent<HavocError>;
       setError(ce.detail);
     };
     const onWindowError = (e: ErrorEvent) => {
       if (isNoisyError(e.error, e.message)) return;
       const err = e.error as Error | undefined;
-      showHarborError({
+      showHavocError({
         code: err?.name || "RuntimeError",
         title: "RuntimeError",
         message: e.message || err?.message || translate("An unexpected runtime error occurred."),
@@ -82,7 +82,7 @@ export function ErrorView() {
           : (reason?.message ?? translate("Unhandled promise rejection."));
       const name = typeof reason === "object" ? (reason?.name ?? "Rejection") : "Rejection";
       if (isNoisyError(reason, message)) return;
-      showHarborError({
+      showHavocError({
         code: name,
         title: translate("Promise rejection"),
         message,
@@ -92,15 +92,15 @@ export function ErrorView() {
         ].join(""),
       });
     };
-    window.addEventListener("harbor:error", onError);
+    window.addEventListener("havoc:error", onError);
     window.addEventListener("error", onWindowError);
     window.addEventListener("unhandledrejection", onUnhandledRejection);
     void loadStartupCrashReport().then((startupReport) => {
-      if (!cancelled && startupReport) setError(startupCrashToHarborError(startupReport));
+      if (!cancelled && startupReport) setError(startupCrashToHavocError(startupReport));
     });
     return () => {
       cancelled = true;
-      window.removeEventListener("harbor:error", onError);
+      window.removeEventListener("havoc:error", onError);
       window.removeEventListener("error", onWindowError);
       window.removeEventListener("unhandledrejection", onUnhandledRejection);
     };
@@ -168,20 +168,20 @@ export function ErrorView() {
           )
         : error.code === "NativePanic"
           ? t(
-              "Sorry, Harbor crashed the last time it was running. You can review the details and choose whether to send a report.",
+              "Sorry, Havoc Cine crashed the last time it was running. You can review the details and choose whether to send a report.",
             )
           : error.message;
 
   return (
     <div
       className="fixed inset-0 z-[200] flex flex-col items-stretch overflow-y-auto bg-canvas lg:flex-row lg:items-center lg:overflow-hidden"
-      style={{ animation: "harbor-fade-in 280ms cubic-bezier(0.32, 0.72, 0.24, 1) both" }}
+      style={{ animation: "havoc-fade-in 280ms cubic-bezier(0.32, 0.72, 0.24, 1) both" }}
     >
       <div
         data-tauri-drag-region
         className="pointer-events-none absolute start-5 top-4 z-10 flex select-none items-center gap-2 text-ink sm:start-7 sm:top-5"
       >
-        <HarborMark className="h-6 w-6 shrink-0 drop-shadow-[0_0_12px_rgba(225,29,46,0.28)] sm:h-7 sm:w-7" />
+        <HavocMark className="h-6 w-6 shrink-0 drop-shadow-[0_0_12px_rgba(0,255,135,0.28)] sm:h-7 sm:w-7" />
         <HavocWordmark size="md" />
       </div>
 
@@ -210,7 +210,7 @@ export function ErrorView() {
           <button
             type="button"
             onClick={goBack}
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-[13.5px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(225,29,46,0.5)] transition-all hover:brightness-110"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-[13.5px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(0,255,135,0.5)] transition-all hover:brightness-110"
           >
             <ArrowLeftIcon className="dir-icon h-[16px] w-[16px]" />
             {t("Take me back")}
@@ -258,7 +258,7 @@ export function ErrorView() {
               {t("Could not send: {message}", { message: report.message })}
             </span>
           ) : (
-            t("Sends the context above straight to the Harbor team. No keys or library data.")
+            t("Sends the context above straight to the Havoc Cine team. No keys or library data.")
           )}
         </p>
       </div>
@@ -266,7 +266,7 @@ export function ErrorView() {
   );
 }
 
-function buildReportBody(error: HarborError, title: string, message: string): string {
+function buildReportBody(error: HavocError, title: string, message: string): string {
   return [
     translate("Code: {code}", { code: error.code }),
     translate("Title: {title}", { title }),

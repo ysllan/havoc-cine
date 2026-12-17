@@ -2,7 +2,7 @@ import { readArtworkChoices } from "./lib/custom-artwork-store";
 import { mountCustomArtwork } from "./lib/custom-artwork-render";
 
 // The inline poster covers the interval before this module can be parsed.
-const host = document.getElementById("harbor-custom-boot-art");
+const host = document.getElementById("havoc-custom-boot-art");
 const choice = readArtworkChoices().launch;
 if (host && choice) {
   const original = host.previousElementSibling as HTMLElement | null;

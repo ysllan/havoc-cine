@@ -5,7 +5,7 @@ import { parseSourceManifest, type GameSource } from "../src/lib/games/sources.t
 
 const manifest = (name: string) =>
   parseSourceManifest({
-    schema: "harbor.games.sources.v1",
+    schema: "havoc.games.sources.v1",
     name,
     items: [{ id: "release", title: name, files: [{ url: "https://files.example/game.zip" }] }],
   });

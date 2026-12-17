@@ -5,7 +5,7 @@ import { useContextMenu } from "@/lib/context-menu";
 import { NavHiddenTray, NavEditableItem, NavEditClose, useNavDrag } from "@/chrome/nav-edit";
 import { useNavEditMode } from "@/chrome/nav-edit-mode";
 import { Search } from "@/components/icons/search-icon";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HavocMark } from "@/components/icons/havoc-mark";
 import { NotificationCenter } from "@/components/notification-center/notification-center";
 import { ParentalPinModal } from "@/components/parental-pin-modal";
 import { TogetherButton } from "@/chrome/topbar";
@@ -97,7 +97,7 @@ export function RoyalTopbar() {
         <div
           data-tauri-drag-region
           onContextMenu={openEmptyMenu}
-          className="harbor-royal-bar pointer-events-auto grid h-14 w-full grid-cols-[1fr_auto] items-center gap-3 rounded-md border border-[color-mix(in_srgb,var(--color-accent)_22%,var(--color-edge))] bg-canvas/85 ps-3.5 pe-2 shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-accent)_14%,transparent),0_22px_60px_-26px_rgba(0,0,0,0.85)] backdrop-blur-xl"
+          className="havoc-royal-bar pointer-events-auto grid h-14 w-full grid-cols-[1fr_auto] items-center gap-3 rounded-md border border-[color-mix(in_srgb,var(--color-accent)_22%,var(--color-edge))] bg-canvas/85 ps-3.5 pe-2 shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-accent)_14%,transparent),0_22px_60px_-26px_rgba(0,0,0,0.85)] backdrop-blur-xl"
         >
           <div className="flex min-w-0 items-center gap-2.5">
             <button
@@ -106,12 +106,12 @@ export function RoyalTopbar() {
               data-tv-skip="true"
               onClick={() => setView("home")}
               className="flex shrink-0 items-center gap-2.5 text-ink"
-              aria-label={t("chrome.harborHome")}
+              aria-label={t("chrome.havocHome")}
             >
               {customMark ? (
                 <img src={customMark} alt="" draggable={false} className="h-7 w-7 object-contain" />
               ) : (
-                <HarborMark className="h-7 w-7" />
+                <HavocMark className="h-7 w-7" />
               )}
               <span
                 className="hidden text-[17px] font-bold uppercase leading-none tracking-[0.14em] text-ink lg:inline"
@@ -271,7 +271,7 @@ function RoyalNavButton({
         data-nav-drop-id={item.id}
         aria-label={label}
         title={label}
-        data-harbor-nav={item.id}
+        data-havoc-nav={item.id}
         className={`relative flex h-9 items-center gap-2 whitespace-nowrap rounded-md px-2.5 text-[13.5px] font-medium leading-none transition-colors duration-150 ${
           drag.over ? "ring-2 ring-accent" : ""
         } ${active ? "text-accent" : "text-ink-muted hover:text-ink"}`}
@@ -295,10 +295,10 @@ function Filigree() {
   return (
     <span
       aria-hidden
-      className="harbor-royal-filigree relative mx-1 h-6 w-px shrink-0 overflow-hidden"
+      className="havoc-royal-filigree relative mx-1 h-6 w-px shrink-0 overflow-hidden"
     >
       <span className="absolute inset-0 bg-[color-mix(in_srgb,var(--color-accent)_42%,transparent)]" />
-      <span className="harbor-royal-glint absolute inset-x-0 top-0 h-1.5 bg-[linear-gradient(to_bottom,transparent,color-mix(in_srgb,var(--color-accent)_85%,white),transparent)]" />
+      <span className="havoc-royal-glint absolute inset-x-0 top-0 h-1.5 bg-[linear-gradient(to_bottom,transparent,color-mix(in_srgb,var(--color-accent)_85%,white),transparent)]" />
     </span>
   );
 }

@@ -37,7 +37,7 @@
         margin: 0;
         height: 100%;
       }
-      #harbor-boot {
+      #havoc-boot {
         position: fixed;
         inset: 0;
         display: flex;
@@ -45,12 +45,12 @@
         align-items: center;
         justify-content: center;
         gap: 18px;
-        background: radial-gradient(60% 50% at 50% 45%, rgba(139, 15, 27, 0.14) 0%, #070709 70%);
+        background: radial-gradient(60% 50% at 50% 45%, rgba(124, 58, 237, 0.14) 0%, #070709 70%);
         z-index: 9999;
         pointer-events: none;
         transition: opacity 280ms ease-out;
       }
-      #harbor-boot-chrome {
+      #havoc-boot-chrome {
         position: fixed;
         top: 8px;
         right: 10px;
@@ -59,7 +59,7 @@
         z-index: 10000;
         -webkit-app-region: no-drag;
       }
-      #harbor-boot-chrome button {
+      #havoc-boot-chrome button {
         width: 32px;
         height: 28px;
         border: 0;
@@ -69,28 +69,28 @@
         font:
           12px/1 system-ui,
           sans-serif;
-        cursor: var(--harbor-cursor-pointer, pointer);
+        cursor: var(--havoc-cursor-pointer, pointer);
       }
-      #harbor-boot-chrome button:hover {
+      #havoc-boot-chrome button:hover {
         background: #1c1e25;
         color: #e9ecf2;
       }
-      #harbor-boot-chrome button[data-act="close"]:hover {
+      #havoc-boot-chrome button[data-act="close"]:hover {
         background: #c0392b;
         color: #fff;
       }
-      #harbor-boot.gone {
+      #havoc-boot.gone {
         opacity: 0;
       }
-      #harbor-boot > svg {
+      #havoc-boot > svg {
         width: 84px;
         height: auto;
         color: #f4f4f6;
-        filter: drop-shadow(0 12px 32px rgba(225, 29, 46, 0.28));
+        filter: drop-shadow(0 12px 32px rgba(0, 255, 135, 0.28));
         transform-origin: center;
         animation:
-          harborBootBob 2400ms cubic-bezier(0.22, 1, 0.36, 1) infinite,
-          harborBootGlow 2400ms ease-in-out infinite;
+          havocBootBob 2400ms cubic-bezier(0.22, 1, 0.36, 1) infinite,
+          havocBootGlow 2400ms ease-in-out infinite;
       }
       .havoc-boot-wordmark {
         font-family: "Cabinet Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
@@ -101,10 +101,10 @@
         opacity: 0.88;
       }
       .havoc-boot-wordmark span {
-        color: #e11d2e;
+        color: #00ff87;
         margin-left: 6px;
       }
-      @keyframes harborBootBob {
+      @keyframes havocBootBob {
         0%,
         100% {
           transform: translateY(0) scale(0.98);
@@ -113,7 +113,7 @@
           transform: translateY(-2px) scale(1.02);
         }
       }
-      @keyframes harborBootGlow {
+      @keyframes havocBootGlow {
         0%,
         100% {
           opacity: 0.78;
@@ -130,10 +130,10 @@
       (function () {
         try {
           var p = new URLSearchParams(window.location.search);
-          var hdrOverlay = p.get("harbor-overlay") === "1";
-          if (p.get("harbor-dj") === "1") {
+          var hdrOverlay = p.get("havoc-overlay") === "1";
+          if (p.get("havoc-dj") === "1") {
             var bar = document.createElement("div");
-            bar.id = "harbor-boot-chrome";
+            bar.id = "havoc-boot-chrome";
             bar.innerHTML =
               '<button type="button" data-act="min" aria-label="Minimise">&#8211;</button>' +
               '<button type="button" data-act="close" aria-label="Close">&#10005;</button>';
@@ -150,9 +150,9 @@
               document.body.appendChild(bar);
             });
           }
-          if (p.get("harbor-modal") === "1" || hdrOverlay) {
+          if (p.get("havoc-modal") === "1" || hdrOverlay) {
             var s = document.createElement("style");
-            s.textContent = "#harbor-boot{display:none !important}";
+            s.textContent = "#havoc-boot{display:none !important}";
             if (hdrOverlay) {
               s.textContent += "html,body,#root{background:transparent !important}";
             }
@@ -163,7 +163,7 @@
     </script>
   </head>
   <body>
-    <div id="harbor-boot">
+    <div id="havoc-boot">
       <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
         <path
           fill="currentColor"
@@ -173,7 +173,7 @@
           fill="currentColor"
           d="M42 10H53C54.1046 10 55 10.8954 55 12V52C55 53.1046 54.1046 54 53 54H42V10Z"
         />
-        <path fill="#e11d2e" d="M22 22.5L42 30.2V33.8L22 41.5V22.5Z" />
+        <path fill="#00ff87" d="M22 22.5L42 30.2V33.8L22 41.5V22.5Z" />
       </svg>
       <div class="havoc-boot-wordmark" aria-hidden="true">HAVOC<span>CINE</span></div>
     </div>
@@ -181,7 +181,7 @@
     <script>
       // Paint the saved poster before React or the animation player loads.
       try {
-        var art = JSON.parse(localStorage.getItem("harbor.custom-artwork.v1") || "{}").launch;
+        var art = JSON.parse(localStorage.getItem("havoc.custom-artwork.v1") || "{}").launch;
         if (
           art &&
           /^[\w-]{1,80}$/.test(art.id) &&
@@ -189,9 +189,9 @@
           art.poster.length < 200000 &&
           /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(art.poster)
         ) {
-          var mark = document.querySelector("#harbor-boot > svg");
+          var mark = document.querySelector("#havoc-boot > svg");
           var custom = document.createElement("div");
-          custom.id = "harbor-custom-boot-art";
+          custom.id = "havoc-custom-boot-art";
           custom.style.cssText = "position:relative;width:128px;height:128px";
           custom.setAttribute("aria-hidden", "true");
           var poster = document.createElement("img");
@@ -206,7 +206,7 @@
     </script>
     <script>
       try {
-        performance.mark("harbor:startup:webview-entry");
+        performance.mark("havoc:startup:webview-entry");
       } catch (e) {}
     </script>
     <script type="module" src="/src/boot-artwork.ts"></script>

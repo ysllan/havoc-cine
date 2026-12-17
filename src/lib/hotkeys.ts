@@ -103,7 +103,7 @@ export const HOTKEYS: HotkeyDef[] = [
     scope: "Global",
     group: "Navigation",
     label: "Open settings",
-    description: "Open Harbor's settings outside playback.",
+    description: "Open Havoc Cine's settings outside playback.",
     defaultBinding: "ctrl+s",
   },
   {
@@ -144,7 +144,7 @@ export const HOTKEYS: HotkeyDef[] = [
     scope: "Global",
     group: "Interface",
     label: "Toggle window fullscreen",
-    description: "Make Harbor's window fill the screen, or restore it.",
+    description: "Make Havoc Cine's window fill the screen, or restore it.",
     defaultBinding: "F11",
   },
   {
@@ -160,7 +160,7 @@ export const HOTKEYS: HotkeyDef[] = [
     scope: "Global",
     group: "Developer",
     label: "Show test error page",
-    description: "Open Harbor's error page with a sample error, to check how it looks.",
+    description: "Open Havoc Cine's error page with a sample error, to check how it looks.",
     defaultBinding: "ctrl+shift+e",
   },
   {
@@ -168,7 +168,7 @@ export const HOTKEYS: HotkeyDef[] = [
     scope: "Global",
     group: "Interface",
     label: "Increase interface scale",
-    description: "Make Harbor's interface larger.",
+    description: "Make Havoc Cine's interface larger.",
     defaultBinding: "ctrl+=",
   },
   {
@@ -176,7 +176,7 @@ export const HOTKEYS: HotkeyDef[] = [
     scope: "Global",
     group: "Interface",
     label: "Decrease interface scale",
-    description: "Make Harbor's interface smaller.",
+    description: "Make Havoc Cine's interface smaller.",
     defaultBinding: "ctrl+-",
   },
   {
@@ -184,7 +184,7 @@ export const HOTKEYS: HotkeyDef[] = [
     scope: "Global",
     group: "Interface",
     label: "Reset interface scale",
-    description: "Restore Harbor's interface scale to 100%.",
+    description: "Restore Havoc Cine's interface scale to 100%.",
     defaultBinding: "ctrl+0",
   },
 
@@ -704,7 +704,7 @@ export const HOTKEYS: HotkeyDef[] = [
     group: "Recovery",
     label: "Restart streaming server",
     description:
-      "Restart Harbor's own streaming server, then reload the stream once it is back. Desktop only.",
+      "Restart Havoc Cine's own streaming server, then reload the stream once it is back. Desktop only.",
     defaultBinding: "ctrl+alt+s",
   },
 
@@ -853,7 +853,7 @@ export function bindingsOverlap(
 /** Overrides for windows that run without SettingsProvider (PiP, video PiP), read from the settings mirror on each press. */
 export function storedHotkeyOverrides(): Record<string, string> {
   try {
-    const parsed = JSON.parse(localStorage.getItem("harbor.settings") ?? "{}") as {
+    const parsed = JSON.parse(localStorage.getItem("havoc.settings") ?? "{}") as {
       hotkeys?: unknown;
     };
     const hotkeys = parsed.hotkeys;
@@ -928,7 +928,7 @@ export function formatBindingForDisplay(binding: string): string {
 }
 
 export function isPlayerHotkeyTarget(e: KeyboardEvent): boolean {
-  const player = document.querySelector("[data-harbor-player]");
+  const player = document.querySelector("[data-havoc-player]");
   if (!player || player.getAttribute("data-detached") === "true") return false;
   return player.getAttribute("data-docked") !== "true" || e.composedPath().includes(player);
 }
@@ -936,7 +936,7 @@ export function isPlayerHotkeyTarget(e: KeyboardEvent): boolean {
 function isActiveLocalHotkeyScope(e: KeyboardEvent, scope: HotkeyScope): boolean {
   if (typeof document === "undefined") return false;
   if (scope === "Player") return isPlayerHotkeyTarget(e);
-  return scope === "Manga" && document.querySelector("[data-harbor-manga-reader]") !== null;
+  return scope === "Manga" && document.querySelector("[data-havoc-manga-reader]") !== null;
 }
 
 const US_PUNCTUATION_BY_CODE: Record<string, readonly [string, string]> = {

@@ -44,7 +44,7 @@ const RETIRED_GEMINI = new Set([
   "gemini-pro",
   "gemini-3-pro-preview",
 ]);
-import { DEFAULT, HARBOR_CURSOR_SCALE, STORAGE_KEY } from "./defaults";
+import { DEFAULT, HAVOC_CURSOR_SCALE, STORAGE_KEY } from "./defaults";
 import type { Settings } from "./types";
 import { adoptLegacyPlaylists, readPlaylists } from "@/lib/iptv/playlists-store";
 import { sanitizeDisplaySelection } from "@/lib/monitors";
@@ -52,9 +52,9 @@ import { migratePublicRelayUrl } from "@/lib/together/relay-version";
 
 const HEX_RE = /^#[0-9a-f]{6}$/i;
 
-export function sanitizeHarborCursorScale(value: unknown): number {
-  if (typeof value !== "number" || !Number.isFinite(value)) return DEFAULT.harborCursorScale;
-  const { min, max, step } = HARBOR_CURSOR_SCALE;
+export function sanitizeHavocCursorScale(value: unknown): number {
+  if (typeof value !== "number" || !Number.isFinite(value)) return DEFAULT.havocCursorScale;
+  const { min, max, step } = HAVOC_CURSOR_SCALE;
   const bounded = Math.min(max, Math.max(min, value));
   const stepsPerUnit = 1 / step;
   return Math.round(bounded * stepsPerUnit) / stepsPerUnit;
@@ -106,7 +106,7 @@ function sanitizeTopbarAppearance(
 
 function legacySeekStep(direction: "back" | "forward"): number | undefined {
   try {
-    const raw = localStorage.getItem(`harbor.seek-step.${direction}`);
+    const raw = localStorage.getItem(`havoc.seek-step.${direction}`);
     if (!raw) return undefined;
     const n = Number(raw);
     return Number.isFinite(n) ? n : undefined;
@@ -299,7 +299,7 @@ export function parseStoredSettings(raw: string | null): {
       parsed._musicSeekThumbV1 = true;
     }
     if (!parsed._streamSortAddonV1) {
-      if (parsed.streamSort === "harbor") parsed.streamSort = "addon";
+      if (parsed.streamSort === "havoc") parsed.streamSort = "addon";
       parsed._streamSortAddonV1 = true;
     }
     if (!parsed._tennisWtaV1) {
@@ -455,8 +455,8 @@ export function parseStoredSettings(raw: string | null): {
         ? parsed.playerHotkeyTooltipHidden.filter((id): id is string => typeof id === "string")
         : DEFAULT.playerHotkeyTooltipHidden,
       playerHotkeyTooltipsEnabled: parsed.playerHotkeyTooltipsEnabled !== false,
-      harborCursor: parsed.harborCursor === true,
-      harborCursorScale: sanitizeHarborCursorScale(parsed.harborCursorScale),
+      havocCursor: parsed.havocCursor === true,
+      havocCursorScale: sanitizeHavocCursorScale(parsed.havocCursorScale),
       anilistSyncIndicator:
         typeof parsed.anilistSyncIndicator === "boolean"
           ? parsed.anilistSyncIndicator
@@ -616,10 +616,10 @@ export function parseStoredSettings(raw: string | null): {
         parsed.badgePlacement === "top" || parsed.badgePlacement === "bottom"
           ? parsed.badgePlacement
           : DEFAULT.badgePlacement,
-      harborColor:
-        typeof parsed.harborColor === "string" && HEX_RE.test(parsed.harborColor)
-          ? parsed.harborColor
-          : DEFAULT.harborColor,
+      havocColor:
+        typeof parsed.havocColor === "string" && HEX_RE.test(parsed.havocColor)
+          ? parsed.havocColor
+          : DEFAULT.havocColor,
       traktClientId: parsed.traktClientId ?? DEFAULT.traktClientId,
       traktClientSecret: parsed.traktClientSecret ?? DEFAULT.traktClientSecret,
       traktAccessToken: parsed.traktAccessToken ?? DEFAULT.traktAccessToken,

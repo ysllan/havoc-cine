@@ -15,7 +15,7 @@ function harness() {
     { id: "a", isPrimary: true },
     { id: "b", shareStremioWith: "a" },
   ];
-  data.set("harbor.settings.shared", JSON.stringify({ cwPerProfile: true }));
+  data.set("havoc.settings.shared", JSON.stringify({ cwPerProfile: true }));
   const storage = {
     getItem: (k: string) => data.get(k) ?? null,
     setItem: (k: string, v: string) => data.set(k, v),
@@ -28,8 +28,8 @@ function harness() {
     },
   };
   const select = (id: string) => {
-    data.set("harbor.profiles.v1", JSON.stringify({ profiles, activeId: id }));
-    for (const fn of events.get("harbor:active-profile-changed") ?? []) fn();
+    data.set("havoc.profiles.v1", JSON.stringify({ profiles, activeId: id }));
+    for (const fn of events.get("havoc:active-profile-changed") ?? []) fn();
   };
   select("a");
   let remoteReads = 0,
@@ -223,7 +223,7 @@ test("private setting respects unlinked profiles and independent Stremio account
   const h = harness(),
     scope = h.load("src/lib/cw-profile.ts");
   h.data.set(
-    "harbor.profiles.v1",
+    "havoc.profiles.v1",
     JSON.stringify({
       activeId: "b",
       profiles: [
@@ -232,12 +232,12 @@ test("private setting respects unlinked profiles and independent Stremio account
       ],
     }),
   );
-  h.data.set("harbor.settings.b", JSON.stringify({ cwPerProfile: false }));
+  h.data.set("havoc.settings.b", JSON.stringify({ cwPerProfile: false }));
   assert.equal(scope.privateCwProfileId(), null);
-  h.data.set("harbor.settings.b", JSON.stringify({ cwPerProfile: true }));
+  h.data.set("havoc.settings.b", JSON.stringify({ cwPerProfile: true }));
   assert.equal(scope.privateCwProfileId(), "b");
   h.data.set(
-    "harbor.profiles.v1",
+    "havoc.profiles.v1",
     JSON.stringify({
       activeId: "b",
       profiles: [
@@ -272,7 +272,7 @@ test("sharing profiles retain separate episodes and notify on switching", () => 
 
 test("legacy and absorbed cloud entries are never assigned to a private profile", () => {
   const h = harness();
-  h.data.set("harbor.localcw.v1", JSON.stringify({ tt100: entry() }));
+  h.data.set("havoc.localcw.v1", JSON.stringify({ tt100: entry() }));
   const cw = h.load("src/lib/local-cw.ts");
   assert.equal(cw.listLocalCw(false).length, 1);
   assert.deepEqual(cw.listLocalCw(true), []);
@@ -304,7 +304,7 @@ test("private resume ignores shared cloud and imported offsets", async () => {
   resume.clearResume("tt100", 1, 1);
   h.select("b");
   assert.equal(resume.readResumeMs("tt100", 1, 1), 600000);
-  h.data.set("harbor.settings.shared", JSON.stringify({ cwPerProfile: false }));
+  h.data.set("havoc.settings.shared", JSON.stringify({ cwPerProfile: false }));
   assert.equal(resume.readResumeMs("tt100", 1, 1), 900000);
 });
 
@@ -343,7 +343,7 @@ test("shared next-episode cache cannot skip ahead in private Continue Watching",
       lastWatched: new Date().toISOString(),
     },
   };
-  h.data.set("harbor.settings.shared", JSON.stringify({ cwPerProfile: false }));
+  h.data.set("havoc.settings.shared", JSON.stringify({ cwPerProfile: false }));
   const shared = await resurface.resurfaceCandidates(
     [item],
     new Set(),
@@ -351,7 +351,7 @@ test("shared next-episode cache cannot skip ahead in private Continue Watching",
     () => (_s: number, e: number) => e <= 2,
   );
   assert.equal(shared.get("tt100").episode, 3);
-  h.data.set("harbor.settings.shared", JSON.stringify({ cwPerProfile: true }));
+  h.data.set("havoc.settings.shared", JSON.stringify({ cwPerProfile: true }));
   const owned = await resurface.resurfaceCandidates(
     [item],
     new Set(),

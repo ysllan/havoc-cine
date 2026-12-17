@@ -332,7 +332,7 @@ pub fn cleanup_owned(path: &Path, parent: &Path) {
         || !path
             .file_name()
             .and_then(|s| s.to_str())
-            .is_some_and(|s| s.starts_with(".harbor-save-stage-"))
+            .is_some_and(|s| s.starts_with(".havoc-save-stage-"))
     {
         return;
     }

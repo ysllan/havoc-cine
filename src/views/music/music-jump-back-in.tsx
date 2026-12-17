@@ -24,7 +24,7 @@ import {
   useMusicTrackMenuItems,
   type MusicTrackMenuItem,
 } from "@/components/music/music-track-menu";
-import { harborPlaylistMenuItems } from "@/components/music/music-playlist-menu-items";
+import { havocPlaylistMenuItems } from "@/components/music/music-playlist-menu-items";
 import { MusicSectionHead } from "@/components/music/music-track-grid";
 import { Poster } from "@/components/poster";
 import { listMusicPlaylists } from "@/lib/music/library";
@@ -69,7 +69,7 @@ type Tile = {
 
 type Translate = MusicBandContext["t"];
 
-/** "catalog" is Harbor's own aggregate, so its chip would read CA and say nothing about origin. */
+/** "catalog" is Havoc Cine's own aggregate, so its chip would read CA and say nothing about origin. */
 function named(connectorId: string | undefined): string | undefined {
   return !connectorId || connectorId === "catalog" || connectorId === "local"
     ? undefined
@@ -193,7 +193,7 @@ function JumpBackIn({ ctx, title }: { ctx: MusicBandContext; title: string }) {
     if (target.source.kind === "context") {
       const context = target.source.context;
       if (context.kind === "playlist") {
-        return harborPlaylistMenuItems({
+        return havocPlaylistMenuItems({
           t,
           name: context.name,
           pinned,

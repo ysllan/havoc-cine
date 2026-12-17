@@ -1,4 +1,4 @@
-const STORAGE_KEY = "harbor.player.volume.v1";
+const STORAGE_KEY = "havoc.player.volume.v1";
 
 export type PlayerVolumePrefs = {
   volume: number;

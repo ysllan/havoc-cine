@@ -1,4 +1,4 @@
-//! Keep Steam's Gamescope Vulkan WSI layer out of Harbor's in-process libmpv.
+//! Keep Steam's Gamescope Vulkan WSI layer out of Havoc Cine's in-process libmpv.
 //! External mpv is a separate process and still needs the original setting for HDR.
 
 use std::ffi::{OsStr, OsString};
@@ -8,7 +8,7 @@ use std::sync::OnceLock;
 const GAMESCOPE_WSI: &str = "ENABLE_GAMESCOPE_WSI";
 static EXTERNAL_MPV_WSI: OnceLock<OsString> = OnceLock::new();
 
-/// Call before GTK, Vulkan, or worker threads initialize in the Harbor process.
+/// Call before GTK, Vulkan, or worker threads initialize in the Havoc Cine process.
 pub fn prepare() {
     let Some(value) = std::env::var_os(GAMESCOPE_WSI) else {
         return;
@@ -18,7 +18,7 @@ pub fn prepare() {
     }
     let _ = EXTERNAL_MPV_WSI.set(value);
     std::env::remove_var(GAMESCOPE_WSI);
-    eprintln!("[harbor::gamescope] disabled Gamescope Vulkan WSI for embedded playback; external mpv will retain it");
+    eprintln!("[havoc::gamescope] disabled Gamescope Vulkan WSI for embedded playback; external mpv will retain it");
 }
 
 fn apply_external_wsi(cmd: &mut Command, value: Option<&OsStr>) {

@@ -7,7 +7,7 @@ import {
   readMembershipSavedAt,
 } from "@/lib/membership-durable";
 import { randomUuid } from "@/lib/uuid";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 import { persistableAddonOrigin, persistableVideos, type Meta } from "@/lib/cinemeta";
 import {
   isMembershipItemInput,
@@ -26,11 +26,11 @@ import {
 export function absCollectionImage(u: string | undefined): string | undefined {
   if (typeof u !== "string" || !u) return undefined;
   if (/^(https?:|data:|blob:)/.test(u)) return u;
-  return u.startsWith("/") ? `${HARBOR_API_BASE}${u}` : u;
+  return u.startsWith("/") ? `${HAVOC_API_BASE}${u}` : u;
 }
 
-const KEY = "harbor.collections.v1";
-const PROFILES_KEY = "harbor.profiles.v1";
+const KEY = "havoc.collections.v1";
+const PROFILES_KEY = "havoc.profiles.v1";
 const subs = new Set<() => void>();
 
 function activeCollectionsKey(): string {
@@ -45,7 +45,7 @@ function activeCollectionsKey(): string {
     if (!id) return KEY;
     const p = s.profiles?.find((x) => x.id === id);
     if (!p || p.settingsLinked !== false) return KEY;
-    return `harbor.collections.${id}`;
+    return `havoc.collections.${id}`;
   } catch {
     return KEY;
   }
@@ -62,7 +62,7 @@ export function resetCollectionsSessionCache(): void {
 }
 
 if (typeof window !== "undefined") {
-  window.addEventListener("harbor:profiles-updated", () => {
+  window.addEventListener("havoc:profiles-updated", () => {
     resetCollectionsSessionCache();
     for (const s of subs) s();
     void hydrateCollectionsFromDurable();

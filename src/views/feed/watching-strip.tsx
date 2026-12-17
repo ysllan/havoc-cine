@@ -26,7 +26,7 @@ export function WatchingStrip({
         <span className="text-[11.5px] tabular-nums text-ink-subtle/70">{items.length}</span>
       </div>
 
-      <div className="harbor-scroll flex gap-2.5 overflow-x-auto pb-1">
+      <div className="havoc-scroll flex gap-2.5 overflow-x-auto pb-1">
         {items.map((w, i) => (
           <WatchingCard key={w.actor.handle} item={w} index={i} onOpenProfile={onOpenProfile} />
         ))}

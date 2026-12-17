@@ -40,12 +40,12 @@ export default {
 
   "games.sources.site.title": "Buka sebuah situs",
   "games.sources.site.note":
-    "Tempel halaman unduhan dari situs mana pun. HAVOC CINE membukanya di jendelanya sendiri, kamu memilih berkasnya di sana, lalu terunduh ke Harbor.",
+    "Tempel halaman unduhan dari situs mana pun. HAVOC CINE membukanya di jendelanya sendiri, kamu memilih berkasnya di sana, lalu terunduh ke Havoc Cine.",
   "games.sources.site.url": "Tautan halaman",
   "games.sources.site.open": "Buka situs",
   "games.sources.site.invalid": "Itu harus tautan https publik.",
   "games.sources.browser.intro":
-    "Tidak perlu akun debrid. Pilih berkas di {host}, lalu tentukan lokasi penyimpanannya di Harbor.",
+    "Tidak perlu akun debrid. Pilih berkas di {host}, lalu tentukan lokasi penyimpanannya di Havoc Cine.",
   "games.sources.browser.fallback":
     "Jika unduhan tidak mulai sendiri, gunakan tautan cadangan yang ditampilkan {host}. HAVOC CINE tetap menangkap berkasnya.",
 
@@ -59,7 +59,7 @@ export default {
   "games.sources.browser.another": "Pilih berkas lain",
 
   "games.sources.browser.failed":
-    "{host} tidak dapat meneruskan berkas ini ke Harbor. Coba lagi atau buka di {host}.",
+    "{host} tidak dapat meneruskan berkas ini ke Havoc Cine. Coba lagi atau buka di {host}.",
 
   "games.sources.browser.timeout":
     "Waktu pemilihan berkas habis. Buka {host} lagi untuk memilih berkas.",
@@ -190,7 +190,7 @@ export default {
 
   "games.sources.discovery.change": "Ubah tautan",
 
-  "games.sources.discovery.harbor": "Katalog HAVOC CINE",
+  "games.sources.discovery.havoc": "Katalog HAVOC CINE",
 
   "games.sources.discovery.community": "Katalog yang kompatibel dengan Hydra",
 
@@ -200,7 +200,7 @@ export default {
     "Hanya entri katalog yang disimpan. Berkas diunduh saat Anda memilihnya.",
 
   "games.sources.source_no_catalog":
-    "Situs ini tidak menerbitkan tautan katalog yang dapat dibaca Harbor. Tempel tautan katalog JSON-nya.",
+    "Situs ini tidak menerbitkan tautan katalog yang dapat dibaca Havoc Cine. Tempel tautan katalog JSON-nya.",
 
   "games.sources.source_url":
     "Masukkan alamat situs, URL katalog HTTP(S), atau tautan pemasangan Hydra.",

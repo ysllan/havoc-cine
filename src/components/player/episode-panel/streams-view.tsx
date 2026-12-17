@@ -1,7 +1,7 @@
 import { ChevronLeft, X } from "lucide-react";
 import { useCallback, useMemo } from "react";
 import { resolveAddonLogo } from "@/components/addon-logo";
-import { HarborLoader } from "@/components/harbor-loader";
+import { HavocLoader } from "@/components/havoc-loader";
 import { useAuth } from "@/lib/auth";
 import type { Meta } from "@/lib/cinemeta";
 import { useDebridClients } from "@/lib/debrid/registry";
@@ -145,7 +145,7 @@ export function StreamsView({
         )}
         {loading && totalStreams === 0 && (
           <div className="flex flex-col items-center justify-center gap-3 py-16">
-            <HarborLoader size="sm" />
+            <HavocLoader size="sm" />
             <p className="text-[12px] text-ink-subtle">{t("Searching sources…")}</p>
           </div>
         )}

@@ -33,7 +33,7 @@ export default {
   "games.dock.client": "{launcher}에서 열기",
   "games.dock.openClient": "{launcher}에서 {name} 열기",
   "games.sidebar.menu": "HAVOC CINE 메뉴",
-  "games.sidebar.harbor": "HAVOC CINE로 돌아가기",
+  "games.sidebar.havoc": "HAVOC CINE로 돌아가기",
   "games.sidebar.shelf": "라이브러리 섹션",
   "games.sidebar.allGames": "모든 게임",
   "games.sidebar.expand": "게임 목록 펼치기",

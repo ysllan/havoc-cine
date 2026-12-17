@@ -1,7 +1,7 @@
 export default {
   "Search shortcuts": "Arama kısayolları",
   "Steam search shortcut": "Steam arama kısayolu",
-  "Type “st ” or “st:” to search the Steam store. Turn off to use normal Harbor search for these queries.":
+  "Type “st ” or “st:” to search the Steam store. Turn off to use normal Havoc Cine search for these queries.":
     "Steam mağazasında aramak için “st ” veya “st:” yazın. Bu sorgularda normal HAVOC CINE aramasını kullanmak için kapatın.",
   "games.storeSearch.title": "Steam mağazası",
   "games.storeSearch.hint": "Steam’de doğrudan aramak için HAVOC CINE aramasında “st ” kullanın.",

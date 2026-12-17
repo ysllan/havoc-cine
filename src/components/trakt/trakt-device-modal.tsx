@@ -55,7 +55,7 @@ export function TraktDeviceModal({ onClose }: { onClose: () => void }) {
             {t("Connect Trakt")}
           </span>
           <h2 className="text-[17px] font-semibold tracking-tight text-ink">
-            {connectState.kind === "success" ? t("Connected") : t("Authorize Harbor on Trakt")}
+            {connectState.kind === "success" ? t("Connected") : t("Authorize Havoc Cine on Trakt")}
           </h2>
         </div>
         <button
@@ -159,14 +159,14 @@ export function TraktDeviceModal({ onClose }: { onClose: () => void }) {
           <button
             type="button"
             onClick={onCancel}
-            className="harbor-press-pop h-9 rounded-md bg-elevated px-4 text-[12.5px] font-semibold text-ink-muted transition-colors hover:text-ink"
+            className="havoc-press-pop h-9 rounded-md bg-elevated px-4 text-[12.5px] font-semibold text-ink-muted transition-colors hover:text-ink"
           >
             {t("Cancel")}
           </button>
           <button
             type="button"
             onClick={beginConnect}
-            className="harbor-press-pop h-9 rounded-md bg-ink px-4 text-[12.5px] font-semibold text-canvas transition-colors hover:opacity-90"
+            className="havoc-press-pop h-9 rounded-md bg-ink px-4 text-[12.5px] font-semibold text-canvas transition-colors hover:opacity-90"
           >
             {t("Try again")}
           </button>

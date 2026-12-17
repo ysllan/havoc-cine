@@ -107,7 +107,7 @@ function AvatarButton({ author }: { author: Author }) {
     setBusy("remove");
     try {
       await removeEcosystemAvatar();
-      updateSettings({ harborAvatar: null });
+      updateSettings({ havocAvatar: null });
       if (activeProfile) updateProfile(activeProfile.id, { avatar: null });
       markAvatarSynced(null);
     } catch {
@@ -117,7 +117,7 @@ function AvatarButton({ author }: { author: Author }) {
     }
   };
 
-  const hint = !profileAvatar ? t("Set a Harbor profile picture first") : undefined;
+  const hint = !profileAvatar ? t("Set a Havoc Cine profile picture first") : undefined;
 
   if (author.avatar) {
     return (
@@ -125,7 +125,7 @@ function AvatarButton({ author }: { author: Author }) {
         <button
           onClick={use}
           disabled={busy != null || !profileAvatar}
-          title={hint ?? t("Re-sync from your Harbor profile picture")}
+          title={hint ?? t("Re-sync from your Havoc Cine profile picture")}
           className={ROW_ACTION}
         >
           {busy === "set" ? (
@@ -155,7 +155,7 @@ function AvatarButton({ author }: { author: Author }) {
     <button
       onClick={use}
       disabled={busy != null || !profileAvatar}
-      title={hint ?? t("Show your Harbor profile picture on the community")}
+      title={hint ?? t("Show your Havoc Cine profile picture on the community")}
       className={ROW_ACTION}
     >
       {busy === "set" ? (
@@ -183,7 +183,7 @@ function StatsStrip({ stats }: { stats: AuthorStats }) {
           <span className="text-[23px] font-semibold leading-none tracking-tight tabular-nums text-ink">
             {c.value}
           </span>
-          <span className="harbor-settings-label">{t(c.label)}</span>
+          <span className="havoc-settings-label">{t(c.label)}</span>
         </div>
       ))}
     </div>
@@ -246,7 +246,7 @@ function ChangePassword({ onDone }: { onDone: () => void }) {
           {busy ? (
             <Loader2 size={18} className="animate-spin" />
           ) : done ? (
-            <Check size={18} className="harbor-pop" />
+            <Check size={18} className="havoc-pop" />
           ) : null}
           {done ? t("Password updated") : t("Update password")}
         </button>

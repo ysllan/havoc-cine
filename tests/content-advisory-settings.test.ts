@@ -25,7 +25,7 @@ test("content advisory restores the compact September design with current timing
   assert.match(toast, /backdrop-blur-xl/);
   assert.match(toast, /ShieldAlert/);
   assert.match(toast, /level <= rank \? style\.bar/);
-  assert.match(toast, /harbor-content-advisory-row/);
+  assert.match(toast, /havoc-content-advisory-row/);
   assert.doesNotMatch(toast, /h-\[2px\] bg-white\/10/);
   assert.doesNotMatch(toast, /start-4 top-44|w-\[286px\]|bg-black\/80/);
 });
@@ -84,7 +84,7 @@ test("content advisory avoids occupied player corners", () => {
 });
 
 test("content advisory keeps IMDb fetching and PiP suppression", () => {
-  assert.match(hook, /harborImdbParental\(imdbId\)/);
+  assert.match(hook, /havocImdbParental\(imdbId\)/);
   assert.match(hook, /if \(!enabled \|\| !playing\) return/);
   assert.match(hook, /setPlayKey\(srcKey\)/);
   assert.match(overlays, /!pipMode && \(\s*<ContentAdvisoryToast/);

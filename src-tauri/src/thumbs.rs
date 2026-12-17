@@ -258,9 +258,9 @@ pub(crate) fn locate_mpv() -> Option<PathBuf> {
     None
 }
 
-// The owner pid lets proc_guard::reap_orphans tell a live Harbor's helper from an orphan.
+// The owner pid lets proc_guard::reap_orphans tell a live Havoc Cine's helper from an orphan.
 fn shadow_pipe(session: &str) -> String {
-    let name = format!("harbor-thumbs-{}-{}", std::process::id(), session);
+    let name = format!("havoc-thumbs-{}-{}", std::process::id(), session);
     if cfg!(windows) {
         format!("\\\\.\\pipe\\{name}")
     } else {
@@ -272,7 +272,7 @@ fn shadow_pipe(session: &str) -> String {
 }
 
 fn cache_dir(session: &str) -> PathBuf {
-    std::env::temp_dir().join("harbor-thumbs").join(session)
+    std::env::temp_dir().join("havoc-thumbs").join(session)
 }
 
 async fn drop_shadow(shadow: &mut Shadow) {
@@ -777,7 +777,7 @@ async fn worker(
                 ThumbResult::Superseded => "superseded",
             };
             eprintln!(
-                "[harbor/thumbs] target_sec={} startup_ms={} decode_ms={} outcome={}",
+                "[havoc/thumbs] target_sec={} startup_ms={} decode_ms={} outcome={}",
                 bucket * 2,
                 started.duration_since(job_started).as_millis(),
                 started.elapsed().as_millis(),
@@ -903,7 +903,7 @@ async fn generate_thumb(
     }
     if started.elapsed() >= Duration::from_secs(1) {
         eprintln!(
-            "[harbor/thumbs] slow_frame target_sec={} seek_ms={} capture_ms={}",
+            "[havoc/thumbs] slow_frame target_sec={} seek_ms={} capture_ms={}",
             target_time,
             seek_ms,
             started.elapsed().as_millis().saturating_sub(seek_ms)

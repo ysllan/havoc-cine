@@ -84,7 +84,7 @@ export function TrackerIdentity({
           <button
             type="button"
             onClick={() => openUrl(profileUrl)}
-            className="harbor-press-pop flex h-11 items-center gap-2 rounded-[8px] bg-canvas px-4 text-[15px] font-semibold text-ink-muted transition-colors hover:text-ink"
+            className="havoc-press-pop flex h-11 items-center gap-2 rounded-[8px] bg-canvas px-4 text-[15px] font-semibold text-ink-muted transition-colors hover:text-ink"
           >
             {t("Open profile")}
             <ExternalLink size={16} strokeWidth={2.2} />
@@ -93,7 +93,7 @@ export function TrackerIdentity({
         <button
           type="button"
           onClick={onDisconnect}
-          className="harbor-press-pop flex h-11 items-center gap-2 rounded-[8px] bg-canvas px-4 text-[15px] font-semibold text-ink-muted transition-colors hover:text-danger"
+          className="havoc-press-pop flex h-11 items-center gap-2 rounded-[8px] bg-canvas px-4 text-[15px] font-semibold text-ink-muted transition-colors hover:text-danger"
         >
           <LogOut size={16} strokeWidth={2.2} />
           {t("Disconnect")}

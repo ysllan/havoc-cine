@@ -1,7 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 
 export type NativeMem = {
-  harborRss: number;
+  havocRss: number;
   webviewRss: number;
   total: number;
   totalPhys: number;
@@ -12,7 +12,7 @@ export type RamTier = "tiny" | "low" | "mid" | "high";
 const isTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 const MB = 1024 * 1024;
 
-let latest: NativeMem = { harborRss: 0, webviewRss: 0, total: 0, totalPhys: 0 };
+let latest: NativeMem = { havocRss: 0, webviewRss: 0, total: 0, totalPhys: 0 };
 let tier: RamTier = "high";
 let tierResolved = false;
 let timer: number | null = null;
@@ -40,9 +40,9 @@ function classifyTier(totalPhysBytes: number): RamTier {
 async function sample(): Promise<void> {
   if (!isTauri) return;
   try {
-    const m = await invoke<NativeMem>("harbor_process_memory");
+    const m = await invoke<NativeMem>("havoc_process_memory");
     latest = {
-      harborRss: m.harborRss / MB,
+      havocRss: m.havocRss / MB,
       webviewRss: m.webviewRss / MB,
       total: m.total / MB,
       totalPhys: m.totalPhys,

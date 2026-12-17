@@ -25,7 +25,7 @@ test("page markers cannot override editor, reader, player, or modal ownership", 
   const dom = new JSDOM(`<main>
     <div role="dialog"><div id="dialog" data-context-page-background></div></div>
     <div contenteditable="true"><div id="editor" data-context-page-background></div></div>
-    <div data-harbor-player><header id="player" data-tauri-drag-region></header></div>
+    <div data-havoc-player><header id="player" data-tauri-drag-region></header></div>
     <div data-ebook-page><main id="reader"></main></div>
     <div data-context-page-exclude><div id="custom" data-context-page-background></div></div>
     <iframe id="frame" data-context-page-background></iframe>

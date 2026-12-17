@@ -6,7 +6,7 @@ import {
   requestPermission as tauriNotifyRequest,
   sendNotification as tauriSendNotification,
 } from "@tauri-apps/plugin-notification";
-import { emitDeepLinkOpen, parseHarborOpen } from "@/lib/deep-link";
+import { emitDeepLinkOpen, parseHavocOpen } from "@/lib/deep-link";
 import { isLinuxDesktop, isMacDesktop, isWeb, isWindowsDesktop } from "@/lib/platform";
 import { ensureNotifyPermission } from "@/lib/reminders";
 import { setItemWithRecovery } from "@/lib/storage-recovery";
@@ -449,7 +449,7 @@ export type WebhookKind = "discord" | "telegram" | "desktop";
 const DESKTOP_NOTIFY_CAP = 10;
 const POSTER_FETCH_TIMEOUT_MS = 8000;
 const POSTER_MAX_BYTES = 2 * 1024 * 1024;
-const HARBOR_ICON_PATH = "/favicon.png";
+const HAVOC_ICON_PATH = "/favicon.png";
 
 function desktopNotifyBody(item: CalendarItem): string {
   const date = formatAirDate(item.releaseDate) || item.releaseDate;
@@ -458,7 +458,7 @@ function desktopNotifyBody(item: CalendarItem): string {
 
 async function fetchPosterBytes(url: string): Promise<number[] | undefined> {
   try {
-    // A same-origin app asset (e.g. the Harbor icon) lives inside the webview's
+    // A same-origin app asset (e.g. the Havoc Cine icon) lives inside the webview's
     // own bundle — safeFetchBytes's native-fetch routing is for external CDNs
     // and can't reach it, so read it with a plain same-origin fetch instead.
     const res = url.startsWith("/")
@@ -498,7 +498,7 @@ export async function hasDesktopNotifyPermission(): Promise<boolean> {
 function detailDeepLink(item: CalendarItem): string | undefined {
   if (!item.imdbId) return undefined;
   const metaType = item.type === "tv" ? "series" : "movie";
-  return `harbor://detail/${metaType}/${encodeURIComponent(item.imdbId)}`;
+  return `havoc://detail/${metaType}/${encodeURIComponent(item.imdbId)}`;
 }
 
 export async function sendDesktopNotification(
@@ -513,7 +513,7 @@ export async function sendDesktopNotification(
       const n = new Notification(title, { body, icon: posterUrl || undefined });
       n.onclick = () => {
         if (deepLink) {
-          const open = parseHarborOpen(deepLink);
+          const open = parseHavocOpen(deepLink);
           if (open) emitDeepLinkOpen(open);
         }
         void focusWindow();
@@ -564,9 +564,9 @@ export async function fireWebhook(
       if (isDesktopTauri()) {
         try {
           // Do not hide the OS/identity error behind a generic false boolean.
-          const imageBytes = await fetchPosterBytes(HARBOR_ICON_PATH);
+          const imageBytes = await fetchPosterBytes(HAVOC_ICON_PATH);
           await invoke("send_clickable_notification", {
-            title: "Harbor",
+            title: "Havoc Cine",
             body: payload.text,
             deepLink: null,
             imageBytes: imageBytes ?? null,
@@ -576,7 +576,7 @@ export async function fireWebhook(
           return { ok: false, status: 0, error: String(error) };
         }
       } else if (
-        await sendDesktopNotification("Harbor", payload.text, undefined, HARBOR_ICON_PATH)
+        await sendDesktopNotification("Havoc Cine", payload.text, undefined, HAVOC_ICON_PATH)
       ) {
         delivered = 1;
       }
@@ -597,7 +597,7 @@ export async function fireWebhook(
       }
       if (payload.items.length > DESKTOP_NOTIFY_CAP) {
         attempted++;
-        if (await sendDesktopNotification("Harbor", payload.text)) delivered++;
+        if (await sendDesktopNotification("Havoc Cine", payload.text)) delivered++;
       }
     }
     if (delivered === 0) {
@@ -633,7 +633,7 @@ export async function fireWebhook(
         ],
       }));
       const body: Record<string, unknown> = {
-        username: "Harbor",
+        username: "Havoc Cine",
         content: payload.text,
       };
       if (embeds.length > 0) body.embeds = embeds;
@@ -686,7 +686,7 @@ export async function resolveImdbForItem(
   return tmdbImdbId(apiKey, item.id);
 }
 
-const LAST_FIRED_KEY = "harbor.calendar.webhook.last";
+const LAST_FIRED_KEY = "havoc.calendar.webhook.last";
 const LAST_FIRED_MAX_ENTRIES = 5000;
 
 export type LastFiredState = Record<string, string>;

@@ -46,7 +46,7 @@ export const realEntry = (entry: { name: string; isSymlink: boolean }) =>
 const compare = (a: string, b: string) =>
   a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
 
-/** Only direct, recognized image exports in Harbor's Individual Pages folders.
+/** Only direct, recognized image exports in Havoc Cine's Individual Pages folders.
  * Never traverses chapter folders, arbitrary nested directories or symlinks. */
 export async function listIndividualPages(
   roots: readonly string[],

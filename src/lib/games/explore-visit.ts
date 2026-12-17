@@ -28,7 +28,7 @@ export type ExploreVisit = {
 };
 const memory = new Map<string, ExploreHistory>();
 const storageKey = (profile: string) =>
-  `harbor:games:explore-visits:v1:${encodeURIComponent(profile)}`;
+  `havoc:games:explore-visits:v1:${encodeURIComponent(profile)}`;
 export function createExploreVisit(profile: string): ExploreVisit {
   let history = memory.get(profile) ?? [];
   try {

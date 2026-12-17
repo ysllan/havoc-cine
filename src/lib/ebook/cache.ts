@@ -19,7 +19,7 @@ export type CachedEBookBookPages = {
   paragraphStarts: number[];
 };
 
-const DB_NAME = "harbor-ebook-reader-cache";
+const DB_NAME = "havoc-ebook-reader-cache";
 const DB_VERSION = 1;
 const CHAPTERS = "chapters";
 const TRANSLATIONS = "translations";
@@ -185,7 +185,7 @@ export async function ebookChapterCachePut(
 export async function ebookHasCachedTranslations(): Promise<boolean> {
   if (translationMemory.size) return true;
   for (let index = 0; index < localStorage.length; index++) {
-    if (localStorage.key(index)?.startsWith("harbor.ebook.translation.cache.v1.")) return true;
+    if (localStorage.key(index)?.startsWith("havoc.ebook.translation.cache.v1.")) return true;
   }
   const db = await openDb();
   if (!db) return false;

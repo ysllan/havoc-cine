@@ -1,12 +1,12 @@
-export const REVS_KEY = "harbor.sync.revs";
-export const ACCOUNT_KEY = "harbor.sync.account";
-export const QUEUE_KEY = "harbor.sync.queue";
-export const IDMAP_KEY = "harbor.sync.idmap";
-export const SENT_KEY = "harbor.sync.sent";
-export const LAST_PULL_KEY = "harbor.sync.lastPullAt";
-export const PARKED_PREFIX = "harbor.sync.parked.";
+export const REVS_KEY = "havoc.sync.revs";
+export const ACCOUNT_KEY = "havoc.sync.account";
+export const QUEUE_KEY = "havoc.sync.queue";
+export const IDMAP_KEY = "havoc.sync.idmap";
+export const SENT_KEY = "havoc.sync.sent";
+export const LAST_PULL_KEY = "havoc.sync.lastPullAt";
+export const PARKED_PREFIX = "havoc.sync.parked.";
 
-export const SYNC_KEY_PREFIX = "harbor.sync.";
+export const SYNC_KEY_PREFIX = "havoc.sync.";
 
 export function readJson<T>(key: string, fallback: T): T {
   try {

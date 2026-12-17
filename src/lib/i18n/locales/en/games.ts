@@ -462,7 +462,7 @@ export default {
   "games.emulation.skipped": "{count} items couldn't be read.",
   "games.emulation.removeFolder": "Disconnect {name}",
   "games.emulation.removeNote":
-    "Disconnecting a folder only removes it from Harbor. Your files stay where they are.",
+    "Disconnecting a folder only removes it from Havoc Cine. Your files stay where they are.",
   "games.emulation.choosePlayer": "A player for this platform",
   "games.emulation.setupNote":
     "Connect an emulator you already use. Its controls, saves and settings remain managed by that emulator.",
@@ -507,7 +507,7 @@ export default {
   "games.emulation.emulation_game_type":
     "This game isn't a supported file inside its connected folder. Rescan or choose the matching platform.",
   "games.emulation.emulation_busy": "Another launch is being prepared. Try again in a moment.",
-  "games.emulation.emulation_already_running": "This game is already running through Harbor.",
+  "games.emulation.emulation_already_running": "This game is already running through Havoc Cine.",
   "games.emulation.emulation_launch_failed":
     "The emulator couldn't be started. Check that it still opens normally and choose its application again.",
   "games.emulation.emulation_exited_early":
@@ -679,7 +679,7 @@ export default {
   "games.library.yourSpace": "Your games, together",
   "games.library.note": "Games found on this device · Steam",
   "games.library.search": "Search your library",
-  "games.library.desktopTitle": "Your library lives in Harbor.",
+  "games.library.desktopTitle": "Your library lives in Havoc Cine.",
   "games.library.desktopNote":
     "Open HAVOC CINE on your computer to find your installed Steam games and launch them from one place.",
   "games.library.findInstalls": "Find installed games",
@@ -692,7 +692,7 @@ export default {
   "games.library.noSteam": "Steam hasn't been found yet",
   "games.library.noSteamNote": "Install Steam and add a game, then rescan your library.",
   "games.library.empty": "Your next session starts here",
-  "games.library.emptyNote": "Install a game through Steam, then rescan to bring it into Harbor.",
+  "games.library.emptyNote": "Install a game through Steam, then rescan to bring it into Havoc Cine.",
   "games.library.recentPick": "Back to your world",
   "games.library.installed": "Ready to play",
   "games.library.updating": "Install incomplete",
@@ -771,7 +771,7 @@ export default {
   "games.languages": "Languages",
   "games.metadataSource":
     "Game information and artwork provided by Steam and the game's publisher.",
-  "games.harborSelects": "HAVOC CINE selects",
+  "games.havocSelects": "HAVOC CINE selects",
   "games.featuredSelection": "Featured selection",
   "games.startSomething": "Featured games",
   "games.featuredNote": "Choose a game to explore.",
@@ -781,7 +781,7 @@ export default {
   "games.pathsToPlay": "Follow your curiosity",
   "games.whatPullsYouIn": "Explore collections",
   "games.collectionNote": "Explore by the way you like to play.",
-  "games.harborCollection": "A HAVOC CINE collection",
+  "games.havocCollection": "A HAVOC CINE collection",
   "games.collectionGames": "In this collection",
   "games.curatedNote": "Curated by HAVOC CINE · Details from Steam",
   "games.collectionLoadError":
@@ -1107,7 +1107,7 @@ export default {
   "games.torrent.bandwidth": "Speed limits",
   "games.torrent.bandwidthValue": "Download: {down} · Upload: {up}",
   "games.torrent.keepNote":
-    "Removing this transfer keeps its downloaded files. Unfinished transfers stay paused after restarting Harbor.",
+    "Removing this transfer keeps its downloaded files. Unfinished transfers stay paused after restarting Havoc Cine.",
   "games.torrent.remove": "Remove transfer · keep files",
   "games.torrent.state.queued": "In line",
   "games.torrent.state.checking": "Checking pieces",
@@ -1230,7 +1230,7 @@ export default {
   "games.mods.error.write":
     "The mod files couldn't be updated. Check that the game is closed and the folder is writable, then reload the workspace.",
   "games.mods.error.changed":
-    "A managed file or workspace changed outside Harbor. Your files are kept. Restore the recorded file before changing this mod.",
+    "A managed file or workspace changed outside Havoc Cine. Your files are kept. Restore the recorded file before changing this mod.",
   "games.mods.error.exists":
     "A file with this name already exists. HAVOC CINE won't replace an existing mod. Choose a separate instance or resolve the duplicate first.",
   "games.mods.error.missing": "This mod is no longer in the workspace. Reload Your setup.",

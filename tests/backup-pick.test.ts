@@ -49,7 +49,7 @@ function loadBackup(overrides: Record<string, unknown>): BackupModule {
 test("restore picks through the native dialog with an extension filter", async () => {
   const opened: unknown[] = [];
   const read: string[] = [];
-  const picked = "/home/player/Downloads/Harbor Backup/harbor-backup-2026-10-13.harbx";
+  const picked = "/home/player/Downloads/Havoc Cine Backup/havoc-backup-2026-10-13.harbx";
   const backup = loadBackup({
     "@tauri-apps/plugin-dialog": {
       open: async (options: unknown) => {
@@ -60,17 +60,17 @@ test("restore picks through the native dialog with an extension filter", async (
     "@tauri-apps/plugin-fs": {
       readTextFile: async (path: string) => {
         read.push(path);
-        return '{"format":"harbor-backup"}';
+        return '{"format":"havoc-backup"}';
       },
     },
   });
 
-  assert.equal(await backup.pickBackupFile(), '{"format":"harbor-backup"}');
+  assert.equal(await backup.pickBackupFile(), '{"format":"havoc-backup"}');
   assert.deepEqual(opened, [
     {
       multiple: false,
       directory: false,
-      filters: [{ name: "Harbor backup", extensions: ["harbx", "json"] }],
+      filters: [{ name: "Havoc Cine backup", extensions: ["harbx", "json"] }],
     },
   ]);
   assert.deepEqual(read, [picked]);
@@ -146,8 +146,8 @@ function historyFixture(failKey?: string) {
 }
 
 function partitionedHistory(profile: string): Record<string, string> {
-  const progress = `harbor.mangaread.v1.${profile}`;
-  const read = `harbor.mangaread.chapters.v1.${profile}`;
+  const progress = `havoc.mangaread.v1.${profile}`;
+  const read = `havoc.mangaread.chapters.v1.${profile}`;
   const data: Record<string, string> = { [progress]: '{"sharded":1}', [read]: '{"sharded":1}' };
   for (let i = 0; i < 32; i++) {
     data[`${progress}.bucket.${i}`] =
@@ -162,7 +162,7 @@ function partitionedHistory(profile: string): Record<string, string> {
 }
 
 const mangaBackup = (data: Record<string, string>) => ({
-  format: "harbor-backup" as const,
+  format: "havoc-backup" as const,
   version: 1 as const,
   app: "test",
   exportedAt: "",
@@ -181,17 +181,17 @@ test("manga backups export portable history and restore older bucket backups to 
       false,
     );
     assert.deepEqual(
-      JSON.parse(exported.data["harbor.mangaread.v1.p_source_test"]).map((e: any) => e.id),
+      JSON.parse(exported.data["havoc.mangaread.v1.p_source_test"]).map((e: any) => e.id),
       ["last", "first"],
     );
     h.storage.clear();
     for (const [k, v] of Object.entries(partitionedHistory("p_target_test"))) h.storage.set(k, v);
     await h.backup.applyBackup(mangaBackup(source));
     assert.deepEqual(
-      JSON.parse(h.storage.get("harbor.mangaread.v1.p_target_test")!).map((e: any) => e.id),
+      JSON.parse(h.storage.get("havoc.mangaread.v1.p_target_test")!).map((e: any) => e.id),
       ["last", "first"],
     );
-    assert.deepEqual(JSON.parse(h.storage.get("harbor.mangaread.chapters.v1.p_target_test")!), {
+    assert.deepEqual(JSON.parse(h.storage.get("havoc.mangaread.chapters.v1.p_target_test")!), {
       first: ["c1", "c2"],
     });
     assert.equal(
@@ -207,8 +207,8 @@ test("incomplete bucket backup is rejected before touching destination history",
   const h = historyFixture();
   try {
     const source = partitionedHistory("p_source_test");
-    delete source["harbor.mangaread.v1.p_source_test.bucket.31"];
-    h.storage.set("harbor.mangaread.v1.p_target_test", '[{"id":"existing"}]');
+    delete source["havoc.mangaread.v1.p_source_test.bucket.31"];
+    h.storage.set("havoc.mangaread.v1.p_target_test", '[{"id":"existing"}]');
     const before = [...h.storage];
     await assert.rejects(
       h.backup.applyBackup(mangaBackup(source)),
@@ -221,12 +221,12 @@ test("incomplete bucket backup is rejected before touching destination history",
 });
 
 test("failed history replacement preserves destination shards even during legacy full restore", async () => {
-  const key = "harbor.mangaread.v1.p_target_test";
+  const key = "havoc.mangaread.v1.p_target_test";
   const h = historyFixture(key);
   try {
     for (const [k, v] of Object.entries(partitionedHistory("p_target_test"))) h.storage.set(k, v);
     const before = [...h.storage].filter(([k]) => k === key || k.startsWith(key + ".bucket."));
-    const incoming = mangaBackup({ "harbor.mangaread.v1.p_source_test": "[]" });
+    const incoming = mangaBackup({ "havoc.mangaread.v1.p_source_test": "[]" });
     await assert.rejects(
       h.backup.applyBackup({ ...incoming, sections: undefined }),
       /Could not restore manga history/,

@@ -43,18 +43,18 @@ beforeEach(() => {
     },
   });
   values.set(
-    "harbor.profiles.v1",
+    "havoc.profiles.v1",
     JSON.stringify({ activeId: "a", profiles: [{ id: "a", settingsLinked: false }] }),
   );
   values.set(
-    "harbor.collections.a",
+    "havoc.collections.a",
     JSON.stringify([
       { id: "collection-a", name: "Collection A", items: [item] },
       { id: "collection-b", name: "Collection B", items: [] },
     ]),
   );
   values.set(
-    "harbor.customlists.v1.a",
+    "havoc.customlists.v1.a",
     JSON.stringify([
       { id: "list-a", name: "List A", items: [item] },
       { id: "list-b", name: "List B", items: [] },
@@ -73,13 +73,13 @@ const source = (membership?: { kind: "collection" | "list"; id: string }) => {
 };
 
 test("manga list destinations toggle and remove only within their official store", async () => {
-  const store = createListStore("harbor.mangalists.v1");
-  const key = "harbor.mangalists.v1.a";
+  const store = createListStore("havoc.mangalists.v1");
+  const key = "havoc.mangalists.v1.a";
   values.set(
     key,
     JSON.stringify([{ id: "list-b", name: "Reading", description: "Notes", items: [] }]),
   );
-  const sharedBefore = values.get("harbor.customlists.v1.a");
+  const sharedBefore = values.get("havoc.customlists.v1.a");
   const selected = module.buildMembershipActionSource({
     item: { id: "source::manga", type: "manga", name: "Manga" },
     profile,
@@ -97,15 +97,15 @@ test("manga list destinations toggle and remove only within their official store
   await executeContextAction(selected, "membership:remove:list:list-b");
   assert.equal(updates, 2);
   assert.deepEqual(store.readLists()[0].items, []);
-  assert.equal(values.get("harbor.customlists.v1.a"), sharedBefore);
+  assert.equal(values.get("havoc.customlists.v1.a"), sharedBefore);
   stop();
 });
 
 test("membership destination artwork belongs to that collection", () => {
-  const collections = JSON.parse(values.get("harbor.collections.a")!);
+  const collections = JSON.parse(values.get("havoc.collections.a")!);
   collections[1].coverImage = "https://example.invalid/designated-cover.png";
   collections[1].bgImage = "https://example.invalid/designated-background.png";
-  values.set("harbor.collections.a", JSON.stringify(collections));
+  values.set("havoc.collections.a", JSON.stringify(collections));
   const seen: Array<{ kind: string; destination: unknown }> = [];
   module
     .buildMembershipActionSource({
@@ -177,8 +177,8 @@ test("creating a list belongs to Add and opening creation does not change existi
 });
 
 test("creation stays available without custom destinations and is unavailable at the list limit", () => {
-  values.set("harbor.customlists.v1.a", "[]");
-  values.set("harbor.collections.a", "[]");
+  values.set("havoc.customlists.v1.a", "[]");
+  values.set("havoc.collections.a", "[]");
   const selected = module.buildMembershipActionSource({ item, profile, onCreateList: () => {} });
   const add = findAction(selected.actions(), "membership:add");
   assert.deepEqual(
@@ -186,7 +186,7 @@ test("creation stays available without custom destinations and is unavailable at
     ["membership:add:default", "membership:create-list"],
   );
   values.set(
-    "harbor.customlists.v1.a",
+    "havoc.customlists.v1.a",
     JSON.stringify(
       Array.from({ length: 24 }, (_, index) => ({
         id: `list-${index}`,
@@ -202,7 +202,7 @@ test("creation stays available without custom destinations and is unavailable at
 test("large destination choices are searchable without making short menus into editors", () => {
   assert.equal(findAction(source().actions(), "membership:add").searchable, false);
   values.set(
-    "harbor.customlists.v1.a",
+    "havoc.customlists.v1.a",
     JSON.stringify(
       Array.from({ length: 9 }, (_, index) => ({
         id: index === 0 ? "list-a" : `destination-${index}`,
@@ -214,9 +214,9 @@ test("large destination choices are searchable without making short menus into e
   const actions = source({ kind: "list", id: "list-a" }).actions();
   assert.equal(findAction(actions, "membership:add").searchable, true);
   assert.equal(findAction(actions, "membership:move"), undefined);
-  const lists = JSON.parse(values.get("harbor.customlists.v1.a")!);
+  const lists = JSON.parse(values.get("havoc.customlists.v1.a")!);
   lists.push({ id: "tenth", name: "Tenth", items: [] });
-  values.set("harbor.customlists.v1.a", JSON.stringify(lists));
+  values.set("havoc.customlists.v1.a", JSON.stringify(lists));
   assert.equal(
     findAction(source({ kind: "list", id: "list-a" }).actions(), "membership:add").searchable,
     true,
@@ -229,12 +229,12 @@ test("each membership changes independently and removal affects only the explici
   assert.equal(findAction(actions, "membership:move"), undefined);
   assert.equal(actions.at(-1).id, "membership:remove:collection:collection-a");
   await executeContextAction(selected, "membership:add:collection:collection-b");
-  assert.deepEqual(JSON.parse(values.get("harbor.collections.a")!)[0].items, [item]);
+  assert.deepEqual(JSON.parse(values.get("havoc.collections.a")!)[0].items, [item]);
   await executeContextAction(selected, "membership:add:collection:collection-a");
-  const after = JSON.parse(values.get("harbor.collections.a")!);
+  const after = JSON.parse(values.get("havoc.collections.a")!);
   assert.deepEqual(after[0].items, []);
   assert.deepEqual(after[1].items, [item]);
-  assert.deepEqual(JSON.parse(values.get("harbor.customlists.v1.a")!)[0].items, [item]);
+  assert.deepEqual(JSON.parse(values.get("havoc.customlists.v1.a")!)[0].items, [item]);
 });
 
 test("membership menu revalidates the destination and surfaces failed persistence", async () => {
@@ -244,9 +244,9 @@ test("membership menu revalidates the destination and surfaces failed persistenc
     executeContextAction(selected, "membership:add:list:list-b"),
     /save|storage/i,
   );
-  assert.deepEqual(JSON.parse(values.get("harbor.customlists.v1.a")!)[1].items, []);
+  assert.deepEqual(JSON.parse(values.get("havoc.customlists.v1.a")!)[1].items, []);
   failure = false;
-  values.set("harbor.customlists.v1.a", "[]");
+  values.set("havoc.customlists.v1.a", "[]");
   await assert.rejects(
     executeContextAction(selected, "membership:add:list:list-b"),
     /no longer available/i,
@@ -256,7 +256,7 @@ test("membership menu revalidates the destination and surfaces failed persistenc
 test("a profile switch invalidates an open membership menu", async () => {
   const selected = source({ kind: "list", id: "list-a" });
   values.set(
-    "harbor.profiles.v1",
+    "havoc.profiles.v1",
     JSON.stringify({ activeId: "b", profiles: [{ id: "b", settingsLinked: false }] }),
   );
   assert.equal(selected.isValid(), false);
@@ -268,7 +268,7 @@ test("a profile switch invalidates an open membership menu", async () => {
 
 test("a single existing membership remains removable without another destination", async () => {
   values.set(
-    "harbor.collections.a",
+    "havoc.collections.a",
     JSON.stringify([{ id: "collection-a", name: "Only", items: [item] }]),
   );
   const selected = source({ kind: "collection", id: "collection-a" });
@@ -277,14 +277,14 @@ test("a single existing membership remains removable without another destination
     false,
   );
   await executeContextAction(selected, "membership:add:collection:collection-a");
-  assert.deepEqual(JSON.parse(values.get("harbor.collections.a")!)[0].items, []);
+  assert.deepEqual(JSON.parse(values.get("havoc.collections.a")!)[0].items, []);
   assert.equal(selected.isValid(), true, "Removing source membership is not target invalidation");
 });
 
 test("explicit nonfilm membership controls retain the supported destination family", async () => {
   const manga = { id: "manga:fixture", type: "manga", name: "Fixture" };
   values.set(
-    "harbor.collections.a",
+    "havoc.collections.a",
     JSON.stringify([
       { id: "collection-a", name: "A", items: [manga] },
       { id: "collection-b", name: "B", items: [] },
@@ -309,16 +309,16 @@ test("explicit nonfilm membership controls retain the supported destination fami
     ["membership:add:collection:collection-a", "membership:add:collection:collection-b"],
   );
   await executeContextAction(selected, "membership:add:collection:collection-b");
-  assert.deepEqual(JSON.parse(values.get("harbor.collections.a")!)[1].items, [manga]);
+  assert.deepEqual(JSON.parse(values.get("havoc.collections.a")!)[1].items, [manga]);
 });
 
 test("simultaneous destination changes retain both writes, metadata and stable row order", async () => {
-  const collections = JSON.parse(values.get("harbor.collections.a")!);
+  const collections = JSON.parse(values.get("havoc.collections.a")!);
   collections[0].sourceHandle = "original-owner";
   collections[0].sourceId = "original-collection";
   collections[1].custom = { preserve: true };
   collections.push({ id: "collection-c", name: "C", items: [], custom: { other: true } });
-  values.set("harbor.collections.a", JSON.stringify(collections));
+  values.set("havoc.collections.a", JSON.stringify(collections));
   const selected = source();
   const order = findAction(selected.actions(), "membership:add").children.map(
     (action) => action.id,
@@ -327,7 +327,7 @@ test("simultaneous destination changes retain both writes, metadata and stable r
     executeContextAction(selected, "membership:add:collection:collection-b"),
     executeContextAction(selected, "membership:add:collection:collection-c"),
   ]);
-  const stored = JSON.parse(values.get("harbor.collections.a")!);
+  const stored = JSON.parse(values.get("havoc.collections.a")!);
   assert.deepEqual(
     stored.map((entry) => entry.items),
     [[item], [item], [item]],
@@ -351,7 +351,7 @@ test("rapid repeated input does not toggle an accepted membership back off", asy
   );
   await adding;
   assert.equal(findAction(selected.actions(), "membership:add:list:list-b").checked, true);
-  assert.equal(JSON.parse(values.get("harbor.customlists.v1.a")!)[1].items.length, 1);
+  assert.equal(JSON.parse(values.get("havoc.customlists.v1.a")!)[1].items.length, 1);
 });
 
 test("failed addition never removes another membership and an explicit removal is not rolled back", async () => {
@@ -362,7 +362,7 @@ test("failed addition never removes another membership and an explicit removal i
     /save|storage/i,
   );
   assert.deepEqual(
-    JSON.parse(values.get("harbor.collections.a")!).map((entry) => entry.items),
+    JSON.parse(values.get("havoc.collections.a")!).map((entry) => entry.items),
     [[item], []],
   );
   assert.equal(
@@ -377,14 +377,14 @@ test("failed addition never removes another membership and an explicit removal i
     /save|storage/i,
   );
   assert.deepEqual(
-    JSON.parse(values.get("harbor.collections.a")!).map((entry) => entry.items),
+    JSON.parse(values.get("havoc.collections.a")!).map((entry) => entry.items),
     [[], []],
   );
 });
 
 test("full destinations allow removal of an existing member while refusing new additions", async () => {
   values.set(
-    "harbor.collections.a",
+    "havoc.collections.a",
     JSON.stringify([
       {
         id: "collection-a",
@@ -408,12 +408,12 @@ test("full destinations allow removal of an existing member while refusing new a
     true,
   );
   await executeContextAction(selected, "membership:add:collection:collection-a");
-  assert.equal(JSON.parse(values.get("harbor.collections.a")!)[0].items.length, 99);
+  assert.equal(JSON.parse(values.get("havoc.collections.a")!)[0].items.length, 99);
 });
 
 test("unreadable membership data is unavailable, never presented as unchecked or an empty destination set", () => {
-  values.set("harbor.customlists.v1.a", "not-json");
-  values.set("harbor.localwatchlist.v1.a", "not-json");
+  values.set("havoc.customlists.v1.a", "not-json");
+  values.set("havoc.localwatchlist.v1.a", "not-json");
   const actions = source().actions();
   const defaultList = findAction(actions, "membership:add:default");
   assert.equal(defaultList.checked, undefined);
@@ -427,7 +427,7 @@ test("unreadable membership data is unavailable, never presented as unchecked or
 
 test("default My List membership supports immediate removal while preserving unrelated saved metadata", async () => {
   values.set(
-    "harbor.localwatchlist.v1.a",
+    "havoc.localwatchlist.v1.a",
     JSON.stringify([
       { ...item, custom: true },
       { id: "other", custom: { keep: true } },
@@ -436,7 +436,7 @@ test("default My List membership supports immediate removal while preserving unr
   const selected = source();
   assert.equal(findAction(selected.actions(), "membership:add:default").checked, true);
   await executeContextAction(selected, "membership:add:default");
-  assert.deepEqual(JSON.parse(values.get("harbor.localwatchlist.v1.a")!), [
+  assert.deepEqual(JSON.parse(values.get("havoc.localwatchlist.v1.a")!), [
     { id: "other", custom: { keep: true } },
   ]);
   await executeContextAction(selected, "membership:add:default");
@@ -460,11 +460,11 @@ test("a captured membership intent remains additive or subtractive after another
   const add = findAction(selected.actions(), "membership:add:collection:collection-b").run;
   await executeContextAction(source(), "membership:add:collection:collection-b");
   await add();
-  assert.deepEqual(JSON.parse(values.get("harbor.collections.a")!)[1].items, [item]);
+  assert.deepEqual(JSON.parse(values.get("havoc.collections.a")!)[1].items, [item]);
   const remove = findAction(selected.actions(), "membership:add:collection:collection-b").run;
   await executeContextAction(source(), "membership:add:collection:collection-b");
   await remove();
-  assert.deepEqual(JSON.parse(values.get("harbor.collections.a")!)[1].items, []);
+  assert.deepEqual(JSON.parse(values.get("havoc.collections.a")!)[1].items, []);
 });
 
 test("a read failure during an open chooser preserves row identities but clears unverified checks", () => {
@@ -472,7 +472,7 @@ test("a read failure during an open chooser preserves row identities but clears 
   const before = findAction(selected.actions(), "membership:add").children.map(
     (action) => action.id,
   );
-  values.set("harbor.collections.a", "not-json");
+  values.set("havoc.collections.a", "not-json");
   const actions = selected.actions();
   assert.deepEqual(
     findAction(actions, "membership:add").children.map((action) => action.id),
@@ -487,7 +487,7 @@ test("a read failure during an open chooser preserves row identities but clears 
 test("destination rows and checked states derive from one acknowledged storage snapshot", () => {
   let reads = 0;
   localStorage.getItem = (key: string) => {
-    if (key === "harbor.collections.a" && ++reads > 1)
+    if (key === "havoc.collections.a" && ++reads > 1)
       throw new DOMException("Unavailable", "SecurityError");
     return values.get(key) ?? null;
   };

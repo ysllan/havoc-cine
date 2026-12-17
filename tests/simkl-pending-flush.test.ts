@@ -43,7 +43,7 @@ let nextId = 1;
 // Node exposes a read-only `navigator` whose `onLine` is undefined, which the
 // replay treats as "not known to be offline" — exactly what these tests want.
 
-const PENDING_KEY = "harbor.simkl.pendingwatched.v1.default";
+const PENDING_KEY = "havoc.simkl.pendingwatched.v1.default";
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 const tickClock = () => {
   for (const fn of intervals.values()) fn();

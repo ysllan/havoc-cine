@@ -56,7 +56,7 @@ function fileName(value: string): string {
       .replace(/[<>:"/\\|?*\u0000-\u001f]/g, " ")
       .replace(/\s+/g, " ")
       .trim()
-      .slice(0, 120) || t("Harbor eBook")
+      .slice(0, 120) || t("Havoc Cine eBook")
   );
 }
 
@@ -199,7 +199,7 @@ async function makeEpub(
     "EPUB/package.opf": strToU8(`<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="book-id">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
-<dc:identifier id="book-id">urn:harbor:${xml(ebook.id)}</dc:identifier><dc:title>${xml(ebook.title)}</dc:title>
+<dc:identifier id="book-id">urn:havoc:${xml(ebook.id)}</dc:identifier><dc:title>${xml(ebook.title)}</dc:title>
 ${ebook.authors.map((author) => `<dc:creator>${xml(author)}</dc:creator>`).join("")}
 <dc:language>und</dc:language><dc:description>${xml(ebook.description)}</dc:description>
 ${ebook.year ? `<dc:date>${ebook.year}</dc:date>` : ""}
@@ -305,9 +305,9 @@ async function printPdf(
   documentRef.open();
   documentRef.write(`<!doctype html><html><head><meta charset="utf-8"><title>${xml(ebook.title)}</title>
 <style>*{box-sizing:border-box}html,body{margin:0;background:#fff;color:#171717}main{max-width:760px;margin:auto;font:17px/1.8 Georgia,"Noto Naskh Arabic","Segoe UI",serif}header{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;page-break-after:always}header img{max-width:280px;max-height:420px;object-fit:contain;margin-bottom:28px}header .summary{max-width:620px;font-size:14px;color:#444}h1{font-size:36px;margin:0 0 8px}h2{font-size:25px;margin:0 0 1.5em}p{margin:0 0 1em;text-align:start}section{page-break-before:always}@page{size:A4;margin:18mm}</style>
-</head><body><main dir="auto"><header>${cover ? `<img src="${cover.dataUrl}" alt="${xml(ebook.title)}"/>` : ""}<h1>${xml(ebook.title)}</h1><p>${xml(ebook.authors.join(", "))}${ebook.year ? ` · ${ebook.year}` : ""}</p>${ebook.description ? `<p class="summary">${xml(ebook.description)}</p>` : ""}</header><div id="harbor-pdf-content"></div></main></body></html>`);
+</head><body><main dir="auto"><header>${cover ? `<img src="${cover.dataUrl}" alt="${xml(ebook.title)}"/>` : ""}<h1>${xml(ebook.title)}</h1><p>${xml(ebook.authors.join(", "))}${ebook.year ? ` · ${ebook.year}` : ""}</p>${ebook.description ? `<p class="summary">${xml(ebook.description)}</p>` : ""}</header><div id="havoc-pdf-content"></div></main></body></html>`);
   documentRef.close();
-  const root = documentRef.getElementById("harbor-pdf-content");
+  const root = documentRef.getElementById("havoc-pdf-content");
   if (!root) {
     iframe.remove();
     throw new Error(t("The PDF print content could not be created."));
@@ -457,7 +457,7 @@ async function eBookExportPath(ebook: EBook, format: EBookExportFormat): Promise
     ebookDownloadCreateFolders?: boolean;
   } = {};
   try {
-    settings = JSON.parse(localStorage.getItem("harbor.settings") ?? "{}");
+    settings = JSON.parse(localStorage.getItem("havoc.settings") ?? "{}");
   } catch {}
   let directory =
     settings.ebookDownloadDir?.trim() ||

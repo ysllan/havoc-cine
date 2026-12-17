@@ -9,15 +9,15 @@ import { nextModernSort, type ModernSort, type ModernSortKey } from "./modern-ru
 import { AUDIO_CELL, FROM_CELL, ROW_GRID } from "./row-grid";
 import { useTitleBarHeight } from "./use-title-bar-height";
 
-export type ModernOrderName = "harbor" | "addon" | "together";
+export type ModernOrderName = "havoc" | "addon" | "together";
 
 type Translate = ReturnType<typeof useT>;
 
 function orderSentence(t: Translate, name: ModernOrderName, sort: ModernSort | null): string {
   if (!sort) {
     switch (name) {
-      case "harbor":
-        return t("In Harbor ranking order.");
+      case "havoc":
+        return t("In Havoc Cine ranking order.");
       case "addon":
         return t("In addon order.");
       case "together":
@@ -41,8 +41,8 @@ function orderSentence(t: Translate, name: ModernOrderName, sort: ModernSort | n
 
 function wayBack(t: Translate, name: ModernOrderName): string {
   switch (name) {
-    case "harbor":
-      return t("Back to Harbor ranking");
+    case "havoc":
+      return t("Back to Havoc Cine ranking");
     case "addon":
       return t("Back to addon order");
     case "together":

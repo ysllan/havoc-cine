@@ -3,7 +3,7 @@ import { usePosterChain } from "@/components/poster";
 import { useT } from "@/lib/i18n";
 import { useSettings } from "@/lib/settings";
 import type { Meta } from "@/lib/cinemeta";
-import type { TopTitle } from "@/lib/harbor-rank";
+import type { TopTitle } from "@/lib/havoc-rank";
 import type { KnownForEntry } from "@/lib/rankings";
 import { knownToMeta, titleToMeta } from "./people-utils";
 import { KnownTileHover, useHoverDwell } from "./person-known-hover";
@@ -110,7 +110,7 @@ export function PersonKnownStrip({
     : (known ?? []).slice(0, count).map(fromKnown);
   if (tiles.length === 0) return null;
   return (
-    <div className="harbor-scroll -mx-1.5 flex gap-2 overflow-x-auto overflow-y-hidden px-1.5 py-1.5">
+    <div className="havoc-scroll -mx-1.5 flex gap-2 overflow-x-auto overflow-y-hidden px-1.5 py-1.5">
       {tiles.map((tile) => (
         <KnownTile key={tile.key} tile={tile} size={size} onOpen={() => onOpenMeta(tile.meta)} />
       ))}

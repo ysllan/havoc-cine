@@ -2,7 +2,7 @@ package com.lagradost.cloudstream3.plugins
 
 import android.content.Context
 import com.lagradost.api.Log
-import harbor.compat.host.PlatformHost
+import havoc.compat.host.PlatformHost
 import java.io.File
 import java.lang.ref.WeakReference
 import java.util.concurrent.ConcurrentHashMap

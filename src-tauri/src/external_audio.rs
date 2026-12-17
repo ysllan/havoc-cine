@@ -31,7 +31,7 @@ const PROGRESS_EVENT: &str = "external-audio://progress";
 /// A streamed film contributes this many evenly spaced clips instead of being downloaded whole.
 const NETWORK_CLIPS: usize = 16;
 const NETWORK_CLIP_SEC: f64 = 30.0;
-const CACHE_DIR: &str = "harbor-synced-audio";
+const CACHE_DIR: &str = "havoc-synced-audio";
 const CACHE_KEEP: usize = 6;
 const CACHE_MAX_AGE: Duration = Duration::from_secs(14 * 24 * 60 * 60);
 /// Bumped whenever the analysis or the render changes, so an older synced track is redone.
@@ -1213,7 +1213,7 @@ fn read_window(ss: f64, t: f64) -> Vec<String> {
 }
 
 /// Renders the re-timed track with AC-3: hundreds of times faster than real time, decoded by every
-/// player and receiver Harbor supports, and transparent at these bit rates. Returns the seek points
+/// player and receiver Havoc Cine supports, and transparent at these bit rates. Returns the seek points
 /// it used, for a re-timed render of the same pieces to reuse.
 fn render(
     staged: &Path,
@@ -1356,7 +1356,7 @@ impl RenderJob<'_> {
 
 fn log_measured(label: &str, m: &Measured) {
     eprintln!(
-        "[harbor::external-audio] {label} envelope windows={} median={:.2}ms p95={:.2}ms; waveform windows={} median={:.3}ms p95={:.3}ms",
+        "[havoc::external-audio] {label} envelope windows={} median={:.2}ms p95={:.2}ms; waveform windows={} median={:.3}ms p95={:.3}ms",
         m.coarse.windows, m.coarse.median_ms, m.coarse.p95_ms, m.fine.windows, m.fine.median_ms, m.fine.p95_ms
     );
 }
@@ -1453,7 +1453,7 @@ fn sync_with_progress(
                 &mut |p| emit("analyze", 0.59 + p as f64 * 0.03),
             );
             eprintln!(
-                "[harbor::external-audio] {} stray matches widened: {before} segments -> {}",
+                "[havoc::external-audio] {} stray matches widened: {before} segments -> {}",
                 strays.len(),
                 alignment.segments.len()
             );
@@ -1486,7 +1486,7 @@ fn sync_with_progress(
                 &mut |p| emit("analyze", 0.66 + p as f64 * 0.02),
             );
             eprintln!(
-                "[harbor::external-audio] cuts between clips at [{before}] probed to [{}]{}",
+                "[havoc::external-audio] cuts between clips at [{before}] probed to [{}]{}",
                 cuts(&alignment.segments),
                 if cuts_unverified {
                     ", some unpinned"
@@ -1504,7 +1504,7 @@ fn sync_with_progress(
         if !strays.is_empty() {
             cuts_unverified = true;
             eprintln!(
-                "[harbor::external-audio] stray matches left without a segment at {:?}",
+                "[havoc::external-audio] stray matches left without a segment at {:?}",
                 strays
                     .iter()
                     .map(|t| format!("{t:.2}s"))
@@ -1544,7 +1544,7 @@ fn sync_with_progress(
         cuts_unverified,
     };
     eprintln!(
-        "[harbor::external-audio] verdict={} windows={} matched={} segments={} offset={:.3}s speed={:.6}",
+        "[havoc::external-audio] verdict={} windows={} matched={} segments={} offset={:.3}s speed={:.6}",
         result.verdict, result.windows, result.matched, result.segments, headline, speed
     );
     if alignment.verdict == Verdict::Mismatch {
@@ -2204,7 +2204,7 @@ mod tests {
 
     #[test]
     fn a_taken_name_gets_a_number() {
-        let dir = std::env::temp_dir().join(format!("harbor-export-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("havoc-export-test-{}", std::process::id()));
         let _ = std::fs::create_dir_all(&dir);
         let first = unique_destination(&dir, "Film - ara").unwrap();
         assert_eq!(first, dir.join("Film - ara.mka"));
@@ -2387,28 +2387,28 @@ mod tests {
         assert!(widened_spans(&wide, &[120.0, 300.0], 600.0).is_empty());
     }
 
-    /// Syncs a real dub to a real film. Run with `HARBOR_SYNC_REF=<film> HARBOR_SYNC_REF_TRACK=<n>
-    /// HARBOR_SYNC_EXT=<audio file> cargo test --lib live_sync -- --ignored --nocapture`, and
-    /// `HARBOR_SYNC_EXT_TRACK=<n>` for another audio stream of that file than its first.
-    /// `HARBOR_SYNC_EXPECT=mismatch` checks that a dub of another film is refused instead.
+    /// Syncs a real dub to a real film. Run with `HAVOC_SYNC_REF=<film> HAVOC_SYNC_REF_TRACK=<n>
+    /// HAVOC_SYNC_EXT=<audio file> cargo test --lib live_sync -- --ignored --nocapture`, and
+    /// `HAVOC_SYNC_EXT_TRACK=<n>` for another audio stream of that file than its first.
+    /// `HAVOC_SYNC_EXPECT=mismatch` checks that a dub of another film is refused instead.
     #[test]
     #[ignore]
     fn live_sync_of_a_real_dub() {
         let (Ok(film), Ok(external)) = (
-            std::env::var("HARBOR_SYNC_REF"),
-            std::env::var("HARBOR_SYNC_EXT"),
+            std::env::var("HAVOC_SYNC_REF"),
+            std::env::var("HAVOC_SYNC_EXT"),
         ) else {
             return;
         };
-        let ordinal = std::env::var("HARBOR_SYNC_REF_TRACK")
+        let ordinal = std::env::var("HAVOC_SYNC_REF_TRACK")
             .ok()
             .and_then(|v| v.parse().ok())
             .unwrap_or(0);
-        let ext_ordinal = std::env::var("HARBOR_SYNC_EXT_TRACK")
+        let ext_ordinal = std::env::var("HAVOC_SYNC_EXT_TRACK")
             .ok()
             .and_then(|v| v.parse().ok())
             .unwrap_or(0);
-        let expect = std::env::var("HARBOR_SYNC_EXPECT").unwrap_or_else(|_| "match".into());
+        let expect = std::env::var("HAVOC_SYNC_EXPECT").unwrap_or_else(|_| "match".into());
         let duration = probe_file(Path::new(&film))
             .expect("probe film")
             .duration_sec;

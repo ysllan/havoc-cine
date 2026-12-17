@@ -62,7 +62,7 @@ export function TogetherRejoinToast() {
   if (!rejoinOffer || hidden) return null;
   return (
     <div className="pointer-events-none fixed inset-x-0 top-6 z-[260] flex justify-center px-6">
-      <div className="harbor-together-pill pointer-events-auto relative flex items-center gap-3 overflow-hidden rounded-full border border-edge bg-surface/98 py-2 ps-5 pe-2 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.75)] animate-popover-in">
+      <div className="havoc-together-pill pointer-events-auto relative flex items-center gap-3 overflow-hidden rounded-full border border-edge bg-surface/98 py-2 ps-5 pe-2 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.75)] animate-popover-in">
         <div className="flex min-w-0 flex-col gap-0.5 pe-1">
           <span className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-accent">
             {t("Rejoin watch party")}

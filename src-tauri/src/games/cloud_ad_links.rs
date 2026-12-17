@@ -65,7 +65,7 @@ fn prepared(value: Value) -> Result<AdLink> {
     }
     let link = value["link"].as_str().filter(|v| !v.is_empty()).ok_or("cloud_metadata")?;
     // Official download servers may return HTTP. Keep their supplied transport;
-    // no credentials are appended and Harbor's transfer engine validates it again.
+    // no credentials are appended and Havoc Cine's transfer engine validates it again.
     let link = download_url(link)?;
     Ok(AdLink { name, expected_bytes, delayed_id: None, url: Some(link) })
 }

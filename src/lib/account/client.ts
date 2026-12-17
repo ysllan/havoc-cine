@@ -1,9 +1,9 @@
 import { authenticatedFetch } from "./authenticated-fetch";
 import { captureSessionScope } from "@/lib/theme-auth";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HAVOC_API_BASE } from "@/lib/config/endpoints";
 import { safeFetch } from "@/lib/safe-fetch";
 
-const API = `${HARBOR_API_BASE}/themes/api`;
+const API = `${HAVOC_API_BASE}/themes/api`;
 
 function url(path: string): string {
   return `${API}${path}`;

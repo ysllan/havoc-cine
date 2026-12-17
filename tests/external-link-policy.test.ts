@@ -2,20 +2,20 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { parseExternalLink } from "../src/lib/social/external-link-policy.ts";
 
-test("normalizes HTTP(S) destinations and limits Harbor to HTTPS", () => {
+test("normalizes HTTP(S) destinations and limits Havoc Cine to HTTPS", () => {
   assert.deepEqual(parseExternalLink("  https://Example.COM/path?q=1  "), {
     ok: true,
     link: {
       href: "https://example.com/path?q=1",
       hostname: "example.com",
       protocol: "https:",
-      canOpenInHarbor: true,
+      canOpenInHavocCine: true,
     },
   });
 
   const http = parseExternalLink("http://example.com/path");
   assert.equal(http.ok, true);
-  if (http.ok) assert.equal(http.link.canOpenInHarbor, false);
+  if (http.ok) assert.equal(http.link.canOpenInHavocCine, false);
 });
 
 test("rejects malformed, relative, privileged, and credential-bearing values", () => {

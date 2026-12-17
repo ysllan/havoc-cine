@@ -32,7 +32,7 @@ function emit(e: SyncEvent): void {
   for (const fn of listeners) fn(e);
 }
 
-const SENT_KEY_BASE = "harbor.mal.synced.v1";
+const SENT_KEY_BASE = "havoc.mal.synced.v1";
 function sentKey(): string {
   return `${SENT_KEY_BASE}.${activeProfileId()}`;
 }
@@ -76,7 +76,7 @@ function saveSent(map: SentMap): void {
 // episode, so it cannot tell a first watch from a rewatch — once a title is known
 // to be finished, the per-episode fast-path steps aside so a second pass over an
 // already-pinned episode is not skipped forever.
-const REWATCH_KEY_BASE = "harbor.mal.rewatch.v1";
+const REWATCH_KEY_BASE = "havoc.mal.rewatch.v1";
 function rewatchKey(): string {
   return `${REWATCH_KEY_BASE}.${activeProfileId()}`;
 }
@@ -102,7 +102,7 @@ function saveRewatch(map: RewatchMap): void {
 // replaying the finale cannot flip a completed entry into a phantom rewatch.
 // Only multi-episode titles persist: for a movie, replaying its single episode
 // is indistinguishable from the trailing ticks of the pass that just ended.
-const REWATCH_DONE_KEY_BASE = "harbor.mal.rewatch-done.v1";
+const REWATCH_DONE_KEY_BASE = "havoc.mal.rewatch-done.v1";
 function rewatchDoneKey(): string {
   return `${REWATCH_DONE_KEY_BASE}.${activeProfileId()}`;
 }
@@ -150,27 +150,27 @@ export function resetForProfile(): void {
   rewatchCompleted.clear();
 }
 
-export function markMalWatching(harborId: string, title: string): Promise<void> {
+export function markMalWatching(havocId: string, title: string): Promise<void> {
   const profile = activeProfileId();
   const session = getSession();
   if (!session || !isAuthenticated()) return Promise.resolve();
-  return queueWrite(malSessionOwner(session), `${profile}|watching|${harborId}`, async () => {
+  return queueWrite(malSessionOwner(session), `${profile}|watching|${havocId}`, async () => {
     if (activeProfileId() === profile && sameMalSession(session, getSession()))
-      await markMalWatchingNow(harborId, title);
+      await markMalWatchingNow(havocId, title);
   });
 }
 
-async function markMalWatchingNow(harborId: string, title: string): Promise<void> {
+async function markMalWatchingNow(havocId: string, title: string): Promise<void> {
   if (!isAuthenticated()) return;
   const profile = activeProfileId();
   const session = getSession();
   const owned = () => activeProfileId() === profile && sameMalSession(session, getSession());
-  if (watchingMarked.has(harborId)) return;
-  watchingMarked.add(harborId);
+  if (watchingMarked.has(havocId)) return;
+  watchingMarked.add(havocId);
   try {
-    const malId = await resolveMalMediaId(harborId);
+    const malId = await resolveMalMediaId(havocId);
     if (!owned() || malId == null) {
-      watchingMarked.delete(harborId);
+      watchingMarked.delete(havocId);
       return;
     }
     const cur = await malRequest<EntryResponse>(
@@ -187,29 +187,29 @@ async function markMalWatchingNow(harborId: string, title: string): Promise<void
     });
     if (owned()) emit({ kind: "watching", title });
   } catch (e) {
-    watchingMarked.delete(harborId);
+    watchingMarked.delete(havocId);
     if (e instanceof MalApiError && e.status === 401) return;
   }
 }
 
 /** Lowers progress to `target` after an unmark; completed and re-watching entries stay as the user set them. */
-export function rewindMalProgress(harborId: string, target: number): Promise<void> {
+export function rewindMalProgress(havocId: string, target: number): Promise<void> {
   const profile = activeProfileId();
   const session = getSession();
   if (!session || !isAuthenticated()) return Promise.resolve();
   return queueWrite(malSessionOwner(session), null, async () => {
     if (activeProfileId() === profile && sameMalSession(session, getSession()))
-      await rewindMalProgressNow(harborId, target);
+      await rewindMalProgressNow(havocId, target);
   });
 }
 
-async function rewindMalProgressNow(harborId: string, target: number): Promise<void> {
+async function rewindMalProgressNow(havocId: string, target: number): Promise<void> {
   if (!isAuthenticated() || !Number.isInteger(target) || target < 0) return;
   const profile = activeProfileId();
   const session = getSession();
   const owned = () => activeProfileId() === profile && sameMalSession(session, getSession());
   try {
-    const malId = await resolveMalMediaId(harborId);
+    const malId = await resolveMalMediaId(havocId);
     if (!owned() || malId == null) return;
     const cur = await malRequest<EntryResponse>(
       `/anime/${malId}?fields=num_episodes,my_list_status`,
@@ -226,7 +226,7 @@ async function rewindMalProgressNow(harborId: string, target: number): Promise<v
     // Sent ticks above the new count would otherwise skip re-watching those episodes.
     const sent = loadSent();
     for (const key of Object.keys(sent)) {
-      if (key.startsWith(`${harborId}|`) && (sentProgress(sent, key)?.p ?? 0) > target)
+      if (key.startsWith(`${havocId}|`) && (sentProgress(sent, key)?.p ?? 0) > target)
         delete sent[key];
     }
     saveSent(sent);
@@ -236,7 +236,7 @@ async function rewindMalProgressNow(harborId: string, target: number): Promise<v
 }
 
 export function syncMalProgress(
-  harborId: string,
+  havocId: string,
   episode: number | undefined,
   title: string,
   season?: number,
@@ -247,16 +247,16 @@ export function syncMalProgress(
   if (!session || !isAuthenticated()) return Promise.resolve();
   return queueWrite(
     malSessionOwner(session),
-    `${profile}|progress|${harborId}|${season ?? ""}|${episode ?? 1}|${countRewatches}`,
+    `${profile}|progress|${havocId}|${season ?? ""}|${episode ?? 1}|${countRewatches}`,
     async () => {
       if (activeProfileId() === profile && sameMalSession(session, getSession()))
-        await syncMalProgressNow(harborId, episode, title, season, countRewatches);
+        await syncMalProgressNow(havocId, episode, title, season, countRewatches);
     },
   );
 }
 
 async function syncMalProgressNow(
-  harborId: string,
+  havocId: string,
   episode: number | undefined,
   title: string,
   season: number | undefined,
@@ -270,27 +270,27 @@ async function syncMalProgressNow(
   if (!Number.isInteger(ep) || ep < 1) return;
 
   const sent = loadSent();
-  const sentKey = `${harborId}|${season ?? ""}|${ep}`;
+  const sentKey = `${havocId}|${season ?? ""}|${ep}`;
   const rewatch = loadRewatch();
   const rewatchDone = loadRewatchDone();
   const rememberRewatchDone = (episode: number) => {
-    rewatchCompleted.set(harborId, episode);
+    rewatchCompleted.set(havocId, episode);
     if (episode > 1) {
-      rewatchDone[harborId] = episode;
+      rewatchDone[havocId] = episode;
       saveRewatchDone(rewatchDone);
     }
   };
   const forgetRewatchDone = () => {
-    rewatchCompleted.delete(harborId);
-    if (rewatchDone[harborId] != null) {
-      delete rewatchDone[harborId];
+    rewatchCompleted.delete(havocId);
+    if (rewatchDone[havocId] != null) {
+      delete rewatchDone[havocId];
       saveRewatchDone(rewatchDone);
     }
   };
   const prevSent = sentProgress(sent, sentKey);
   // Finished/rewatching titles skip the per-episode fast-path (see RewatchMap).
   if (
-    rewatch[harborId] !== true &&
+    rewatch[havocId] !== true &&
     prevSent &&
     Date.now() - prevSent.t < SENT_TTL_MS &&
     prevSent.p >= ep
@@ -299,7 +299,7 @@ async function syncMalProgressNow(
   }
 
   try {
-    const malId = await resolveMalMediaId(harborId);
+    const malId = await resolveMalMediaId(havocId);
     if (!owned() || malId == null) return;
 
     const cur = await malRequest<EntryResponse>(
@@ -320,8 +320,8 @@ async function syncMalProgressNow(
       if (!countRewatches) return;
       // Remember the title as finished: the sent fast-path above is keyed by
       // episode and cannot tell a first watch from a rewatch, so it steps aside.
-      if (rewatch[harborId] !== true) {
-        rewatch[harborId] = true;
+      if (rewatch[havocId] !== true) {
+        rewatch[havocId] = true;
         saveRewatch(rewatch);
       }
       // The caller resolves entry-relative numbering before reaching this layer.
@@ -329,7 +329,7 @@ async function syncMalProgressNow(
       if (total > 0 && target > total) return;
       // The finale of a rewatch we just finished keeps emitting progress; without
       // this the next tick would read completed and start the rewatch over.
-      const completedEp = rewatchCompleted.get(harborId) ?? rewatchDone[harborId];
+      const completedEp = rewatchCompleted.get(havocId) ?? rewatchDone[havocId];
       if (completedEp != null && listStatus.status === "completed" && ep >= completedEp) return;
 
       // Watching the finale while rewatching finishes the pass. MAL counts a
@@ -392,7 +392,7 @@ async function syncMalProgressNow(
     // Mark the title finished so a later rewatch is not swallowed by this
     // episode's first-watch entry in the fast-path above.
     if (status === "completed") {
-      rewatch[harborId] = true;
+      rewatch[havocId] = true;
       saveRewatch(rewatch);
     }
     emit({ kind: "syncing", title, episode: target });

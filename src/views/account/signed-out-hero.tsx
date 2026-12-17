@@ -1,4 +1,4 @@
-import harborScreenshot from "@/assets/settings-preview/harbor-profile.png";
+import havocScreenshot from "@/assets/settings-preview/havoc-profile.png";
 import stremioLogo from "@/assets/stremio.png";
 import nuvioLogo from "@/assets/nuvio.png";
 import { useT } from "@/lib/i18n";
@@ -13,7 +13,7 @@ export function SignedOutHero({ onSignIn }: { onSignIn: (mode: "register" | "sig
   const { settings } = useSettings();
   const isNuvio = settings.accountProvider === "nuvio" || isNuvioProviderActive();
   return (
-    <Section title={t("Harbor account")}>
+    <Section title={t("Havoc Cine account")}>
       <div className="hset-account-welcome">
         <div className="flex min-w-0 flex-col items-start gap-6">
           <div className="flex flex-col gap-3">
@@ -40,8 +40,8 @@ export function SignedOutHero({ onSignIn }: { onSignIn: (mode: "register" | "sig
         <figure className="m-0 min-w-0">
           <div className="relative aspect-[1005/405] overflow-hidden rounded-[12px] bg-canvas">
             <img
-              src={harborScreenshot}
-              alt={t("Harbor profile showing watch statistics")}
+              src={havocScreenshot}
+              alt={t("Havoc Cine profile showing watch statistics")}
               width={1221}
               height={849}
               draggable={false}

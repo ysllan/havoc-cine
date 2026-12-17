@@ -1,11 +1,11 @@
 import { useContextMenu } from "@/lib/context-menu";
 import { ChevronDown, ChevronUp, Lock } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { HarborMark, HavocWordmark } from "@/components/icons/harbor-mark";
+import { HavocMark, HavocWordmark } from "@/components/icons/havoc-mark";
 import { ProfileChip } from "@/chrome/sidebar/profile-chip";
 import { useT } from "@/lib/i18n";
 import { useSettings } from "@/lib/settings";
-import { useHarborLogo } from "@/lib/harbor-logo";
+import { useHavocLogo } from "@/lib/havoc-logo";
 import { ParentalPinModal } from "@/components/parental-pin-modal";
 import { useParental } from "@/lib/parental";
 import { useActiveKid } from "@/lib/profiles";
@@ -27,7 +27,7 @@ export function Sidebar() {
   const t = useT();
   const [pendingPinView, setPendingPinView] = useState<View | null>(null);
 
-  const { mark: customMark, wordmark: customWordmark } = useHarborLogo();
+  const { mark: customMark, wordmark: customWordmark } = useHavocLogo();
   const collapsed = settings.sidebarCollapsed;
   const retainLabels = (settings.theme.preset as string) === "elegantfin" && !kid;
   const hybridBar =
@@ -41,7 +41,7 @@ export function Sidebar() {
       <aside
         data-tv-focus-scope={editing || undefined}
         aria-hidden={chromeHidden}
-        data-harbor-sidebar
+        data-havoc-sidebar
         data-collapsed={collapsed ? "true" : "false"}
         className={`relative z-[60] flex w-[72px] shrink-0 flex-col border-e border-edge-soft bg-canvas transition-[opacity,transform,width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           collapsed ? "" : "lg:w-60"
@@ -54,13 +54,13 @@ export function Sidebar() {
         {kid && <KidsSidebarDoodles />}
         <div
           data-tauri-drag-region
-          data-harbor-sidebar-brand
+          data-havoc-sidebar-brand
           className={`flex shrink-0 items-center justify-center gap-2.5 px-3 text-ink ${
             collapsed ? "" : "lg:justify-start lg:px-6"
           } ${hybridBar ? "h-12" : "h-20"}`}
         >
           {!hybridBar && (
-            <span data-harbor-sidebar-mark className="inline-flex shrink-0">
+            <span data-havoc-sidebar-mark className="inline-flex shrink-0">
               {customMark ? (
                 <img
                   src={customMark}
@@ -69,8 +69,8 @@ export function Sidebar() {
                   className={`h-8 w-8 shrink-0 object-contain ${collapsed ? "" : "lg:h-9 lg:w-9"}`}
                 />
               ) : (
-                <HarborMark
-                  className={`h-8 w-8 shrink-0 drop-shadow-[0_0_14px_rgba(225,29,46,0.22)] ${collapsed ? "" : "lg:h-9 lg:w-9"}`}
+                <HavocMark
+                  className={`h-8 w-8 shrink-0 drop-shadow-[0_0_14px_rgba(0,255,135,0.22)] ${collapsed ? "" : "lg:h-9 lg:w-9"}`}
                 />
               )}
             </span>
@@ -82,13 +82,13 @@ export function Sidebar() {
                 src={customWordmark}
                 alt=""
                 draggable={false}
-                data-harbor-sidebar-label
+                data-havoc-sidebar-label
                 aria-hidden={collapsed || undefined}
                 className="hidden h-8 w-auto object-contain lg:inline-block"
               />
             ) : kid ? (
               <span
-                data-harbor-sidebar-label
+                data-havoc-sidebar-label
                 aria-hidden={collapsed || undefined}
                 className="hidden whitespace-nowrap text-[24px] font-bold leading-none tracking-tight lg:inline-flex lg:items-center lg:gap-1.5"
                 style={{
@@ -100,7 +100,7 @@ export function Sidebar() {
               </span>
             ) : (
               <HavocWordmark
-                data-harbor-sidebar-label
+                data-havoc-sidebar-label
                 aria-hidden={collapsed || undefined}
                 className="hidden lg:inline-flex"
               />
@@ -113,7 +113,7 @@ export function Sidebar() {
           retainLabels={retainLabels}
           onPinNav={(v) => setPendingPinView(v)}
         />
-        <div data-harbor-sidebar-footer className={`relative p-2 ${collapsed ? "" : "lg:p-4"}`}>
+        <div data-havoc-sidebar-footer className={`relative p-2 ${collapsed ? "" : "lg:p-4"}`}>
           <div className="mb-1 px-1">
             <NavHiddenTray orientation="vertical" compact={collapsed} />
           </div>
@@ -132,7 +132,7 @@ export function Sidebar() {
               </div>
               {(!collapsed || retainLabels) && (
                 <div
-                  data-harbor-sidebar-label
+                  data-havoc-sidebar-label
                   aria-hidden={collapsed || undefined}
                   className="hidden min-w-0 flex-1 lg:block"
                 >
@@ -258,7 +258,7 @@ function ScrollableNav({
               active={false}
               onClick={() => {
                 setView("kids");
-                window.dispatchEvent(new CustomEvent("harbor:kids-play"));
+                window.dispatchEvent(new CustomEvent("havoc:kids-play"));
               }}
             />
           )}
@@ -379,7 +379,7 @@ function NavItem({
           if (!id) return;
           openContextMenu(e, { kind: "nav", itemId: id, view, label: text, onOpen: onClick });
         }}
-        data-harbor-nav={view}
+        data-havoc-nav={view}
         data-active={active ? "" : undefined}
         aria-current={active ? "page" : undefined}
         data-tauri-drag-region={editing ? "false" : undefined}
@@ -398,12 +398,12 @@ function NavItem({
               ? "bg-accent/12 text-accent ring-1 ring-accent/35"
               : "text-ink-muted hover:bg-elevated/60 hover:text-ink"
             : active
-              ? "bg-elevated text-ink ring-1 ring-accent/35 shadow-[inset_3px_0_0_var(--color-accent),0_6px_18px_-10px_rgba(225,29,46,0.35)]"
+              ? "bg-elevated text-ink ring-1 ring-accent/35 shadow-[inset_3px_0_0_var(--color-accent),0_6px_18px_-10px_rgba(0,255,135,0.35)]"
               : "text-ink-muted hover:bg-elevated/55 hover:text-ink"
         }`}
       >
         <span
-          data-harbor-sidebar-icon
+          data-havoc-sidebar-icon
           className={`relative ${big ? "scale-110" : ""} ${gated ? "opacity-70" : ""}`}
         >
           {render(Boolean(active || hovered), hovered)}
@@ -415,7 +415,7 @@ function NavItem({
         </span>
         {(!collapsed || retainLabels) && (
           <span
-            data-harbor-sidebar-label
+            data-havoc-sidebar-label
             aria-hidden={collapsed || undefined}
             className="hidden lg:inline"
           >

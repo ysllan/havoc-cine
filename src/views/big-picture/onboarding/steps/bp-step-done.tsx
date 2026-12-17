@@ -30,11 +30,11 @@ export function BpStepDone() {
         : t("Not signed in to Stremio. Your library stays local."),
     },
     {
-      key: "harbor",
-      on: facts.harborName !== null,
-      text: facts.harborName
-        ? t("Harbor account linked as {name}", { name: facts.harborName })
-        : t("No Harbor account yet"),
+      key: "havoc",
+      on: facts.havocName !== null,
+      text: facts.havocName
+        ? t("Havoc Cine account linked as {name}", { name: facts.havocName })
+        : t("No Havoc Cine account yet"),
     },
     {
       key: "subs",

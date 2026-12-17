@@ -1,7 +1,7 @@
 import { AutoplayTrailerQuality } from "../autoplay-trailer-quality";
 import { SliderRow } from "../theme-panel/display-section";
 import { useEffect, useRef, useState } from "react";
-import harborStyleImg from "@/assets/onboarding/harborstyle.webp";
+import havocStyleImg from "@/assets/onboarding/havocstyle.webp";
 import traditionalStyleImg from "@/assets/onboarding/traditional.webp";
 import simklLogo from "@/assets/simkl.png";
 import traktLogo from "@/assets/trakt.svg";
@@ -45,7 +45,7 @@ export function HomeTab() {
             icon={<LayoutTemplate size={18} strokeWidth={2} />}
             label={t("Featured source")}
             desc={t(
-              "What fills the hero. Trending is a fresh top list from Harbor, refreshed through the day. Classic uses your own Home rows.",
+              "What fills the hero. Trending is a fresh top list from Havoc Cine, refreshed through the day. Classic uses your own Home rows.",
             )}
           >
             <Segmented
@@ -260,15 +260,15 @@ export function HomeTab() {
         <SettingGroup label={t("Continue Watching sources")}>
           <p className={`${ROW_DESC} -mt-1 mb-1`}>
             {t(
-              "Choose which services feed your Continue Watching row. Turn on as many as you like and Harbor merges them, keeping the most recent progress for each title. What you watch is still scrobbled to every connected service regardless of what you pick here.",
+              "Choose which services feed your Continue Watching row. Turn on as many as you like and Havoc Cine merges them, keeping the most recent progress for each title. What you watch is still scrobbled to every connected service regardless of what you pick here.",
             )}
           </p>
           <ToggleRow
-            label={isNuvio ? t("Nuvio library") : t("Harbor library")}
+            label={isNuvio ? t("Nuvio library") : t("Havoc Cine library")}
             sub={
               isNuvio
                 ? t("Your own Nuvio account progress. The primary source for almost everyone.")
-                : t("Your own Harbor account progress. The primary source for almost everyone.")
+                : t("Your own Havoc Cine account progress. The primary source for almost everyone.")
             }
             value={settings.cwSources.library}
             onChange={(v) => update({ cwSources: { ...settings.cwSources, library: v } })}
@@ -387,7 +387,7 @@ export function HomeTab() {
       <Section
         title={t("Continue Watching screenshots")}
         subtitle={t(
-          "When you back out of a title, Harbor saves a frame so the Continue Watching card looks like the spot you left. Tune how long they stick around, or wipe them all.",
+          "When you back out of a title, Havoc Cine saves a frame so the Continue Watching card looks like the spot you left. Tune how long they stick around, or wipe them all.",
         )}
       >
         <CwSnapshotShowcase />
@@ -462,18 +462,18 @@ function HomeModePicker({
   value,
   onChange,
 }: {
-  value: "harbor" | "classic";
-  onChange: (v: "harbor" | "classic") => void;
+  value: "havoc" | "classic";
+  onChange: (v: "havoc" | "classic") => void;
 }) {
   const t = useT();
-  const options: Array<{ id: "harbor" | "classic"; label: string; sub: string; img: string }> = [
+  const options: Array<{ id: "havoc" | "classic"; label: string; sub: string; img: string }> = [
     {
-      id: "harbor",
-      label: t("Harbor curated"),
+      id: "havoc",
+      label: t("Havoc Cine curated"),
       sub: t(
         "Hero carousel, Top 10, Trending, In Theaters, per-service rails. Addon catalogs append underneath, deduped.",
       ),
-      img: harborStyleImg,
+      img: havocStyleImg,
     },
     {
       id: "classic",

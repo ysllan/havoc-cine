@@ -23,7 +23,7 @@ export function noteRenderedPageWidth(width: number) {
 }
 
 // Sources that do not send CORS only need to fail once; every later page from
-// the same origin goes straight to the Harbor fetch.
+// the same origin goes straight to the Havoc Cine fetch.
 const corsBlocked = new Set<string>();
 const blobReads = new Map<string, Promise<Blob | null>>();
 // Keep the last few original pages so the high-quality pass does not download
@@ -109,11 +109,11 @@ export async function readBlob(
         // Only bypass the browser after the alternate transport proves usable.
         // A transient HTTP failure or two failed transports must be retryable.
         if (corsFailed) corsBlocked.add(origin);
-        if (dev) console.info("[manga-upscale] pixels via Harbor fetch");
+        if (dev) console.info("[manga-upscale] pixels via Havoc Cine fetch");
         return blob;
       }
     } catch (error) {
-      if (dev) console.warn("[manga-upscale] Harbor fetch failed", error);
+      if (dev) console.warn("[manga-upscale] Havoc Cine fetch failed", error);
     } finally {
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     }

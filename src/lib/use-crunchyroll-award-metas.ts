@@ -10,7 +10,7 @@ import {
 import type { Meta } from "@/lib/cinemeta";
 import { jikanSearchByTitle, stripFranchiseSuffix } from "@/lib/providers/jikan";
 
-const CACHE_KEY = "harbor.anime_awards.metas.v6";
+const CACHE_KEY = "havoc.anime_awards.metas.v6";
 
 // The crawl is a safety net for award data that outgrows the bundled id map, not
 // a resolver. It costs one jikan queue slot per entry at a 400ms floor, so it

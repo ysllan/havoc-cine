@@ -19,7 +19,7 @@ import {
 import { ActionIndicator, type ActionIndicatorState } from "@/components/player/action-indicator";
 import { SpeedIndicator, type SpeedIndicatorState } from "@/components/player/speed-indicator";
 import type { PlayerSnapshot } from "@/lib/player/bridge";
-import type { ParentalCategory } from "@/lib/providers/harbor-imdb";
+import type { ParentalCategory } from "@/lib/providers/havoc-imdb";
 import {
   ContentAdvisoryToast,
   type ContentAdvisoryPosition,

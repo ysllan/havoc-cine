@@ -115,7 +115,7 @@ export async function probeModify(): Promise<ModifyProbe | null> {
   }
 }
 
-/** Opens the staged copy of Harbor Setup; the app closes first with the same flush an update
+/** Opens the staged copy of Havoc Cine Setup; the app closes first with the same flush an update
  * uses, so nothing is lost while the installer works. */
 export function openModify(path?: string): Promise<void> {
   return invoke<void>("modify_open", { path: path ?? null });

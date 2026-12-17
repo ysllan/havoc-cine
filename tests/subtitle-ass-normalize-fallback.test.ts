@@ -68,10 +68,10 @@ test("normalization reads the file mpv is playing, not the provider URL", () => 
       kind: "subtitle",
       selected: true,
       external: true,
-      externalFilename: "C:/Users/me/AppData/Local/Temp/harbor-subs/prepared/1/subtitle.ass",
+      externalFilename: "C:/Users/me/AppData/Local/Temp/havoc-subs/prepared/1/subtitle.ass",
       url: "https://provider.test/subtitle.ass",
     }),
-    "C:/Users/me/AppData/Local/Temp/harbor-subs/prepared/1/subtitle.ass",
+    "C:/Users/me/AppData/Local/Temp/havoc-subs/prepared/1/subtitle.ass",
   );
   assert.equal(
     assNormalizeSource({

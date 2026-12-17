@@ -44,16 +44,16 @@ test("Security tab locks are supported and persisted for Nuvio profiles with spo
   // SportsIcon is wired in TabIcon
   assert.match(editorView, /case "sports":\s*return <SportsIcon/);
   // EditorView saves locked tabs for Nuvio slots
-  assert.match(editorView, /harbor\.nuvio\.locked-tabs\./);
-  // profiles.tsx nuvioProfileToHarborProfile loads lockedTabs
+  assert.match(editorView, /havoc\.nuvio\.locked-tabs\./);
+  // profiles.tsx nuvioProfileToHavocProfile loads lockedTabs
   assert.match(
     profilesModule,
-    /localStorage\.getItem\(`harbor\.nuvio\.locked-tabs\.\$\{p\.profile_index\}`\)/,
+    /localStorage\.getItem\(`havoc\.nuvio\.locked-tabs\.\$\{p\.profile_index\}`\)/,
   );
   // updateProfile in profiles.tsx persists lockedTabs for Nuvio profiles
   assert.match(
     profilesModule,
-    /localStorage\.setItem\(\s*`harbor\.nuvio\.locked-tabs\.\$\{slot\}`/,
+    /localStorage\.setItem\(\s*`havoc\.nuvio\.locked-tabs\.\$\{slot\}`/,
   );
 });
 

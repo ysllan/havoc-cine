@@ -86,7 +86,7 @@ test("Expanding Cards reflows the row and preserves card overlays", () => {
     "utf8",
   );
 
-  assert.match(rowSource, /harbor-expanding-row flex flex-nowrap/);
+  assert.match(rowSource, /havoc-expanding-row flex flex-nowrap/);
   assert.match(
     rowSource,
     /flexBasis: `\$\{expansion\.expandedWidth \?\? expansion\.baseWidth\}px`/,

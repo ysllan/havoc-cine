@@ -1,7 +1,7 @@
 import { buildAffinity } from "./affinity";
 import { freshAffinity, type DiscoverStore, type EventKind, type ProfileSnapshot } from "./types";
 
-const KEY = "harbor.discover.v1";
+const KEY = "havoc.discover.v1";
 const MAX_EVENTS = 500;
 const PERSIST_DEBOUNCE_MS = 5000;
 const DUP_WINDOW_MS = 90_000;

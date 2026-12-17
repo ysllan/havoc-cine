@@ -61,7 +61,7 @@ function StatsSkeleton() {
   return (
     <div className="grid grid-cols-3 gap-2" aria-busy>
       {[0, 1, 2].map((i) => (
-        <div key={i} className="harbor-skel h-[54px] rounded-md bg-elevated" />
+        <div key={i} className="havoc-skel h-[54px] rounded-md bg-elevated" />
       ))}
     </div>
   );
@@ -111,7 +111,7 @@ function Identity({
             {name}
           </span>
         ) : (
-          <span className="harbor-skel mt-1.5 block h-5 w-32 max-w-full rounded-[8px] bg-elevated" />
+          <span className="havoc-skel mt-1.5 block h-5 w-32 max-w-full rounded-[8px] bg-elevated" />
         )}
         {sub && <span className="mt-0.5 block truncate text-[12.5px] text-ink-subtle">{sub}</span>}
       </span>

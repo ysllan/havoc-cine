@@ -7,7 +7,7 @@ use std::{collections::BTreeMap, ffi::CString, fs, ptr};
 struct Root(PathBuf);
 impl Root {
     fn new() -> Self {
-        let root = std::env::var_os("HARBOR_GAME_TEST_ROOT")
+        let root = std::env::var_os("HAVOC_GAME_TEST_ROOT")
             .map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir)
             .join(format!("hydra-review-{}", uuid::Uuid::new_v4()));
@@ -220,7 +220,7 @@ fn active_worker_is_killed_on_cancel_and_deadline() {
 #[test]
 #[ignore = "requires independently generated ClassicLevel2 fixture manifest"]
 fn classic_level_databases_and_corruption_are_checked_through_production_worker() {
-    let manifest = std::env::var("HARBOR_HYDRA_FIXTURES").expect("fixture manifest");
+    let manifest = std::env::var("HAVOC_HYDRA_FIXTURES").expect("fixture manifest");
     let value: serde_json::Value = serde_json::from_slice(&fs::read(manifest).unwrap()).unwrap();
     let root = Root::new();
     for item in value["outputs"].as_array().unwrap() {

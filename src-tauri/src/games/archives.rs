@@ -836,7 +836,7 @@ pub(super) fn extraction_destination(
 
 pub(super) fn planned_destination(parent: &str, name: &str) -> Result<PathBuf> {
     let clean = relative(name, false).map_err(|_| "archive_destination")?;
-    if clean.contains('/') || clean.starts_with(".harbor-") {
+    if clean.contains('/') || clean.starts_with(".havoc-") {
         return Err("archive_destination");
     }
     let parent = plain_dir(Path::new(parent))?;
@@ -859,7 +859,7 @@ pub(super) fn extract_reserved(
 ) -> Result<ArchiveReceipt> {
     let prepared = prepared(&profile, &token)?;
     let clean = relative(&name, false).map_err(|_| "archive_destination")?;
-    if clean.contains('/') || clean.starts_with(".harbor-") {
+    if clean.contains('/') || clean.starts_with(".havoc-") {
         return Err("archive_destination");
     }
     let parent = plain_dir(Path::new(&parent))?;
@@ -901,7 +901,7 @@ pub(super) fn extract_reserved(
         &work,
         password,
     )?;
-    let stage = parent.join(format!(".harbor-extract-{}", uuid::Uuid::new_v4()));
+    let stage = parent.join(format!(".havoc-extract-{}", uuid::Uuid::new_v4()));
     // Record ownership before creating any partial files; restart recovery keeps this path.
     boundary(ExtractionBoundary::Staging(&stage))?;
     fs::create_dir(&stage).map_err(|_| "archive_write")?;
@@ -1047,7 +1047,7 @@ pub(super) fn extract_reserved(
         if stage.parent() == Some(parent.as_path())
             && stage
                 .file_name()
-                .is_some_and(|name| name.to_string_lossy().starts_with(".harbor-extract-"))
+                .is_some_and(|name| name.to_string_lossy().starts_with(".havoc-extract-"))
             && plain_dir(&stage).ok().as_ref() == Some(&stage)
         {
             let _ = fs::remove_dir_all(&stage);

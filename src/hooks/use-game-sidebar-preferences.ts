@@ -6,7 +6,7 @@ import {
   type SidebarPreferences,
 } from "@/lib/games/sidebar-preferences";
 
-const CHANGED = "harbor:game-sidebar-changed";
+const CHANGED = "havoc:game-sidebar-changed";
 export function useGameSidebarPreferences(profile: string) {
   const store = useMemo(() => {
     const key = sidebarPreferenceKey(profile);

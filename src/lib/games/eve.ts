@@ -23,7 +23,7 @@ type RawSnapshot = {
   etag?: string;
 };
 const base = "https://esi.evetech.net",
-  identity = "HarborEveCompanion/1.0 (+https://harborcommunity.site)";
+  identity = "HavocEveCompanion/1.0 (+https://harborcommunity.site)";
 let cooldown = 0;
 const snapshots = new Map<string, RawSnapshot>();
 function cacheUntil(response: Response, now: number, fallback: number) {

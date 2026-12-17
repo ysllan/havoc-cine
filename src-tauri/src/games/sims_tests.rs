@@ -3,14 +3,14 @@ use std::io::{Cursor, Write};
 struct Fixture(PathBuf);
 impl Fixture {
     fn new() -> Self {
-        let parent = std::env::var_os("HARBOR_SIMS_PROOF_ROOT")
+        let parent = std::env::var_os("HAVOC_SIMS_PROOF_ROOT")
             .map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir);
         fs::create_dir_all(&parent).unwrap();
         let root = parent
             .canonicalize()
             .unwrap()
-            .join(format!("harbor-sims-proof-{}", uuid::Uuid::new_v4()));
+            .join(format!("havoc-sims-proof-{}", uuid::Uuid::new_v4()));
         fs::create_dir(&root).unwrap();
         for name in ["Mods", "saves"] {
             fs::create_dir(root.join(name)).unwrap();
@@ -46,7 +46,7 @@ impl Drop for Fixture {
             .file_name()
             .unwrap()
             .to_string_lossy()
-            .starts_with("harbor-sims-proof-")
+            .starts_with("havoc-sims-proof-")
             && files::directory(&self.0).is_ok()
         {
             let _ = fs::remove_dir_all(&self.0);
@@ -211,7 +211,7 @@ fn install_disable_enable_remove_and_restore_use_real_files() {
     fs::write(f.0.join("Mods").join("untouched.package"), dbpf(9)).unwrap();
     let state = f.install();
     let group = &state.groups[0];
-    let live = f.0.join("Mods").join(format!("Harbor-{}", group.id));
+    let live = f.0.join("Mods").join(format!("Havoc Cine-{}", group.id));
     assert_eq!(fs::read(live.join("test.package")).unwrap(), dbpf(1));
     fs::write(live.join("creator.cfg"), "custom settings").unwrap();
     for action in [
@@ -267,7 +267,7 @@ fn update_and_version_rollback_preserve_current_creator_settings() {
     let f = Fixture::new();
     let initial = f.install();
     let group = &initial.groups[0];
-    let live = f.0.join("Mods").join(format!("Harbor-{}", group.id));
+    let live = f.0.join("Mods").join(format!("Havoc Cine-{}", group.id));
     fs::write(live.join("creator.cfg"), "my settings").unwrap();
     let mut next = payload(2);
     next.push(Payload {
@@ -312,7 +312,7 @@ fn external_changes_and_stale_reviews_never_overwrite_files() {
     let f = Fixture::new();
     let state = f.install();
     let id = state.groups[0].id.clone();
-    let live = f.0.join("Mods").join(format!("Harbor-{id}"));
+    let live = f.0.join("Mods").join(format!("Havoc Cine-{id}"));
     let p = plan(
         f.path(),
         Action::Update { id: id.clone() },
@@ -499,7 +499,7 @@ fn restore_reviews_actual_backup_and_detects_changed_settings() {
     let f = Fixture::new();
     let first = f.install();
     let id = first.groups[0].id.clone();
-    let live = f.0.join("Mods").join(format!("Harbor-{id}"));
+    let live = f.0.join("Mods").join(format!("Havoc Cine-{id}"));
     fs::write(live.join("creator.cfg"), "old settings").unwrap();
     let p = plan(
         f.path(),
@@ -549,7 +549,7 @@ fn restore_reviews_actual_backup_and_detects_changed_settings() {
 #[cfg(windows)]
 fn real_creator_archive_install_update_and_restore() {
     // Opt-in fixture supplied from the creator; no download or execution in tests.
-    let Some(source) = std::env::var_os("HARBOR_SIMS_CREATOR_ARCHIVE") else {
+    let Some(source) = std::env::var_os("HAVOC_SIMS_CREATOR_ARCHIVE") else {
         return;
     };
     let imported = package::unpack_zip(&fs::read(&source).unwrap()).unwrap();
@@ -574,7 +574,7 @@ fn real_creator_archive_install_update_and_restore() {
     .unwrap();
     let state = Store::connect(f.path()).unwrap().apply(p).unwrap();
     let id = state.groups[0].id.clone();
-    let live = f.0.join("Mods").join(format!("Harbor-{id}"));
+    let live = f.0.join("Mods").join(format!("Havoc Cine-{id}"));
     for item in &expected {
         assert_eq!(
             files::stamp(item.name.clone(), &fs::read(live.join(&item.name)).unwrap()),
@@ -787,7 +787,7 @@ fn named_set_switches_as_one_batch_preserving_settings_and_later_imports() {
     assert_eq!(
         fs::read_to_string(
             f.0.join("Mods")
-                .join(format!("Harbor-{}", active.id))
+                .join(format!("Havoc Cine-{}", active.id))
                 .join("creator.cfg")
         )
         .unwrap(),
@@ -796,7 +796,7 @@ fn named_set_switches_as_one_batch_preserving_settings_and_later_imports() {
     assert_eq!(
         fs::read(
             f.0.join("Mods")
-                .join(format!("Harbor-{}", active.id))
+                .join(format!("Havoc Cine-{}", active.id))
                 .join("test.package")
         )
         .unwrap(),
@@ -924,7 +924,7 @@ fn mod_set_checkpoint_copies_exact_saves_and_failure_or_cancel_never_switches_mo
     assert_eq!(snapshot(f.path()).unwrap().0, before);
     // Use a sibling destination rather than another directory inside Sims data.
     let outside =
-        f.0.with_file_name(format!("harbor-sims-proof-vault-{}", uuid::Uuid::new_v4()));
+        f.0.with_file_name(format!("havoc-sims-proof-vault-{}", uuid::Uuid::new_v4()));
     fs::create_dir(&outside).unwrap();
     let review = || {
         let mut action = switch_action(&set);
@@ -971,17 +971,17 @@ fn mod_set_checkpoint_copies_exact_saves_and_failure_or_cancel_never_switches_mo
         .file_name()
         .unwrap()
         .to_string_lossy()
-        .starts_with("harbor-sims-proof-vault-"));
+        .starts_with("havoc-sims-proof-vault-"));
     fs::remove_dir_all(outside).unwrap();
 }
 #[test]
 #[ignore = "Owned subprocess worker for mod-set interruption tests"]
 fn mod_set_interruption_worker() {
-    let root = std::env::var("HARBOR_MOD_SET_ROOT").unwrap();
-    if std::env::var("HARBOR_MOD_SET_RECOVER").ok().as_deref() == Some("1") {
+    let root = std::env::var("HAVOC_MOD_SET_ROOT").unwrap();
+    if std::env::var("HAVOC_MOD_SET_RECOVER").ok().as_deref() == Some("1") {
         Store::connect(&root).unwrap().recover().unwrap();
     } else {
-        let id = std::env::var("HARBOR_MOD_SET_ID").unwrap();
+        let id = std::env::var("HAVOC_MOD_SET_ID").unwrap();
         let p = sets::plan(
             "sets-proof",
             &root,
@@ -1015,11 +1015,11 @@ fn interrupt_set(f: &Fixture, id: &str, phase: &str, recover: bool) {
     let mut command = Command::new(std::env::current_exe().unwrap());
     command
         .args(["--exact", &worker, "--ignored", "--nocapture"])
-        .env("HARBOR_MOD_SET_ROOT", f.path())
-        .env("HARBOR_MOD_SET_ID", id)
-        .env("HARBOR_MOD_SET_RECOVER", if recover { "1" } else { "0" })
-        .env("HARBOR_SAVE_INTERRUPT_PHASE", phase)
-        .env("HARBOR_SAVE_INTERRUPT_MARKER", &marker)
+        .env("HAVOC_MOD_SET_ROOT", f.path())
+        .env("HAVOC_MOD_SET_ID", id)
+        .env("HAVOC_MOD_SET_RECOVER", if recover { "1" } else { "0" })
+        .env("HAVOC_SAVE_INTERRUPT_PHASE", phase)
+        .env("HAVOC_SAVE_INTERRUPT_MARKER", &marker)
         .stdout(Stdio::null())
         .stderr(Stdio::inherit());
     #[cfg(windows)]
@@ -1109,7 +1109,7 @@ mod creator_tests;
 
 #[test]
 fn actual_lot51_core_archive_with_manifest_imports_unchanged_when_fixture_is_supplied() {
-    let Some(root) = std::env::var_os("HARBOR_SIMS_LOT51_FIXTURES") else {
+    let Some(root) = std::env::var_os("HAVOC_SIMS_LOT51_FIXTURES") else {
         return;
     };
     let bytes = fs::read(PathBuf::from(root).join("lot51-core-live.zip")).unwrap();
@@ -1131,7 +1131,7 @@ fn actual_lot51_core_archive_with_manifest_imports_unchanged_when_fixture_is_sup
     assert!(state.groups[0].source.is_none());
     assert_eq!(
         fs::read(f.0.join("Mods").join(format!(
-            "Harbor-{}/lot51_core.ts4script",
+            "Havoc Cine-{}/lot51_core.ts4script",
             state.groups[0].id
         )))
         .unwrap(),

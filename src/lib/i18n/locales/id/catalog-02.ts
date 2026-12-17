@@ -38,13 +38,13 @@ const catalog: Record<string, string> = {
   Connect: "Hubungkan",
   "Connect / Verify": "Hubungkan / Verifikasi",
   "Connect AniList": "Hubungkan AniList",
-  "Connect AniList in Harbor on your computer to see your lists here.":
+  "Connect AniList in Havoc Cine on your computer to see your lists here.":
     "Hubungkan AniList di HAVOC CINE pada komputer Anda untuk melihat daftar Anda di sini.",
-  "Connect Discord or Telegram and Harbor posts a message when something you follow is about to drop. Hit Test to send yourself a sample first.":
+  "Connect Discord or Telegram and Havoc Cine posts a message when something you follow is about to drop. Hit Test to send yourself a sample first.":
     "Hubungkan Discord atau Telegram, lalu HAVOC CINE akan mengirim pesan saat sesuatu yang Anda ikuti akan segera dirilis. Tekan Uji untuk mengirim contoh pesan kepada diri sendiri terlebih dahulu.",
   "Connect Letterboxd": "Hubungkan Letterboxd",
   "Connect MyAnimeList": "Hubungkan MyAnimeList",
-  "Connect MyAnimeList in Harbor on your computer to see your lists here.":
+  "Connect MyAnimeList in Havoc Cine on your computer to see your lists here.":
     "Hubungkan MyAnimeList di HAVOC CINE pada komputer Anda untuk melihat daftar Anda di sini.",
   "Connect Simkl": "Hubungkan Simkl",
   "Connect TMDB": "Hubungkan TMDB",
@@ -121,8 +121,8 @@ const catalog: Record<string, string> = {
     "Lanjutkan Menonton terlebih dahulu, lalu katalog addon Anda sesuai urutan instalasi.",
   "Continue Watching screenshots": "Tangkapan layar Lanjutkan Menonton",
   "Continue Watching suggestions cache": "Cache saran Lanjutkan Menonton",
-  "Continue Watching, then your addon catalogs in install order. No hero, no Harbor rails.":
-    "Lanjutkan Menonton, lalu katalog addon Anda sesuai urutan pemasangan. Tanpa hero, tanpa baris Harbor.",
+  "Continue Watching, then your addon catalogs in install order. No hero, no Havoc Cine rails.":
+    "Lanjutkan Menonton, lalu katalog addon Anda sesuai urutan pemasangan. Tanpa hero, tanpa baris Havoc Cine.",
   "Continue Watching, then your installed addons. Every catalog renders as its own row, install order, no dedup, no hero.":
     "Lanjutkan Menonton, lalu addon yang Anda pasang. Setiap katalog ditampilkan sebagai baris tersendiri sesuai urutan pemasangan, tanpa menghapus duplikat dan tanpa hero.",
   "Continue from last watched": "Lanjutkan dari tontonan terakhir",
@@ -151,7 +151,7 @@ const catalog: Record<string, string> = {
   "Controller support": "Dukungan pengontrol",
   Controllers: "Pengontrol",
   "Controllers / gamepad": "Pengontrol / gamepad",
-  "Controllers Harbor can see right now. Connect one over USB or Bluetooth and it shows up here.":
+  "Controllers Havoc Cine can see right now. Connect one over USB or Bluetooth and it shows up here.":
     "Pengontrol yang dapat dideteksi HAVOC CINE saat ini. Hubungkan melalui USB atau Bluetooth dan pengontrol akan muncul di sini.",
   Controls: "Kontrol",
   "Controls & devices": "Kontrol & perangkat",
@@ -186,8 +186,8 @@ const catalog: Record<string, string> = {
   'Copy the value labelled "API Key (v3 auth)".': 'Salin nilai berlabel "API Key (v3 auth)".',
   "Copy theme": "Salin tema",
   "Copy your API Key": "Salin API Key Anda",
-  "Copy your Harbor watchlist over to Trakt, or pull your Trakt watchlist into Harbor. Safe to run again, Trakt skips anything it already has.":
-    "Salin daftar tontonan HAVOC CINE Anda ke Trakt, atau impor daftar tontonan Trakt ke Harbor. Aman dijalankan lagi karena Trakt melewati item yang sudah ada.",
+  "Copy your Havoc Cine watchlist over to Trakt, or pull your Trakt watchlist into Havoc Cine. Safe to run again, Trakt skips anything it already has.":
+    "Salin daftar tontonan HAVOC CINE Anda ke Trakt, atau impor daftar tontonan Trakt ke Havoc Cine. Aman dijalankan lagi karena Trakt melewati item yang sudah ada.",
   "Copy {label} handle": "Salin handle {label}",
   Corner: "Sudut",
   "Corner Kicks": "Tendangan Sudut",
@@ -224,8 +224,8 @@ const catalog: Record<string, string> = {
   "Could not post.": "Tidak dapat memposting.",
   "Could not process image.": "Tidak dapat memproses gambar.",
   "Could not queue these episodes.": "Tidak dapat memasukkan episode ini ke antrean.",
-  "Could not reach Harbor. Check your phone's connection and try again.":
-    "Tidak dapat menghubungi Harbor. Periksa koneksi ponsel Anda dan coba lagi.",
+  "Could not reach Havoc Cine. Check your phone's connection and try again.":
+    "Tidak dapat menghubungi Havoc Cine. Periksa koneksi ponsel Anda dan coba lagi.",
   "Could not reach Simkl.": "Tidak dapat menghubungi Simkl.",
   "Could not reach Stremio. Check your phone's connection and try again.":
     "Tidak dapat menghubungi Stremio. Periksa koneksi ponsel Anda dan coba lagi.",
@@ -329,10 +329,10 @@ const catalog: Record<string, string> = {
   "Couldn't reach AniList. Check the connection and reopen Big Picture.":
     "Tidak dapat menghubungi AniList. Periksa koneksi lalu buka kembali Big Picture.",
   "Couldn't reach AniList. Try refreshing.": "Tidak dapat menghubungi AniList. Coba muat ulang.",
-  "Couldn't reach Harbor, check your connection":
+  "Couldn't reach Havoc Cine, check your connection":
     "Tidak dapat menghubungi HAVOC CINE, periksa koneksi Anda",
-  "Couldn't reach Harbor. Showing this device only.":
-    "Tidak dapat menghubungi Harbor. Hanya menampilkan perangkat ini.",
+  "Couldn't reach Havoc Cine. Showing this device only.":
+    "Tidak dapat menghubungi Havoc Cine. Hanya menampilkan perangkat ini.",
   "Couldn't reach Letterboxd. Try refreshing.":
     "Tidak dapat menghubungi Letterboxd. Coba muat ulang.",
   "Couldn't reach MyAnimeList. Check the connection and reopen Big Picture.":
@@ -394,9 +394,9 @@ const catalog: Record<string, string> = {
   "Cozy Autumn Nights": "Malam Musim Gugur yang Nyaman",
   Create: "Buat",
   "Create Custom Token": "Buat Token Kustom",
-  "Create Harbor account": "Buat akun HAVOC CINE",
+  "Create Havoc Cine account": "Buat akun HAVOC CINE",
   "Create Token": "Buat Token",
-  "Create a Harbor account": "Buat akun HAVOC CINE",
+  "Create a Havoc Cine account": "Buat akun HAVOC CINE",
   "Create a group": "Buat grup",
   "Create a group to watch and share together.": "Buat grup untuk menonton dan berbagi bersama.",
   "Create account": "Buat akun",
@@ -561,12 +561,12 @@ const catalog: Record<string, string> = {
   "Default art": "Ilustrasi bawaan",
   "Default picture shape on the mpv engine. Fit keeps the source as-is with any black bars; the rest stretch or crop to fill, handy for old 4:3 shows on a widescreen TV.":
     "Bentuk gambar bawaan pada mesin mpv. Pas mempertahankan sumber apa adanya beserta bilah hitamnya; opsi lain meregangkan atau memangkas agar memenuhi layar, cocok untuk acara lama berformat 4:3 di TV layar lebar.",
-  "Default. Harbor parses and scores every source and surfaces the best quality first.":
+  "Default. Havoc Cine parses and scores every source and surfaces the best quality first.":
     "Bawaan. HAVOC CINE mengurai dan menilai setiap sumber, lalu menampilkan kualitas terbaik terlebih dahulu.",
   "Default. Humanist serif, warm sans.": "Bawaan. Serif humanis, sans hangat.",
   "Default. Rejects size outliers, suspicious extensions, year/episode mismatches, season packs (for episode requests), trailers, and likely cams.":
     "Bawaan. Menolak ukuran yang tidak wajar, ekstensi mencurigakan, ketidakcocokan tahun/episode, paket musim (untuk permintaan episode), trailer, dan rekaman kamera yang terdeteksi.",
-  "Default. Top pick at the top, quality tiles, and an All-Sources drawer. Harbor scores and ranks results.":
+  "Default. Top pick at the top, quality tiles, and an All-Sources drawer. Havoc Cine scores and ranks results.":
     "Bawaan. Pilihan teratas di bagian atas, petak kualitas, dan panel Semua Sumber. HAVOC CINE menilai dan mengurutkan hasil.",
   "Defending champion": "Juara bertahan",
   "Defends privacy, free expression, and the open internet, in the courts and in the code.":
@@ -690,8 +690,8 @@ const catalog: Record<string, string> = {
   "Discord confirmed. Pick a username and password to finish.":
     "Discord terkonfirmasi. Pilih nama pengguna dan kata sandi untuk menyelesaikan.",
   "Discord linked": "Discord ditautkan",
-  "Discord posts a message to a channel whenever Harbor pings it. Takes about a minute to set up.":
-    "Discord mengirim pesan ke sebuah channel setiap kali menerima ping dari Harbor. Penyiapannya memerlukan waktu sekitar satu menit.",
+  "Discord posts a message to a channel whenever Havoc Cine pings it. Takes about a minute to set up.":
+    "Discord mengirim pesan ke sebuah channel setiap kali menerima ping dari Havoc Cine. Penyiapannya memerlukan waktu sekitar satu menit.",
   "Discord webhook URL": "URL webhook Discord",
   Discover: "Jelajahi",
   "Discover more": "Jelajahi lainnya",
@@ -702,7 +702,7 @@ const catalog: Record<string, string> = {
   "Dismiss notification": "Tutup notifikasi",
   "Disney+": "Disney+",
   "Disney+ Originals": "Disney+ Originals",
-  "Display 'Browsing Harbor' when nothing is playing.":
+  "Display 'Browsing Havoc Cine' when nothing is playing.":
     "Tampilkan 'Menjelajahi HAVOC CINE' saat tidak ada yang diputar.",
   "Display SIMKL Community Ratings": "Tampilkan Rating Komunitas SIMKL",
   "Display SIMKL community score badge on details pages.":
@@ -741,14 +741,14 @@ const catalog: Record<string, string> = {
   "Documentary Spotlight": "Sorotan Dokumenter",
   Documentation: "Dokumentasi",
   "Documentation: run your own relay": "Dokumentasi: jalankan relay Anda sendiri",
-  "Does Harbor {version} feel better or worse than the version you had before?":
+  "Does Havoc Cine {version} feel better or worse than the version you had before?":
     "Apakah HAVOC CINE {version} terasa lebih baik atau lebih buruk daripada versi yang Anda gunakan sebelumnya?",
   "Does this stream look right?": "Apakah stream ini terlihat benar?",
   "Don't ask again": "Jangan tanya lagi",
   "Don't ask me again": "Jangan tanya saya lagi",
   "Don't have an account?": "Belum punya akun?",
   "Don't have an account? Create one →": "Belum punya akun? Buat akun →",
-  "Donating to Harbor": "Berdonasi ke HAVOC CINE",
+  "Donating to Havoc Cine": "Berdonasi ke HAVOC CINE",
   Done: "Selesai",
   "Done editing": "Selesai mengedit",
   "Done.": "Selesai.",
@@ -805,7 +805,7 @@ const catalog: Record<string, string> = {
     "File stream P2P yang diunduh disimpan di disk agar saat judul dibuka kembali, pemutaran langsung dilanjutkan tanpa mengulang dari awal. Atur berapa lama file disimpan dan lokasi penyimpanannya.",
   "Downloaded subtitles can arrive a moment after playback starts. Leave this off to keep whatever subtitle is already showing; turn it on to switch to the best language match as soon as it loads.":
     "Subtitle yang diunduh mungkin tersedia sesaat setelah pemutaran dimulai. Biarkan nonaktif untuk mempertahankan subtitle yang sedang ditampilkan; aktifkan untuk beralih ke bahasa yang paling cocok segera setelah dimuat.",
-  "Downloaded subtitles can arrive after playback starts. Harbor switches from a temporary track when a stronger release match becomes available.":
+  "Downloaded subtitles can arrive after playback starts. Havoc Cine switches from a temporary track when a stronger release match becomes available.":
     "Subtitle yang diunduh mungkin tersedia setelah pemutaran dimulai. HAVOC CINE akan beralih dari trek sementara saat tersedia subtitle yang lebih cocok dengan rilis.",
   "Downloaded themes are managed in Theme & appearance. Video and manga downloads are managed on the Downloads page.":
     "Tema yang diunduh dikelola di Tema & tampilan. Unduhan video dan manga dikelola di halaman Unduhan.",
@@ -849,7 +849,7 @@ const catalog: Record<string, string> = {
     "Koreksi penyimpangan aktif (2 titik). Sesuaikan dengan tombol, atau perbaiki bagian yang menyimpang.",
   "Drift fixed": "Penyimpangan diperbaiki",
   "Drift monitor": "Pemantau penyimpangan",
-  "Drift through cinematic backdrops while Harbor sits idle.":
+  "Drift through cinematic backdrops while Havoc Cine sits idle.":
     "Nikmati latar sinematik yang berganti saat HAVOC CINE tidak digunakan.",
   "Drifting poster wall behind the interface. Turn off on low power devices.":
     "Dinding poster bergerak di belakang antarmuka. Nonaktifkan pada perangkat berdaya rendah.",
@@ -891,8 +891,8 @@ const catalog: Record<string, string> = {
     "Setiap kunci di atas adalah ID penghargaan. Kunci yang tidak Anda sertakan akan memakai trofi bawaan (atau paket berprioritas lebih rendah). Daftar lengkap ID mencakup semua penghargaan yang ditampilkan pada kisi di atas.",
   "Each rule fires independently. Define what triggers a ping and where it goes.":
     "Setiap aturan berjalan sendiri-sendiri. Tentukan pemicu notifikasi dan tujuannya.",
-  "Each shader is hosted by its author, not bundled with Harbor. Download the ones you want; Harbor chains them in the right order and applies them in the player.":
-    "Setiap shader dihosting oleh pembuatnya, bukan disertakan bersama Harbor. Unduh yang Anda inginkan; HAVOC CINE merangkainya dalam urutan yang tepat dan menerapkannya di pemutar.",
+  "Each shader is hosted by its author, not bundled with Havoc Cine. Download the ones you want; Havoc Cine chains them in the right order and applies them in the player.":
+    "Setiap shader dihosting oleh pembuatnya, bukan disertakan bersama Havoc Cine. Unduh yang Anda inginkan; HAVOC CINE merangkainya dalam urutan yang tepat dan menerapkannya di pemutar.",
   "Each style keeps its own arrangement, icons and profiles, so switching back and forth never loses work.":
     "Setiap gaya menyimpan susunan, ikon, dan profilnya sendiri, jadi pekerjaan tidak akan hilang saat berganti-ganti gaya.",
   Earlier: "Sebelumnya",
@@ -900,7 +900,7 @@ const catalog: Record<string, string> = {
     "Raih lencana dan lencana akan ditampilkan di sini",
   "Eases mouse-wheel scrolling instead of jumping line by line. Turn off if you prefer an instant response or notice any lag.":
     "Memperhalus pengguliran roda mouse agar tidak melompat per baris. Nonaktifkan jika Anda lebih suka respons instan atau mengalami lag.",
-  "Easiest path. Harbor uploads the worker, creates the Durable Object namespace, and stores the resulting URL.":
+  "Easiest path. Havoc Cine uploads the worker, creates the Durable Object namespace, and stores the resulting URL.":
     "Cara termudah. HAVOC CINE mengunggah worker, membuat namespace Durable Object, dan menyimpan URL yang dihasilkan.",
   "Easing into series": "Mulai menikmati serial",
   Easy: "Mudah",
@@ -953,7 +953,7 @@ const catalog: Record<string, string> = {
   Embed: "Sematkan",
   "Embed a YouTube video": "Sematkan video YouTube",
   "Embed from Spotify": "Sematkan dari Spotify",
-  "Embed mpv inside Harbor window": "Sematkan mpv di dalam jendela HAVOC CINE",
+  "Embed mpv inside Havoc Cine window": "Sematkan mpv di dalam jendela HAVOC CINE",
   Embedded: "Tertanam",
   "Embedded subtitles changing size between titles, or showing empty boxes? Switch to Use my style for a consistent size. For boxes, also choose Arabic under Font.":
     "Ukuran subtitle tertanam berubah antarjudul, atau muncul kotak kosong? Beralihlah ke Gunakan gaya saya agar ukurannya konsisten. Untuk kotak kosong, pilih juga bahasa Arab di bagian Font.",

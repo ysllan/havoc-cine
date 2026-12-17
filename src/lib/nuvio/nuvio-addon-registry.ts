@@ -11,9 +11,9 @@ export type AddonDescriptor = {
   id?: string;
 };
 
-const STORAGE_KEY_MAP = "harbor.addon_origins.v1";
-const STORAGE_KEY_STREMIO = "harbor.addon_origins.stremio.v1";
-const STORAGE_KEY_NUVIO = "harbor.addon_origins.nuvio.v1";
+const STORAGE_KEY_MAP = "havoc.addon_origins.v1";
+const STORAGE_KEY_STREMIO = "havoc.addon_origins.stremio.v1";
+const STORAGE_KEY_NUVIO = "havoc.addon_origins.nuvio.v1";
 
 const ORIGIN_CACHE = new Map<string, AddonOriginTag>();
 let memoryStremioList: AddonDescriptor[] = [];
@@ -54,7 +54,7 @@ function saveOriginsToStorage(): void {
       localStorage.setItem(STORAGE_KEY_MAP, JSON.stringify(obj));
     }
     if (typeof window !== "undefined") {
-      window.dispatchEvent(new CustomEvent("harbor:addon-origins-updated"));
+      window.dispatchEvent(new CustomEvent("havoc:addon-origins-updated"));
     }
   } catch {}
 }

@@ -27,9 +27,9 @@ use windows::{
     },
 };
 
-const DEV_ID: &str = "app.harbor.dev";
-const SHORTCUT_DIR: &str = "Harbor Development";
-const SHORTCUT_NAME: &str = "Harbor.lnk";
+const DEV_ID: &str = "gg.havoc.cine.dev";
+const SHORTCUT_DIR: &str = "Havoc Cine Development";
+const SHORTCUT_NAME: &str = "Havoc Cine.lnk";
 static DEV_IDENTITY: OnceLock<String> = OnceLock::new();
 
 fn app_model_key() -> PROPERTYKEY {
@@ -108,7 +108,7 @@ fn save(path: &Path, exe: &Path) -> windows::core::Result<()> {
             link.SetWorkingDirectory(&HSTRING::from(folder.as_os_str()))?;
         }
         link.SetIconLocation(&executable, 0)?;
-        link.SetDescription(&HSTRING::from("Harbor development notifications"))?;
+        link.SetDescription(&HSTRING::from("Havoc Cine development notifications"))?;
     }
     let store: IPropertyStore = link.cast()?;
     let text = unsafe { SHStrDupW(&HSTRING::from(DEV_ID))? };
@@ -140,13 +140,13 @@ fn register(exe: &Path) -> windows::core::Result<()> {
             return Ok(());
         }
         // An existing shortcut is never overwritten: it might belong to a
-        // different application, or a different Harbor working tree.
+        // different application, or a different Havoc Cine working tree.
         return Err(windows::core::Error::from(std::io::Error::new(
             std::io::ErrorKind::AlreadyExists,
-            "Harbor development notification shortcut is occupied",
+            "Havoc Cine development notification shortcut is occupied",
         )));
     }
-    let temporary = folder.join(format!(".harbor-toast-{}.lnk", uuid::Uuid::new_v4()));
+    let temporary = folder.join(format!(".havoc-toast-{}.lnk", uuid::Uuid::new_v4()));
     let result = (|| {
         save(&temporary, exe).map_err(|e| {
             windows::core::Error::new(e.code(), format!("Saving development toast shortcut: {e}"))
@@ -165,7 +165,7 @@ fn register(exe: &Path) -> windows::core::Result<()> {
         })? {
             return Err(windows::core::Error::from(std::io::Error::new(
                 std::io::ErrorKind::InvalidData,
-                "Harbor development notification shortcut failed verification",
+                "Havoc Cine development notification shortcut failed verification",
             )));
         }
         Ok(())
@@ -193,7 +193,7 @@ pub(super) fn app_id(exe: &Path) -> Option<String> {
             Some(DEV_ID.to_owned())
         }
         Ok(Err(error)) => {
-            eprintln!("[harbor::notify] development toast identity unavailable: {error}");
+            eprintln!("[havoc::notify] development toast identity unavailable: {error}");
             None
         }
         Err(_) => None,
@@ -212,13 +212,13 @@ mod tests {
         );
     }
     #[test]
-    fn temporary_shortcut_carries_harbor_dev_identity_and_rejects_other_targets() {
+    fn temporary_shortcut_carries_havoc_dev_identity_and_rejects_other_targets() {
         std::thread::spawn(|| {
             let _apartment = Apartment::enter().unwrap();
             let root =
-                std::env::temp_dir().join(format!("harbor-notify-test-{}", uuid::Uuid::new_v4()));
+                std::env::temp_dir().join(format!("havoc-notify-test-{}", uuid::Uuid::new_v4()));
             fs::create_dir_all(&root).unwrap();
-            let shortcut = root.join("Harbor.lnk");
+            let shortcut = root.join("Havoc Cine.lnk");
             let current = std::env::current_exe().unwrap();
             save(&shortcut, &current).unwrap();
             assert!(registered(&shortcut, &current).unwrap());
@@ -231,12 +231,12 @@ mod tests {
     #[test]
     fn windows_extended_prefix_does_not_change_shortcut_executable_identity() {
         assert!(equivalent(
-            Path::new(r"\\?\C:\Harbor\harbor.exe"),
-            Path::new(r"c:\harbor\HARBOR.exe")
+            Path::new(r"\\?\C:\Havoc Cine\havoc.exe"),
+            Path::new(r"c:\havoc\HAVOC CINE.exe")
         ));
         assert!(!equivalent(
-            Path::new(r"C:\Other\harbor.exe"),
-            Path::new(r"C:\Harbor\harbor.exe")
+            Path::new(r"C:\Other\havoc.exe"),
+            Path::new(r"C:\Havoc Cine\havoc.exe")
         ));
     }
 }

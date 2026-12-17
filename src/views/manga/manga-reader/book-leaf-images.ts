@@ -15,7 +15,7 @@ export function registerBookLeafImages(
 ) {
   const id = ++nextId;
 
-  const urls = leaves.map((_, i) => new URL(`/__harbor_book_leaf/${id}/${i}`, location.href).href);
+  const urls = leaves.map((_, i) => new URL(`/__havoc_book_leaf/${id}/${i}`, location.href).href);
   const originalBlob = async (url: string) => {
     if ("__TAURI_INTERNALS__" in window) return chapterImageBlob(url, headers?.[url]);
     const response = await fetch(url);

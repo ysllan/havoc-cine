@@ -1,4 +1,4 @@
-//! Experimental Spotify Premium playback session outside of Harbor Core.
+//! Experimental Spotify Premium playback session outside of Havoc Cine Core.
 //! The app remains the sole owner of the existing secrets and user data.
 //! Credentials arrive through an inherited stdin pipe, never a command line.
 use librespot_core::authentication::Credentials;

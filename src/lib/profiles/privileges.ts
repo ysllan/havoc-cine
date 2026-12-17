@@ -13,12 +13,12 @@ export function getSecondaryPrivileges(
       isNuvio = settings.accountProvider === "nuvio";
     } else {
       try {
-        const explicit = localStorage.getItem("harbor.account-provider");
+        const explicit = localStorage.getItem("havoc.account-provider");
         isNuvio =
           explicit === "nuvio" ||
           Boolean(
             !explicit &&
-            localStorage.getItem("harbor.settings.shared")?.includes('"accountProvider":"nuvio"'),
+            localStorage.getItem("havoc.settings.shared")?.includes('"accountProvider":"nuvio"'),
           );
       } catch {}
     }
@@ -30,7 +30,7 @@ export function getSecondaryPrivileges(
   } | null = null;
   try {
     const raw =
-      localStorage.getItem("harbor.settings.shared") ?? localStorage.getItem("harbor.settings");
+      localStorage.getItem("havoc.settings.shared") ?? localStorage.getItem("havoc.settings");
     if (raw) sharedBlob = JSON.parse(raw);
   } catch {}
 

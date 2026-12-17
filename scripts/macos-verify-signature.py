@@ -14,7 +14,7 @@ import sys
 APPLE_IDENTITY_VARS = ("APPLE_SIGNING_IDENTITY", "APPLE_CERTIFICATE")
 CODE_DIRECTORY_FLAGS = re.compile(r"^CodeDirectory\b.*\bflags=0x[0-9a-f]+\(([^)]*)\)", re.MULTILINE)
 TEAM_IDENTIFIER = re.compile(r"^TeamIdentifier=(.*)$", re.MULTILINE)
-QUARANTINE_REMEDY = "xattr -dr com.apple.quarantine /Applications/Harbor.app"
+QUARANTINE_REMEDY = "xattr -dr com.apple.quarantine /Applications/Havoc Cine.app"
 
 
 def run(*args: str) -> str:

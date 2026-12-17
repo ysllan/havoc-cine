@@ -1,7 +1,7 @@
 /** Sentinel meaning "no language restriction". */
 export const ALL_LANGS = "*";
 
-const STORAGE_KEY = "harbor.manga.langfilter.v1";
+const STORAGE_KEY = "havoc.manga.langfilter.v1";
 
 let revision = 0;
 const listeners = new Set<() => void>();

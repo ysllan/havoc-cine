@@ -46,7 +46,7 @@ fn hex(bytes: &[u8]) -> String {
 /// the redirect is followed immediately and the digest is checked afterwards.
 pub async fn download_latest() -> Result<DownloadedPack, String> {
     let client = reqwest::Client::builder()
-        .user_agent("Harbor anime identity pack")
+        .user_agent("Havoc Cine anime identity pack")
         .timeout(Duration::from_secs(180))
         .build()
         .map_err(|error| format!("identity pack: client: {error}"))?;
@@ -118,7 +118,7 @@ pub async fn download_latest() -> Result<DownloadedPack, String> {
 /// to the pack: a failure leaves identity lookups working with no windows.
 pub async fn download_anime_lists() -> Result<Vec<u8>, String> {
     let client = reqwest::Client::builder()
-        .user_agent("Harbor anime identity pack")
+        .user_agent("Havoc Cine anime identity pack")
         .timeout(Duration::from_secs(120))
         .build()
         .map_err(|error| format!("identity windows: client: {error}"))?;

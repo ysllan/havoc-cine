@@ -26,7 +26,7 @@ export function MusicPlaylistToolbar({
   const [searchOpen, setSearchOpen] = useState(false);
   const [open, setOpen] = useState(false);
   const [showGenres, setShowGenres] = useState(
-    () => readMusicPreference("harbor.music.playlistGenreFilters") !== "hidden",
+    () => readMusicPreference("havoc.music.playlistGenreFilters") !== "hidden",
   );
   const anchor = useRef<HTMLButtonElement>(null);
   const search = useRef<HTMLInputElement>(null);
@@ -253,7 +253,7 @@ export function MusicPlaylistToolbar({
                 onClick={() => {
                   setShowGenres(!showGenres);
                   writeMusicPreference(
-                    "harbor.music.playlistGenreFilters",
+                    "havoc.music.playlistGenreFilters",
                     showGenres ? "hidden" : "visible",
                   );
                   if (showGenres) update({ genre: null });

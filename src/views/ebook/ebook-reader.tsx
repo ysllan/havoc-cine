@@ -4,7 +4,7 @@ import type { EBookChapter, EBookChapterContent } from "@/lib/ebook/providers";
 import { useT } from "@/lib/i18n";
 import { useProfiles } from "@/lib/profiles";
 import { useView } from "@/lib/view";
-import { HarborReader, type EBookReaderVolume } from "./harbor-reader";
+import { HavocReader, type EBookReaderVolume } from "./havoc-reader";
 
 function textDirection(text: string): "ltr" | "rtl" {
   const rtl = text.match(/[\u0600-\u06ff\u0750-\u077f]/g)?.length ?? 0;
@@ -75,7 +75,7 @@ export function EBookReader({
   }
 
   return (
-    <HarborReader
+    <HavocReader
       profile={profile}
       bookId={bookId}
       bookTitle={bookTitle}

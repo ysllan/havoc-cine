@@ -79,7 +79,7 @@ function ChristmasContent({
     <>
       <main
         ref={scrollRef}
-        className="christmas-view harbor-scroll"
+        className="christmas-view havoc-scroll"
         tabIndex={-1}
         aria-label={t("christmas.title")}
         // Covered, not unmounted, while a playlist is open: the page keeps its scroll position.

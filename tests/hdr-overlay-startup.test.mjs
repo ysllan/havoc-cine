@@ -22,20 +22,20 @@ function startupStyles(search) {
 }
 
 test("HDR overlay suppresses the boot logo before the application bundle runs", () => {
-  assert.match(startupStyles("?harbor-overlay=1"), /#harbor-boot\s*\{\s*display:\s*none/);
+  assert.match(startupStyles("?havoc-overlay=1"), /#havoc-boot\s*\{\s*display:\s*none/);
 });
 
 test("HDR overlay starts transparent even if the bundle cannot load", () => {
   assert.match(
-    startupStyles("?harbor-overlay=1"),
+    startupStyles("?havoc-overlay=1"),
     /html,\s*body,\s*#root\s*\{\s*background:\s*transparent/,
   );
 });
 
 test("main-window startup and the existing modal splash rule are preserved", () => {
   assert.equal(startupStyles(""), "");
-  assert.equal(startupStyles("?harbor-overlay=0"), "");
-  assert.match(startupStyles("?harbor-modal=1"), /#harbor-boot\s*\{\s*display:\s*none/);
+  assert.equal(startupStyles("?havoc-overlay=0"), "");
+  assert.match(startupStyles("?havoc-modal=1"), /#havoc-boot\s*\{\s*display:\s*none/);
 });
 
 test("native HDR creation does not block the UI event loop or async runtime workers", () => {
@@ -43,7 +43,7 @@ test("native HDR creation does not block the UI event loop or async runtime work
   assert.doesNotMatch(native, /run_on_main_thread|rx\.recv/);
 });
 
-test("HDR overlay is owned by Harbor rather than globally topmost", () => {
+test("HDR overlay is owned by Havoc Cine rather than globally topmost", () => {
   assert.match(native, /\.parent\(&main\)/);
   assert.doesNotMatch(native, /\.always_on_top\(true\)/);
   assert.match(native, /browser_args::match_main/);

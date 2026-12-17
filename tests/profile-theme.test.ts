@@ -76,7 +76,7 @@ test("a custom palette survives preset and automatic switches, including reloads
 
 test("older custom markers migrate their colors to the retained palette", () => {
   const legacy = parseProfileTheme(
-    '/*harbor-profile-theme:{"palette":"custom","glass":false,"gradient":false,"colors":{"canvas":"#101010","surface":"#202020","accent":"#303030","ink":"#fefefe"}}*/',
+    '/*havoc-profile-theme:{"palette":"custom","glass":false,"gradient":false,"colors":{"canvas":"#101010","surface":"#202020","accent":"#303030","ink":"#fefefe"}}*/',
   );
   assert.deepEqual(legacy.colors, {
     canvas: "#101010",
@@ -92,13 +92,13 @@ test("the owner's css survives, with the marker kept out of it", () => {
   const stored = withProfileTheme(userCss, noir);
   assert.ok(stored.includes(".card {"));
   assert.equal(stripProfileTheme(stored), userCss);
-  assert.ok(!stripProfileTheme(stored).includes("harbor-profile-theme"));
+  assert.ok(!stripProfileTheme(stored).includes("havoc-profile-theme"));
 });
 
 test("re-applying a theme replaces the marker instead of stacking markers", () => {
   const once = withProfileTheme("a{color:red}", noir);
   const twice = withProfileTheme(once, { palette: "paper", glass: false, gradient: false });
-  assert.equal(twice.match(/harbor-profile-theme/g)?.length, 1);
+  assert.equal(twice.match(/havoc-profile-theme/g)?.length, 1);
   assert.equal(parseProfileTheme(twice).palette, "paper");
   assert.equal(stripProfileTheme(twice), "a{color:red}");
 });
@@ -114,8 +114,8 @@ test("absent, broken or unknown markers fall back to automatic", () => {
   assert.deepEqual(parseProfileTheme(""), DEFAULT_PROFILE_THEME);
   assert.deepEqual(parseProfileTheme(null), DEFAULT_PROFILE_THEME);
   assert.deepEqual(parseProfileTheme("a{color:red}"), DEFAULT_PROFILE_THEME);
-  assert.deepEqual(parseProfileTheme("/*harbor-profile-theme:{not json}*/"), DEFAULT_PROFILE_THEME);
-  assert.deepEqual(parseProfileTheme('/*harbor-profile-theme:{"palette":"neon","glass":true}*/'), {
+  assert.deepEqual(parseProfileTheme("/*havoc-profile-theme:{not json}*/"), DEFAULT_PROFILE_THEME);
+  assert.deepEqual(parseProfileTheme('/*havoc-profile-theme:{"palette":"neon","glass":true}*/'), {
     palette: "auto",
     glass: true,
     gradient: false,
@@ -124,7 +124,7 @@ test("absent, broken or unknown markers fall back to automatic", () => {
 
 test("boolean flags must be literal true", () => {
   const parsed = parseProfileTheme(
-    '/*harbor-profile-theme:{"palette":"ocean","glass":"yes","gradient":1}*/',
+    '/*havoc-profile-theme:{"palette":"ocean","glass":"yes","gradient":1}*/',
   );
   assert.deepEqual(parsed, { palette: "ocean", glass: false, gradient: false });
 });
@@ -294,5 +294,5 @@ test("the owner keeps their theme with Custom Profile off while the canvas stays
   assert.equal(c.themeScope.backgroundImage !== "", true, "the gradient still applies");
   assert.equal(c.hiddenFromVisitors, true, "the owner's own canvas stays behind the switch");
   assert.equal(c.css, "<b>html</b>", "the owner's css comes back with the marker stripped");
-  assert.ok(!c.css.includes("harbor-profile-theme"), "the marker is never served as css");
+  assert.ok(!c.css.includes("havoc-profile-theme"), "the marker is never served as css");
 });

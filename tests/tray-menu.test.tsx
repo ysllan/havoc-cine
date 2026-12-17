@@ -20,13 +20,13 @@ function snapshot(revision = 1): TraySnapshot {
       ],
       tokens: { "--color-surface": "#353a47", "--color-ink": "#eceff4" },
       labels: {
-        show: "Show Harbor",
+        show: "Show Havoc Cine",
         theme: "Theme",
         alwaysOnTop: "Always on Top",
         pauseMinimized: "Pause When Minimized",
         pauseUnfocused: "Pause When Unfocused",
         closeToTray: "Close to Tray",
-        quit: "Quit Harbor",
+        quit: "Quit Havoc Cine",
         error: "Could not apply this change. Try again.",
       },
       direction: "ltr",
@@ -112,20 +112,20 @@ test("brand header is outside keyboard menu items, with icons and separate check
   const h = await harness();
   try {
     const header = document.querySelector("header")!;
-    assert.equal(header.textContent, "Harbor");
+    assert.equal(header.textContent, "Havoc Cine");
     assert.equal(header.querySelector("button,[tabindex],[role='menuitem']"), null);
     assert.ok(header.querySelector("svg"));
     const rows = [...document.querySelectorAll("[data-tray-action]")];
     assert.deepEqual(
       rows.map((row) => row.textContent),
       [
-        "Show Harbor",
+        "Show Havoc Cine",
         "Theme",
         "Always on Top",
         "Pause When Minimized",
         "Pause When Unfocused",
         "Close to Tray",
-        "Quit Harbor",
+        "Quit Havoc Cine",
       ],
     );
     const checked = document.querySelector('[data-tray-action="pauseMinimized"]')!;
@@ -133,7 +133,7 @@ test("brand header is outside keyboard menu items, with icons and separate check
     assert.equal(checked.getAttribute("aria-checked"), "true");
     assert.ok(checked.querySelector(".tray-row-icon svg"));
     assert.ok(checked.querySelector(".tray-row-state svg"));
-    assert.equal(document.activeElement?.textContent, "Show Harbor");
+    assert.equal(document.activeElement?.textContent, "Show Havoc Cine");
   } finally {
     await h.cleanup();
   }

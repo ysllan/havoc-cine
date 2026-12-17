@@ -1,4 +1,4 @@
-const STORAGE_KEY = "harbor.player.prefs.v1";
+const STORAGE_KEY = "havoc.player.prefs.v1";
 const MAX_ENTRIES = 200;
 
 export type PerShowPrefs = {

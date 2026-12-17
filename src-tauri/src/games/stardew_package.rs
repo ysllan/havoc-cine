@@ -251,7 +251,7 @@ mod tests {
     }
     #[test]
     fn creator_archive_is_a_ready_smapi_mod() {
-        let Some(path) = std::env::var_os("HARBOR_TEST_STARDEW_ZIP") else {
+        let Some(path) = std::env::var_os("HAVOC_TEST_STARDEW_ZIP") else {
             return;
         };
         let bytes = std::fs::read(path).unwrap();

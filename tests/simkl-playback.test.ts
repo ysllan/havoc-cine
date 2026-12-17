@@ -460,7 +460,7 @@ test("Simkl cached old Watching anchors are filtered", () => {
     upNext: true,
   };
   storage.set(
-    "harbor.simkl.playback_items.v2.acct-a",
+    "havoc.simkl.playback_items.v2.acct-a",
     JSON.stringify([
       {
         ...base,
@@ -492,20 +492,20 @@ test("Simkl cached old Watching anchors are filtered", () => {
 
 test("clearing one Simkl account cache leaves another account cache intact", () => {
   const storage = new Map<string, string>();
-  storage.set("harbor.simkl.playback_items.v2.acct-a", "[]");
-  storage.set("harbor.simkl.playback_items.v2.acct-b", "[]");
+  storage.set("havoc.simkl.playback_items.v2.acct-a", "[]");
+  storage.set("havoc.simkl.playback_items.v2.acct-b", "[]");
   const h = playback([], undefined, { storage });
   h.api.clearCachedSimklPlaybackItems("acct-a");
-  assert.equal(storage.has("harbor.simkl.playback_items.v2.acct-a"), false);
-  assert.equal(storage.has("harbor.simkl.playback_items.v2.acct-b"), true);
+  assert.equal(storage.has("havoc.simkl.playback_items.v2.acct-a"), false);
+  assert.equal(storage.has("havoc.simkl.playback_items.v2.acct-b"), true);
 });
 
 test("reading the account cache drops the unattributable legacy cache", () => {
   const storage = new Map<string, string>();
-  storage.set("harbor.simkl.playback_items", JSON.stringify([{ _id: "legacy" }]));
+  storage.set("havoc.simkl.playback_items", JSON.stringify([{ _id: "legacy" }]));
   const h = playback([], undefined, { storage });
   h.setSession({ username: "acct-a", accessToken: "a" });
 
   assert.deepEqual(h.api.readCachedSimklPlaybackItems(), []);
-  assert.equal(storage.has("harbor.simkl.playback_items"), false);
+  assert.equal(storage.has("havoc.simkl.playback_items"), false);
 });

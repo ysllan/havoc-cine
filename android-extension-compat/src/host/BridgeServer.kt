@@ -1,13 +1,13 @@
-package com.harbor.capstan.bridge
+package com.havoc.capstan.bridge
 
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
-import com.harbor.capstan.ExtensionLoader
-import com.harbor.capstan.LoaderConfig
-import com.harbor.capstan.Provider
-import harbor.compat.host.HostLink
-import harbor.compat.host.LogSink
-import harbor.compat.host.PlatformHost
+import com.havoc.capstan.ExtensionLoader
+import com.havoc.capstan.LoaderConfig
+import com.havoc.capstan.Provider
+import havoc.compat.host.HostLink
+import havoc.compat.host.LogSink
+import havoc.compat.host.PlatformHost
 import java.io.BufferedReader
 import java.io.File
 import java.io.FileDescriptor

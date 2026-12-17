@@ -32,7 +32,7 @@ export function ConsoleOverlay({ onClose }: { onClose: () => void }) {
     inputRef.current?.focus();
   }, []);
 
-  // Initial read of harbor-mpv.log from AppData
+  // Initial read of havoc-mpv.log from AppData
   useEffect(() => {
     if (!isTauri) return;
     let cancelled = false;
@@ -41,7 +41,7 @@ export function ConsoleOverlay({ onClose }: { onClose: () => void }) {
       try {
         const { appDataDir, join } = await import("@tauri-apps/api/path");
         const { readTextFile, exists } = await import("@tauri-apps/plugin-fs");
-        const logPath = await join(await appDataDir(), "harbor-mpv.log");
+        const logPath = await join(await appDataDir(), "havoc-mpv.log");
         if (!(await exists(logPath))) return;
 
         const content = await readTextFile(logPath);
@@ -52,7 +52,7 @@ export function ConsoleOverlay({ onClose }: { onClose: () => void }) {
         const sliced = rawLines.slice(-200);
 
         const initialEntries: LogEntry[] = sliced.map((line, idx) => {
-          // Format in harbor-mpv.log: "[prefix] level: message"
+          // Format in havoc-mpv.log: "[prefix] level: message"
           const match = line.match(/^\[(.*?)\]\s*([a-zA-Z0-9]+):\s*(.*)$/);
           if (match) {
             const [, prefix, rawLevel, text] = match;

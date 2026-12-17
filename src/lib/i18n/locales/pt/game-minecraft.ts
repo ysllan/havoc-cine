@@ -306,7 +306,7 @@ export default {
   "games.minecraft.instances.phase.overrides": "Aplicando configuração do pacote…",
   "games.minecraft.instances.phase.done": "Arquivos instalados",
   "games.minecraft.instances.folderError":
-    "Escolha uma pasta local acessível para este perfil do Harbor.",
+    "Escolha uma pasta local acessível para este perfil do Havoc Cine.",
   "games.minecraft.instances.writeError":
     "Não foi possível gravar a instância. Verifique as permissões da pasta e o espaço disponível.",
   "games.minecraft.instances.readError":
@@ -323,7 +323,7 @@ export default {
   "games.minecraft.instances.loaderError":
     "Este pacote usa um carregador desconhecido ou conflitante.",
   "games.minecraft.instances.sourceError":
-    "Este pacote exige uma fonte de download não compatível com o Harbor.",
+    "Este pacote exige uma fonte de download não compatível com o Havoc Cine.",
   "games.minecraft.instances.limitError":
     "Este pacote ou biblioteca excede o limite de tamanho suportado.",
   "games.minecraft.instances.busyError":
@@ -382,7 +382,7 @@ export default {
   "games.minecraft.account.desktop":
     "Abra o HAVOC CINE para desktop para conectar sua conta do Minecraft.",
   "games.minecraft.account.setup":
-    "O login da Microsoft ainda não está configurado nesta versão do Harbor. Você pode editar skins localmente.",
+    "O login da Microsoft ainda não está configurado nesta versão do Havoc Cine. Você pode editar skins localmente.",
   "games.minecraft.account.codeNote": "Digite este código na página de login da Microsoft.",
   "games.minecraft.account.copy": "Copiar código",
   "games.minecraft.account.openMicrosoft": "Continuar na Microsoft",
@@ -446,7 +446,7 @@ export default {
   "games.minecraft.previewHint": "Arraste para girar · Role para ampliar",
   "games.minecraft.editHint": "As setas movem entre pixels. Enter pinta. Ctrl / ⌘ Z desfaz.",
   "games.minecraft.library": "Suas skins",
-  "games.minecraft.localNote": "Salvas neste dispositivo para este perfil do Harbor.",
+  "games.minecraft.localNote": "Salvas neste dispositivo para este perfil do Havoc Cine.",
   "games.minecraft.new": "Nova skin",
   "games.minecraft.empty":
     "Importe uma skin ou comece a pintar. As alterações são salvas automaticamente.",

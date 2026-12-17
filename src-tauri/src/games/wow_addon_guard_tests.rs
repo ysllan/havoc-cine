@@ -8,7 +8,7 @@ struct Fixture {
 impl Fixture {
     fn new() -> Self {
         let base = PathBuf::from(
-            std::env::var("HARBOR_GAME_TEST_ROOT").expect("Use an isolated native test directory"),
+            std::env::var("HAVOC_GAME_TEST_ROOT").expect("Use an isolated native test directory"),
         );
         fs::create_dir_all(&base).unwrap();
         let base = p2p_files::plain_dir(&base).unwrap();
@@ -40,7 +40,7 @@ fn only_recognized_game_processes_and_exact_editions_match() {
         "Battle.net.exe",
         "NotWoW.exe",
         "Wow.exe.backup",
-        "Harbor.exe",
+        "Havoc Cine.exe",
     ] {
         assert!(!wow_process(name));
     }
@@ -107,7 +107,7 @@ fn exclusive_handle_blocks_starting_a_benign_fixture_executable() {
     // Copy a small trusted Windows utility into the isolated fixture; no game
     // binary is copied or started. The child only exits with status zero.
     let source = PathBuf::from(std::env::var_os("SystemRoot").unwrap()).join("System32/cmd.exe");
-    let path = fixture.root.join("harbor-guard-fixture.exe");
+    let path = fixture.root.join("havoc-guard-fixture.exe");
     fs::copy(source, &path).unwrap();
     let held = hold(
         &path,

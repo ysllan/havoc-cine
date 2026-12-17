@@ -38,9 +38,9 @@ test("a plugin addon is its own base", () => {
   // Plugin addons are addressed by an app-internal URL whose `plugin:` authority is not a host:port
   // pair, so it must not be parsed and rebuilt as one.
   for (const url of [
-    "harbor-plugin://plugin:k3j4.uhdmovies",
-    "harbor-plugin://plugin:k3j4.uhdmovies/provider",
-    "harbor-plugin://repo/k3j4",
+    "havoc-plugin://plugin:k3j4.uhdmovies",
+    "havoc-plugin://plugin:k3j4.uhdmovies/provider",
+    "havoc-plugin://repo/k3j4",
   ]) {
     assert.equal(addonBaseUrl(url), url);
   }

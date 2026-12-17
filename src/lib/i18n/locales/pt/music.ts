@@ -294,7 +294,7 @@ const music: Record<string, string> = {
   "music.home.discover": "Descubra algo que vale guardar",
   "music.home.title": "Sua música. Um mundo além dela.",
   "music.home.body":
-    "Traga sua coleção, encontre seu próximo favorito e continue ouvindo onde estiver no Harbor.",
+    "Traga sua coleção, encontre seu próximo favorito e continue ouvindo onde estiver no Havoc Cine.",
   "music.home.exploreRelease": "Explorar lançamento",
   "music.home.addFolder": "Adicionar pasta de músicas",
   "music.home.yourFiles": "Seus arquivos em primeiro plano",
@@ -530,7 +530,7 @@ const music: Record<string, string> = {
   "music.transport.repeatAll": "Repetir tudo",
   "music.transport.repeat": "Repetir",
   "music.footer.connections": "Conexões",
-  "music.footer.harbor": "HAVOC CINE",
+  "music.footer.havoc": "HAVOC CINE",
   "music.footer.setup": "Configuração",
   "music.hero.resumeAt": "{artist} em {source}, pausado em {time}",
   "music.hero.pausedAt": "Pausado em {time}",

@@ -65,7 +65,7 @@ export function Disclosure({
           <ChevronDown size={16} strokeWidth={2.2} />
         </span>
       </button>
-      {open && <div className="harbor-cascade flex flex-col gap-1.5">{children}</div>}
+      {open && <div className="havoc-cascade flex flex-col gap-1.5">{children}</div>}
     </div>
   );
 }

@@ -166,12 +166,12 @@ export function BpStreamChips({
                 ? t("Addon order (locked)")
                 : s.sort === "addon"
                   ? t("Addon order")
-                  : t("Harbor pick")
+                  : t("Havoc Cine pick")
             }
             selected={s.sort === "addon" || s.sortForced}
             disabled={s.sortForced}
             icon={<ArrowDownWideNarrow size={18} strokeWidth={2.4} />}
-            onSelect={() => s.setSort(s.sort === "addon" ? "harbor" : "addon")}
+            onSelect={() => s.setSort(s.sort === "addon" ? "havoc" : "addon")}
           />
 
           {s.filtered && (

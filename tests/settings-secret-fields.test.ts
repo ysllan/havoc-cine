@@ -8,7 +8,7 @@ type Bag = Record<string, unknown>;
 
 // A Rust secrets.json behind a fake Tauri bridge; secrets_write rejects while failuresLeft > 0 and waits on heldWrite.
 let secretsFile: string | null = JSON.stringify({
-  "harbor.settings-secrets.v1.shared": JSON.stringify({ rdKey: "stored-rd" }),
+  "havoc.settings-secrets.v1.shared": JSON.stringify({ rdKey: "stored-rd" }),
 });
 let settingsFile: string | null = null;
 let failuresLeft = 0;
@@ -49,7 +49,7 @@ const { importDomains } = await import("../src/lib/profile-import.ts");
 const tmdb = await import("../src/lib/settings/tmdb-key.ts");
 const { DEFAULT } = await import("../src/lib/settings/defaults.ts");
 
-const SHARED_SCOPE = "harbor.settings-secrets.v1.shared";
+const SHARED_SCOPE = "havoc.settings-secrets.v1.shared";
 
 function fileSecrets(key: string): Record<string, string> {
   const all = JSON.parse(secretsFile ?? "{}") as Record<string, string>;
@@ -178,7 +178,7 @@ test("a newer settings.json without keys never replaces a browser blob that stil
 test("unlinked profiles keep their own keys, and forking or importing copies them", async () => {
   profileStore.persistEffective(settingsWith({ dlKey: "own-dl" }), "p_aa_aa", false);
   await secretStore.flushSecrets();
-  assert.equal(fileSecrets("harbor.settings-secrets.v1.p_aa_aa").dlKey, "own-dl");
+  assert.equal(fileSecrets("havoc.settings-secrets.v1.p_aa_aa").dlKey, "own-dl");
   assert.equal(profileStore.loadEffective("p_aa_aa", false).dlKey, "own-dl");
   assert.equal(profileStore.loadEffective("p_bb_bb", true).dlKey, "old-dlKey");
 
@@ -266,7 +266,7 @@ test("webhook URLs left in an old blob move into the store on load and nothing i
   const blob = blobOf(profileStore.profileKey("p_wl_wl")) as { webhooks: Bag };
   assert.equal(leaksWebhookTokens(JSON.stringify(blob)), false);
   assert.equal(blob.webhooks.notifyTv, false);
-  const scope = fileSecrets("harbor.settings-secrets.v1.p_wl_wl");
+  const scope = fileSecrets("havoc.settings-secrets.v1.p_wl_wl");
   assert.equal(scope["webhooks.discordUrl"], HOOKS.discordUrl);
   assert.equal(scope["webhooks.telegramUrl"], HOOKS.telegramUrl);
   const reloaded = profileStore.loadEffective("p_wl_wl", false);
@@ -282,7 +282,7 @@ test("clearing a webhook URL deletes it from the secret scope and keeps the othe
   assert.deepEqual(changes, { "webhooks.discordUrl": "" });
   profileStore.writeSettingsSecrets("p_wl_wl", false, changes);
   await secretStore.flushSecrets();
-  const scope = fileSecrets("harbor.settings-secrets.v1.p_wl_wl");
+  const scope = fileSecrets("havoc.settings-secrets.v1.p_wl_wl");
   assert.equal("webhooks.discordUrl" in scope, false);
   assert.equal(scope["webhooks.telegramUrl"], HOOKS.telegramUrl);
 });
@@ -290,7 +290,7 @@ test("clearing a webhook URL deletes it from the secret scope and keeps the othe
 test("while secrets_write fails the blob keeps webhook URLs until a write succeeds", async (t) => {
   t.mock.method(console, "error", () => {});
   failuresLeft = 1;
-  secretStore.setSecret("harbor.settings-secrets.v1.p_wf_wf", JSON.stringify({ rdKey: "x" }));
+  secretStore.setSecret("havoc.settings-secrets.v1.p_wf_wf", JSON.stringify({ rdKey: "x" }));
   await secretStore.flushSecrets();
   assert.equal(secretStore.getSecretsWriteStatus().ok, false);
   profileStore.persistEffective(settingsWith({ webhooks: HOOKS }), "p_wf_wf", false);
@@ -301,7 +301,7 @@ test("while secrets_write fails the blob keeps webhook URLs until a write succee
   await secretStore.flushSecrets();
   assert.equal(leaksWebhookTokens(localStorage.getItem(profileStore.profileKey("p_wf_wf"))), false);
   assert.equal(
-    fileSecrets("harbor.settings-secrets.v1.p_wf_wf")["webhooks.discordUrl"],
+    fileSecrets("havoc.settings-secrets.v1.p_wf_wf")["webhooks.discordUrl"],
     HOOKS.discordUrl,
   );
 });

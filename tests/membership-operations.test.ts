@@ -57,7 +57,7 @@ const defaultList = await import("../src/lib/local-watchlist.tsx");
 const { captureMembershipProfile } = await import("../src/lib/membership-operations.ts");
 environmentHook.deregister();
 const profile = { activeId: "profile-a", settingsLinked: false };
-const profilesKey = "harbor.profiles.v1";
+const profilesKey = "havoc.profiles.v1";
 const profiles = {
   activeId: "profile-a",
   profiles: [
@@ -84,7 +84,7 @@ const otherItem = { id: "tt2", type: "series" as const, name: "Two", addedAt: 45
 
 test("collection Add and display reads preserve safe addon identity and episode metadata", () => {
   storage.values.set(
-    "harbor.collections.profile-a",
+    "havoc.collections.profile-a",
     JSON.stringify([{ id: "destination", name: "Destination", items: [] }]),
   );
   const result = collections.addToCollection("destination", savedItem, profile);
@@ -118,9 +118,9 @@ function container(id: string, items: object[]) {
 const stores = [
   {
     name: "collection",
-    key: "harbor.collections.profile-a",
-    baseKey: "harbor.collections.v1",
-    otherKey: "harbor.collections.profile-b",
+    key: "havoc.collections.profile-a",
+    baseKey: "havoc.collections.v1",
+    otherKey: "havoc.collections.profile-b",
     maxItems: collections.MAX_COLLECTION_ITEMS,
     add: collections.addToCollection,
     create: collections.createCollection,
@@ -137,9 +137,9 @@ const stores = [
   },
   {
     name: "custom list",
-    key: "harbor.customlists.v1.profile-a",
-    baseKey: "harbor.customlists.v1",
-    otherKey: "harbor.customlists.v1.profile-b",
+    key: "havoc.customlists.v1.profile-a",
+    baseKey: "havoc.customlists.v1",
+    otherKey: "havoc.customlists.v1.profile-b",
     maxItems: lists.MAX_ITEMS,
     add: lists.addToList,
     create: lists.createList,
@@ -157,7 +157,7 @@ const stores = [
 ];
 
 test("context list creation persists the initial item in one write and preserves existing metadata", () => {
-  const key = "harbor.customlists.v1.profile-a";
+  const key = "havoc.customlists.v1.profile-a";
   storage.values.set(key, JSON.stringify([container("existing", [savedItem])]));
   const created = lists.createListWithItem("New list", item, profile);
   assert.equal(created.result.status, "added");
@@ -170,7 +170,7 @@ test("context list creation persists the initial item in one write and preserves
 });
 
 test("failed context list creation preserves existing lists and returns no new list ID", () => {
-  const key = "harbor.customlists.v1.profile-a";
+  const key = "havoc.customlists.v1.profile-a";
   const before = JSON.stringify([container("existing", [savedItem])]);
   storage.values.set(key, before);
   storage.failure = new DOMException("Full", "QuotaExceededError");
@@ -182,7 +182,7 @@ test("failed context list creation preserves existing lists and returns no new l
 });
 
 test("saving a community collection reports persistence failure without deleting existing collections", () => {
-  const key = "harbor.collections.profile-a";
+  const key = "havoc.collections.profile-a";
   const before = JSON.stringify([container("existing", [savedItem])]);
   storage.values.set(key, before);
   storage.failure = new DOMException("Full", "QuotaExceededError");
@@ -201,7 +201,7 @@ test("saving a community collection reports persistence failure without deleting
 });
 
 test("saving a community collection is acknowledged, idempotent at capacity, and retains original provenance", () => {
-  const key = "harbor.collections.profile-a";
+  const key = "havoc.collections.profile-a";
   storage.values.set(key, "[]");
   assert.equal(
     typeof collections.saveCommunityCollectionWithResult,
@@ -522,15 +522,15 @@ for (const store of stores) {
 }
 
 test("pre-factory profile lists take precedence and all edits preserve their snapshot", () => {
-  const key = "harbor.customlists.profile-a";
-  const newerKey = "harbor.customlists.v1.profile-a";
+  const key = "havoc.customlists.profile-a";
+  const newerKey = "havoc.customlists.v1.profile-a";
   const original = [container("source", [savedItem]), container("destination", [])];
   const fallback = JSON.stringify([container("shared-or-newer", [otherItem])]);
   storage.values.set(key, JSON.stringify(original));
-  storage.values.set("harbor.customlists.v1", fallback);
+  storage.values.set("havoc.customlists.v1", fallback);
   storage.values.set(newerKey, fallback);
-  storage.values.set("harbor.customlists.profile-b", fallback);
-  const store = lists.createListStore("harbor.customlists.v1");
+  storage.values.set("havoc.customlists.profile-b", fallback);
+  const store = lists.createListStore("havoc.customlists.v1");
   assert.deepEqual(
     new Set(store.readLists().map((list) => list.id)),
     new Set(["source", "destination"]),
@@ -554,8 +554,8 @@ test("pre-factory profile lists take precedence and all edits preserve their sna
     storage.writes.every((writtenKey) => writtenKey === key || writtenKey === `${key}.savedAt.v1`),
   );
   assert.equal(storage.values.get(newerKey), fallback);
-  assert.equal(storage.values.get("harbor.customlists.v1"), fallback);
-  assert.equal(storage.values.get("harbor.customlists.profile-b"), fallback);
+  assert.equal(storage.values.get("havoc.customlists.v1"), fallback);
+  assert.equal(storage.values.get("havoc.customlists.profile-b"), fallback);
 });
 
 test("linked profiles keep shared lists even when a private legacy snapshot exists", () => {
@@ -567,23 +567,23 @@ test("linked profiles keep shared lists even when a private legacy snapshot exis
     }),
   );
   storage.values.set(
-    "harbor.customlists.profile-a",
+    "havoc.customlists.profile-a",
     JSON.stringify([container("private", [savedItem])]),
   );
-  storage.values.set("harbor.customlists.v1", JSON.stringify([container("shared", [])]));
-  const store = lists.createListStore("harbor.customlists.v1");
+  storage.values.set("havoc.customlists.v1", JSON.stringify([container("shared", [])]));
+  const store = lists.createListStore("havoc.customlists.v1");
   assert.equal(store.readLists()[0].id, "shared");
   assert.equal(
     store.readPersistedListSnapshot({ activeId: "profile-a", settingsLinked: true }).key,
-    "harbor.customlists.v1",
+    "havoc.customlists.v1",
   );
 });
 
 test("factory list operations use the official profile key and keep manga stores independent", () => {
-  const movieStore = lists.createListStore("harbor.customlists.v1");
-  const mangaStore = lists.createListStore("harbor.mangalists.v1");
-  const movieKey = "harbor.customlists.v1.profile-a";
-  const mangaKey = "harbor.mangalists.v1.profile-a";
+  const movieStore = lists.createListStore("havoc.customlists.v1");
+  const mangaStore = lists.createListStore("havoc.mangalists.v1");
+  const movieKey = "havoc.customlists.v1.profile-a";
+  const mangaKey = "havoc.mangalists.v1.profile-a";
   const initial = [{ id: "same-id", name: "Kept", description: "keep description", items: [] }];
   storage.values.set(movieKey, JSON.stringify(initial));
   storage.values.set(mangaKey, JSON.stringify(initial));
@@ -596,14 +596,14 @@ test("factory list operations use the official profile key and keep manga stores
   assert.equal(mangaStore.readLists()[0].description, "keep description");
   assert.deepEqual(movieStore.readLists()[0].items, []);
   assert.deepEqual(storage.writes, [mangaKey, `${mangaKey}.savedAt.v1`]);
-  assert.equal(storage.values.has("harbor.mangalists.profile-a"), false);
-  assert.equal(storage.values.has("harbor.customlists.profile-a"), false);
+  assert.equal(storage.values.has("havoc.mangalists.profile-a"), false);
+  assert.equal(storage.values.has("havoc.customlists.profile-a"), false);
   stop();
 });
 
 test("factory creation and rename persist descriptions atomically and reject failed or stale writes", () => {
-  const store = lists.createListStore("harbor.mangalists.v1");
-  const key = "harbor.mangalists.v1.profile-a";
+  const store = lists.createListStore("havoc.mangalists.v1");
+  const key = "havoc.mangalists.v1.profile-a";
   const created = store.createListWithItem(
     "Reading",
     { ...item, type: "manga" },
@@ -654,7 +654,7 @@ test("profile capture distinguishes shared, independent, and invalid profile con
 });
 
 test("default My List Add is additive and preserves existing stored metadata", () => {
-  const key = "harbor.localwatchlist.v1.profile-a";
+  const key = "havoc.localwatchlist.v1.profile-a";
   storage.values.set(key, JSON.stringify(["legacy-id", savedItem]));
   assert.equal(typeof defaultList.addLocalWatchlistItem, "function", "Default list Add API exists");
   assert.deepEqual(defaultList.addLocalWatchlistItem(profile, item), { status: "already-present" });
@@ -667,7 +667,7 @@ test("default My List Add is additive and preserves existing stored metadata", (
 });
 
 test("default My List Add reports storage failure and rejects a switched profile", () => {
-  const key = "harbor.localwatchlist.v1.profile-a";
+  const key = "havoc.localwatchlist.v1.profile-a";
   storage.values.set(key, JSON.stringify([savedItem]));
   const before = storage.values.get(key);
   assert.equal(typeof defaultList.addLocalWatchlistItem, "function", "Default list Add API exists");

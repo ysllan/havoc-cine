@@ -21,15 +21,15 @@ function harness() {
   });
   const select = (id) => {
     values.set(
-      "harbor.profiles.v1",
+      "havoc.profiles.v1",
       JSON.stringify({ activeId: id, profiles: [{ id: "a", isPrimary: true }, { id: "b" }] }),
     );
-    view.dispatchEvent(new Event("harbor:profiles-updated"));
+    view.dispatchEvent(new Event("havoc:profiles-updated"));
   };
   select("a");
   const pending: Array<(response: Response) => void> = [];
   const dependencies = {
-    "@/lib/config/endpoints": { HARBOR_API_BASE: "https://fixture.invalid" },
+    "@/lib/config/endpoints": { HAVOC_API_BASE: "https://fixture.invalid" },
     "@/lib/safe-fetch": {
       safeFetch: async () => new Promise<Response>((resolve) => pending.push(resolve)),
     },
@@ -76,16 +76,16 @@ function harness() {
   };
 }
 
-test("a failed durable write rejects Harbor login instead of losing the session on restart", () => {
+test("a failed durable write rejects Havoc Cine login instead of losing the session on restart", () => {
   const h = harness();
   h.blockSessionWrites(true);
-  assert.throws(() => h.login("author-a"), /Could not save your Harbor sign-in/);
+  assert.throws(() => h.login("author-a"), /Could not save your Havoc Cine sign-in/);
   assert.equal(h.auth.currentAuthor(), null);
-  assert.equal(h.values.has("harbor.theme-session.a"), false);
+  assert.equal(h.values.has("havoc.theme-session.a"), false);
 
   h.blockSessionWrites(false);
   h.login("author-a");
-  assert.equal(JSON.parse(h.values.get("harbor.theme-session.a")!).user.id, "author-a");
+  assert.equal(JSON.parse(h.values.get("havoc.theme-session.a")!).user.id, "author-a");
   h.auth.reloadSession(true);
   assert.equal(h.auth.currentAuthor()?.id, "author-a");
 });
@@ -98,7 +98,7 @@ test("a refresh cannot claim success when its rotated credentials failed to pers
   h.resolve(0, "author-a");
   assert.equal(await refresh, false);
   assert.equal(h.auth.authToken(), "fixture-access-author-a");
-  assert.equal(JSON.parse(h.values.get("harbor.theme-session.a")!).refresh, "fixture-refresh-author-a");
+  assert.equal(JSON.parse(h.values.get("havoc.theme-session.a")!).refresh, "fixture-refresh-author-a");
 });
 
 test("a token refresh cannot apply an old profile's credentials to a newly active account", async () => {
@@ -112,7 +112,7 @@ test("a token refresh cannot apply an old profile's credentials to a newly activ
   assert.equal(h.auth.authToken(), "fixture-access-author-b");
   assert.equal(h.auth.currentAuthor()?.id, "author-b");
   assert.equal(
-    JSON.parse(h.values.get("harbor.theme-session.a")!).token,
+    JSON.parse(h.values.get("havoc.theme-session.a")!).token,
     "fixture-renewed-old-a",
     "rotation is retained only in the unchanged origin profile",
   );

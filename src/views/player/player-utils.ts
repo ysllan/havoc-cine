@@ -83,11 +83,11 @@ export async function pickBridge(
     separateDisplay?: MonitorInfo | null;
     separateCoverTaskbar?: boolean;
     getEmbedRect?: () => Promise<MpvRect | null> | MpvRect | null;
-    /** Set when playback runs in the user's own external mpv instead of the one inside Harbor. */
+    /** Set when playback runs in the user's own external mpv instead of the one inside Havoc Cine. */
     external?: ExternalMpvOptions | null;
   },
 ): Promise<{ bridge: PlayerBridge; engine: "html5" | "mpv" }> {
-  // Set html5 so Harbor does not use any of the embedded-mpv window handling.
+  // Set html5 so Havoc Cine does not use any of the embedded-mpv window handling.
   if (mpvOpts.external)
     return { bridge: createExternalMpvBridge(mpvOpts.external), engine: "html5" };
   if (want === "html5") return { bridge: createHtml5Bridge(), engine: "html5" };
@@ -95,7 +95,7 @@ export async function pickBridge(
     const probe = await probeMpv();
     if (probe.available) return { bridge: createMpvBridge(mpvOpts), engine: "mpv" };
     console.warn(
-      "[harbor] mpv requested but libmpv probe failed; falling back to in-webview html5 decode (high memory). Reason:",
+      "[havoc] mpv requested but libmpv probe failed; falling back to in-webview html5 decode (high memory). Reason:",
       probe.error,
     );
     return { bridge: createHtml5Bridge(), engine: "html5" };
@@ -106,7 +106,7 @@ export async function pickBridge(
     if (probe.available) return { bridge: createMpvBridge(mpvOpts), engine: "mpv" };
     if (isDesktop)
       console.warn(
-        "[harbor] desktop libmpv probe failed; falling back to in-webview html5 decode (high memory). Reason:",
+        "[havoc] desktop libmpv probe failed; falling back to in-webview html5 decode (high memory). Reason:",
         probe.error,
       );
   }

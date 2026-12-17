@@ -1,4 +1,4 @@
-# Harbor Social API — what the client needs from the backend
+# Havoc Cine Social API — what the client needs from the backend
 
 This is a request written from the client side. Everything under **Today** was verified against
 `https://harborcommunity.site/themes/api/social` from the shipping app; everything under
@@ -247,7 +247,7 @@ Bulk variant for rails/home: `GET /social/titles/summary?items=tmdb:movie:809:mo
 | Presence batch            | Avatars ask per profile; a list of 40 reviews needs 40 presence reads                                                      | `GET /social/presence?handles=a,b,c` → `{ "a": { online, presence }, … }`                                                                                              |
 | Review discovery          | Nothing to power "reviews your friends liked" or a reviews rail                                                            | `GET /social/reviews/top?window=week&mediaType=&limit=`, `GET /social/reviews/search?q=`                                                                               |
 | Activity visibility       | Activity is per-profile and friends-only; no global or topic feed                                                          | `GET /social/activity?scope=friends                                                                                                                                    | everyone&cursor=` |
-| New media types           | `mediaType` is `movie                                                                                                      | series                                                                                                                                                                 | anime             | manga` only; books/eBooks/games/music are not rateable in Harbor | if Harbor starts rating them, extend the enum **and** the rating table before the UI ships, so history stays consistent |
+| New media types           | `mediaType` is `movie                                                                                                      | series                                                                                                                                                                 | anime             | manga` only; books/eBooks/games/music are not rateable in Havoc Cine | if Havoc Cine starts rating them, extend the enum **and** the rating table before the UI ships, so history stays consistent |
 | Direct messages / parties | Explicitly out of scope now, but the current model has no thread or membership primitive                                   | `GET/POST /social/dm/threads`, `POST /social/dm/threads/{id}/messages`, later `GET /social/realtime/ticket`                                                            |
 
 ---

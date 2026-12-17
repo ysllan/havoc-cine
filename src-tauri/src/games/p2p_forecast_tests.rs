@@ -4,7 +4,7 @@ use serde_json::json;
 struct Fixture(PathBuf);
 impl Fixture {
     fn new() -> Self {
-        let parent = PathBuf::from(std::env::var("HARBOR_GAME_TEST_ROOT").unwrap());
+        let parent = PathBuf::from(std::env::var("HAVOC_GAME_TEST_ROOT").unwrap());
         let path = parent.join(format!("torrent-forecast-{}", uuid::Uuid::new_v4()));
         fs::create_dir_all(&path).unwrap();
         Self(path)
@@ -27,7 +27,7 @@ impl Fixture {
         let record:TorrentRecord=serde_json::from_value(json!({"id":id,"profile":profile,"name":"Fixture","infoHash":meta.info_hash.as_string(),"metadataSha":files::digest(&metadata),"destination":root,"selected":[0],"totalBytes":bytes,"storageBytes":bytes,"received":bytes,"status":"paused","downloadBps":0,"uploadBps":32768,"createdAt":0,"updatedAt":0,"error":null})).unwrap();
         files::atomic(
             &root,
-            ".harbor-torrent",
+            ".havoc-torrent",
             format!(
                 "{}\n{}\n{}",
                 record.id,
@@ -44,7 +44,7 @@ impl Fixture {
 }
 impl Drop for Fixture {
     fn drop(&mut self) {
-        let parent = fs::canonicalize(std::env::var("HARBOR_GAME_TEST_ROOT").unwrap()).unwrap();
+        let parent = fs::canonicalize(std::env::var("HAVOC_GAME_TEST_ROOT").unwrap()).unwrap();
         let path = fs::canonicalize(&self.0).unwrap();
         assert_eq!(path.parent(), Some(parent.as_path()));
         assert!(path
@@ -164,7 +164,7 @@ fn selected_boundary_files_count_but_virtual_padding_does_not() {
     files::atomic(&manager.root, &format!("{}.torrent", r.id), &metadata).unwrap();
     files::atomic(
         Path::new(&r.destination),
-        ".harbor-torrent",
+        ".havoc-torrent",
         format!(
             "{}\n{}\n{}",
             r.id,
@@ -327,7 +327,7 @@ fn replaced_marker_never_grants_allocation_credit() {
     let r = f.record(&manager, "one", 32768);
     fs::write(Path::new(&r.destination).join("game.bin"), vec![0; 32768]).unwrap();
     fs::write(
-        Path::new(&r.destination).join(".harbor-torrent"),
+        Path::new(&r.destination).join(".havoc-torrent"),
         b"another-game",
     )
     .unwrap();

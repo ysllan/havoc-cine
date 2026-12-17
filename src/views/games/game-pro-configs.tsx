@@ -308,7 +308,7 @@ function ConfigExport({ text, name }: { text: string; name: string }) {
     name
       .replace(/[^\p{L}\p{N} ._-]/gu, " ")
       .replace(/\s+/g, " ")
-      .trim() || "harbor-config";
+      .trim() || "havoc-config";
   return (
     <span>
       <button
@@ -317,7 +317,7 @@ function ConfigExport({ text, name }: { text: string; name: string }) {
         onClick={async () => {
           setBusy(true);
           try {
-            await downloadText(`${safe}.txt`, text, ["txt"], "Harbor");
+            await downloadText(`${safe}.txt`, text, ["txt"], "Havoc Cine");
           } finally {
             setBusy(false);
           }

@@ -39,7 +39,7 @@ export type CastPreferences = {
   lastDeviceId: string | null;
 };
 
-const KEY = "harbor.cast.preferences.v1";
+const KEY = "havoc.cast.preferences.v1";
 
 /** Audio and subtitle delays stop at ±30 s; more is never a sync fix. */
 export const CAST_DELAY_LIMIT_MS = 30_000;

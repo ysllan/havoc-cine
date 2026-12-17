@@ -56,7 +56,7 @@ async function fetchArchive(entry: StreamRepoEntry): Promise<{ bytes: Uint8Array
   let res: Response;
   try {
     // An archive is a zip of Dalvik bytecode, not text. safeFetch reads the body through
-    // harbor_fetch without responseType, which decodes it with from_utf8_lossy and replaces every
+    // havoc_fetch without responseType, which decodes it with from_utf8_lossy and replaces every
     // byte that is not valid UTF-8, leaving a file the zip reader rejects as a bad CEN header.
     // safeFetchBytes asks for base64 and returns the original bytes.
     res = await safeFetchBytes(

@@ -33,7 +33,7 @@ export function ListHeader({ list }: { list: CuratedList }) {
   return (
     <header
       data-tauri-drag-region
-      className="harbor-bleed-stremio relative flex min-h-[420px] items-end overflow-hidden border-b border-edge-soft pb-14 pt-32"
+      className="havoc-bleed-stremio relative flex min-h-[420px] items-end overflow-hidden border-b border-edge-soft pb-14 pt-32"
     >
       {tiles.length > 0 && (
         <div

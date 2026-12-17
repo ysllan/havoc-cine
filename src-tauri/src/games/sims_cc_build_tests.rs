@@ -73,7 +73,7 @@ fn lot(objects: &[Vec<u8>]) -> Vec<u8> {
 }
 fn root() -> PathBuf {
     PathBuf::from(
-        std::env::var("HARBOR_SIMS_LOT_FIXTURES").expect("Set original-creator fixture directory"),
+        std::env::var("HAVOC_SIMS_LOT_FIXTURES").expect("Set original-creator fixture directory"),
     )
 }
 

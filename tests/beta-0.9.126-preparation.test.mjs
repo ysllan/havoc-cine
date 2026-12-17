@@ -18,8 +18,8 @@ test("beta app and managed installer versions agree", () => {
     assert.equal(JSON.parse(read(path)).version, version, path);
   }
   for (const [path, name] of [
-    ["src-tauri", "harbor"],
-    ["installer/src-tauri", "harbor-shipyard"],
+    ["src-tauri", "havoc"],
+    ["installer/src-tauri", "havoc-cine-installer"],
   ]) {
     assert.ok(read(path + "/Cargo.toml").includes('version = "' + version + '"'));
     assert.ok(
@@ -51,7 +51,7 @@ test("beta 0.9.126 notes load offline without substituting stable notes", async 
     module,
     module.exports,
   );
-  assert.equal((await module.exports.releaseNote("0.9.126")).title, "Harbor Beta 0.9.126");
+  assert.equal((await module.exports.releaseNote("0.9.126")).title, "Havoc Cine Beta 0.9.126");
   assert.equal(requests, 0);
   assert.equal(await module.exports.releaseNote("0.9.22"), null);
   assert.equal(requests, 1);
@@ -61,11 +61,11 @@ test("beta notes disclose pending live testing and exclude the private reporting
   const text = JSON.stringify(notes.notes["0.9.126"]);
   assert.match(text, /live verification is still pending/);
   assert.match(text, /not a universal fix for fullscreen stuttering/);
-  assert.doesNotMatch(text, /harborsystem\.online/i);
+  assert.doesNotMatch(text, /havocsystem\.online/i);
   assert.doesNotMatch(text, /beta candidate|0\.9\.22|stable.*will follow/i);
   assert.ok(
     notes.notes["0.9.126"].sections.some((section) => section.heading === "A note from Talal"),
   );
   assert.match(text, /Please hide passwords, tokens, and private links/);
-  assert.equal(notes.notes["0.9.125"].title, "Harbor Beta 0.9.125");
+  assert.equal(notes.notes["0.9.125"].title, "Havoc Cine Beta 0.9.125");
 });

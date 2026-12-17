@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { t } from "@/lib/i18n";
 
 /**
- * "Add audio" for the player's audio menu: attach another release's audio track after Harbor
+ * "Add audio" for the player's audio menu: attach another release's audio track after Havoc Cine
  * checks it belongs to this film and re-times it, and save any audio track to the Downloads
  * folder. The work runs in Rust (`external_audio.rs`), which always reads the film from the
  * player itself. Jobs live in the main window; the native overlay menu shows the same job

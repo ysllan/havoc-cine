@@ -102,11 +102,11 @@ test("the settings store keeps the Original sentinel intact", async () => {
   });
   try {
     store.set(
-      "harbor.settings.audio-original",
+      "havoc.settings.audio-original",
       JSON.stringify({ preferredAudioLangs: [ORIGINAL_AUDIO_LANG, "Japanese"] }),
     );
     const { loadStoredSettings } = await import("../src/lib/settings/load");
-    const settings = loadStoredSettings("harbor.settings.audio-original");
+    const settings = loadStoredSettings("havoc.settings.audio-original");
     assert.deepEqual(settings.preferredAudioLangs, [ORIGINAL_AUDIO_LANG, "Japanese"]);
   } finally {
     if (previous) Object.defineProperty(globalThis, "localStorage", previous);

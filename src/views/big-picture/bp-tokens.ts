@@ -88,7 +88,7 @@ export const BP_TOKENS = `
      bp-queue-stage, which is exactly the drift the comment above records: the
      bar owns the last 52px of a 641px television panel and anything that guesses
      at it lays out under Menu / OK / Back.
-     This bar is HARBOR's, bp-hint-bar.tsx mounted from bp-shell. It is not a
+     This bar is HAVOC CINE's, bp-hint-bar.tsx mounted from bp-shell. It is not a
      Fire TV system overlay and it is not removable by the platform, so the only
      way a card clears it is for the layout above to reserve it. */
   --bp-hint-h: calc(clamp(52px, 6.4vh, 74px) + var(--bp-safe-y, 0px));
@@ -407,7 +407,7 @@ export const BP_TOKENS = `
   /* Top bar and hint bar, so the chrome keeps pace with the content. The tab
      rules are scoped under [data-bp-top-bar] so the shared [data-bp-chip] accent
      fill on see-alls and filter chips is not caught. The brand mark and wordmark
-     are reached structurally because HarborMark forwards only className: the
+     are reached structurally because HavocMark forwards only className: the
      first child of the brand column is the mark, the second is the wordmark. */
   [data-bp-root]:not([data-bp-tv]) [data-bp-top-bar] .col-start-1 > :first-child {
     height: calc(clamp(28px, 3.4vh, 44px) * var(--bp-up));
@@ -663,11 +663,11 @@ export const BP_TOKENS = `
   animation-fill-mode: backwards;
 }
 
-[data-bp-root] .harbor-shimmer::after {
+[data-bp-root] .havoc-shimmer::after {
   content: none;
 }
 
-[data-bp-root] .harbor-shimmer {
+[data-bp-root] .havoc-shimmer {
   background-color: var(--bp-plate-lo);
   animation: bp-plate 2000ms var(--bp-ease) infinite alternate;
 }
@@ -808,7 +808,7 @@ export const BP_TOKENS = `
     animation-iteration-count: 1 !important;
   }
   [data-bp-root] [data-bp-plate],
-  [data-bp-root] .harbor-shimmer {
+  [data-bp-root] .havoc-shimmer {
     animation: none;
   }
   /* Reduced motion replaces travel with a cross-fade, so the blanket 1ms above
@@ -819,7 +819,7 @@ export const BP_TOKENS = `
 }
 `;
 
-export const BP_STYLE_ID = "harbor-big-picture-tokens";
+export const BP_STYLE_ID = "havoc-big-picture-tokens";
 
 export function ensureBigPictureTokens(): void {
   if (typeof document === "undefined") return;

@@ -2,8 +2,8 @@
   "channel": "beta",
   "notes": {
     "1.0.2": {
-      "title": "Harbor v1.0.2 Beta",
-      "intro": "Harbor 1.0.2 focuses on making everyday use smoother and more reliable, with a better playback queue, new episode reviews, profile themes, major Continue Watching improvements, stronger Nuvio Cloud sync, a fuller Music experience, offline downloads, games improvements, and a large number of playback and platform fixes.",
+      "title": "Havoc Cine v1.0.2 Beta",
+      "intro": "Havoc Cine 1.0.2 focuses on making everyday use smoother and more reliable, with a better playback queue, new episode reviews, profile themes, major Continue Watching improvements, stronger Nuvio Cloud sync, a fuller Music experience, offline downloads, games improvements, and a large number of playback and platform fixes.",
       "sections": [
         {
           "heading": "🎬 Better Playback & Queue",
@@ -16,7 +16,7 @@
             "RAM-Only Video Buffering: Video buffering is now kept entirely in system RAM and dynamically capped based on available memory, eliminating disk thrashing and reducing playback stalls. - Settings → Playback → Video tuning → Playback buffering (@comet776).",
             "macOS Playback Speed Fix: Fixed playback stalls related to playback-speed controls on newer macOS versions. (@Talal1011)",
             "Stable Stream Switching: Switching sources no longer interrupts Continue Watching or loses the current playback position. (@Thunderhawkk)",
-            "Confirmed Source Reuse: Harbor now confirms the exact remembered release before reusing it, instead of silently falling back to a similar source. (@Thunderhawkk)",
+            "Confirmed Source Reuse: Havoc Cine now confirms the exact remembered release before reusing it, instead of silently falling back to a similar source. (@Thunderhawkk)",
             "Remembered Source Auto-Play: Continue Watching now autoplays a remembered debrid or torrent source through the picker when it needs a fresh resolve, restoring the loading transition instead of leaving you on the source list. (@Thunderhawkk)",
             "Playback History Privacy: Playback history now keeps credentials and unclassified network transports out, storing restoration identity and fingerprints instead. (@OwaisByte)",
             "Last Session Track Choices: Resuming the last session now keeps observed audio and subtitle choices, scoped to the active account and profile. (@OwaisByte)",
@@ -28,12 +28,12 @@
             "2x Mouse Hold: Hold the left mouse button on the video for temporary 2x speed. A quick tap still behaves as a normal click, and pausing or cancelling the hold restores the previous speed. (@Thunderhawkk)",
             "Faster Seek Previews: Seek-bar thumbnails on remote streams now appear with much less delay. (@Thunderhawkk)",
             "Seekr Preview Thumbnails: Add your own Seekr API key to use its preview sprites before local generation, with automatic fallback to local FFmpeg trickplay when Seekr has no match or the key is blank. - Settings → Appearance → Player layout → Seek bar → Seekr · preview thumbnails (@Thunderhawkk).",
-            "Faster Continue Watching Start: Continue Watching appears faster when Harbor launches. (@Thunderhawkk)",
+            "Faster Continue Watching Start: Continue Watching appears faster when Havoc Cine launches. (@Thunderhawkk)",
             "Original Audio Language: A new Original audio preference follows each title's original language, with a Japanese fallback for anime. - Settings → Languages & subtitles → Languages → Audio languages → choose Original (@Thunderhawkk).",
             "Subtitles Above Controls: Subtitles can now stay above the visible player controls so buttons no longer cover dialogue. - Settings → Languages & subtitles → Subtitles → Subtitle style (Look tab) → Move subtitles above player controls (@Thunderhawkk).",
             "Player Title Artwork: Show the movie or show logo instead of the plain title at the top of the player when artwork is available. - Settings → Appearance → Theme & appearance → Interface → Title text → Use title artwork in the player (@Thunderhawkk).",
             "Content Advisory Fit: The content advisory card now sizes itself to its text instead of clipping or leaving large empty space. (@Thunderhawkk)",
-            "Audio Device Fallback: If the selected audio output device is unavailable, Harbor now falls back to the system default instead of playing video without sound. (@Thunderhawkk)",
+            "Audio Device Fallback: If the selected audio output device is unavailable, Havoc Cine now falls back to the system default instead of playing video without sound. (@Thunderhawkk)",
             "Chapter Marks Off by Default: Seek-bar chapter marks now start off for new installs. (@Thunderhawkk)",
             "Advanced Subtitle Styling: Embedded playback now respects advanced mpv subtitle styles from your own configuration. (@Thunderhawkk)"
           ]
@@ -55,7 +55,7 @@
         {
           "heading": "🎨 Themes & Profile Customization",
           "items": [
-            "Per-Profile Themes: Each Harbor profile can now use its own theme. - Your profile → Edit profile → Profile theme (@Auramist).",
+            "Per-Profile Themes: Each Havoc Cine profile can now use its own theme. - Your profile → Edit profile → Profile theme (@Auramist).",
             "Custom Color Palettes: Personalize profile colors without losing your custom choices when switching palettes. - Your profile → Edit profile → Profile theme → Custom (@Auramist).",
             "New Midnight Theme: Added a new dark glass-style theme with updated cards and hover effects. - Settings → Appearance → Theme & appearance → Theme → Midnight (@3-pr).",
             "Theme Author Credits: Beta themes now show who created them. (@3-pr)",
@@ -63,7 +63,7 @@
             "Midnight Notification Indicator: Unread notifications are now shown in the account menu when using Midnight. (@3-pr)",
             "Midnight Polish: Improved hover-preview behavior and scrolling on nested pages. (@3-pr)",
             "Midnight Hover Card Shape: Added a front-card shape to the Midnight hover preview. (@3-pr)",
-            "Theme Setup Prompt: Harbor no longer steers profile owners into enabling Custom Profile just to use a theme. (@Auramist)",
+            "Theme Setup Prompt: Havoc Cine no longer steers profile owners into enabling Custom Profile just to use a theme. (@Auramist)",
             "Quoted Rating Contrast: Quoted rating cards stay opaque on themed profiles. (@Auramist)",
             "Theme Studio Layout Reset: Reset individual layout pieces in Theme Studio instead of losing the whole layout. - Settings → Appearance → Theme & appearance → Theme → open Theme Studio → layout reset controls (@Thunderhawkk).",
             "Color Editor From Theme Banner: Clicking the active theme banner now opens the colour editor directly. (@Thunderhawkk)",
@@ -77,7 +77,7 @@
           "heading": "📂 Collections & Library",
           "items": [
             "Collection Folder Hub: Multi-source collection folders now open in a dedicated hub instead of automatically choosing the first source, with Classic rows and Grid layouts. - Library → open a multi-source folder → Classic / Grid (@3-pr, @Thunderhawkk).",
-            "Remembered Folder Layouts: Choose a Classic rows or Grid layout for collection folders and Harbor will remember the layout for each folder. - Library → folder card → Edit folder images → Layout Style (@3-pr, @Thunderhawkk).",
+            "Remembered Folder Layouts: Choose a Classic rows or Grid layout for collection folders and Havoc Cine will remember the layout for each folder. - Library → folder card → Edit folder images → Layout Style (@3-pr, @Thunderhawkk).",
             "PublicMetaDB Watchlist Fix: Restored missing watchlist actions on title pages. (@comet776)",
             "Better Profile Separation: Library and watched-state data are now more reliably kept separate between profiles and accounts. (@glpc-blaze, @comet776)",
             "Custom Group Artwork & Titles: Customize the artwork and title of your library groups. - Library → My groups → edit a group → artwork and title controls (@Thunderhawkk).",
@@ -100,7 +100,7 @@
         {
           "heading": "☁️ Nuvio Cloud Improvements",
           "items": [
-            "Better Cross-Device Sync: Playback progress, watched episodes, Continue Watching, and Next Up now sync more reliably between Harbor and Nuvio Mobile. (@glpc-blaze)",
+            "Better Cross-Device Sync: Playback progress, watched episodes, Continue Watching, and Next Up now sync more reliably between Havoc Cine and Nuvio Mobile. (@glpc-blaze)",
             "Faster Watch-State Updates: Marking an episode watched or unwatched now updates related views more consistently. (@glpc-blaze)",
             "Improved Continue Watching Sync: Resume points and Continue Watching changes now stay more consistent across devices. (@glpc-blaze)",
             "Better Next Up Handling: Improved season transitions, upcoming episodes, and caught-up series behavior. (@glpc-blaze, @comet776)",
@@ -108,18 +108,18 @@
             "Synced Continue Watching Removals: Removing or dismissing a title now carries over more reliably between devices. (@glpc-blaze)",
             "Improved Trakt & Simkl Support: External tracking progress is blended into Continue Watching more cleanly with fewer duplicate cards. (@glpc-blaze)",
             "Addon Sync Improvements: Nuvio addon synchronization is more reliable and supports separate or combined display modes. - Settings → Account → Nuvio → Synced addons (@glpc-blaze).",
-            "Profile Picture Sync: Fixed profile pictures not updating correctly between Harbor and Nuvio Cloud. (@glpc-blaze, @comet776)",
+            "Profile Picture Sync: Fixed profile pictures not updating correctly between Havoc Cine and Nuvio Cloud. (@glpc-blaze, @comet776)",
             "Stronger Profile Security: Improved PIN verification and profile switching, with safer profile transfers that can roll back if a cloud migration fails. (@glpc-blaze, @comet776)",
             "Better Account Separation: Fixed several cases where watched state, progress, or profile data could appear under the wrong account or provider. (@glpc-blaze, @comet776)",
             "Safer Provider Switching: Switching between Nuvio and Stremio now does a better job of preserving your existing data. (@comet776)",
-            "Less Background Sync Work: Harbor now avoids unnecessary cloud sync activity, especially while you are watching something. (@comet776)"
+            "Less Background Sync Work: Havoc Cine now avoids unnecessary cloud sync activity, especially while you are watching something. (@comet776)"
           ]
         },
         {
           "heading": "📺 Anime & Continue Watching",
           "items": [
             "Faster Large Anime Pages: Large shows now open much faster and are less likely to freeze while loading episodes. (@3-pr, @comet776)",
-            "Improved Anime Episode Mapping: Harbor can now recover missing anime mappings, retry unavailable episode data, and better match episode artwork across seasons and sequel entries. (@comet776)",
+            "Improved Anime Episode Mapping: Havoc Cine can now recover missing anime mappings, retry unavailable episode data, and better match episode artwork across seasons and sequel entries. (@comet776)",
             "Better Anime Continue Watching: Improved matching and deduplication for anime Continue Watching cards. (@comet776)",
             "Fewer Duplicate Cards: Reduced duplicate Continue Watching entries caused by alternate IDs or manual watch states. (@comet776)",
             "Better Season Progression: Continue Watching now handles season changes, ongoing shows, and future episodes more reliably. (@glpc-blaze, @comet776)",
@@ -128,7 +128,7 @@
             "Faster Trakt & Simkl Progress: Tracking progress can appear more quickly thanks to improved local caching. (@glpc-blaze)",
             "Partial Sync Protection: Incomplete cloud sync results no longer erase valid local Continue Watching progress that was not part of the returned snapshot. (@comet776)",
             "Season-Specific Watched State: Fixed cases where watching episodes in one anime season could incorrectly mark episodes in another season as watched. (@comet776)",
-            "Episode Thumbnail Recovery: Harbor now retries episode artwork when updated stills become available. (@comet776)",
+            "Episode Thumbnail Recovery: Havoc Cine now retries episode artwork when updated stills become available. (@comet776)",
             "Higher-Quality Anime Hero Art: Anime pages now skip low-resolution or failed hero images and prefer original-size artwork. (@Thunderhawkk)",
             "AniZip Cache Reconciliation: Anime identity lookups and cached AniZip data now stay in sync. (@Thunderhawkk)",
             "Big Picture Continue Watching Advance: Big Picture now advances to the next episode, shows Up Next, and dedupes cards the same way the main app does. (@Thunderhawkk)",
@@ -143,10 +143,10 @@
         {
           "heading": "💬 Subtitles & External MPV",
           "items": [
-            "Addon Subtitles in External MPV: Harbor can now pass prepared addon subtitles to your own mpv player, filter duplicate tracks, and label tracks by subtitle source so they are easier to identify. (@momo-labsz)",
+            "Addon Subtitles in External MPV: Havoc Cine can now pass prepared addon subtitles to your own mpv player, filter duplicate tracks, and label tracks by subtitle source so they are easier to identify. (@momo-labsz)",
             "Better ASS Subtitle Support: Styled subtitles and positioned signs are preserved more accurately. (@momo-labsz)",
             "Change Font Only: Added a subtitle option that changes the font while keeping the subtitle's original styling. - Settings → Languages & subtitles → Subtitles → Subtitle style → Styled (ASS) subtitles → Change font only (@momo-labsz).",
-            "Preserved MPV Settings: Harbor now avoids overwriting more of your existing mpv subtitle settings. (@momo-labsz)",
+            "Preserved MPV Settings: Havoc Cine now avoids overwriting more of your existing mpv subtitle settings. (@momo-labsz)",
             "Localized Subtitle Settings: New subtitle options are translated across supported languages. (@momo-labsz)",
             "Clearer External MPV Subtitle List: Subtitle tracks with the same name are numbered so they can be told apart, exact duplicates are removed, and the external-player subtitle note now appears correctly in both desktop and Big Picture views. (@momo-labsz)",
             "Audio-Assisted Auto Sync: Automatic subtitle sync can use the embedded subtitle track and speech recognition as a reference, including cross-language matching. - Settings → Languages & subtitles → Subtitles → Subtitle timing (Sync tab) → Auto-sync subtitles → Match subtitles across languages (experimental) (@Thunderhawkk).",
@@ -154,7 +154,7 @@
             "Sync From Current Playback: The subtitle sync dropdown now offers syncing from the current playback position. - In the player → subtitles menu → sync controls (@Thunderhawkk).",
             "Skip Disabled Addons: Disabled cloud and local addons are no longer searched for subtitles, and toggling an addon takes effect immediately. (@Thunderhawkk)",
             "Better Track Extraction: Subtitle track extraction is more reliable and timing offsets stay isolated between tracks. (@Thunderhawkk)",
-            "Remembered Embedded Subtitles: Harbor now restores the remembered embedded subtitle track from subtitle memory instead of the resolved playback choice. (@Thunderhawkk)",
+            "Remembered Embedded Subtitles: Havoc Cine now restores the remembered embedded subtitle track from subtitle memory instead of the resolved playback choice. (@Thunderhawkk)",
             "Subtitle Extraction Stability: Fixed subtitle extraction process cleanup so it still kills and reaps ffmpeg on cancellation. (@Thunderhawkk)",
             "Anime Subtitle Search & Addon Fallback: Anime subtitle search now falls back to addon sources more reliably. (@Thunderhawkk)",
             "Embedded Timestamp Preservation: Auto sync keeps the embedded subtitle timestamps and uses them as a reference across languages. (@Thunderhawkk)",
@@ -177,7 +177,7 @@
             "Stable Row Scrolling: Row layout shifts while scrolling are fixed. (@AnessBen)",
             "Improved Ratings UI: Ratings now have better search, editing, filtering, and loading behavior. (@Auramist)",
             "Dismissible Torrents-Off Banner: The source picker's torrents-disabled banner can now be dismissed. (@Thunderhawkk)",
-            "Remembered View Filters: View filters now stay applied when Harbor evicts and restores a layer. (@Thunderhawkk)",
+            "Remembered View Filters: View filters now stay applied when Havoc Cine evicts and restores a layer. (@Thunderhawkk)",
             "Readable Live Guide: Short guide programs no longer clip into unreadable text. (@Thunderhawkk)",
             "Guide Scroll Restored: Returning from a live stream now restores your place in the guide. (@Thunderhawkk)",
             "Cleaner Big Picture Home: The addons rail has been removed from the Big Picture home, and custom posters no longer get a duplicate title overlay. (@Thunderhawkk)",
@@ -193,17 +193,17 @@
             "Faster Large Series: Reduced freezing and loading delays on shows with very large episode counts. (@3-pr, @comet776)",
             "Improved Image & Media Caching: Posters, artwork, and media data now load more reliably. (@comet776)",
             "Smoother Continue Watching: Improved Continue Watching performance and episode advancement. (@comet776)",
-            "Reduced Duplicate Cloud Work: Harbor now avoids repeated Nuvio sync pulls, duplicate cache writes, and unnecessary view refreshes, reducing background activity. (@comet776)",
-            "Linux Source Picker Stability: When using embedded mpv on Linux, Harbor now reduces source-picker animations, blur, shadows, and other compositor-heavy effects to lower GPU overhead and help prevent system freezes. (@Thunderhawkk)",
+            "Reduced Duplicate Cloud Work: Havoc Cine now avoids repeated Nuvio sync pulls, duplicate cache writes, and unnecessary view refreshes, reducing background activity. (@comet776)",
+            "Linux Source Picker Stability: When using embedded mpv on Linux, Havoc Cine now reduces source-picker animations, blur, shadows, and other compositor-heavy effects to lower GPU overhead and help prevent system freezes. (@Thunderhawkk)",
             "Linux Gamescope Stability: Fixed embedded mpv crashes related to Gamescope and Vulkan. (@Thunderhawkk)",
             "Flatpak Media Keys: Media keys now work correctly in the Flatpak build. (@Thunderhawkk)",
-            "Linux Cached Thumbnail Fix: Fixed episode stills and cached artwork appearing correctly the first time but turning blank on later views, while keeping cache access restricted to the intended Harbor directory. (@kalashnikxvxiii)",
+            "Linux Cached Thumbnail Fix: Fixed episode stills and cached artwork appearing correctly the first time but turning blank on later views, while keeping cache access restricted to the intended Havoc Cine directory. (@kalashnikxvxiii)",
             "Windows FFmpeg/FFprobe Stability: Fixed fatal Windows aborts and orphaned processes when ffmpeg/ffprobe output stalls or a timed-out child keeps its pipes open; the whole child lifetime now shares one deadline. (@7akmm)",
-            "Linux Song Identification: Harbor can identify songs on Linux from its own audio sink and matches only the stream it is playing. (@kalashnikxvxiii)",
+            "Linux Song Identification: Havoc Cine can identify songs on Linux from its own audio sink and matches only the stream it is playing. (@kalashnikxvxiii)",
             "Sensible Image Requests: TMDB backdrops are requested and resized at sensible sizes. (@kalashnikxvxiii)",
             "Storage Resilience: Uploaded badges and user records are protected from pruning, a full localStorage no longer hangs the boot splash, and EPG matches and Discover affinity are retained. (@kalashnikxvxiii)",
             "macOS Live TV Fix: Live TV multiview now works correctly on macOS. (@Talal1011)",
-            "macOS Window Fixes: Harbor no longer restores stale oversized or fullscreen window states on launch and now opens at a centered standard window size. (@3-pr)",
+            "macOS Window Fixes: Havoc Cine no longer restores stale oversized or fullscreen window states on launch and now opens at a centered standard window size. (@3-pr)",
             "macOS Playback Stability: Fixed newer macOS playback-speed stalls. (@Talal1011)",
             "macOS Embedded Layering: Fixed compositing where windowed playback showed controls over a black video surface and fullscreen playback lost the controls. (@Thunderhawkk)",
             "Faster Seek Previews: Remote seek previews appear sooner. (@Thunderhawkk)",
@@ -228,20 +228,20 @@
           ]
         },
         {
-          "heading": "📦 Shipyard & Installation",
+          "heading": "📦 Installer & Installation",
           "items": [
-            "Modular Components: Shipyard can now manage more Harbor components independently. (@Thunderhawkk)",
+            "Modular Components: Installer can now manage more Havoc Cine components independently. (@Thunderhawkk)",
             "Optional Music Module: The native Music component can now be installed or removed separately while keeping your music data. (@Thunderhawkk)",
             "Optional Extensions Runtime: Extensions can now be installed as a separate removable component. (@Thunderhawkk)",
-            "More Reliable Repairs: Improved Shipyard repair behavior when files or modules are still in use. (@Thunderhawkk)",
-            "Windows Release Installer: Tagged releases now include the Windows Shipyard installer. (@Thunderhawkk)",
+            "More Reliable Repairs: Improved Installer repair behavior when files or modules are still in use. (@Thunderhawkk)",
+            "Windows Release Installer: Tagged releases now include the Windows Installer installer. (@Thunderhawkk)",
             "macOS Intel Support: Improved support for Intel-based Macs. (@Thunderhawkk)",
             "Build Dependency Fixes: Fixed issues affecting libmpv and Java setup during builds and installation. (@Thunderhawkk)",
             "More Reliable Music Host: Improved startup, responsiveness, and shutdown behavior for the native Music module. (@Thunderhawkk)",
             "Windows Whisper Builds: Windows builds can now include Whisper speech recognition, with model download and removal managed from Settings. (@Thunderhawkk)",
-            "Installer Language Support: Shipyard detects the installed Harbor language, shows flags, and includes installer translations and preview testing. (@Thunderhawkk)",
-            "Component-Aware Build: Shipyard can build modular components independently. (@Thunderhawkk)",
-            "Music Module Path Check: Shipyard verifies the selected Music module path before installing. (@Thunderhawkk)"
+            "Installer Language Support: Installer detects the installed Havoc Cine language, shows flags, and includes installer translations and preview testing. (@Thunderhawkk)",
+            "Component-Aware Build: Installer can build modular components independently. (@Thunderhawkk)",
+            "Music Module Path Check: Installer verifies the selected Music module path before installing. (@Thunderhawkk)"
           ]
         },
         {
@@ -260,11 +260,11 @@
             "No Duplicate Audio on Loop: Repeat-one music videos no longer play audio twice. (@Thunderhawkk)",
             "YouTube Playback Past 1 MB: Music videos no longer stop after the first megabyte, using a verified extractor and a prebuffered local proxy. (@Thunderhawkk)",
             "Lyrics Retry: Transient lyric failures and timeouts are retried instead of being cached as missing lyrics. (@Thunderhawkk)",
-            "Windows Taskbar Icon: The Harbor icon now stays put during music playback. (@Thunderhawkk)",
+            "Windows Taskbar Icon: The Havoc Cine icon now stays put during music playback. (@Thunderhawkk)",
             "Discord Music RPC: Invalid asset metadata no longer causes Discord music presence to be rejected. (@Thunderhawkk)",
-            "No Ghost Discord Listening: A restored paused song no longer briefly announces itself in Discord when Harbor starts; paused music appears only after playback begins in the session. (@Thunderhawkk)",
+            "No Ghost Discord Listening: A restored paused song no longer briefly announces itself in Discord when Havoc Cine starts; paused music appears only after playback begins in the session. (@Thunderhawkk)",
             "Music Dock Timer: The dock auto-hide timer now uses the renderer timer type. (@Thunderhawkk)",
-            "Libmpv DLL Lookup: The native Music module now finds libmpv-2.dll even when Harbor is launched from outside its install directory. (@Thunderhawkk)"
+            "Libmpv DLL Lookup: The native Music module now finds libmpv-2.dll even when Havoc Cine is launched from outside its install directory. (@Thunderhawkk)"
           ]
         },
         {
@@ -285,7 +285,7 @@
         {
           "heading": "🏷️ Metadata & Artwork",
           "items": [
-            "Built-In Metadata Opt-Out: Disable Harbor's keyless built-in metadata and use addons or providers you configure instead. - Settings → Sources & library → Library & metadata → Metadata providers → Titles and descriptions → Disable built-in metadata (@Thunderhawkk).",
+            "Built-In Metadata Opt-Out: Disable Havoc Cine's keyless built-in metadata and use addons or providers you configure instead. - Settings → Sources & library → Library & metadata → Metadata providers → Titles and descriptions → Disable built-in metadata (@Thunderhawkk).",
             "Configurable Metadata Sources: Choose the order of sources for titles, descriptions, ratings, artwork, posters, season posters, season synopsis, episodes, cast, and trailers. - Settings → Sources & library → Library & metadata → Metadata providers → Metadata source priority → Configure (@Thunderhawkk).",
             "Priority Everywhere: Configured metadata priority is now honored in search, posters, Big Picture, playback, ratings, synopses, and episode data. (@Thunderhawkk)",
             "Original Language Resolution: Metadata can resolve a title's original audio language for automatic track selection and the Original audio preference. (@Thunderhawkk)",
@@ -312,18 +312,18 @@
           "heading": "🔄 Updates & Maintenance",
           "items": [
             "GitHub Release Feeds: Release notes, version history, and changelog installers now come from GitHub releases, with ETag revalidation and bundled offline notes. (@Thunderhawkk)",
-            "Verified Shipyard Installers: Windows updates are staged and verified through Shipyard, with safe fallbacks for unsigned builds and macOS. (@Thunderhawkk)",
+            "Verified Installer Installers: Windows updates are staged and verified through Installer, with safe fallbacks for unsigned builds and macOS. (@Thunderhawkk)",
             "Skip Incomplete Releases: Releases without a complete asset set are ignored by the updater. (@Thunderhawkk)",
             "Beta Channel Respect: The updater ignores drafts and utility tags and respects your chosen release channel. (@Thunderhawkk)",
             "Release Channel Display: The update card now shows which release channel you are on. (@Thunderhawkk)",
-            "Safer Installer Downloads: Generic installer downloads go to %TEMP%\\harbor-installers instead of your Downloads folder. (@Thunderhawkk)"
+            "Safer Installer Downloads: Generic installer downloads go to %TEMP%\\havoc-installers instead of your Downloads folder. (@Thunderhawkk)"
           ]
         },
         {
           "heading": "🛠️ More Fixes",
           "items": [
             "Fixed adult installed addons appearing in global search results. (@1iiron)",
-            "Fixed Settings release links pointing to the wrong Harbor repository. (@1iiron)",
+            "Fixed Settings release links pointing to the wrong Havoc Cine repository. (@1iiron)",
             "Fixed profile pictures not updating consistently across Nuvio and Stremio modes. (@glpc-blaze)",
             "Fixed Continue Watching entries disappearing after episodes were marked watched. (@glpc-blaze)",
             "Fixed duplicate manually watched cards in Continue Watching. (@comet776)",

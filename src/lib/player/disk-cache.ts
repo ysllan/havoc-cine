@@ -65,7 +65,7 @@ export async function changeDiskCache(
   }
 }
 
-/** The legacy cleanup removes `<dir>/harbor-playback-cache`; skip that while the disk cache writes there. */
+/** The legacy cleanup removes `<dir>/havoc-playback-cache`; skip that while the disk cache writes there. */
 export function legacyCleanupDeletesActiveCache(
   s: DiskCacheSettings & Pick<Settings, "playbackCacheDir">,
 ): boolean {

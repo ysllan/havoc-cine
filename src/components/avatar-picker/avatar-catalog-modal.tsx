@@ -235,7 +235,7 @@ export function AvatarCatalogModal({
             onClick={onClose}
             type="button"
             aria-label={t("common.close")}
-            className="harbor-press-pop flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-elevated hover:text-ink"
+            className="havoc-press-pop flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-elevated hover:text-ink"
           >
             <X size={18} strokeWidth={2.2} />
           </button>
@@ -371,7 +371,7 @@ function Disclaimer() {
         <div className="animate-popover-in absolute start-0 top-full z-20 mt-1.5 w-[300px] rounded-md border border-edge-soft bg-elevated/97 px-3.5 py-3 text-start shadow-[0_18px_50px_-15px_rgba(0,0,0,0.7)] backdrop-blur-md">
           <p className="text-[12px] leading-relaxed text-ink-muted">
             {t(
-              "These avatars are Harbor originals. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.",
+              "These avatars are Havoc Cine originals. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.",
             )}
           </p>
         </div>

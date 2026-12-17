@@ -4,11 +4,11 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const BASE =
-  process.env.HARBOR_FONTS_BASE ??
+  process.env.HAVOC_FONTS_BASE ??
   "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/SubsetOTF/JP";
 
 const OFL =
-  process.env.HARBOR_OFL_BASE ??
+  process.env.HAVOC_OFL_BASE ??
   "https://raw.githubusercontent.com/google/fonts/2796410152d4f9524b68ed46e69c1b60f8e0f7c3/ofl";
 
 const FONTS = [
@@ -55,7 +55,7 @@ for (const f of FONTS) {
   if (!res.ok) {
     console.error(`[fonts] download failed (${res.status} ${res.statusText}) for ${f.file}`);
     console.error(
-      "[fonts] set HARBOR_FONTS_BASE to a mirror, or drop the .otf into src-tauri/fonts/ by hand",
+      "[fonts] set HAVOC_FONTS_BASE to a mirror, or drop the .otf into src-tauri/fonts/ by hand",
     );
     process.exit(1);
   }

@@ -42,7 +42,7 @@ const source = {
   createdAt: 1,
   updatedAt: 2,
 };
-const key = "harbor.collections.fixture-profile";
+const key = "havoc.collections.fixture-profile";
 const initial = JSON.stringify([
   { id: "existing", name: "Existing fixture", items: [], custom: { preserved: true } },
 ]);
@@ -161,7 +161,7 @@ async function harness(persisted = initial) {
     value: dom.window.localStorage,
   });
   localStorage.setItem(
-    "harbor.profiles.v1",
+    "havoc.profiles.v1",
     JSON.stringify({
       activeId: "fixture-profile",
       profiles: [{ id: "fixture-profile", settingsLinked: false }],

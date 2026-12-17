@@ -26,7 +26,7 @@ export type NytSnapshot = {
   lists: NytList[];
 };
 
-const KEY = "harbor.ebook.nyt.v1";
+const KEY = "havoc.ebook.nyt.v1";
 const API = "https://api.nytimes.com/svc/books/v3/lists/full-overview.json";
 const FRESH_MS = 7 * 24 * 60 * 60 * 1000;
 const CHECK_EVERY_MS = 6 * 60 * 60 * 1000;

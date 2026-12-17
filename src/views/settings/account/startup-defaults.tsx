@@ -29,13 +29,13 @@ export function StartupDefaults() {
   useEffect(() => {
     if (!isNuvio) return;
     const onNuvioChange = () => setNuvioState(loadNuvioState());
-    window.addEventListener("harbor:nuvio-state-changed", onNuvioChange);
-    window.addEventListener("harbor:nuvio-profile-changed", onNuvioChange);
-    window.addEventListener("harbor:nuvio-profiles-updated", onNuvioChange);
+    window.addEventListener("havoc:nuvio-state-changed", onNuvioChange);
+    window.addEventListener("havoc:nuvio-profile-changed", onNuvioChange);
+    window.addEventListener("havoc:nuvio-profiles-updated", onNuvioChange);
     return () => {
-      window.removeEventListener("harbor:nuvio-state-changed", onNuvioChange);
-      window.removeEventListener("harbor:nuvio-profile-changed", onNuvioChange);
-      window.removeEventListener("harbor:nuvio-profiles-updated", onNuvioChange);
+      window.removeEventListener("havoc:nuvio-state-changed", onNuvioChange);
+      window.removeEventListener("havoc:nuvio-profile-changed", onNuvioChange);
+      window.removeEventListener("havoc:nuvio-profiles-updated", onNuvioChange);
     };
   }, [isNuvio]);
 
@@ -68,7 +68,7 @@ export function StartupDefaults() {
     if (isNuvio) {
       update({ nuvioDefaultProfileId: v });
       try {
-        for (const storageKey of ["harbor.settings.shared", "harbor.settings"]) {
+        for (const storageKey of ["havoc.settings.shared", "havoc.settings"]) {
           const raw = localStorage.getItem(storageKey);
           const parsed = raw ? JSON.parse(raw) : {};
           parsed.nuvioDefaultProfileId = v;
@@ -88,7 +88,7 @@ export function StartupDefaults() {
           icon={<Clock size={18} strokeWidth={2} />}
           label={t("Who's watching")}
           desc={t(
-            "Choose when Harbor asks you to pick a profile. Timed prompts appear when you return to Harbor.",
+            "Choose when Havoc Cine asks you to pick a profile. Timed prompts appear when you return to Havoc Cine.",
           )}
         >
           <Segmented<Interval>

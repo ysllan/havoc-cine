@@ -259,7 +259,7 @@ test("saved ROM identity stays IGDB before and after enrichment and survives per
     readSavedGames("raw-rom-fixture").map((game) => game.id),
     ["igdb:42", "steam:99"],
   );
-  data.set("harbor.games.saved.v1:legacy-rom", JSON.stringify([selected]));
+  data.set("havoc.games.saved.v1:legacy-rom", JSON.stringify([selected]));
   assert.equal(readSavedGames("legacy-rom")[0]?.id, "igdb:42");
 });
 

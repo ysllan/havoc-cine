@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import type { NuvioProfile, ProfilePushPayload } from "../src/lib/nuvio/nuvio-types";
 
-test("HarborNameSync: strict profile isolation and protection from automatic renaming", () => {
-  // Simulates HarborNameSync apply logic
+test("HavocNameSync: strict profile isolation and protection from automatic renaming", () => {
+  // Simulates HavocNameSync apply logic
   const runApply = (
     alias: string,
     activeProfile: { id: string; name: string; isPrimary: boolean; kid: any | null } | null,
@@ -26,20 +26,20 @@ test("HarborNameSync: strict profile isolation and protection from automatic ren
     renames.push({ id, name: patch.name });
   };
 
-  // Scenario 1: User is in Nuvio mode with Profile A active (Slot 1), and Harbor cloud alias is "B"
+  // Scenario 1: User is in Nuvio mode with Profile A active (Slot 1), and Havoc Cine cloud alias is "B"
   const nuvioProfileA = { id: "nuvio-1", name: "Profile A", isPrimary: true, kid: null };
   runApply("Profile B", nuvioProfileA, true, mockUpdate);
-  assert.equal(renames.length, 0, "HarborNameSync must NEVER rename a Nuvio profile");
+  assert.equal(renames.length, 0, "HavocNameSync must NEVER rename a Nuvio profile");
 
   // Scenario 2: User is in Nuvio mode with Profile B active (Slot 2, secondary)
   const nuvioProfileB = { id: "nuvio-2", name: "Profile B", isPrimary: false, kid: null };
   runApply("Profile A", nuvioProfileB, true, mockUpdate);
-  assert.equal(renames.length, 0, "HarborNameSync must NEVER rename a secondary Nuvio profile");
+  assert.equal(renames.length, 0, "HavocNameSync must NEVER rename a secondary Nuvio profile");
 
   // Scenario 3: User is in Stremio mode with a secondary profile active (e.g. "Guest" or "Kids")
   const stremioSecondary = { id: "p_secondary", name: "Profile B", isPrimary: false, kid: null };
   runApply("Primary Owner", stremioSecondary, false, mockUpdate);
-  assert.equal(renames.length, 0, "HarborNameSync must NEVER rename secondary Stremio profiles");
+  assert.equal(renames.length, 0, "HavocNameSync must NEVER rename secondary Stremio profiles");
 
   // Scenario 4: User is in Stremio mode with the Primary profile active
   const stremioPrimary = { id: "p_primary", name: "Old Primary Name", isPrimary: true, kid: null };
@@ -49,8 +49,8 @@ test("HarborNameSync: strict profile isolation and protection from automatic ren
   assert.equal(renames[0].name, "New Primary Name");
 });
 
-test("HarborNameSync save: never pushes secondary profile or Nuvio profile names to Harbor author alias", () => {
-  const shouldSaveToHarborAlias = (
+test("HavocNameSync save: never pushes secondary profile or Nuvio profile names to Havoc Cine author alias", () => {
+  const shouldSaveToHavocAlias = (
     isNuvio: boolean,
     activeProfile: { isPrimary: boolean } | null,
   ) => {
@@ -59,24 +59,24 @@ test("HarborNameSync save: never pushes secondary profile or Nuvio profile names
   };
 
   assert.equal(
-    shouldSaveToHarborAlias(true, { isPrimary: true }),
+    shouldSaveToHavocAlias(true, { isPrimary: true }),
     false,
-    "Nuvio mode must not push alias to Harbor",
+    "Nuvio mode must not push alias to Havoc Cine",
   );
   assert.equal(
-    shouldSaveToHarborAlias(true, { isPrimary: false }),
+    shouldSaveToHavocAlias(true, { isPrimary: false }),
     false,
-    "Nuvio secondary must not push alias to Harbor",
+    "Nuvio secondary must not push alias to Havoc Cine",
   );
   assert.equal(
-    shouldSaveToHarborAlias(false, { isPrimary: false }),
+    shouldSaveToHavocAlias(false, { isPrimary: false }),
     false,
-    "Stremio secondary must not push alias to Harbor",
+    "Stremio secondary must not push alias to Havoc Cine",
   );
   assert.equal(
-    shouldSaveToHarborAlias(false, { isPrimary: true }),
+    shouldSaveToHavocAlias(false, { isPrimary: true }),
     true,
-    "Stremio primary should push alias to Harbor",
+    "Stremio primary should push alias to Havoc Cine",
   );
 });
 
@@ -161,13 +161,13 @@ test("ProfileIdentitySync: prevents Nuvio profile names from leaking into togeth
   );
 
   const avatarSyncFile = fs.readFileSync(
-    path.resolve("src/components/harbor-avatar-sync.tsx"),
+    path.resolve("src/components/havoc-avatar-sync.tsx"),
     "utf8",
   );
   assert.match(
     avatarSyncFile,
     /if\s*\(!author\s*\|\|\s*isNuvio\)\s*return;/,
-    "HarborAvatarSync must never push Nuvio profile avatars to Harbor author ecosystem",
+    "HavocAvatarSync must never push Nuvio profile avatars to Havoc Cine author ecosystem",
   );
 
   const profilesFile = fs.readFileSync(path.resolve("src/lib/profiles.tsx"), "utf8");

@@ -181,7 +181,7 @@ export function MyThemeRow({
               <Loader2 size={17} className="animate-spin" /> {tr("Loading history")}
             </span>
           ) : versions && versions.length > 0 ? (
-            <div className="harbor-settings-group">
+            <div className="havoc-settings-group">
               {versions
                 .slice()
                 .sort((a, b) => b.v - a.v)

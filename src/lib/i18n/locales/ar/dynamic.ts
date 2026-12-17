@@ -67,11 +67,11 @@ const dynamic: Record<string, string> = {
   Opening: "البداية",
   Packaged: "مجمّع",
   "Pick a list to view it.": "اختر قائمة لعرضها.",
-  "Pick a source once and Harbor keeps playing the rest of that season from the same release, no re-picking. Works best with a debrid season pack. Skipped for anime.":
+  "Pick a source once and Havoc Cine keeps playing the rest of that season from the same release, no re-picking. Works best with a debrid season pack. Skipped for anime.":
     "اختر مصدرًا مرة واحدة، وسيواصل HAVOC CINE تشغيل بقية الموسم من الإصدار نفسه دون إعادة الاختيار. يعمل بأفضل صورة مع حزمة موسم عبر debrid، ولا يُستخدم مع الأنمي.",
   "Play, then tap the line you hear at two spots (one early, one late) to fix drift.":
     "شغّل الفيديو، ثم اضغط السطر الذي تسمعه عند نقطتين، واحدة مبكرة وأخرى متأخرة، لتصحيح الانحراف.",
-  "Plays + ratings sync from Harbor to Trakt.tv.":
+  "Plays + ratings sync from Havoc Cine to Trakt.tv.":
     "تتزامن المشاهدات والتقييمات من HAVOC CINE إلى Trakt.tv.",
   "Refresh list": "تحديث القائمة",
   "Reset offset": "إعادة ضبط الإزاحة",
@@ -83,8 +83,8 @@ const dynamic: Record<string, string> = {
   "Save cancelled.": "أُلغي الحفظ.",
   "Save credentials": "حفظ بيانات الاعتماد",
   "Save sync": "حفظ المزامنة",
-  "Saved harbor-anime-diagnostics.txt ({n} entries). Send us that file.":
-    "تم حفظ harbor-anime-diagnostics.txt وفيه {n} إدخال. أرسل إلينا هذا الملف.",
+  "Saved havoc-anime-diagnostics.txt ({n} entries). Send us that file.":
+    "تم حفظ havoc-anime-diagnostics.txt وفيه {n} إدخال. أرسل إلينا هذا الملف.",
   "Saved {n} entries to {path}. Send us that file.":
     "تم حفظ {n} إدخال في {path}. أرسل إلينا هذا الملف.",
   "Saves a .txt of your watched anime + series entries so we can see the exact shape and finish the fix. Just titles, ids, and episode numbers.":

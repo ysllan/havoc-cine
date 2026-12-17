@@ -29,7 +29,7 @@ export default {
   "games.dock.client": "在 {launcher} 中打开",
   "games.dock.openClient": "在 {launcher} 中打开 {name}",
   "games.sidebar.menu": "HAVOC CINE 菜单",
-  "games.sidebar.harbor": "返回 HAVOC CINE",
+  "games.sidebar.havoc": "返回 HAVOC CINE",
   "games.sidebar.shelf": "游戏库分类",
   "games.sidebar.allGames": "所有游戏",
   "games.sidebar.expand": "展开游戏列表",

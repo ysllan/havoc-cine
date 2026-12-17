@@ -1,4 +1,4 @@
-export const TRACKER_PROGRESS_EVENT = "harbor:tracker-progress-updated";
+export const TRACKER_PROGRESS_EVENT = "havoc:tracker-progress-updated";
 
 export type TrackerProgressSource = "trakt" | "simkl";
 

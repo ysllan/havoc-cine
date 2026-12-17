@@ -8,7 +8,7 @@ import { detailEditionTarget } from "./detail-edition";
 import { sourceListingGame } from "./source-listing";
 import { durableSetItem } from "@/lib/durable-store";
 
-const key = (profile: string) => `harbor.games.saved.v1:${profile}`;
+const key = (profile: string) => `havoc.games.saved.v1:${profile}`;
 
 export function readSavedGames(profile: string): GameSummary[] {
   try {

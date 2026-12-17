@@ -1,6 +1,6 @@
 import { execSync } from "node:child_process";
 
-const PKG = "app.harbor";
+const PKG = "gg.havoc.cine";
 const KEYS = { right: 22, left: 21, up: 19, down: 20, ok: 23 };
 
 const argv = Object.fromEntries(
@@ -105,7 +105,7 @@ if (!pwr.on) {
 }
 const app = foreground();
 if (app !== PKG) {
-  say(`${app} is in the foreground, not ${PKG}. Open Harbor and rerun.`);
+  say(`${app} is in the foreground, not ${PKG}. Open Havoc Cine and rerun.`);
   process.exit(1);
 }
 

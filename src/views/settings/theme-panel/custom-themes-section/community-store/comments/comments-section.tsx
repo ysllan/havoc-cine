@@ -29,7 +29,7 @@ export function CommentsSection({ themeId }: { themeId: string }) {
 
   return (
     <section className="flex flex-col gap-4">
-      <h3 className="harbor-settings-label flex items-center gap-2">
+      <h3 className="havoc-settings-label flex items-center gap-2">
         <MessageSquare size={16} className="text-ink-subtle" />
         {t("Comments")}
         {comments.length > 0 && (

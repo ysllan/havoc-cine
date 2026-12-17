@@ -1,9 +1,9 @@
 import { safeFetch } from "@/lib/safe-fetch";
 import { readSharedSecret, writeSharedSecret } from "@/lib/secret-store";
 
-const KEY = "harbor.refract.key.v1";
-const ENABLED_KEY = "harbor.refract.enabled.v1";
-const AUTO_THRESHOLD_KEY = "harbor.refract.auto-threshold.v1";
+const KEY = "havoc.refract.key.v1";
+const ENABLED_KEY = "havoc.refract.enabled.v1";
+const AUTO_THRESHOLD_KEY = "havoc.refract.auto-threshold.v1";
 export const REFRACT_AUTO_THRESHOLDS = ["3m", "5m", "10m", 50, 60, 70, 80, 85] as const;
 export type RefractAutoThreshold = (typeof REFRACT_AUTO_THRESHOLDS)[number];
 const DEFAULT_AUTO_THRESHOLD: RefractAutoThreshold = 70;
@@ -35,7 +35,7 @@ export function getRefractKey(): string | null {
 }
 export function saveRefractKey(value: string | null): void {
   writeSharedSecret(KEY, value?.trim() || null);
-  window.dispatchEvent(new Event("harbor:refract-auth-changed"));
+  window.dispatchEvent(new Event("havoc:refract-auth-changed"));
 }
 export function refractEnabled(): boolean {
   try {
@@ -221,7 +221,7 @@ export async function writeRefractWatchlist(
 }
 
 let watchlistMessage = "";
-const WATCHLIST_EVENT = "harbor:refract-watchlist-changed";
+const WATCHLIST_EVENT = "havoc:refract-watchlist-changed";
 export function refractWatchlistStatus(): string {
   return watchlistMessage;
 }

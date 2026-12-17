@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HavocMark } from "@/components/icons/havoc-mark";
 import uploadGlyph from "@/assets/nav-icons/download.svg?raw";
 import { resizeAvatar } from "./account/avatar-utils";
 import { pushAvatarToEcosystem } from "@/lib/account/avatar-sync";
@@ -67,7 +67,7 @@ const PAGE_LABELS: Record<string, string> = {
   "webhooks.destinations": "Notification destinations",
   "webhooks.what": "Notification sources",
   "webhooks.rules": "Notification rules",
-  "relay.status": "Harbor Relay",
+  "relay.status": "Havoc Cine Relay",
   "relay.manage": "Manage relay",
   "advanced.system": "Startup & system",
   "advanced.repair": "Repair & diagnostics",
@@ -132,8 +132,8 @@ function RailAccount() {
   useEffect(() => subscribeAuthor(() => setAuthor(currentAuthor())), []);
   const { settings, update } = useSettings();
   const isNuvio = settings.accountProvider === "nuvio" || isNuvioProviderActive();
-  const harborAvatar =
-    isNuvio || settings.harborAvatar?.startsWith("/kids/avatars/") ? null : settings.harborAvatar;
+  const havocAvatar =
+    isNuvio || settings.havocAvatar?.startsWith("/kids/avatars/") ? null : settings.havocAvatar;
   const onPickAvatar = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = "";
@@ -145,7 +145,7 @@ function RailAccount() {
         const slot = activeProfile ? parseInt(activeProfile.id.replace(/\D/g, ""), 10) || 1 : 1;
         void updateNuvioProfile(slot, { avatarUrl: dataUrl });
       } else {
-        update({ harborAvatar: dataUrl });
+        update({ havocAvatar: dataUrl });
         if (activeProfile) updateProfile(activeProfile.id, { avatar: dataUrl });
       }
     } catch (err) {
@@ -170,7 +170,7 @@ function RailAccount() {
         <ProfileAvatar
           profile={activeProfile}
           user={isNuvio ? null : user}
-          fallbackAvatar={isNuvio ? null : harborAvatar}
+          fallbackAvatar={isNuvio ? null : havocAvatar}
           size="lg"
         />
         <span
@@ -217,8 +217,8 @@ function SectionRow({
       className={`hset-rail-row ${on ? "is-on" : ""}`}
     >
       <span className="hset-rail-chip">
-        {tab?.icon === "Harbor" ? (
-          <HarborMark className="h-5 w-5" />
+        {tab?.icon === "Havoc Cine" ? (
+          <HavocMark className="h-5 w-5" />
         ) : tab?.img ? (
           <img
             src={tab.img}
@@ -278,7 +278,7 @@ export function SettingsSidebar({
     return (
       <nav
         id="hset-page-navigation"
-        data-harbor-sidebar
+        data-havoc-sidebar
         data-tv-nav-zone
         className="hset-rail"
         aria-label={t("Settings")}
@@ -340,7 +340,7 @@ export function SettingsSidebar({
   return (
     <nav
       id="hset-page-navigation"
-      data-harbor-sidebar
+      data-havoc-sidebar
       data-tv-nav-zone
       className="hset-rail"
       aria-label={t("Settings")}

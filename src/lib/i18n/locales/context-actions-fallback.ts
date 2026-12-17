@@ -132,24 +132,24 @@ const contextActionsFallback: Record<string, string> = {
   "Could not check watched status: {providers}": "Could not check watched status: {providers}",
   "Delete local copy only": "Delete local copy only",
   "Harbor will check your account and remove this collection there if it exists, then remove the local collection. Other account collections are preserved.":
-    "Harbor will check your account and remove this collection there if it exists, then remove the local collection. Other account collections are preserved.",
+    "HAVOC CINE will check your account and remove this collection there if it exists, then remove the local collection. Other account collections are preserved.",
   "Local-only deletion removes this collection from this device. Any copy in your Harbor account remains unchanged; its current status has not been verified.":
-    "Local-only deletion removes this collection from this device. Any copy in your Harbor account remains unchanged; its current status has not been verified.",
+    "Local-only deletion removes this collection from this device. Any copy in your HAVOC CINE account remains unchanged; its current status has not been verified.",
   "Retry account check": "Retry account check",
   "The account collection data could not be read safely.":
     "The account collection data could not be read safely.",
   "The Harbor account changed while reading its collections.":
-    "The Harbor account changed while reading its collections.",
+    "The HAVOC CINE account changed while reading its collections.",
   "The Harbor account collections could not be read.":
-    "The Harbor account collections could not be read.",
-  "The Harbor account could not be verified.": "The Harbor account could not be verified.",
+    "The HAVOC CINE account collections could not be read.",
+  "The Harbor account could not be verified.": "The HAVOC CINE account could not be verified.",
   "The server did not confirm access to your complete account collections.":
     "The server did not confirm access to your complete account collections.",
   "Your Harbor account copy could not be checked. Nothing was deleted. You can retry, or delete only the local copy and leave any account copy unchanged.":
-    "Your Harbor account copy could not be checked. Nothing was deleted. You can retry, or delete only the local copy and leave any account copy unchanged.",
+    "Your HAVOC CINE account copy could not be checked. Nothing was deleted. You can retry, or delete only the local copy and leave any account copy unchanged.",
   "Updated: {providers}.": "Updated: {providers}.",
   "No changes were made.": "No changes were made.",
-  "Harbor watchlist cache": "Harbor watchlist cache",
+  "Harbor watchlist cache": "HAVOC CINE watchlist cache",
   "Stremio cleared this title's history for the previous account. The active profile or account changed; the current view was kept.":
     "Stremio cleared this title's history for the previous account. The active profile or account changed; the current view was kept.",
   "Simkl removal also deletes watched history. Manage this title in Simkl.":
@@ -200,9 +200,9 @@ const contextActionsFallback: Record<string, string> = {
     "Your profile items could not be read safely. No changes were made.",
   "Sign in to publish your collections.": "Sign in to publish your collections.",
   "The active profile or Harbor account changed. Reopen the collection action.":
-    "The active profile or Harbor account changed. Reopen the collection action.",
+    "The active profile or HAVOC CINE account changed. Reopen the collection action.",
   "The Harbor account changed. Reopen the collection action.":
-    "The Harbor account changed. Reopen the collection action.",
+    "The HAVOC CINE account changed. Reopen the collection action.",
   "The server response did not confirm the requested collections. Your local collections were kept; refresh the published collection before retrying.":
     "The server response did not confirm the requested collections. Your local collections were kept; refresh the published collection before retrying.",
   "The server accepted the collection changes, but the local profile or account changed. Reopen the collection to reconcile its state.":
@@ -385,7 +385,7 @@ const contextActionsFallback: Record<string, string> = {
   "Remove {count} downloads and delete their saved or partial files? Folders are kept.\n\n{details}":
     "Remove {count} downloads and delete their saved or partial files? Folders are kept.\n\n{details}",
   "Remove {count} PDF print records from Downloads? Harbor did not save these PDF files.":
-    "Remove {count} PDF print records from Downloads? Harbor did not save these PDF files.",
+    "Remove {count} PDF print records from Downloads? HAVOC CINE did not save these PDF files.",
   "Remove @{handle} from your friends?": "Remove @{handle} from your friends?",
   "Remove friend…": "Remove friend…",
   'Remove from "{name}"': 'Remove from "{name}"',
@@ -398,8 +398,8 @@ const contextActionsFallback: Record<string, string> = {
   "Shared copies on your profile are preserved.": "Shared copies on your profile are preserved.",
   "Sign in and reopen the share dialog.": "Sign in and reopen the share dialog.",
   "Sign in to Harbor to add items to your profile.":
-    "Sign in to Harbor to add items to your profile.",
-  "Sign in to Harbor to open your profile.": "Sign in to Harbor to open your profile.",
+    "Sign in to HAVOC CINE to add items to your profile.",
+  "Sign in to Harbor to open your profile.": "Sign in to HAVOC CINE to open your profile.",
   "Sign in to perform this action.": "Sign in to perform this action.",
   "Simkl did not confirm plan-to-watch status.": "Simkl did not confirm plan-to-watch status.",
   "Simkl disconnected.": "Simkl disconnected.",
@@ -417,7 +417,7 @@ const contextActionsFallback: Record<string, string> = {
   "The active profile or account changed. Reopen the comment menu.":
     "The active profile or account changed. Reopen the comment menu.",
   "The active profile or Harbor account changed. Reopen the share dialog.":
-    "The active profile or Harbor account changed. Reopen the share dialog.",
+    "The active profile or HAVOC CINE account changed. Reopen the share dialog.",
   "The active profile or Stremio account changed. Reopen the menu.":
     "The active profile or Stremio account changed. Reopen the menu.",
   "The browser could not copy this image.": "The browser could not copy this image.",
@@ -442,7 +442,7 @@ const contextActionsFallback: Record<string, string> = {
   "The episode identity is invalid.": "The episode identity is invalid.",
   "The friend request is no longer available.": "The friend request is no longer available.",
   "The Harbor account changed. Reopen the delete confirmation.":
-    "The Harbor account changed. Reopen the delete confirmation.",
+    "The HAVOC CINE account changed. Reopen the delete confirmation.",
   "The image content does not match its reported format.":
     "The image content does not match its reported format.",
   "The image is too large (maximum 32 MB).": "The image is too large (maximum 32 MB).",
@@ -509,7 +509,7 @@ const contextActionsFallback: Record<string, string> = {
   "This item is no longer available.": "This item is no longer available.",
   "This item is no longer in the source.": "This item is no longer in the source.",
   "This item opened a PDF print dialog; Harbor has no saved file to open.":
-    "This item opened a PDF print dialog; Harbor has no saved file to open.",
+    "This item opened a PDF print dialog; HAVOC CINE has no saved file to open.",
   "This page is already refreshing.": "This page is already refreshing.",
   "This page refresh is no longer available.": "This page refresh is no longer available.",
   "This removes the collection and its title memberships.":
@@ -551,7 +551,7 @@ const contextActionsFallback: Record<string, string> = {
   "Open the menu again to continue playback.": "Open the menu again to continue playback.",
   "Playback continuation is already opening.": "Playback continuation is already opening.",
   "Local playback requires the Harbor desktop application.":
-    "Local playback requires the Harbor desktop application.",
+    "Local playback requires the HAVOC CINE desktop application.",
   "The last video file could not be accessed.": "The last video file could not be accessed.",
   "Last playback changed. Open the menu again.": "Last playback changed. Open the menu again.",
   "This playback has finished. Choose Play from beginning to restart it.":

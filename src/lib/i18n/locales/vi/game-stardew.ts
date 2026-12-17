@@ -21,7 +21,7 @@ export default {
   "games.stardew.refresh": "Làm mới bản mod",
 
   "games.stardew.import": "Nhập ZIP bản mod",
-  "games.stardew.manage": "Quản lý bằng Harbor",
+  "games.stardew.manage": "Quản lý bằng HAVOC CINE",
   "games.stardew.manageNote":
     "Nhập bản mod SMAPI đã tải để quản lý tại đây. Nhập ZIP phiên bản mới để cập nhật.",
   "games.stardew.previous": "Phiên bản trước",

@@ -83,10 +83,10 @@ const used: Record<string, string> = {
   "German Cinema": "Deutsches Kino",
   "German Films": "Deutsche Filme",
   "Harbor Rank scores a whole career, not a single hit. Four things move a rank: how good the work is on average, how much of it earned wide acclaim, the major awards it won, and how often the person carried the work as a lead. Each pillar is weighted, added up, then adjusted for the breadth and recency of the body of work. Every number that feeds a score is shown on the card, so you can always see why.":
-    "Harbor Rank bewertet eine ganze Karriere, nicht nur einen einzelnen Erfolg. Vier Faktoren bestimmen den Rang: wie gut die Werke im Durchschnitt sind, wie viele davon breite Anerkennung fanden, welche bedeutenden Auszeichnungen sie erhielten und wie oft die Person eine tragende Hauptrolle übernahm. Jeder Bereich wird gewichtet und zur Gesamtwertung addiert, die anschließend an Umfang und Aktualität des Gesamtwerks angepasst wird. Jede Zahl, die in die Wertung einfließt, wird auf der Karte angezeigt, sodass du jederzeit nachvollziehen kannst, wie sie zustande kommt.",
-  "Harbor could not find these": "Harbor konnte diese nicht finden",
+    "HAVOC CINE Rank bewertet eine ganze Karriere, nicht nur einen einzelnen Erfolg. Vier Faktoren bestimmen den Rang: wie gut die Werke im Durchschnitt sind, wie viele davon breite Anerkennung fanden, welche bedeutenden Auszeichnungen sie erhielten und wie oft die Person eine tragende Hauptrolle übernahm. Jeder Bereich wird gewichtet und zur Gesamtwertung addiert, die anschließend an Umfang und Aktualität des Gesamtwerks angepasst wird. Jede Zahl, die in die Wertung einfließt, wird auf der Karte angezeigt, sodass du jederzeit nachvollziehen kannst, wie sie zustande kommt.",
+  "Harbor could not find these": "HAVOC CINE konnte diese nicht finden",
   "Harbor loads the native svpflow filter through VapourSynth and starts SVP Manager when available. Restart playback to apply.":
-    "Harbor lädt den nativen svpflow-Filter über VapourSynth und startet, falls verfügbar, SVP Manager. Starte die Wiedergabe neu, um die Änderung anzuwenden.",
+    "HAVOC CINE lädt den nativen svpflow-Filter über VapourSynth und startet, falls verfügbar, SVP Manager. Starte die Wiedergabe neu, um die Änderung anzuwenden.",
   "Harbor's own menus and labels. Subtitle languages come later, and you can change both in Settings.":
     "Harbors eigene Menüs und Beschriftungen. Untertitelsprachen folgen später, und du kannst beides in den Einstellungen ändern.",
   "Hide breakdown": "Aufschlüsselung ausblenden",
@@ -101,7 +101,7 @@ const used: Record<string, string> = {
   "How cards look across Home, Discover, and your library. The preview updates live.":
     "So sehen Karten auf der Startseite, unter Entdecken und in deiner Mediathek aus. Die Vorschau wird live aktualisiert.",
   "How long Harbor waits for each addon to return streams. Aggregators that search many sources can need 45s or more. Results appear as each addon answers, so a longer wait never delays the fast ones.":
-    "So lange wartet Harbor bei jedem Add-on auf Streams. Aggregatoren, die viele Quellen durchsuchen, können 45 s oder länger benötigen. Ergebnisse erscheinen, sobald das jeweilige Add-on antwortet, daher verzögert eine längere Wartezeit niemals die schnellen Add-ons.",
+    "So lange wartet HAVOC CINE bei jedem Add-on auf Streams. Aggregatoren, die viele Quellen durchsuchen, können 45 s oder länger benötigen. Ergebnisse erscheinen, sobald das jeweilige Add-on antwortet, daher verzögert eine längere Wartezeit niemals die schnellen Add-ons.",
   "How the four pillars are weighted": "Gewichtung der vier Säulen",
   "How this is ranked": "So entsteht diese Rangliste",
   "IMDb Top": "IMDb-Topliste",
@@ -119,7 +119,7 @@ const used: Record<string, string> = {
   "Install more shaders in Settings, Shaders to switch between them here.":
     "Installiere unter Einstellungen > Shader weitere Shader, um hier zwischen ihnen zu wechseln.",
   "Installed and detected. Harbor found the native svpflow plugins and VapourSynth script library.":
-    "Installiert und erkannt. Harbor hat die nativen svpflow-Plugins und die VapourSynth-Skriptbibliothek gefunden.",
+    "Installiert und erkannt. HAVOC CINE hat die nativen svpflow-Plugins und die VapourSynth-Skriptbibliothek gefunden.",
   "Installed packs": "Installierte Pakete",
   "Installed shaders": "Installierte Shader",
   "Invited by {name}": "Von {name} eingeladen",
@@ -130,7 +130,7 @@ const used: Record<string, string> = {
   "Korean Films": "Koreanische Filme",
   "Last source tried": "Zuletzt ausprobierte Quelle",
   "Leftover installers from past updates, cached trailers, and casting scratch files. Harbor clears old ones on launch, keeping only the most recent installer.":
-    "Übrig gebliebene Installationsprogramme früherer Updates, zwischengespeicherte Trailer und temporäre Dateien für die Übertragung auf andere Geräte. Harbor löscht beim Start alte Dateien und behält nur das neueste Installationsprogramm.",
+    "Übrig gebliebene Installationsprogramme früherer Updates, zwischengespeicherte Trailer und temporäre Dateien für die Übertragung auf andere Geräte. HAVOC CINE löscht beim Start alte Dateien und behält nur das neueste Installationsprogramm.",
   "Local storage is full, these ratings live on your account only.":
     "Der lokale Speicher ist voll. Diese Bewertungen werden nur in deinem Konto gespeichert.",
   "Manga cannot be matched to a Harbor title yet, so {n} were left out.":

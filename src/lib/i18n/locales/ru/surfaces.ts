@@ -63,12 +63,12 @@ const surfaces: Record<string, string> = {
     "Настройте стиль {selector}, и постеры справа будут обновляться в реальном времени. Нажмите «Вставить шаблон», чтобы быстро начать.",
   "Click to copy": "Нажмите, чтобы скопировать",
   "Copy {text}": "Копировать {text}",
-  "Harbor snippet": "Фрагмент Harbor",
+  "Harbor snippet": "Фрагмент HAVOC CINE",
   example: "пример",
   "Cheat sheet": "Шпаргалка",
   Contents: "Содержание",
   "Every surface in Harbor maps to one of these 12 variables.":
-    "Каждой поверхности в Harbor соответствует одна из этих 12 переменных.",
+    "Каждой поверхности в HAVOC CINE соответствует одна из этих 12 переменных.",
   "Font tokens": "Токены шрифтов",
   "Set on the root. Override any to swap typography.":
     "Задаются в корневом элементе. Переопределите любой из них, чтобы изменить типографику.",
@@ -77,7 +77,7 @@ const surfaces: Record<string, string> = {
     "Общие кривые переходов. Используйте для любых переходов.",
   "window.harbor API": "API window.harbor",
   "Call these from onclick handlers or your theme JS. They are stable and safe: each one drives the real Harbor feature, so your chrome never goes stale when Harbor adds menu items.":
-    "Вызывайте их из обработчиков onclick или JS-кода темы. Эти методы стабильны и безопасны: каждый из них управляет реальной функцией Harbor, поэтому ваша оболочка не устареет при добавлении новых пунктов меню в Harbor.",
+    "Вызывайте их из обработчиков onclick или JS-кода темы. Эти методы стабильны и безопасны: каждый из них управляет реальной функцией HAVOC CINE, поэтому ваша оболочка не устареет при добавлении новых пунктов меню в Harbor.",
   "Root data attributes": "Корневые атрибуты данных",
   "Set on <html>. Use them to scope styles to a specific layout/card/button choice.":
     "Задаются в <html>. Используйте их, чтобы ограничить стили выбранным вариантом макета, карточки или кнопки.",
@@ -97,7 +97,7 @@ const surfaces: Record<string, string> = {
     "Используйте эти строки, если настраиваете навигацию в собственной панели.",
   Recipes: "Примеры",
   "Copy-paste starters for common customizations.": "Готовые заготовки для типовых настроек.",
-  "Harbor theme": "Тема Harbor",
+  "Harbor theme": "Тема HAVOC CINE",
   "{file} is empty. Start typing to restyle Harbor.":
     "Файл {file} пуст. Начните вводить код, чтобы изменить оформление Harbor.",
   "Open code editor": "Открыть редактор кода",
@@ -223,22 +223,22 @@ const surfaces: Record<string, string> = {
   "Theme author. Your published themes are tied to this account.":
     "Автор тем. Опубликованные вами темы привязаны к этой учётной записи.",
   "Change password": "Изменить пароль",
-  "Set a Harbor profile picture first": "Сначала установите фото профиля Harbor",
-  "Re-sync from your Harbor profile picture": "Повторно синхронизировать с фото профиля Harbor",
+  "Set a Harbor profile picture first": "Сначала установите фото профиля HAVOC CINE",
+  "Re-sync from your Harbor profile picture": "Повторно синхронизировать с фото профиля HAVOC CINE",
   "Update photo": "Обновить фото",
   "Remove community photo": "Удалить фото сообщества",
   "Remove your community photo": "Удалить ваше фото сообщества",
   "Show your Harbor profile picture on the community":
-    "Показывать фото профиля Harbor в сообществе",
+    "Показывать фото профиля HAVOC CINE в сообществе",
   "Use my photo": "Использовать моё фото",
   "Current password": "Текущий пароль",
   "Password updated": "Пароль обновлён",
   "Update password": "Обновить пароль",
   "GPU shaders that sharpen lines and clean up gradients on anime as it plays. Pick a mode, Harbor handles the shaders.":
-    "GPU-шейдеры, которые при воспроизведении аниме делают линии чётче и сглаживают градиенты. Выберите режим, а Harbor настроит шейдеры.",
-  "Harbor, from a public domain frame": "Harbor, на основе кадра из общественного достояния",
+    "GPU-шейдеры, которые при воспроизведении аниме делают линии чётче и сглаживают градиенты. Выберите режим, а HAVOC CINE настроит шейдеры.",
+  "Harbor, from a public domain frame": "HAVOC CINE, на основе кадра из общественного достояния",
   "One-time setup downloads the shader pack (about 1 MB) into Harbor. No files to hunt down.":
-    "При однократной настройке Harbor загрузит пакет шейдеров (около 1 МБ). Искать файлы не придётся.",
+    "При однократной настройке HAVOC CINE загрузит пакет шейдеров (около 1 МБ). Искать файлы не придётся.",
   "Downloading shaders…": "Загрузка шейдеров…",
   Performance: "Производительность",
   "Shaders installed": "Шейдеры установлены",
@@ -384,7 +384,7 @@ const surfaces: Record<string, string> = {
   "Reconnecting to your computer": "Повторное подключение к компьютеру",
   "Reader closed on your computer": "Читалка закрыта на компьютере",
   "Open a manga on Harbor to control the reader from here.":
-    "Откройте мангу в Harbor, чтобы управлять чтением отсюда.",
+    "Откройте мангу в HAVOC CINE, чтобы управлять чтением отсюда.",
   "Your computer": "Ваш компьютер",
   Reconnecting: "Повторное подключение",
   "Read on this device": "Читать на этом устройстве",
@@ -411,7 +411,7 @@ const surfaces: Record<string, string> = {
   "Google Books API key": "API-ключ Google Books",
   "Loading models…": "Загрузка моделей…",
   "Storage is full. Clear Harbor cache storage, then try saving again.":
-    "Хранилище заполнено. Очистите кеш Harbor и повторите сохранение.",
+    "Хранилище заполнено. Очистите кеш HAVOC CINE и повторите сохранение.",
   "DeepSeek model is working.": "Модель DeepSeek работает.",
   "Translation test failed": "Проверка перевода не выполнена",
   Translation: "Перевод",
@@ -432,7 +432,7 @@ const surfaces: Record<string, string> = {
     "Выберите одну папку библиотеки. Каждая вложенная папка представляет собой отдельную электронную книгу. Поместите в неё главы в виде файлов TXT, Markdown, HTML или EPUB и при желании добавьте изображение обложки.",
   "My eBooks": "Мои электронные книги",
   "Choose eBook folder": "Выбрать папку с электронными книгами",
-  "Folder selection is available in the Harbor app": "Выбор папки доступен в приложении Harbor",
+  "Folder selection is available in the Harbor app": "Выбор папки доступен в приложении HAVOC CINE",
   "Read eBook files you already have": "Читайте имеющиеся у вас электронные книги",
   "Enable {name}": "Включить {name}",
   "Update repository": "Обновить репозиторий",
@@ -443,7 +443,7 @@ const surfaces: Record<string, string> = {
   "Could not load that eBook extension repository":
     "Не удалось загрузить этот репозиторий расширений для электронных книг",
   "eBook extensions use Harbor’s isolated worker, HTTP bridge, and HTML parser—the same sandbox used by Manga extensions. Only add repositories you trust.":
-    "Расширения для электронных книг используют изолированный воркер Harbor, HTTP-мост и HTML-парсер, то есть ту же песочницу, что и расширения для манги. Добавляйте только доверенные репозитории.",
+    "Расширения для электронных книг используют изолированный воркер HAVOC CINE, HTTP-мост и HTML-парсер, то есть ту же песочницу, что и расширения для манги. Добавляйте только доверенные репозитории.",
   "No repositories yet. Add one above to browse eBook extensions.":
     "Репозиториев пока нет. Добавьте репозиторий выше, чтобы просматривать дополнения для электронных книг.",
   "{count} connected": "Подключено: {count}",
@@ -453,21 +453,21 @@ const surfaces: Record<string, string> = {
   "Build your own": "Создайте свою",
   "living library.": "живую библиотеку.",
   "Connect books you own, trusted reading sources, and metadata services. Harbor keeps the shelf coherent while every source stays under your control.":
-    "Подключайте свои книги, проверенные источники для чтения и сервисы метаданных. Harbor поддерживает порядок на полке, а все источники остаются под вашим контролем.",
+    "Подключайте свои книги, проверенные источники для чтения и сервисы метаданных. HAVOC CINE поддерживает порядок на полке, а все источники остаются под вашим контролем.",
   "Source overview": "Обзор источников",
   Repositories: "Репозитории",
   "Private reading collection": "Личная коллекция книг",
   "eBook source settings": "Настройки источников электронных книг",
   "Your shelf, your rules.": "Ваша полка, ваши правила.",
-  "Harbor never hosts your books.": "Harbor никогда не размещает ваши книги у себя.",
+  "Harbor never hosts your books.": "HAVOC CINE никогда не размещает ваши книги у себя.",
   "01 · Collection": "01 · Коллекция",
   "Library sources": "Источники библиотеки",
   "Manage every place Harbor can read from, whether it lives on disk or across the web.":
-    "Управляйте всеми источниками, из которых Harbor может читать, будь то локальный диск или интернет.",
+    "Управляйте всеми источниками, из которых HAVOC CINE может читать, будь то локальный диск или интернет.",
   "02 · Enrichment": "02 · Обогащение",
   "Library intelligence": "Интеллектуальные функции библиотеки",
   "Shape the metadata and reading language Harbor uses without changing your original files.":
-    "Настройте метаданные и язык чтения в Harbor, не изменяя исходные файлы.",
+    "Настройте метаданные и язык чтения в HAVOC CINE, не изменяя исходные файлы.",
   "03 · Expand": "03 · Расширение",
   "Extension dock": "Панель расширений",
   "Bring trusted source packages aboard through Harbor’s isolated extension worker.":
@@ -517,7 +517,7 @@ const surfaces: Record<string, string> = {
   "Episodes that air after you add a series grab themselves":
     "Новые серии, вышедшие после добавления сериала, скачиваются автоматически",
   "Add a series above and Harbor will grab each new episode as it airs, on your terms.":
-    "Добавьте сериал выше, и Harbor будет скачивать каждую новую серию сразу после выхода с учётом ваших настроек.",
+    "Добавьте сериал выше, и HAVOC CINE будет скачивать каждую новую серию сразу после выхода с учётом ваших настроек.",
   "Checking...": "Проверка...",
   "Check now": "Проверить сейчас",
   "{count} grabbed": "Скачано: {count}",
@@ -550,7 +550,7 @@ const surfaces: Record<string, string> = {
   "Not valid JSON. The file may be corrupted.": "Недопустимый JSON. Возможно, файл повреждён.",
   "File is not a Harbor layout profile.": "Файл не является профилем макета Harbor.",
   "Unsupported profile version ({version}). Update Harbor or use an older profile.":
-    "Версия профиля ({version}) не поддерживается. Обновите Harbor или используйте более старый профиль.",
+    "Версия профиля ({version}) не поддерживается. Обновите HAVOC CINE или используйте более старый профиль.",
   "Profile file has no chrome config.": "В файле профиля нет конфигурации chrome.",
   "Your theme": "Ваша тема",
   "{actor} commented on {name}": "{actor} оставил комментарий к {name}",
@@ -559,7 +559,7 @@ const surfaces: Record<string, string> = {
   "New badge unlocked": "Получен новый значок",
   "Congrats! Tap to view your badges.": "Поздравляем! Нажмите, чтобы посмотреть свои значки.",
   "{staff} requested your diagnostics": "{staff} запросил ваши диагностические данные",
-  "Harbor Staff": "Команда Harbor",
+  "Harbor Staff": "Команда HAVOC CINE",
   "New profile comment": "Новый комментарий к профилю",
   "Mute / Unmute": "Выключить / включить звук",
   "Unlock player controls ({binding})": "Разблокировать элементы управления плеером ({binding})",

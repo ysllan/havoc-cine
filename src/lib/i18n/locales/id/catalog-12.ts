@@ -15,11 +15,11 @@ const catalog: Record<string, string> = {
     "Lanjutkan Menonton, daftar tontonan, dan addon Anda.",
   "Your Discovery Queue": "Antrean Penemuan Anda",
   "Your HTML and CSS render inside a sandboxed frame, fully isolated from the rest of Harbor. Write it like a tiny self-contained page. Font and page background are separate controls above, applied to the whole profile.":
-    "HTML dan CSS Anda dirender di dalam bingkai sandbox, sepenuhnya terisolasi dari bagian Harbor lainnya. Tulis seperti halaman kecil yang mandiri. Font dan latar belakang halaman dikontrol secara terpisah di atas dan diterapkan ke seluruh profil.",
-  "Your Harbor account": "Akun Harbor Anda",
+    "HTML dan CSS Anda dirender di dalam bingkai sandbox, sepenuhnya terisolasi dari bagian HAVOC CINE lainnya. Tulis seperti halaman kecil yang mandiri. Font dan latar belakang halaman dikontrol secara terpisah di atas dan diterapkan ke seluruh profil.",
+  "Your Harbor account": "Akun HAVOC CINE Anda",
   "Your Harbor account is separate from your Stremio sign in. Create one free or sign in from Settings.":
-    "Akun Harbor Anda terpisah dari login Stremio. Buat akun gratis atau masuk melalui Pengaturan.",
-  "Your Harbor account is signed in on the TV.": "Akun Harbor Anda sudah masuk di TV.",
+    "Akun HAVOC CINE Anda terpisah dari login Stremio. Buat akun gratis atau masuk melalui Pengaturan.",
+  "Your Harbor account is signed in on the TV.": "Akun HAVOC CINE Anda sudah masuk di TV.",
   "Your IP or device is blocked. Some providers geo restrict or limit how many devices can connect at once.":
     "IP atau perangkat Anda diblokir. Beberapa penyedia membatasi wilayah atau jumlah perangkat yang dapat terhubung sekaligus.",
   "Your Letterboxd password": "Kata sandi Letterboxd Anda",
@@ -29,7 +29,7 @@ const catalog: Record<string, string> = {
   "Your MAL: {name}": "MAL Anda: {name}",
   "Your MyAnimeList is empty": "MyAnimeList Anda kosong",
   "Your Roku is set to block control requests from apps on your network, so Harbor can't reach it. This is a one-time setting on the Roku.":
-    "Roku Anda diatur untuk memblokir permintaan kontrol dari aplikasi di jaringan Anda, sehingga Harbor tidak dapat menjangkaunya. Ini adalah pengaturan satu kali di Roku.",
+    "Roku Anda diatur untuk memblokir permintaan kontrol dari aplikasi di jaringan Anda, sehingga HAVOC CINE tidak dapat menjangkaunya. Ini adalah pengaturan satu kali di Roku.",
   "Your Simkl plan-to-watch list has no episodes airing this month. Switch to All upcoming to browse everything.":
     "Daftar rencana tontonan Simkl Anda tidak memiliki episode yang tayang bulan ini. Beralih ke Semua mendatang untuk melihat semuanya.",
   "Your Streaming": "Streaming Anda",
@@ -101,7 +101,7 @@ const catalog: Record<string, string> = {
   "Your groups": "Grup Anda",
   "Your handle": "Nama pengguna Anda",
   "Your handle across Harbor, and your verified status.":
-    "Nama pengguna Anda di seluruh Harbor dan status verifikasi Anda.",
+    "Nama pengguna Anda di seluruh HAVOC CINE dan status verifikasi Anda.",
   "Your handle across Harbor.": "Nama pengguna Anda di seluruh Harbor.",
   "Your handle, your themes, your settings. Signed in once, waiting on the next machine you open.":
     "Nama pengguna, tema, dan pengaturan Anda. Cukup masuk sekali, semuanya siap di perangkat berikutnya yang Anda buka.",
@@ -241,7 +241,7 @@ const catalog: Record<string, string> = {
   "bot token": "token bot",
   "box above.": "kotak di atas.",
   "by @{handle}": "oleh @{handle}",
-  "by Harbor contributors": "oleh kontributor Harbor",
+  "by Harbor contributors": "oleh kontributor HAVOC CINE",
   "by {authors}": "oleh {authors}",
   "by {author}": "oleh {author}",
   "by {name}": "oleh {name}",
@@ -261,7 +261,7 @@ const catalog: Record<string, string> = {
   "checks in {count}m": "memeriksa dalam {count}m",
   "checks periodically": "memeriksa secara berkala",
   "chrome.backToTop": "Kembali ke atas",
-  "chrome.harborHome": "Beranda Harbor",
+  "chrome.harborHome": "Beranda HAVOC CINE",
   "chrome.locked": "Terkunci",
   "chrome.lockedRequiresPin": "{label} (terkunci, memerlukan PIN)",
   "chrome.lockedShort": "{label} · terkunci",
@@ -313,7 +313,7 @@ const catalog: Record<string, string> = {
   eBook: "eBook",
   "eBook actions": "tindakan eBook",
   "eBook extensions use Harbor’s isolated worker, HTTP bridge, and HTML parser—the same sandbox used by Manga extensions. Only add repositories you trust.":
-    "Ekstensi eBook menggunakan worker terisolasi, bridge HTTP, dan parser HTML Harbor, sandbox yang sama dengan yang digunakan ekstensi Manga. Hanya tambahkan repositori yang Anda percayai.",
+    "Ekstensi eBook menggunakan worker terisolasi, bridge HTTP, dan parser HTML HAVOC CINE, sandbox yang sama dengan yang digunakan ekstensi Manga. Hanya tambahkan repositori yang Anda percayai.",
   "eBook source settings": "pengaturan sumber eBook",
   eBooks: "eBook",
   "each card on a browse/search page.": "setiap kartu di halaman jelajah/pencarian.",
@@ -335,7 +335,7 @@ const catalog: Record<string, string> = {
     "untuk batas laju yang lebih tinggi; biarkan kosong untuk tingkat anonim gratis.",
   "for {count} more episodes": "untuk {count} episode lagi",
   "found by": "ditemukan oleh",
-  "from the Harbor repo into a new directory as": "dari repo Harbor ke direktori baru sebagai",
+  "from the Harbor repo into a new directory as": "dari repo HAVOC CINE ke direktori baru sebagai",
   "from {source}": "dari {source}",
   "grabs lazy-loaded images.": "mengambil gambar yang dimuat saat diperlukan.",
   "grid view": "tampilan kisi",
@@ -374,7 +374,7 @@ const catalog: Record<string, string> = {
   "is a regex for the part to change": "adalah regex untuk bagian yang akan diubah",
   "is each chapter row": "adalah setiap baris bab",
   "is how many items to skip, starting at 0. Harbor auto-detects the site's page size and walks it for you, so you never set a page size. Use this when the URL counts items.":
-    "adalah jumlah item yang dilewati, dimulai dari 0. Harbor otomatis mendeteksi ukuran halaman situs dan menelusurinya untuk Anda, jadi Anda tidak perlu mengatur ukuran halaman. Gunakan ini jika URL menghitung item.",
+    "adalah jumlah item yang dilewati, dimulai dari 0. HAVOC CINE otomatis mendeteksi ukuran halaman situs dan menelusurinya untuk Anda, jadi Anda tidak perlu mengatur ukuran halaman. Gunakan ini jika URL menghitung item.",
   "is not an image we can read": "bukan gambar yang dapat kami baca",
   "is now using your new configuration.": "kini menggunakan konfigurasi baru Anda.",
   "is ready. Open Discover or hit Play on a title to use it.":
@@ -428,7 +428,7 @@ const catalog: Record<string, string> = {
     "mpv di aplikasi desktop, HTML5 di browser. Mesin yang tepat tanpa perlu memikirkannya.",
   "mpv.conf": "mpv.conf",
   "n/a": "t/a",
-  "name it Harbor, hit": "beri nama Harbor, tekan",
+  "name it Harbor, hit": "beri nama HAVOC CINE, tekan",
   "natural-harmonia-gropius/hdr-toys": "natural-harmonia-gropius/hdr-toys",
   "nav.addons": "Addon",
   "nav.anime": "Anime",
@@ -501,9 +501,9 @@ const catalog: Record<string, string> = {
   "profile.signIn": "Masuk ke Stremio",
   "profile.signOut": "Keluar dari Stremio",
   "profile.signedIn": "Sudah masuk ke Stremio",
-  "Signed in to Harbor": "Sudah masuk ke Harbor",
-  "Signed out of Harbor": "Sudah keluar dari Harbor",
-  "Sign out of Harbor": "Keluar dari Harbor",
+  "Signed in to Harbor": "Sudah masuk ke HAVOC CINE",
+  "Signed out of Harbor": "Sudah keluar dari HAVOC CINE",
+  "Sign out of Harbor": "Keluar dari HAVOC CINE",
   "profile.switch": "Ganti profil",
   "profile.whoWatching": "Siapa yang menonton",
   rated: "dinilai",
@@ -555,7 +555,7 @@ const catalog: Record<string, string> = {
   stats: "statistik",
   "stremio:// link": "tautan stremio://",
   "stremio:// links now open in the Stremio app. Harbor will only install when you trigger it from inside Harbor.":
-    "tautan stremio:// kini dibuka di aplikasi Stremio. Harbor hanya akan diinstal saat Anda memicunya dari dalam Harbor.",
+    "tautan stremio:// kini dibuka di aplikasi Stremio. HAVOC CINE hanya akan diinstal saat Anda memicunya dari dalam Harbor.",
   "stremio://… or https://…/manifest.json": "stremio://… atau https://…/manifest.json",
   "stub files": "file stub",
   "study, character, quote": "studi, karakter, kutipan",
@@ -614,14 +614,14 @@ const catalog: Record<string, string> = {
   "update.errorServer": "Terjadi kesalahan saat menghubungkan ke server pembaruan.",
   "update.failed": "Pembaruan gagal",
   "update.fetching": "Mengambil versi terbaru",
-  "update.harborVersion": "Harbor {version}",
+  "update.harborVersion": "HAVOC CINE {version}",
   "update.installRestart": "Instal dan mulai ulang",
   "update.installing": "Menginstal pembaruan",
-  "update.keepUsing": "Tetap gunakan Harbor selama pengunduhan",
+  "update.keepUsing": "Tetap gunakan HAVOC CINE selama pengunduhan",
   "update.later": "Nanti",
   "update.of": "{downloaded} dari {total}",
   "update.ready": "Pembaruan siap diinstal",
-  "update.restartAuto": "Harbor akan dimulai ulang secara otomatis.",
+  "update.restartAuto": "HAVOC CINE akan dimulai ulang secara otomatis.",
   "update.tryAgain": "Coba lagi",
   "v3 API key": "kunci API v3",
   via: "melalui",
@@ -633,7 +633,7 @@ const catalog: Record<string, string> = {
   "welcome.dismiss": "Mulai",
   "welcome.subtitle":
     "Antarmuka kini menggunakan bahasa Arab. Anda dapat beralih kembali kapan saja dari Pengaturan.",
-  "welcome.title": "Selamat datang di Harbor",
+  "welcome.title": "Selamat datang di HAVOC CINE",
   "will be removed from Harbor. Anything you've set to use it will fall back to Inter.":
     "akan dihapus dari Harbor. Semua yang Anda atur untuk menggunakannya akan kembali menggunakan Inter.",
   "window.harbor API": "API window.harbor",
@@ -760,7 +760,7 @@ const catalog: Record<string, string> = {
   "{count} titles will never show the content advisory again.#one":
     "{count} judul tidak akan pernah menampilkan peringatan konten lagi.",
   "{count} tracker request blocked this session. Harbor itself sends zero telemetry.":
-    "{count} permintaan pelacak diblokir dalam sesi ini. Harbor sendiri sama sekali tidak mengirim telemetri.",
+    "{count} permintaan pelacak diblokir dalam sesi ini. HAVOC CINE sendiri sama sekali tidak mengirim telemetri.",
   "{count} views": "{count} tayangan",
   "{count} vols": "{count} jilid",
   "{count} volume": "{count} jilid",
@@ -782,13 +782,13 @@ const catalog: Record<string, string> = {
   "{count}w ago": "{count}mg lalu",
   "{count}y ago": "{count}thn lalu",
   "{deviceLabel} can't decode this stream natively ({reasons}). Harbor uses ffmpeg to convert it into a format your TV understands.":
-    "{deviceLabel} tidak dapat mendekode stream ini secara native ({reasons}). Harbor menggunakan ffmpeg untuk mengonversinya ke format yang dipahami TV Anda.",
+    "{deviceLabel} tidak dapat mendekode stream ini secara native ({reasons}). HAVOC CINE menggunakan ffmpeg untuk mengonversinya ke format yang dipahami TV Anda.",
   "{deviceLabel} can't play this stream ({reasons}) and none of the {count} available alternatives match its capabilities.":
     "{deviceLabel} tidak dapat memutar stream ini ({reasons}) dan tidak satu pun dari {count} alternatif yang tersedia sesuai dengan kemampuannya.",
   '{deviceLabel} can\'t play this stream ({reasons}). Click "Pick another" first to load alternatives, then try casting again.':
     '{deviceLabel} tidak dapat memutar stream ini ({reasons}). Klik "Pilih yang lain" terlebih dahulu untuk memuat alternatif, lalu coba transmisikan lagi.',
   "{deviceName} is an audio-only device. Harbor can't transcode video to audio yet, so this device can only stream audio files. Pick a TV, Chromecast, or display-equipped device to stream video.":
-    "{deviceName} adalah perangkat khusus audio. Harbor belum dapat mentranskode video menjadi audio, jadi perangkat ini hanya dapat melakukan stream file audio. Pilih TV, Chromecast, atau perangkat berlayar untuk melakukan stream video.",
+    "{deviceName} adalah perangkat khusus audio. HAVOC CINE belum dapat mentranskode video menjadi audio, jadi perangkat ini hanya dapat melakukan stream file audio. Pilih TV, Chromecast, atau perangkat berlayar untuk melakukan stream video.",
   "{done} of {total}": "{done} dari {total}",
   "{done} of {total} films picked.": "{done} dari {total} film dipilih.",
   "{done} of {total} picked": "{done} dari {total} dipilih",
@@ -853,7 +853,7 @@ const catalog: Record<string, string> = {
   "{name} is over 100 MB.": "{name} berukuran lebih dari 100 MB.",
   "{name} is taken": "{name} sudah digunakan",
   "{name} left the video": "{name} keluar dari video",
-  "{name} on Harbor": "{name} di Harbor",
+  "{name} on Harbor": "{name} di HAVOC CINE",
   "{name} reached {count} five-star ratings": "{name} mencapai {count} penilaian bintang lima",
   "{name} started watching": "{name} mulai menonton",
   "{name} wants you here": "{name} ingin Anda berada di sini",
@@ -870,7 +870,7 @@ const catalog: Record<string, string> = {
   "{n} / {max} lists": "{n} / {max} daftar",
   "{n} / {max} titles": "{n} / {max} judul",
   "{n} GB": "{n} GB",
-  "{n} Harbor icons": "{n} ikon Harbor",
+  "{n} Harbor icons": "{n} ikon HAVOC CINE",
   "{n} LIVE": "{n} LANGSUNG",
   "{n} active": "{n} aktif",
   "{n} addon": "{n} addon",

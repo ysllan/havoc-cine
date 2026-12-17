@@ -4,7 +4,7 @@ const plugins: Record<string, string> = {
   "Installed plugins": "Plugin terpasang",
   "Plugin repositories": "Repositori plugin",
   "Plugins run in the desktop app. Open Harbor on your computer to add and manage them.":
-    "Plugin berjalan di aplikasi desktop. Buka Harbor di komputer Anda untuk menambah dan mengelolanya.",
+    "Plugin berjalan di aplikasi desktop. Buka HAVOC CINE di komputer Anda untuk menambah dan mengelolanya.",
   "Use plugins": "Gunakan plugin",
   "Plugins are small scripts that look for streams on sites Harbor does not know about. Everything here was installed by you, from repositories you chose.":
     "Plugin adalah skrip kecil yang mencari stream di situs yang tidak dikenal Harbor. Semua yang ada di sini Anda pasang sendiri, dari repositori yang Anda pilih.",
@@ -34,7 +34,7 @@ const plugins: Record<string, string> = {
   "v{version} available": "v{version} tersedia",
   "Paused after {n} failures. Turn it back on to try again.":
     "Dijeda setelah {n} kegagalan. Nyalakan lagi untuk mencoba kembali.",
-  "Needs Harbor {version} or newer.": "Membutuhkan Harbor {version} atau lebih baru.",
+  "Needs Harbor {version} or newer.": "Membutuhkan HAVOC CINE {version} atau lebih baru.",
   "This file is not a stream plugin.": "File ini bukan plugin stream.",
   "Turned off by its repository.": "Dimatikan oleh repositorinya.",
   "Plugin files changed on disk. Reinstall it from its repository.":
@@ -76,14 +76,14 @@ const plugins: Record<string, string> = {
   "Updated {name} to v{version}.": "{name} diperbarui ke v{version}.",
   "Reverted {name} to v{version}.": "{name} dikembalikan ke v{version}.",
   "Paste the manifest link of a repository you trust. Harbor reads its own plugin repositories and provider-script repositories as they are, and installs nothing until you choose to.":
-    "Tempel tautan manifest dari repositori yang Anda percaya. Harbor membaca repositori plugin miliknya dan repositori skrip penyedia apa adanya, dan tidak memasang apa pun sampai Anda memilihnya.",
+    "Tempel tautan manifest dari repositori yang Anda percaya. HAVOC CINE membaca repositori plugin miliknya dan repositori skrip penyedia apa adanya, dan tidak memasang apa pun sampai Anda memilihnya.",
   "Repository link": "Tautan repositori",
   "Any GitHub link works, raw or not. Harbor adds /manifest.json when it is missing. Paste several to add them all.":
-    "Tautan GitHub apa pun bisa, raw atau bukan. Harbor menambahkan /manifest.json jika tidak ada. Tempel beberapa untuk menambahkan semuanya.",
+    "Tautan GitHub apa pun bisa, raw atau bukan. HAVOC CINE menambahkan /manifest.json jika tidak ada. Tempel beberapa untuk menambahkan semuanya.",
   "Only https links are accepted.": "Hanya tautan https yang diterima.",
   "That link did not answer.": "Tautan itu tidak merespons.",
   "This does not look like a plugin repository. Harbor expects { name, plugins } or a provider-script manifest with scrapers.":
-    "Ini tidak tampak seperti repositori plugin. Harbor mengharapkan { name, plugins } atau manifest skrip penyedia dengan scrapers.",
+    "Ini tidak tampak seperti repositori plugin. HAVOC CINE mengharapkan { name, plugins } atau manifest skrip penyedia dengan scrapers.",
   "This is a manga repository. Add it from the Manga page.":
     "Ini repositori manga. Tambahkan dari halaman Manga.",
   "Already added.": "Sudah ditambahkan.",
@@ -109,7 +109,7 @@ const plugins: Record<string, string> = {
   "Checking for updates": "Memeriksa pembaruan",
   "Check repositories daily": "Periksa repositori setiap hari",
   "Once a day, look for newer versions and show an Update button here. Harbor never installs an update by itself.":
-    "Sekali sehari, cari versi yang lebih baru dan tampilkan tombol Perbarui di sini. Harbor tidak pernah memasang pembaruan sendiri.",
+    "Sekali sehari, cari versi yang lebih baru dan tampilkan tombol Perbarui di sini. HAVOC CINE tidak pernah memasang pembaruan sendiri.",
   "Settings this plugin asked for. Stored on this computer only.":
     "Pengaturan yang diminta plugin ini. Disimpan hanya di komputer ini.",
   "This plugin's settings form failed to load: {error}":
@@ -118,7 +118,7 @@ const plugins: Record<string, string> = {
   "Install all": "Pasang semua",
   "Installing {done} of {total}": "Memasang {done} dari {total}",
   "Small scripts that find streams, manga and books on sites Harbor does not know about, installed from repositories you choose.":
-    "Skrip kecil yang menemukan stream, manga, dan buku di situs yang tidak dikenal Harbor, dipasang dari repositori pilihan Anda.",
+    "Skrip kecil yang menemukan stream, manga, dan buku di situs yang tidak dikenal HAVOC CINE, dipasang dari repositori pilihan Anda.",
   "Remove all": "Hapus semua",
 };
 

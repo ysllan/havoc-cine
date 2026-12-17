@@ -15,7 +15,7 @@ export default {
   "games.battlenet.timeout": "O Battle.net não respondeu a tempo. Tente novamente.",
   "games.battlenet.busy": "Uma ação da conta Battle.net já está em andamento.",
   "games.battlenet.update":
-    "Reinicie o aplicativo de desktop Harbor atualizado para conectar o Battle.net.",
+    "Reinicie o aplicativo de desktop HAVOC CINE atualizado para conectar o Battle.net.",
   "games.battlenet.error":
     "Não foi possível atualizar o Battle.net. Sua última biblioteca importada foi mantida.",
   "games.battlenet.disconnect": "Desconectar Battle.net",
@@ -28,7 +28,7 @@ export default {
   "games.launcherSession.unconfirmed": "Verificando o estado do jogo",
   "games.launcherSession.notStarted": "O jogo não iniciou",
   "games.launcherSession.error":
-    "Não foi possível registrar a atividade do jogo. Abra o Harbor novamente para tentar outra vez.",
+    "Não foi possível registrar a atividade do jogo. Abra o HAVOC CINE novamente para tentar outra vez.",
 
   "games.steamImport.importedTitle": "Jogos importados",
   "games.steamImport.excluded": "Ignorado pelas definições de importação",
@@ -94,11 +94,11 @@ export default {
   "games.unified.playtime.most": "Maior tempo registrado",
   "games.unified.playtime.steam": "{time} no Steam",
   "games.unified.playtime.zeroSteam": "Sem tempo de jogo registrado no Steam",
-  "games.unified.playtime.zeroHarbor": "Sem tempo de jogo registrado no Harbor",
+  "games.unified.playtime.zeroHarbor": "Sem tempo de jogo registrado no HAVOC CINE",
   "games.unified.playtime.unknownHint":
     "O tempo de jogo da conta Steam está indisponível ou esta fonte não o informa.",
   "games.unified.playtime.note":
-    "Usa os totais do Steam e o tempo registrado no Harbor, incluindo suas correções. Tempos indisponíveis são mantidos separados.",
+    "Usa os totais do Steam e o tempo registrado no HAVOC CINE, incluindo suas correções. Tempos indisponíveis são mantidos separados.",
   "games.unified.note":
     "Sua biblioteca Steam, jogos de PC e ROMs importadas em uma só visualização.",
   "games.unified.allSources": "Todas as fontes",

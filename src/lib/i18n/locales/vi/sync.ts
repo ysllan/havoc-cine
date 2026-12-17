@@ -29,12 +29,12 @@ const sync: Record<string, string> = {
   "Prompts guests to choose instead of auto-matching":
     "Yêu cầu khách chọn thay vì tự động ghép nguồn",
   "Harbor's public relay has not rolled out the latest protocol yet.":
-    "Relay công khai của Harbor chưa được cập nhật lên giao thức mới nhất.",
+    "Relay công khai của HAVOC CINE chưa được cập nhật lên giao thức mới nhất.",
   "It updates automatically; nothing to do.": "Relay sẽ tự động cập nhật, bạn không cần làm gì.",
   "Relay outdated. Your self-hosted relay is running an older version.":
     "Relay đã lỗi thời. Relay tự lưu trữ của bạn đang chạy phiên bản cũ hơn.",
   "Redeploy it to get the latest Watch Together fixes. Harbor's public relay updates on its own.":
-    "Triển khai lại relay để nhận các bản sửa lỗi Xem cùng nhau mới nhất. Relay công khai của Harbor tự động cập nhật.",
+    "Triển khai lại relay để nhận các bản sửa lỗi Xem cùng nhau mới nhất. Relay công khai của HAVOC CINE tự động cập nhật.",
   "Open relay settings": "Mở cài đặt relay",
   "Start a room first.": "Hãy tạo phòng trước.",
   "Once you're in a room you can copy a link that joins anyone instantly: it sets the relay URL and the room code in one click.":
@@ -134,7 +134,7 @@ const sync: Record<string, string> = {
   "1 month ago": "1 tháng trước",
   "{count} months ago": "{count} tháng trước",
   "Sync and track movies, shows, and anime across everything you use. Harbor marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
-    "Đồng bộ và theo dõi phim, phim bộ và anime trên mọi dịch vụ bạn dùng. Harbor đánh dấu nội dung bạn xem xong là đã xem trên Simkl và đồng bộ danh sách dự định xem. Miễn phí tại simkl.com.",
+    "Đồng bộ và theo dõi phim, phim bộ và anime trên mọi dịch vụ bạn dùng. HAVOC CINE đánh dấu nội dung bạn xem xong là đã xem trên Simkl và đồng bộ danh sách dự định xem. Miễn phí tại simkl.com.",
 };
 
 export default sync;

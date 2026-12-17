@@ -2,7 +2,7 @@ import { usePreviewNavCustomization } from "@/lib/theme-preview";
 import { useContextMenu } from "@/lib/context-menu";
 import { useState } from "react";
 import { Search } from "lucide-react";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HarborMark, HavocWordmark } from "@/components/icons/harbor-mark";
 import { NotificationCenter } from "@/components/notification-center/notification-center";
 import { AccountMenu } from "@/chrome/account-menu/account-menu";
 import { CollapseToggle } from "@/chrome/sidebar/collapse-toggle";
@@ -108,14 +108,7 @@ export function SideRail() {
             aria-label={t("chrome.harborHome")}
           >
             <HarborMark className="h-[22px] w-[22px] shrink-0 drop-shadow-[0_0_10px_var(--color-accent-soft)]" />
-            {!collapsed && (
-              <span
-                className="text-[25px] font-medium leading-none tracking-tight"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                Harbor
-              </span>
-            )}
+            {!collapsed && <HavocWordmark size="sm" />}
           </button>
         </div>
 

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HarborMark, HavocWordmark } from "@/components/icons/harbor-mark";
 import { CustomArtwork } from "@/components/custom-artwork";
 import { Poster } from "@/components/poster";
 import { topMovies, topSeries, type Meta } from "@/lib/cinemeta";
@@ -56,31 +56,22 @@ export function SplashStep({ onAdvance }: { onAdvance: () => void }) {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.85) 55%, rgba(0,0,0,0.96) 100%)",
+            "radial-gradient(ellipse at center, rgba(139,15,27,0.22) 0%, rgba(7,7,9,0.88) 54%, rgba(7,7,9,0.98) 100%)",
         }}
       />
-      <div className="relative flex h-full flex-col items-center justify-center gap-3 text-center">
+      <div className="relative flex h-full flex-col items-center justify-center gap-4 text-center">
         <CustomArtwork
           role="launch"
           className="h-44 w-64"
           fallback={
-            <h1 className="animate-splash-title flex items-center gap-3 font-display text-[88px] font-medium leading-none tracking-tight text-ink">
-              <HarborMark className="h-[1em] w-[1em] shrink-0" />
-              <span style={{ transform: "translateY(0.04em)" }}>
-                Harb
-                <span
-                  className="inline-block"
-                  style={{ transform: "rotate(7deg)", transformOrigin: "50% 65%" }}
-                >
-                  o
-                </span>
-                r
-              </span>
+            <h1 className="animate-splash-title flex items-center gap-4 font-display leading-none text-ink">
+              <HarborMark className="h-16 w-16 shrink-0 drop-shadow-[0_0_28px_rgba(225,29,46,0.35)] sm:h-20 sm:w-20" />
+              <HavocWordmark size="xl" />
             </h1>
           }
         />
         <p
-          className="animate-splash-title text-[14px] uppercase tracking-[0.42em] text-ink-muted"
+          className="animate-splash-title text-[12px] font-semibold uppercase tracking-[0.42em] text-ink-muted"
           style={{ animationDelay: "260ms" }}
         >
           {t("Built for Adventure!")}

@@ -51,7 +51,7 @@ export function HybridMenuBar() {
           onClick: reloadAppWindow,
         },
         { kind: "sep" },
-        { kind: "action", label: t("Quit Harbor"), onClick: () => close(), danger: true },
+        { kind: "action", label: t("Quit HAVOC CINE"), onClick: () => close(), danger: true },
       ],
     },
     {
@@ -92,7 +92,7 @@ export function HybridMenuBar() {
         { kind: "action", label: t("Check for Updates"), onClick: () => void checkForUpdate(true) },
         { kind: "action", label: t("Report a Bug"), onClick: () => openUrl(HARBOR_BUGS_BASE) },
         { kind: "sep" },
-        { kind: "label", label: `Harbor ${APP_VERSION}` },
+        { kind: "label", label: `HAVOC CINE ${APP_VERSION}` },
       ],
     },
   ];

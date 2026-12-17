@@ -19,7 +19,7 @@ export default {
   "games.stardew.refresh": "تحديث التعديلات",
 
   "games.stardew.import": "استيراد ملف ZIP للإضافة",
-  "games.stardew.manage": "تُدار عبر Harbor",
+  "games.stardew.manage": "تُدار عبر HAVOC CINE",
   "games.stardew.manageNote":
     "استورد إضافة SMAPI محمّلة لإدارتها هنا. لتحديثها، استورد ملف ZIP الأحدث لها.",
   "games.stardew.previous": "الإصدارات السابقة",

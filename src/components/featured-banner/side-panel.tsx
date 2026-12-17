@@ -69,7 +69,7 @@ export function SidePanel({
   };
 
   return (
-    <aside className="flex flex-col gap-3 self-start rounded-2xl border border-edge-soft bg-elevated/35 p-4">
+    <aside className="flex flex-col gap-3 self-start rounded-2xl border border-edge bg-surface/85 p-4 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.8)]">
       <div className="flex flex-col gap-1">
         <h4 className="line-clamp-1 font-display text-[19px] font-medium tracking-tight text-ink">
           {meta.name}

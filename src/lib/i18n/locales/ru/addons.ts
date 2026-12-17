@@ -35,7 +35,7 @@ const addons: Record<string, string> = {
   "Sign in to sync your addons across devices":
     "Войдите, чтобы синхронизировать дополнения между устройствами",
   "Anything you install in Harbor pushes back to your Stremio account so it shows up on mobile too. Sign in via the avatar in the bottom-left of the sidebar.":
-    "Всё, что вы устанавливаете в Harbor, отправляется в ваш аккаунт Stremio и появляется в том числе на телефоне. Войдите через аватар в левом нижнем углу боковой панели.",
+    "Всё, что вы устанавливаете в HAVOC CINE, отправляется в ваш аккаунт Stremio и появляется в том числе на телефоне. Войдите через аватар в левом нижнем углу боковой панели.",
   "Common picks for a fresh setup.": "Частый выбор при первой настройке.",
   "Browse by category": "По категориям",
   "Six places to start. Tap one and we'll filter the catalog for you.":
@@ -57,7 +57,7 @@ const addons: Record<string, string> = {
   "Click to open {name}'s setup page. Pick your options, then copy the install link it gives you and paste it below to update the addon.":
     "Нажмите, чтобы открыть страницу настройки {name}. Выберите параметры, скопируйте выданную ссылку установки и вставьте её ниже, чтобы обновить дополнение.",
   "Click to open {name}'s setup page in Harbor's built-in browser. Pick your options. When you click Install on their page, Harbor catches the link automatically and updates the addon.":
-    "Нажмите, чтобы открыть страницу настройки {name} во встроенном браузере Harbor. Выберите параметры. Когда нажмёте кнопку установки на их странице, Harbor сам поймает ссылку и обновит дополнение.",
+    "Нажмите, чтобы открыть страницу настройки {name} во встроенном браузере Harbor. Выберите параметры. Когда нажмёте кнопку установки на их странице, HAVOC CINE сам поймает ссылку и обновит дополнение.",
   "Open setup page": "Открыть страницу настройки",
   'Heads-up: a few addons (like AIOStatus) don\'t pre-fill from the URL. If the form loads blank, paste the existing manifest URL into their "Import from URL" field to restore your settings.':
     'Обратите внимание: некоторые дополнения (например, AIOStatus) не подставляют значения из URL. Если форма открылась пустой, вставьте текущий URL манифеста в их поле "Import from URL", чтобы восстановить настройки.',
@@ -136,7 +136,7 @@ const addons: Record<string, string> = {
     "С этим аккаунтом пока не синхронизировано ни одного дополнения.",
   "On this device only": "Только на этом устройстве",
   "These live in Harbor on this computer and never touch your account.":
-    "Они хранятся в Harbor на этом компьютере и не попадают в аккаунт.",
+    "Они хранятся в HAVOC CINE на этом компьютере и не попадают в аккаунт.",
   "On this device": "На этом устройстве",
   "Sign in to Stremio to organize the addons synced to your account.":
     "Войдите в Stremio, чтобы упорядочить дополнения из аккаунта.",
@@ -150,7 +150,7 @@ const addons: Record<string, string> = {
   "The Backups button at the top keeps your last five orders. One click restores any of them.":
     "Кнопка «Резервные копии» вверху хранит пять последних вариантов порядка. Любой можно вернуть одним нажатием.",
   "Harbor double-checks with Stremio after saving, so a half-written order can't slip through.":
-    "После сохранения Harbor перепроверяет данные в Stremio, чтобы не остался наполовину записанный порядок.",
+    "После сохранения HAVOC CINE перепроверяет данные в Stremio, чтобы не остался наполовину записанный порядок.",
   "{n} addon": "{n} дополнение",
   "{n} addons": "{n} дополнений",
   "Drag to reorder": "Перетащите, чтобы изменить порядок",
@@ -164,11 +164,11 @@ const addons: Record<string, string> = {
   "Stremio didn't confirm the save. Your collection may be unchanged. Retry will re-check before writing again.":
     "Stremio не подтвердил сохранение. Возможно, коллекция не изменилась. Повтор сначала перепроверит данные.",
   "Saved, but Harbor couldn't confirm the new order. Retry to re-check.":
-    "Сохранено, но Harbor не смог подтвердить новый порядок. Повторите, чтобы перепроверить.",
+    "Сохранено, но HAVOC CINE не смог подтвердить новый порядок. Повторите, чтобы перепроверить.",
   "Stremio reports a different order than was saved.":
     "Stremio сообщает о другом порядке, чем был сохранён.",
   "A safety copy of your addon order. One is saved automatically before Harbor writes any change, and you can save one yourself any time. The five most recent are kept.":
-    "Резервная копия порядка дополнений. Создаётся автоматически перед тем, как Harbor запишет изменения, и вы можете сохранить её сами в любой момент. Хранятся пять последних.",
+    "Резервная копия порядка дополнений. Создаётся автоматически перед тем, как HAVOC CINE запишет изменения, и вы можете сохранить её сами в любой момент. Хранятся пять последних.",
   "Back up current order": "Сохранить текущий порядок",
   "No backups yet. Press the button above to save your first one.":
     "Копий пока нет. Нажмите кнопку выше, чтобы создать первую.",
@@ -187,7 +187,7 @@ const addons: Record<string, string> = {
   "Click below to open {name}'s setup page. Pick your options, then copy the install link it gives you and paste it below to update the addon.":
     "Нажмите ниже, чтобы открыть страницу настройки {name}. Выберите параметры, скопируйте выданную ссылку установки и вставьте её ниже, чтобы обновить дополнение.",
   "Click below to open {name}'s setup page in Harbor's built-in browser. Pick your options. When you click Install on their page, Harbor catches the link automatically and updates the addon.":
-    "Нажмите ниже, чтобы открыть страницу настройки {name} во встроенном браузере Harbor. Выберите параметры. Когда нажмёте кнопку установки на их странице, Harbor сам поймает ссылку и обновит дополнение.",
+    "Нажмите ниже, чтобы открыть страницу настройки {name} во встроенном браузере Harbor. Выберите параметры. Когда нажмёте кнопку установки на их странице, HAVOC CINE сам поймает ссылку и обновит дополнение.",
   "Essential addons": "Основные дополнения",
   "Start here. The ones almost everyone has.": "Начните отсюда. Их ставят почти все.",
   "Best for debrid": "Лучшее для debrid",

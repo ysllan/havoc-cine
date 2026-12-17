@@ -37,7 +37,7 @@ const player: Record<string, string> = {
   "Couldn't reload the stream. Try picking another source.":
     "Не удалось перезагрузить поток. Попробуйте выбрать другой источник.",
   "Harbor's streaming server only runs in the desktop app.":
-    "Стриминг-сервер Harbor работает только в десктопном приложении.",
+    "Стриминг-сервер HAVOC CINE работает только в десктопном приложении.",
   "Restarting the streaming server…": "Перезапуск стриминг-сервера…",
   "Couldn't restart the streaming server.": "Не удалось перезапустить стриминг-сервер.",
   "The streaming server didn't come back up.": "Стриминг-сервер так и не заработал.",

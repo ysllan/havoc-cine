@@ -31,10 +31,10 @@ export function FontGrid({
             </div>
             <div className="flex flex-col gap-1">
               <span
-                className="text-[28px] font-medium leading-none tracking-tight text-ink"
+                className="text-[24px] font-bold tracking-[0.06em] leading-none text-ink"
                 style={{ fontFamily: p.display }}
               >
-                Harbor
+                HAVOC <span className="text-accent">CINE</span>
               </span>
               <span
                 className="text-[15.5px] leading-[22px] text-ink-muted"

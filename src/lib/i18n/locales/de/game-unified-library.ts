@@ -28,7 +28,7 @@ export default {
   "games.launcherSession.unconfirmed": "Spielstatus wird geprüft",
   "games.launcherSession.notStarted": "Spiel wurde nicht gestartet",
   "games.launcherSession.error":
-    "Die Spielaktivität konnte nicht aufgezeichnet werden. Öffne Harbor erneut, um es nochmals zu versuchen.",
+    "Die Spielaktivität konnte nicht aufgezeichnet werden. Öffne HAVOC CINE erneut, um es nochmals zu versuchen.",
 
   "games.steamImport.importedTitle": "Importierte Spiele",
   "games.steamImport.excluded": "Durch deine Importeinstellungen ignoriert",
@@ -94,11 +94,11 @@ export default {
   "games.unified.playtime.most": "Meiste erfasste Spielzeit",
   "games.unified.playtime.steam": "{time} auf Steam",
   "games.unified.playtime.zeroSteam": "Keine Spielzeit auf Steam erfasst",
-  "games.unified.playtime.zeroHarbor": "Keine Spielzeit in Harbor erfasst",
+  "games.unified.playtime.zeroHarbor": "Keine Spielzeit in HAVOC CINE erfasst",
   "games.unified.playtime.unknownHint":
     "Die Spielzeit des Steam-Kontos ist nicht verfügbar oder diese Quelle meldet keine Spielzeit.",
   "games.unified.playtime.note":
-    "Verwendet Steam-Gesamtzeiten und in Harbor erfasste Zeiten einschließlich deiner Korrekturen. Nicht verfügbare Spielzeiten bleiben getrennt.",
+    "Verwendet Steam-Gesamtzeiten und in HAVOC CINE erfasste Zeiten einschließlich deiner Korrekturen. Nicht verfügbare Spielzeiten bleiben getrennt.",
   "games.unified.note": "Deine Steam-Bibliothek, PC-Spiele und importierten ROMs in einer Ansicht.",
   "games.unified.allSources": "Alle Quellen",
   "games.unified.availability": "Verfügbarkeit",

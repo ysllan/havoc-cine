@@ -14,7 +14,7 @@ const chrome: Record<string, string> = {
   "arabic.row.trending": "Tendencias en árabe",
   Board: "Tablero",
   "chrome.backToTop": "Volver arriba",
-  "chrome.harborHome": "Inicio de Harbor",
+  "chrome.harborHome": "Inicio de HAVOC CINE",
   "chrome.locked": "Bloqueado",
   "chrome.lockedRequiresPin": "{label} (bloqueado, requiere PIN)",
   "chrome.lockedShort": "{label} · bloqueado",
@@ -108,9 +108,9 @@ const chrome: Record<string, string> = {
   "profile.new": "Nuevo perfil",
   "profile.primary": "Principal",
   "profile.signedIn": "Sesión iniciada en Stremio",
-  "Signed in to Harbor": "Sesión iniciada en Harbor",
-  "Signed out of Harbor": "Sesión cerrada en Harbor",
-  "Sign out of Harbor": "Cerrar sesión en Harbor",
+  "Signed in to Harbor": "Sesión iniciada en HAVOC CINE",
+  "Signed out of Harbor": "Sesión cerrada en HAVOC CINE",
+  "Sign out of Harbor": "Cerrar sesión en HAVOC CINE",
   "profile.signIn": "Iniciar sesión en Stremio",
   "profile.signOut": "Cerrar sesión en Stremio",
   "profile.switch": "Cambiar de perfil",
@@ -137,7 +137,7 @@ const chrome: Record<string, string> = {
   "welcome.dismiss": "Comenzar",
   "welcome.subtitle":
     "La interfaz ahora está en árabe. Puedes volver a cambiarla cuando quieras desde Configuración.",
-  "welcome.title": "Te damos la bienvenida a Harbor",
+  "welcome.title": "Te damos la bienvenida a HAVOC CINE",
   "Who's watching?": "¿Quién está viendo?",
 };
 

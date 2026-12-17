@@ -15,13 +15,13 @@ const pickerModern: Record<string, string> = {
   "None of the {n} sources match these filters.":
     "Nessuna delle {n} fonti corrisponde a questi filtri.",
   "Harbor's pick is {name} in {resolution}, {size}.":
-    "La scelta di Harbor è {name} in {resolution}, {size}.",
+    "La scelta di HAVOC CINE è {name} in {resolution}, {size}.",
   "With these filters, Harbor's pick is {name} in {resolution}, {size}.":
-    "Con questi filtri, la scelta di Harbor è {name} in {resolution}, {size}.",
+    "Con questi filtri, la scelta di HAVOC CINE è {name} in {resolution}, {size}.",
   "Harbor's pick comes from {addon}, in {resolution}, {size}.":
-    "La scelta di Harbor viene da {addon}, in {resolution}, {size}.",
+    "La scelta di HAVOC CINE viene da {addon}, in {resolution}, {size}.",
   "With these filters, Harbor's pick comes from {addon}, in {resolution}, {size}.":
-    "Con questi filtri, la scelta di Harbor viene da {addon}, in {resolution}, {size}.",
+    "Con questi filtri, la scelta di HAVOC CINE viene da {addon}, in {resolution}, {size}.",
   "unknown quality": "qualità sconosciuta",
   "size unknown": "dimensioni sconosciute",
   "Played last time.": "Riprodotta l'ultima volta.",
@@ -51,20 +51,20 @@ const pickerModern: Record<string, string> = {
   "Sorted by seeders, fewest first.": "Ordinato per seeder, dal numero più basso.",
   "Sorted by size, largest first.": "Ordinato per dimensioni, dalla più grande.",
   "Sorted by size, smallest first.": "Ordinato per dimensioni, dalla più piccola.",
-  "Back to Harbor ranking": "Torna alla classifica Harbor",
+  "Back to Harbor ranking": "Torna alla classifica HAVOC CINE",
   "Back to addon order": "Torna all'ordine degli Add-on",
   "Back to Watch Together order": "Torna all'ordine di Guarda insieme",
   "The list has changed.": "L'elenco è cambiato.",
   Seeders: "Seeder",
-  "Harbor's pick": "Scelta di Harbor",
-  "Harbor Modern": "Harbor Modern",
+  "Harbor's pick": "Scelta di HAVOC CINE",
+  "Harbor Modern": "HAVOC CINE Modern",
   "Harbor Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
-    "Harbor Modern mette l'immagine e i filtri di lato e tutte le fonti in un unico elenco che ordini dalle intestazioni delle colonne.",
+    "HAVOC CINE Modern mette l'immagine e i filtri di lato e tutte le fonti in un unico elenco che ordini dalle intestazioni delle colonne.",
   "In Harbor Modern it shows file names in full, and the addon's whole description where there is no file name.":
-    "In Harbor Modern mostra i nomi dei file per intero e, dove non c'è un nome di file, l'intera descrizione dell'Add-on.",
+    "In HAVOC CINE Modern mostra i nomi dei file per intero e, dove non c'è un nome di file, l'intera descrizione dell'Add-on.",
   "Artwork behind the picker": "Immagine dietro il selettore",
   "Fades the title's artwork in behind the whole picker. Harbor Modern only.":
-    "Fa comparire in dissolvenza l'immagine del titolo dietro l'intero selettore. Solo in Harbor Modern.",
+    "Fa comparire in dissolvenza l'immagine del titolo dietro l'intero selettore. Solo in HAVOC CINE Modern.",
 };
 
 export default pickerModern;

@@ -102,12 +102,12 @@ const sourceWiring: Record<string, string> = {
     "Tạo kiểu cho {selector} và các áp phích bên phải sẽ cập nhật trực tiếp. Nhấn Chèn mẫu khởi đầu để bắt đầu nhanh.",
   "Click to copy": "Nhấp để sao chép",
   "Copy {text}": "Sao chép {text}",
-  "Harbor snippet": "Đoạn mã Harbor",
+  "Harbor snippet": "Đoạn mã HAVOC CINE",
   example: "ví dụ",
   "Cheat sheet": "Bảng tra nhanh",
   Contents: "Nội dung",
   "Every surface in Harbor maps to one of these 12 variables.":
-    "Mọi bề mặt trong Harbor đều ánh xạ tới một trong 12 biến này.",
+    "Mọi bề mặt trong HAVOC CINE đều ánh xạ tới một trong 12 biến này.",
   "Font tokens": "Token phông chữ",
   "Set on the root. Override any to swap typography.":
     "Đặt trên phần tử gốc. Ghi đè bất kỳ token nào để thay kiểu chữ.",
@@ -116,7 +116,7 @@ const sourceWiring: Record<string, string> = {
     "Các đường cong chuyển tiếp dùng chung. Dùng ở bất kỳ đâu có hiệu ứng chuyển tiếp.",
   "window.harbor API": "API window.harbor",
   "Call these from onclick handlers or your theme JS. They are stable and safe: each one drives the real Harbor feature, so your chrome never goes stale when Harbor adds menu items.":
-    "Gọi các hàm này từ trình xử lý onclick hoặc JS của giao diện. Chúng ổn định và an toàn: mỗi hàm điều khiển trực tiếp một tính năng thực của Harbor, nên giao diện tùy chỉnh của bạn luôn được cập nhật khi Harbor thêm mục menu.",
+    "Gọi các hàm này từ trình xử lý onclick hoặc JS của giao diện. Chúng ổn định và an toàn: mỗi hàm điều khiển trực tiếp một tính năng thực của HAVOC CINE, nên giao diện tùy chỉnh của bạn luôn được cập nhật khi HAVOC CINE thêm mục menu.",
   "Root data attributes": "Thuộc tính dữ liệu gốc",
   "Set on <html>. Use them to scope styles to a specific layout/card/button choice.":
     "Đặt trên <html>. Dùng chúng để giới hạn kiểu cho một lựa chọn bố cục/thẻ/nút cụ thể.",
@@ -136,7 +136,7 @@ const sourceWiring: Record<string, string> = {
     "Dùng các chuỗi này nếu bạn thiết lập thanh điều hướng tùy chỉnh cần chuyển trang.",
   Recipes: "Công thức",
   "Copy-paste starters for common customizations.": "Mẫu sao chép-dán cho các tùy chỉnh phổ biến.",
-  "Harbor theme": "Giao diện Harbor",
+  "Harbor theme": "Giao diện HAVOC CINE",
   "Undo (Ctrl/Cmd + Z)": "Hoàn tác (Ctrl/Cmd + Z)",
   "Redo (Ctrl/Cmd + Shift + Z)": "Làm lại (Ctrl/Cmd + Shift + Z)",
   "{file} is empty. Start typing to restyle Harbor.":
@@ -300,20 +300,20 @@ const sourceWiring: Record<string, string> = {
   "Theme author. Your published themes are tied to this account.":
     "Tác giả giao diện. Các giao diện đã đăng của bạn được liên kết với tài khoản này.",
   "Change password": "Đổi mật khẩu",
-  "Set a Harbor profile picture first": "Trước tiên, hãy đặt ảnh hồ sơ Harbor",
-  "Re-sync from your Harbor profile picture": "Đồng bộ lại từ ảnh hồ sơ Harbor",
+  "Set a Harbor profile picture first": "Trước tiên, hãy đặt ảnh hồ sơ HAVOC CINE",
+  "Re-sync from your Harbor profile picture": "Đồng bộ lại từ ảnh hồ sơ HAVOC CINE",
   "Update photo": "Cập nhật ảnh",
   "Remove community photo": "Xóa ảnh cộng đồng",
   "Remove your community photo": "Xóa ảnh cộng đồng của bạn",
   "Show your Harbor profile picture on the community":
-    "Hiển thị ảnh hồ sơ Harbor của bạn trong cộng đồng",
+    "Hiển thị ảnh hồ sơ HAVOC CINE của bạn trong cộng đồng",
   "Use my photo": "Dùng ảnh của tôi",
   "Current password": "Mật khẩu hiện tại",
   "Password updated": "Đã cập nhật mật khẩu",
   "Update password": "Cập nhật mật khẩu",
   "GPU shaders that sharpen lines and clean up gradients on anime as it plays. Pick a mode, Harbor handles the shaders.":
-    "Shader GPU giúp làm sắc nét đường nét và làm mượt dải chuyển màu của anime khi phát. Chọn một chế độ, Harbor sẽ xử lý shader.",
-  "Harbor, from a public domain frame": "Harbor, từ một khung hình thuộc phạm vi công cộng",
+    "Shader GPU giúp làm sắc nét đường nét và làm mượt dải chuyển màu của anime khi phát. Chọn một chế độ, HAVOC CINE sẽ xử lý shader.",
+  "Harbor, from a public domain frame": "HAVOC CINE, từ một khung hình thuộc phạm vi công cộng",
   "One-time setup downloads the shader pack (about 1 MB) into Harbor. No files to hunt down.":
     "Trong lần thiết lập đầu tiên, gói shader (khoảng 1 MB) sẽ được tải xuống Harbor. Không cần tự tìm tệp.",
   "Downloading shaders…": "Đang tải shader xuống…",
@@ -437,13 +437,13 @@ const sourceWiring: Record<string, string> = {
   "MKV container unsupported": "Không hỗ trợ định dạng chứa MKV",
   "audio must be re-encoded": "âm thanh phải được mã hóa lại",
   "{deviceName} is an audio-only device. Harbor can't transcode video to audio yet, so this device can only stream audio files. Pick a TV, Chromecast, or display-equipped device to stream video.":
-    "{deviceName} là thiết bị chỉ phát âm thanh. Harbor chưa thể chuyển mã video thành âm thanh, nên thiết bị này chỉ có thể truyền phát tệp âm thanh. Hãy chọn TV, Chromecast hoặc thiết bị có màn hình để truyền phát video.",
+    "{deviceName} là thiết bị chỉ phát âm thanh. HAVOC CINE chưa thể chuyển mã video thành âm thanh, nên thiết bị này chỉ có thể truyền phát tệp âm thanh. Hãy chọn TV, Chromecast hoặc thiết bị có màn hình để truyền phát video.",
   "{deviceLabel} can't play this stream ({reasons}) and none of the {count} available alternatives match its capabilities.":
     "{deviceLabel} không thể phát luồng này ({reasons}) và không có lựa chọn nào trong số {count} lựa chọn thay thế phù hợp với khả năng của thiết bị.",
   "Install ffmpeg": "Cài đặt ffmpeg",
   "{deviceLabel} can't decode this stream natively ({reasons}). Harbor uses ffmpeg to convert it into a format your TV understands.":
-    "{deviceLabel} không thể giải mã trực tiếp luồng này ({reasons}). Harbor dùng ffmpeg để chuyển đổi luồng sang định dạng mà TV của bạn hỗ trợ.",
-  "Restart Harbor after the install completes.": "Khởi động lại Harbor sau khi cài đặt xong.",
+    "{deviceLabel} không thể giải mã trực tiếp luồng này ({reasons}). HAVOC CINE dùng ffmpeg để chuyển đổi luồng sang định dạng mà TV của bạn hỗ trợ.",
+  "Restart Harbor after the install completes.": "Khởi động lại HAVOC CINE sau khi cài đặt xong.",
   "Open the cast menu and try this device again.": "Mở menu truyền và thử lại thiết bị này.",
   '{deviceLabel} can\'t play this stream ({reasons}). Click "Pick another" first to load alternatives, then try casting again.':
     '{deviceLabel} không thể phát luồng này ({reasons}). Trước tiên, hãy nhấp vào "Chọn nội dung khác" để tải các lựa chọn thay thế, sau đó thử truyền lại.',
@@ -454,14 +454,14 @@ const sourceWiring: Record<string, string> = {
     "Mở terminal và chạy: winget install Gyan.FFmpeg",
   "Enable Roku Network Access": "Bật quyền truy cập mạng trên Roku",
   "Your Roku is set to block control requests from apps on your network, so Harbor can't reach it. This is a one-time setting on the Roku.":
-    "Roku của bạn đang chặn yêu cầu điều khiển từ các ứng dụng trong mạng, nên Harbor không thể kết nối với thiết bị. Đây là cài đặt chỉ cần thực hiện một lần trên Roku.",
+    "Roku của bạn đang chặn yêu cầu điều khiển từ các ứng dụng trong mạng, nên HAVOC CINE không thể kết nối với thiết bị. Đây là cài đặt chỉ cần thực hiện một lần trên Roku.",
   "On your Roku remote, press Home.": "Trên điều khiển Roku, nhấn Home.",
   "Open Settings, then System, then Advanced system settings.":
     "Mở Cài đặt, rồi chọn Hệ thống, sau đó chọn Cài đặt hệ thống nâng cao.",
-  "Come back to Harbor and try casting again.": "Quay lại Harbor và thử truyền lại.",
+  "Come back to Harbor and try casting again.": "Quay lại HAVOC CINE và thử truyền lại.",
   "Couldn't reach this Roku": "Không thể kết nối với Roku này",
   "Harbor found something at this address that looked like a Roku, but it didn't respond like one. The device may be offline or another product picked up the same broadcast.":
-    "Harbor tìm thấy một thiết bị tại địa chỉ này có vẻ là Roku, nhưng thiết bị không phản hồi như Roku. Thiết bị có thể đang ngoại tuyến hoặc một sản phẩm khác đã nhận cùng tín hiệu quảng bá.",
+    "HAVOC CINE tìm thấy một thiết bị tại địa chỉ này có vẻ là Roku, nhưng thiết bị không phản hồi như Roku. Thiết bị có thể đang ngoại tuyến hoặc một sản phẩm khác đã nhận cùng tín hiệu quảng bá.",
   "Make sure the Roku is powered on and on the same Wi-Fi as your computer.":
     "Đảm bảo Roku đã bật và kết nối cùng mạng Wi-Fi với máy tính của bạn.",
   "Close the cast menu and reopen it to rescan the network.":
@@ -475,7 +475,7 @@ const sourceWiring: Record<string, string> = {
     "Trên Roku, mở Kênh truyền phát từ màn hình chính.",
   "Install it.": "Cài đặt ứng dụng.",
   "Harbor uses ffmpeg to convert streams into formats TVs can play. It's a one-time install and Harbor will pick it up automatically.":
-    "Harbor dùng ffmpeg để chuyển đổi luồng sang định dạng TV có thể phát. Chỉ cần cài đặt một lần và Harbor sẽ tự động nhận diện.",
+    "HAVOC CINE dùng ffmpeg để chuyển đổi luồng sang định dạng TV có thể phát. Chỉ cần cài đặt một lần và HAVOC CINE sẽ tự động nhận diện.",
   "Could not cast to {deviceName}.": "Không thể truyền tới {deviceName}.",
   'Select "Control by mobile apps" and set Network access to "Default".':
     'Chọn "Điều khiển bằng ứng dụng di động" và đặt Quyền truy cập mạng thành "Mặc định".',
@@ -525,7 +525,7 @@ const sourceWiring: Record<string, string> = {
   "Reconnecting to your computer": "Đang kết nối lại với máy tính",
   "Reader closed on your computer": "Trình đọc đã đóng trên máy tính",
   "Open a manga on Harbor to control the reader from here.":
-    "Mở manga trên Harbor để điều khiển trình đọc từ đây.",
+    "Mở manga trên HAVOC CINE để điều khiển trình đọc từ đây.",
   Reconnecting: "Đang kết nối lại",
   "Read on this device": "Đọc trên thiết bị này",
   "Read here": "Đọc tại đây",
@@ -558,14 +558,14 @@ const sourceWiring: Record<string, string> = {
   "Connect a source": "Kết nối nguồn",
   "Bring a server-rendered library aboard with your own source configuration.":
     "Thêm thư viện được kết xuất từ máy chủ bằng cấu hình nguồn riêng.",
-  "Harbor reading room": "Phòng đọc Harbor",
+  "Harbor reading room": "Phòng đọc HAVOC CINE",
   "Your shelf is": "Kệ sách của bạn đã",
   "ready for a story.": "sẵn sàng đón một câu chuyện.",
   "Set up at least one readable eBook source to begin. Metadata can describe a book, but a folder, extension, or custom source is what lets Harbor open it.":
-    "Hãy thiết lập ít nhất một nguồn eBook có thể đọc để bắt đầu. Siêu dữ liệu có thể mô tả sách, nhưng Harbor cần thư mục, tiện ích mở rộng hoặc nguồn tùy chỉnh để mở sách.",
+    "Hãy thiết lập ít nhất một nguồn eBook có thể đọc để bắt đầu. Siêu dữ liệu có thể mô tả sách, nhưng HAVOC CINE cần thư mục, tiện ích mở rộng hoặc nguồn tùy chỉnh để mở sách.",
   "Set up eBooks": "Thiết lập eBook",
   "Harbor never hosts your books or source files.":
-    "Harbor không bao giờ lưu trữ sách hoặc tệp nguồn của bạn.",
+    "HAVOC CINE không bao giờ lưu trữ sách hoặc tệp nguồn của bạn.",
   "Reserved for your next book": "Dành cho cuốn sách tiếp theo của bạn",
   "Ways to add an eBook source": "Các cách thêm nguồn eBook",
   "Could not validate this API key.": "Không thể xác thực khóa API này.",
@@ -574,7 +574,7 @@ const sourceWiring: Record<string, string> = {
   "Google Books API key": "Khóa API Google Books",
   "Loading models…": "Đang tải mô hình…",
   "Storage is full. Clear Harbor cache storage, then try saving again.":
-    "Bộ nhớ đã đầy. Hãy xóa bộ nhớ đệm của Harbor rồi thử lưu lại.",
+    "Bộ nhớ đã đầy. Hãy xóa bộ nhớ đệm của HAVOC CINE rồi thử lưu lại.",
   "DeepSeek model is working.": "Mô hình DeepSeek đang hoạt động.",
   "Translation test failed": "Kiểm tra bản dịch không thành công",
   Translation: "Dịch thuật",
@@ -596,7 +596,7 @@ const sourceWiring: Record<string, string> = {
   "My eBooks": "eBook của tôi",
   "Choose eBook folder": "Chọn thư mục eBook",
   "Folder selection is available in the Harbor app":
-    "Tính năng chọn thư mục có trong ứng dụng Harbor",
+    "Tính năng chọn thư mục có trong ứng dụng HAVOC CINE",
   "Read eBook files you already have": "Đọc các tệp eBook bạn đã có",
   "Enable {name}": "Bật {name}",
   "Update repository": "Cập nhật kho",
@@ -605,7 +605,7 @@ const sourceWiring: Record<string, string> = {
   "This repository lists no eBook extensions.": "Kho này không có tiện ích mở rộng eBook nào.",
   "Could not load that eBook extension repository": "Không thể tải kho tiện ích mở rộng eBook đó",
   "eBook extensions use Harbor’s isolated worker, HTTP bridge, and HTML parser—the same sandbox used by Manga extensions. Only add repositories you trust.":
-    "Tiện ích mở rộng eBook sử dụng worker biệt lập, cầu nối HTTP và trình phân tích HTML của Harbor, cùng một sandbox được tiện ích mở rộng Manga sử dụng. Chỉ thêm những kho bạn tin cậy.",
+    "Tiện ích mở rộng eBook sử dụng worker biệt lập, cầu nối HTTP và trình phân tích HTML của HAVOC CINE, cùng một sandbox được tiện ích mở rộng Manga sử dụng. Chỉ thêm những kho bạn tin cậy.",
   "No repositories yet. Add one above to browse eBook extensions.":
     "Chưa có kho nào. Hãy thêm một kho ở trên để duyệt tiện ích mở rộng eBook.",
   "{count} connected": "Đã kết nối {count}",
@@ -615,21 +615,21 @@ const sourceWiring: Record<string, string> = {
   "Build your own": "Tự xây dựng",
   "living library.": "thư viện sống động.",
   "Connect books you own, trusted reading sources, and metadata services. Harbor keeps the shelf coherent while every source stays under your control.":
-    "Kết nối sách bạn sở hữu, các nguồn đọc đáng tin cậy và dịch vụ siêu dữ liệu. Harbor giữ giá sách nhất quán, đồng thời mọi nguồn vẫn do bạn kiểm soát.",
+    "Kết nối sách bạn sở hữu, các nguồn đọc đáng tin cậy và dịch vụ siêu dữ liệu. HAVOC CINE giữ giá sách nhất quán, đồng thời mọi nguồn vẫn do bạn kiểm soát.",
   "Source overview": "Tổng quan nguồn",
   Repositories: "Kho lưu trữ",
   "Private reading collection": "Bộ sưu tập đọc riêng tư",
   "eBook source settings": "Cài đặt nguồn eBook",
   "Your shelf, your rules.": "Giá sách của bạn, quy tắc của bạn.",
-  "Harbor never hosts your books.": "Harbor không bao giờ lưu trữ sách của bạn.",
+  "Harbor never hosts your books.": "HAVOC CINE không bao giờ lưu trữ sách của bạn.",
   "01 · Collection": "01 · Bộ sưu tập",
   "Library sources": "Nguồn thư viện",
   "Manage every place Harbor can read from, whether it lives on disk or across the web.":
-    "Quản lý mọi nơi Harbor có thể đọc dữ liệu, dù nằm trên ổ đĩa hay trên web.",
+    "Quản lý mọi nơi HAVOC CINE có thể đọc dữ liệu, dù nằm trên ổ đĩa hay trên web.",
   "02 · Enrichment": "02 · Bổ sung",
   "Library intelligence": "Trí tuệ thư viện",
   "Shape the metadata and reading language Harbor uses without changing your original files.":
-    "Tùy chỉnh siêu dữ liệu và ngôn ngữ đọc mà Harbor sử dụng mà không thay đổi tệp gốc.",
+    "Tùy chỉnh siêu dữ liệu và ngôn ngữ đọc mà HAVOC CINE sử dụng mà không thay đổi tệp gốc.",
   "03 · Expand": "03 · Mở rộng",
   "Extension dock": "Khu tiện ích mở rộng",
   "Bring trusted source packages aboard through Harbor’s isolated extension worker.":
@@ -698,7 +698,7 @@ const sourceWiring: Record<string, string> = {
   "Episodes that air after you add a series grab themselves":
     "Các tập phát sóng sau khi bạn thêm phim bộ sẽ tự động được tải xuống",
   "Add a series above and Harbor will grab each new episode as it airs, on your terms.":
-    "Thêm phim bộ ở trên và Harbor sẽ tải từng tập mới ngay khi phát sóng theo tùy chọn của bạn.",
+    "Thêm phim bộ ở trên và HAVOC CINE sẽ tải từng tập mới ngay khi phát sóng theo tùy chọn của bạn.",
   "Checking...": "Đang kiểm tra...",
   "Check now": "Kiểm tra ngay",
   "{count} grabbed": "Đã tải {count}",
@@ -732,7 +732,7 @@ const sourceWiring: Record<string, string> = {
   "Not valid JSON. The file may be corrupted.": "JSON không hợp lệ. Tệp có thể đã bị hỏng.",
   "File is not a Harbor layout profile.": "Tệp này không phải là hồ sơ bố cục Harbor.",
   "Unsupported profile version ({version}). Update Harbor or use an older profile.":
-    "Phiên bản hồ sơ ({version}) không được hỗ trợ. Hãy cập nhật Harbor hoặc dùng hồ sơ phiên bản cũ hơn.",
+    "Phiên bản hồ sơ ({version}) không được hỗ trợ. Hãy cập nhật HAVOC CINE hoặc dùng hồ sơ phiên bản cũ hơn.",
   "Profile file has no chrome config.": "Tệp hồ sơ không có cấu hình chrome.",
   "Your theme": "Giao diện của bạn",
   "{actor} commented on {name}": "{actor} đã bình luận về {name}",
@@ -741,11 +741,11 @@ const sourceWiring: Record<string, string> = {
   "New badge unlocked": "Đã mở khóa huy hiệu mới",
   "Congrats! Tap to view your badges.": "Chúc mừng! Nhấn để xem huy hiệu của bạn.",
   "{staff} requested your diagnostics": "{staff} đã yêu cầu dữ liệu chẩn đoán của bạn",
-  "Harbor Staff": "Nhân viên Harbor",
+  "Harbor Staff": "Nhân viên HAVOC CINE",
   "New profile comment": "Bình luận hồ sơ mới",
   "Mute / Unmute": "Tắt tiếng / Bật tiếng",
   "The eBook download was canceled.": "Đã hủy tải eBook xuống.",
-  "Harbor eBook": "eBook Harbor",
+  "Harbor eBook": "eBook HAVOC CINE",
   "This eBook is not connected to an installed source.":
     "eBook này không được liên kết với nguồn đã cài đặt.",
   "Loading chapter list…": "Đang tải danh sách chương…",
@@ -917,10 +917,10 @@ const sourceWiring: Record<string, string> = {
     "Chỉ cần vậy thôi. Tệp có tên {example} sẽ được đưa thẳng vào ô tương ứng. Chỉ phần tên trước .png là quan trọng, không phân biệt chữ hoa hay khoảng trắng.",
   "Any size works, we optimize it": "Kích thước nào cũng được, chúng tôi sẽ tối ưu hóa",
   "Drop in art at any resolution. Harbor resizes and compresses anything oversized for you, so nothing gets skipped for being too big. Square PNGs with a transparent background look best.":
-    "Thêm hình ở bất kỳ độ phân giải nào. Harbor sẽ đổi kích thước và nén mọi hình quá lớn, nên không có hình nào bị bỏ qua vì kích thước. PNG vuông có nền trong suốt sẽ đẹp nhất.",
+    "Thêm hình ở bất kỳ độ phân giải nào. HAVOC CINE sẽ đổi kích thước và nén mọi hình quá lớn, nên không có hình nào bị bỏ qua vì kích thước. PNG vuông có nền trong suốt sẽ đẹp nhất.",
   "Animated GIFs are welcome": "Hỗ trợ GIF động",
   "Want a badge that moves? Drop in a GIF up to 8 MB. Harbor shrinks it down and converts it to a lightweight animated format so it stays crisp and loads fast. Keep it small and looping.":
-    "Muốn huy hiệu chuyển động? Hãy thêm GIF tối đa 8 MB. Harbor sẽ thu nhỏ và chuyển đổi sang định dạng động nhẹ để hình ảnh luôn sắc nét và tải nhanh. Nên dùng GIF nhỏ và lặp liên tục.",
+    "Muốn huy hiệu chuyển động? Hãy thêm GIF tối đa 8 MB. HAVOC CINE sẽ thu nhỏ và chuyển đổi sang định dạng động nhẹ để hình ảnh luôn sắc nét và tải nhanh. Nên dùng GIF nhỏ và lặp liên tục.",
   "Three ways to add art": "Ba cách để thêm hình",
   "Click any single slot to pick one file, select many PNGs at once, or drop a whole .zip of them. Named files land in their slots automatically, the rest you can place by hand.":
     "Nhấp vào một ô để chọn một tệp, chọn nhiều PNG cùng lúc hoặc thả cả tệp .zip. Tệp được đặt tên sẽ tự động vào đúng ô, các tệp còn lại bạn có thể xếp thủ công.",
@@ -966,7 +966,7 @@ const sourceWiring: Record<string, string> = {
   "Syncs to your {services}": "Đồng bộ với {services} của bạn",
   "Play trailer": "Phát trailer",
   "Open on computer": "Mở trên máy tính",
-  "Send this title to your Harbor app": "Gửi phim này đến ứng dụng Harbor của bạn",
+  "Send this title to your Harbor app": "Gửi phim này đến ứng dụng HAVOC CINE của bạn",
   "Saved to your favorites": "Đã lưu vào mục yêu thích",
   "Save to your favorites": "Lưu vào mục yêu thích",
   "Add to your watchlist": "Thêm vào danh sách xem",
@@ -1011,7 +1011,7 @@ const sourceWiring: Record<string, string> = {
   "Preparing book…": "Đang chuẩn bị sách…",
   "{title} cover": "Bìa {title}",
   "{title} internal cover": "Bìa trong của {title}",
-  "Harbor Reader": "Trình đọc Harbor",
+  "Harbor Reader": "Trình đọc HAVOC CINE",
   "Bookmark current passage": "Đánh dấu đoạn hiện tại",
   "Show translation": "Hiện bản dịch",
   "Show original language": "Hiện ngôn ngữ gốc",

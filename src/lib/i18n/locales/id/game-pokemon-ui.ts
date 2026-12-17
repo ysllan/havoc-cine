@@ -29,7 +29,7 @@ export default {
     "Buka save emulator untuk mengedit tim, atau impor Pokémon satu per satu ke koleksi.",
   "games.pokemon.guideSourceNote": "Baca panduan aslinya, atau buka di sini saat sumber tersedia.",
   "games.pokemon.readGuide": "Baca di Bulbapedia",
-  "games.pokemon.readInside": "Baca di Harbor",
+  "games.pokemon.readInside": "Baca di HAVOC CINE",
   "games.pokemon.closeReader": "Tutup pembaca",
   "games.pokemon.downloadImage": "Unduh gambar {name}",
   "games.pokemon.imageSaved": "Gambar {name} disimpan",

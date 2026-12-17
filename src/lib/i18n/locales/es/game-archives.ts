@@ -11,7 +11,7 @@ export default {
     "La carpeta que contiene los archivos está en la papelera. Restáurala allí si la necesitas.",
   "games.cleanup.restoredNote": "Las partes del archivo han vuelto a su carpeta original.",
   "games.cleanup.uncertainNote":
-    "Harbor no pudo confirmar el resultado. Revisa la carpeta original y la papelera antes de continuar.",
+    "HAVOC CINE no pudo confirmar el resultado. Revisa la carpeta original y la papelera antes de continuar.",
   "games.cleanup.recoveryNote":
     "Algunas partes pueden estar en la carpeta temporal de Harbor. Continúa la limpieza o restáuralas sin reemplazar archivos existentes.",
   "games.cleanup.working": "Comprobando archivos",
@@ -81,7 +81,7 @@ export default {
     "No se pudieron actualizar los accesos directos. Inténtalo de nuevo.",
 
   "games.archive.archive_decoder":
-    "Harbor no pudo descomprimir este archivo dentro de sus límites. Prueba otra herramienta de extracción.",
+    "HAVOC CINE no pudo descomprimir este archivo dentro de sus límites. Prueba otra herramienta de extracción.",
   "games.archive.archive_password_or_checksum":
     "La contraseña puede ser incorrecta o el archivo estar dañado. Comprueba la contraseña o vuelve a descargar el archivo.",
   "games.archive.password": "Contraseña del archivo",
@@ -94,7 +94,7 @@ export default {
   "games.archive.eyebrow": "De la descarga a tu biblioteca",
   "games.archive.title": "Extraer archivos del juego",
   "games.archive.intro":
-    "Revisa un archivo ZIP / 7z / RAR / TAR / TAR.GZ / ISO y elige dónde guardar su contenido. Harbor crea una carpeta nueva y conserva el archivo original.",
+    "Revisa un archivo ZIP / 7z / RAR / TAR / TAR.GZ / ISO y elige dónde guardar su contenido. HAVOC CINE crea una carpeta nueva y conserva el archivo original.",
   "games.archive.source": "Archivo comprimido",
   "games.archive.chooseSource": "Elegir un archivo comprimido",
   "games.archive.chooseParent": "Elegir carpeta de destino",
@@ -137,12 +137,12 @@ export default {
   "games.archive.archive_changed":
     "El archivo cambió después de tu revisión. Revísalo de nuevo antes de extraerlo.",
   "games.archive.archive_path":
-    "El archivo contiene una ruta que Harbor no puede extraer de forma segura. No se ha reemplazado ningún archivo del juego.",
+    "El archivo contiene una ruta que HAVOC CINE no puede extraer de forma segura. No se ha reemplazado ningún archivo del juego.",
   "games.archive.archive_format":
     "Este no es un archivo ZIP / 7z / RAR / TAR / TAR.GZ / ISO compatible o su directorio está dañado.",
   "games.archive.archive_encrypted": "Introduce la contraseña de este archivo para continuar.",
   "games.archive.archive_compression":
-    "Este ZIP / 7z / RAR / TAR / TAR.GZ / ISO usa un método de compresión que Harbor aún no admite.",
+    "Este ZIP / 7z / RAR / TAR / TAR.GZ / ISO usa un método de compresión que HAVOC CINE aún no admite.",
   "games.archive.archive_collision":
     "Algunas entradas del archivo se sobrescribirían entre sí. No se ha extraído nada.",
   "games.archive.archive_destination":
@@ -163,11 +163,11 @@ export default {
   "games.archive.space.checking": "Comprobando espacio en el destino…",
   "games.archive.space.free": "{size} disponibles",
   "games.archive.space.required": "{size} por extraer",
-  "games.archive.space.reserved": "{size} reservados por otras operaciones de Harbor",
+  "games.archive.space.reserved": "{size} reservados por otras operaciones de HAVOC CINE",
   "games.archive.space.after": "{size} disponibles tras la extracción",
   "games.archive.space.shortfall": "Se necesitan {size} más de espacio",
   "games.archive.space.unknown":
-    "No se pudo consultar el espacio libre. Harbor lo comprobará de nuevo al comenzar la extracción.",
+    "No se pudo consultar el espacio libre. HAVOC CINE lo comprobará de nuevo al comenzar la extracción.",
   "games.archive.space.error": "No se pudo comprobar el espacio en el destino.",
   "games.archive.space.refresh": "Comprobar espacio de nuevo",
   "games.archive.space.note":
@@ -186,15 +186,15 @@ export default {
   "games.archive.retry": "Revisar y reintentar",
   "games.archive.showPartial": "Mostrar archivos parciales",
   "games.archive.partialNote":
-    "Harbor ha conservado la carpeta parcial. Revísala antes de eliminarla; al reintentar, la extracción comienza de nuevo.",
+    "HAVOC CINE ha conservado la carpeta parcial. Revísala antes de eliminarla; al reintentar, la extracción comienza de nuevo.",
   "games.archive.progressFiles": "{count} de {total} archivos",
   "games.archive.archive_store":
-    "Harbor no ha podido guardar el progreso de la extracción. Tus archivos se han conservado para que los revises.",
+    "HAVOC CINE no ha podido guardar el progreso de la extracción. Tus archivos se han conservado para que los revises.",
   "games.archive.archive_start": "No se ha podido iniciar la extracción. Vuelve a intentarlo.",
   "games.archive.archive_history":
     "El historial de extracciones está lleno. Elimina un registro antiguo para continuar; sus archivos se conservarán.",
   "games.archive.archive_interrupted":
-    "Harbor se cerró antes de terminar la extracción. Revisa la ubicación guardada y vuelve a intentarlo.",
+    "HAVOC CINE se cerró antes de terminar la extracción. Revisa la ubicación guardada y vuelve a intentarlo.",
   "games.archive.archive_parts":
     "Estas partes no forman un único archivo. Comprueba que todas pertenezcan a la misma descarga.",
   "games.archive.archive_tool":
@@ -207,7 +207,7 @@ export default {
     "Este formato de archivo dividido aún no es compatible. Extráelo con una aplicación de archivos y abre la carpeta extraída en Harbor.",
   "games.archive.partsCount": "{count} partes del archivo",
   "games.archive.partsNote":
-    "Mantén todas las partes en la misma carpeta. Harbor las extrae juntas.",
+    "Mantén todas las partes en la misma carpeta. HAVOC CINE las extrae juntas.",
   "games.archive.partsMore": "Mostrar más partes",
   "games.archive.setHash": "SHA-256 del conjunto",
   "games.archive.archive_missing_part":

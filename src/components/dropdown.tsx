@@ -238,18 +238,18 @@ export function Dropdown({
         }
         aria-haspopup="listbox"
         aria-expanded={open}
-        className={`flex w-full items-center justify-between gap-3 outline-none transition-colors disabled:cursor-default disabled:opacity-45 ${
+        className={`flex w-full items-center justify-between gap-3 border outline-none transition-colors disabled:cursor-default disabled:opacity-45 ${
           size === "xs"
-            ? "h-7 rounded-full px-3 text-[12.5px] font-semibold ring-1 ring-edge"
+            ? "h-7 rounded-full border-edge px-3 text-[12.5px] font-semibold"
             : size === "sm"
-              ? "h-9 rounded-md px-3 text-[12.5px]"
-              : "h-11 rounded-md px-3.5 text-[13.5px]"
+              ? "h-9 rounded-lg border-edge-soft px-3 text-[12.5px]"
+              : "h-11 rounded-lg border-edge-soft px-3.5 text-[13.5px]"
         } ${
           open
-            ? "bg-raised"
+            ? "border-accent/55 bg-raised"
             : size === "xs"
-              ? "bg-elevated hover:bg-raised"
-              : "bg-canvas hover:bg-elevated"
+              ? "bg-elevated hover:border-edge hover:bg-raised"
+              : "bg-surface hover:border-edge hover:bg-elevated"
         }`}
       >
         <span
@@ -292,7 +292,7 @@ export function Dropdown({
               maxHeight: box?.maxHeight,
               visibility: box ? "visible" : "hidden",
             }}
-            className={`${menuClassName} z-[9999] w-max overflow-y-auto overscroll-contain rounded-md bg-elevated p-1 shadow-[0_18px_50px_-15px_rgba(0,0,0,0.7)] ${
+            className={`${menuClassName} z-[9999] w-max overflow-y-auto overscroll-contain rounded-lg border border-edge bg-elevated p-1 shadow-[0_22px_60px_-15px_rgba(0,0,0,0.85)] ${
               box ? (box.up ? "animate-menu-in-up" : "animate-menu-in") : ""
             }`}
           >
@@ -321,7 +321,7 @@ export function Dropdown({
                         : "h-10 text-[13.5px]"
                   } ${
                     active
-                      ? "bg-ink font-semibold text-canvas"
+                      ? "bg-accent font-semibold text-white"
                       : "text-ink-muted hover:bg-raised hover:text-ink focus:bg-raised focus:text-ink"
                   }`}
                 >

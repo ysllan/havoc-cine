@@ -30,9 +30,9 @@ const gameHub: Record<string, string> = {
   "games.hub.how": "Jak zagrać w ROM hack",
   "games.hub.stepFind": "Otwórz hack, aby znaleźć stronę projektu i wymaganą oryginalną grę.",
   "games.hub.stepPatch":
-    "Wybierz oryginalny ROM oraz łatkę BPS lub IPS. Harbor sprawdzi pliki i zapisze osobną kopię.",
+    "Wybierz oryginalny ROM oraz łatkę BPS lub IPS. HAVOC CINE sprawdzi pliki i zapisze osobną kopię.",
   "games.hub.stepPlay":
-    "Dodaj kopię do biblioteki. Graj na obsługiwanych systemach w Harbor lub użyj skonfigurowanego emulatora.",
+    "Dodaj kopię do biblioteki. Graj na obsługiwanych systemach w HAVOC CINE lub użyj skonfigurowanego emulatora.",
   "games.hub.byOriginal": "Hacki według oryginalnej gry",
   "games.hub.allHacks": "Wszystkie hacki",
   "games.hub.baseUnlisted": "Nie podano oryginalnej gry",

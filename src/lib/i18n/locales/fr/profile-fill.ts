@@ -63,7 +63,7 @@ const profileFill: Record<string, string> = {
   "Could not update group photo.": "Impossible de mettre à jour la photo du groupe.",
   "Could not update photo.": "Impossible de mettre à jour la photo.",
   "Couldn't reach Harbor, check your connection":
-    "Impossible de joindre Harbor, vérifiez votre connexion",
+    "Impossible de joindre HAVOC CINE, vérifiez votre connexion",
   "Create a group to watch and share together.":
     "Créez un groupe pour regarder et partager ensemble.",
   "Create group": "Créer le groupe",
@@ -84,8 +84,8 @@ const profileFill: Record<string, string> = {
   "Game search needs an API key before it can run.":
     "La recherche de jeux nécessite une clé API pour fonctionner.",
   "Harbor is having trouble, try again in a moment":
-    "Harbor rencontre un problème, réessayez dans un instant",
-  "Harbor list": "Liste Harbor",
+    "HAVOC CINE rencontre un problème, réessayez dans un instant",
+  "Harbor list": "Liste HAVOC CINE",
   "Hero stats": "Statistiques du bandeau principal",
   "Hidden language": "Langue masquée",
   "In a watch party": "Dans une séance de visionnage",
@@ -170,7 +170,7 @@ const profileFill: Record<string, string> = {
   "Rate this": "Noter ceci",
   "Rating removed": "Note supprimée",
   "Rating saved": "Note enregistrée",
-  "Ratings need a Harbor account": "Un compte Harbor est requis pour attribuer des notes",
+  "Ratings need a Harbor account": "Un compte HAVOC CINE est requis pour attribuer des notes",
   "Recent activity": "Activité récente",
   "Remove friend": "Supprimer l’ami",
   "Remove rating": "Supprimer la note",
@@ -257,7 +257,7 @@ const profileFill: Record<string, string> = {
   "You have no lists yet": "Vous n’avez pas encore de listes",
   "You have reached the {max} link limit": "Vous avez atteint la limite de {max} liens",
   "Your Harbor account is separate from your Stremio sign in. Create one free or sign in from Settings.":
-    "Votre compte Harbor est distinct de votre connexion Stremio. Créez-en un gratuitement ou connectez-vous depuis les paramètres.",
+    "Votre compte HAVOC CINE est distinct de votre connexion Stremio. Créez-en un gratuitement ou connectez-vous depuis les paramètres.",
   "Your links": "Vos liens",
   "Your rating": "Votre note",
   "Your rating {n}/10": "Votre note : {n}/10",
@@ -270,10 +270,10 @@ const profileFill: Record<string, string> = {
   "{count} of {total} showing": "{count} sur {total} affichés",
   "{count}/{max} selected": "{count}/{max} sélectionnés",
   "{label} handle": "identifiant {label}",
-  "{name} on Harbor": "{name} sur Harbor",
+  "{name} on Harbor": "{name} sur HAVOC CINE",
   "{name}'s ratings": "Notes de {name}",
   "{selected}/{max} selected": "{selected}/{max} sélectionnés",
-  "{title} on Harbor": "{title} sur Harbor",
+  "{title} on Harbor": "{title} sur HAVOC CINE",
 };
 
 export default profileFill;

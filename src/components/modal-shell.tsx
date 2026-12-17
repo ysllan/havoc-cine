@@ -97,7 +97,7 @@ export function ModalShell({
         aria-labelledby={labelledBy}
         onMouseDown={(e) => e.stopPropagation()}
         style={{ width: `min(${width}px, 100%)` }}
-        className={`flex max-h-[86vh] flex-col overflow-hidden rounded-md bg-surface ${
+        className={`flex max-h-[86vh] flex-col overflow-hidden rounded-xl border border-edge bg-surface shadow-[0_32px_90px_-20px_rgba(0,0,0,0.85)] ${
           closing ? "animate-dialog-out" : "animate-dialog-in"
         }`}
       >

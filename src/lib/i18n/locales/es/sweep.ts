@@ -22,7 +22,7 @@ const sweep: Record<string, string> = {
   "{n} of {total} chosen": "{n} de {total} seleccionados",
   "{n} of {total} connected": "{n} de {total} conectados",
   "{n} on": "{n} activados",
-  "{n} other Harbors": "{n} Harbor más",
+  "{n} other Harbors": "{n} HAVOC CINE más",
   "{n} picks, refreshed daily": "{n} recomendaciones, actualizadas a diario",
   "{n} recorded winners": "{n} ganadores registrados",
   "{n} seeders": "{n} seeders",
@@ -37,7 +37,7 @@ const sweep: Record<string, string> = {
   "1 day": "1 día",
   "1 hour": "1 hora",
   "1 hr": "1 h",
-  "1 other Harbor": "1 Harbor más",
+  "1 other Harbor": "1 HAVOC CINE más",
   "10 GB": "10 GB",
   "100 GB": "100 GB",
   "10k+": "10k+",
@@ -86,8 +86,8 @@ const sweep: Record<string, string> = {
   "A direct .m3u or .m3u8 address from your provider":
     "Una dirección .m3u o .m3u8 directa de tu proveedor",
   "A filter applies everywhere Harbor picks a stream: the source picker, the instant pick, and Big Picture on TV.":
-    "Un filtro se aplica siempre que Harbor elige una fuente: en el selector de fuentes, la selección instantánea y el modo de pantalla grande en TV.",
-  "A Harbor account": "Una cuenta de Harbor",
+    "Un filtro se aplica siempre que HAVOC CINE elige una fuente: en el selector de fuentes, la selección instantánea y el modo de pantalla grande en TV.",
+  "A Harbor account": "Una cuenta de HAVOC CINE",
   "A hero up top, then Top 10, Trending, In Theaters and your service rows.":
     "Un contenido destacado arriba, seguido de Top 10, Tendencias, En cines y las filas de tus servicios.",
   "A high quality chroma upscaler. Fixes the color blur and bleeding of default chroma scaling, most visible on saturated edges and subtitles.":
@@ -164,7 +164,7 @@ const sweep: Record<string, string> = {
   "All video": "Todos los videos",
   "All-time bests": "Lo mejor de todos los tiempos",
   "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.":
-    "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.",
+    "Linking your Discord account also joins you to HAVOC CINE's Discord server, so the bot can send your Backup keys privately.",
   "Always re-encode when casting": "Recodificar siempre al transmitir",
   "Always stream P2P": "Transmitir siempre por P2P",
   Amber: "Ámbar",
@@ -219,7 +219,7 @@ const sweep: Record<string, string> = {
   "Artwork and rows": "Imágenes y filas",
   "Ask after": "Preguntar después",
   "Ask if you are still watching": "Preguntar si aún estás viendo",
-  "Asking that Harbor to show a code": "Pidiendo a ese Harbor que muestre un código",
+  "Asking that Harbor to show a code": "Pidiendo a ese HAVOC CINE que muestre un código",
   "Asks first: carry on, or start over.":
     "Pregunta primero si quieres continuar o empezar de nuevo.",
   Aspect: "Aspecto",
@@ -289,7 +289,7 @@ const sweep: Record<string, string> = {
   "Beyond Hollywood": "Más allá de Hollywood",
   BIFA: "BIFA",
   "Big Picture closes. Harbor keeps running behind it.":
-    "Big Picture se cierra. Harbor sigue ejecutándose en segundo plano.",
+    "Big Picture se cierra. HAVOC CINE sigue ejecutándose en segundo plano.",
   "Bigger buffer for slow connections": "Búfer más grande para conexiones lentas",
   "Bingeing on the TV": "Maratón en la TV",
   Black: "Negro",
@@ -324,7 +324,7 @@ const sweep: Record<string, string> = {
   "Browse community themes": "Explorar temas de la comunidad",
   "Built from IMDb's public datasets. Career ratings volume.":
     "Creado con los conjuntos de datos públicos de IMDb. Volumen de calificaciones de la trayectoria.",
-  "Built into Harbor": "Integrado en Harbor",
+  "Built into Harbor": "Integrado en HAVOC CINE",
   "Buttons & sticks": "Botones y palancas",
   "By year": "Por año",
   "Cabinet Grotesk + Switzer": "Cabinet Grotesk + Switzer",
@@ -354,9 +354,9 @@ const sweep: Record<string, string> = {
   "Change source, current source {name}": "Cambiar fuente, fuente actual: {name}",
   "Change the look": "Cambiar la apariencia",
   "Changes not saved to your Harbor account yet":
-    "Los cambios aún no se guardaron en tu cuenta de Harbor",
+    "Los cambios aún no se guardaron en tu cuenta de HAVOC CINE",
   "Changes you make below will be saved on this computer, but they will not reach your TV. This is a fault in Harbor, not something you did.":
-    "Los cambios que hagas a continuación se guardarán en esta computadora, pero no llegarán a tu TV. Esto se debe a una falla de Harbor, no a algo que hayas hecho.",
+    "Los cambios que hagas a continuación se guardarán en esta computadora, pero no llegarán a tu TV. Esto se debe a una falla de HAVOC CINE, no a algo que hayas hecho.",
   Chapters: "Capítulos",
   "Character of the Year": "Personaje del año",
   "Charities to give to instead": "Organizaciones benéficas a las que donar en su lugar",
@@ -380,7 +380,7 @@ const sweep: Record<string, string> = {
   "Claim your @handle": "Reclama tu @usuario",
   "Classic Hollywood": "Hollywood clásico",
   "Clears the saved URL so you can point Harbor at another relay.":
-    "Borra la URL guardada para que puedas conectar Harbor con otro relay.",
+    "Borra la URL guardada para que puedas conectar HAVOC CINE con otro relay.",
   "Clears the URL from Harbor. The Worker keeps running on Cloudflare.":
     "Borra la URL de Harbor. El Worker sigue ejecutándose en Cloudflare.",
   Click: "Haz clic",
@@ -404,9 +404,9 @@ const sweep: Record<string, string> = {
   Confirm: "Confirmar",
   Conflict: "Conflicto",
   "Connect AniList in Harbor on your computer to see your lists here.":
-    "Conecta AniList en Harbor desde tu computadora para ver tus listas aquí.",
+    "Conecta AniList en HAVOC CINE desde tu computadora para ver tus listas aquí.",
   "Connect MyAnimeList in Harbor on your computer to see your lists here.":
-    "Conecta MyAnimeList en Harbor desde tu computadora para ver tus listas aquí.",
+    "Conecta MyAnimeList en HAVOC CINE desde tu computadora para ver tus listas aquí.",
   "Connect TMDB": "Conectar TMDB",
   "Connected to your TV": "Conectado a tu TV",
   Connection: "Conexión",
@@ -471,7 +471,7 @@ const sweep: Record<string, string> = {
   "Couldn't save the playlist. Free up storage space in Settings and try again.":
     "No se pudo guardar la lista de reproducción. Libera espacio de almacenamiento en Configuración e inténtalo de nuevo.",
   Create: "Crear",
-  "Create a Harbor account": "Crear una cuenta de Harbor",
+  "Create a Harbor account": "Crear una cuenta de HAVOC CINE",
   "Create your account": "Crea tu cuenta",
   Critical: "Crítico",
   "Critics + audiences": "Crítica + público",
@@ -555,7 +555,7 @@ const sweep: Record<string, string> = {
     "Arrastra un control y observa cómo se actualiza la imagen fija. Cada control se restablece de forma independiente.",
   Dreamlogic: "Lógica onírica",
   "Drift through cinematic backdrops while Harbor sits idle.":
-    "Recorre fondos cinematográficos mientras Harbor está inactivo.",
+    "Recorre fondos cinematográficos mientras HAVOC CINE está inactivo.",
   Dropped: "Descartados",
   "Drops anything already finished out of the browse rows.":
     "Oculta de las filas de exploración todo lo que ya terminaste.",
@@ -565,7 +565,7 @@ const sweep: Record<string, string> = {
   "Each curve shows how much of the bright range it keeps before rolling off.":
     "Cada curva muestra cuánto del rango de brillo conserva antes de atenuarlo.",
   "Each shader is hosted by its author, not bundled with Harbor. Download the ones you want; Harbor chains them in the right order and applies them in the player.":
-    "Cada shader está alojado por su autor y no viene incluido con Harbor. Descarga los que quieras; Harbor los encadena en el orden correcto y los aplica en el reproductor.",
+    "Cada shader está alojado por su autor y no viene incluido con Harbor. Descarga los que quieras; HAVOC CINE los encadena en el orden correcto y los aplica en el reproductor.",
   "Each style keeps its own arrangement, icons and profiles, so switching back and forth never loses work.":
     "Cada estilo conserva su propia disposición, iconos y perfiles, por lo que alternar entre ellos nunca borra tu trabajo.",
   ED: "ED",
@@ -607,15 +607,15 @@ const sweep: Record<string, string> = {
   "Every episode of the season uses that same release.":
     "Todos los episodios de la temporada usan la misma versión.",
   "Every Harbor that announces itself on this network appears here as it answers, with the theme it is wearing.":
-    "Cada instancia de Harbor que se anuncia en esta red aparece aquí cuando responde, junto con el tema que usa.",
+    "Cada instancia de HAVOC CINE que se anuncia en esta red aparece aquí cuando responde, junto con el tema que usa.",
   "Every launch": "En cada inicio",
   "Every saga, in order": "Todas las sagas, en orden",
   "Every source Harbor tried failed to start. Pick a different one, or try again in a moment.":
-    "No se pudo iniciar ninguna de las fuentes que Harbor probó. Elige otra o vuelve a intentarlo en un momento.",
+    "No se pudo iniciar ninguna de las fuentes que HAVOC CINE probó. Elige otra o vuelve a intentarlo en un momento.",
   "Every winner Harbor ships, browsable offline by year and category.":
-    "Todos los ganadores incluidos en Harbor, disponibles sin conexión por año y categoría.",
+    "Todos los ganadores incluidos en HAVOC CINE, disponibles sin conexión por año y categoría.",
   "Everyone else": "Todos los demás",
-  "Everyone on this Harbor": "Todos en este Harbor",
+  "Everyone on this Harbor": "Todos en este HAVOC CINE",
   Everything: "Todo",
   "Everything here took effect straight away, and it is saved on this device.":
     "Todo lo que aparece aquí se aplicó de inmediato y está guardado en este dispositivo.",
@@ -695,7 +695,7 @@ const sweep: Record<string, string> = {
   "French cinema": "Cine francés",
   "Fresh from the studio": "Novedades del estudio",
   "Fresh looks shared by the Harbor community":
-    "Nuevos estilos compartidos por la comunidad de Harbor",
+    "Nuevos estilos compartidos por la comunidad de HAVOC CINE",
   Friends: "Amigos",
   "Frightening & Intense Scenes": "Escenas aterradoras e intensas",
   "From a hosted link, your own images, or a .zip.":
@@ -740,52 +740,52 @@ const sweep: Record<string, string> = {
   "Handles P2P playback and transcoding for this machine.":
     "Gestiona la reproducción P2P y la transcodificación en esta computadora.",
   "Harbor accepted that but returned no session. Try again.":
-    "Harbor aceptó la solicitud, pero no devolvió ninguna sesión. Inténtalo de nuevo.",
-  "Harbor account linked as {name}": "Cuenta de Harbor vinculada como {name}",
-  "Harbor account signed in": "Sesión iniciada en la cuenta de Harbor",
+    "HAVOC CINE aceptó la solicitud, pero no devolvió ninguna sesión. Inténtalo de nuevo.",
+  "Harbor account linked as {name}": "Cuenta de HAVOC CINE vinculada como {name}",
+  "Harbor account signed in": "Sesión iniciada en la cuenta de HAVOC CINE",
   "Harbor asks your addons for titles and descriptions in this language. The TV menus stay in English.":
-    "Harbor solicita a tus complementos los títulos y las descripciones en este idioma. Los menús de la TV permanecen en inglés.",
+    "HAVOC CINE solicita a tus complementos los títulos y las descripciones en este idioma. Los menús de la TV permanecen en inglés.",
   "Harbor cannot find this TV's network address, so the phone hand-off is unavailable here.":
-    "Harbor no puede encontrar la dirección de red de esta TV, por lo que la transferencia desde el teléfono no está disponible aquí.",
+    "HAVOC CINE no puede encontrar la dirección de red de esta TV, por lo que la transferencia desde el teléfono no está disponible aquí.",
   "Harbor could not open its web server. Try again, or set this up on the TV.":
-    "Harbor no pudo abrir su servidor web. Inténtalo de nuevo o configúralo en la TV.",
-  "Harbor couldn't play this source": "Harbor no pudo reproducir esta fuente",
+    "HAVOC CINE no pudo abrir su servidor web. Inténtalo de nuevo o configúralo en la TV.",
+  "Harbor couldn't play this source": "HAVOC CINE no pudo reproducir esta fuente",
   "Harbor couldn't reach MyAnimeList or AniList. Check the connection and reopen Big Picture.":
-    "Harbor no pudo conectarse con MyAnimeList ni AniList. Revisa la conexión y vuelve a abrir Big Picture.",
+    "HAVOC CINE no pudo conectarse con MyAnimeList ni AniList. Revisa la conexión y vuelve a abrir Big Picture.",
   "Harbor couldn't reach the catalog servers.":
-    "Harbor no pudo conectarse con los servidores de catálogos.",
-  "Harbor couldn't start any source": "Harbor no pudo iniciar ninguna fuente",
+    "HAVOC CINE no pudo conectarse con los servidores de catálogos.",
+  "Harbor couldn't start any source": "HAVOC CINE no pudo iniciar ninguna fuente",
   "Harbor creates a Cloudflare Worker on your own free account and saves the URL.":
-    "Harbor crea un Cloudflare Worker en tu propia cuenta gratuita y guarda la URL.",
-  "Harbor default": "Predeterminado de Harbor",
-  "Harbor identity (avatar / color)": "Identidad de Harbor (avatar / color)",
+    "HAVOC CINE crea un Cloudflare Worker en tu propia cuenta gratuita y guarda la URL.",
+  "Harbor default": "Predeterminado de HAVOC CINE",
+  "Harbor identity (avatar / color)": "Identidad de HAVOC CINE (avatar / color)",
   "Harbor is an independent client. It is not affiliated with or endorsed by Stremio.":
-    "Harbor es un cliente independiente. No está afiliado con Stremio ni cuenta con su respaldo.",
+    "HAVOC CINE es un cliente independiente. No está afiliado con Stremio ni cuenta con su respaldo.",
   "Harbor leads with one big title. Classic leads with rows.":
-    "Harbor destaca un título grande. Clásico destaca las filas.",
+    "HAVOC CINE destaca un título grande. Clásico destaca las filas.",
   "Harbor needs at least one streaming source before it can play {title}. Install a stream addon or add a debrid key in settings.":
-    "Harbor necesita al menos una fuente de streaming para reproducir {title}. Instala un complemento de fuentes o agrega una clave de debrid en la configuración.",
+    "HAVOC CINE necesita al menos una fuente de streaming para reproducir {title}. Instala un complemento de fuentes o agrega una clave de debrid en la configuración.",
   "Harbor needs to be serving on your network before a phone can reach it.":
-    "Harbor debe estar disponible en tu red para que un teléfono pueda conectarse.",
-  "Harbor on other devices (web app)": "Harbor en otros dispositivos (app web)",
-  "Harbor pick": "Elección de Harbor",
-  "Harbor Rank": "Clasificación de Harbor",
+    "HAVOC CINE debe estar disponible en tu red para que un teléfono pueda conectarse.",
+  "Harbor on other devices (web app)": "HAVOC CINE en otros dispositivos (app web)",
+  "Harbor pick": "Elección de HAVOC CINE",
+  "Harbor Rank": "Clasificación de HAVOC CINE",
   "Harbor reads the speech in the audio, then slides the subtitle track until the two line up.":
-    "Harbor detecta el habla en el audio y luego desplaza la pista de subtítulos hasta que ambas coinciden.",
+    "HAVOC CINE detecta el habla en el audio y luego desplaza la pista de subtítulos hasta que ambas coinciden.",
   "Harbor signed you up but returned no session. Try signing in instead.":
-    "Harbor creó tu cuenta, pero no devolvió ninguna sesión. Intenta iniciar sesión.",
+    "HAVOC CINE creó tu cuenta, pero no devolvió ninguna sesión. Intenta iniciar sesión.",
   "Harbor speaks this everywhere. You can change it later in Settings.":
-    "Harbor usará este idioma en todas partes. Puedes cambiarlo más adelante en Configuración.",
+    "HAVOC CINE usará este idioma en todas partes. Puedes cambiarlo más adelante en Configuración.",
   "Harbor tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.":
-    "Harbor probó {n} fuentes para {title}, pero ninguna se pudo reproducir. Por lo general, esto significa que una clave de debrid ha vencido, que aún no hay un complemento de fuentes instalado o que nadie tiene este título en caché.",
+    "HAVOC CINE probó {n} fuentes para {title}, pero ninguna se pudo reproducir. Por lo general, esto significa que una clave de debrid ha vencido, que aún no hay un complemento de fuentes instalado o que nadie tiene este título en caché.",
   "Harbor was built in English. Multi-language support is partial, so your addons usually catch what Harbor's own filters miss. If you speak another language and want to help, the source is open.":
-    "Harbor se creó en inglés. La compatibilidad con otros idiomas es parcial, por lo que tus complementos suelen encontrar lo que los filtros de Harbor no detectan. Si hablas otro idioma y quieres ayudar, el código fuente es abierto.",
+    "HAVOC CINE se creó en inglés. La compatibilidad con otros idiomas es parcial, por lo que tus complementos suelen encontrar lo que los filtros de HAVOC CINE no detectan. Si hablas otro idioma y quieres ayudar, el código fuente es abierto.",
   "Harbor's built-in HDR to SDR conversion is on. Turn it off in Video tuning to use this instead. Running both double-processes the picture.":
-    "La conversión integrada de HDR a SDR de Harbor está activada. Desactívala en Ajuste de video para usar esta opción. Si ambas están activas, la imagen se procesa dos veces.",
-  "Harbor's own bar": "Barra propia de Harbor",
-  "Harbor's own community server": "Servidor comunitario de Harbor",
-  "Harbor's public relay": "Retransmisor público de Harbor",
-  "Harbors on your network": "Instancias de Harbor en tu red",
+    "La conversión integrada de HDR a SDR de HAVOC CINE está activada. Desactívala en Ajuste de video para usar esta opción. Si ambas están activas, la imagen se procesa dos veces.",
+  "Harbor's own bar": "Barra propia de HAVOC CINE",
+  "Harbor's own community server": "Servidor comunitario de HAVOC CINE",
+  "Harbor's public relay": "Retransmisor público de HAVOC CINE",
+  "Harbors on your network": "Instancias de HAVOC CINE en tu red",
   "Hard outline": "Contorno marcado",
   "Hardware acceleration (hwdec)": "Aceleración por hardware (hwdec)",
   "HDR to SDR toggle": "Selector de HDR a SDR",
@@ -800,7 +800,7 @@ const sweep: Record<string, string> = {
   Help: "Ayuda",
   HELP: "AYUDA",
   "Help & support": "Ayuda y soporte",
-  "Help translate Harbor": "Ayuda a traducir Harbor",
+  "Help translate Harbor": "Ayuda a traducir HAVOC CINE",
   "Hero trailer preview": "Vista previa del tráiler destacado",
   "Hero trailers": "Tráilers destacados",
   "Hidden gems": "Joyas ocultas",
@@ -833,7 +833,7 @@ const sweep: Record<string, string> = {
   "How long a saved frame sticks around before the oldest roll off.":
     "Cuánto tiempo se conserva un fotograma guardado antes de que se elimine el más antiguo.",
   "How long files stay": "Cuánto tiempo se conservan los archivos",
-  "How long Harbor waits before drifting off.": "Cuánto espera Harbor antes de entrar en reposo.",
+  "How long Harbor waits before drifting off.": "Cuánto espera HAVOC CINE antes de entrar en reposo.",
   "How loud the interface sounds are.": "El volumen de los sonidos de la interfaz.",
   "How much the surface blurs what is behind it.":
     "Cuánto difumina la superficie lo que hay detrás.",
@@ -937,7 +937,7 @@ const sweep: Record<string, string> = {
   "Leave setup": "Salir de la configuración",
   "Leave setup?": "¿Salir de la configuración?",
   "Leave this blank to use Harbor's own community server, or enter the address of a server you run yourself.":
-    "Déjalo en blanco para usar el servidor comunitario de Harbor o ingresa la dirección de un servidor propio.",
+    "Déjalo en blanco para usar el servidor comunitario de HAVOC CINE o ingresa la dirección de un servidor propio.",
   "Let the TV keep its own theme": "Dejar que la TV conserve su propio tema",
   Letterboxd: "Letterboxd",
   "Letterboxd connection": "Conexión con Letterboxd",
@@ -953,11 +953,11 @@ const sweep: Record<string, string> = {
   "Link Discord": "Vincular Discord",
   "Linked as {username}": "Vinculado como {username}",
   "Linked to your Harbor account.": "Vinculado a tu cuenta de Harbor.",
-  "Listening for Harbors": "Buscando instancias de Harbor",
+  "Listening for Harbors": "Buscando instancias de HAVOC CINE",
   Lists: "Listas",
   "Live action": "Acción real",
   "Live state of Harbor's own P2P engine on this machine.":
-    "Estado en vivo del motor P2P propio de Harbor en esta máquina.",
+    "Estado en vivo del motor P2P propio de HAVOC CINE en esta máquina.",
   "Live TV source": "Fuente de TV en vivo",
   "Live TV sources": "Fuentes de TV en vivo",
   "Loading more collections...": "Cargando más colecciones...",
@@ -999,7 +999,7 @@ const sweep: Record<string, string> = {
   Managers: "Administradores",
   Marquee: "Marquesina",
   "Match this computer": "Adaptar a esta computadora",
-  "Matching titles to Harbor": "Vinculando títulos con Harbor",
+  "Matching titles to Harbor": "Vinculando títulos con HAVOC CINE",
   Max: "Máx.",
   "Max {n} GB": "Máx. {n} GB",
   MB: "MB",
@@ -1045,7 +1045,7 @@ const sweep: Record<string, string> = {
   MyAnimeList: "MyAnimeList",
   "n/a": "n/d",
   "Name each file after its award ID. Harbor resizes them and skips anything it cannot match.":
-    "Asigna a cada archivo el ID de su premio. Harbor cambia su tamaño y omite todo lo que no pueda identificar.",
+    "Asigna a cada archivo el ID de su premio. HAVOC CINE cambia su tamaño y omite todo lo que no pueda identificar.",
   "Name it, tick the resolutions, sources, codecs and audio you want, and leave the rest blank.":
     "Ponle un nombre, marca las resoluciones, fuentes, códecs y opciones de audio que quieras, y deja el resto en blanco.",
   NASCAR: "NASCAR",
@@ -1087,14 +1087,14 @@ const sweep: Record<string, string> = {
   "No files from your computer yet. Add a folder in Settings.":
     "Aún no hay archivos de tu computadora. Agrega una carpeta en Configuración.",
   "No filter": "Sin filtro",
-  "No Harbor account yet": "Aún no tienes una cuenta de Harbor",
+  "No Harbor account yet": "Aún no tienes una cuenta de HAVOC CINE",
   "No Label": "Sin etiqueta",
   "No language matches that search.": "Ningún idioma coincide con esa búsqueda.",
   "No movies to show yet": "Aún no hay películas para mostrar",
   "No network address": "Sin dirección de red",
-  "No other Harbor answered": "Ningún otro Harbor respondió",
+  "No other Harbor answered": "Ningún otro HAVOC CINE respondió",
   "No other Harbor answered on this network. One shows up here a moment after it starts.":
-    "Ningún otro Harbor respondió en esta red. Aparecerá uno aquí poco después de iniciarse.",
+    "Ningún otro HAVOC CINE respondió en esta red. Aparecerá uno aquí poco después de iniciarse.",
   "No quality label": "Sin etiqueta de calidad",
   "No series to show yet": "Aún no hay series para mostrar",
   "No sources match your filter. Showing all sources.":
@@ -1112,7 +1112,7 @@ const sweep: Record<string, string> = {
   "Not signed in to Stremio. Your library stays local.":
     "No iniciaste sesión en Stremio. Tu biblioteca permanece en este dispositivo.",
   "Nothing else answered. A Harbor shows up here a moment after it starts on this network.":
-    "Nada más respondió. Una instancia de Harbor aparecerá aquí poco después de iniciarse en esta red.",
+    "Nada más respondió. Una instancia de HAVOC CINE aparecerá aquí poco después de iniciarse en esta red.",
   "Nothing has connected yet. Your phone may be on a guest network, or this TV may be on a different network from your phone.":
     "Aún no se conectó nada. Es posible que tu teléfono esté en una red para invitados o que esta TV esté en una red diferente.",
   "Nothing here yet.": "Aún no hay nada aquí.",
@@ -1122,7 +1122,7 @@ const sweep: Record<string, string> = {
   "Nothing on your TV changes until you confirm you have saved this.":
     "Nada cambia en tu TV hasta que confirmes que guardaste esto.",
   "Nothing selected. Harbor will not load a subtitle on its own.":
-    "No seleccionaste nada. Harbor no cargará subtítulos automáticamente.",
+    "No seleccionaste nada. HAVOC CINE no cargará subtítulos automáticamente.",
   "Nothing sent yet. Change something and it goes up on its own.":
     "Aún no se envió nada. Cambia algo y se enviará automáticamente.",
   "Nothing to set up": "Nada que configurar",
@@ -1130,9 +1130,9 @@ const sweep: Record<string, string> = {
   "Nothing watched yet. Press play on something.":
     "Aún no has visto nada. Presiona Reproducir en algún título.",
   "Nothing you have already set is lost. Harbor picks this back up where you left it.":
-    "No se perderá nada de lo que ya configuraste. Harbor continuará desde donde lo dejaste.",
+    "No se perderá nada de lo que ya configuraste. HAVOC CINE continuará desde donde lo dejaste.",
   Notifications: "Notificaciones",
-  "Now on Harbor": "Ahora en Harbor",
+  "Now on Harbor": "Ahora en HAVOC CINE",
   "Now Playing card": "Tarjeta de reproducción actual",
   "Nudge the daily Home rows toward your region and languages so local releases surface instead of the same worldwide list. Turn it off to see the unweighted picks.":
     "Orienta las filas diarias de Inicio hacia tu región e idiomas para que aparezcan estrenos locales en vez de la misma lista mundial. Desactívalo para ver las selecciones sin ponderar.",
@@ -1154,7 +1154,7 @@ const sweep: Record<string, string> = {
   Onboarding: "Primeros pasos",
   "Onboarding & hints": "Primeros pasos y sugerencias",
   "One @name that finds you across Harbor.": "Un @nombre para que te encuentren en todo Harbor.",
-  "One Harbor, every screen.": "Un solo Harbor en todas tus pantallas.",
+  "One Harbor, every screen.": "Un solo HAVOC CINE en todas tus pantallas.",
   "One release": "Un lanzamiento",
   "One-tap looks": "Apariencias con un toque",
   Oneshot: "Autoconclusivo",
@@ -1166,7 +1166,7 @@ const sweep: Record<string, string> = {
   "Open Account": "Abrir Cuenta",
   "Open AniList profile": "Abrir perfil de AniList",
   "Open Harbor on desktop to link Discord.":
-    "Abre Harbor en la aplicación de escritorio para vincular Discord.",
+    "Abre HAVOC CINE en la aplicación de escritorio para vincular Discord.",
   "Open MAL profile": "Abrir perfil de MAL",
   "Open Setup": "Abrir configuración",
   "Open the Oscars": "Abrir los Óscar",
@@ -1199,15 +1199,15 @@ const sweep: Record<string, string> = {
   "P2P only": "Solo P2P",
   Packs: "Paquetes",
   "Packs stay hosted by their maker. Harbor keeps the link, not the artwork.":
-    "Los paquetes siguen alojados por su creador. Harbor conserva el enlace, no las imágenes.",
+    "Los paquetes siguen alojados por su creador. HAVOC CINE conserva el enlace, no las imágenes.",
   Page: "Página",
   "Page base.": "Base de la página.",
   "Paid. Bakes scores into the poster image itself.":
     "De pago. Integra las puntuaciones directamente en la imagen del póster.",
   Pair: "Vincular",
   "Pair once from here and this Harbor will take commands.":
-    "Vincúlalo una vez desde aquí y este Harbor aceptará comandos.",
-  "Pair with this Harbor": "Vincular con este Harbor",
+    "Vincúlalo una vez desde aquí y este HAVOC CINE aceptará comandos.",
+  "Pair with this Harbor": "Vincular con este HAVOC CINE",
   Paired: "Vinculado",
   "Paired with {name}": "Vinculado con {name}",
   "Panel and play": "Panel y reproducción",
@@ -1250,7 +1250,7 @@ const sweep: Record<string, string> = {
     "Elige la paleta que usará Big Picture en el televisor. Si esta computadora conoce un tema que el TV no tiene, se enviará completo, con todos sus colores.",
   "Pick up exactly where you left off.": "Continúa justo donde lo dejaste.",
   "Pick up to five. It shapes what Harbor surfaces first.":
-    "Elige hasta cinco. Esto determina lo que Harbor muestra primero.",
+    "Elige hasta cinco. Esto determina lo que HAVOC CINE muestra primero.",
   "Pick what to save, then everything you choose lands in one file: theme, home layout, settings, addons, profiles, watchlist, player layouts, watch progress, and more. Your Stremio sign-in is left out on purpose.":
     "Elige qué guardar y todo lo que selecciones quedará en un solo archivo: tema, diseño de inicio, ajustes, complementos, perfiles, lista de seguimiento, diseños del reproductor, progreso de reproducción y más. Tu inicio de sesión de Stremio se excluye a propósito.",
   "Picked for you": "Elegido para ti",
@@ -1305,7 +1305,7 @@ const sweep: Record<string, string> = {
     "Prepara hasta dos fuentes de debrid en caché confirmadas por el proveedor mientras el selector está abierto, para que la reproducción pueda comenzar antes. Esto puede crear o actualizar transferencias en tu cuenta de debrid antes de que selecciones Reproducir. Nunca interviene en fuentes P2P ni en fuentes sin caché, tiene un límite de solicitudes y solo conserva los enlaces preparados en la memoria durante dos minutos. Está desactivado de forma predeterminada.",
   Presets: "Preajustes",
   "Press Play and Harbor picks the source itself instead of opening the list.":
-    "Presiona Reproducir y Harbor elegirá la fuente automáticamente en lugar de abrir la lista.",
+    "Presiona Reproducir y HAVOC CINE elegirá la fuente automáticamente en lugar de abrir la lista.",
   "Press the star on any channel to keep it at the top of the guide.":
     "Presiona la estrella de cualquier canal para mantenerlo en la parte superior de la guía.",
   Preview: "Vista previa",
@@ -1378,11 +1378,11 @@ const sweep: Record<string, string> = {
   "Remap stream badges": "Reasignar insignias de fuentes",
   "Remember your place on show pages": "Recordar tu posición en las páginas de las series",
   "Remote control is off on that Harbor, so it cannot be driven from here.":
-    "El control remoto está desactivado en ese Harbor, por lo que no se puede controlar desde aquí.",
+    "El control remoto está desactivado en ese HAVOC CINE, por lo que no se puede controlar desde aquí.",
   "Remote control is off, so other Harbors can see this one but cannot drive it.":
-    "El control remoto está desactivado, por lo que otras instancias de Harbor pueden ver esta, pero no controlarla.",
+    "El control remoto está desactivado, por lo que otras instancias de HAVOC CINE pueden ver esta, pero no controlarla.",
   "Remote control is on, so other Harbors on this network can drive this one.":
-    "El control remoto está activado, por lo que otras instancias de Harbor en esta red pueden controlar esta.",
+    "El control remoto está activado, por lo que otras instancias de HAVOC CINE en esta red pueden controlar esta.",
   "Remote off": "Remoto desactivado",
   Remotes: "Controles remotos",
   "Reopening a title within this window resumes instead of re-downloading.":
@@ -1400,7 +1400,7 @@ const sweep: Record<string, string> = {
   "Restore + upscale. The best all-rounder for most anime.":
     "Restaurar + aumentar resolución. La mejor opción general para la mayoría del anime.",
   "Restore Harbor's interface scale to 100%.":
-    "Restaurar la escala de la interfaz de Harbor al 100%.",
+    "Restaurar la escala de la interfaz de HAVOC CINE al 100%.",
   "Result order (ranking / addon order)":
     "Orden de resultados (clasificación / orden de complementos)",
   Retro: "Retro",
@@ -1445,19 +1445,19 @@ const sweep: Record<string, string> = {
   "Save video clip": "Guardar clip de video",
   "Save your recovery code": "Guarda tu código de recuperación",
   "Saved {when} from Harbor {app}. Your Stremio sign-in stays as is.":
-    "Se guardó {when} desde Harbor {app}. Tu inicio de sesión en Stremio no cambia.",
+    "Se guardó {when} desde HAVOC CINE {app}. Tu inicio de sesión en Stremio no cambia.",
   "Saved on that device. You can close this page, or use this phone as a remote.":
     "Guardado en ese dispositivo. Puedes cerrar esta página o usar este teléfono como control remoto.",
   "Saved on this device": "Guardado en este dispositivo",
   "Saved on this device. Another Harbor install starts fresh.":
-    "Guardado en este dispositivo. Otra instalación de Harbor comenzará desde cero.",
+    "Guardado en este dispositivo. Otra instalación de HAVOC CINE comenzará desde cero.",
   "Saves the relay URL and your Cloudflare token to a file.":
     "Guarda la URL del relé y tu token de Cloudflare en un archivo.",
   "Saving to your profile": "Guardando en tu perfil",
   "Scales the whole interface live as you drag.":
     "Ajusta en tiempo real la escala de toda la interfaz mientras arrastras.",
   "Scan this with your phone camera to open the Harbor remote, then type straight into the search box.":
-    "Escanea esto con la cámara de tu teléfono para abrir el control remoto de Harbor y luego escribe directamente en el cuadro de búsqueda.",
+    "Escanea esto con la cámara de tu teléfono para abrir el control remoto de HAVOC CINE y luego escribe directamente en el cuadro de búsqueda.",
   "Sci-fi, fantasy & horror": "Ciencia ficción, fantasía y terror",
   Screenshot: "Captura de pantalla",
   "Search every source again": "Volver a buscar en todas las fuentes",
@@ -1465,7 +1465,7 @@ const sweep: Record<string, string> = {
   "Search title": "Buscar título",
   "Search your library": "Buscar en tu biblioteca",
   "Searching works without a key. A key lets Harbor line subtitles up with the audio automatically.":
-    "La búsqueda funciona sin una clave. Con una clave, Harbor puede sincronizar automáticamente los subtítulos con el audio.",
+    "La búsqueda funciona sin una clave. Con una clave, HAVOC CINE puede sincronizar automáticamente los subtítulos con el audio.",
   "Second line": "Segunda línea",
   "Secondary copy.": "Copia secundaria.",
   "See every TVDB list": "Ver todas las listas de TVDB",
@@ -1482,7 +1482,7 @@ const sweep: Record<string, string> = {
   "Send to TV": "Enviar a la TV",
   "Send to TV now": "Enviar ahora a la TV",
   Sending: "Enviando",
-  "Sending to that Harbor": "Enviando a ese Harbor",
+  "Sending to that Harbor": "Enviando a ese HAVOC CINE",
   "Sending to your TV": "Enviando a tu TV",
   Sent: "Enviado",
   "Sentient + Switzer": "Sentient + Switzer",
@@ -1493,7 +1493,7 @@ const sweep: Record<string, string> = {
   "Services you have": "Tus servicios",
   "Session ID or v4 access token": "ID de sesión o token de acceso v4",
   "Set up Anime4K": "Configurar Anime4K",
-  "Set up Harbor": "Configurar Harbor",
+  "Set up Harbor": "Configurar HAVOC CINE",
   "Set up my TV from this computer": "Configurar mi TV desde esta computadora",
   "Set up your own Cloudflare Worker rather than borrowing this one.":
     "Configura tu propio Cloudflare Worker en lugar de usar este.",
@@ -1563,9 +1563,9 @@ const sweep: Record<string, string> = {
   "Skip intros and credits": "Omitir introducciones y créditos",
   "Skip these tracks": "Omitir estas pistas",
   "Skip this and Harbor runs on Cinemeta. You just see fewer rows.":
-    "Omite este paso y Harbor usará Cinemeta. Solo verás menos filas.",
+    "Omite este paso y HAVOC CINE usará Cinemeta. Solo verás menos filas.",
   "Skip this and Harbor still works. Your library just stays local.":
-    "Omite este paso y Harbor seguirá funcionando. Tu biblioteca simplemente permanecerá local.",
+    "Omite este paso y HAVOC CINE seguirá funcionando. Tu biblioteca simplemente permanecerá local.",
   "Skip Who's watching and always start as this profile.":
     "Omite Quién está viendo e inicia siempre con este perfil.",
   "Skip, I can do this later": "Omitir, puedo hacerlo más tarde",
@@ -1705,10 +1705,10 @@ const sweep: Record<string, string> = {
   "That does not look like a Spotify link.": "No parece un enlace de Spotify.",
   "That does not look like a YouTube link.": "No parece un enlace de YouTube.",
   "That Harbor is on the network but is not answering, so it cannot be driven.":
-    "Ese Harbor está en la red, pero no responde, por lo que no se puede controlar.",
+    "Ese HAVOC CINE está en la red, pero no responde, por lo que no se puede controlar.",
   "That is five. Deselect one to swap it out.": "Ya son cinco. Deselecciona uno para reemplazarlo.",
   'That looks like the v4 Read Access Token. Harbor needs the shorter "API Key (v3 auth)" from the same page.':
-    'Parece el token de acceso de lectura v4. Harbor necesita la "API Key (v3 auth)" más corta de la misma página.',
+    'Parece el token de acceso de lectura v4. HAVOC CINE necesita la "API Key (v3 auth)" más corta de la misma página.',
   "That's all of your collections.": "Esas son todas tus colecciones.",
   "That's every shared collection right now.":
     "Esas son todas las colecciones compartidas por ahora.",
@@ -1749,7 +1749,7 @@ const sweep: Record<string, string> = {
   "The provider's server could not be reached. It may be offline, or you have no connection.":
     "No se pudo acceder al servidor del proveedor. Es posible que esté fuera de línea o que no tengas conexión.",
   "The provider's server returned an error. Nothing on Harbor's side can fix this. Pick another source.":
-    "El servidor del proveedor devolvió un error. Harbor no puede solucionarlo. Elige otra fuente.",
+    "El servidor del proveedor devolvió un error. HAVOC CINE no puede solucionarlo. Elige otra fuente.",
   "The Roku Channel": "The Roku Channel",
   "The same camera pan on each setting. The lit lane is what you get right now.":
     "El mismo paneo de cámara en cada ajuste. La franja iluminada muestra el resultado actual.",
@@ -1792,7 +1792,7 @@ const sweep: Record<string, string> = {
   "This file restores its {n} saved entries and replaces only those parts of your setup. Anything it does not contain stays exactly as it is.":
     "Este archivo restaura sus {n} entradas guardadas y reemplaza solo esas partes de tu configuración. Todo lo que no contenga permanece exactamente igual.",
   "This Harbor takes commands from this computer. Forget it to take that back.":
-    "Este Harbor recibe comandos de esta computadora. Olvídalo para revocar ese acceso.",
+    "Este HAVOC CINE recibe comandos de esta computadora. Olvídalo para revocar ese acceso.",
   "This is how a subtitle will look.": "Así se verá un subtítulo.",
   "This is how your subtitles will look.": "Así se verán tus subtítulos.",
   "This is the only way back into your account if you forget your password. It is shown once.":
@@ -1812,7 +1812,7 @@ const sweep: Record<string, string> = {
   "This source didn't respond": "Esta fuente no respondió",
   "This source is down": "Esta fuente no está disponible",
   "This source isn't cached on your debrid, so Harbor would pull it directly from peers. It can take a moment to start and may buffer on low-seed torrents.":
-    "Esta fuente no está almacenada en la caché de tu servicio debrid, así que Harbor la obtendría directamente de otros pares. Puede tardar un momento en comenzar y detenerse para cargar si el torrent tiene pocas semillas.",
+    "Esta fuente no está almacenada en la caché de tu servicio debrid, así que HAVOC CINE la obtendría directamente de otros pares. Puede tardar un momento en comenzar y detenerse para cargar si el torrent tiene pocas semillas.",
   "This source rejected the stream": "Esta fuente rechazó la transmisión",
   "This source stays quiet until you add a key.":
     "Esta fuente permanece inactiva hasta que agregues una clave.",
@@ -1865,7 +1865,7 @@ const sweep: Record<string, string> = {
   "True stories": "Historias reales",
   Tubi: "Tubi",
   "Turn anime back on in Harbor's content settings to browse it here.":
-    "Vuelve a activar el anime en la configuración de contenido de Harbor para explorarlo aquí.",
+    "Vuelve a activar el anime en la configuración de contenido de HAVOC CINE para explorarlo aquí.",
   "Turn Anime4K upscaling off.": "Desactiva el escalado Anime4K.",
   "Turn Anime4K upscaling on (auto) or off. Only active when shaders are available.":
     "Activa (automático) o desactiva el escalado Anime4K. Solo está activo cuando hay shaders disponibles.",
@@ -1883,7 +1883,7 @@ const sweep: Record<string, string> = {
   TV: "TV",
   "TV only": "Solo TV",
   "TV only. Older sets crop the outer edge of the picture. Nudge Harbor inward until nothing is cut off.":
-    "Solo TV. Los televisores antiguos recortan el borde exterior de la imagen. Desplaza Harbor hacia adentro hasta que no se corte nada.",
+    "Solo TV. Los televisores antiguos recortan el borde exterior de la imagen. Desplaza HAVOC CINE hacia adentro hasta que no se corte nada.",
   "TV Settings": "Configuración de TV",
   "TVDB list": "Lista de TVDB",
   "TVDB lists are unavailable right now.":
@@ -1904,7 +1904,7 @@ const sweep: Record<string, string> = {
   "Unsaved changes to your layout, time format and volume style.":
     "Cambios sin guardar en el diseño, el formato de hora y el estilo del volumen.",
   "Until you pair, that Harbor ignores anything this computer sends it.":
-    "Hasta que vincules los dispositivos, Harbor ignorará todo lo que esta computadora le envíe.",
+    "Hasta que vincules los dispositivos, HAVOC CINE ignorará todo lo que esta computadora le envíe.",
   Unverified: "Sin verificar",
   "Upcoming episodes and movies from your Simkl watching and plan-to-watch lists":
     "Próximos episodios y películas de tus listas de Simkl En curso y Para ver",
@@ -1965,7 +1965,7 @@ const sweep: Record<string, string> = {
   "What's hot right now": "Lo más popular ahora",
   "What's new on the network": "Novedades de la cadena",
   "When playback starts, Harbor finds and loads a subtitle in one of these languages. The first available match wins, so put your main language first.":
-    "Cuando comienza la reproducción, Harbor busca y carga un subtítulo en uno de estos idiomas. Se usa la primera coincidencia disponible, así que coloca primero tu idioma principal.",
+    "Cuando comienza la reproducción, HAVOC CINE busca y carga un subtítulo en uno de estos idiomas. Se usa la primera coincidencia disponible, así que coloca primero tu idioma principal.",
   "When you open a profile": "Cuando abres un perfil",
   "When you press Play": "Cuando presionas Reproducir",
   "Where files live": "Dónde se guardan los archivos",
@@ -1974,7 +1974,7 @@ const sweep: Record<string, string> = {
   "Whether finishing an episode updates your AniList progress.":
     "Si al terminar un episodio se actualiza tu progreso en AniList.",
   "Whether Harbor reports playback to Simkl while you watch.":
-    "Si Harbor informa a Simkl sobre la reproducción mientras ves contenido.",
+    "Si HAVOC CINE informa a Simkl sobre la reproducción mientras ves contenido.",
   "Whether subtitles are showing the moment a video starts.":
     "Si los subtítulos se muestran al comenzar un video.",
   "Whether the card grows over the poster or slides out beside it.":
@@ -1990,7 +1990,7 @@ const sweep: Record<string, string> = {
   "Which Simkl lists show up as rows on your home screen.":
     "Qué listas de Simkl aparecen como filas en tu pantalla de inicio.",
   "Which subtitle Harbor lands on when more than one is available.":
-    "Qué subtítulo elige Harbor cuando hay más de uno disponible.",
+    "Qué subtítulo elige HAVOC CINE cuando hay más de uno disponible.",
   "Which subtitle languages, in order?": "¿Qué idiomas de subtítulos y en qué orden?",
   "While auto-sync is on": "Mientras la sincronización automática está activada",
   White: "Blanco",
@@ -2019,7 +2019,7 @@ const sweep: Record<string, string> = {
   "You are aboard.": "Estás a bordo.",
   "You are done.": "Terminaste.",
   "You are not signed in to a Harbor account, so nothing here can reach the TV.":
-    "No iniciaste sesión en una cuenta de Harbor, así que nada de aquí puede llegar a la TV.",
+    "No iniciaste sesión en una cuenta de HAVOC CINE, así que nada de aquí puede llegar a la TV.",
   "You are set up": "Todo está listo",
   "You have no lists yet.": "Aún no tienes listas.",
   "You have not made a collection yet.": "Aún no creaste una colección.",
@@ -2037,9 +2037,9 @@ const sweep: Record<string, string> = {
   "Your handle": "Tu identificador",
   "Your handle, your themes, your settings. Signed in once, waiting on the next machine you open.":
     "Tu identificador, tus temas y tu configuración. Inicia sesión una vez y estarán disponibles en la próxima computadora que uses.",
-  "Your Harbor account": "Tu cuenta de Harbor",
+  "Your Harbor account": "Tu cuenta de HAVOC CINE",
   "Your Harbor account is signed in on the TV.":
-    "Tu cuenta de Harbor tiene la sesión iniciada en la TV.",
+    "Tu cuenta de HAVOC CINE tiene la sesión iniciada en la TV.",
   "Your library": "Tu biblioteca",
   "Your library is aboard.": "Tu biblioteca está a bordo.",
   "Your password stays on this phone. Only the sign-in token Stremio returns is sent to your TV.":

@@ -15,10 +15,10 @@ const surfaces5: Record<string, string> = {
   "No PiP session. Closing.": "Сеанс PiP отсутствует. Окно будет закрыто.",
   "Failed to read session: {message}": "Не удалось прочитать данные сеанса: {message}",
   "Subtitle {number}": "Субтитры {number}",
-  "Harbor Relay Documentation": "Документация по ретранслятору Harbor",
-  "Harbor Relay docs": "Документация по ретранслятору Harbor",
+  "Harbor Relay Documentation": "Документация по ретранслятору HAVOC CINE",
+  "Harbor Relay docs": "Документация по ретранслятору HAVOC CINE",
   "Harbor test message ({service}). If you can read this, your webhook is wired up.":
-    "Тестовое сообщение Harbor ({service}). Если вы его видите, вебхук подключён.",
+    "Тестовое сообщение HAVOC CINE ({service}). Если вы его видите, вебхук подключён.",
   "Use a TTF, OTF, WOFF or WOFF2 file.": "Используйте файл TTF, OTF, WOFF или WOFF2.",
   "That font is over 32 MB. Try a lighter file.":
     "Размер этого шрифта превышает 32 МБ. Выберите файл меньшего размера.",
@@ -70,9 +70,9 @@ const surfaces5: Record<string, string> = {
   "Connecting to": "Подключение к",
   "Paused on": "Приостановлено на",
   "Harbor queried 1 addon and got nothing back":
-    "Harbor запросил 1 дополнение, но ничего не получил",
+    "HAVOC CINE запросил 1 дополнение, но ничего не получил",
   "Harbor queried {n} addons and got nothing back":
-    "Harbor запросил дополнения ({n}), но ничего не получил",
+    "HAVOC CINE запросил дополнения ({n}), но ничего не получил",
   "Tried IDs: {ids}": "Проверенные ID: {ids}",
   " · +{n} more": " · ещё +{n}",
   "sketchy files": "подозрительные файлы",
@@ -91,9 +91,9 @@ const surfaces5: Record<string, string> = {
   "1 source · 0 made it through": "1 источник · ни один не прошёл отбор",
   "{n} sources · 0 made it through": "{n} источников · ни один не прошёл отбор",
   "Harbor blocks suspicious files and mismatched releases by default. For older shows and unusual titles this is sometimes too tight.":
-    "По умолчанию Harbor блокирует подозрительные файлы и неподходящие релизы. Для старых сериалов и необычных названий эти ограничения иногда слишком строги.",
+    "По умолчанию HAVOC CINE блокирует подозрительные файлы и неподходящие релизы. Для старых сериалов и необычных названий эти ограничения иногда слишком строги.",
   "No clean release has surfaced yet. This may be too new. Harbor's filters dropped everything that came back as wrong-movie noise.":
-    "Подходящих релизов пока нет. Возможно, новинка вышла совсем недавно. Фильтры Harbor отсеяли все результаты как не относящиеся к нужному фильму.",
+    "Подходящих релизов пока нет. Возможно, новинка вышла совсем недавно. Фильтры HAVOC CINE отсеяли все результаты как не относящиеся к нужному фильму.",
   "Create a custom filter": "Создать пользовательский фильтр",
   Remux: "Ремукс",
   Debrid: "Debrid",
@@ -203,19 +203,19 @@ const surfaces5: Record<string, string> = {
     "{title} запрещает встраивание за пределами своего сайта.",
   "That's a normal security setting. Use the button below to open it in your browser instead.":
     "Это обычная настройка безопасности. Нажмите кнопку ниже, чтобы открыть страницу в браузере.",
-  "You're leaving Harbor": "Вы покидаете Harbor",
+  "You're leaving Harbor": "Вы покидаете HAVOC CINE",
   "This link goes to an external site that Harbor does not control or vouch for. Triple-check the address before you continue, and never enter your Harbor password anywhere but Harbor.":
-    "Эта ссылка ведёт на внешний сайт, который Harbor не контролирует и не гарантирует его надёжность. Трижды проверьте адрес, прежде чем продолжить, и вводите пароль Harbor только в Harbor.",
+    "Эта ссылка ведёт на внешний сайт, который HAVOC CINE не контролирует и не гарантирует его надёжность. Трижды проверьте адрес, прежде чем продолжить, и вводите пароль HAVOC CINE только в Harbor.",
   Destination: "Адрес назначения",
   "Only continue if you fully trust this link":
     "Продолжайте, только если полностью доверяете этой ссылке",
   "Harbor can open only HTTP or HTTPS destinations.":
-    "Harbor может открывать только адреса HTTP или HTTPS.",
+    "HAVOC CINE может открывать только адреса HTTP или HTTPS.",
   "Harbor cannot open links that include embedded credentials.":
-    "Harbor не может открывать ссылки со встроенными учётными данными.",
-  "Harbor could not verify this destination.": "Harbor не удалось проверить этот адрес.",
+    "HAVOC CINE не может открывать ссылки со встроенными учётными данными.",
+  "Harbor could not verify this destination.": "HAVOC CINE не удалось проверить этот адрес.",
   "Harbor's temporary viewer requires HTTPS.":
-    "Для временного средства просмотра Harbor требуется HTTPS.",
+    "Для временного средства просмотра HAVOC CINE требуется HTTPS.",
   "Source mode": "Режим источников",
   "Use debrid/addon sources and fall back to peer-to-peer":
     "Использовать источники debrid и дополнений, а при их недоступности переходить на peer-to-peer",
@@ -233,7 +233,7 @@ const surfaces5: Record<string, string> = {
   "No playable video file was found in this torrent.":
     "В этом торренте не найдено видеофайлов для воспроизведения.",
   "Direct torrent play needs the Harbor desktop app.":
-    "Для прямого воспроизведения торрентов требуется приложение Harbor для компьютера.",
+    "Для прямого воспроизведения торрентов требуется приложение HAVOC CINE для компьютера.",
   "The streaming engine is still starting up. Give it a moment and press Play again.":
     "Модуль потоковой передачи ещё запускается. Подождите немного и снова нажмите «Воспроизвести».",
   "Could not find any peers for this torrent yet. It may be dead or very low on seeders.":
@@ -267,7 +267,7 @@ const surfaces5: Record<string, string> = {
   "Advanced: build a plugin": "Для опытных: создайте плагин",
   "Also Known As": "Другие названия",
   "Back in Harbor: Manga > Set up a source > Your server, and paste your server address (for example {localUrl}, or your LAN IP if it runs on another machine, e.g. {lanUrl}).":
-    "Вернитесь в Harbor и выберите «Манга > Настроить источник > Ваш сервер», затем вставьте адрес сервера, например {localUrl}. Если сервер работает на другом устройстве, укажите его IP-адрес в локальной сети, например {lanUrl}.",
+    "Вернитесь в HAVOC CINE и выберите «Манга > Настроить источник > Ваш сервер», затем вставьте адрес сервера, например {localUrl}. Если сервер работает на другом устройстве, укажите его IP-адрес в локальной сети, например {lanUrl}.",
   "Controller preview": "Предпросмотр контроллера",
   "Couldn't save that font. It may be invalid, or storage is full.":
     "Не удалось сохранить этот шрифт. Возможно, файл повреждён или хранилище заполнено.",
@@ -277,11 +277,11 @@ const surfaces5: Record<string, string> = {
   "Everything else, through your own server (Suwayomi)":
     "Все остальные источники через собственный сервер (Suwayomi)",
   "Expand {title} image": "Развернуть изображение «{title}»",
-  "Getting manga sources into Harbor": "Добавление источников манги в Harbor",
+  "Getting manga sources into Harbor": "Добавление источников манги в HAVOC CINE",
   "Harbor also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Harbor repository. Only install plugins from repositories you trust.":
-    "Harbor также поддерживает экспериментальную среду выполнения плагинов. Если вы хотите написать плагин источника, ознакомьтесь с файлом {path} в репозитории Harbor. Устанавливайте плагины только из доверенных репозиториев.",
+    "HAVOC CINE также поддерживает экспериментальную среду выполнения плагинов. Если вы хотите написать плагин источника, ознакомьтесь с файлом {path} в репозитории Harbor. Устанавливайте плагины только из доверенных репозиториев.",
   "Harbor ships no manga and no scrapers. It is a reader. You bring the sources, and what those sources contain belongs to whoever runs them, not to Harbor. There are two ways to add sources.":
-    "Harbor не поставляет мангу и скраперы, это приложение для чтения. Источники добавляете вы, а за их содержимое отвечают владельцы этих источников, а не Harbor. Добавить источники можно двумя способами.",
+    "HAVOC CINE не поставляет мангу и скраперы, это приложение для чтения. Источники добавляете вы, а за их содержимое отвечают владельцы этих источников, а не Harbor. Добавить источники можно двумя способами.",
   "Import failed": "Не удалось импортировать",
   "It serves a web UI at {url}": "Веб-интерфейс сервера доступен по адресу {url}",
   "Manga > Set up a source > Local folder, and choose a folder of manga you already own (CBZ files or folders of images).":
@@ -320,7 +320,7 @@ const surfaces5: Record<string, string> = {
   "no way 😂": "да ладно 😂",
   "this scene is wild": "эта сцена просто огонь",
   "Open the signed-in user's own Harbor profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.":
-    "Сразу открывает собственный профиль вошедшего пользователя Harbor, когда загружено его имя пользователя. Возвращает true, если переход начался, и false в противном случае.",
+    "Сразу открывает собственный профиль вошедшего пользователя HAVOC CINE, когда загружено его имя пользователя. Возвращает true, если переход начался, и false в противном случае.",
   "AI search failed.": "Не удалось выполнить поиск с помощью ИИ.",
   "Add a debrid provider in Settings first.": "Сначала добавьте debrid-провайдера в настройках.",
   "Cancelled.": "Отменено.",
@@ -332,9 +332,9 @@ const surfaces5: Record<string, string> = {
     "Не удалось подготовить этот P2P-источник. Возможно, у него нет доступных пиров. Повторите попытку или выберите другой источник.",
   "Direct torrent streaming is turned off. Turn it on in Settings > P2P & servers to stream torrents without a debrid.":
     "Прямая потоковая передача торрентов отключена. Включите её в разделе «Настройки > P2P и серверы», чтобы смотреть торренты без debrid-сервиса.",
-  "Harbor could not open your browser.": "Harbor не удалось открыть браузер.",
+  "Harbor could not open your browser.": "HAVOC CINE не удалось открыть браузер.",
   "Harbor's peer-to-peer engine is warming up. This clears on its own in a few seconds, then Play works.":
-    "P2P-движок Harbor запускается. Через несколько секунд это сообщение исчезнет само, и воспроизведение станет доступно.",
+    "P2P-движок HAVOC CINE запускается. Через несколько секунд это сообщение исчезнет само, и воспроизведение станет доступно.",
   Minus: "Минус",
   "None of your debrid services could deliver a working file. Pick another stream.":
     "Ни один из ваших debrid-сервисов не смог предоставить рабочий файл. Выберите другой поток.",
@@ -423,7 +423,7 @@ const surfaces5: Record<string, string> = {
     "Подключите Jellyfin, Emby или Plex в разделе «Источники потокового видео».",
   "Connect and sync": "Подключить и синхронизировать",
   "Connect books you own, reading sources, and metadata services. Harbor keeps the shelf coherent while every source stays under your control.":
-    "Подключите принадлежащие вам книги, источники для чтения и службы метаданных. Harbor поддерживает порядок на полке, а каждый источник остаётся под вашим контролем.",
+    "Подключите принадлежащие вам книги, источники для чтения и службы метаданных. HAVOC CINE поддерживает порядок на полке, а каждый источник остаётся под вашим контролем.",
   "Connect home server": "Подключить домашний сервер",
   "Connect now": "Подключить сейчас",
   "Connect server": "Подключить сервер",
@@ -436,17 +436,17 @@ const surfaces5: Record<string, string> = {
   "Download media": "Скачать медиафайлы",
   "Download selected ({n})": "Скачать выбранное ({n})",
   "Edge voices need the Harbor desktop app. Reading with the device voice.":
-    "Для голосов Edge требуется приложение Harbor для компьютера. Используется голос устройства.",
+    "Для голосов Edge требуется приложение HAVOC CINE для компьютера. Используется голос устройства.",
   "Edit home server": "Изменить домашний сервер",
   Enrichment: "Дополнение метаданных",
   "Every…": "Каждые…",
   "Featured book": "Рекомендуемая книга",
   "Harbor does not host any books. Open a folder on this device, install a source extension, or connect your own server. Metadata can describe a book, but a source is what lets Harbor open it.":
-    "Harbor не размещает книги. Откройте папку на этом устройстве, установите расширение источника или подключите собственный сервер. Метаданные могут описать книгу, но открыть её в Harbor можно только через источник.",
+    "HAVOC CINE не размещает книги. Откройте папку на этом устройстве, установите расширение источника или подключите собственный сервер. Метаданные могут описать книгу, но открыть её в HAVOC CINE можно только через источник.",
   "Harbor opens Plex in your browser. Your Plex password is never entered in Harbor.":
-    "Harbor откроет Plex в браузере. Пароль Plex никогда не вводится в Harbor.",
+    "HAVOC CINE откроет Plex в браузере. Пароль Plex никогда не вводится в Harbor.",
   "Harbor tries HTTP, HTTPS, reverse proxies, and the provider’s default port. Credentials are stored separately.":
-    "Harbor пробует HTTP, HTTPS, обратные прокси-серверы и стандартный порт провайдера. Учётные данные хранятся отдельно.",
+    "HAVOC CINE пробует HTTP, HTTPS, обратные прокси-серверы и стандартный порт провайдера. Учётные данные хранятся отдельно.",
   "Home server": "Домашний сервер",
   "Home server quality": "Качество с домашнего сервера",
   "Home servers": "Домашние серверы",
@@ -472,7 +472,7 @@ const surfaces5: Record<string, string> = {
   "Prefer this device": "Предпочитать это устройство",
   "Preferred home server": "Предпочтительный домашний сервер",
   "Preparing narration audio": "Подготовка озвучивания",
-  "Read eBooks in Harbor": "Читайте электронные книги в Harbor",
+  "Read eBooks in Harbor": "Читайте электронные книги в HAVOC CINE",
   "Refresh interval in days": "Интервал обновления в днях",
   "Refresh policy": "Режим обновления",
   "Remove folder?": "Удалить папку?",

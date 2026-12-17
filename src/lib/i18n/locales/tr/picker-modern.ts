@@ -14,13 +14,13 @@ const pickerModern: Record<string, string> = {
   "None of the {n} sources match these filters.":
     "{n} kaynaktan hiçbiri bu filtrelerle eşleşmiyor.",
   "Harbor's pick is {name} in {resolution}, {size}.":
-    "Harbor'ın seçimi: {name}, {resolution}, {size}.",
+    "HAVOC CINE'ın seçimi: {name}, {resolution}, {size}.",
   "With these filters, Harbor's pick is {name} in {resolution}, {size}.":
-    "Bu filtrelerle Harbor'ın seçimi: {name}, {resolution}, {size}.",
+    "Bu filtrelerle HAVOC CINE'ın seçimi: {name}, {resolution}, {size}.",
   "Harbor's pick comes from {addon}, in {resolution}, {size}.":
-    "Harbor'ın seçimi {addon} üzerinden geliyor: {resolution}, {size}.",
+    "HAVOC CINE'ın seçimi {addon} üzerinden geliyor: {resolution}, {size}.",
   "With these filters, Harbor's pick comes from {addon}, in {resolution}, {size}.":
-    "Bu filtrelerle Harbor'ın seçimi {addon} üzerinden geliyor: {resolution}, {size}.",
+    "Bu filtrelerle HAVOC CINE'ın seçimi {addon} üzerinden geliyor: {resolution}, {size}.",
   "unknown quality": "bilinmeyen kalite",
   "size unknown": "boyut bilinmiyor",
   "Played last time.": "Geçen sefer oynatıldı.",
@@ -37,7 +37,7 @@ const pickerModern: Record<string, string> = {
   "A batch.": "Toplu paket.",
   "With {first} and {second}.": "{first} ve {second} ile.",
   "With {format}.": "{format} ile.",
-  "In Harbor ranking order.": "Harbor sıralamasına göre.",
+  "In Harbor ranking order.": "HAVOC CINE sıralamasına göre.",
   "In addon order.": "Eklenti sırasına göre.",
   "In Watch Together order, the host's source first.":
     "Birlikte İzle sırasına göre, önce ev sahibinin kaynağı.",
@@ -50,20 +50,20 @@ const pickerModern: Record<string, string> = {
   "Sorted by seeders, fewest first.": "Seed sayısına göre sıralandı, en az önce.",
   "Sorted by size, largest first.": "Boyuta göre sıralandı, en büyük önce.",
   "Sorted by size, smallest first.": "Boyuta göre sıralandı, en küçük önce.",
-  "Back to Harbor ranking": "Harbor sıralamasına dön",
+  "Back to Harbor ranking": "HAVOC CINE sıralamasına dön",
   "Back to addon order": "Eklenti sırasına dön",
   "Back to Watch Together order": "Birlikte İzle sırasına dön",
   "The list has changed.": "Liste değişti.",
   Seeders: "Seed",
-  "Harbor's pick": "Harbor'ın seçimi",
-  "Harbor Modern": "Harbor Modern",
+  "Harbor's pick": "HAVOC CINE'ın seçimi",
+  "Harbor Modern": "HAVOC CINE Modern",
   "Harbor Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
-    "Harbor Modern, görseli ve filtreleri yana, tüm kaynakları ise sütun başlıklarından sıraladığınız tek bir listeye yerleştirir.",
+    "HAVOC CINE Modern, görseli ve filtreleri yana, tüm kaynakları ise sütun başlıklarından sıraladığınız tek bir listeye yerleştirir.",
   "In Harbor Modern it shows file names in full, and the addon's whole description where there is no file name.":
-    "Harbor Modern'de dosya adlarını tam olarak, dosya adı olmayan yerlerde ise eklentinin tüm açıklamasını gösterir.",
+    "HAVOC CINE Modern'de dosya adlarını tam olarak, dosya adı olmayan yerlerde ise eklentinin tüm açıklamasını gösterir.",
   "Artwork behind the picker": "Seçicinin arkasında görsel",
   "Fades the title's artwork in behind the whole picker. Harbor Modern only.":
-    "İçeriğin görselini tüm seçicinin arkasında yavaşça belirtir. Yalnızca Harbor Modern.",
+    "İçeriğin görselini tüm seçicinin arkasında yavaşça belirtir. Yalnızca HAVOC CINE Modern.",
 };
 
 export default pickerModern;

@@ -114,10 +114,10 @@ export function RoyalTopbar() {
                 <HarborMark className="h-7 w-7" />
               )}
               <span
-                className="hidden text-[18px] font-medium uppercase leading-none tracking-[0.14em] text-ink lg:inline"
+                className="hidden text-[17px] font-bold uppercase leading-none tracking-[0.14em] text-ink lg:inline"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                Harbor
+                HAVOC <span className="text-accent">CINE</span>
               </span>
             </button>
 

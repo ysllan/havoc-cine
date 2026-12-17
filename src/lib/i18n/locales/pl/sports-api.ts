@@ -4,7 +4,7 @@ export default {
   "Your API-Sports request allowance is exhausted. Public feeds remain available.":
     "Limit zapytań API-Sports został wyczerpany. Publiczne źródła danych pozostają dostępne.",
   "API-Sports is limiting requests. Harbor will retry after the waiting period.":
-    "API-Sports ogranicza zapytania. Harbor spróbuje ponownie po upływie czasu oczekiwania.",
+    "API-Sports ogranicza zapytania. HAVOC CINE spróbuje ponownie po upływie czasu oczekiwania.",
   "API-Sports is unavailable right now. Public feeds remain available.":
     "API-Sports jest teraz niedostępne. Publiczne źródła danych pozostają dostępne.",
   "The key could not be saved. Your previous key is unchanged.":

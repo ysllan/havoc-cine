@@ -3,15 +3,15 @@ const controllers: Record<string, string> = {
   "Controllers / gamepad": "Контроллеры / геймпад",
   "Controller support": "Поддержка контроллеров",
   "Use a game controller to browse Harbor and control playback. Works with Xbox, PlayStation, and most USB or Bluetooth gamepads.":
-    "Управляйте Harbor и воспроизведением с игрового контроллера. Работает с Xbox, PlayStation и большинством USB- и Bluetooth-геймпадов.",
+    "Управляйте HAVOC CINE и воспроизведением с игрового контроллера. Работает с Xbox, PlayStation и большинством USB- и Bluetooth-геймпадов.",
   "Use a game controller to browse Harbor and control playback. Tune the sticks and see the button map.":
-    "Управляйте Harbor и воспроизведением с игрового контроллера. Настройте стики и посмотрите раскладку кнопок.",
+    "Управляйте HAVOC CINE и воспроизведением с игрового контроллера. Настройте стики и посмотрите раскладку кнопок.",
   "Enable controller": "Включить контроллер",
   "When on, a connected controller moves focus around Harbor and drives the player. Turn it off to ignore all controllers.":
-    "Если включено, подключённый контроллер перемещает фокус в Harbor и управляет плеером. Выключите, чтобы игнорировать все контроллеры.",
+    "Если включено, подключённый контроллер перемещает фокус в HAVOC CINE и управляет плеером. Выключите, чтобы игнорировать все контроллеры.",
   "Connected controllers": "Подключённые контроллеры",
   "Controllers Harbor can see right now. Connect one over USB or Bluetooth and it shows up here.":
-    "Контроллеры, которые Harbor видит сейчас. Подключите контроллер по USB или Bluetooth, и он появится здесь.",
+    "Контроллеры, которые HAVOC CINE видит сейчас. Подключите контроллер по USB или Bluetooth, и он появится здесь.",
   "No controllers detected. Connect one over USB or Bluetooth.":
     "Контроллеры не обнаружены. Подключите контроллер по USB или Bluetooth.",
   Connected: "Подключено",
@@ -43,7 +43,7 @@ const controllers: Record<string, string> = {
     "Точная настройка того, насколько нужно отклонить стик для срабатывания и как быстро повторяется удержанное направление.",
   Deadzone: "Мёртвая зона",
   "How far you push the stick before Harbor reacts. Raise it if the focus drifts on its own.":
-    "Насколько нужно отклонить стик, чтобы Harbor среагировал. Увеличьте, если фокус смещается сам.",
+    "Насколько нужно отклонить стик, чтобы HAVOC CINE среагировал. Увеличьте, если фокус смещается сам.",
   "Repeat speed": "Скорость повтора",
   "How fast a held direction keeps moving the focus.":
     "Как быстро удержанное направление продолжает перемещать фокус.",

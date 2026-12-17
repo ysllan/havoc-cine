@@ -3,7 +3,7 @@ export default {
     "L’account Battle.net è cambiato. Accedi di nuovo per sostituire le importazioni di questo profilo.",
   "games.battlenet.connect": "Accedi",
   "games.battlenet.intro":
-    "Accedi a Battle.net per importare i tuoi giochi. Questa connessione appartiene al tuo profilo Harbor attuale.",
+    "Accedi a Battle.net per importare i tuoi giochi. Questa connessione appartiene al tuo profilo HAVOC CINE attuale.",
   "games.battlenet.installed": "Mostra i giochi installati",
   "games.battlenet.uninstalled": "Mostra i giochi dell’account non installati",
   "games.battlenet.partial":
@@ -14,7 +14,7 @@ export default {
     "La sessione Battle.net è scaduta. Accedi di nuovo; i giochi importati sono conservati.",
   "games.battlenet.timeout": "Battle.net non ha risposto in tempo. Riprova.",
   "games.battlenet.busy": "Un’azione dell’account Battle.net è già in corso.",
-  "games.battlenet.update": "Riavvia l’app desktop Harbor aggiornata per collegare Battle.net.",
+  "games.battlenet.update": "Riavvia l’app desktop HAVOC CINE aggiornata per collegare Battle.net.",
   "games.battlenet.error":
     "Impossibile aggiornare Battle.net. L’ultima libreria importata è conservata.",
   "games.battlenet.disconnect": "Scollega Battle.net",
@@ -27,7 +27,7 @@ export default {
   "games.launcherSession.unconfirmed": "Verifica dello stato del gioco",
   "games.launcherSession.notStarted": "Il gioco non si è avviato",
   "games.launcherSession.error":
-    "Impossibile registrare l’attività del gioco. Riapri Harbor per riprovare.",
+    "Impossibile registrare l’attività del gioco. Riapri HAVOC CINE per riprovare.",
 
   "games.steamImport.importedTitle": "Giochi importati",
   "games.steamImport.excluded": "Ignorato dalle impostazioni di importazione",
@@ -93,11 +93,11 @@ export default {
   "games.unified.playtime.most": "Maggior tempo registrato",
   "games.unified.playtime.steam": "{time} su Steam",
   "games.unified.playtime.zeroSteam": "Nessun tempo di gioco registrato su Steam",
-  "games.unified.playtime.zeroHarbor": "Nessun tempo di gioco registrato in Harbor",
+  "games.unified.playtime.zeroHarbor": "Nessun tempo di gioco registrato in HAVOC CINE",
   "games.unified.playtime.unknownHint":
     "Il tempo di gioco dell’account Steam non è disponibile oppure questa fonte non lo fornisce.",
   "games.unified.playtime.note":
-    "Usa i totali di Steam e il tempo registrato in Harbor, comprese le tue correzioni. I tempi non disponibili restano separati.",
+    "Usa i totali di Steam e il tempo registrato in HAVOC CINE, comprese le tue correzioni. I tempi non disponibili restano separati.",
   "games.unified.note":
     "La tua libreria Steam, i giochi per PC e le ROM importate in un’unica vista.",
   "games.unified.allSources": "Tutte le fonti",

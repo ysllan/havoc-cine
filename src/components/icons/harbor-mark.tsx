@@ -1,17 +1,52 @@
 export function HarborMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 700 642.88" fill="currentColor" aria-hidden className={className}>
-      <g transform="matrix(0.13333333,0,0,-0.13333333,0,642.88)">
-        <path d="m 72.0781,1534.27 c 0,0 1127.5819,922.03 1526.9319,2636.89 0,0 463.95,-1274.4 17.61,-2625.15 L 72.0781,1534.27" />
-        <path
-          className="harbor-mark-sail"
-          d="M 3975.59,2945.05 2812.18,2222.26 c -36.68,-22.79 -84.13,3.59 -84.13,46.78 v 1391.45 c 0,42.35 45.8,68.85 82.51,47.75 l 1163.41,-668.68 c 36.11,-20.75 37,-72.53 1.62,-94.51 z M 2021.85,4821.57 V 1438.84 l 2818.94,416.96 c 0,0 252.54,2501.82 -2818.94,2965.77"
-        />
-        <path
-          className="harbor-mark-hull"
-          d="m 615.313,4.40234 c 0,0 -364.817,308.39866 -604.4224,706.25766 -28.3125,47.012 1.4922,107.77 55.8555,115.281 L 5090.13,1520.12 c 57.31,7.92 102.66,-47.69 82.95,-102.09 C 5065.81,1122 4746.77,351.742 4222.68,0 L 615.313,4.40234"
-        />
-      </g>
+    <svg viewBox="0 0 64 64" fill="none" aria-hidden className={className}>
+      {/* Left architectural pillar */}
+      <path
+        className="harbor-mark-hull"
+        fill="currentColor"
+        d="M11 10H22V54H11C9.89543 54 9 53.1046 9 52V12C9 10.8954 9.89543 10 11 10Z"
+      />
+      {/* Right architectural pillar */}
+      <path
+        className="harbor-mark-hull"
+        fill="currentColor"
+        d="M42 10H53C54.1046 10 55 10.8954 55 12V52C55 53.1046 54.1046 54 53 54H42V10Z"
+      />
+      {/* Kinetic crimson cinema play-beam */}
+      <path
+        className="harbor-mark-sail"
+        fill="var(--color-accent, #e11d2e)"
+        d="M22 22.5L42 30.2V33.8L22 41.5V22.5Z"
+      />
     </svg>
+  );
+}
+
+export const HavocMark = HarborMark;
+
+export function HavocWordmark({
+  className = "",
+  size = "md",
+}: {
+  className?: string;
+  size?: "sm" | "md" | "lg" | "xl";
+}) {
+  const sizeCls =
+    size === "sm"
+      ? "text-[16px]"
+      : size === "lg"
+        ? "text-[26px]"
+        : size === "xl"
+          ? "text-[54px] sm:text-[64px]"
+          : "text-[21px]";
+  return (
+    <span
+      className={`inline-flex items-baseline gap-1.5 whitespace-nowrap leading-none select-none ${sizeCls} ${className}`}
+      style={{ fontFamily: "var(--font-display)" }}
+    >
+      <span className="font-extrabold tracking-[0.06em] text-ink">HAVOC</span>
+      <span className="font-semibold tracking-[0.18em] text-accent">CINE</span>
+    </span>
   );
 }

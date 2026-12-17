@@ -10,17 +10,17 @@ export default {
   "games.wow.manager.errorIdentity":
     "Zainstalowane foldery nie pasują do pakietu autora. Przeskanuj ponownie i sprawdź źródło dodatku.",
   "games.wow.manager.importInstalled": "Importuj zainstalowane dodatki",
-  "games.wow.manager.import": "Zarządzaj przez Harbor",
+  "games.wow.manager.import": "Zarządzaj przez HAVOC CINE",
   "games.wow.manager.importScope":
     "Zainstalowane dodatki z identyfikatorem WoWInterface. Pozostałe zostają na liście zainstalowanych.",
   "games.wow.manager.importNote":
-    "Zachowaj zainstalowane pliki. Harbor sprawdza pakiet autora i zapisuje poprzednią wersję przed przyszłą aktualizacją lub usunięciem.",
+    "Zachowaj zainstalowane pliki. HAVOC CINE sprawdza pakiet autora i zapisuje poprzednią wersję przed przyszłą aktualizacją lub usunięciem.",
   "games.wow.manager.keepVersion": "Zachowaj zainstalowaną wersję {version}",
   "games.wow.manager.keep": "Zachowaj",
   "games.wow.manager.importSuccess": "Ten dodatek jest teraz zarządzany przez Harbor.",
 
   "games.wow.manager.browse": "Znajdź dodatki",
-  "games.wow.manager.managed": "Zarządzane przez Harbor",
+  "games.wow.manager.managed": "Zarządzane przez HAVOC CINE",
   "games.wow.manager.backups": "Kopie zapasowe",
   "games.wow.manager.catalogNote":
     "Przeglądaj WoWInterface. Zgodność z zainstalowanym WoW jest sprawdzana przed wprowadzeniem zmian.",
@@ -66,7 +66,7 @@ export default {
     "Brakuje wymaganych zależności lub inny dodatek potrzebuje tych plików.",
   "games.wow.manager.errorExpired": "Przegląd wygasł. Sprawdź zmiany ponownie.",
   "games.wow.manager.errorDesktop":
-    "Zarządzanie dodatkami wymaga aktualnej aplikacji Harbor na Windows.",
+    "Zarządzanie dodatkami wymaga aktualnej aplikacji HAVOC CINE na Windows.",
 
   "games.wow.addons.screenshots": "Zrzuty ekranu autora",
   "games.wow.addons.screenshotsUnavailable": "Nie udało się wczytać zrzutów ekranu autora.",

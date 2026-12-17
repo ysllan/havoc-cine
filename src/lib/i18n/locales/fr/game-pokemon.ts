@@ -22,12 +22,12 @@ export default {
     "Impossible de rechercher les sauvegardes. Actualisez la liste ou choisissez un fichier.",
   "games.pokemon.noDetectedSaves":
     "Aucune sauvegarde trouvée. Sauvegardez dans le jeu ou choisissez un fichier de votre émulateur.",
-  "games.pokemon.saveOrigin.harbor": "Enregistrée dans Harbor",
+  "games.pokemon.saveOrigin.harbor": "Enregistrée dans HAVOC CINE",
   "games.pokemon.saveOrigin.adjacent": "À côté de votre ROM",
   "games.pokemon.error.pokemon_hack_export":
     "L’exportation de ce ROM hack vers la banque n’est pas encore prête : ses données Pokémon supplémentaires ne peuvent pas encore être conservées. Vous pouvez consulter et modifier cette sauvegarde.",
   "games.pokemon.error.pokemon_save_running":
-    "Fermez ce jeu dans Harbor avant d’enregistrer vos modifications. Votre aperçu est conservé.",
+    "Fermez ce jeu dans HAVOC CINE avant d’enregistrer vos modifications. Votre aperçu est conservé.",
   "games.pokemon.title": "Votre aventure Pokémon",
   "games.pokemon.intro":
     "Trouvez votre prochaine route. Formez votre équipe. Gardez vos Pokémon avec vous.",

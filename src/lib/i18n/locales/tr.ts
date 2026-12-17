@@ -166,7 +166,7 @@ const tr: Record<string, string> = {
   "games.download.storage.estimate":
     "Mevcut dosyaların bazıları henüz kontrol edilmedi. Gereken alan daha az olabilir.",
   "games.download.storage.unknown": "Boyutu bilinmeyen: {count} dosya",
-  "games.download.storage.other": "Diğer Harbor işlemleri için {size} ayrıldı",
+  "games.download.storage.other": "Diğer HAVOC CINE işlemleri için {size} ayrıldı",
   "games.download.storage.shortfall": "{size} daha fazla alan gerekli",
   "games.download.state.retrying": "Bağlantı yeniden deneniyor",
   "games.download.queueOrder": "Kuyruk sırası: {position}",
@@ -361,7 +361,7 @@ const tr: Record<string, string> = {
   ...gameLaunchHealth,
   "games.torrent.share.title": "Torrenti paylaş",
   "games.torrent.share.note":
-    "Doğrulanmış dosyaları eşlerle paylaş. Sınırlardan birine ulaşılınca veya Harbor kapanınca durur. Dosyaları değiştirmeden önce paylaşımı durdur.",
+    "Doğrulanmış dosyaları eşlerle paylaş. Sınırlardan birine ulaşılınca veya HAVOC CINE kapanınca durur. Dosyaları değiştirmeden önce paylaşımı durdur.",
   "games.torrent.share.upload": "Yükleme sınırı (KB/sn)",
   "games.torrent.share.ratio": "Paylaşım oranı (1–10)",
   "games.torrent.share.minutes": "Süre sınırı (dakika)",
@@ -393,15 +393,15 @@ const tr: Record<string, string> = {
   ...seekSteps,
   "Refract sync": "Refract eşitlemesi",
   "Sync watched history and Harbor watchlist changes with Refract.":
-    "İzleme geçmişini ve Harbor izleme listesi değişikliklerini Refract ile eşitle.",
+    "İzleme geçmişini ve HAVOC CINE izleme listesi değişikliklerini Refract ile eşitle.",
   "Refract personal API key": "Refract kişisel API anahtarı",
   "Verifying...": "Doğrulanıyor…",
   "Connect Refract": "Refract'ı bağla",
   "Refract key saved in Harbor's secret store":
-    "Refract anahtarı Harbor'ın güvenli deposuna kaydedildi",
+    "Refract anahtarı HAVOC CINE'ın güvenli deposuna kaydedildi",
   "Sync watched history and watchlist": "İzleme geçmişini ve izleme listesini eşitle",
   "Send watched history and watchlist changes from Harbor to Refract. Only the primary Harbor profile is synced.":
-    "İzleme geçmişini ve izleme listesi değişikliklerini Harbor'dan Refract'a gönder. Yalnızca Harbor'ın ana profili eşitlenir.",
+    "İzleme geçmişini ve izleme listesi değişikliklerini HAVOC CINE'dan Refract'a gönder. Yalnızca HAVOC CINE'ın ana profili eşitlenir.",
   "Retry pending watches": "Bekleyen izleme kayıtlarını yeniden gönder",
   "Disconnect Refract": "Refract bağlantısını kes",
   "Connected to Refract ({identity}). Watched history sync is enabled.":
@@ -415,8 +415,8 @@ const tr: Record<string, string> = {
   "After {count} minutes": "{count} dakika sonra",
   "{count}% (default)": "%{count} (varsayılan)",
   "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Harbor's own completion threshold is unchanged.":
-    "Oynatma seçilen süreye veya yüzdeye ulaştığında filmi ya da bölümü Refract'a kaydet. Eşiğin ilerisine atlamak da geçerlidir. Erken kayıt, içeriği kısmen izlenmiş değil, izlenmiş olarak işaretler. Harbor'ın kendi tamamlanma eşiği değişmez.",
-  "Harbor → Refract Plan to Watch": "Harbor → Refract: izlenecekler",
+    "Oynatma seçilen süreye veya yüzdeye ulaştığında filmi ya da bölümü Refract'a kaydet. Eşiğin ilerisine atlamak da geçerlidir. Erken kayıt, içeriği kısmen izlenmiş değil, izlenmiş olarak işaretler. HAVOC CINE'ın kendi tamamlanma eşiği değişmez.",
+  "Harbor → Refract Plan to Watch": "HAVOC CINE → Refract: izlenecekler",
   "New watchlist additions and removals are sent automatically while sync is enabled. Requires library:write; reconnect with an updated key if needed. Existing Refract history and other library statuses are preserved.":
     "Eşitleme etkin olduğunda izleme listesine yapılan eklemeler ve çıkarmalar otomatik gönderilir. library:write izni gerekir; gerekirse güncel bir anahtarla yeniden bağlan. Mevcut Refract geçmişi ve diğer kitaplık durumları korunur.",
   "{sent} sent · {pending} pending · {failed} unmatched":

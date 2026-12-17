@@ -106,8 +106,8 @@ export function CinematicOverlay() {
               <HarborMark className="h-7 w-7" />
             )}
             {themePreset?.id === "crunch" && (
-              <span className="font-display text-[22px] font-bold leading-none text-ink">
-                Harbor
+              <span className="font-display text-[20px] font-bold tracking-[0.06em] leading-none text-ink">
+                HAVOC <span className="text-accent">CINE</span>
               </span>
             )}
           </button>

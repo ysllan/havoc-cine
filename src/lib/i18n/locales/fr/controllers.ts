@@ -18,7 +18,7 @@ const controllers: Record<string, string> = {
   "Fine-tune how far you push the stick before it registers and how quickly held directions repeat.":
     "Réglez précisément jusqu’où pousser le stick avant qu’il ne réagisse et la vitesse de répétition quand une direction est maintenue.",
   "How far you push the stick before Harbor reacts. Raise it if the focus drifts on its own.":
-    "Jusqu’où vous devez incliner le stick avant que Harbor réagisse. Augmentez cette valeur si la sélection se déplace toute seule.",
+    "Jusqu’où vous devez incliner le stick avant que HAVOC CINE réagisse. Augmentez cette valeur si la sélection se déplace toute seule.",
   "How fast a held direction keeps moving the focus.":
     "Vitesse de déplacement de la sélection lorsqu’une direction est maintenue.",
   "How long you hold a direction before it starts repeating.":
@@ -39,12 +39,12 @@ const controllers: Record<string, string> = {
   "Stick and timing": "Joystick et synchronisation",
   "Triggers (LT / RT)": "Gâchettes (LT / RT)",
   "Use a game controller to browse Harbor and control playback. Tune the sticks and see the button map.":
-    "Utilisez une manette pour naviguer dans Harbor et contrôler la lecture. Réglez les sticks et consultez l’affectation des boutons.",
+    "Utilisez une manette pour naviguer dans HAVOC CINE et contrôler la lecture. Réglez les sticks et consultez l’affectation des boutons.",
   "Use a game controller to browse Harbor and control playback. Works with Xbox, PlayStation, and most USB or Bluetooth gamepads.":
-    "Utilisez une manette pour naviguer dans Harbor et contrôler la lecture. Compatible avec les manettes Xbox, PlayStation et la plupart des manettes USB ou Bluetooth.",
+    "Utilisez une manette pour naviguer dans HAVOC CINE et contrôler la lecture. Compatible avec les manettes Xbox, PlayStation et la plupart des manettes USB ou Bluetooth.",
   "Volume up or down": "Augmenter ou baisser le volume",
   "When on, a connected controller moves focus around Harbor and drives the player. Turn it off to ignore all controllers.":
-    "Lorsque cette option est activée, une manette connectée permet de déplacer la sélection dans Harbor et de contrôler le lecteur. Désactivez-la pour ignorer toutes les manettes.",
+    "Lorsque cette option est activée, une manette connectée permet de déplacer la sélection dans HAVOC CINE et de contrôler le lecteur. Désactivez-la pour ignorer toutes les manettes.",
   "X / Square": "X / Carré",
   "Y / Triangle": "Y / Triangle",
   "{n} ms": "{n} ms",

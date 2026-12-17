@@ -47,7 +47,7 @@ const catalog13: Record<string, string> = {
   "Superstar!": "Rewelacja!",
   "Support ElfHosted or Stremio, or give to any charity below, and the badge lands on your profile.":
     "Wesprzyj ElfHosted lub Stremio albo dowolną organizację charytatywną poniżej, a odznaka pojawi się na Twoim profilu.",
-  "Support Harbor": "Wesprzyj Harbor",
+  "Support Harbor": "Wesprzyj HAVOC CINE",
   "Support Stremio": "Wesprzyj Stremio",
   Supporting: "Postać drugoplanowa",
   Sure: "Jasne",
@@ -64,7 +64,7 @@ const catalog13: Record<string, string> = {
   Swedish: "szwedzki",
   "Swedish Films": "Szwedzkie filmy",
   Switch: "Zmienna",
-  "Switch Harbor to {language}?": "Przełączyć Harbor na język {language}?",
+  "Switch Harbor to {language}?": "Przełączyć HAVOC CINE na język {language}?",
   "Switch profile": "Zmień profil",
   "Switch source": "Zmień źródło",
   "Switch stream": "Zmień strumień",
@@ -87,7 +87,7 @@ const catalog13: Record<string, string> = {
   "Sync Offset": "Przesunięcie synchronizacji",
   "Sync across your devices": "Synchronizuj między urządzeniami",
   "Sync and track movies, shows, and anime across everything you use. Harbor marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
-    "Synchronizuj i śledź filmy, seriale oraz anime na wszystkich używanych urządzeniach. Harbor oznacza ukończone materiały jako obejrzane w Simkl i synchronizuje listę planowanych do obejrzenia. Bezpłatnie na simkl.com.",
+    "Synchronizuj i śledź filmy, seriale oraz anime na wszystkich używanych urządzeniach. HAVOC CINE oznacza ukończone materiały jako obejrzane w Simkl i synchronizuje listę planowanych do obejrzenia. Bezpłatnie na simkl.com.",
   "Sync everywhere": "Synchronizuj wszędzie",
   "Sync from here": "Synchronizuj od tego miejsca",
   "Sync indicator": "Wskaźnik synchronizacji",
@@ -186,7 +186,7 @@ const catalog13: Record<string, string> = {
   "TV navigation in player": "Nawigacja na telewizorze w odtwarzaczu",
   "TV only": "Tylko telewizor",
   "TV only. Older sets crop the outer edge of the picture. Nudge Harbor inward until nothing is cut off.":
-    "Tylko telewizor. Starsze modele przycinają zewnętrzne krawędzie obrazu. Przesuwaj Harbor do środka, aż nic nie będzie ucięte.",
+    "Tylko telewizor. Starsze modele przycinają zewnętrzne krawędzie obrazu. Przesuwaj HAVOC CINE do środka, aż nic nie będzie ucięte.",
   "TV shows wide art cards with the logo on them. Poster is the classic grid.":
     "Karty seriali z szerokimi grafikami i logo. Plakat to klasyczna siatka.",
   "TV uses wide rounded cards with the logo on the art, like a TV home screen. Poster is the classic grid.":
@@ -295,7 +295,7 @@ const catalog13: Record<string, string> = {
   "Thanks. Sent for review.": "Dziękujemy. Wysłano do weryfikacji.",
   "Thanks. Tracked as {id}.": "Dziękujemy. Zgłoszenie ma identyfikator {id}.",
   "That Harbor is on the network but is not answering, so it cannot be driven.":
-    "Ten Harbor jest w sieci, ale nie odpowiada, więc nie można nim sterować.",
+    "Ten HAVOC CINE jest w sieci, ale nie odpowiada, więc nie można nim sterować.",
   "That SVG is {size} (max 512 KB). Optimize it at svgomg or save it smaller and try again.":
     "Ten plik SVG ma rozmiar {size} (maks. 512 KB). Zoptymalizuj go w svgomg albo zapisz w mniejszym rozmiarze i spróbuj ponownie.",
   "That code has expired": "Ten kod wygasł",
@@ -340,7 +340,7 @@ const catalog13: Record<string, string> = {
     "Ta lista jest prywatna albo nie istnieje. Obsługiwane są tylko listy publiczne.",
   "That looks like spam, try rephrasing": "To wygląda na spam, spróbuj sformułować to inaczej",
   'That looks like the v4 Read Access Token. Harbor needs the shorter "API Key (v3 auth)" from the same page.':
-    "To wygląda na token dostępu do odczytu v4. Harbor potrzebuje krótszego klucza „API Key (v3 auth)” z tej samej strony.",
+    "To wygląda na token dostępu do odczytu v4. HAVOC CINE potrzebuje krótszego klucza „API Key (v3 auth)” z tej samej strony.",
   "That pack's file isn't valid JSON": "Plik tego pakietu nie jest prawidłowym plikiem JSON",
   "That page is full": "Ta strona jest pełna",
   "That route wouldn't chart. Try a different direction.":
@@ -377,7 +377,7 @@ const catalog13: Record<string, string> = {
     "Procesor dekoduje wszystko. Zapewnia największą zgodność, ale mocno się nagrzewa i może powodować zacinanie w 4K. Używaj tej opcji tylko wtedy, gdy przy włączonym dekodowaniu sprzętowym występują zakłócenia obrazu.",
   "The CW": "The CW",
   "The Harbor relay is a Cloudflare Worker that hosts WebSocket rooms for Watch Together. Each user runs their own. There is no central Harbor server.":
-    "Przekaźnik Harbor to usługa Cloudflare Worker, która udostępnia pokoje WebSocket funkcji Wspólne oglądanie. Każdy użytkownik uruchamia własny przekaźnik. Nie istnieje centralny serwer Harbor.",
+    "Przekaźnik HAVOC CINE to usługa Cloudflare Worker, która udostępnia pokoje WebSocket funkcji Wspólne oglądanie. Każdy użytkownik uruchamia własny przekaźnik. Nie istnieje centralny serwer Harbor.",
   "The Home Front": "Front domowy",
   "The King": "Król",
   "The Last Stand": "Ostatni bastion",
@@ -437,7 +437,7 @@ const catalog13: Record<string, string> = {
   "The engine listens on a local port and joins the DHT to find peers. Active transfers are the streams it currently has open.":
     "Silnik nasłuchuje na porcie lokalnym i dołącza do DHT, aby wyszukiwać peerów. Aktywne transfery to strumienie, które ma obecnie otwarte.",
   "The escape hatch for power users. One mpv option per line as key=value, exactly like mpv.conf. These apply last, so they override every dial above. Anything Harbor can't read is skipped, so a typo won't break playback. Restart playback to apply.":
-    "Opcja awaryjna dla zaawansowanych użytkowników. Wpisz jedną opcję mpv w każdym wierszu w formacie klucz=wartość, dokładnie tak jak w pliku mpv.conf. Te ustawienia są stosowane na końcu, więc zastępują wszystkie powyższe regulatory. Wszystko, czego Harbor nie może odczytać, zostanie pominięte, dlatego literówka nie zakłóci odtwarzania. Aby zastosować zmiany, uruchom odtwarzanie ponownie.",
+    "Opcja awaryjna dla zaawansowanych użytkowników. Wpisz jedną opcję mpv w każdym wierszu w formacie klucz=wartość, dokładnie tak jak w pliku mpv.conf. Te ustawienia są stosowane na końcu, więc zastępują wszystkie powyższe regulatory. Wszystko, czego HAVOC CINE nie może odczytać, zostanie pominięte, dlatego literówka nie zakłóci odtwarzania. Aby zastosować zmiany, uruchom odtwarzanie ponownie.",
   "The free tier is $0 for personal use. Just pick the first option, no payment needed.":
     "Bezpłatny plan kosztuje $0 do użytku osobistego. Wystarczy wybrać pierwszą opcję, płatność nie jest wymagana.",
   "The generated audio could not be played": "Nie udało się odtworzyć wygenerowanego dźwięku",
@@ -482,7 +482,7 @@ const catalog13: Record<string, string> = {
   "The one you are about to watch stays readable.":
     "Tytuł, który zaraz obejrzysz, pozostaje czytelny.",
   "The operating system draws native window controls, so Harbor cannot change their appearance.":
-    "Natywne elementy sterujące oknem są rysowane przez system operacyjny, więc Harbor nie może zmienić ich wyglądu.",
+    "Natywne elementy sterujące oknem są rysowane przez system operacyjny, więc HAVOC CINE nie może zmienić ich wyglądu.",
   "The order also decides which addon's rows win on your Home screen.":
     "Kolejność decyduje też o tym, wiersze którego dodatku mają pierwszeństwo na ekranie głównym.",
   "The originals": "Oryginały",
@@ -497,7 +497,7 @@ const catalog13: Record<string, string> = {
   "The playlist server is down or your network is blocking it. Try again in a few minutes.":
     "Serwer playlisty nie działa lub Twoja sieć blokuje połączenie. Spróbuj ponownie za kilka minut.",
   "The pointer your right stick moves around Harbor. Pick a shape or use your own image.":
-    "Wskaźnik poruszany po interfejsie Harbor prawą gałką analogową. Wybierz kształt lub użyj własnego obrazu.",
+    "Wskaźnik poruszany po interfejsie HAVOC CINE prawą gałką analogową. Wybierz kształt lub użyj własnego obrazu.",
   "The practical default.": "Praktyczne ustawienie domyślne.",
   "The primary manages profiles and can't be deleted. Transfer it here to delete the old one.":
     "Profil główny zarządza profilami i nie można go usunąć. Przenieś tę rolę tutaj, aby usunąć stary profil główny.",
@@ -515,7 +515,7 @@ const catalog13: Record<string, string> = {
     "Wiersz ocen na stronie szczegółów tytułu, obok czasu trwania i gatunku.",
   "The real footage": "Autentyczne nagrania",
   "The resolution Harbor downloads for each image when you export a title's metadata next to the file on disk.":
-    "Rozdzielczość, w jakiej Harbor pobiera każdy obraz podczas eksportowania metadanych tytułu obok pliku na dysku.",
+    "Rozdzielczość, w jakiej HAVOC CINE pobiera każdy obraz podczas eksportowania metadanych tytułu obok pliku na dysku.",
   "The same camera pan on each setting. The lit lane is what you get right now.":
     "Ten sam ruch kamery przy każdym ustawieniu. Podświetlony wariant jest obecnie używany.",
   "The series that make the rest of the night disappear.":
@@ -554,7 +554,7 @@ const catalog13: Record<string, string> = {
   "The test calls {code} and confirms the worker is reachable and running a current version. A passing test means Watch Together rooms will connect.":
     "Test wywołuje {code} i potwierdza, że proces roboczy jest osiągalny oraz działa w aktualnej wersji. Pomyślny wynik oznacza, że pokoje wspólnego oglądania będą się łączyć.",
   "The timing checks disagreed, so Harbor left the subtitle unchanged.":
-    "Wyniki kontroli synchronizacji były sprzeczne, dlatego Harbor pozostawił napisy bez zmian.",
+    "Wyniki kontroli synchronizacji były sprzeczne, dlatego HAVOC CINE pozostawił napisy bez zmian.",
   "The timing difference was too large to correct safely. Try another subtitle.":
     "Różnica w synchronizacji była zbyt duża, aby można ją było bezpiecznie skorygować. Spróbuj wybrać inne napisy.",
   "The title shown at the top of the player.": "Tytuł wyświetlany u góry odtwarzacza.",
@@ -605,7 +605,7 @@ const catalog13: Record<string, string> = {
     "Te karty są wyświetlane na Twoim profilu publicznym. Ustaw ich kolejność i ukryj te, które wolisz zachować dla siebie.",
   "These episodes are already downloading.": "Te odcinki są już pobierane.",
   "These live in Harbor on this computer and never touch your account.":
-    "Są przechowywane w Harbor na tym komputerze i nigdy nie trafiają na Twoje konto.",
+    "Są przechowywane w HAVOC CINE na tym komputerze i nigdy nie trafiają na Twoje konto.",
   "These need the television in front of you, either because they show a pairing code or because the credential should never leave the device.":
     "Te czynności wymagają dostępu do telewizora, ponieważ wyświetlają kod parowania albo dane logowania, które nigdy nie powinny opuszczać urządzenia.",
   "These rails activate once a TMDB key is set. You can come back to this anytime in Settings.":
@@ -615,7 +615,7 @@ const catalog13: Record<string, string> = {
   "These settings belong to a profile, and this computer is not in one. Pick a profile and the TV will follow it.":
     "Te ustawienia należą do profilu, a ten komputer nie jest przypisany do żadnego profilu. Wybierz profil, a telewizor zastosuje jego ustawienia.",
   "These tune the bundled mpv engine, which runs in the Harbor desktop app. They have no effect in the browser.":
-    "Te ustawienia dostosowują wbudowany silnik mpv działający w aplikacji Harbor na komputer. Nie mają wpływu na odtwarzanie w przeglądarce.",
+    "Te ustawienia dostosowują wbudowany silnik mpv działający w aplikacji HAVOC CINE na komputer. Nie mają wpływu na odtwarzanie w przeglądarce.",
   "These two points are very close ({n}s apart). Pick one near the start and one near the end, or the timing can drift at the edges.":
     "Te dwa punkty są bardzo blisko siebie (dzieli je {n} s). Wybierz jeden w pobliżu początku, a drugi w pobliżu końca, aby uniknąć rozbieżności synchronizacji na krańcach.",
   "They email an activation link the first time. Click it, then come back and save.":
@@ -628,9 +628,9 @@ const catalog13: Record<string, string> = {
     "Czynności, które nadal wykonujesz bezpośrednio na telewizorze",
   "Thinner outline": "Cieńszy obrys",
   "This Afternoon": "Dziś po południu",
-  "This Harbor": "Ten Harbor",
+  "This Harbor": "Ten HAVOC CINE",
   "This Harbor takes commands from this computer. Forget it to take that back.":
-    "Ten Harbor przyjmuje polecenia z tego komputera. Usuń go, aby cofnąć to uprawnienie.",
+    "Ten HAVOC CINE przyjmuje polecenia z tego komputera. Usuń go, aby cofnąć to uprawnienie.",
   "This Morning": "Dziś rano",
   "This PC": "Ten komputer",
   "This Xtream account is expired, banned, or disabled on the provider side. Renew or confirm with your provider.":
@@ -658,7 +658,7 @@ const catalog13: Record<string, string> = {
   "This computer": "Ten komputer",
   "This device": "To urządzenie",
   "This doesn't look like a Harbor plugin repo. Harbor expects a JSON file shaped { name, plugins: [ ... ] }.":
-    "To nie wygląda na repozytorium wtyczek Harbor. Harbor oczekuje pliku JSON o strukturze { name, plugins: [ ... ] }.",
+    "To nie wygląda na repozytorium wtyczek Harbor. HAVOC CINE oczekuje pliku JSON o strukturze { name, plugins: [ ... ] }.",
   "This eBook could not be exported": "Nie udało się wyeksportować tego e-booka",
   "This eBook is not connected to an installed source.":
     "Ten e-book nie jest powiązany z zainstalowanym źródłem.",
@@ -679,17 +679,17 @@ const catalog13: Record<string, string> = {
   "This group's feed could not be loaded. Try again in a moment.":
     "Nie udało się wczytać kanału tej grupy. Spróbuj ponownie za chwilę.",
   "This instance of Harbor is made for desktop. Our standalone iOS and Android apps are coming soon, each with a bespoke, mobile-first experience built for its native platform.":
-    "Ta wersja Harbor jest przeznaczona na komputery. Samodzielne aplikacje na iOS i Androida pojawią się wkrótce, każda z dopracowanym interfejsem projektowanym od podstaw z myślą o urządzeniach mobilnych i danej platformie.",
+    "Ta wersja HAVOC CINE jest przeznaczona na komputery. Samodzielne aplikacje na iOS i Androida pojawią się wkrótce, każda z dopracowanym interfejsem projektowanym od podstaw z myślą o urządzeniach mobilnych i danej platformie.",
   "This is a Mangayomi repo, but its sources use Dart or are not manga, so Harbor can't import them.":
-    "To repozytorium Mangayomi, ale jego źródła używają języka Dart albo nie zawierają mang, dlatego Harbor nie może ich zaimportować.",
+    "To repozytorium Mangayomi, ale jego źródła używają języka Dart albo nie zawierają mang, dlatego HAVOC CINE nie może ich zaimportować.",
   "This is a Mangayomi repo. Harbor runs its JavaScript sources natively. Import them to add these sources to your manga library.":
-    "To repozytorium Mangayomi. Harbor natywnie obsługuje zawarte w nim źródła JavaScript. Zaimportuj je, aby dodać te źródła do swojej biblioteki mangi.",
+    "To repozytorium Mangayomi. HAVOC CINE natywnie obsługuje zawarte w nim źródła JavaScript. Zaimportuj je, aby dodać te źródła do swojej biblioteki mangi.",
   "This is a Mangayomi repo. Native import isn't supported yet. For the largest catalog today, run a Suwayomi server and connect Harbor to it from the Servers section.":
-    "To repozytorium Mangayomi. Import natywny nie jest jeszcze obsługiwany. Aby uzyskać obecnie największy katalog, uruchom serwer Suwayomi i połącz z nim Harbor w sekcji Serwery.",
+    "To repozytorium Mangayomi. Import natywny nie jest jeszcze obsługiwany. Aby uzyskać obecnie największy katalog, uruchom serwer Suwayomi i połącz z nim HAVOC CINE w sekcji Serwery.",
   "This is a Paperback (iOS) repo, which Harbor can't use. For desktop sources, connect a Suwayomi server from the Servers section.":
-    "To repozytorium Paperback (iOS), z którego Harbor nie może korzystać. Aby używać źródeł na komputerze, połącz serwer Suwayomi w sekcji Serwery.",
+    "To repozytorium Paperback (iOS), z którego HAVOC CINE nie może korzystać. Aby używać źródeł na komputerze, połącz serwer Suwayomi w sekcji Serwery.",
   "This is a Tachiyomi / Mihon repo. Those are Android (APK) extensions, so Harbor can't run them directly. To use these sources on desktop, run a Suwayomi server and connect Harbor to it from the Servers section.":
-    "To repozytorium Tachiyomi / Mihon. Zawiera rozszerzenia na Androida (APK), których Harbor nie może uruchamiać bezpośrednio. Aby korzystać z tych źródeł na komputerze, uruchom serwer Suwayomi i połącz z nim Harbor w sekcji Serwery.",
+    "To repozytorium Tachiyomi / Mihon. Zawiera rozszerzenia na Androida (APK), których HAVOC CINE nie może uruchamiać bezpośrednio. Aby korzystać z tych źródeł na komputerze, uruchom serwer Suwayomi i połącz z nim HAVOC CINE w sekcji Serwery.",
   "This is a metadata-based release estimate, not a measured timing score.":
     "To oszacowanie wydania oparte na metadanych, a nie zmierzona ocena synchronizacji.",
   "This is how a subtitle will look.": "Tak będą wyglądać napisy.",
@@ -707,7 +707,7 @@ const catalog13: Record<string, string> = {
   "This layout shows icons only, so renaming is off here. Reorder and hide still apply.":
     "Ten układ wyświetla tylko ikony, więc nie można tu zmieniać nazw. Nadal można zmieniać kolejność i ukrywać elementy.",
   "This link goes to an external site that Harbor does not control or vouch for. Triple-check the address before you continue, and never enter your Harbor password anywhere but Harbor.":
-    "Ten link prowadzi do zewnętrznej witryny, której Harbor nie kontroluje ani za którą nie ręczy. Przed przejściem dalej dokładnie sprawdź adres i nigdy nie podawaj hasła do Harbor nigdzie poza Harbor.",
+    "Ten link prowadzi do zewnętrznej witryny, której HAVOC CINE nie kontroluje ani za którą nie ręczy. Przed przejściem dalej dokładnie sprawdź adres i nigdy nie podawaj hasła do HAVOC CINE nigdzie poza Harbor.",
   "This list is empty, or its items couldn't be matched.":
     "Ta lista jest pusta albo nie udało się dopasować jej elementów.",
   "This list is full ({max} items)": "Ta lista jest pełna (maks. {max} pozycji)",
@@ -718,9 +718,9 @@ const catalog13: Record<string, string> = {
     "Ten użytkownik ukrył swoją prezentację, aktywność i znajomych przed osobami odwiedzającymi profil publiczny.",
   "This month": "Ten miesiąc",
   "This one also replaces Harbor's bundled players and tools, so it installs through Harbor Shipyard. Harbor closes, the installer finishes, then Harbor reopens.":
-    "Ta aktualizacja zastępuje również wbudowane odtwarzacze i narzędzia Harbor, dlatego jest instalowana przez Harbor Shipyard. Harbor zostanie zamknięty, instalator dokończy pracę, a następnie Harbor otworzy się ponownie.",
+    "Ta aktualizacja zastępuje również wbudowane odtwarzacze i narzędzia HAVOC CINE, dlatego jest instalowana przez HAVOC CINE Shipyard. HAVOC CINE zostanie zamknięty, instalator dokończy pracę, a następnie HAVOC CINE otworzy się ponownie.",
   "This one installs through Harbor Shipyard, but the update manifest carries no signature for it. Harbor will not run an installer it cannot verify. Download it and run it yourself.":
-    "Ta aktualizacja jest instalowana przez Harbor Shipyard, ale jej manifest aktualizacji nie zawiera podpisu. Harbor nie uruchomi instalatora, którego nie może zweryfikować. Pobierz go i uruchom samodzielnie.",
+    "Ta aktualizacja jest instalowana przez HAVOC CINE Shipyard, ale jej manifest aktualizacji nie zawiera podpisu. HAVOC CINE nie uruchomi instalatora, którego nie może zweryfikować. Pobierz go i uruchom samodzielnie.",
   "This only takes a moment the first time.": "Za pierwszym razem zajmuje to tylko chwilę.",
   "This opens Harbor to devices on your Wi-Fi. You can turn it off again in Settings.":
     "Pozwala to urządzeniom w Twojej sieci Wi-Fi łączyć się z Harbor. Możesz ponownie wyłączyć tę funkcję w Ustawieniach.",
@@ -743,7 +743,7 @@ const catalog13: Record<string, string> = {
   "This reads pages a browser can already load. It does not, and must not be made to, bypass a login, password, paywall, or any access control.":
     "Ta funkcja odczytuje strony, które przeglądarka może już wczytać. Nie omija i nie może służyć do omijania logowania, hasła, blokady płatnego dostępu ani żadnej kontroli dostępu.",
   "This replaces your current Harbor setup (theme, home layout, settings, addons, profiles, and more) with the {n} saved entries in this file. Your Stremio sign-in stays as is. Harbor reloads when it finishes.":
-    "Spowoduje to zastąpienie obecnej konfiguracji Harbor (motywu, układu strony głównej, ustawień, dodatków, profili i innych danych) zapisanymi w tym pliku wpisami w liczbie {n}. Logowanie do Stremio pozostanie bez zmian. Po zakończeniu Harbor uruchomi się ponownie.",
+    "Spowoduje to zastąpienie obecnej konfiguracji HAVOC CINE (motywu, układu strony głównej, ustawień, dodatków, profili i innych danych) zapisanymi w tym pliku wpisami w liczbie {n}. Logowanie do Stremio pozostanie bez zmian. Po zakończeniu HAVOC CINE uruchomi się ponownie.",
   "This repository lists no eBook extensions.":
     "To repozytorium nie zawiera żadnych rozszerzeń e-booków.",
   "This repository lists no plugins.": "W tym repozytorium nie ma żadnych wtyczek.",
@@ -751,7 +751,7 @@ const catalog13: Record<string, string> = {
   "This screen stopped. Going back to Home usually clears it.":
     "Ten ekran przestał działać. Powrót do ekranu głównego zwykle rozwiązuje problem.",
   "This server is too old to add repos from Harbor":
-    "Ten serwer jest zbyt stary, aby dodawać repozytoria z Harbor",
+    "Ten serwer jest zbyt stary, aby dodawać repozytoria z HAVOC CINE",
   "This server lists no extensions": "Ten serwer nie zawiera żadnych rozszerzeń",
   "This server needs a username and password": "Ten serwer wymaga nazwy użytkownika i hasła",
   "This server responded but is not supported": "Ten serwer odpowiedział, ale nie jest obsługiwany",
@@ -771,10 +771,10 @@ const catalog13: Record<string, string> = {
   "This source is not a downloadable season package. Pick another package.":
     "To źródło nie jest pakietem sezonu do pobrania. Wybierz inny pakiet.",
   "This source is not cached. Harbor will stream it peer to peer, which shares data with other peers.":
-    "Tego źródła nie ma w pamięci podręcznej. Harbor będzie je odtwarzać przez sieć peer-to-peer, co wiąże się z udostępnianiem danych innym użytkownikom sieci.",
+    "Tego źródła nie ma w pamięci podręcznej. HAVOC CINE będzie je odtwarzać przez sieć peer-to-peer, co wiąże się z udostępnianiem danych innym użytkownikom sieci.",
   "This source is slow. Try another.": "To źródło działa wolno. Wybierz inne.",
   "This source isn't cached on your debrid, so Harbor would pull it directly from peers. It can take a moment to start and may buffer on low-seed torrents.":
-    "To źródło nie znajduje się w pamięci podręcznej usługi debrid, więc Harbor pobierze je bezpośrednio od peerów. Uruchomienie może chwilę potrwać, a torrenty z małą liczbą seedów mogą się buforować.",
+    "To źródło nie znajduje się w pamięci podręcznej usługi debrid, więc HAVOC CINE pobierze je bezpośrednio od peerów. Uruchomienie może chwilę potrwać, a torrenty z małą liczbą seedów mogą się buforować.",
   "This source rejected the stream": "To źródło odrzuciło strumień",
   "This source returned no chapters for this title.":
     "To źródło nie zwróciło żadnych rozdziałów dla tego tytułu.",
@@ -799,7 +799,7 @@ const catalog13: Record<string, string> = {
   "This user hasn't written anything yet": "Ten użytkownik nie napisał jeszcze nic o sobie",
   "This user keeps their friends private": "Ten użytkownik nie udostępnia swojej listy znajomych",
   "This usually means antivirus removed the server file (stremio-server.exe). Add Harbor's install folder to your antivirus exclusions, then reinstall.":
-    "Zwykle oznacza to, że program antywirusowy usunął plik serwera (stremio-server.exe). Dodaj folder instalacyjny Harbor do wykluczeń programu antywirusowego, a następnie zainstaluj aplikację ponownie.",
+    "Zwykle oznacza to, że program antywirusowy usunął plik serwera (stremio-server.exe). Dodaj folder instalacyjny HAVOC CINE do wykluczeń programu antywirusowego, a następnie zainstaluj aplikację ponownie.",
   "This week": "Ten tydzień",
   "Three Point %": "Skuteczność rzutów za 3 punkty",
   "Three ways to add art": "Trzy sposoby dodawania grafik",

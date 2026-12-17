@@ -14,7 +14,7 @@ export default {
   "games.battlenet.timeout": "Battle.net nie odpowiedział na czas. Spróbuj ponownie.",
   "games.battlenet.busy": "Operacja na koncie Battle.net już trwa.",
   "games.battlenet.update":
-    "Uruchom ponownie zaktualizowaną aplikację Harbor, aby połączyć Battle.net.",
+    "Uruchom ponownie zaktualizowaną aplikację HAVOC CINE, aby połączyć Battle.net.",
   "games.battlenet.error":
     "Nie udało się zaktualizować Battle.net. Ostatnio zaimportowana biblioteka pozostaje zapisana.",
   "games.battlenet.disconnect": "Odłącz Battle.net",
@@ -27,7 +27,7 @@ export default {
   "games.launcherSession.unconfirmed": "Sprawdzanie stanu gry",
   "games.launcherSession.notStarted": "Gra się nie uruchomiła",
   "games.launcherSession.error":
-    "Nie udało się zapisać aktywności w grze. Otwórz ponownie Harbor, aby spróbować jeszcze raz.",
+    "Nie udało się zapisać aktywności w grze. Otwórz ponownie HAVOC CINE, aby spróbować jeszcze raz.",
 
   "games.steamImport.importedTitle": "Importowane gry",
   "games.steamImport.excluded": "Pominięto zgodnie z ustawieniami importu",
@@ -93,11 +93,11 @@ export default {
   "games.unified.playtime.most": "Najdłuższy zarejestrowany czas",
   "games.unified.playtime.steam": "{time} na Steam",
   "games.unified.playtime.zeroSteam": "Brak czasu gry zarejestrowanego na Steam",
-  "games.unified.playtime.zeroHarbor": "Brak czasu gry zarejestrowanego w Harbor",
+  "games.unified.playtime.zeroHarbor": "Brak czasu gry zarejestrowanego w HAVOC CINE",
   "games.unified.playtime.unknownHint":
     "Czas gry konta Steam jest niedostępny lub to źródło go nie udostępnia.",
   "games.unified.playtime.note":
-    "Używa sum ze Steam i czasu zarejestrowanego w Harbor, w tym Twoich korekt. Niedostępne czasy są traktowane osobno.",
+    "Używa sum ze Steam i czasu zarejestrowanego w HAVOC CINE, w tym Twoich korekt. Niedostępne czasy są traktowane osobno.",
   "games.unified.note": "Twoja biblioteka Steam, gry PC i zaimportowane ROM-y w jednym widoku.",
   "games.unified.allSources": "Wszystkie źródła",
   "games.unified.availability": "Dostępność",

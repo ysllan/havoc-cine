@@ -13,7 +13,7 @@ const lists: Record<string, string> = {
   "Paste a Trakt, MDBList, TMDB, Letterboxd, IMDb, or MAL list URL":
     "Trakt、MDBList、TMDB、Letterboxd、IMDb、MALのリストURLを貼り付け",
   "Paste a public list from Trakt, MDBList, TMDB, Letterboxd, IMDb, or MyAnimeList. Harbor pulls the titles in and keeps the artwork sharp.":
-    "Trakt、MDBList、TMDB、Letterboxd、IMDb、MyAnimeListの公開リストを貼り付けてください。Harborが作品を取り込み、高画質なアートワークを表示します。",
+    "Trakt、MDBList、TMDB、Letterboxd、IMDb、MyAnimeListの公開リストを貼り付けてください。HAVOC CINEが作品を取り込み、高画質なアートワークを表示します。",
   "Every collection": "すべてのコレクション",
   "Every saga in one place. Search anything: if it exists, it's here.":
     "あらゆるサーガがここに。何でも検索できます。存在するなら、ここにあります。",

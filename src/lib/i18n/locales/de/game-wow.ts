@@ -10,22 +10,22 @@ export default {
   "games.wow.manager.errorIdentity":
     "Die installierten Ordner passen nicht zum Addon-Paket des Autors. Scanne erneut und prüfe die Quelle.",
   "games.wow.manager.importInstalled": "Installierte Addons übernehmen",
-  "games.wow.manager.import": "Mit Harbor verwalten",
+  "games.wow.manager.import": "Mit HAVOC CINE verwalten",
   "games.wow.manager.importScope":
     "Installierte Addons mit WoWInterface-Kennung. Andere bleiben in der Liste installierter Addons.",
   "games.wow.manager.importNote":
-    "Deine installierten Dateien bleiben erhalten. Harbor prüft das Autorenpaket und sichert die vorherige Version vor künftigen Updates oder dem Entfernen.",
+    "Deine installierten Dateien bleiben erhalten. HAVOC CINE prüft das Autorenpaket und sichert die vorherige Version vor künftigen Updates oder dem Entfernen.",
   "games.wow.manager.keepVersion": "Installierte Version {version} behalten",
   "games.wow.manager.keep": "Behalten",
-  "games.wow.manager.importSuccess": "Dieses Addon wird jetzt von Harbor verwaltet.",
+  "games.wow.manager.importSuccess": "Dieses Addon wird jetzt von HAVOC CINE verwaltet.",
 
   "games.wow.manager.browse": "Addons finden",
-  "games.wow.manager.managed": "Von Harbor verwaltet",
+  "games.wow.manager.managed": "Von HAVOC CINE verwaltet",
   "games.wow.manager.backups": "Sicherungen",
   "games.wow.manager.catalogNote":
     "WoWInterface durchsuchen. Vor dem Anwenden wird die Kompatibilität mit deinem installierten WoW geprüft.",
   "games.wow.manager.managedNote":
-    "Hier lassen sich nur über Harbor installierte Addons ändern. Andere bleiben in der Liste installierter Addons.",
+    "Hier lassen sich nur über HAVOC CINE installierte Addons ändern. Andere bleiben in der Liste installierter Addons.",
   "games.wow.manager.category": "Kategorie",
   "games.wow.manager.allCategories": "Alle Kategorien",
   "games.wow.manager.popular": "Monatliche Downloads",
@@ -38,7 +38,7 @@ export default {
   "games.wow.manager.categoriesError":
     "Kategorien sind nicht verfügbar. Du kannst weiterhin alle Addons durchsuchen.",
   "games.wow.manager.partial": "Einige Anbieterdaten fehlen. Ergebnisse können unvollständig sein.",
-  "games.wow.manager.emptyManaged": "Noch keine von Harbor verwalteten Addons.",
+  "games.wow.manager.emptyManaged": "Noch keine von HAVOC CINE verwalteten Addons.",
   "games.wow.manager.emptyBackups": "Noch keine vorherigen Versionen gesichert.",
   "games.wow.manager.reviewNote":
     "Prüfe zuerst Paket und Ordneränderungen. Schließe WoW vor der Prüfung und dem Anwenden.",
@@ -61,7 +61,7 @@ export default {
   "games.wow.manager.errorCompatibility":
     "Dieses Paket passt nicht zur installierten WoW-Edition oder -Version.",
   "games.wow.manager.errorUnmanaged":
-    "Diese Ordner wurden außerhalb von Harbor installiert und können hier nicht überschrieben werden.",
+    "Diese Ordner wurden außerhalb von HAVOC CINE installiert und können hier nicht überschrieben werden.",
   "games.wow.manager.errorChanged":
     "Dateien wurden geändert oder benötigen Aufmerksamkeit. Scanne erneut.",
   "games.wow.manager.errorDependency":

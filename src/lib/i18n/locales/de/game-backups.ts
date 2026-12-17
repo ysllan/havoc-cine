@@ -52,7 +52,7 @@ export default {
   "games.backups.identical": "Der aktuelle Spielstandordner entspricht bereits dieser Sicherung.",
   "games.backups.restore": "Sicherung wiederherstellen",
   "games.backups.recoveryNote":
-    "Harbor bewahrt eine Wiederherstellungskopie und den Originalordner auf, bevor Spielstände ersetzt werden.",
+    "HAVOC CINE bewahrt eine Wiederherstellungskopie und den Originalordner auf, bevor Spielstände ersetzt werden.",
   "games.backups.localNote": "Im gewählten Ordner gespeichert, getrennt für jedes Harbor-Profil.",
   "games.backups.openRecovery": "Originalordner anzeigen",
   "games.backups.reviewUndo": "Rückgängig machen prüfen",
@@ -64,11 +64,11 @@ export default {
   "games.backups.resultNote.restored":
     "Dein Spielstandordner entspricht jetzt dieser Sicherung. Wiederherstellungskopien bleiben verfügbar, falls du zum vorherigen Stand zurückkehren möchtest.",
   "games.backups.resultNote.rolledBack":
-    "Die Wiederherstellung konnte nicht abgeschlossen werden. Harbor hat deinen ursprünglichen Spielstandordner zurückgesetzt. Die Wiederherstellungskopie ist ebenfalls unten verfügbar.",
+    "Die Wiederherstellung konnte nicht abgeschlossen werden. HAVOC CINE hat deinen ursprünglichen Spielstandordner zurückgesetzt. Die Wiederherstellungskopie ist ebenfalls unten verfügbar.",
   "games.backups.resultNote.recoveryNeeded":
-    "Harbor konnte den Originalordner nach der fehlgeschlagenen Wiederherstellung nicht zurücksetzen. Lass das Spiel geschlossen. Deine ursprünglichen Dateien bleiben im unten angegebenen Ordner und in der Wiederherstellungskopie erhalten.",
+    "HAVOC CINE konnte den Originalordner nach der fehlgeschlagenen Wiederherstellung nicht zurücksetzen. Lass das Spiel geschlossen. Deine ursprünglichen Dateien bleiben im unten angegebenen Ordner und in der Wiederherstellungskopie erhalten.",
   "games.backups.resultNote.notRestored":
-    "Harbor konnte die Sicherung nicht im ausgewählten Ordner ablegen. Sie ist weiterhin verfügbar.",
+    "HAVOC CINE konnte die Sicherung nicht im ausgewählten Ordner ablegen. Sie ist weiterhin verfügbar.",
   "games.backups.phase.scanning": "Spielstände werden gelesen…",
   "games.backups.phase.copying": "Spielstände werden kopiert…",
   "games.backups.phase.verifying": "Sicherung wird geprüft…",
@@ -82,9 +82,9 @@ export default {
   "games.backups.save_record":
     "Ein Sicherungsdatensatz konnte nicht sicher gelesen werden. Seine Dateien wurden aufbewahrt. Prüfe den ausgewählten Sicherungsordner.",
   "games.backups.save_read":
-    "Harbor konnte diese Spielstände nicht lesen. Prüfe, ob der Ordner verfügbar und das Spiel geschlossen ist.",
+    "HAVOC CINE konnte diese Spielstände nicht lesen. Prüfe, ob der Ordner verfügbar und das Spiel geschlossen ist.",
   "games.backups.save_write":
-    "Harbor konnte diese Spielstände nicht vollständig schreiben. Prüfe, ob der Ordner beschreibbar und das Spiel geschlossen ist.",
+    "HAVOC CINE konnte diese Spielstände nicht vollständig schreiben. Prüfe, ob der Ordner beschreibbar und das Spiel geschlossen ist.",
   "games.backups.save_name":
     "Ein Dateiname konnte nicht beibehalten werden. Verwende einen Ordner mit unterstützten Dateinamen.",
   "games.backups.save_changed":
@@ -105,9 +105,9 @@ export default {
   "games.backups.save_space":
     "Es ist nicht genug freier Speicherplatz für eine vollständige Kopie vorhanden. Wähle einen anderen Ordner oder gib Speicherplatz frei.",
   "games.backups.save_config":
-    "Harbor konnte deine gespeicherte Ordnerauswahl nicht lesen. Wähle die Ordner erneut aus; vorhandene Sicherungen bleiben unverändert.",
+    "HAVOC CINE konnte deine gespeicherte Ordnerauswahl nicht lesen. Wähle die Ordner erneut aus; vorhandene Sicherungen bleiben unverändert.",
   "games.backups.save_config_write":
-    "Harbor konnte diese Ordner nicht speichern. Deine bisherige Auswahl und Sicherungen sind unverändert.",
+    "HAVOC CINE konnte diese Ordner nicht speichern. Deine bisherige Auswahl und Sicherungen sind unverändert.",
   "games.backups.failed":
     "Dieser Spielstandvorgang konnte nicht abgeschlossen werden. Deine Sicherungsdateien wurden aufbewahrt. Prüfe die Ordner und versuche es erneut.",
   "games.backups.compare.title": "Dateivergleich",

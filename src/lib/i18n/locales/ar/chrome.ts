@@ -45,7 +45,7 @@ const chrome: Record<string, string> = {
   "chrome.parentalOn": "الرقابة الأبوية مفعّلة",
   "chrome.lockedRequiresPin": "{label} (مقفل، يتطلب رمز PIN)",
   "chrome.lockedShort": "{label} · مقفل",
-  "chrome.harborHome": "صفحة Harbor الرئيسية",
+  "chrome.harborHome": "صفحة HAVOC CINE الرئيسية",
   "chrome.sectionLibrary": "المكتبة",
 
   "profile.whoWatching": "من يشاهد",
@@ -56,12 +56,12 @@ const chrome: Record<string, string> = {
   "profile.switch": "تبديل الملف الشخصي",
   "profile.primary": "أساسي",
   "profile.signedIn": "تم تسجيل الدخول إلى Stremio",
-  "Signed in to Harbor": "تم تسجيل الدخول إلى Harbor",
-  "Signed out of Harbor": "تم تسجيل الخروج من Harbor",
-  "Sign out of Harbor": "تسجيل الخروج من Harbor",
+  "Signed in to Harbor": "تم تسجيل الدخول إلى HAVOC CINE",
+  "Signed out of Harbor": "تم تسجيل الخروج من HAVOC CINE",
+  "Sign out of Harbor": "تسجيل الخروج من HAVOC CINE",
   "profile.fallback": "ملف شخصي",
 
-  "welcome.title": "مرحبًا بك في Harbor",
+  "welcome.title": "مرحبًا بك في HAVOC CINE",
   "welcome.subtitle": "الواجهة الآن باللغة العربية. يمكنك التبديل في أي وقت من الإعدادات.",
   "welcome.dismiss": "ابدأ الآن",
 

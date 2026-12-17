@@ -23,7 +23,7 @@ export default {
   "games.stardew.refresh": "Actualizar mods",
 
   "games.stardew.import": "Importar ZIP de mod",
-  "games.stardew.manage": "Gestionado con Harbor",
+  "games.stardew.manage": "Gestionado con HAVOC CINE",
   "games.stardew.manageNote":
     "Importa un mod de SMAPI descargado para gestionarlo aquí. Para actualizarlo, importa su ZIP más reciente.",
   "games.stardew.previous": "Versiones anteriores",

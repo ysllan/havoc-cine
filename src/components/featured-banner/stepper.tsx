@@ -63,7 +63,7 @@ function HoldStepButton({
       onPointerLeave={stop}
       onPointerCancel={stop}
       aria-label={ariaLabel}
-      className="flex h-10 w-10 items-center justify-center rounded-full border border-edge-soft text-ink-muted transition-colors duration-200 hover:bg-elevated hover:text-ink"
+      className="flex h-10 w-10 items-center justify-center rounded-full border border-edge bg-surface/80 text-ink-muted transition-colors duration-200 hover:border-accent/45 hover:bg-elevated hover:text-ink"
     >
       {children}
     </button>
@@ -89,7 +89,9 @@ export function Dots({
           onClick={() => onJump(i)}
           aria-label={t("Featured {n}", { n: i + 1 })}
           className={`h-1.5 rounded-full transition-all duration-200 ${
-            i === active ? "w-7 bg-ink" : "w-1.5 bg-ink-subtle/40 hover:bg-ink-muted"
+            i === active
+              ? "w-7 bg-accent shadow-[0_0_10px_var(--color-accent-glow)]"
+              : "w-1.5 bg-ink-subtle/40 hover:bg-ink-muted"
           }`}
         />
       ))}

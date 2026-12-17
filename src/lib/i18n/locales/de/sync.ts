@@ -39,7 +39,7 @@ const sync: Record<string, string> = {
   "Shows earlier messages over the video": "Zeigt frühere Nachrichten über dem Video",
   Guided: "Geführt",
   "Harbor's public relay has not rolled out the latest protocol yet.":
-    "Das öffentliche Relay von Harbor unterstützt das neueste Protokoll noch nicht.",
+    "Das öffentliche Relay von HAVOC CINE unterstützt das neueste Protokoll noch nicht.",
   IMDb: "IMDb",
   Invite: "Einladen",
   "Invite link": "Einladungslink",
@@ -109,7 +109,7 @@ const sync: Record<string, string> = {
   "Start a room first.": "Starte zuerst einen Raum.",
   "Starting…": "Wird gestartet…",
   "Sync and track movies, shows, and anime across everything you use. Harbor marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
-    "Synchronisiere und verwalte Filme, Serien und Anime über alle von dir genutzten Dienste hinweg. Harbor markiert abgeschlossene Titel auf Simkl als angesehen und hält deine Merkliste synchron. Kostenlos auf simkl.com.",
+    "Synchronisiere und verwalte Filme, Serien und Anime über alle von dir genutzten Dienste hinweg. HAVOC CINE markiert abgeschlossene Titel auf Simkl als angesehen und hält deine Merkliste synchron. Kostenlos auf simkl.com.",
   "Sync subtitles via text": "Untertitel anhand von Text synchronisieren",
   "Sync unavailable": "Synchronisierung nicht verfügbar",
   "Sync via text": "Anhand von Text synchronisieren",

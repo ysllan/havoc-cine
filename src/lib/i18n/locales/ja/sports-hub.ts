@@ -126,7 +126,7 @@ export default {
   "Coverage varies by league. Streams depend on your available sources.":
     "対応状況はリーグにより異なります。配信は利用可能なソースによって決まります。",
   "Delivery failed. Retrying while Harbor is open.":
-    "送信できませんでした。Harborが開いている間に再試行します。",
+    "送信できませんでした。HAVOC CINEが開いている間に再試行します。",
   Driver: "ドライバー",
   Drivers: "ドライバー",
   "Entrants and starting positions appear when the feed publishes them.":
@@ -162,7 +162,7 @@ export default {
   "Inside the paddock": "パドックの内側",
   "Jump to today": "今日に移動",
   "Keep Harbor open to deliver reminders.":
-    "リマインダーを送信するにはHarborを開いたままにしてください。",
+    "リマインダーを送信するにはHAVOC CINEを開いたままにしてください。",
   "Last saved score": "最後に保存したスコア",
   "Last update": "最終更新",
   "Latest saved scores": "最近保存したスコア",
@@ -288,9 +288,9 @@ export default {
   "Up to date": "最新です",
   "Updating schedules…": "日程を更新中…",
   "Use only sources you are authorized to access. Harbor does not bypass subscriptions or access restrictions.":
-    "アクセス権限のあるソースのみご利用ください。Harborは契約やアクセス制限を回避しません。",
+    "アクセス権限のあるソースのみご利用ください。HAVOC CINEは契約やアクセス制限を回避しません。",
   "Use streams, M3U playlists and Xtream accounts you are authorized to access. Harbor does not provide subscriptions or bypass paywalls, DRM or access restrictions.":
-    "アクセス権限のある配信、M3Uプレイリスト、Xtreamアカウントをご利用ください。Harborは契約を提供せず、有料制限、DRM、アクセス制限を回避しません。",
+    "アクセス権限のある配信、M3Uプレイリスト、Xtreamアカウントをご利用ください。HAVOC CINEは契約を提供せず、有料制限、DRM、アクセス制限を回避しません。",
   "View match statistics": "試合の統計を見る",
   "Watch with your sources": "お持ちのソースで視聴",
   "Your authorized IPTV, M3U and Xtream channels, in one place.":

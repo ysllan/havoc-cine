@@ -94,13 +94,13 @@ const manga: Record<string, string> = {
   "For an AI agent": "Für einen KI-Agenten",
   Go: "Los",
   "Harbor does not host any manga or any sources. Connect your own server or open a folder you already have, and mix as many as you like.":
-    "Harbor hostet weder Manga noch Quellen. Verbinde deinen eigenen Server oder öffne einen bereits vorhandenen Ordner und kombiniere beliebig viele davon.",
+    "HAVOC CINE hostet weder Manga noch Quellen. Verbinde deinen eigenen Server oder öffne einen bereits vorhandenen Ordner und kombiniere beliebig viele davon.",
   "Harbor logs into nothing and bypasses no password, paywall, or access control, and must not be used to attempt it. Point it only at content you are legally allowed to read, and never at official or licensed publisher sites. You alone are responsible for what you connect and for following copyright and each site's terms. Harbor bundles and endorses no sites.":
-    "Harbor meldet sich bei keinem Dienst an, umgeht weder Passwörter noch Bezahlschranken oder Zugriffskontrollen und darf auch nicht für entsprechende Versuche verwendet werden. Verwende es nur für Inhalte, die du rechtmäßig lesen darfst, und niemals für offizielle oder lizenzierte Verlagswebsites. Du allein bist dafür verantwortlich, womit du Harbor verbindest, und musst das Urheberrecht sowie die Nutzungsbedingungen der jeweiligen Website einhalten. Harbor liefert keine Websites mit und empfiehlt auch keine.",
+    "HAVOC CINE meldet sich bei keinem Dienst an, umgeht weder Passwörter noch Bezahlschranken oder Zugriffskontrollen und darf auch nicht für entsprechende Versuche verwendet werden. Verwende es nur für Inhalte, die du rechtmäßig lesen darfst, und niemals für offizielle oder lizenzierte Verlagswebsites. Du allein bist dafür verantwortlich, womit du HAVOC CINE verbindest, und musst das Urheberrecht sowie die Nutzungsbedingungen der jeweiligen Website einhalten. HAVOC CINE liefert keine Websites mit und empfiehlt auch keine.",
   "Harbor ships no manga sources and hosts nothing. Extensions come from repositories other people maintain. Paste a repository URL below to browse its plugins, then install the ones you want. Every plugin runs sandboxed in an isolated worker with no access to your files, accounts, or the rest of the app.":
-    "Harbor enthält keine Manga-Quellen und hostet keine Inhalte. Erweiterungen stammen aus Repositorys, die von anderen verwaltet werden. Füge unten die URL eines Repositorys ein, um dessen Plugins zu durchsuchen, und installiere anschließend die gewünschten Plugins. Jedes Plugin läuft in einer Sandbox in einem isolierten Worker und hat keinen Zugriff auf deine Dateien, Konten oder den Rest der App.",
+    "HAVOC CINE enthält keine Manga-Quellen und hostet keine Inhalte. Erweiterungen stammen aus Repositorys, die von anderen verwaltet werden. Füge unten die URL eines Repositorys ein, um dessen Plugins zu durchsuchen, und installiere anschließend die gewünschten Plugins. Jedes Plugin läuft in einer Sandbox in einem isolierten Worker und hat keinen Zugriff auf deine Dateien, Konten oder den Rest der App.",
   "Harbor ships the engine, not the sites. You write a short JSON config that describes a site with CSS selectors, and Harbor reads the site with them. Nothing is bundled: point it only at sites you have the right to read.":
-    "Harbor liefert die Engine, nicht die Websites. Du schreibst eine kurze JSON-Konfiguration, die eine Website mit CSS-Selektoren beschreibt, und Harbor liest die Website damit aus. Es wird nichts mitgeliefert: Richte Harbor nur für Websites ein, die du auslesen darfst.",
+    "HAVOC CINE liefert die Engine, nicht die Websites. Du schreibst eine kurze JSON-Konfiguration, die eine Website mit CSS-Selektoren beschreibt, und HAVOC CINE liest die Website damit aus. Es wird nichts mitgeliefert: Richte HAVOC CINE nur für Websites ein, die du auslesen darfst.",
   "Harvey Award Winners": "Gewinner des Harvey Award",
   "Harvey Winner": "Harvey-Award-Gewinner",
   Hiatus: "Pausiert",
@@ -163,7 +163,7 @@ const manga: Record<string, string> = {
   Oneshot: "Einzelband",
   Ongoing: "Laufend",
   "Only add repositories you trust. Harbor cannot vouch for third-party plugins.":
-    "Füge nur vertrauenswürdige Repositorys hinzu. Harbor kann nicht für Plugins von Drittanbietern bürgen.",
+    "Füge nur vertrauenswürdige Repositorys hinzu. HAVOC CINE kann nicht für Plugins von Drittanbietern bürgen.",
   "Only sites you have the right to read.": "Nur Websites, auf deren Inhalte du zugreifen darfst.",
   "Open manga details": "Manga-Details öffnen",
   "Open the site in a browser. Right-click the thing you want (a cover, a title, a chapter link) and choose Inspect.":
@@ -188,11 +188,11 @@ const manga: Record<string, string> = {
   "Plugins run sandboxed in an isolated worker with no access to your files, accounts, or the rest of Harbor. What a plugin scrapes is between you and the site it targets. Only install plugins from repositories you trust.":
     "Plugins werden in einer isolierten Sandbox ausgeführt und haben keinen Zugriff auf deine Dateien, Konten oder den Rest von Harbor. Welche Daten ein Plugin ausliest, betrifft nur dich und die Zielwebsite. Installiere Plugins nur aus Repositorys, denen du vertraust.",
   "Point Harbor's built-in scraper at any HTML site with a config":
-    "Richte den integrierten Scraper von Harbor mithilfe einer Konfiguration auf eine beliebige HTML-Website aus.",
+    "Richte den integrierten Scraper von HAVOC CINE mithilfe einer Konfiguration auf eine beliebige HTML-Website aus.",
   "Point Local folder at CBZ files or folders of images you already own.":
     "Wähle unter „Lokaler Ordner“ CBZ-Dateien oder Ordner mit Bildern aus, die dir bereits gehören.",
   "Prefer a server? Run every source through your own Suwayomi and point Harbor at it":
-    "Lieber einen Server? Leite jede Quelle durch dein eigenes Suwayomi und verbinde Harbor damit",
+    "Lieber einen Server? Leite jede Quelle durch dein eigenes Suwayomi und verbinde HAVOC CINE damit",
   "Previous chapter": "Vorheriges Kapitel",
   "Previous page": "Vorherige Seite",
   "Publicly accessible pages only.": "Nur öffentlich zugängliche Seiten.",
@@ -288,7 +288,7 @@ const manga: Record<string, string> = {
   "Use default": "Standard verwenden",
   "Use the download arrow next to any chapter to save it for reading offline.":
     "Verwende den Downloadpfeil neben einem Kapitel, um es zum Offline-Lesen zu speichern.",
-  "Use the harbor bridge": "Harbor Bridge verwenden",
+  "Use the harbor bridge": "HAVOC CINE Bridge verwenden",
   "Watch the anime": "Anime ansehen",
   "We review every source. Yours will be reviewed and approved shortly if it checks out.":
     "Wir prüfen jede Quelle. Deine wird in Kürze geprüft und freigegeben, wenn alles passt.",
@@ -301,7 +301,7 @@ const manga: Record<string, string> = {
   Year: "Jahr",
   Yes: "Ja",
   "You are solely responsible for what you connect and for complying with copyright and each site's terms. Harbor bundles and endorses no sites; it only runs the config you supply.":
-    "Du allein bist dafür verantwortlich, was du verbindest, und dafür, das Urheberrecht sowie die Nutzungsbedingungen der jeweiligen Website einzuhalten. Harbor bündelt keine Websites und empfiehlt sie auch nicht, sondern führt nur die von dir bereitgestellte Konfiguration aus.",
+    "Du allein bist dafür verantwortlich, was du verbindest, und dafür, das Urheberrecht sowie die Nutzungsbedingungen der jeweiligen Website einzuhalten. HAVOC CINE bündelt keine Websites und empfiehlt sie auch nicht, sondern führt nur die von dir bereitgestellte Konfiguration aus.",
   "You have reached the latest chapter available.":
     "Du hast das neueste verfügbare Kapitel erreicht.",
   "Your AniList": "Dein AniList",
@@ -329,7 +329,7 @@ const manga: Record<string, string> = {
   "is a regex for the part to change": "ist ein regulärer Ausdruck für den zu ändernden Teil",
   "is each chapter row": "steht für jede Kapitelzeile",
   "is how many items to skip, starting at 0. Harbor auto-detects the site's page size and walks it for you, so you never set a page size. Use this when the URL counts items.":
-    "gibt an, wie viele Elemente übersprungen werden sollen, beginnend bei 0. Harbor erkennt die Seitengröße der Website automatisch und geht die Seiten für dich durch, sodass du nie eine Seitengröße festlegen musst. Verwende dies, wenn die URL Elemente zählt.",
+    "gibt an, wie viele Elemente übersprungen werden sollen, beginnend bei 0. HAVOC CINE erkennt die Seitengröße der Website automatisch und geht die Seiten für dich durch, sodass du nie eine Seitengröße festlegen musst. Verwende dies, wenn die URL Elemente zählt.",
   "is the box around one manga; inside it": "ist der Rahmen um einen Manga; darin",
   "is the manga URL": "ist die Manga-URL",
   "is the search text (searchPath only).": "ist der Suchtext (nur searchPath).",

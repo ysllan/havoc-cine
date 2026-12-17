@@ -1,4 +1,4 @@
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HarborMark, HavocWordmark } from "@/components/icons/harbor-mark";
 import { useT } from "@/lib/i18n";
 
 export function WelcomeStep() {
@@ -6,21 +6,9 @@ export function WelcomeStep() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-4">
-        <div className="flex items-center gap-2 text-ink">
-          <HarborMark className="h-12 w-12 shrink-0" />
-          <span
-            className="font-display text-[44px] font-medium leading-none tracking-tight"
-            style={{ transform: "translateY(2px)" }}
-          >
-            Harb
-            <span
-              className="inline-block"
-              style={{ transform: "rotate(7deg)", transformOrigin: "50% 65%" }}
-            >
-              o
-            </span>
-            r
-          </span>
+        <div className="flex items-center gap-3 text-ink">
+          <HarborMark className="h-11 w-11 shrink-0 drop-shadow-[0_0_16px_rgba(225,29,46,0.3)]" />
+          <HavocWordmark size="lg" />
         </div>
         <p className="text-[15.5px] leading-relaxed text-ink-muted">
           {t(
@@ -41,8 +29,8 @@ export function WelcomeStep() {
 
 function Bullet({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-1.5 rounded-xl border border-edge-soft bg-canvas/60 p-4">
-      <span className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-ink">
+    <div className="flex flex-col gap-1.5 rounded-xl border border-edge-soft bg-surface/85 p-4 transition-colors hover:border-accent/35">
+      <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-accent">
         {title}
       </span>
       <span className="text-[12.5px] leading-snug text-ink-muted">{children}</span>

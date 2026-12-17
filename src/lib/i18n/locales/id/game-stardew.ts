@@ -22,7 +22,7 @@ export default {
   "games.stardew.refresh": "Segarkan mod",
 
   "games.stardew.import": "Impor ZIP mod",
-  "games.stardew.manage": "Dikelola dengan Harbor",
+  "games.stardew.manage": "Dikelola dengan HAVOC CINE",
   "games.stardew.manageNote":
     "Impor mod SMAPI yang sudah diunduh untuk mengelolanya di sini. Impor ZIP versi barunya untuk memperbarui.",
   "games.stardew.previous": "Versi sebelumnya",

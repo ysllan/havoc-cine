@@ -205,7 +205,7 @@ export const DEFAULT: Settings = {
   tvdbSeasonExplorer: true,
   tvdbPin: "",
   harborAvatar: null,
-  harborColor: "#7dd3fc",
+  harborColor: "#e11d2e",
   anilistAutoSync: true,
   malAutoSync: true,
   anilistCountRewatches: true,

@@ -29,9 +29,9 @@ const gameHub: Record<string, string> = {
   "games.hub.how": "Cách chơi ROM hack",
   "games.hub.stepFind": "Mở bản hack để tìm trang dự án và trò chơi gốc cần có.",
   "games.hub.stepPatch":
-    "Chọn ROM gốc và bản vá BPS hoặc IPS. Harbor kiểm tra rồi lưu một bản sao riêng.",
+    "Chọn ROM gốc và bản vá BPS hoặc IPS. HAVOC CINE kiểm tra rồi lưu một bản sao riêng.",
   "games.hub.stepPlay":
-    "Thêm bản sao vào thư viện. Chơi hệ máy được hỗ trợ trong Harbor hoặc dùng trình giả lập đã cấu hình.",
+    "Thêm bản sao vào thư viện. Chơi hệ máy được hỗ trợ trong HAVOC CINE hoặc dùng trình giả lập đã cấu hình.",
   "games.hub.byOriginal": "Hack theo trò chơi gốc",
   "games.hub.allHacks": "Duyệt mọi bản hack",
   "games.hub.baseUnlisted": "Chưa có thông tin trò chơi gốc",

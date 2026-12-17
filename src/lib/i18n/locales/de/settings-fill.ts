@@ -15,7 +15,7 @@ const settingsFill: Record<string, string> = {
   "Search the Wyzie community subtitle index. Requires an API key.":
     "Durchsuche den Community-Untertitelindex von Wyzie. Erfordert einen API-Schlüssel.",
   "A good correction only has to be found once. Harbor can share verified fixes so the next person with the same file and subtitle gets an instant result. Records are keyed by salted fingerprints, never your files or anything personal.":
-    "Eine gute Korrektur muss nur einmal gefunden werden. Harbor kann verifizierte Korrekturen teilen, damit die nächste Person mit derselben Datei und demselben Untertitel sofort ein Ergebnis erhält. Einträge werden über gesalzene Fingerabdrücke zugeordnet, niemals über deine Dateien oder persönliche Daten.",
+    "Eine gute Korrektur muss nur einmal gefunden werden. HAVOC CINE kann verifizierte Korrekturen teilen, damit die nächste Person mit derselben Datei und demselben Untertitel sofort ein Ergebnis erhält. Einträge werden über gesalzene Fingerabdrücke zugeordnet, niemals über deine Dateien oder persönliche Daten.",
   "A large multi-language subtitle database. Off until you add your free SUBDL API key.":
     "Eine große mehrsprachige Untertiteldatenbank. Deaktiviert, bis du deinen kostenlosen SUBDL-API-Schlüssel hinzufügst.",
   "A richer glass treatment. May look better while using more graphics resources.":
@@ -48,7 +48,7 @@ const settingsFill: Record<string, string> = {
     "X-Ray wie bei Amazon: Öffne während der Wiedergabe die Besetzung und klicke eine Person an, um ihre Biografie und alle ihre Mitwirkungen zu sehen. Als Nächstes folgt ein Gesichtsabgleich auf dem Gerät, der zeigt, wer gerade zu sehen ist. Standardmäßig deaktiviert.",
   "Ambient screensaver": "Atmosphärischer Bildschirmschoner",
   "An award pack is a single JSON file plus the images it points to. Host both anywhere public (your own server, a GitHub repo, etc.) and share the JSON URL. Harbor only stores the URLs you install, never the images.":
-    "Ein Auszeichnungspaket besteht aus einer einzelnen JSON-Datei und den Bildern, auf die sie verweist. Stelle beides an einem beliebigen öffentlich zugänglichen Ort bereit (auf deinem eigenen Server, in einem GitHub-Repository usw.) und teile die JSON-URL. Harbor speichert nur die von dir installierten URLs, niemals die Bilder.",
+    "Ein Auszeichnungspaket besteht aus einer einzelnen JSON-Datei und den Bildern, auf die sie verweist. Stelle beides an einem beliebigen öffentlich zugänglichen Ort bereit (auf deinem eigenen Server, in einem GitHub-Repository usw.) und teile die JSON-URL. HAVOC CINE speichert nur die von dir installierten URLs, niemals die Bilder.",
   "Any Stremio subtitle addons you have installed are searched here too.":
     "Hier werden auch alle installierten Stremio-Untertitel-Add-ons durchsucht.",
   "Any model id from console.groq.com/docs/models works here.":
@@ -81,7 +81,7 @@ const settingsFill: Record<string, string> = {
   "Choose how Watch Together and the minimize, maximize, and close buttons look. Liquid glass replaces the clean transparent controls.":
     "Wähle das Aussehen von „Gemeinsam ansehen“ sowie der Schaltflächen zum Minimieren, Maximieren und Schließen. Liquid Glass ersetzt die schlichten transparenten Steuerelemente.",
   "Choose where you can grab Harbor to drag it around your screen.":
-    "Wähle aus, wo du Harbor greifen kannst, um es auf deinem Bildschirm zu verschieben.",
+    "Wähle aus, wo du HAVOC CINE greifen kannst, um es auf deinem Bildschirm zu verschieben.",
   Classic: "Klassisch",
   "Clean transparent": "Klar und transparent",
   "Clear caches": "Caches leeren",
@@ -107,7 +107,7 @@ const settingsFill: Record<string, string> = {
     "Verteidigt Privatsphäre, freie Meinungsäußerung und das offene Internet, vor Gericht und im Code.",
   "Display the local time when the current video is expected to end.":
     "Die Ortszeit anzeigen, zu der das aktuelle Video voraussichtlich endet.",
-  "Donating to Harbor": "An Harbor spenden",
+  "Donating to Harbor": "An HAVOC CINE spenden",
   "Download the desktop app to use shaders.":
     "Lade die Desktop-App herunter, um Shader zu verwenden.",
   "Downloaded from community": "Aus der Community heruntergeladen",
@@ -128,13 +128,13 @@ const settingsFill: Record<string, string> = {
   "Enable X-Ray": "X-Ray aktivieren",
   "Enhanced liquid glass": "Verbessertes Liquid Glass",
   "Everything Harbor saves lives on this computer. If space runs low, clear a cache below; Harbor rebuilds them as you browse.":
-    "Alles, was Harbor speichert, bleibt auf diesem Computer. Wenn der Speicherplatz knapp wird, leere unten einen Cache. Harbor baut ihn beim Stöbern wieder auf.",
+    "Alles, was HAVOC CINE speichert, bleibt auf diesem Computer. Wenn der Speicherplatz knapp wird, leere unten einen Cache. HAVOC CINE baut ihn beim Stöbern wieder auf.",
   "Expand poster cards during keyboard or remote navigation across poster rows, using preloaded wide artwork.":
     "Posterkarten bei der Navigation mit Tastatur oder Fernbedienung durch Posterzeilen vergrößern, wobei vorgeladene Bilder im Querformat verwendet werden.",
   "Expanding Cards": "Sich vergrößernde Karten",
   "Featured source": "Quelle für Highlights",
   Filled: "Gefüllt",
-  "Finish setting up Harbor": "Einrichtung von Harbor abschließen",
+  "Finish setting up Harbor": "Einrichtung von HAVOC CINE abschließen",
   "Flip the switch above and the phone remote and manga reader remote addresses appear here.":
     "Aktiviere den Schalter oben. Dann erscheinen hier die Adressen für die Smartphone-Fernbedienung und die Manga-Reader-Fernbedienung.",
   "Focused Card": "Fokussierte Karte",
@@ -143,7 +143,7 @@ const settingsFill: Record<string, string> = {
   "For donating to a charity.": "Für eine Spende an eine Wohltätigkeitsorganisation.",
   "For giving more than $100 to charity.": "Für Spenden von mehr als $100 an wohltätige Zwecke.",
   "For the hardest files and the Try again button, Harbor transcribes a little speech on your device and lines the subtitle up to the actual words. Needs a build with the asr-whisper feature and downloads a small model the first time you use it.":
-    "Für besonders schwierige Dateien und die Schaltfläche „Erneut versuchen“ transkribiert Harbor auf deinem Gerät einen kurzen Sprachausschnitt und richtet den Untertitel an den tatsächlich gesprochenen Wörtern aus. Erfordert einen Build mit der Funktion asr-whisper und lädt bei der ersten Verwendung ein kleines Modell herunter.",
+    "Für besonders schwierige Dateien und die Schaltfläche „Erneut versuchen“ transkribiert HAVOC CINE auf deinem Gerät einen kurzen Sprachausschnitt und richtet den Untertitel an den tatsächlich gesprochenen Wörtern aus. Erfordert einen Build mit der Funktion asr-whisper und lädt bei der ersten Verwendung ein kleines Modell herunter.",
   "Frost the top bar on scroll": "Obere Leiste beim Scrollen mit Milchglaseffekt versehen",
   "Fullscreen clock": "Uhr im Vollbildmodus",
   "Funds research into less toxic, more targeted treatments for childhood cancer.":
@@ -164,34 +164,34 @@ const settingsFill: Record<string, string> = {
   "Glass tint": "Tönung des Glaseffekts",
   "Groq runs open-source models on its LPU hardware with a generous free tier; every model listed below runs on the free tier.":
     "Groq führt Open-Source-Modelle auf seiner LPU-Hardware aus und bietet ein großzügiges kostenloses Kontingent. Jedes unten aufgeführte Modell ist darin enthalten.",
-  Harbor: "Harbor",
+  Harbor: "HAVOC CINE",
   "Harbor loads it automatically when a track in that language exists. You can also set or clear the second track for one video from the subtitle menu in the player.":
-    "Harbor lädt automatisch eine Untertitelspur in dieser Sprache, sofern eine vorhanden ist. Du kannst die zweite Untertitelspur für ein einzelnes Video auch über das Untertitelmenü im Player festlegen oder entfernen.",
+    "HAVOC CINE lädt automatisch eine Untertitelspur in dieser Sprache, sofern eine vorhanden ist. Du kannst die zweite Untertitelspur für ein einzelnes Video auch über das Untertitelmenü im Player festlegen oder entfernen.",
   "Harbor needs a TMDB key for artwork, rows and collections. It is free.":
-    "Harbor benötigt einen TMDB-Schlüssel für Bilder, Reihen und Sammlungen. Er ist kostenlos.",
+    "HAVOC CINE benötigt einen TMDB-Schlüssel für Bilder, Reihen und Sammlungen. Er ist kostenlos.",
   "Harbor normally starts its P2P engine at launch so the first P2P stream connects faster. That keeps a DHT node running and talking to the network even when you are not watching anything. Turn this on if you are on a metered or limited connection: the engine then starts the first time you actually play a P2P stream. Takes effect next launch.":
-    "Harbor startet seine P2P-Engine normalerweise beim Programmstart, damit der erste P2P-Stream schneller eine Verbindung herstellt. Dadurch bleibt ein DHT-Knoten aktiv und kommuniziert mit dem Netzwerk, auch wenn du gerade nichts ansiehst. Aktiviere dies bei einer volumenbasierten oder eingeschränkten Verbindung: Die Engine startet dann erst, wenn du tatsächlich zum ersten Mal einen P2P-Stream abspielst. Wird beim nächsten Programmstart wirksam.",
-  "Harbor on other devices": "Harbor auf anderen Geräten",
+    "HAVOC CINE startet seine P2P-Engine normalerweise beim Programmstart, damit der erste P2P-Stream schneller eine Verbindung herstellt. Dadurch bleibt ein DHT-Knoten aktiv und kommuniziert mit dem Netzwerk, auch wenn du gerade nichts ansiehst. Aktiviere dies bei einer volumenbasierten oder eingeschränkten Verbindung: Die Engine startet dann erst, wenn du tatsächlich zum ersten Mal einen P2P-Stream abspielst. Wird beim nächsten Programmstart wirksam.",
+  "Harbor on other devices": "HAVOC CINE auf anderen Geräten",
   "Harbor plays IPTV from your own provider. Add a playlist and the guide fills in.":
-    "Harbor spielt IPTV von deinem eigenen Anbieter ab. Füge eine Wiedergabeliste hinzu, dann füllt sich der Programmführer.",
+    "HAVOC CINE spielt IPTV von deinem eigenen Anbieter ab. Füge eine Wiedergabeliste hinzu, dann füllt sich der Programmführer.",
   "Harbor ranking puts the best-scoring sources first. Addon order keeps each addon's results in the order it returned them, like the Stremio and Vidi apps. Stream priority below decides which addon leads, in both modes.":
     "Bei der Harbor-Rangfolge stehen die am besten bewerteten Quellen zuerst. Die Add-on-Reihenfolge belässt die Ergebnisse jedes Add-ons in der zurückgegebenen Reihenfolge, wie bei den Apps Stremio und Vidi. Die Stream-Priorität unten bestimmt in beiden Modi, welches Add-on zuerst kommt.",
   "Harbor searches every source you enable at the same time, then merges and de-duplicates the results into one clean list. Turn a source off to stop pulling from it.":
-    "Harbor durchsucht alle aktivierten Quellen gleichzeitig und führt die Ergebnisse dann zu einer übersichtlichen Liste ohne Duplikate zusammen. Deaktiviere eine Quelle, um keine Ergebnisse mehr daraus abzurufen.",
+    "HAVOC CINE durchsucht alle aktivierten Quellen gleichzeitig und führt die Ergebnisse dann zu einer übersichtlichen Liste ohne Duplikate zusammen. Deaktiviere eine Quelle, um keine Ergebnisse mehr daraus abzurufen.",
   "Harbor ships a neutral trophy for every award. Install an icon pack or upload your own image per award to make them yours. Packs are hosted by whoever makes them, so the artwork is theirs, not bundled with Harbor.":
-    "Harbor enthält für jede Auszeichnung eine neutrale Trophäe. Installiere ein Symbolpaket oder lade für jede Auszeichnung ein eigenes Bild hoch, um sie individuell zu gestalten. Pakete werden von ihren Erstellern bereitgestellt. Die Grafiken gehören also ihnen und sind nicht in Harbor enthalten.",
+    "HAVOC CINE enthält für jede Auszeichnung eine neutrale Trophäe. Installiere ein Symbolpaket oder lade für jede Auszeichnung ein eigenes Bild hoch, um sie individuell zu gestalten. Pakete werden von ihren Erstellern bereitgestellt. Die Grafiken gehören also ihnen und sind nicht in HAVOC CINE enthalten.",
   "Harbor speaks Stremio's addon protocol, and the whole ecosystem of addons grows out of their work. Stremio is funded by its community, and supporters who chip in get early access to experimental features. If you have it to spare, send some their way too.":
-    "Harbor unterstützt das Add-on-Protokoll von Stremio, und das gesamte Add-on-Ökosystem ist aus dessen Arbeit entstanden. Stremio wird von seiner Community finanziert, und Unterstützer, die sich beteiligen, erhalten frühzeitig Zugriff auf experimentelle Funktionen. Wenn du etwas übrig hast, unterstütze auch Stremio.",
+    "HAVOC CINE unterstützt das Add-on-Protokoll von Stremio, und das gesamte Add-on-Ökosystem ist aus dessen Arbeit entstanden. Stremio wird von seiner Community finanziert, und Unterstützer, die sich beteiligen, erhalten frühzeitig Zugriff auf experimentelle Funktionen. Wenn du etwas übrig hast, unterstütze auch Stremio.",
   "Harbor times out-of-sync subtitles to the audio for you, on any external subtitle. It works on the mpv player and leaves embedded tracks alone, since those are already in sync.":
-    "Harbor synchronisiert bei allen externen Untertiteln automatisch das Timing mit dem Ton. Dies funktioniert im mpv-Player und lässt eingebettete Spuren unverändert, da diese bereits synchron sind.",
+    "HAVOC CINE synchronisiert bei allen externen Untertiteln automatisch das Timing mit dem Ton. Dies funktioniert im mpv-Player und lässt eingebettete Spuren unverändert, da diese bereits synchron sind.",
   "Harbor would not be possible without Stremio. It is the foundation everything here is built on.":
-    "Harbor wäre ohne Stremio nicht möglich. Es ist die Grundlage, auf der alles hier aufbaut.",
+    "HAVOC CINE wäre ohne Stremio nicht möglich. Es ist die Grundlage, auf der alles hier aufbaut.",
   "Harbor's backend runs on ElfHosted. They run our servers at no cost to the community.":
-    "Das Backend von Harbor läuft auf ElfHosted. Dort werden unsere Server für die Community kostenlos betrieben.",
+    "Das Backend von HAVOC CINE läuft auf ElfHosted. Dort werden unsere Server für die Community kostenlos betrieben.",
   "Harbor's backend runs on ElfHosted. They took it on without being asked, and Harbor has never charged for anything.":
-    "Das Backend von Harbor läuft auf ElfHosted. Sie haben es unaufgefordert übernommen, und Harbor hat noch nie Geld für irgendetwas verlangt.",
+    "Das Backend von HAVOC CINE läuft auf ElfHosted. Sie haben es unaufgefordert übernommen, und HAVOC CINE hat noch nie Geld für irgendetwas verlangt.",
   "Harbor's built-in OpenSubtitles search, on by default. If you install an OpenSubtitles addon, this steps aside automatically so your results are never duplicated.":
-    "Die integrierte OpenSubtitles-Suche von Harbor ist standardmäßig aktiviert. Wenn du ein OpenSubtitles-Add-on installierst, wird sie automatisch deaktiviert, damit Ergebnisse nie doppelt erscheinen.",
+    "Die integrierte OpenSubtitles-Suche von HAVOC CINE ist standardmäßig aktiviert. Wenn du ein OpenSubtitles-Add-on installierst, wird sie automatisch deaktiviert, damit Ergebnisse nie doppelt erscheinen.",
   "Hide and skip episodes": "Episoden ausblenden und überspringen",
   "Hide this": "Das ausblenden",
   "High-contrast panel for busy scenes.": "Kontrastreiches Bedienfeld für unruhige Szenen.",
@@ -207,7 +207,7 @@ const settingsFill: Record<string, string> = {
   "If a stream hasn't started playing in time (a dead source or an addon that's down), automatically try the next available stream. Off by default.":
     "Wenn ein Stream nicht rechtzeitig startet, etwa wegen einer nicht erreichbaren Quelle oder eines ausgefallenen Add-ons, wird automatisch der nächste verfügbare Stream ausprobiert. Standardmäßig deaktiviert.",
   "If you want to put money somewhere and you use Harbor, an ElfHosted subscription is the most useful place for it. You get a managed instance, and the servers Harbor depends on stay paid for.":
-    "Wenn du Harbor nutzt und Geld für etwas ausgeben möchtest, ist ein ElfHosted-Abonnement dafür am sinnvollsten. Du erhältst eine verwaltete Instanz und hilfst dabei, die von Harbor benötigten Server weiter zu finanzieren.",
+    "Wenn du HAVOC CINE nutzt und Geld für etwas ausgeben möchtest, ist ein ElfHosted-Abonnement dafür am sinnvollsten. Du erhältst eine verwaltete Instanz und hilfst dabei, die von HAVOC CINE benötigten Server weiter zu finanzieren.",
   "If you were going to send something, send it to ElfHosted above so the servers stay paid for, or to one of the charities below. Both do more good with it.":
     "Wenn du etwas spenden möchtest, spende es oben an ElfHosted, damit die Server weiter finanziert werden, oder an eine der unten aufgeführten Wohltätigkeitsorganisationen. Beide können damit mehr Gutes bewirken.",
   "If you were going to send something, send it to ElfHosted or Stremio above, or to one of the charities below. They all do more good with it.":
@@ -227,7 +227,7 @@ const settingsFill: Record<string, string> = {
   "Keeping Harbor's backend online costs real money, and ElfHosted covers it so the community does not have to. Becoming a subscriber is the best way to keep that going, and it is not a donation. You get proper infrastructure for your own setup, and Harbor stays funded at the same time.":
     "Der Betrieb des Harbor-Backends kostet Geld, und ElfHosted übernimmt diese Kosten, damit die Community es nicht tun muss. Ein Abonnement ist die beste Möglichkeit, dies dauerhaft zu unterstützen, und es handelt sich nicht um eine Spende. Du erhältst eine professionelle Infrastruktur für deine eigene Einrichtung und sicherst gleichzeitig die Finanzierung von Harbor.",
   "Keeps the web's memory alive. Harbor would be poorer without it.":
-    "Hält das Gedächtnis des Internets lebendig. Harbor wäre ohne es ärmer.",
+    "Hält das Gedächtnis des Internets lebendig. HAVOC CINE wäre ohne es ärmer.",
   "Keeps watching through playback and gently re-nudges the timing if the subtitle slips out of sync partway through.":
     "Bleibt während der Wiedergabe aktiv und passt die Synchronisierung behutsam erneut an, falls die Untertitel zwischendurch asynchron werden.",
   "Leave blank to use Harbor's own community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.":
@@ -238,10 +238,10 @@ const settingsFill: Record<string, string> = {
   "Live TV caches": "Live-TV-Caches",
   "Live TV playlists": "Live-TV-Wiedergabelisten",
   "Live face scanning loads on-device AI models and can significantly increase RAM, CPU, and GPU usage while playback is active. Turn it off if Harbor slows down or your device gets hot.":
-    "Die Live-Gesichtserfassung lädt KI-Modelle auf dem Gerät und kann die RAM-, CPU- und GPU-Auslastung während der Wiedergabe deutlich erhöhen. Schalte sie aus, wenn Harbor langsamer wird oder dein Gerät heiß wird.",
+    "Die Live-Gesichtserfassung lädt KI-Modelle auf dem Gerät und kann die RAM-, CPU- und GPU-Auslastung während der Wiedergabe deutlich erhöhen. Schalte sie aus, wenn HAVOC CINE langsamer wird oder dein Gerät heiß wird.",
   "Look any of them up on Charity Navigator": "Schlage sie auf Charity Navigator nach",
   "Looking for Harbor in your browser, the phone remote, or the manga reader remote? They moved to the Remotes page.":
-    "Suchst du Harbor im Browser, die Smartphone-Fernbedienung oder die Fernbedienung für den Manga-Reader? Du findest sie jetzt auf der Seite Fernbedienungen.",
+    "Suchst du HAVOC CINE im Browser, die Smartphone-Fernbedienung oder die Fernbedienung für den Manga-Reader? Du findest sie jetzt auf der Seite Fernbedienungen.",
   "Manage subtitle addons in Streaming sources":
     "Untertitel-Add-ons unter Streaming-Quellen verwalten",
   "Managed Plex, Emby, or Jellyfin, running in minutes with no hardware and no Docker.":
@@ -255,20 +255,20 @@ const settingsFill: Record<string, string> = {
     "Du zahlst monatlich, kannst jederzeit kündigen und alles eine Woche lang für 1 $ ausprobieren.",
   "More picture shaders": "Weitere Bild-Shader",
   "Move Harbor by dragging any empty space on a page, not just the top bar. Leave this off to keep clicks inside pages from nudging the window.":
-    "Verschiebe Harbor, indem du an einer beliebigen leeren Stelle auf einer Seite ziehst, nicht nur an der oberen Leiste. Lass dies deaktiviert, damit Klicks innerhalb von Seiten das Fenster nicht versehentlich verschieben.",
+    "Verschiebe HAVOC CINE, indem du an einer beliebigen leeren Stelle auf einer Seite ziehst, nicht nur an der oberen Leiste. Lass dies deaktiviert, damit Klicks innerhalb von Seiten das Fenster nicht versehentlich verschieben.",
   "Moved {name} to position {n} of {total}": "{name} an Position {n} von {total} verschoben",
   "Moving the window": "Fenster verschieben",
   'Name each image file after its award ID and put them in a .zip, then use "Import a .zip pack" above. No JSON, no hosting needed. Harbor matches each file to its award, stores it locally, resizes it, and skips anything it doesn\'t recognize.':
-    "Benenne jede Bilddatei nach ihrer Auszeichnungs-ID und lege sie in eine .zip-Datei. Verwende dann oben „Ein .zip-Paket importieren“. Kein JSON und kein Hosting erforderlich. Harbor ordnet jede Datei ihrer Auszeichnung zu, speichert und skaliert sie lokal und überspringt alles, was nicht erkannt wird.",
+    "Benenne jede Bilddatei nach ihrer Auszeichnungs-ID und lege sie in eine .zip-Datei. Verwende dann oben „Ein .zip-Paket importieren“. Kein JSON und kein Hosting erforderlich. HAVOC CINE ordnet jede Datei ihrer Auszeichnung zu, speichert und skaliert sie lokal und überspringt alles, was nicht erkannt wird.",
   "Native-style hybrid bar": "Hybridleiste im nativen Stil",
   "Neural upscalers, sharpeners, and HDR tone-mapping ported for mpv. Each is hosted by its author, not bundled with Harbor. Download the ones you want; Harbor chains them in the right order and applies them in the player.":
-    "Für mpv portierte neuronale Hochskalierer, Schärfefilter und HDR-Tonwertzuordnungen. Sie werden jeweils von ihren Autoren bereitgestellt und sind nicht in Harbor enthalten. Lade die gewünschten herunter. Harbor verkettet sie in der richtigen Reihenfolge und wendet sie im Player an.",
+    "Für mpv portierte neuronale Hochskalierer, Schärfefilter und HDR-Tonwertzuordnungen. Sie werden jeweils von ihren Autoren bereitgestellt und sind nicht in HAVOC CINE enthalten. Lade die gewünschten herunter. HAVOC CINE verkettet sie in der richtigen Reihenfolge und wendet sie im Player an.",
   "Never contact the community server in either direction. Nothing is looked up and nothing is contributed from this device.":
     "Niemals eine Verbindung zum Community-Server herstellen, weder zum Abrufen noch zum Senden von Daten. Auf diesem Gerät werden weder Daten abgerufen noch bereitgestellt.",
   "No Docker, no server, nothing to configure.":
     "Kein Docker, kein Server, nichts zu konfigurieren.",
   "No affiliation, no referral links, and Harbor gets nothing from these. They are just places where money goes further than it does here.":
-    "Keine Partnerschaften, keine Empfehlungslinks, und Harbor erhält hiervon nichts. Das sind einfach Organisationen, bei denen Spenden mehr bewirken als hier.",
+    "Keine Partnerschaften, keine Empfehlungslinks, und HAVOC CINE erhält hiervon nichts. Das sind einfach Organisationen, bei denen Spenden mehr bewirken als hier.",
   "No cast photos are available for this title.":
     "Für diesen Titel sind keine Fotos der Besetzung verfügbar.",
   "None installed yet. Add Stremio subtitle addons under Streaming sources.":
@@ -320,7 +320,7 @@ const settingsFill: Record<string, string> = {
   "Remembered source lists per title. Clears stale results after changing addons or debrid.":
     "Gespeicherte Quellenlisten pro Titel. Entfernt veraltete Ergebnisse nach Änderungen an Add-ons oder Debrid.",
   "Remotes are served by the desktop app. Open these settings on your computer's Harbor to get the links.":
-    "Fernbedienungen werden von der Desktop-App bereitgestellt. Öffne diese Einstellungen in Harbor auf deinem Computer, um die Links abzurufen.",
+    "Fernbedienungen werden von der Desktop-App bereitgestellt. Öffne diese Einstellungen in HAVOC CINE auf deinem Computer, um die Links abzurufen.",
   "Remove from list": "Aus der Liste entfernen",
   "Remove pack": "Paket entfernen",
   "Replace the saved key": "Gespeicherten Schlüssel ersetzen",
@@ -332,7 +332,7 @@ const settingsFill: Record<string, string> = {
     "Holt Empfehlungen in die Startseitenleiste zurück. Wird über Nacht neu erstellt.",
   SUBDL: "SUBDL",
   "SVP's files are here but its VapourSynth engine won't load ({err}). This usually means a stale VapourSynth entry or a missing Microsoft VC++ runtime. Reinstall SVP, or install the latest \"Visual C++ Redistributable (x64)\" from Microsoft, then reopen Harbor.":
-    "Die Dateien von SVP sind vorhanden, aber die VapourSynth-Engine kann nicht geladen werden ({err}). Ursache ist meist ein veralteter VapourSynth-Eintrag oder eine fehlende Microsoft VC++-Laufzeit. Installiere SVP erneut oder installiere die neueste Version von „Visual C++ Redistributable (x64)“ von Microsoft und öffne Harbor anschließend erneut.",
+    "Die Dateien von SVP sind vorhanden, aber die VapourSynth-Engine kann nicht geladen werden ({err}). Ursache ist meist ein veralteter VapourSynth-Eintrag oder eine fehlende Microsoft VC++-Laufzeit. Installiere SVP erneut oder installiere die neueste Version von „Visual C++ Redistributable (x64)“ von Microsoft und öffne HAVOC CINE anschließend erneut.",
   "Safe to clear anytime. Nothing here touches your watch history, library, themes, or sign-ins.":
     "Kann jederzeit gefahrlos geleert werden. Dies wirkt sich weder auf deinen Wiedergabeverlauf noch auf deine Mediathek, Designs oder Anmeldungen aus.",
   "Save key": "Schlüssel speichern",
@@ -345,16 +345,16 @@ const settingsFill: Record<string, string> = {
   "Second line size": "Größe der zweiten Zeile",
   "Second subtitle language": "Zweite Untertitelsprache",
   "See what you get": "Sieh, was du bekommst",
-  "Serve Harbor on your network": "Harbor in deinem Netzwerk bereitstellen",
+  "Serve Harbor on your network": "HAVOC CINE in deinem Netzwerk bereitstellen",
   "Set up Live TV": "Live-TV einrichten",
   "Settings storage": "Speicher für Einstellungen",
   Setup: "Einrichtung",
   "Setup QR code": "Einrichtungs-QR-Code",
   "Short seek (Shift + arrows)": "Kurzer Zeitsprung (Shift + Pfeiltasten)",
   "Short version: don't. Harbor takes no donations and no cut of anything on this page.":
-    "Kurz gesagt: Tu es nicht. Harbor nimmt weder Spenden an noch erhält es einen Anteil an irgendetwas auf dieser Seite.",
+    "Kurz gesagt: Tu es nicht. HAVOC CINE nimmt weder Spenden an noch erhält es einen Anteil an irgendetwas auf dieser Seite.",
   "Short version: don't. Harbor takes no donations.":
-    "Kurz gesagt: Tu es nicht. Harbor nimmt keine Spenden an.",
+    "Kurz gesagt: Tu es nicht. HAVOC CINE nimmt keine Spenden an.",
   "Show a second subtitle in another language at the same time. Handy when you are learning a language: keep the one you are learning as your main subtitle, and put your own language here.":
     "Zeige gleichzeitig einen zweiten Untertitel in einer anderen Sprache an. Praktisch beim Sprachenlernen: Verwende die Lernsprache als Hauptuntertitel und wähle hier deine eigene Sprache aus.",
   "Show estimated finish time": "Geschätzte Endzeit anzeigen",
@@ -370,7 +370,7 @@ const settingsFill: Record<string, string> = {
   "Soft blur with a floating pill.": "Weiche Unschärfe mit einer schwebenden Pillenform.",
   Solid: "Einfarbig",
   "Sources Harbor flagged as broken. Clear to give them another chance.":
-    "Von Harbor als defekt markierte Quellen. Setze die Markierungen zurück, um ihnen eine weitere Chance zu geben.",
+    "Von HAVOC CINE als defekt markierte Quellen. Setze die Markierungen zurück, um ihnen eine weitere Chance zu geben.",
   "Start after": "Starten nach",
   "Storage overview": "Speicherübersicht",
   "Stream picker cache": "Cache der Stream-Auswahl",
@@ -383,7 +383,7 @@ const settingsFill: Record<string, string> = {
   "Subtitle sources": "Untertitelquellen",
   "Support ElfHosted or Stremio, or give to any charity below, and the badge lands on your profile.":
     "Unterstütze ElfHosted oder Stremio oder spende an eine der unten aufgeführten Wohltätigkeitsorganisationen, und das Abzeichen erscheint auf deinem Profil.",
-  "Support Harbor": "Harbor unterstützen",
+  "Support Harbor": "HAVOC CINE unterstützen",
   "Support Stremio": "Stremio unterstützen",
   "Sure?": "Sicher?",
   "Sync, themes and friends": "Synchronisierung, Designs und Freunde",
@@ -394,7 +394,7 @@ const settingsFill: Record<string, string> = {
   "The languages above all obey your preferred subtitle language order, which lives in the Languages page.":
     "Für alle oben aufgeführten Sprachen gilt deine bevorzugte Reihenfolge der Untertitelsprachen, die auf der Seite „Sprachen“ festgelegt ist.",
   "The operating system draws native window controls, so Harbor cannot change their appearance.":
-    "Das Betriebssystem zeichnet die nativen Fenstersteuerelemente, daher kann Harbor ihr Aussehen nicht ändern.",
+    "Das Betriebssystem zeichnet die nativen Fenstersteuerelemente, daher kann HAVOC CINE ihr Aussehen nicht ändern.",
   "Time only, with a subtle shadow.": "Nur Uhrzeit, mit dezentem Schatten.",
   "To get a Charity badge, forward your donation receipt or invoice to":
     "Um ein Charity-Abzeichen zu erhalten, sende deinen Spendenbeleg oder deine Rechnung an",
@@ -409,12 +409,12 @@ const settingsFill: Record<string, string> = {
     "Der echte Vollbildmodus nimmt den gesamten Bildschirm ein und blendet die Taskleiste aus. Ein maximiertes Fenster füllt den Bildschirm, lässt aber Taskleiste und Titelleiste sichtbar, damit du weiterhin zwischen Apps wechseln kannst.",
   "Try it for ${n}": "Für ${n} testen",
   "Tuck clean, native-looking window buttons into the top corner, with hover labels. On macOS they become traffic-light dots. Blends into Harbor while feeling like your system's own title bar.":
-    "Integriere schlichte Fensterschaltflächen im nativen Look mit Beschriftungen beim Darüberfahren in die obere Ecke. Unter macOS werden daraus die typischen Ampelpunkte. Sie fügen sich in Harbor ein und wirken zugleich wie die Titelleiste deines Systems.",
+    "Integriere schlichte Fensterschaltflächen im nativen Look mit Beschriftungen beim Darüberfahren in die obere Ecke. Unter macOS werden daraus die typischen Ampelpunkte. Sie fügen sich in HAVOC CINE ein und wirken zugleich wie die Titelleiste deines Systems.",
   "Turn off the native window title bar above to use Harbor's hybrid bar instead.":
-    "Deaktiviere oben die native Fenstertitelleiste, um stattdessen die Hybridleiste von Harbor zu verwenden.",
+    "Deaktiviere oben die native Fenstertitelleiste, um stattdessen die Hybridleiste von HAVOC CINE zu verwenden.",
   "Turn on phone setup": "Smartphone-Einrichtung aktivieren",
   "Turns the season button into a full panel: order tabs (Aired, DVD, Absolute, and any the show has) plus a season table with air-date ranges and episode counts. On by default for anime through Harbor's TVDB service, no key needed. Add your own TVDB key to use it for regular shows too.":
-    "Verwandelt die Staffel-Schaltfläche in einen vollständigen Bereich: Registerkarten für die Reihenfolge (Ausstrahlung, DVD, Absolut und alle weiteren für die Serie verfügbaren Reihenfolgen) sowie eine Staffeltabelle mit Ausstrahlungszeiträumen und Folgenanzahl. Für Anime über den TVDB-Dienst von Harbor standardmäßig aktiviert, kein Schlüssel erforderlich. Füge deinen eigenen TVDB-Schlüssel hinzu, um dies auch für reguläre Serien zu verwenden.",
+    "Verwandelt die Staffel-Schaltfläche in einen vollständigen Bereich: Registerkarten für die Reihenfolge (Ausstrahlung, DVD, Absolut und alle weiteren für die Serie verfügbaren Reihenfolgen) sowie eine Staffeltabelle mit Ausstrahlungszeiträumen und Folgenanzahl. Für Anime über den TVDB-Dienst von HAVOC CINE standardmäßig aktiviert, kein Schlüssel erforderlich. Füge deinen eigenen TVDB-Schlüssel hinzu, um dies auch für reguläre Serien zu verwenden.",
   "Turns your phone into a remote for this computer: play, pause, seek, volume, and casting, all from the couch. Open the Wi-Fi address on your phone's browser.":
     "Macht dein Smartphone zur Fernbedienung für diesen Computer: Wiedergabe, Pause, Springen, Lautstärke und Casting, alles bequem vom Sofa aus. Öffne die WLAN-Adresse im Browser deines Smartphones.",
   "Type a key on this TV": "Auf diesem Fernseher einen Schlüssel eingeben",
@@ -432,19 +432,19 @@ const settingsFill: Record<string, string> = {
   "View community badge packs": "Community-Abzeichenpakete ansehen",
   "Watched badge": "Abzeichen „Angesehen“",
   "What fills the hero. Trending is a fresh top list from Harbor, refreshed through the day. Classic uses your own Home rows.":
-    "Legt fest, was den Aufmacher füllt. „Im Trend“ ist eine aktuelle Topliste von Harbor, die mehrmals täglich aktualisiert wird. „Klassisch“ verwendet deine eigenen Reihen auf der Startseite.",
+    "Legt fest, was den Aufmacher füllt. „Im Trend“ ist eine aktuelle Topliste von HAVOC CINE, die mehrmals täglich aktualisiert wird. „Klassisch“ verwendet deine eigenen Reihen auf der Startseite.",
   "What fullscreen does": "Was der Vollbildmodus bewirkt",
   'When Esc would close the player, show a quick confirm first. You can tick "Don\'t ask me again" in that prompt to always leave on Esc.':
     "Wenn Esc den Player schließen würde, zuerst eine kurze Bestätigung anzeigen. Dort kannst du „Nicht erneut fragen“ aktivieren, um den Player mit Esc künftig immer zu verlassen.",
   "When Harbor sits idle in the foreground, it drifts through cinematic backdrops with a clock and what's trending. Any movement or key brings you back. Off by default.":
-    "Wenn Harbor im Vordergrund inaktiv ist, wechselt es zwischen filmischen Hintergrundbildern mit einer Uhr und aktuellen Trends. Jede Bewegung oder Taste bringt dich zurück. Standardmäßig deaktiviert.",
+    "Wenn HAVOC CINE im Vordergrund inaktiv ist, wechselt es zwischen filmischen Hintergrundbildern mit einer Uhr und aktuellen Trends. Jede Bewegung oder Taste bringt dich zurück. Standardmäßig deaktiviert.",
   "When a subtitle runs early or late, Harbor measures the speech and corrects the timing on its own. Off by default.":
-    "Wenn Untertitel zu früh oder zu spät erscheinen, analysiert Harbor die Sprache und korrigiert das Timing automatisch. Standardmäßig aus.",
+    "Wenn Untertitel zu früh oder zu spät erscheinen, analysiert HAVOC CINE die Sprache und korrigiert das Timing automatisch. Standardmäßig aus.",
   "When you reopen a show you were already browsing, jump straight back to your spot (usually the episode list) instead of starting at the top. The jump happens before the page shows, so there is no flash.":
     "Wenn du eine Serie erneut öffnest, in der du bereits gestöbert hast, kehrst du direkt zu deiner letzten Position zurück (normalerweise zur Episodenliste), statt wieder ganz oben zu beginnen. Der Sprung erfolgt, bevor die Seite angezeigt wird, sodass nichts kurz aufblitzt.",
   "Where it shows": "Wo es angezeigt wird",
   "Who keeps the lights on, what Harbor is built on, and where to put money if you want to.":
-    "Wer den Betrieb finanziert, worauf Harbor aufbaut und wohin dein Geld gehen kann, wenn du etwas geben möchtest.",
+    "Wer den Betrieb finanziert, worauf HAVOC CINE aufbaut und wohin dein Geld gehen kann, wenn du etwas geben möchtest.",
   "Who keeps this running": "Wer das hier am Laufen hält",
   "Who pays for the servers, and where to put money if you want to.":
     "Wer die Server bezahlt und wohin du Geld schicken kannst, wenn du möchtest.",

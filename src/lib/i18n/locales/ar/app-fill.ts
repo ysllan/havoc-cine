@@ -2,7 +2,7 @@ const appFill: Record<string, string> = {
   "Only turn this off if you already have a metadata addon installed, such as AIOMetadata or AIOStreams. Without one, titles and collections can open completely blank. Cinemeta can go stale and show released episodes as TBA, which is the reason to replace it.":
     "\u0644\u0627 \u062a\u0639\u0637\u0644 \u0647\u0630\u0627 \u0627\u0644\u062e\u064a\u0627\u0631 \u0625\u0644\u0627 \u0625\u0630\u0627 \u0643\u0627\u0646 \u0644\u062f\u064a\u0643 \u0625\u0636\u0627\u0641\u0629 \u0628\u064a\u0627\u0646\u0627\u062a \u0648\u0635\u0641\u064a\u0629 \u0645\u062b\u0628\u062a\u0629 \u0628\u0627\u0644\u0641\u0639\u0644 \u0645\u062b\u0644 AIOMetadata \u0623\u0648 AIOStreams. \u0628\u062f\u0648\u0646\u0647\u0627 \u0642\u062f \u062a\u0641\u062a\u062d \u0627\u0644\u0639\u0646\u0627\u0648\u064a\u0646 \u0648\u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0627\u062a \u0641\u0627\u0631\u063a\u0629 \u062a\u0645\u0627\u0645\u0627. \u0642\u062f \u062a\u062a\u0642\u0627\u062f\u0645 Cinemeta \u0648\u062a\u0639\u0631\u0636 \u0627\u0644\u062d\u0644\u0642\u0627\u062a \u0627\u0644\u0635\u0627\u062f\u0631\u0629 \u0639\u0644\u0649 \u0623\u0646\u0647\u0627 TBA\u060c \u0648\u0647\u0630\u0627 \u0633\u0628\u0628 \u0627\u0633\u062a\u0628\u062f\u0627\u0644\u0647\u0627.",
   "No metadata addon detected. Harbor is falling back to Cinemeta so titles still load, but turn this back on unless you are installing one.":
-    "\u0644\u0645 \u064a\u062a\u0645 \u0627\u0644\u0639\u062b\u0648\u0631 \u0639\u0644\u0649 \u0625\u0636\u0627\u0641\u0629 \u0628\u064a\u0627\u0646\u0627\u062a \u0648\u0635\u0641\u064a\u0629. \u064a\u0639\u0648\u062f Harbor \u0625\u0644\u0649 Cinemeta \u062d\u062a\u0649 \u062a\u0638\u0644 \u0627\u0644\u0639\u0646\u0627\u0648\u064a\u0646 \u062a\u064f\u062d\u0645\u0651\u0644\u060c \u0644\u0643\u0646 \u0623\u0639\u062f \u062a\u0641\u0639\u064a\u0644 \u0647\u0630\u0627 \u0627\u0644\u062e\u064a\u0627\u0631 \u0645\u0627 \u0644\u0645 \u062a\u0643\u0646 \u0628\u0635\u062f\u062f \u062a\u062b\u0628\u064a\u062a \u0625\u0636\u0627\u0641\u0629.",
+    "لم يتم العثور على إضافة بيانات وصفية. يعود HAVOC CINE إلى Cinemeta حتى تظل العناوين تُحمّل، لكن أعد تفعيل هذا الخيار ما لم تكن بصدد تثبيت إضافة.",
   "Ad {n}": "إعلان {n}",
   "Starts at": "يبدأ عند",
   "Ends at": "ينتهي عند",
@@ -73,10 +73,10 @@ const appFill: Record<string, string> = {
     "{count} تقييم من المجتمع على stremio-addons.net",
   "Added to stremio-addons.net in the last 14 days": "أُضيف إلى stremio-addons.net في آخر 14 يومًا",
   Verifying: "جارٍ التحقق",
-  "Authorize Harbor on AniList": "تفويض Harbor على AniList",
+  "Authorize Harbor on AniList": "تفويض HAVOC CINE على AniList",
   "Opening AniList...": "جارٍ فتح AniList...",
   "A browser tab opened on AniList. Approve Harbor there, then copy the text it shows and paste it below.":
-    "فُتحت علامة تبويب في المتصفح على AniList. وافق على Harbor هناك، ثم انسخ النص الظاهر والصقه في الأسفل.",
+    "فُتحت علامة تبويب في المتصفح على AniList. وافق على HAVOC CINE هناك، ثم انسخ النص الظاهر والصقه في الأسفل.",
   "Paste the text from AniList": "الصق النص من AniList",
   "Open AniList again": "افتح AniList مرة أخرى",
   "Checking with AniList...": "جارٍ التحقق مع AniList...",
@@ -202,12 +202,12 @@ const appFill: Record<string, string> = {
   "Scroll cast right": "تمرير طاقم التمثيل إلى اليمين",
   "Time's up!": "انتهى الوقت!",
   "The ship is sailing away. Thanks for watching with Harbor, it's time to listen to your grown-ups.":
-    "السفينة تبحر مبتعدة. شكرًا لمشاهدتك مع Harbor، حان وقت الإصغاء إلى الكبار.",
+    "السفينة تبحر مبتعدة. شكرًا لمشاهدتك مع HAVOC CINE، حان وقت الإصغاء إلى الكبار.",
   "A grown-up can enter the parent PIN to keep watching.":
     "يمكن لشخص بالغ إدخال رمز PIN الأبوي لمواصلة المشاهدة.",
   "Ask a grown-up to switch profiles.": "اطلب من شخص بالغ تبديل الملفات الشخصية.",
   "Switch profile": "تبديل الملف الشخصي",
-  "Use your Harbor color": "استخدم لون Harbor الخاص بك",
+  "Use your Harbor color": "استخدم لون HAVOC CINE الخاص بك",
   "{n} in your library": "{n} في مكتبتك",
   "These avatars are Harbor originals. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.":
     "هذه الصور الرمزية من إبداع Harbor. تُخزَّن الحزم المستوردة على هذا الجهاز فقط: أنت من يختار ما يوضع فيها، وأنت المسؤول عن ذلك المحتوى.",
@@ -289,7 +289,7 @@ const appFill: Record<string, string> = {
   'No matches for "{query}"': 'لا توجد نتائج لـ "{query}"',
   'Try a different spelling, a person\'s name, a year like "1972", or a genre like "Horror".':
     'جرّب تهجئة مختلفة، أو اسم شخص، أو سنة مثل "1972"، أو نوعًا مثل "رعب".',
-  "Authorize Harbor on Simkl": "تفويض Harbor على Simkl",
+  "Authorize Harbor on Simkl": "تفويض HAVOC CINE على Simkl",
   "Requesting code from Simkl…": "جارٍ طلب رمز من Simkl…",
   "Step 1 · Open Simkl": "الخطوة 1 · افتح Simkl",
   "Step 2 · Enter this code": "الخطوة 2 · أدخل هذا الرمز",
@@ -302,7 +302,7 @@ const appFill: Record<string, string> = {
   "Pick your source": "اختر مصدرك",
   "{name} started watching": "بدأ {name} المشاهدة",
   Choose: "اختر",
-  "Authorize Harbor on Trakt": "تفويض Harbor على Trakt",
+  "Authorize Harbor on Trakt": "تفويض HAVOC CINE على Trakt",
   "Requesting code from Trakt…": "جارٍ طلب رمز من Trakt…",
   "Step 1 · Open Trakt": "الخطوة 1 · افتح Trakt",
   "Waiting for you to authorize on trakt.tv…": "في انتظار تفويضك على trakt.tv…",
@@ -337,7 +337,7 @@ const appFill: Record<string, string> = {
   Tone: "النغمة",
   "Set reminder": "ضبط التذكير",
   "Harbor checks a few times a day while it's open and lets you know here.":
-    "يتحقق Harbor عدة مرات يوميًا ما دام مفتوحًا ويُعلمك هنا.",
+    "يتحقق HAVOC CINE عدة مرات يوميًا ما دام مفتوحًا ويُعلمك هنا.",
   "Reminder on": "التذكير مُفعّل",
   "Remind me": "ذكّرني",
   "Edit reminder": "تعديل التذكير",
@@ -382,10 +382,10 @@ const appFill: Record<string, string> = {
   "Updated {when}": "تم التحديث {when}",
   "Add {title} to MyAnimeList": "إضافة {title} إلى MyAnimeList",
   "Add to MAL": "إضافة إلى MAL",
-  "Authorize Harbor on MyAnimeList": "تفويض Harbor على MyAnimeList",
+  "Authorize Harbor on MyAnimeList": "تفويض HAVOC CINE على MyAnimeList",
   "Opening MyAnimeList...": "جارٍ فتح MyAnimeList...",
   "A browser tab opened on MyAnimeList. Approve Harbor there, then copy the code or the page URL and paste it below.":
-    "فُتحت علامة تبويب في المتصفح على MyAnimeList. وافق على Harbor هناك، ثم انسخ الرمز أو رابط URL الصفحة والصقه أدناه.",
+    "فُتحت علامة تبويب في المتصفح على MyAnimeList. وافق على HAVOC CINE هناك، ثم انسخ الرمز أو رابط URL الصفحة والصقه أدناه.",
   "Paste the code or page URL": "الصق الرمز أو رابط URL الصفحة",
   "Open MyAnimeList again": "افتح MyAnimeList مرة أخرى",
   "Checking with MyAnimeList...": "جارٍ التحقق مع MyAnimeList...",
@@ -393,7 +393,7 @@ const appFill: Record<string, string> = {
   "Couldn't connect to MyAnimeList": "تعذّر الاتصال بـ MyAnimeList",
   "Pick a few you love": "اختر بعضًا مما تحب",
   "Choose up to 5 movies or shows you already like. Harbor uses them to tune your featured picks and recommendations. Totally optional.":
-    "اختر حتى 5 أفلام أو مسلسلات تحبها بالفعل. يستخدمها Harbor لضبط مختاراتك المميزة وتوصياتك. اختياري تمامًا.",
+    "اختر حتى 5 أفلام أو مسلسلات تحبها بالفعل. يستخدمها HAVOC CINE لضبط مختاراتك المميزة وتوصياتك. اختياري تمامًا.",
   Verify: "تحقّق",
   Quiet: "هادئ",
   "Grown-ups only": "للكبار فقط",
@@ -416,7 +416,7 @@ const appFill: Record<string, string> = {
     "أفاد Trakt بأنه تم رفض التفويض. حاول مرة أخرى إن لم يكن ذلك مقصودًا.",
   "Couldn't reach Trakt": "تعذّر الوصول إلى Trakt",
   "Open Voyages": "افتح الرحلات",
-  "Harbor Voyages": "رحلات Harbor",
+  "Harbor Voyages": "رحلات HAVOC CINE",
   "Set a course": "حدّد مسارًا",
   "Pick up where you left off.": "تابِع من حيث توقّفت.",
   "A short run of films you'll actually finish. You pick every stop.":
@@ -652,7 +652,7 @@ const appFill: Record<string, string> = {
   "View my profile": "عرض ملفي الشخصي",
   "Manage profiles": "إدارة الملفات الشخصية",
   Reload: "إعادة تحميل",
-  "Quit Harbor": "إنهاء Harbor",
+  "Quit Harbor": "إنهاء HAVOC CINE",
   View: "عرض",
   "Toggle Fullscreen": "تبديل ملء الشاشة",
   "Zoom In": "تكبير",
@@ -676,7 +676,7 @@ const appFill: Record<string, string> = {
   "More episodes": "حلقات أكثر",
   "Playback pauses when the timer runs out. Works for movies too: one movie counts as one episode.":
     "يتوقف التشغيل مؤقتًا عند انتهاء المؤقّت. يعمل مع الأفلام أيضًا: يُحتسب الفيلم الواحد كحلقة واحدة.",
-  "Close Harbor?": "إغلاق Harbor؟",
+  "Close Harbor?": "إغلاق HAVOC CINE؟",
   "Ask a grown-up before you close.": "اسأل أحد الكبار قبل الإغلاق.",
   Stay: "البقاء",
   "An error occurred": "حدث خطأ",
@@ -851,7 +851,7 @@ const appFill: Record<string, string> = {
   "Nothing found here": "لم يتم العثور على شيء هنا",
   "That does not look like a repository URL": "لا يبدو هذا كعنوان URL لمستودع",
   "This server is too old to add repos from Harbor":
-    "هذا الخادم قديم جدًا لإضافة المستودعات عبر Harbor",
+    "هذا الخادم قديم جدًا لإضافة المستودعات عبر HAVOC CINE",
   "The server could not load that repository": "تعذّر على الخادم تحميل ذلك المستودع",
   "Extension repositories": "مستودعات الإضافات",
   "Action failed": "فشل الإجراء",
@@ -878,7 +878,7 @@ const appFill: Record<string, string> = {
   authenticated: "تمت المصادقة",
   "Connect a Suwayomi server": "ربط خادم Suwayomi",
   "Point Harbor at your self-hosted library to browse and install sources":
-    "وجّه Harbor إلى مكتبتك المستضافة ذاتيًا لتصفّح المصادر وتثبيتها",
+    "وجّه HAVOC CINE إلى مكتبتك المستضافة ذاتيًا لتصفّح المصادر وتثبيتها",
   Servers: "الخوادم",
   "{n} / {max} lists": "{n} / {max} قائمة",
   "Create your first list": "أنشئ قائمتك الأولى",
@@ -926,7 +926,7 @@ const appFill: Record<string, string> = {
     'أضف عناوين باستخدام البحث أعلاه، أو انقر على "إضافة إلى القائمة" في صفحة أي فيلم أو مسلسل.',
   "Your folders": "مجلداتك",
   "Folders Harbor imported your movies and shows from. Rescan to pick up new files.":
-    "المجلدات التي استورد منها Harbor أفلامك ومسلسلاتك. أعد الفحص لاكتشاف الملفات الجديدة.",
+    "المجلدات التي استورد منها HAVOC CINE أفلامك ومسلسلاتك. أعد الفحص لاكتشاف الملفات الجديدة.",
   "1 file": "ملف واحد",
   "{n} files": "{n} ملف",
   "Remove folder": "إزالة المجلد",
@@ -989,8 +989,8 @@ const appFill: Record<string, string> = {
   "Season {n} has started": "بدأ الموسم {n}",
   "S{s} E{e} is out now": "الموسم {s} الحلقة {e} متاحة الآن",
   "{n} new episodes are out": "{n} حلقات جديدة متاحة",
-  "Harbor account": "حساب Harbor",
-  "Your handle across Harbor, and your verified status.": "معرّفك عبر Harbor، وحالة توثيقك.",
+  "Harbor account": "حساب HAVOC CINE",
+  "Your handle across Harbor, and your verified status.": "معرّفك عبر HAVOC CINE، وحالة توثيقك.",
   Titles: "العناوين",
   "No titles found in this collection.": "لم يتم العثور على عناوين في هذه المجموعة.",
   ID: "ID",
@@ -1004,7 +1004,7 @@ const appFill: Record<string, string> = {
   "Stremio didn't confirm the move. Your collection may be unchanged. Reload to see the current state.":
     "لم يؤكّد Stremio النقل. قد تكون مجموعتك دون تغيير. أعد التحميل لعرض الحالة الحالية.",
   "Moved, but Harbor couldn't confirm the result. Reload to see the current state.":
-    "تم النقل، لكن تعذّر على Harbor تأكيد النتيجة. أعد التحميل لعرض الحالة الحالية.",
+    "تم النقل، لكن تعذّر على HAVOC CINE تأكيد النتيجة. أعد التحميل لعرض الحالة الحالية.",
   "Everything here is already in your account.": "كل شيء هنا موجود بالفعل في حسابك.",
   "Moved 1 addon to your Stremio account. It now syncs everywhere you sign in.":
     "تم نقل إضافة واحدة إلى حساب Stremio الخاص بك. وهي تتزامن الآن أينما سجّلت الدخول.",
@@ -1030,12 +1030,12 @@ const appFill: Record<string, string> = {
   "Install an extension above to get sources": "ثبّت إضافة أعلاه للحصول على المصادر",
   "Add a manga source": "إضافة مصدر مانغا",
   "Harbor does not host any manga or any sources. Connect a self-hosted server you run, install a source plugin from a repository you trust, or open a folder you already have.":
-    "لا يستضيف Harbor أي مانغا أو أي مصادر. اتصل بخادم ذاتي الاستضافة تُشغّله بنفسك، أو ثبّت مكوّنًا إضافيًا للمصدر من مستودع تثق به، أو افتح مجلدًا تملكه بالفعل.",
+    "لا يستضيف HAVOC CINE أي مانغا أو أي مصادر. اتصل بخادم ذاتي الاستضافة تُشغّله بنفسك، أو ثبّت مكوّنًا إضافيًا للمصدر من مستودع تثق به، أو افتح مجلدًا تملكه بالفعل.",
   "Set up a source": "إعداد مصدر",
   "Browse manga": "تصفح المانغا",
-  "Read manga in Harbor": "اقرأ المانغا في Harbor",
+  "Read manga in Harbor": "اقرأ المانغا في HAVOC CINE",
   "Harbor does not host any manga. Add a source plugin from a repository you trust, connect your own server, or open a local folder. You can turn this off anytime in Settings.":
-    "لا يستضيف Harbor أي مانغا. أضف مكوّنًا إضافيًا للمصدر من مستودع تثق به، أو اتصل بخادمك الخاص، أو افتح مجلدًا محليًا. يمكنك إيقاف هذا في أي وقت من الإعدادات.",
+    "لا يستضيف HAVOC CINE أي مانغا. أضف مكوّنًا إضافيًا للمصدر من مستودع تثق به، أو اتصل بخادمك الخاص، أو افتح مجلدًا محليًا. يمكنك إيقاف هذا في أي وقت من الإعدادات.",
   "Enable manga sources": "تفعيل مصادر المانغا",
   Directing: "الإخراج",
   Writing: "الكتابة",
@@ -1049,8 +1049,8 @@ const appFill: Record<string, string> = {
   "Couldn't load subtitles. You can start anyway and add one later in the player.":
     "تعذّر تحميل الترجمة. يمكنك البدء على أي حال وإضافة واحدة لاحقًا في المشغّل.",
   "No subtitles found. Start anyway, Harbor keeps looking while you watch.":
-    "لم يُعثر على ترجمة. ابدأ على أي حال، وسيواصل Harbor البحث أثناء المشاهدة.",
-  "Skip, let Harbor choose": "تخطّي، دع Harbor يختار",
+    "لم يُعثر على ترجمة. ابدأ على أي حال، وسيواصل HAVOC CINE البحث أثناء المشاهدة.",
+  "Skip, let Harbor choose": "تخطّي، دع HAVOC CINE يختار",
   "Start playback": "بدء التشغيل",
   "Best match": "أفضل تطابق",
   "Finding subtitles…": "جارٍ البحث عن الترجمة…",
@@ -1108,9 +1108,9 @@ const appFill: Record<string, string> = {
   "Chapter finished": "انتهى الفصل",
   "Hidden sections": "الأقسام المخفية",
   "This is a Mangayomi repo, but its sources use Dart or are not manga, so Harbor can't import them.":
-    "هذا مستودع Mangayomi، لكن مصادره تستخدم Dart أو ليست مانغا، لذا لا يستطيع Harbor استيرادها.",
+    "هذا مستودع Mangayomi، لكن مصادره تستخدم Dart أو ليست مانغا، لذا لا يستطيع HAVOC CINE استيرادها.",
   "This is a Mangayomi repo. Harbor runs its JavaScript sources natively. Import them to add these sources to your manga library.":
-    "هذا مستودع Mangayomi. يشغّل Harbor مصادر JavaScript الخاصة به بشكل أصلي. استوردها لإضافة هذه المصادر إلى مكتبة المانغا لديك.",
+    "هذا مستودع Mangayomi. يشغّل HAVOC CINE مصادر JavaScript الخاصة به بشكل أصلي. استوردها لإضافة هذه المصادر إلى مكتبة المانغا لديك.",
   "Imported {n} sources, {f} could not load": "تم استيراد {n} مصدر، وتعذّر تحميل {f}",
   "Imported {n} sources": "تم استيراد {n} مصدر",
   "Import failed, try again": "فشل الاستيراد، حاول مرة أخرى",
@@ -1118,13 +1118,13 @@ const appFill: Record<string, string> = {
   "Import {n} JavaScript sources": "استيراد {n} مصدر JavaScript",
   "Import JavaScript sources": "استيراد مصادر JavaScript",
   "This is a Tachiyomi / Mihon repo. Those are Android (APK) extensions, so Harbor can't run them directly. To use these sources on desktop, run a Suwayomi server and connect Harbor to it from the Servers section.":
-    "هذا مستودع Tachiyomi / Mihon. هذه إضافات Android (APK)، لذا لا يستطيع Harbor تشغيلها مباشرةً. لاستخدام هذه المصادر على سطح المكتب، شغّل خادم Suwayomi واربط Harbor به من قسم الخوادم.",
+    "هذا مستودع Tachiyomi / Mihon. هذه إضافات Android (APK)، لذا لا يستطيع HAVOC CINE تشغيلها مباشرةً. لاستخدام هذه المصادر على سطح المكتب، شغّل خادم Suwayomi واربط HAVOC CINE به من قسم الخوادم.",
   "This is a Mangayomi repo. Native import isn't supported yet. For the largest catalog today, run a Suwayomi server and connect Harbor to it from the Servers section.":
-    "هذا مستودع Mangayomi. الاستيراد الأصلي غير مدعوم بعد. للحصول على أكبر كتالوج متاح اليوم، شغّل خادم Suwayomi واربط Harbor به من قسم الخوادم.",
+    "هذا مستودع Mangayomi. الاستيراد الأصلي غير مدعوم بعد. للحصول على أكبر كتالوج متاح اليوم، شغّل خادم Suwayomi واربط HAVOC CINE به من قسم الخوادم.",
   "This is a Paperback (iOS) repo, which Harbor can't use. For desktop sources, connect a Suwayomi server from the Servers section.":
-    "هذا مستودع Paperback (iOS)، وهو ما لا يستطيع Harbor استخدامه. للحصول على مصادر لسطح المكتب، اربط خادم Suwayomi من قسم الخوادم.",
+    "هذا مستودع Paperback (iOS)، وهو ما لا يستطيع HAVOC CINE استخدامه. للحصول على مصادر لسطح المكتب، اربط خادم Suwayomi من قسم الخوادم.",
   "This doesn't look like a Harbor plugin repo. Harbor expects a JSON file shaped { name, plugins: [ ... ] }.":
-    "لا يبدو أن هذا مستودع إضافات Harbor. يتوقّع Harbor ملف JSON بالشكل { name, plugins: [ ... ] }.",
+    "لا يبدو أن هذا مستودع إضافات Harbor. يتوقّع HAVOC CINE ملف JSON بالشكل { name, plugins: [ ... ] }.",
   "Tap again to remove all {n} extensions": "انقر مرة أخرى لإزالة جميع الإضافات الـ {n}",
   "Remove all extensions ({n})": "إزالة جميع الإضافات ({n})",
   "https:// API or site URL": "https:// عنوان URL لـ API أو موقع",
@@ -1244,7 +1244,7 @@ const appFill: Record<string, string> = {
   "Use Cinemeta for title metadata": "استخدام Cinemeta لبيانات العناوين",
   "Turn this off to take Cinemeta out entirely and use only your own metadata addons, such as AIOMetadata or AIOStreams. Cinemeta can go stale and show already released episodes as TBA. Leave it on unless you have a metadata addon installed, or titles will have no details.":
     "عطّل هذا لإزالة Cinemeta تمامًا واستخدام إضافات البيانات الخاصة بك فقط، مثل AIOMetadata أو AIOStreams. قد تصبح بيانات Cinemeta قديمة وتعرض حلقات صدرت بالفعل على أنها قريبًا. اتركه مفعّلًا ما لم تكن لديك إضافة بيانات مثبتة، وإلا فلن تظهر تفاصيل العناوين.",
-  "Join Harbor": "انضم Harbor",
+  "Join Harbor": "انضم HAVOC CINE",
   "One free account for your handle, themes, and sync.":
     "حساب مجاني واحد لاسم المستخدم، والسمات، والمزامنة.",
   "Sign in to pick up where you left off.": "سجّل الدخول لاستكمال ما بدأته.",
@@ -1263,7 +1263,7 @@ const appFill: Record<string, string> = {
   "Recovery key": "مفتاح الاسترداد",
   Paste: "الصق",
   "Signed in as {username}": "تم تسجيل الدخول ك{username}",
-  "Signed in to your Harbor account": "تم تسجيل الدخول لحسابك في Harbor",
+  "Signed in to your Harbor account": "تم تسجيل الدخول لحسابك في HAVOC CINE",
   "Claim your @handle": "احجز @المعرّف",
   "A name people can find you by across Harbor.": "اسم يمكن للآخرين العثور عليك به عبر Harbor.",
   "Sync everywhere": "مزامنة في كل مكان",
@@ -1294,7 +1294,7 @@ const appFill: Record<string, string> = {
     "احجز معرفًا ليتمكن الآخرون من العثور عليك عبر Harbor.",
   "Checking availability": "جارٍ التحقق من التوفر",
   "That handle is yours to claim.": "هذا المعرّف متاح للحجز.",
-  "Sign in to Harbor to check availability.": "سجل الدخول إلى Harbor للتحقق من توفر المعرّف.",
+  "Sign in to Harbor to check availability.": "سجل الدخول إلى HAVOC CINE للتحقق من توفر المعرّف.",
   "That handle is taken.": "هذا المعرّف مستخدم.",
   "That handle is reserved.": "هذا المعرّف محجوز.",
   "That handle is not valid.": "هذا المعرّف غير صالح.",
@@ -1307,10 +1307,10 @@ const appFill: Record<string, string> = {
   "Verifying...": "جارٍ التحقق...",
   "Verify with Stremio": "التحقق عبر Stremio",
   "Open Harbor on desktop to verify ownership in your browser.":
-    "افتح Harbor على سطح المكتب للتحقق من الملكية عبر المتصفح.",
+    "افتح HAVOC CINE على سطح المكتب للتحقق من الملكية عبر المتصفح.",
   "Use a different Stremio account": "استخدام حساب Stremio آخر",
   "Opens Stremio in your browser. Works with email, Facebook, and Apple. Harbor never sees your password.":
-    "يفتح Stremio في متصفحك. يدعم تسجيل الدخول بالبريد الإلكتروني وFacebook وApple. لا يرى Harbor كلمة مرورك أبدًا.",
+    "يفتح Stremio في متصفحك. يدعم تسجيل الدخول بالبريد الإلكتروني وFacebook وApple. لا يرى HAVOC CINE كلمة مرورك أبدًا.",
   "Subtitles already aligned": "الترجمة متزامنة بالفعل",
   "Not enough dialogue to sync": "لا يوجد حوار كافٍ للمزامنة",
   "Variable timing corrected": "تم تصحيح التوقيت المتغيّر",
@@ -1319,30 +1319,30 @@ const appFill: Record<string, string> = {
   "No timing change was needed. This subtitle already matches the audio.":
     "لم يلزم تغيير التوقيت. هذه الترجمة متوافقة مع الصوت بالفعل.",
   "Harbor couldn't analyze the audio for this source. Try again or adjust it manually.":
-    "تعذّر على Harbor تحليل صوت هذا المصدر. حاول مجددًا أو اضبطه يدويًا.",
+    "تعذّر على HAVOC CINE تحليل صوت هذا المصدر. حاول مجددًا أو اضبطه يدويًا.",
   "There isn't enough readable dialogue in this subtitle to measure its timing.":
     "لا يوجد حوار مقروء كافٍ في هذه الترجمة لقياس توقيتها.",
   "This subtitle appears to be for a different cut. Try another match.":
     "يبدو أن هذه الترجمة تخص نسخة مختلفة. جرّب تطابقًا آخر.",
   "The timing checks disagreed, so Harbor left the subtitle unchanged.":
-    "اختلفت نتائج فحوص التوقيت، لذلك ترك Harbor الترجمة دون تغيير.",
+    "اختلفت نتائج فحوص التوقيت، لذلك ترك HAVOC CINE الترجمة دون تغيير.",
   "The timing difference was too large to correct safely. Try another subtitle.":
     "كان فرق التوقيت كبيرًا جدًا لتصحيحه بأمان. جرّب ترجمة أخرى.",
   "There wasn't enough matching dialogue to make a safe correction.":
     "لم يوجد حوار متطابق كافٍ لإجراء تصحيح آمن.",
   "Harbor couldn't find a reliable timing correction for this subtitle.":
-    "لم يتمكن Harbor من إيجاد تصحيح توقيت موثوق لهذه الترجمة.",
+    "لم يتمكن HAVOC CINE من إيجاد تصحيح توقيت موثوق لهذه الترجمة.",
   "Sequels & Prequels": "الأجزاء اللاحقة والسابقة",
   "This one also replaces Harbor's bundled players and tools, so it installs through Harbor Shipyard. Harbor closes, the installer finishes, then Harbor reopens.":
-    "يستبدل هذا التحديث أيضًا المشغّلات والأدوات المضمّنة في Harbor، لذلك يُثبّت عبر Harbor Shipyard. سيُغلق Harbor، ويُنهي المثبّت عمله، ثم يُفتح Harbor من جديد.",
+    "يستبدل هذا التحديث أيضًا المشغّلات والأدوات المضمّنة في HAVOC CINE، لذلك يُثبّت عبر HAVOC CINE Shipyard. سيُغلق HAVOC CINE، ويُنهي المثبّت عمله، ثم يُفتح HAVOC CINE من جديد.",
   "This one installs through Harbor Shipyard, but the update manifest carries no signature for it. Harbor will not run an installer it cannot verify. Download it and run it yourself.":
-    "يُثبّت هذا التحديث عبر Harbor Shipyard، لكن بيان التحديث لا يحمل توقيعًا له. لن يشغّل Harbor مثبّتًا لا يستطيع التحقق منه. نزّله وشغّله بنفسك.",
+    "يُثبّت هذا التحديث عبر HAVOC CINE Shipyard، لكن بيان التحديث لا يحمل توقيعًا له. لن يشغّل HAVOC CINE مثبّتًا لا يستطيع التحقق منه. نزّله وشغّله بنفسك.",
   "Download installer": "تنزيل المثبّت",
   "Install and reopen": "التثبيت وإعادة الفتح",
   "Harbor is closing. Harbor Shipyard will finish and reopen it.":
-    "يجري إغلاق Harbor. سيُنهي Harbor Shipyard التثبيت ثم يعيد فتحه.",
+    "يجري إغلاق Harbor. سيُنهي HAVOC CINE Shipyard التثبيت ثم يعيد فتحه.",
   "Harbor Shipyard did not finish updating Harbor. Nothing was changed.":
-    "لم يُكمل Harbor Shipyard تحديث Harbor. لم يتغيّر شيء.",
+    "لم يُكمل HAVOC CINE Shipyard تحديث Harbor. لم يتغيّر شيء.",
   Dismiss: "تجاهل",
 };
 

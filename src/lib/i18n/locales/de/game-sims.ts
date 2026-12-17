@@ -1,6 +1,6 @@
 export default {
   "games.sims.catalogUpdateRequired":
-    "Aktualisiere Harbor und starte es neu, um Downloads für Sims 2 und Sims 3 zu durchsuchen.",
+    "Aktualisiere HAVOC CINE und starte es neu, um Downloads für Sims 2 und Sims 3 zu durchsuchen.",
   "games.sims.creatorNotesTitle": "Links des Erstellers · {count}",
   "games.sims.creatorNotesNote":
     "Links aus den Hinweisen des Erstellers. Öffne eine Seite, um ihre Anleitung zu lesen.",
@@ -183,7 +183,7 @@ export default {
   "games.sims.creatorAdoptNote":
     "Übernimm diese Dateien zuerst in Harbor. Wähle danach eine Version des Erstellers zum Aktualisieren.",
   "games.sims.creatorLinkNote":
-    "Prüfe ein Update für diese Gruppe. Harbor bewahrt die bisherigen Dateien und deine Einstellungen auf.",
+    "Prüfe ein Update für diese Gruppe. HAVOC CINE bewahrt die bisherigen Dateien und deine Einstellungen auf.",
   "games.sims.creatorTarget":
     "Diese Gruppe enthält Moddateien, die nicht zur gewählten Version gehören. Verschiebe sie vor dem MCCC-Update in eine eigene Gruppe.",
   "games.sims.creatorExistingError":
@@ -216,7 +216,7 @@ export default {
   "games.sims.trayRemove": "Aus Bibliothek entfernen",
   "games.sims.trayRestore": "In Bibliothek wiederherstellen",
   "games.sims.trayNote":
-    "Importiere heruntergeladene Grundstücke, Räume oder Haushalte. Harbor hält ihre Dateien im Tray-Ordner zusammen.",
+    "Importiere heruntergeladene Grundstücke, Räume oder Haushalte. HAVOC CINE hält ihre Dateien im Tray-Ordner zusammen.",
   "games.sims.trayReviewNote":
     "Tray-Dateien kommen direkt in deinen Bibliotheksordner. Enthaltene benutzerdefinierte Inhalte werden als eigene Mod-Gruppe verwaltet.",
   "games.sims.trayRemoveNote":
@@ -285,7 +285,7 @@ export default {
   "games.sims.adoptTo": "Verschieben nach",
   "games.sims.adoptFolder": "Wähle zusammengehörige Dateien aus einem Ordner innerhalb von Mods.",
   "games.sims.adoptManaged":
-    "Wähle Dateien außerhalb der von Harbor verwalteten Ordner. Lass Resource.cfg an seinem Platz.",
+    "Wähle Dateien außerhalb der von HAVOC CINE verwalteten Ordner. Lass Resource.cfg an seinem Platz.",
   "games.sims.adoptScan":
     "Einige Mod-Ordner konnten nicht gelesen werden. Behebe das, bevor du diese Dateien verwaltest.",
 
@@ -318,7 +318,7 @@ export default {
     "Einige Mod-Ordner konnten nicht geprüft werden. Behebe dies vor dem Wechsel.",
   "games.sims.savesLabelHint": "Vor neuen Mods",
   "games.sims.savesRunning":
-    "Schließe Die Sims 4, bevor du Spielstände sicherst oder wiederherstellst. Harbor muss bestätigen können, dass das Spiel beendet ist.",
+    "Schließe Die Sims 4, bevor du Spielstände sicherst oder wiederherstellst. HAVOC CINE muss bestätigen können, dass das Spiel beendet ist.",
   "games.sims.savesIntro":
     "Sichere deine Spielstände, bevor du Mods änderst. Schließe zuerst Die Sims 4. Mods und Haushalte im Tray-Ordner sind nicht enthalten.",
   "games.sims.title": "Deine Mods & benutzerdefinierten Inhalte",
@@ -342,7 +342,7 @@ export default {
   "games.sims.recovery":
     "Eine Änderung wurde unterbrochen. Stelle zuerst die vorherige Konfiguration wieder her.",
   "games.sims.success": "Deine Mod-Dateien wurden aktualisiert.",
-  "games.sims.applying": "Änderungen werden angewendet. Lass Harbor geöffnet…",
+  "games.sims.applying": "Änderungen werden angewendet. Lass HAVOC CINE geöffnet…",
   "games.sims.checking": "Dateien werden geprüft…",
   "games.sims.skipped": "Übersprungene Dokumente und Bilder · {count}",
   "games.sims.preview": "Im Paket enthaltene Vorschau",
@@ -393,7 +393,7 @@ export default {
   "games.sims.layoutError":
     "Das Archiv enthält getrennte Mod-Ordner oder doppelte Dateinamen. Importiere jeden Mod einzeln, damit seine Dateien zusammenbleiben.",
   "games.sims.running":
-    "Schließe Die Sims 4, bevor du Mod-Dateien änderst. Harbor muss bestätigen können, dass das Spiel beendet ist.",
+    "Schließe Die Sims 4, bevor du Mod-Dateien änderst. HAVOC CINE muss bestätigen können, dass das Spiel beendet ist.",
   "games.sims.duplicate":
     "Eine Mod-Datei mit demselben Namen liegt bereits in einem anderen Mods-Ordner. Löse den Namenskonflikt vor dem Importieren oder Aktivieren.",
   "games.sims.recordError":

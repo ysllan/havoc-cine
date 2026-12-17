@@ -15,7 +15,7 @@ export default {
   "games.battlenet.timeout": "Battle.net no respondió a tiempo. Inténtalo de nuevo.",
   "games.battlenet.busy": "Ya hay una acción de la cuenta de Battle.net en curso.",
   "games.battlenet.update":
-    "Reinicia la aplicación de escritorio actualizada de Harbor para conectar Battle.net.",
+    "Reinicia la aplicación de escritorio actualizada de HAVOC CINE para conectar Battle.net.",
   "games.battlenet.error":
     "No se pudo actualizar Battle.net. Se conserva la última biblioteca importada.",
   "games.battlenet.disconnect": "Desconectar Battle.net",
@@ -28,7 +28,7 @@ export default {
   "games.launcherSession.unconfirmed": "Comprobando el estado del juego",
   "games.launcherSession.notStarted": "El juego no se inició",
   "games.launcherSession.error":
-    "No se pudo registrar la actividad del juego. Vuelve a abrir Harbor para reintentarlo.",
+    "No se pudo registrar la actividad del juego. Vuelve a abrir HAVOC CINE para reintentarlo.",
 
   "games.steamImport.importedTitle": "Juegos importados",
   "games.steamImport.excluded": "Ignorado por tus ajustes de importación",
@@ -94,11 +94,11 @@ export default {
   "games.unified.playtime.most": "Mayor tiempo registrado",
   "games.unified.playtime.steam": "{time} en Steam",
   "games.unified.playtime.zeroSteam": "Sin tiempo de juego registrado en Steam",
-  "games.unified.playtime.zeroHarbor": "Sin tiempo de juego registrado en Harbor",
+  "games.unified.playtime.zeroHarbor": "Sin tiempo de juego registrado en HAVOC CINE",
   "games.unified.playtime.unknownHint":
     "El tiempo de juego de la cuenta de Steam no está disponible o esta fuente no lo proporciona.",
   "games.unified.playtime.note":
-    "Usa los totales de Steam y el tiempo registrado en Harbor, incluidas tus correcciones. Los tiempos no disponibles se mantienen separados.",
+    "Usa los totales de Steam y el tiempo registrado en HAVOC CINE, incluidas tus correcciones. Los tiempos no disponibles se mantienen separados.",
   "games.unified.note":
     "Tu biblioteca de Steam, tus juegos de PC y tus ROM importadas en una sola vista.",
   "games.unified.allSources": "Todas las fuentes",

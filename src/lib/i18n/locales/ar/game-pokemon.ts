@@ -10,12 +10,12 @@ export default {
   "games.pokemon.discoverFailed": "تعذر البحث عن ملفات الحفظ. حدّث القائمة أو اختر ملفًا.",
   "games.pokemon.noDetectedSaves":
     "لم يُعثر على ملف حفظ بعد. احفظ من داخل اللعبة أولًا، أو اختر ملفًا من المحاكي.",
-  "games.pokemon.saveOrigin.harbor": "محفوظ في Harbor",
+  "games.pokemon.saveOrigin.harbor": "محفوظ في HAVOC CINE",
   "games.pokemon.saveOrigin.adjacent": "بجانب ملف ROM",
   "games.pokemon.error.pokemon_hack_export":
     "تصدير هذا الروم المعدّل إلى البنك غير جاهز بعد، إذ لا يمكن الحفاظ على بيانات البوكيمون الإضافية حاليًا. يمكنك متابعة عرض ملف الحفظ وتعديله.",
   "games.pokemon.error.pokemon_save_running":
-    "أغلق هذه اللعبة في Harbor قبل حفظ تعديلاتك. ستبقى المعاينة محفوظة هنا.",
+    "أغلق هذه اللعبة في HAVOC CINE قبل حفظ تعديلاتك. ستبقى المعاينة محفوظة هنا.",
   "games.pokemon.title": "مغامرتك مع بوكيمون",
   "games.pokemon.intro": "اكتشف طريقك التالي. كوّن فريقك. احتفظ ببوكيموناتك معك.",
   "games.pokemon.browse": "استكشف لعبة بوكيمون هذه",
@@ -79,7 +79,7 @@ export default {
   "games.pokemon.bankIntro": "افتح ملف حفظ، وعدّل فريقك، وراجع كل تغيير قبل الحفظ.",
   "games.pokemon.openSave": "فتح ملف حفظ اللعبة",
   "games.pokemon.importPokemon": "استيراد ملف بوكيمون",
-  "games.pokemon.engineMissing": "محرك بوكيمون غير مثبت في إصدار Harbor هذا بعد.",
+  "games.pokemon.engineMissing": "محرك بوكيمون غير مثبت في إصدار HAVOC CINE هذا بعد.",
   "games.pokemon.bankError": "تعذّر إتمام هذا الإجراء.",
   "games.pokemon.bankBrowse": "استعراض بوكيموناتك",
   "games.pokemon.gameSave": "ملف حفظ اللعبة",
@@ -129,7 +129,7 @@ export default {
   "games.pokemon.move": "الحركة {number}",
   "games.pokemon.training": "القيم الفردية ونقاط الجهد",
   "games.pokemon.previewEdits": "معاينة التعديلات",
-  "games.pokemon.error.pokemon_engine_missing": "محرك بوكيمون غير مثبت في إصدار Harbor هذا بعد.",
+  "games.pokemon.error.pokemon_engine_missing": "محرك بوكيمون غير مثبت في إصدار HAVOC CINE هذا بعد.",
   "games.pokemon.error.pokemon_engine_start": "تعذّر تشغيل محرك بوكيمون.",
   "games.pokemon.error.pokemon_engine_timeout": "استغرق المحرك وقتًا طويلًا. لم يتغيّر ملف حفظك.",
   "games.pokemon.error.pokemon_read": "تعذّرت قراءة الملف المحدد.",

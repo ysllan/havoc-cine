@@ -1,16 +1,16 @@
 const plurals: Record<string, string> = {
   "Add {n} titles from your Harbor watchlist to Trakt? Trakt skips any it already has.":
-    "Harborのウォッチリストから{n}件の作品をTraktに追加しますか？Traktにすでにある作品はスキップされます。",
+    "HAVOC CINEのウォッチリストから{n}件の作品をTraktに追加しますか？Traktにすでにある作品はスキップされます。",
   "Add {n} titles from your Harbor watchlist to Trakt? Trakt skips any it already has.#one":
-    "Harborのウォッチリストから{n}件をTraktに追加しますか？Traktにすでにあるタイトルはスキップされます。",
+    "HAVOC CINEのウォッチリストから{n}件をTraktに追加しますか？Traktにすでにあるタイトルはスキップされます。",
   "Add {n} titles from your Harbor watchlist to Trakt? Trakt skips any it already has.#few":
-    "Harborのウォッチリストから{n}件をTraktに追加しますか？Traktにすでにあるタイトルはスキップされます。",
+    "HAVOC CINEのウォッチリストから{n}件をTraktに追加しますか？Traktにすでにあるタイトルはスキップされます。",
   "Add {n} titles from your Trakt watchlist to Harbor?":
-    "Traktのウォッチリストから{n}件の作品をHarborに追加しますか？",
+    "Traktのウォッチリストから{n}件の作品をHAVOC CINEに追加しますか？",
   "Add {n} titles from your Trakt watchlist to Harbor?#one":
-    "Traktのウォッチリストから{n}件をHarborに追加しますか？",
+    "Traktのウォッチリストから{n}件をHAVOC CINEに追加しますか？",
   "Add {n} titles from your Trakt watchlist to Harbor?#few":
-    "Traktのウォッチリストから{n}件をHarborに追加しますか？",
+    "Traktのウォッチリストから{n}件をHAVOC CINEに追加しますか？",
   "After {n} episodes": "{n}話後",
   "After {n} episodes#one": "{n}話後",
   "After {n} episodes#few": "{n}話後",
@@ -296,11 +296,11 @@ const plurals: Record<string, string> = {
   "{n} titles together#one": "{n}作品を一緒に",
   "{n} titles together#few": "{n}作品を一緒に",
   "{n} tracker request blocked this session. Harbor itself sends zero telemetry.":
-    "このセッションでトラッカーのリクエストを{n}件ブロックしました。Harbor自体はテレメトリを一切送信しません。",
+    "このセッションでトラッカーのリクエストを{n}件ブロックしました。HAVOC CINE自体はテレメトリを一切送信しません。",
   "{n} tracker request blocked this session. Harbor itself sends zero telemetry.#one":
-    "このセッションでトラッカーのリクエストを{n}件ブロックしました。Harbor自体はテレメトリを一切送信しません。",
+    "このセッションでトラッカーのリクエストを{n}件ブロックしました。HAVOC CINE自体はテレメトリを一切送信しません。",
   "{n} tracker request blocked this session. Harbor itself sends zero telemetry.#few":
-    "このセッションでトラッカーのリクエストを{n}件ブロックしました。Harbor自体はテレメトリを一切送信しません。",
+    "このセッションでトラッカーのリクエストを{n}件ブロックしました。HAVOC CINE自体はテレメトリを一切送信しません。",
   "{n} votes": "{n}票",
   "{n} votes#one": "{n}票",
   "{n} votes#few": "{n}票",

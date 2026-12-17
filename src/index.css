@@ -35,32 +35,34 @@
 }
 
 @theme {
-  --color-canvas: oklch(0.18 0.004 260);
-  --color-surface: oklch(0.22 0.004 260);
-  --color-elevated: oklch(0.27 0.004 260);
-  --color-raised: oklch(0.32 0.004 260);
-  --color-ink: oklch(0.97 0.003 260);
-  --color-ink-muted: oklch(0.72 0.003 260);
-  --color-ink-subtle: oklch(0.65 0.003 260);
-  --color-edge: oklch(0.36 0.004 260 / 0.55);
-  --color-edge-soft: oklch(0.36 0.004 260 / 0.25);
-  --color-accent: oklch(0.78 0.13 60);
-  --color-accent-soft: oklch(0.78 0.13 60 / 0.18);
-  --color-danger: oklch(0.55 0.18 25);
-  --color-success: oklch(0.68 0.15 150);
+  --color-canvas: #070709;
+  --color-surface: #0f1014;
+  --color-elevated: #16171d;
+  --color-raised: #20222b;
+  --color-ink: #f4f4f6;
+  --color-ink-muted: #a3a6b3;
+  --color-ink-subtle: #686c7a;
+  --color-edge: rgba(255, 255, 255, 0.11);
+  --color-edge-soft: rgba(255, 255, 255, 0.055);
+  --color-accent: #e11d2e;
+  --color-accent-deep: #8b0f1b;
+  --color-accent-soft: rgba(225, 29, 46, 0.16);
+  --color-accent-glow: rgba(225, 29, 46, 0.28);
+  --color-danger: #ef4444;
+  --color-success: #22c55e;
 
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
-  --radius-xl: 20px;
-  --radius-2xl: 28px;
+  --radius-xl: 18px;
+  --radius-2xl: 24px;
 
-  --font-display: "Sentient", "Iowan Old Style", "Georgia", serif;
-  --font-sans: "Switzer", "Inter", system-ui, sans-serif;
+  --font-display: "Cabinet Grotesk", "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-channel: "General Sans", "Switzer", "Inter", system-ui, sans-serif;
-  --font-anime: "WonderfulFontyCure", "Sentient", "Georgia", serif;
-  --font-book: "Blending", "Sentient", "Georgia", serif;
+  --font-channel: "General Sans", "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-anime: "WonderfulFontyCure", "Cabinet Grotesk", sans-serif;
+  --font-book: "Blending", "Cabinet Grotesk", sans-serif;
   --font-rank: "Oswald", "Arial Narrow", "Helvetica Neue", sans-serif;
   --font-arabic: "Geeza Pro", "SF Arabic", "Segoe UI", "Tahoma", "Noto Naskh Arabic", serif;
 
@@ -599,8 +601,8 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
@@ -608,32 +610,35 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-edge);
-  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-raised) 85%, transparent);
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-raised);
+  background: color-mix(in srgb, var(--color-accent) 60%, var(--color-raised));
+  background-clip: padding-box;
 }
 
 .harbor-scroll {
   scrollbar-width: thin;
-  scrollbar-color: var(--color-edge-soft) transparent;
-}
-.harbor-scroll:hover {
   scrollbar-color: var(--color-edge) transparent;
 }
+.harbor-scroll:hover {
+  scrollbar-color: color-mix(in srgb, var(--color-accent) 55%, var(--color-raised)) transparent;
+}
 .harbor-scroll::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 .harbor-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
 .harbor-scroll::-webkit-scrollbar-thumb {
-  background: var(--color-edge-soft);
+  background: var(--color-edge);
   border-radius: 999px;
-  border: 2px solid transparent;
+  border: 1.5px solid transparent;
   background-clip: padding-box;
 }
 .guide-scroll {
@@ -660,7 +665,7 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 }
 
 .harbor-scroll::-webkit-scrollbar-thumb:hover {
-  background: var(--color-edge);
+  background: color-mix(in srgb, var(--color-accent) 60%, var(--color-raised));
   background-clip: padding-box;
 }
 
@@ -3135,13 +3140,25 @@ html[data-theme-layout="stremio"] .harbor-cinema-badge {
   border-color: color-mix(in srgb, var(--color-ink) 28%, transparent);
 }
 
-button.group:not([data-no-card-ring]):hover .harbor-card-ring::after {
+button.group:not([data-no-card-ring]):hover .harbor-card-ring::after,
+button.group:not([data-no-card-ring]):focus-visible .harbor-card-ring::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-accent) 60%, transparent);
+  box-shadow:
+    inset 0 0 0 1.5px color-mix(in srgb, var(--color-accent) 75%, transparent),
+    0 14px 32px -12px color-mix(in srgb, var(--color-accent) 32%, transparent);
   pointer-events: none;
+}
+
+.harbor-poster {
+  border: 1px solid var(--color-edge-soft);
+  transition: border-color 200ms var(--ease-out), box-shadow 220ms var(--ease-out);
+}
+button.group:hover .harbor-poster,
+button.group:focus-visible .harbor-poster {
+  border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-edge));
 }
 
 html[data-theme-card="stremio"] button.group:not([data-no-card-ring]):hover > .relative {
@@ -3560,6 +3577,7 @@ html[data-theme-layout="minui"] .harbor-together-pill {
 .harbor-skel {
   position: relative;
   overflow: hidden;
+  border: 1px solid var(--color-edge-soft);
 }
 .harbor-skel::after {
   content: "";
@@ -3567,9 +3585,9 @@ html[data-theme-layout="minui"] .harbor-together-pill {
   inset: 0;
   background: linear-gradient(
     100deg,
-    transparent 25%,
-    rgba(255, 255, 255, 0.07) 50%,
-    transparent 75%
+    transparent 20%,
+    color-mix(in srgb, var(--color-accent) 8%, rgba(255, 255, 255, 0.06)) 50%,
+    transparent 80%
   );
   transform: translateX(-100%);
   animation: harbor-skel-sweep 1.5s ease-in-out infinite;
@@ -4581,7 +4599,7 @@ html[data-theme-card="crunch"][dir="rtl"] .harbor-profile-dropdown {
   background: linear-gradient(
     90deg,
     transparent,
-    color-mix(in srgb, var(--color-ink) 7%, transparent),
+    color-mix(in srgb, var(--color-accent) 9%, color-mix(in srgb, var(--color-ink) 6%, transparent)),
     transparent
   );
   transform: translateX(-100%);
@@ -5584,20 +5602,21 @@ html[data-scrolling] .harbor-shimmer::after {
 }
 
 .hset-btn-primary {
-  background: var(--color-ink);
-  border-color: transparent;
-  color: var(--color-canvas);
+  background: var(--color-accent);
+  border-color: color-mix(in srgb, var(--color-accent) 80%, #ffffff);
+  color: #ffffff;
+  box-shadow: 0 8px 22px -10px color-mix(in srgb, var(--color-accent) 60%, transparent);
 }
 
 .hset-btn-primary:hover:not(:disabled) {
-  background: var(--color-ink);
-  border-color: transparent;
-  color: var(--color-canvas);
-  opacity: 0.9;
+  background: var(--color-accent);
+  border-color: color-mix(in srgb, var(--color-accent) 80%, #ffffff);
+  color: #ffffff;
+  filter: brightness(1.08);
 }
 
 .hset-btn-primary:active:not(:disabled) {
-  background: var(--color-ink);
+  background: var(--color-accent);
 }
 
 .hset-btn-primary:disabled {
@@ -6839,7 +6858,12 @@ html:not([data-input-modality="pointer"]) [data-settings-search-field]:has(input
 
 .hset-rail-row.is-on {
   color: var(--color-ink);
-  background: color-mix(in srgb, var(--color-ink) 8%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 14%, var(--color-elevated));
+  box-shadow: inset 3px 0 0 var(--color-accent);
+}
+
+.hset-rail-row.is-on .hset-rail-chip {
+  color: var(--color-accent);
 }
 
 .hset-rail-chip {
@@ -6853,7 +6877,7 @@ html:not([data-input-modality="pointer"]) [data-settings-search-field]:has(input
 }
 
 .hset-rail-row.is-on .hset-rail-chip {
-  color: inherit;
+  color: var(--color-accent);
 }
 
 .hset-rail-label {
@@ -7720,14 +7744,14 @@ button.hset-rail-me:hover,
   background:
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--color-ink) 3%, transparent),
-      transparent 100px
+      color-mix(in srgb, var(--color-accent) 4%, transparent),
+      transparent 110px
     ),
-    var(--color-elevated);
+    var(--color-surface);
   box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--color-ink) 4%, transparent),
-    0 12px 36px -14px rgb(0 0 0 / 45%),
-    0 2px 8px -3px rgb(0 0 0 / 25%);
+    inset 0 1px 0 color-mix(in srgb, var(--color-ink) 5%, transparent),
+    0 18px 46px -14px rgb(0 0 0 / 72%),
+    0 2px 10px -3px rgb(0 0 0 / 40%);
 }
 .context-menu-scroll {
   overflow-y: auto;

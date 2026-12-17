@@ -10,17 +10,17 @@ export default {
   "games.wow.manager.errorIdentity":
     "Установленные папки не соответствуют пакету автора. Повторите сканирование и проверьте источник аддона.",
   "games.wow.manager.importInstalled": "Импортировать установленные аддоны",
-  "games.wow.manager.import": "Управлять через Harbor",
+  "games.wow.manager.import": "Управлять через HAVOC CINE",
   "games.wow.manager.importScope":
     "Установленные аддоны с идентификатором WoWInterface. Остальные остаются в списке установленных.",
   "games.wow.manager.importNote":
-    "Сохраните установленные файлы. Harbor проверит пакет автора и сохранит предыдущую версию перед будущим обновлением или удалением.",
+    "Сохраните установленные файлы. HAVOC CINE проверит пакет автора и сохранит предыдущую версию перед будущим обновлением или удалением.",
   "games.wow.manager.keepVersion": "Сохранить установленную версию {version}",
   "games.wow.manager.keep": "Сохранить",
   "games.wow.manager.importSuccess": "Этот аддон теперь управляется через Harbor.",
 
   "games.wow.manager.browse": "Найти аддоны",
-  "games.wow.manager.managed": "Управление через Harbor",
+  "games.wow.manager.managed": "Управление через HAVOC CINE",
   "games.wow.manager.backups": "Резервные копии",
   "games.wow.manager.catalogNote":
     "Каталог WoWInterface. Перед применением проверяется совместимость с установленным WoW.",
@@ -67,7 +67,7 @@ export default {
     "Отсутствуют обязательные зависимости или эти файлы нужны другому аддону.",
   "games.wow.manager.errorExpired": "Срок проверки истёк. Проверьте изменения снова.",
   "games.wow.manager.errorDesktop":
-    "Для управления аддонами нужна актуальная настольная версия Harbor для Windows.",
+    "Для управления аддонами нужна актуальная настольная версия HAVOC CINE для Windows.",
 
   "games.wow.addons.screenshots": "Скриншоты автора",
   "games.wow.addons.screenshotsUnavailable": "Не удалось загрузить скриншоты автора.",

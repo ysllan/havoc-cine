@@ -31,12 +31,12 @@ const sync: Record<string, string> = {
   "Prompts guests to choose instead of auto-matching":
     "يطلب من الضيوف الاختيار بدلًا من المطابقة التلقائية",
   "Harbor's public relay has not rolled out the latest protocol yet.":
-    "لم يطرح مُرحِّل Harbor العام أحدث بروتوكول بعد.",
+    "لم يطرح مُرحِّل HAVOC CINE العام أحدث بروتوكول بعد.",
   "It updates automatically; nothing to do.": "يتحدّث تلقائيًا؛ لا حاجة لفعل شيء.",
   "Relay outdated. Your self-hosted relay is running an older version.":
     "المُرحِّل قديم. يعمل مُرحِّلك المستضاف ذاتيًا بإصدار أقدم.",
   "Redeploy it to get the latest Watch Together fixes. Harbor's public relay updates on its own.":
-    "أعد نشره للحصول على أحدث إصلاحات المشاهدة معًا. يتحدّث مُرحِّل Harbor العام من تلقاء نفسه.",
+    "أعد نشره للحصول على أحدث إصلاحات المشاهدة معًا. يتحدّث مُرحِّل HAVOC CINE العام من تلقاء نفسه.",
   "Open relay settings": "فتح إعدادات المُرحِّل",
   Dismiss: "تجاهل",
   "Start a room first.": "ابدأ غرفة أولًا.",
@@ -147,13 +147,13 @@ const sync: Record<string, string> = {
   "About AniList": "حول AniList",
   Connected: "متصل",
   "Harbor shows your AniList lists on the Anime page and keeps your progress in sync.":
-    "يعرض Harbor قوائم AniList الخاصة بك في صفحة الأنمي ويُبقي تقدمك متزامنًا.",
+    "يعرض HAVOC CINE قوائم AniList الخاصة بك في صفحة الأنمي ويُبقي تقدمك متزامنًا.",
   Authorized: "مُصرّح",
   "Open profile": "فتح الملف الشخصي",
   "Sync watch progress": "مزامنة تقدم المشاهدة",
   "Finishing an anime episode updates your AniList progress. Forward only: it never lowers a count you already have.":
     "إكمال حلقة أنمي يحدّث تقدمك على AniList. للتقدم فقط: لا يُنقص أبدًا عددًا لديك بالفعل.",
-  "Use my AniList avatar as my Harbor avatar": "استخدام صورتي في AniList كصورتي في Harbor",
+  "Use my AniList avatar as my Harbor avatar": "استخدام صورتي في AniList كصورتي في HAVOC CINE",
   "Show your AniList profile picture as your Harbor avatar.":
     "عرض صورتك الشخصية على AniList كصورتك في Harbor.",
   "Disconnect from AniList": "إلغاء الارتباط بـ AniList",
@@ -169,15 +169,15 @@ const sync: Record<string, string> = {
 
   "Connect your Simkl account": "ربط حسابك على Simkl",
   "Sync and track movies, shows, and anime across everything you use. Harbor marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
-    'زامن وتتبع الأفلام والمسلسلات والأنمي عبر كل ما تستخدمه. يقوم Harbor بتعليم ما تكمله كمُشاهَد في Simkl ويُبقي قائمة "أنوي مشاهدتها" محدثة. مجانًا على simkl.com.',
+    'زامن وتتبع الأفلام والمسلسلات والأنمي عبر كل ما تستخدمه. يقوم HAVOC CINE بتعليم ما تكمله كمُشاهَد في Simkl ويُبقي قائمة "أنوي مشاهدتها" محدثة. مجانًا على simkl.com.',
   "Connect Simkl": "ربط Simkl",
   "About Simkl": "حول Simkl",
   "Harbor will mark what you finish as watched on Simkl and sync your plan-to-watch list.":
-    'سيقوم Harbor بتعليم ما تكمله كمُشاهَد في Simkl ومزامنة قائمة "أنوي مشاهدتها" الخاصة بك.',
+    'سيقوم HAVOC CINE بتعليم ما تكمله كمُشاهَد في Simkl ومزامنة قائمة "أنوي مشاهدتها" الخاصة بك.',
   "Authorized on this device": "مُصرّح على هذا الجهاز",
-  "Use my Simkl avatar as my Harbor avatar": "استخدام صورتي في Simkl كصورتي في Harbor",
+  "Use my Simkl avatar as my Harbor avatar": "استخدام صورتي في Simkl كصورتي في HAVOC CINE",
   "Wear your Simkl profile picture across Harbor instead of the default.":
-    "استخدم صورتك الشخصية على Simkl عبر Harbor بدلًا من الصورة الافتراضية.",
+    "استخدم صورتك الشخصية على Simkl عبر HAVOC CINE بدلًا من الصورة الافتراضية.",
   "Disconnect from Simkl": "إلغاء الارتباط بـ Simkl",
   "Disconnect Simkl? Syncing will stop until you reconnect.":
     "هل تريد إلغاء ربط Simkl؟ ستتوقف المزامنة حتى تقوم بإعادة الربط.",

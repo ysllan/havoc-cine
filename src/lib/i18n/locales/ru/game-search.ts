@@ -3,7 +3,7 @@ export default {
   "games.searchUi.rows": "Списком",
   "games.searchUi.aiPlaceholder": "Опишите игру, настроение или во что хотите поиграть…",
   "games.searchUi.guide": "Ищите по названию, затем уточняйте результаты фильтрами.",
-  "games.searchUi.aiGuide": "Опишите, что ищете. Harbor сверит предложения ИИ с каталогом Steam.",
+  "games.searchUi.aiGuide": "Опишите, что ищете. HAVOC CINE сверит предложения ИИ с каталогом Steam.",
   "games.searchUi.web": "Данные из интернета",
   "games.searchUi.settings": "Настройки ИИ",
   "games.searchUi.setup": "Подключите провайдера ИИ",

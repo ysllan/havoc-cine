@@ -55,7 +55,7 @@ const library: Record<string, string> = {
   "Remove from favorites": "Retirer des favoris",
   "Remove from library": "Supprimer de la bibliothèque",
   'Right-click any title in Harbor or hit "Add to Watchlist" on its detail page to save it here.':
-    "Faites un clic droit sur un titre dans Harbor ou cliquez sur « Ajouter à la liste de suivi » sur sa page détaillée pour l’enregistrer ici.",
+    "Faites un clic droit sur un titre dans HAVOC CINE ou cliquez sur « Ajouter à la liste de suivi » sur sa page détaillée pour l’enregistrer ici.",
   "Simkl history": "Historique Simkl",
   "Simkl plan to watch": "Liste Simkl « À voir »",
   "Simkl premieres": "Avant-premières Simkl",

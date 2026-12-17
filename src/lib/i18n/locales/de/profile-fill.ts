@@ -63,7 +63,7 @@ const profileFill: Record<string, string> = {
   "Could not update group photo.": "Gruppenfoto konnte nicht aktualisiert werden.",
   "Could not update photo.": "Foto konnte nicht aktualisiert werden.",
   "Couldn't reach Harbor, check your connection":
-    "Harbor konnte nicht erreicht werden. Prüfe deine Verbindung",
+    "HAVOC CINE konnte nicht erreicht werden. Prüfe deine Verbindung",
   "Create a group to watch and share together.":
     "Erstelle eine Gruppe, um gemeinsam Inhalte anzusehen und zu teilen.",
   "Create group": "Gruppe erstellen",
@@ -85,7 +85,7 @@ const profileFill: Record<string, string> = {
   "Game search needs an API key before it can run.":
     "Für die Spielesuche ist ein API-Schlüssel erforderlich.",
   "Harbor is having trouble, try again in a moment":
-    "Harbor hat Probleme. Versuche es gleich noch einmal.",
+    "HAVOC CINE hat Probleme. Versuche es gleich noch einmal.",
   "Harbor list": "Harbor-Liste",
   "Hero stats": "Hero-Statistiken",
   "Hidden language": "Ausgeblendete Sprache",
@@ -216,7 +216,7 @@ const profileFill: Record<string, string> = {
   "Social links": "Social-Media-Links",
   "Something went wrong on the way there.": "Auf dem Weg dorthin ist etwas schiefgegangen.",
   "Something went wrong reaching Harbor. Check your connection and try again.":
-    "Beim Verbinden mit Harbor ist ein Fehler aufgetreten. Prüfe deine Verbindung und versuche es erneut.",
+    "Beim Verbinden mit HAVOC CINE ist ein Fehler aufgetreten. Prüfe deine Verbindung und versuche es erneut.",
   "Start typing to find people.": "Tippe, um Personen zu finden.",
   "Stored as a small optimized webp.": "Als kleine, optimierte WebP-Datei gespeichert.",
   "Tap a star to change, then save": "Stern antippen, um die Bewertung zu ändern, dann speichern",
@@ -273,10 +273,10 @@ const profileFill: Record<string, string> = {
   "{count} of {total} showing": "{count} von {total} werden angezeigt",
   "{count}/{max} selected": "{count}/{max} ausgewählt",
   "{label} handle": "Benutzername bei {label}",
-  "{name} on Harbor": "{name} auf Harbor",
+  "{name} on Harbor": "{name} auf HAVOC CINE",
   "{name}'s ratings": "Bewertungen von {name}",
   "{selected}/{max} selected": "{selected}/{max} ausgewählt",
-  "{title} on Harbor": "{title} auf Harbor",
+  "{title} on Harbor": "{title} auf HAVOC CINE",
 };
 
 export default profileFill;

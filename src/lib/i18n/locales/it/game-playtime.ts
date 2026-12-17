@@ -1,7 +1,7 @@
 export default {
   "games.playtime.title": "Tempo di gioco",
   "games.playtime.total": "Il tuo totale",
-  "games.playtime.tracked": "Registrato da Harbor",
+  "games.playtime.tracked": "Registrato da HAVOC CINE",
   "games.playtime.adjusted": "Modificato da te",
   "games.playtime.changed": "Modificato il {date}",
   "games.playtime.edit": "Modifica il tempo di gioco",
@@ -10,7 +10,7 @@ export default {
   "games.playtime.duration": "{hours} h {minutes} min",
   "games.playtime.card": "Tempo giocato: {time}",
   "games.playtime.note":
-    "Aggiungi il tempo giocato altrove o correggi il totale. Harbor conserva le sessioni registrate e aggiunge quelle future a questo totale.",
+    "Aggiungi il tempo giocato altrove o correggi il totale. HAVOC CINE conserva le sessioni registrate e aggiunge quelle future a questo totale.",
   "games.playtime.localNote":
     "Si applica a questa copia locale nel tuo profilo Harbor. Steam e gli altri account restano invariati.",
   "games.playtime.running": "Chiudi questo gioco prima di modificarne il tempo di gioco.",

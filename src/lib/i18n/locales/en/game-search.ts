@@ -4,7 +4,7 @@ export default {
   "games.searchUi.aiPlaceholder": "Describe a game, a mood, or what you want to play…",
   "games.searchUi.guide": "Search by title, then narrow your results with filters.",
   "games.searchUi.aiGuide":
-    "Describe what you want. Harbor checks AI suggestions against the Steam catalog.",
+    "Describe what you want. HAVOC CINE checks AI suggestions against the Steam catalog.",
   "games.searchUi.web": "Web context",
   "games.searchUi.settings": "AI settings",
   "games.searchUi.setup": "Connect your AI provider",

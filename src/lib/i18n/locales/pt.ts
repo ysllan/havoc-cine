@@ -191,7 +191,7 @@ const pt: Record<string, string> = {
   "games.download.storage.estimate":
     "Alguns arquivos existentes ainda não foram verificados. O espaço necessário pode ser menor.",
   "games.download.storage.unknown": "Tamanho desconhecido: {count} arquivos",
-  "games.download.storage.other": "{size} reservados por outras operações do Harbor",
+  "games.download.storage.other": "{size} reservados por outras operações do HAVOC CINE",
   "games.download.storage.shortfall": "São necessários mais {size} de espaço",
   "games.download.state.retrying": "Tentando conectar novamente",
   "games.download.queueOrder": "Posição na fila: {position}",
@@ -440,15 +440,15 @@ const pt: Record<string, string> = {
   ...seekSteps,
   "Refract sync": "Sincronização do Refract",
   "Sync watched history and Harbor watchlist changes with Refract.":
-    "Sincronize o histórico de exibição e as alterações na lista de títulos para assistir do Harbor com o Refract.",
+    "Sincronize o histórico de exibição e as alterações na lista de títulos para assistir do HAVOC CINE com o Refract.",
   "Refract personal API key": "Chave de API pessoal do Refract",
   "Verifying...": "Verificando…",
   "Connect Refract": "Conectar Refract",
   "Refract key saved in Harbor's secret store":
-    "Chave do Refract salva no armazenamento seguro do Harbor",
+    "Chave do Refract salva no armazenamento seguro do HAVOC CINE",
   "Sync watched history and watchlist": "Sincronizar histórico e lista de títulos para assistir",
   "Send watched history and watchlist changes from Harbor to Refract. Only the primary Harbor profile is synced.":
-    "Envie o histórico de exibição e as alterações na lista de títulos para assistir do Harbor ao Refract. Apenas o perfil principal do Harbor é sincronizado.",
+    "Envie o histórico de exibição e as alterações na lista de títulos para assistir do HAVOC CINE ao Refract. Apenas o perfil principal do HAVOC CINE é sincronizado.",
   "Retry pending watches": "Tentar enviar novamente os registros pendentes",
   "Disconnect Refract": "Desconectar Refract",
   "Connected to Refract ({identity}). Watched history sync is enabled.":
@@ -462,8 +462,8 @@ const pt: Record<string, string> = {
   "After {count} minutes": "Após {count} minutos",
   "{count}% (default)": "{count}% (padrão)",
   "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Harbor's own completion threshold is unchanged.":
-    "Registre um filme ou episódio no Refract quando a reprodução atingir o tempo ou a porcentagem selecionada. Avançar além do limite também conta. O registro antecipado marca o conteúdo como assistido, e não como parcialmente assistido. O limite de conclusão do Harbor permanece inalterado.",
-  "Harbor → Refract Plan to Watch": "Harbor → Refract: quero assistir",
+    "Registre um filme ou episódio no Refract quando a reprodução atingir o tempo ou a porcentagem selecionada. Avançar além do limite também conta. O registro antecipado marca o conteúdo como assistido, e não como parcialmente assistido. O limite de conclusão do HAVOC CINE permanece inalterado.",
+  "Harbor → Refract Plan to Watch": "HAVOC CINE → Refract: quero assistir",
   "New watchlist additions and removals are sent automatically while sync is enabled. Requires library:write; reconnect with an updated key if needed. Existing Refract history and other library statuses are preserved.":
     "Adições e remoções da lista de títulos para assistir são enviadas automaticamente enquanto a sincronização está ativa. Requer library:write; reconecte com uma chave atualizada, se necessário. O histórico existente do Refract e os demais status da biblioteca são preservados.",
   "{sent} sent · {pending} pending · {failed} unmatched":

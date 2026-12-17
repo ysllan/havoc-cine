@@ -44,7 +44,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
       <form
         onMouseDown={(e) => e.stopPropagation()}
         onSubmit={submit}
-        className="animate-dialog-in flex w-[min(92vw,420px)] flex-col gap-5 rounded-md bg-surface p-7 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]"
+        className="animate-dialog-in flex w-[min(92vw,420px)] flex-col gap-5 rounded-xl border border-edge bg-surface p-7 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.85),0_0_40px_-24px_rgba(225,29,46,0.2)]"
       >
         <div className="flex flex-col gap-1.5">
           <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-ink-subtle">
@@ -88,11 +88,11 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
           className="flex items-center gap-2.5 self-start text-start"
         >
           <span
-            className={`flex h-4 w-4 items-center justify-center rounded-[4px] transition-colors ${
-              remember ? "bg-ink" : "bg-edge"
+            className={`flex h-4 w-4 items-center justify-center rounded-[4px] border transition-colors ${
+              remember ? "border-accent bg-accent" : "border-edge bg-elevated"
             }`}
           >
-            {remember && <Check size={11} strokeWidth={3} className="text-canvas" />}
+            {remember && <Check size={11} strokeWidth={3} className="text-white" />}
           </span>
           <span className="flex flex-col">
             <span className="text-[13px] font-medium text-ink">{t("Remember me")}</span>
@@ -111,7 +111,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
         <button
           type="submit"
           disabled={busy || !email || !password}
-          className="harbor-press-pop flex h-11 items-center justify-center gap-2 rounded-md bg-ink text-[13.5px] font-semibold text-canvas transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+          className="harbor-press-pop flex h-11 items-center justify-center gap-2 rounded-lg bg-accent text-[13.5px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(225,29,46,0.5)] transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {busy ? (
             <>
@@ -178,7 +178,7 @@ function Field({
           onChange={(e) => onChange(e.target.value)}
           spellCheck={false}
           autoComplete={isPassword ? "current-password" : "email"}
-          className={`h-11 w-full rounded-md bg-canvas px-3.5 text-[14px] text-ink outline-none transition-colors focus:bg-elevated disabled:opacity-50 ${
+          className={`h-11 w-full rounded-lg border border-edge-soft bg-canvas px-3.5 text-[14px] text-ink outline-none transition-colors focus:border-accent/60 focus:bg-elevated disabled:opacity-50 ${
             isPassword ? "pe-11" : ""
           }`}
         />

@@ -1137,9 +1137,9 @@ export const ContinueCard = memo(function ContinueCard({
               </span>
             </div>
           )}
-          <div className="absolute inset-x-0 bottom-0 h-[3px] bg-canvas/40">
+          <div className="absolute inset-x-0 bottom-0 h-[3px] bg-canvas/75">
             <div
-              className={`h-full ${isWaiting ? "bg-amber-500" : "bg-accent"}`}
+              className={`h-full transition-[width] duration-300 ${isWaiting ? "bg-amber-500" : "bg-accent shadow-[0_0_8px_var(--color-accent-glow)]"}`}
               style={{ width: `${isWaiting ? 100 : progress * 100}%` }}
             />
           </div>
@@ -1181,7 +1181,7 @@ export const ContinueCard = memo(function ContinueCard({
             disabled={pending || playbackBlocked}
             aria-label={t("Play {name}", { name: displayTitle })}
             title={t("Play")}
-            className="pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full bg-canvas ring-1 ring-white/15 shadow-[0_10px_28px_-8px_rgba(0,0,0,0.6)] transition-transform duration-150 hover:scale-[1.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full border border-edge bg-surface/90 text-ink shadow-[0_12px_32px_-8px_rgba(0,0,0,0.8)] transition-all duration-150 hover:scale-[1.06] hover:border-accent hover:bg-accent hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <Play size={22} fill="currentColor" className="ml-0.5 text-ink" />
           </button>

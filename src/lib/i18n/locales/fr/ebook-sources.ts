@@ -4,9 +4,9 @@ const ebookSources: Record<string, string> = {
   "You are responsible for checking copyright status, local law, and each source’s terms.":
     "Vous êtes responsable de vérifier le statut des droits d’auteur, la législation locale et les conditions de chaque source.",
   "Extensions come from repositories you add. Harbor does not verify their content rights.":
-    "Les extensions proviennent des dépôts que vous ajoutez. Harbor ne vérifie pas les droits sur leur contenu.",
+    "Les extensions proviennent des dépôts que vous ajoutez. HAVOC CINE ne vérifie pas les droits sur leur contenu.",
   "Harbor does not support copyright infringement.":
-    "Harbor ne soutient pas les atteintes au droit d’auteur.",
+    "HAVOC CINE ne soutient pas les atteintes au droit d’auteur.",
   "Copyright & third-party sources": "Droits d’auteur et sources tierces",
   "Build a source for a library you are authorized to access.":
     "Créez une source pour une bibliothèque à laquelle vous êtes autorisé à accéder.",

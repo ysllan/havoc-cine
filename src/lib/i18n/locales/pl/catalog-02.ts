@@ -50,7 +50,7 @@ const catalog02: Record<string, string> = {
   Anonymous: "Anonim",
   "Another phone is already setting this TV up.": "Inny telefon już konfiguruje ten telewizor.",
   "Another program already holds this port, usually a Stremio server that is running on this machine. Harbor tried its spare ports too. Stop that server, or leave it running and point Harbor at it in Remote streaming server below.":
-    "Inny program korzysta już z tego portu, zwykle jest to serwer Stremio uruchomiony na tym komputerze. Harbor wypróbował również porty zapasowe. Zatrzymaj ten serwer albo pozostaw go uruchomionego i wskaż go w Harbor w sekcji „Zdalny serwer strumieniowania” poniżej.",
+    "Inny program korzysta już z tego portu, zwykle jest to serwer Stremio uruchomiony na tym komputerze. HAVOC CINE wypróbował również porty zapasowe. Zatrzymaj ten serwer albo pozostaw go uruchomionego i wskaż go w HAVOC CINE w sekcji „Zdalny serwer strumieniowania” poniżej.",
   "Anti-War": "Kino antywojenne",
   Anticipated: "Oczekiwane",
   Any: "Dowolne",
@@ -83,13 +83,13 @@ const catalog02: Record<string, string> = {
   "Anyone who opens this link gets the relay URL and room code set automatically. Works in the browser too: no install required for the joiner.":
     "U każdej osoby, która otworzy ten link, adres URL przekaźnika i kod pokoju zostaną ustawione automatycznie. Działa również w przeglądarce, osoba dołączająca nie musi niczego instalować.",
   "Anyone with the link can open this collection once your Harbor server is live.":
-    "Gdy Twój serwer Harbor będzie działać, każda osoba mająca link będzie mogła otworzyć tę kolekcję.",
+    "Gdy Twój serwer HAVOC CINE będzie działać, każda osoba mająca link będzie mogła otworzyć tę kolekcję.",
   "Anything matching your Custom calendar: tracked people, genres, providers, countries.":
     "Wszystko, co pasuje do Twojego kalendarza niestandardowego: obserwowane osoby, gatunki, dostawcy i kraje.",
   "Anything you install here saves to your Stremio account, so your addons are ready when you open Stremio on your phone.":
     "Wszystko, co tutaj zainstalujesz, zostanie zapisane na Twoim koncie Stremio, dzięki czemu dodatki będą gotowe po otwarciu Stremio na telefonie.",
   "Anything you install in Harbor pushes back to your Stremio account so it shows up on mobile too. Sign in via the avatar in the bottom-left of the sidebar.":
-    "Wszystko, co zainstalujesz w Harbor, zostanie przesłane na Twoje konto Stremio, dzięki czemu pojawi się również na urządzeniach mobilnych. Zaloguj się za pomocą awatara w lewym dolnym rogu paska bocznego.",
+    "Wszystko, co zainstalujesz w HAVOC CINE, zostanie przesłane na Twoje konto Stremio, dzięki czemu pojawi się również na urządzeniach mobilnych. Zaloguj się za pomocą awatara w lewym dolnym rogu paska bocznego.",
   "Anywhere in Harbor.": "W dowolnym miejscu w Harbor.",
   App: "Aplikacja",
   "App icon": "Ikona aplikacji",
@@ -144,7 +144,7 @@ const catalog02: Record<string, string> = {
   "Ask if you're still watching": "Pytaj, czy nadal oglądasz",
   "Ask to resume or start over": "Pytaj, czy wznowić, czy zacząć od początku",
   "Asking AI…": "Pytanie do AI…",
-  "Asking that Harbor to show a code": "Prośba do tego urządzenia Harbor o wyświetlenie kodu",
+  "Asking that Harbor to show a code": "Prośba do tego urządzenia HAVOC CINE o wyświetlenie kodu",
   "Asks first: carry on, or start over.": "Najpierw pyta: kontynuować czy zacząć od początku.",
   Aspect: "Proporcje obrazu",
   "Aspect ratio": "Proporcje obrazu",
@@ -176,10 +176,10 @@ const catalog02: Record<string, string> = {
   Australia: "Australia",
   Author: "Autor",
   "Author account": "Konto autora",
-  "Authorize Harbor on AniList": "Autoryzuj Harbor w AniList",
-  "Authorize Harbor on MyAnimeList": "Autoryzuj Harbor w MyAnimeList",
-  "Authorize Harbor on Simkl": "Autoryzuj Harbor w Simkl",
-  "Authorize Harbor on Trakt": "Autoryzuj Harbor w Trakt",
+  "Authorize Harbor on AniList": "Autoryzuj HAVOC CINE w AniList",
+  "Authorize Harbor on MyAnimeList": "Autoryzuj HAVOC CINE w MyAnimeList",
+  "Authorize Harbor on Simkl": "Autoryzuj HAVOC CINE w Simkl",
+  "Authorize Harbor on Trakt": "Autoryzuj HAVOC CINE w Trakt",
   Authorized: "Autoryzowano",
   "Authorized on this device": "Autoryzowano na tym urządzeniu",
   "Authorized {when}": "Autoryzowano {when}",
@@ -198,7 +198,7 @@ const catalog02: Record<string, string> = {
   "Auto-apply audio-derived sync fixes":
     "Automatycznie stosuj korekty synchronizacji wyznaczone na podstawie dźwięku",
   "Auto-confirm peer-to-peer streaming": "Automatycznie potwierdzaj strumieniowanie peer-to-peer",
-  "Auto-deploy from Harbor": "Automatyczne wdrażanie z Harbor",
+  "Auto-deploy from Harbor": "Automatyczne wdrażanie z HAVOC CINE",
   "Auto-download": "Automatyczne pobieranie",
   "Auto-downloading new episodes": "Automatyczne pobieranie nowych odcinków",
   "Auto-hide the Skip button after": "Automatycznie ukryj przycisk Pomiń po",
@@ -268,7 +268,7 @@ const catalog02: Record<string, string> = {
     "Wróć do TMDB, kliknij swój awatar w prawym górnym rogu i wybierz z menu Settings.",
   "Back on display": "Wstecz na ekranie",
   "Back on the API page, scroll to the bottom. Copy the value under API Key and paste it into Harbor. Harbor saves it on its own.":
-    "Na stronie API przewiń na sam dół. Skopiuj wartość w polu API Key i wklej ją do Harbor. Harbor zapisze ją automatycznie.",
+    "Na stronie API przewiń na sam dół. Skopiuj wartość w polu API Key i wklej ją do Harbor. HAVOC CINE zapisze ją automatycznie.",
   "Back out mid-episode and the card keeps the exact frame you stopped on, with your progress, so it looks like a pause instead of a thumbnail.":
     "Jeśli wyjdziesz w trakcie odcinka, karta zachowa dokładną klatkę, na której odtwarzanie zostało przerwane, wraz z postępem, dzięki czemu wygląda jak pauza, a nie miniatura.",
   "Back to Discover": "Wróć do odkrywania",
@@ -281,7 +281,7 @@ const catalog02: Record<string, string> = {
   "Back to home": "Powrót do strony głównej",
   "Back to library": "Wróć do biblioteki",
   "Back to lists": "Wróć do list",
-  "Back to relay": "Wróć do Harbor Relay",
+  "Back to relay": "Wróć do HAVOC CINE Relay",
   "Back to remote": "Wróć do pilota",
   "Back to results": "Wróć do wyników",
   "Back to sign in": "Wróć do logowania",
@@ -396,7 +396,7 @@ const catalog02: Record<string, string> = {
   "Beyond Hollywood": "Poza Hollywood",
   "Beyond the kids' shelf": "Nie tylko dla dzieci",
   "Big Picture closes. Harbor keeps running behind it.":
-    "Tryb Big Picture zostanie zamknięty. Harbor nadal będzie działać w tle.",
+    "Tryb Big Picture zostanie zamknięty. HAVOC CINE nadal będzie działać w tle.",
   "Big Swings": "Odważne przedsięwzięcia",
   "Bigger buffer for slow connections": "Większy bufor przy wolnych połączeniach",
   Bingeing: "Oglądanie bez przerwy",
@@ -465,7 +465,7 @@ const catalog02: Record<string, string> = {
   "Both devices need to be on the same Wi-Fi network, and some guest networks block devices from seeing each other.":
     "Oba urządzenia muszą być połączone z tą samą siecią Wi-Fi. Niektóre sieci dla gości uniemożliwiają urządzeniom wzajemne wykrywanie.",
   "Both go in the boxes above. Harbor builds the URL for you.":
-    "Obie wartości wpisz w polach powyżej. Harbor utworzy adres URL za Ciebie.",
+    "Obie wartości wpisz w polach powyżej. HAVOC CINE utworzy adres URL za Ciebie.",
   "Both serif and body text should stay legible at this dim.":
     "Zarówno tekst szeryfowy, jak i tekst główny powinny pozostać czytelne przy takim przyciemnieniu.",
   Bottom: "Dół",
@@ -499,7 +499,7 @@ const catalog02: Record<string, string> = {
   "Bring trusted source packages aboard through Harbor’s isolated extension worker.":
     "Dodawaj zaufane pakiety źródeł za pośrednictwem izolowanego procesu roboczego rozszerzeń Harbor.",
   "Bring your Letterboxd watchlist, diary, liked films and lists into Harbor via the Stremboxd bridge.":
-    "Przenieś listę do obejrzenia, dziennik, polubione filmy i listy z Letterboxd do Harbor za pośrednictwem mostu Stremboxd.",
+    "Przenieś listę do obejrzenia, dziennik, polubione filmy i listy z Letterboxd do HAVOC CINE za pośrednictwem mostu Stremboxd.",
   "Bring your lists with you": "Zabierz swoje listy ze sobą",
   "Bring your own": "Dodaj własne",
   "Bring your own avatars into the library.": "Dodaj własne awatary do biblioteki.",
@@ -585,7 +585,7 @@ const catalog02: Record<string, string> = {
   "Building tonight's queue…": "Tworzenie kolejki na dzisiejszy wieczór…",
   "Building your voyage": "Przygotowywanie rejsu",
   "Built for desktop resolutions": "Zaprojektowano dla rozdzielczości komputerowych",
-  "Built into Harbor": "Wbudowane w Harbor",
+  "Built into Harbor": "Wbudowane w HAVOC CINE",
   "Built on Stremio": "Oparte na Stremio",
   "Built-in peer-to-peer streaming, served from your own machine.":
     "Wbudowane strumieniowanie peer-to-peer obsługiwane z tego urządzenia.",
@@ -628,7 +628,7 @@ const catalog02: Record<string, string> = {
   Caches: "Pamięci podręczne",
   Calendar: "Kalendarz",
   "Call these from onclick handlers or your theme JS. They are stable and safe: each one drives the real Harbor feature, so your chrome never goes stale when Harbor adds menu items.":
-    "Wywołuj je z procedur obsługi onclick lub kodu JS motywu. Są stabilne i bezpieczne: każda z nich steruje rzeczywistą funkcją Harbor, więc Twój interfejs pozostanie aktualny, gdy Harbor doda nowe elementy menu.",
+    "Wywołuj je z procedur obsługi onclick lub kodu JS motywu. Są stabilne i bezpieczne: każda z nich steruje rzeczywistą funkcją HAVOC CINE, więc Twój interfejs pozostanie aktualny, gdy HAVOC CINE doda nowe elementy menu.",
   "Cam-quality picture with audio plugged into the projector or a separate recorder. Sound is clean, but the image is still a theater capture. Better than CAM, far below a real release.":
     "Obraz jakości CAM z dźwiękiem pozyskanym z projektora lub oddzielnego rejestratora. Dźwięk jest czysty, ale obraz nadal pochodzi z nagrania kinowego. Lepsza jakość niż CAM, lecz znacznie gorsza od oficjalnego wydania.",
   "Camcorder rip": "Rip z kamery",
@@ -652,7 +652,7 @@ const catalog02: Record<string, string> = {
   "Canvas height": "Wysokość obszaru roboczego",
   "Canvas unavailable.": "Obszar roboczy jest niedostępny.",
   "Cap how much disk the cache can use. When it goes over, Harbor deletes the oldest files first. Enforced on launch and as streams close.":
-    "Ogranicz ilość miejsca na dysku, jaką może zajmować pamięć podręczna. Po przekroczeniu limitu Harbor najpierw usuwa najstarsze pliki. Limit jest egzekwowany przy uruchomieniu i zamykaniu strumieni.",
+    "Ogranicz ilość miejsca na dysku, jaką może zajmować pamięć podręczna. Po przekroczeniu limitu HAVOC CINE najpierw usuwa najstarsze pliki. Limit jest egzekwowany przy uruchomieniu i zamykaniu strumieni.",
   "Caps file size. Unknown sizes still pass.":
     "Ogranicza rozmiar pliku. Pliki o nieznanym rozmiarze nadal spełniają warunek.",
   "Captions in your language": "Napisy w wybranym języku",
@@ -683,7 +683,7 @@ const catalog02: Record<string, string> = {
   Catalogs: "Katalogi",
   "Catalogs & metadata": "Katalogi i metadane",
   "Catalogs to show": "Katalogi do wyświetlenia",
-  "Catch stremio:// install links inside Harbor": "Obsługuj łącza instalacyjne stremio:// w Harbor",
+  "Catch stremio:// install links inside Harbor": "Obsługuj łącza instalacyjne stremio:// w HAVOC CINE",
   Categories: "Kategorie",
   Cause: "Przyczyna",
   "Celebrated actors": "Nagradzani aktorzy",

@@ -80,7 +80,7 @@ const coverage: Record<string, string> = {
   Chime: "Звонок",
   Choose: "Выбрать",
   "Choose one season package. Harbor will match and download every available episode from it.":
-    "Выберите один пакет сезона. Harbor сопоставит и загрузит из него все доступные серии.",
+    "Выберите один пакет сезона. HAVOC CINE сопоставит и загрузит из него все доступные серии.",
   "Choose where subtitle timing feedback appears and how large it is.":
     "Выберите, где показывать индикатор тайминга субтитров и его размер.",
   "Choose who can see the friends on your profile":
@@ -166,7 +166,7 @@ const coverage: Record<string, string> = {
   HI: "HI",
   Handle: "Никнейм",
   "Harbor found episode sources, but none was a downloadable package for {season}. Try another addon or refresh the sources.":
-    "Harbor нашёл источники серий, но ни один не оказался загружаемым пакетом для {season}. Попробуйте другое дополнение или обновите источники.",
+    "HAVOC CINE нашёл источники серий, но ни один не оказался загружаемым пакетом для {season}. Попробуйте другое дополнение или обновите источники.",
   "Hide replies": "Скрыть ответы",
   Highlights: "Основное",
   Horizontal: "Горизонтально",
@@ -178,7 +178,7 @@ const coverage: Record<string, string> = {
   Information: "Информация",
   Interrupted: "Прервано",
   Invert: "Инвертировать",
-  "Join Harbor": "Присоединиться к Harbor",
+  "Join Harbor": "Присоединиться к HAVOC CINE",
   Keep: "Оставить",
   Language: "Язык",
   Latest: "Новые",
@@ -230,9 +230,9 @@ const coverage: Record<string, string> = {
   Online: "В сети",
   "Only me": "Только я",
   "Open Harbor on desktop to verify ownership in your browser.":
-    "Откройте Harbor на компьютере, чтобы подтвердить владение в браузере.",
+    "Откройте HAVOC CINE на компьютере, чтобы подтвердить владение в браузере.",
   "Opens Stremio in your browser. Works with email, Facebook, and Apple. Harbor never sees your password.":
-    "Откроет Stremio в браузере. Работает с email, Facebook и Apple. Harbor никогда не видит ваш пароль.",
+    "Откроет Stremio в браузере. Работает с email, Facebook и Apple. HAVOC CINE никогда не видит ваш пароль.",
   "Ownership verified": "Владение подтверждено",
   "Page background": "Фон страницы",
   Paid: "Платно",
@@ -261,7 +261,7 @@ const coverage: Record<string, string> = {
   Queue: "Очередь",
   Queued: "В очереди",
   "Queued {queued} of {total} episodes. Harbor could not match every episode in this package.":
-    "В очередь добавлено {queued} из {total} серий. Harbor не смог сопоставить все серии в этом пакете.",
+    "В очередь добавлено {queued} из {total} серий. HAVOC CINE не смог сопоставить все серии в этом пакете.",
   Quiet: "Тихо",
   REC: "ЗАП",
   Ratings: "Оценки",
@@ -313,7 +313,7 @@ const coverage: Record<string, string> = {
   Servers: "Серверы",
   Share: "Поделиться",
   "Shared collections from across Harbor will show up here soon.":
-    "Общие коллекции со всего Harbor скоро появятся здесь.",
+    "Общие коллекции со всего HAVOC CINE скоро появятся здесь.",
   "Show 1 reply": "Показать 1 ответ",
   "Show More info button": 'Показывать кнопку "Подробнее"',
   "Show addon names": "Показывать названия дополнений",
@@ -331,12 +331,12 @@ const coverage: Record<string, string> = {
   Shown: "Показано",
   "Shown on the card and at the top of the page.": "Отображается на карточке и вверху страницы.",
   Shows: "Сериалы",
-  "Sign in to Harbor to check availability.": "Войдите в Harbor, чтобы проверить доступность.",
+  "Sign in to Harbor to check availability.": "Войдите в HAVOC CINE, чтобы проверить доступность.",
   "Sign in to pick up where you left off.":
     "Войдите, чтобы продолжить с того места, где остановились.",
   "Sign in to upload a custom image.": "Войдите, чтобы загрузить своё изображение.",
   "Signed in as {username}": "Вы вошли как {username}",
-  "Signed in to your Harbor account": "Вы вошли в свой аккаунт Harbor",
+  "Signed in to your Harbor account": "Вы вошли в свой аккаунт HAVOC CINE",
   Silent: "Без звука",
   Size: "Размер",
   Socials: "Соцсети",
@@ -485,13 +485,13 @@ const coverage: Record<string, string> = {
   "Big Picture": "Большой экран",
   "Leave Big Picture": "Выйти из большого экрана",
   "A full screen, couch friendly Harbor for TVs, handhelds and big monitors.":
-    "Полноэкранный Harbor для просмотра с дивана: телевизоры, портативные консоли и большие мониторы.",
+    "Полноэкранный HAVOC CINE для просмотра с дивана: телевизоры, портативные консоли и большие мониторы.",
   "Show the Big Picture button": "Показывать кнопку большого экрана",
   "Adds a Big Picture button to Harbor's navigation. Turn this off to keep it out of the way.":
     "Добавляет кнопку большого экрана в навигацию Harbor. Отключите, чтобы она не мешала.",
   "Open in Big Picture": "Открывать в большом экране",
   "Launch straight into Big Picture when Harbor starts. Press Esc at any time to leave.":
-    "Запускать Harbor сразу в режиме большого экрана. Нажмите Esc в любой момент, чтобы выйти.",
+    "Запускать HAVOC CINE сразу в режиме большого экрана. Нажмите Esc в любой момент, чтобы выйти.",
   "Almost done": "Почти конец",
   "Jump back in": "Продолжить просмотр",
   "Couldn't load this title.": "Не удалось загрузить этот тайтл.",
@@ -503,7 +503,7 @@ const coverage: Record<string, string> = {
   Length: "Продолжительность",
   "Couldn't load your catalogs": "Не удалось загрузить каталоги",
   "Harbor couldn't reach the catalog servers. Check the connection and reopen Big Picture.":
-    "Harbor не смог связаться с серверами каталогов. Проверьте подключение и снова откройте большой экран.",
+    "HAVOC CINE не смог связаться с серверами каталогов. Проверьте подключение и снова откройте большой экран.",
   Letters: "Буквы",
   Symbols: "Символы",
   Space: "Пробел",
@@ -512,7 +512,7 @@ const coverage: Record<string, string> = {
   "Nothing saved yet. Add a title from any details page.":
     "Пока ничего не сохранено. Добавьте тайтл с любой страницы описания.",
   "Your watchlist is empty.": "Список к просмотру пуст.",
-  "Search Harbor": "Поиск в Harbor",
+  "Search Harbor": "Поиск в HAVOC CINE",
   "{n} results": "Результатов: {n}",
   "Looking...": "Ищем...",
   "Start typing to search movies and series.": "Начните вводить, чтобы найти фильмы и сериалы.",
@@ -525,9 +525,9 @@ const coverage: Record<string, string> = {
     "Плывущая стена постеров за интерфейсом. Отключите на слабых устройствах.",
   "Controller navigation": "Навигация геймпадом",
   "Use a gamepad or remote to move around Harbor":
-    "Используйте геймпад или пульт для навигации по Harbor",
+    "Используйте геймпад или пульт для навигации по HAVOC CINE",
   "Launch straight into Big Picture when Harbor starts":
-    "Запускать Harbor сразу в режиме большого экрана",
+    "Запускать HAVOC CINE сразу в режиме большого экрана",
   "Quick panel": "Быстрая панель",
   "No trailer available for {name}": "Трейлер для {name} недоступен",
   "Loading trailer...": "Загрузка трейлера...",
@@ -570,9 +570,9 @@ const coverage: Record<string, string> = {
   "Moved subtitles 0.25 seconds earlier.": "Субтитры сдвинуты на 0,25 секунды раньше.",
   Synced: "Синхронизировано",
   "When a subtitle runs early or late, Harbor measures the speech and corrects the timing on its own.":
-    "Когда субтитры опережают или отстают, Harbor анализирует речь и автоматически корректирует тайминг.",
+    "Когда субтитры опережают или отстают, HAVOC CINE анализирует речь и автоматически корректирует тайминг.",
   "Downloaded subtitles can arrive after playback starts. Harbor switches from a temporary track when a stronger release match becomes available.":
-    "Загруженные субтитры могут появиться после начала воспроизведения. Harbor заменит временную дорожку, когда станет доступно более точное совпадение с релизом.",
+    "Загруженные субтитры могут появиться после начала воспроизведения. HAVOC CINE заменит временную дорожку, когда станет доступно более точное совпадение с релизом.",
   "Only embedded subtitles are available right now.": "Сейчас доступны только встроенные субтитры.",
   "Search all sources again": "Повторить поиск во всех источниках",
   "Aligned here": "Выровнено здесь",
@@ -601,9 +601,9 @@ const coverage: Record<string, string> = {
   "Queued {queued} of {total} episodes.": "В очередь поставлено {queued} из {total} серий.",
   "Could not queue these episodes.": "Не удалось поставить эти серии в очередь.",
   "Harbor found episode sources for {season}, but none of them is a single downloadable package. It can still fetch the episodes one at a time.":
-    "Harbor нашёл источники серий для {season}, но ни один из них не является единым пакетом для скачивания. Он всё ещё может скачивать серии по одной.",
+    "HAVOC CINE нашёл источники серий для {season}, но ни один из них не является единым пакетом для скачивания. Он всё ещё может скачивать серии по одной.",
   "None of your addons returned a downloadable package for {season}. Harbor can still fetch the episodes one at a time, or you can refresh the sources.":
-    "Ни одно из ваших дополнений не вернуло пакет для скачивания для {season}. Harbor всё ещё может скачивать серии по одной, или вы можете обновить источники.",
+    "Ни одно из ваших дополнений не вернуло пакет для скачивания для {season}. HAVOC CINE всё ещё может скачивать серии по одной, или вы можете обновить источники.",
   "Download episode by episode": "Скачивать по одной серии",
   "Test mode: your controller only moves this diagram. Press Esc to stop.":
     "Режим проверки: контроллер двигает только эту схему. Нажмите Esc, чтобы остановить.",
@@ -617,7 +617,7 @@ const coverage: Record<string, string> = {
     "Указатель, который вы двигаете правым стиком по Harbor. Выберите форму или используйте своё изображение.",
   "Your own image": "Своё изображение",
   "PNG, WEBP, SVG or GIF. Harbor shrinks it to 128px so it stays small on disk.":
-    "PNG, WEBP, SVG или GIF. Harbor уменьшит до 128 пикселей, чтобы файл занимал мало места.",
+    "PNG, WEBP, SVG или GIF. HAVOC CINE уменьшит до 128 пикселей, чтобы файл занимал мало места.",
   "Remove image": "Удалить изображение",
   "That image could not be used. Try a smaller PNG or WEBP.":
     "Это изображение не удалось использовать. Попробуйте PNG или WEBP поменьше.",
@@ -633,13 +633,13 @@ const coverage: Record<string, string> = {
   "{n} hours": "{n} часов",
   "{n} GB": "{n} ГБ",
   "Another program already holds this port, usually a Stremio server that is running on this machine. Harbor tried its spare ports too. Stop that server, or leave it running and point Harbor at it in Remote streaming server below.":
-    "Этот порт уже занят другой программой, обычно сервером Stremio, запущенным на этом компьютере. Harbor попробовал и запасные порты. Остановите тот сервер или оставьте его работать и укажите на него в разделе «Удалённый сервер потоковой передачи» ниже.",
+    "Этот порт уже занят другой программой, обычно сервером Stremio, запущенным на этом компьютере. HAVOC CINE попробовал и запасные порты. Остановите тот сервер или оставьте его работать и укажите на него в разделе «Удалённый сервер потоковой передачи» ниже.",
   "Open here": "Открыть здесь",
   "Scan with your phone camera, or type the address above.":
     "Отсканируйте камерой телефона или введите адрес выше.",
   "No Wi-Fi address yet. Other devices cannot reach this computer.":
     "Адреса Wi-Fi пока нет. Другие устройства не могут связаться с этим компьютером.",
-  "Harbor in a browser": "Harbor в браузере",
+  "Harbor in a browser": "HAVOC CINE в браузере",
   "This exact install, served as a web app. Open it on a phone, laptop or TV browser and it streams through this computer.":
     "Эта же самая установка, отданная как веб-приложение. Откройте её на телефоне, ноутбуке или в браузере телевизора, и поток пойдёт через этот компьютер.",
   "Play, pause, seek, volume and casting from the couch.":
@@ -647,7 +647,7 @@ const coverage: Record<string, string> = {
   "Turn pages, zoom and switch modes while you read on the big screen.":
     "Листайте страницы, приближайте и переключайте режимы, пока читаете на большом экране.",
   "One switch serves Harbor on your network. Scan a code below with your phone, or open an address on any device on the same Wi-Fi.":
-    "Один переключатель раздаёт Harbor в вашей сети. Отсканируйте код ниже телефоном или откройте адрес на любом устройстве в той же сети Wi-Fi.",
+    "Один переключатель раздаёт HAVOC CINE в вашей сети. Отсканируйте код ниже телефоном или откройте адрес на любом устройстве в той же сети Wi-Fi.",
   "Powers everything on this page: the web app, the phone remote, and the manga reader remote.":
     "Обеспечивает работу всего на этой странице: веб-приложения, пульта на телефоне и пульта для чтения манги.",
   "Flip the switch above and the addresses and scan codes appear here.":
@@ -672,12 +672,12 @@ const coverage: Record<string, string> = {
   "New York Times · bestseller lists": "New York Times · списки бестселлеров",
   "NYT Books API key": "Ключ API NYT Books",
   "Choose whether Harbor prefers direct and debrid sources, peer-to-peer torrents, or shows both.":
-    "Выберите, должен ли Harbor предпочитать прямые и debrid-источники, одноранговые торренты или показывать оба варианта.",
+    "Выберите, должен ли HAVOC CINE предпочитать прямые и debrid-источники, одноранговые торренты или показывать оба варианта.",
   "Save to library": "Save to library",
   "In library": "In library",
   "In your library": "In your library",
   'Right-click any title in Harbor or hit "Save to library" on its detail page to add it here.':
-    'Right-click any title in Harbor or hit "Save to library" on its detail page to add it here.',
+    'Right-click any title in HAVOC CINE or hit "Save to library" on its detail page to add it here.',
   "Add to all trackers": "Add to all trackers",
   "Remove from all trackers": "Remove from all trackers",
   "Remove from all trackers?": "Remove from all trackers?",

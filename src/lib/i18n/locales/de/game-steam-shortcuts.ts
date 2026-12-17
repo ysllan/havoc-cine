@@ -59,7 +59,7 @@ export default {
   "games.shortcuts.storeError": "Die Einstellungen konnten nicht gespeichert werden.",
   "games.shortcuts.shortcut_location": "Wähle den Steam-Ordner oder seinen userdata-Ordner.",
   "games.shortcuts.shortcut_account":
-    "Öffne Steam mit dem Konto dieser Verknüpfung und aktualisiere. Harbor muss dieselbe Steam-Installation verwenden.",
+    "Öffne Steam mit dem Konto dieser Verknüpfung und aktualisiere. HAVOC CINE muss dieselbe Steam-Installation verwenden.",
   "games.shortcuts.shortcut_missing":
     "Diese Verknüpfung existiert nicht mehr. Aktualisiere die Bibliothek.",
   "games.shortcuts.shortcut_executable":

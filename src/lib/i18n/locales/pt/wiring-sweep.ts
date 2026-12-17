@@ -65,9 +65,9 @@ const wiringSweep: Record<string, string> = {
     "Estilize {selector} e os pôsteres à direita serão atualizados em tempo real. Clique em Inserir modelo inicial para começar mais rápido.",
   "Click to copy": "Clique para copiar",
   "Copy {text}": "Copiar {text}",
-  "Harbor snippet": "Trecho do Harbor",
+  "Harbor snippet": "Trecho do HAVOC CINE",
   example: "exemplo",
-  "Harbor theme": "Tema do Harbor",
+  "Harbor theme": "Tema do HAVOC CINE",
   "Cheat sheet": "Guia rápido",
   "{file} is empty. Start typing to restyle Harbor.":
     "{file} está vazio. Comece a digitar para mudar o visual do Harbor.",
@@ -174,21 +174,21 @@ const wiringSweep: Record<string, string> = {
   "Theme author. Your published themes are tied to this account.":
     "Autor do tema. Os seus temas publicados estão vinculados a esta conta.",
   "Change password": "Alterar senha",
-  "Set a Harbor profile picture first": "Primeiro, defina uma foto de perfil do Harbor",
+  "Set a Harbor profile picture first": "Primeiro, defina uma foto de perfil do HAVOC CINE",
   "Re-sync from your Harbor profile picture":
-    "Sincronizar novamente a partir da sua foto de perfil do Harbor",
+    "Sincronizar novamente a partir da sua foto de perfil do HAVOC CINE",
   "Update photo": "Atualizar foto",
   "Remove community photo": "Remover foto da comunidade",
   "Remove your community photo": "Remover a sua foto da comunidade",
   "Show your Harbor profile picture on the community":
-    "Mostrar a sua foto de perfil do Harbor na comunidade",
+    "Mostrar a sua foto de perfil do HAVOC CINE na comunidade",
   "Use my photo": "Usar a minha foto",
   "Current password": "Senha atual",
   "Password updated": "Senha atualizada",
   "Update password": "Atualizar senha",
   "GPU shaders that sharpen lines and clean up gradients on anime as it plays. Pick a mode, Harbor handles the shaders.":
-    "Shaders de GPU que realçam as linhas e suavizam os gradientes dos animes durante a reprodução. Escolha um modo e o Harbor trata dos shaders.",
-  "Harbor, from a public domain frame": "Harbor, a partir de um fotograma em domínio público",
+    "Shaders de GPU que realçam as linhas e suavizam os gradientes dos animes durante a reprodução. Escolha um modo e o HAVOC CINE trata dos shaders.",
+  "Harbor, from a public domain frame": "HAVOC CINE, a partir de um fotograma em domínio público",
   "One-time setup downloads the shader pack (about 1 MB) into Harbor. No files to hunt down.":
     "A configuração inicial baixa o pacote de shaders (cerca de 1 MB) no Harbor. Não é preciso procurar arquivos.",
   "Downloading shaders…": "Baixando shaders…",
@@ -341,7 +341,7 @@ const wiringSweep: Record<string, string> = {
   "Reconnecting to your computer": "Reconectando ao seu computador",
   "Reader closed on your computer": "O leitor foi fechado no seu computador",
   "Open a manga on Harbor to control the reader from here.":
-    "Abra um mangá no Harbor para controlar o leitor por aqui.",
+    "Abra um mangá no HAVOC CINE para controlar o leitor por aqui.",
   "Your computer": "Seu computador",
   Reconnecting: "Reconectando",
   "Read on this device": "Ler neste dispositivo",
@@ -369,7 +369,7 @@ const wiringSweep: Record<string, string> = {
   "Google Books API key": "Chave de API do Google Books",
   "Loading models…": "Carregando modelos…",
   "Storage is full. Clear Harbor cache storage, then try saving again.":
-    "O armazenamento está cheio. Limpe o armazenamento de cache do Harbor e tente salvar novamente.",
+    "O armazenamento está cheio. Limpe o armazenamento de cache do HAVOC CINE e tente salvar novamente.",
   "DeepSeek model is working.": "O modelo do DeepSeek está funcionando.",
   "Translation test failed": "Falha no teste de tradução",
   Translation: "Tradução",
@@ -391,7 +391,7 @@ const wiringSweep: Record<string, string> = {
   "My eBooks": "Meus eBooks",
   "Choose eBook folder": "Escolher pasta de eBooks",
   "Folder selection is available in the Harbor app":
-    "A seleção de pastas está disponível no aplicativo Harbor",
+    "A seleção de pastas está disponível no aplicativo HAVOC CINE",
   "Read eBook files you already have": "Leia arquivos de eBook que você já possui",
   "Enable {name}": "Ativar {name}",
   "Update repository": "Atualizar repositório",
@@ -401,7 +401,7 @@ const wiringSweep: Record<string, string> = {
   "Could not load that eBook extension repository":
     "Não foi possível carregar esse repositório de extensões de eBook",
   "eBook extensions use Harbor’s isolated worker, HTTP bridge, and HTML parser—the same sandbox used by Manga extensions. Only add repositories you trust.":
-    "As extensões de eBook usam o processo isolado, a ponte HTTP e o analisador de HTML do Harbor, o mesmo ambiente restrito usado pelas extensões de mangá. Adicione apenas repositórios em que você confia.",
+    "As extensões de eBook usam o processo isolado, a ponte HTTP e o analisador de HTML do HAVOC CINE, o mesmo ambiente restrito usado pelas extensões de mangá. Adicione apenas repositórios em que você confia.",
   "No repositories yet. Add one above to browse eBook extensions.":
     "Ainda não há repositórios. Adicione um acima para explorar extensões de eBook.",
   "{count} connected": "{count} conectados",
@@ -411,22 +411,22 @@ const wiringSweep: Record<string, string> = {
   "Build your own": "Crie sua própria",
   "living library.": "biblioteca viva.",
   "Connect books you own, trusted reading sources, and metadata services. Harbor keeps the shelf coherent while every source stays under your control.":
-    "Conecte livros que você possui, fontes de leitura confiáveis e serviços de metadados. O Harbor mantém a estante organizada, enquanto cada fonte permanece sob seu controle.",
+    "Conecte livros que você possui, fontes de leitura confiáveis e serviços de metadados. O HAVOC CINE mantém a estante organizada, enquanto cada fonte permanece sob seu controle.",
   "Source overview": "Visão geral das fontes",
   Repositories: "Repositórios",
   "Private reading collection": "Coleção de leitura privada",
   Contents: "Sumário",
   "eBook source settings": "Configurações das fontes de eBook",
   "Your shelf, your rules.": "Sua estante, suas regras.",
-  "Harbor never hosts your books.": "O Harbor nunca hospeda seus livros.",
+  "Harbor never hosts your books.": "O HAVOC CINE nunca hospeda seus livros.",
   "01 · Collection": "01 · Coleção",
   "Library sources": "Fontes da biblioteca",
   "Manage every place Harbor can read from, whether it lives on disk or across the web.":
-    "Gerencie todos os locais dos quais o Harbor pode ler, estejam eles no disco ou na internet.",
+    "Gerencie todos os locais dos quais o HAVOC CINE pode ler, estejam eles no disco ou na internet.",
   "02 · Enrichment": "02 · Enriquecimento",
   "Library intelligence": "Inteligência da biblioteca",
   "Shape the metadata and reading language Harbor uses without changing your original files.":
-    "Defina os metadados e o idioma de leitura usados pelo Harbor sem alterar seus arquivos originais.",
+    "Defina os metadados e o idioma de leitura usados pelo HAVOC CINE sem alterar seus arquivos originais.",
   "03 · Expand": "03 · Expandir",
   "Extension dock": "Central de extensões",
   "Bring trusted source packages aboard through Harbor’s isolated extension worker.":
@@ -478,7 +478,7 @@ const wiringSweep: Record<string, string> = {
   "Episodes that air after you add a series grab themselves":
     "Os episódios que forem ao ar depois que você adicionar uma série serão baixados automaticamente",
   "Add a series above and Harbor will grab each new episode as it airs, on your terms.":
-    "Adicione uma série acima e o Harbor baixará cada novo episódio assim que for ao ar, de acordo com suas preferências.",
+    "Adicione uma série acima e o HAVOC CINE baixará cada novo episódio assim que for ao ar, de acordo com suas preferências.",
   "Checking...": "Verificando...",
   "Check now": "Verificar agora",
   "{count} grabbed": "Total baixado: {count}",
@@ -504,7 +504,7 @@ const wiringSweep: Record<string, string> = {
   "Not valid JSON. The file may be corrupted.": "JSON inválido. O arquivo pode estar corrompido.",
   "File is not a Harbor layout profile.": "O arquivo não é um perfil de layout do Harbor.",
   "Unsupported profile version ({version}). Update Harbor or use an older profile.":
-    "Versão de perfil incompatível ({version}). Atualize o Harbor ou use um perfil mais antigo.",
+    "Versão de perfil incompatível ({version}). Atualize o HAVOC CINE ou use um perfil mais antigo.",
   "Profile file has no chrome config.":
     "O arquivo de perfil não contém a configuração dos elementos da interface.",
   "Mute / Unmute": "Silenciar / Ativar som",

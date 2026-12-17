@@ -19,7 +19,7 @@ export default {
   "games.pokemon.guideSourceNote":
     "Lisez le guide original ou ouvrez-le ici lorsque la source est disponible.",
   "games.pokemon.readGuide": "Lire sur Bulbapedia",
-  "games.pokemon.readInside": "Lire dans Harbor",
+  "games.pokemon.readInside": "Lire dans HAVOC CINE",
   "games.pokemon.closeReader": "Fermer le lecteur",
   "games.pokemon.downloadImage": "Télécharger l’image de {name}",
   "games.pokemon.imageSaved": "Image de {name} enregistrée",

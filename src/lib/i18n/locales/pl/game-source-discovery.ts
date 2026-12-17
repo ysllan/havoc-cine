@@ -15,7 +15,7 @@ export default {
   "games.sources.batch.failedFile": "Nie udało się przygotować {file}.",
 
   "games.sources.batch.restart":
-    "Uruchom ponownie Harbor po aktualizacji, aby pobrać wybrane pliki razem.",
+    "Uruchom ponownie HAVOC CINE po aktualizacji, aby pobrać wybrane pliki razem.",
 
   "games.torrent.start": "Pobierz pliki",
 
@@ -24,7 +24,7 @@ export default {
   "games.sources.verification.action": "Zweryfikuj źródło",
 
   "games.sources.verification.waiting":
-    "Dokończ weryfikację w oknie źródła. Harbor sprawdzi następnie jego katalog.",
+    "Dokończ weryfikację w oknie źródła. HAVOC CINE sprawdzi następnie jego katalog.",
 
   "games.sources.source_verify_busy":
     "Trwa weryfikacja innego źródła. Najpierw ją dokończ lub zamknij tamto okno.",
@@ -36,26 +36,26 @@ export default {
     "Upłynął limit czasu weryfikacji. Spróbuj ponownie, gdy będziesz gotowy.",
 
   "games.sources.source_verify_unavailable":
-    "Zaktualizuj i uruchom ponownie Harbor, aby zweryfikować to źródło.",
+    "Zaktualizuj i uruchom ponownie HAVOC CINE, aby zweryfikować to źródło.",
 
   "games.sources.browser.direct": "Pobieranie bezpośrednie",
 
   "games.sources.site.title": "Otwórz stronę",
   "games.sources.site.note":
-    "Wklej stronę pobierania z dowolnej witryny. Harbor otworzy ją we własnym oknie, wybierzesz tam plik, a on trafi do Harbora.",
+    "Wklej stronę pobierania z dowolnej witryny. HAVOC CINE otworzy ją we własnym oknie, wybierzesz tam plik, a on trafi do Harbora.",
   "games.sources.site.url": "Odnośnik do strony",
   "games.sources.site.open": "Otwórz stronę",
   "games.sources.site.invalid": "To musi być publiczny odnośnik https.",
   "games.sources.browser.intro":
     "Konto debrid nie jest potrzebne. Wybierz plik w {host}, a potem miejsce zapisu w Harbor.",
   "games.sources.browser.fallback":
-    "Jeśli pobieranie nie zacznie się samo, użyj zapasowego odnośnika, który {host} pokazuje na stronie. Harbor i tak przechwyci plik.",
+    "Jeśli pobieranie nie zacznie się samo, użyj zapasowego odnośnika, który {host} pokazuje na stronie. HAVOC CINE i tak przechwyci plik.",
 
   "games.sources.browser.choose": "Wybierz plik w {host}",
 
-  "games.sources.browser.waiting": "Wybierz plik w oknie {host}. Harbor zapyta, gdzie go zapisać.",
+  "games.sources.browser.waiting": "Wybierz plik w oknie {host}. HAVOC CINE zapyta, gdzie go zapisać.",
 
-  "games.sources.browser.selected": "Gotowy do pobrania w Harbor",
+  "games.sources.browser.selected": "Gotowy do pobrania w HAVOC CINE",
 
   "games.sources.browser.another": "Wybierz inny plik",
 
@@ -66,7 +66,7 @@ export default {
     "Upłynął czas wyboru pliku. Otwórz {host} ponownie, aby wybrać plik.",
 
   "games.sources.browser.restart":
-    "Uruchom ponownie Harbor po aktualizacji, aby pobierać bezpośrednio z {host}.",
+    "Uruchom ponownie HAVOC CINE po aktualizacji, aby pobierać bezpośrednio z {host}.",
 
   "games.sources.retrySavedCatalog": "Ponów odczyt zapisanego katalogu",
 
@@ -120,7 +120,7 @@ export default {
   "games.sources.platform.other": "Wersja {platform} · nienatywna dla {host}",
 
   "games.sources.platform.otherNote":
-    "Wybierz wersję dla swojego systemu. Harbor nie może natywnie zainstalować ani uruchomić tego pakietu na tym urządzeniu.",
+    "Wybierz wersję dla swojego systemu. HAVOC CINE nie może natywnie zainstalować ani uruchomić tego pakietu na tym urządzeniu.",
 
   "games.sources.platform.unknown": "Nie podano platformy",
 
@@ -128,7 +128,7 @@ export default {
     "Źródło nie określa systemu operacyjnego pakietu. Przed pobraniem sprawdź informacje wydawcy.",
 
   "games.sources.platform.browseNote":
-    "Użyj Harbor na komputerze, aby pobierać pliki lokalnych gier i nimi zarządzać.",
+    "Użyj HAVOC CINE na komputerze, aby pobierać pliki lokalnych gier i nimi zarządzać.",
 
   "games.sources.platform.browse": "Wersja dla {platform}",
 
@@ -138,9 +138,9 @@ export default {
 
   "games.sources.art.torrent": "Pobieranie torrenta",
 
-  "games.sources.art.engine": "Silnik torrentów Harbor",
+  "games.sources.art.engine": "Silnik torrentów HAVOC CINE",
 
-  "games.sources.art.reviewTorrent": "Pobierz w Harbor",
+  "games.sources.art.reviewTorrent": "Pobierz w HAVOC CINE",
 
   "games.sources.ad.note": "Przygotuj ten plik w AllDebrid, a następnie wybierz miejsce zapisu.",
 
@@ -192,7 +192,7 @@ export default {
 
   "games.sources.discovery.change": "Zmień odnośnik",
 
-  "games.sources.discovery.harbor": "Katalog Harbor",
+  "games.sources.discovery.harbor": "Katalog HAVOC CINE",
 
   "games.sources.discovery.community": "Katalog zgodny z Hydra",
 
@@ -261,7 +261,7 @@ export default {
   "games.sources.links.account":
     "Usługa odrzuciła połączenie. Sprawdź klucz w ustawieniach źródeł.",
 
-  "games.sources.links.rate": "Usługa poprosiła Harbor o odczekanie. Spróbuj ponownie za chwilę.",
+  "games.sources.links.rate": "Usługa poprosiła HAVOC CINE o odczekanie. Spróbuj ponownie za chwilę.",
 
   "games.sources.links.limit": "Usługa zwróciła zbyt wiele plików do jednoczesnego przejrzenia.",
 
@@ -275,7 +275,7 @@ export default {
 
   "games.sources.links.destination": "Wybierz miejsce zapisu",
 
-  "games.sources.links.desktop": "Otwórz Harbor na komputerze, aby pobrać pliki.",
+  "games.sources.links.desktop": "Otwórz HAVOC CINE na komputerze, aby pobrać pliki.",
 
   "games.sources.web.web": "Pobieranie z sieci",
 
@@ -305,7 +305,7 @@ export default {
   "games.sources.web.again": "Uruchom kolejne zadanie",
 
   "games.sources.web.storage":
-    "Harbor nie mógł zapisać zadania. Nie zostanie ono ponownie wysłane automatycznie.",
+    "HAVOC CINE nie mógł zapisać zadania. Nie zostanie ono ponownie wysłane automatycznie.",
 
   "games.sources.web.preparing": "Przygotowywanie w TorBox",
 
@@ -396,7 +396,7 @@ export default {
   "games.sources.pm.select": "Użyj tego transferu",
 
   "games.sources.pm.review":
-    "Wybierz przesłany transfer. Harbor nie może automatycznie dopasować jego źródła.",
+    "Wybierz przesłany transfer. HAVOC CINE nie może automatycznie dopasować jego źródła.",
 
   "games.sources.pm.retry": "Ponów transfer",
 

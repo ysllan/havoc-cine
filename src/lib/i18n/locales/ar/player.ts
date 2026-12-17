@@ -506,7 +506,7 @@ const player: Record<string, string> = {
   "Couldn't reload the stream. Try picking another source.":
     "تعذّر إعادة تحميل البث. جرّب اختيار مصدر آخر.",
   "Harbor's streaming server only runs in the desktop app.":
-    "لا يعمل خادم البث الخاص بـ Harbor إلا في تطبيق الكمبيوتر.",
+    "لا يعمل خادم البث الخاص بـ HAVOC CINE إلا في تطبيق الكمبيوتر.",
   "Restarting the streaming server…": "جارٍ إعادة تشغيل خادم البث…",
   "Couldn't restart the streaming server.": "تعذّر إعادة تشغيل خادم البث.",
   "The streaming server didn't come back up.": "لم يعد خادم البث إلى العمل.",

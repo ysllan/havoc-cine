@@ -53,7 +53,7 @@ const wiringSweep2: Record<string, string> = {
   "Same-genre picks from your installed sources": "Seleções do mesmo gênero nas fontes instaladas",
   "This chapter could not be loaded.": "Não foi possível carregar este capítulo.",
   "Every surface in Harbor maps to one of these 12 variables.":
-    "Cada superfície do Harbor é vinculada a uma destas 12 variáveis.",
+    "Cada superfície do HAVOC CINE é vinculada a uma destas 12 variáveis.",
   "Font tokens": "Tokens de fonte",
   "Set on the root. Override any to swap typography.":
     "Defina-os na raiz. Sobrescreva qualquer um deles para trocar a tipografia.",
@@ -62,7 +62,7 @@ const wiringSweep2: Record<string, string> = {
     "Curvas de transição compartilhadas. Use-as em qualquer lugar onde houver uma transição.",
   "window.harbor API": "API window.harbor",
   "Call these from onclick handlers or your theme JS. They are stable and safe: each one drives the real Harbor feature, so your chrome never goes stale when Harbor adds menu items.":
-    "Chame-os em manipuladores onclick ou no JavaScript do seu tema. Eles são estáveis e seguros: cada um aciona o recurso real do Harbor, assim a sua interface nunca fica desatualizada quando o Harbor adiciona itens de menu.",
+    "Chame-os em manipuladores onclick ou no JavaScript do seu tema. Eles são estáveis e seguros: cada um aciona o recurso real do HAVOC CINE, assim a sua interface nunca fica desatualizada quando o HAVOC CINE adiciona itens de menu.",
   "Root data attributes": "Atributos de dados da raiz",
   "Set on <html>. Use them to scope styles to a specific layout/card/button choice.":
     "Defina-os em <html>. Use-os para restringir os estilos a uma opção específica de layout, cartão ou botão.",
@@ -209,10 +209,10 @@ const wiringSweep2: Record<string, string> = {
     "Esse é todo o segredo. Um arquivo chamado {example} vai direto para o espaço correspondente. Só importa o nome antes de .png; letras maiúsculas e espaços são ignorados.",
   "Any size works, we optimize it": "Qualquer tamanho serve, nós otimizamos",
   "Drop in art at any resolution. Harbor resizes and compresses anything oversized for you, so nothing gets skipped for being too big. Square PNGs with a transparent background look best.":
-    "Adicione arte em qualquer resolução. O Harbor redimensiona e compacta tudo o que for grande demais para você, assim nada é ignorado por ser muito grande. PNGs quadrados com fundo transparente oferecem o melhor resultado.",
+    "Adicione arte em qualquer resolução. O HAVOC CINE redimensiona e compacta tudo o que for grande demais para você, assim nada é ignorado por ser muito grande. PNGs quadrados com fundo transparente oferecem o melhor resultado.",
   "Animated GIFs are welcome": "GIFs animados são bem-vindos",
   "Want a badge that moves? Drop in a GIF up to 8 MB. Harbor shrinks it down and converts it to a lightweight animated format so it stays crisp and loads fast. Keep it small and looping.":
-    "Quer um selo que se mova? Adicione um GIF de até 8 MB. O Harbor reduz o tamanho e o converte em um formato animado leve para manter a nitidez e carregar rapidamente. Mantenha-o pequeno e em repetição contínua.",
+    "Quer um selo que se mova? Adicione um GIF de até 8 MB. O HAVOC CINE reduz o tamanho e o converte em um formato animado leve para manter a nitidez e carregar rapidamente. Mantenha-o pequeno e em repetição contínua.",
   "Three ways to add art": "Três maneiras de adicionar arte",
   "Click any single slot to pick one file, select many PNGs at once, or drop a whole .zip of them. Named files land in their slots automatically, the rest you can place by hand.":
     "Clique em um espaço para escolher um arquivo, selecione vários PNGs de uma só vez ou solte um .zip inteiro com eles. Os arquivos nomeados vão automaticamente para seus espaços; você pode posicionar os demais manualmente.",
@@ -255,7 +255,7 @@ const wiringSweep2: Record<string, string> = {
   "Syncs to your {services}": "Sincroniza com seus {services}",
   "Play trailer": "Reproduzir trailer",
   "Open on computer": "Abrir no computador",
-  "Send this title to your Harbor app": "Enviar este título para o app Harbor",
+  "Send this title to your Harbor app": "Enviar este título para o app HAVOC CINE",
   "Saved to your favorites": "Salvo nos seus favoritos",
   "Save to your favorites": "Salvar nos seus favoritos",
   "Add to your watchlist": "Adicionar à sua lista para assistir",
@@ -320,7 +320,7 @@ const wiringSweep2: Record<string, string> = {
   "Preparing book…": "Preparando o livro…",
   "{title} cover": "Capa de {title}",
   "{title} internal cover": "Capa interna de {title}",
-  "Harbor Reader": "Leitor Harbor",
+  "Harbor Reader": "Leitor HAVOC CINE",
   "Bookmark current passage": "Marcar o trecho atual",
   "Show translation": "Mostrar tradução",
   "Show original language": "Mostrar idioma original",
@@ -407,10 +407,10 @@ const wiringSweep2: Record<string, string> = {
   "New badge unlocked": "Novo emblema desbloqueado",
   "Congrats! Tap to view your badges.": "Parabéns! Toque para ver os seus emblemas.",
   "{staff} requested your diagnostics": "{staff} solicitou seus dados de diagnóstico",
-  "Harbor Staff": "Equipe da Harbor",
+  "Harbor Staff": "Equipe da HAVOC CINE",
   "New profile comment": "Novo comentário no perfil",
   "The eBook download was canceled.": "O download do eBook foi cancelado.",
-  "Harbor eBook": "eBook da Harbor",
+  "Harbor eBook": "eBook da HAVOC CINE",
   "This eBook is not connected to an installed source.":
     "Este eBook não está conectado a uma fonte instalada.",
   "Loading chapter list…": "Carregando lista de capítulos…",

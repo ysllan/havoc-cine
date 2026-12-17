@@ -4,7 +4,7 @@ export default {
   "games.searchUi.aiPlaceholder": "Descrivi un gioco, un’atmosfera o cosa vorresti giocare…",
   "games.searchUi.guide": "Cerca per titolo, poi affina i risultati con i filtri.",
   "games.searchUi.aiGuide":
-    "Descrivi cosa cerchi. Harbor verifica i suggerimenti dell’IA nel catalogo Steam.",
+    "Descrivi cosa cerchi. HAVOC CINE verifica i suggerimenti dell’IA nel catalogo Steam.",
   "games.searchUi.web": "Contesto web",
   "games.searchUi.settings": "Impostazioni IA",
   "games.searchUi.setup": "Collega il tuo fornitore di IA",

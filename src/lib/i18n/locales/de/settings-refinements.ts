@@ -29,7 +29,7 @@ const settingsRefinements: Record<string, string> = {
     "Aktivitäten aus Addons mit Inhalten für Erwachsene werden nie auf Discord angezeigt.",
   "Ad skipping": "Werbung überspringen",
   "Add TMDB for more catalogs and artwork. Other providers add the features listed below. You can use Harbor with Cinemeta without adding a key.":
-    "Füge TMDB für weitere Kataloge und Bilder hinzu. Andere Anbieter ergänzen die unten aufgeführten Funktionen. Harbor lässt sich mit Cinemeta auch ohne Schlüssel nutzen.",
+    "Füge TMDB für weitere Kataloge und Bilder hinzu. Andere Anbieter ergänzen die unten aufgeführten Funktionen. HAVOC CINE lässt sich mit Cinemeta auch ohne Schlüssel nutzen.",
   "Add a timer beside Downloads. Pause playback after a set time or number of episodes.":
     "Einen Timer neben Downloads hinzufügen. Pausiert die Wiedergabe nach einer festgelegten Zeit oder Anzahl von Folgen.",
   "Add an API key to use this source.":
@@ -89,13 +89,13 @@ const settingsRefinements: Record<string, string> = {
   "Between episodes": "Zwischen Episoden",
   "Between episodes on the TV": "Zwischen Episoden auf dem Fernseher",
   "Bring your anime list into Harbor and update your episode count as you watch. Your existing progress is kept.":
-    "Übernimm deine Anime-Liste in Harbor und aktualisiere die Episodenzahl beim Schauen. Dein bisheriger Fortschritt bleibt erhalten.",
+    "Übernimm deine Anime-Liste in HAVOC CINE und aktualisiere die Episodenzahl beim Schauen. Dein bisheriger Fortschritt bleibt erhalten.",
   "Bringing your Stremio library?": "Deine Stremio-Mediathek mitnehmen?",
   "Browse by story arc on supported shows, such as One Piece. Requires a TMDB key.":
     "Durchsuche unterstützte Serien wie One Piece nach Handlungsbogen. Erfordert einen TMDB-Schlüssel.",
   "Browse pages": "Seiten durchsuchen",
   "Browse your anime lists in Harbor and update your episode progress as you watch. Sign in to AniList to connect.":
-    "Durchsuche deine Anime-Listen in Harbor und aktualisiere deinen Folgenfortschritt beim Ansehen. Melde dich zum Verbinden bei AniList an.",
+    "Durchsuche deine Anime-Listen in HAVOC CINE und aktualisiere deinen Folgenfortschritt beim Ansehen. Melde dich zum Verbinden bei AniList an.",
   "Browser details": "Browserdetails",
   "Build a named filter once, then apply it in the source picker to trim a noisy stream list down to exactly what you want.":
     "Erstelle einen benannten Filter und wende ihn in der Quellenauswahl an, um lange Streamlisten auf deine Wünsche einzugrenzen.",
@@ -141,13 +141,13 @@ const settingsRefinements: Record<string, string> = {
     "Wähle die Dienste aus, die beim Stöbern auf deinem Fernseher erscheinen sollen.",
   "Choose the streams you prefer.": "Wähle deine bevorzugten Streams.",
   "Choose what happens when you close, minimize, or switch away from Harbor.":
-    "Lege fest, was beim Schließen, Minimieren oder Verlassen von Harbor passiert.",
+    "Lege fest, was beim Schließen, Minimieren oder Verlassen von HAVOC CINE passiert.",
   "Choose when Harbor asks you to pick a profile. Timed prompts appear when you return to Harbor.":
-    "Lege fest, wann Harbor nach einem Profil fragt. Zeitgesteuerte Abfragen erscheinen, wenn du zu Harbor zurückkehrst.",
+    "Lege fest, wann HAVOC CINE nach einem Profil fragt. Zeitgesteuerte Abfragen erscheinen, wenn du zu HAVOC CINE zurückkehrst.",
   "Choose when the next episode starts and when Harbor checks that you are still watching.":
-    "Lege fest, wann die nächste Episode startet und wann Harbor fragt, ob du noch zuschaust.",
+    "Lege fest, wann die nächste Episode startet und wann HAVOC CINE fragt, ob du noch zuschaust.",
   "Choose where Harbor searches for subtitles. Results from enabled sources appear together, with duplicates removed.":
-    "Wähle, wo Harbor nach Untertiteln sucht. Ergebnisse aktivierter Quellen werden zusammengeführt und Duplikate entfernt.",
+    "Wähle, wo HAVOC CINE nach Untertiteln sucht. Ergebnisse aktivierter Quellen werden zusammengeführt und Duplikate entfernt.",
   "Choose where videos and eBooks are saved, and how their folders are organized.":
     "Wähle, wo Videos und E-Books gespeichert und wie ihre Ordner organisiert werden.",
   "Choose whether to block requests to known advertising, analytics, and tracking services.":
@@ -186,7 +186,7 @@ const settingsRefinements: Record<string, string> = {
   "Connect {service}": "{service} verbinden",
   "Contact & credit": "Kontakt & Namensnennung",
   "Control what appears on your Discord profile while you use Harbor.":
-    "Lege fest, was während der Nutzung von Harbor in deinem Discord-Profil erscheint.",
+    "Lege fest, was während der Nutzung von HAVOC CINE in deinem Discord-Profil erscheint.",
   "Controls how bright highlights are reduced to fit your display. The diagrams illustrate each curve.":
     "Steuert, wie helle Bildbereiche an deinen Bildschirm angepasst werden. Die Diagramme zeigen die jeweiligen Kurven.",
   "Converts video to 8-bit color for compatibility with older graphics cards. This disables HDR.":
@@ -214,7 +214,7 @@ const settingsRefinements: Record<string, string> = {
   "Couldn't copy the address. Select it above and copy it manually.":
     "Die Adresse konnte nicht kopiert werden. Markiere sie oben und kopiere sie manuell.",
   "Couldn't reach Harbor. Check your connection and try again.":
-    "Harbor ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
+    "HAVOC CINE ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
   "Covers everything. The taskbar is hidden.":
     "Füllt den ganzen Bildschirm. Die Taskleiste ist ausgeblendet.",
   "Create a stream filter": "Streamfilter erstellen",
@@ -222,19 +222,19 @@ const settingsRefinements: Record<string, string> = {
     "Erstelle ein Theme oder teile ein selbst gestaltetes mit der Harbor-Community.",
   "Create my account": "Mein Konto erstellen",
   "Create profiles for the people who use Harbor. Each can have its own appearance, settings, and PIN.":
-    "Erstelle Profile für alle, die Harbor nutzen. Jedes kann ein eigenes Aussehen, eigene Einstellungen und eine PIN haben.",
+    "Erstelle Profile für alle, die HAVOC CINE nutzen. Jedes kann ein eigenes Aussehen, eigene Einstellungen und eine PIN haben.",
   "Create your Harbor account": "Harbor-Konto erstellen",
   "Create your first filter with the stream quality you prefer.":
     "Erstelle deinen ersten Filter mit deiner bevorzugten Streamqualität.",
   "Custom color": "Eigene Farbe",
   "Customize Harbor with your own CSS, JavaScript, and HTML. Changes apply as you type.":
-    "Passe Harbor mit eigenem CSS, JavaScript und HTML an. Änderungen werden während der Eingabe angewendet.",
+    "Passe HAVOC CINE mit eigenem CSS, JavaScript und HTML an. Änderungen werden während der Eingabe angewendet.",
   "Default Downloads folder": "Standard-Downloadordner",
   "Delete this rule?": "Diese Regel löschen?",
   "Describe the problem in one sentence.": "Beschreibe das Problem in einem Satz.",
   "Describe the result you were after.": "Beschreibe das erwartete Ergebnis.",
   "Describe what Harbor did instead, including any message on screen.":
-    "Beschreibe, was Harbor stattdessen getan hat, einschließlich angezeigter Meldungen.",
+    "Beschreibe, was HAVOC CINE stattdessen getan hat, einschließlich angezeigter Meldungen.",
   "Device compatibility": "Gerätekompatibilität",
   "Discovery languages": "Sprachen zum Entdecken",
   "Down the river": "Den Fluss hinab",
@@ -258,7 +258,7 @@ const settingsRefinements: Record<string, string> = {
   "Enter one mpv option per line, such as brightness=5. These override the video settings on other pages. Incorrect options can affect playback. Restart playback to apply changes.":
     "Gib pro Zeile eine mpv-Option ein, etwa brightness=5. Sie überschreiben die Videoeinstellungen anderer Seiten. Falsche Optionen können die Wiedergabe beeinträchtigen. Starte sie neu, um Änderungen anzuwenden.",
   "Every icon and animation drawn for Harbor, who drew them, and how to take one with you.":
-    "Alle für Harbor gestalteten Symbole und Animationen, ihre Urheber und wie du sie mitnehmen kannst.",
+    "Alle für HAVOC CINE gestalteten Symbole und Animationen, ihre Urheber und wie du sie mitnehmen kannst.",
   "Example scores with your settings.": "Beispielbewertungen mit deinen Einstellungen.",
   "Excludes streams with fewer seeders or no seeder count. Leave blank or enter 0 for any.":
     "Schließt Streams mit weniger Seedern oder ohne Seeder-Angabe aus. Leer lassen oder 0 eingeben, um alle zuzulassen.",
@@ -279,7 +279,7 @@ const settingsRefinements: Record<string, string> = {
   "Forget remote streaming server": "Entfernten Streamingserver vergessen",
   "Forgot password?": "Passwort vergessen?",
   "GPU shaders that reshape the picture as it plays: Anime4K upscaling, HDR tone-mapping, neural upscalers, and sharpeners. Download the ones you want and Harbor applies them in the mpv engine.":
-    "GPU-Shader verändern das Bild während der Wiedergabe: Anime4K-Skalierung, HDR-Tonemapping, neuronale Skalierung und Schärfung. Lade die gewünschten Shader herunter; Harbor wendet sie in mpv an.",
+    "GPU-Shader verändern das Bild während der Wiedergabe: Anime4K-Skalierung, HDR-Tonemapping, neuronale Skalierung und Schärfung. Lade die gewünschten Shader herunter; HAVOC CINE wendet sie in mpv an.",
   "Get SVP": "SVP herunterladen",
   "Get release alerts in Discord or Telegram. Connect a destination, then choose the sources and rules for your alerts.":
     "Erhalte Neuerscheinungsbenachrichtigungen in Discord oder Telegram. Verbinde ein Ziel und wähle Quellen und Regeln für deine Meldungen.",
@@ -299,28 +299,28 @@ const settingsRefinements: Record<string, string> = {
   "Handles need at least one letter.":
     "Benutzernamen müssen mindestens einen Buchstaben enthalten.",
   "Harbor Discover showing Steamboat Willie and The General":
-    "Harbor Discover mit Steamboat Willie und The General",
+    "HAVOC CINE Discover mit Steamboat Willie und The General",
   "Harbor checks the receiving device and uses ffmpeg when the stream needs conversion.":
-    "Harbor prüft das empfangende Gerät und nutzt ffmpeg, wenn der Stream umgewandelt werden muss.",
+    "HAVOC CINE prüft das empfangende Gerät und nutzt ffmpeg, wenn der Stream umgewandelt werden muss.",
   "Harbor could not apply the P2P setting. Reopen Harbor to try again.":
-    "Harbor konnte die P2P-Einstellung nicht anwenden. Öffne Harbor erneut, um es noch einmal zu versuchen.",
+    "HAVOC CINE konnte die P2P-Einstellung nicht anwenden. Öffne HAVOC CINE erneut, um es noch einmal zu versuchen.",
   "Harbor couldn't check the SVP installation. Try again.":
-    "Harbor konnte die SVP-Installation nicht prüfen. Versuche es erneut.",
+    "HAVOC CINE konnte die SVP-Installation nicht prüfen. Versuche es erneut.",
   "Harbor looks for subtitles in this order. Put your preferred language first.":
-    "Harbor sucht Untertitel in dieser Reihenfolge. Setze deine bevorzugte Sprache an die erste Stelle.",
+    "HAVOC CINE sucht Untertitel in dieser Reihenfolge. Setze deine bevorzugte Sprache an die erste Stelle.",
   "Harbor on your other devices: the web app, the phone remote, and the manga reader remote.":
-    "Harbor auf deinen anderen Geräten: Web-App, Handyfernbedienung und Manga-Leser-Fernbedienung.",
+    "HAVOC CINE auf deinen anderen Geräten: Web-App, Handyfernbedienung und Manga-Leser-Fernbedienung.",
   "Harbor profile showing watch statistics":
     "Harbor-Profil mit Statistiken zu angesehenen Inhalten",
   "Harbor uses its own community server. You can point it at a server you run yourself.":
-    "Harbor nutzt seinen eigenen Community-Server. Du kannst stattdessen einen selbst betriebenen Server eintragen.",
+    "HAVOC CINE nutzt seinen eigenen Community-Server. Du kannst stattdessen einen selbst betriebenen Server eintragen.",
   "Harbor's built-in peer-to-peer engine, its self-test, and any streaming server you point it at.":
     "Harbors integrierte Peer-to-Peer-Engine, ihr Selbsttest und deine eingerichteten Streamingserver.",
   "Harbor's licence, the projects it is built on, and the people and services that make it possible.":
     "Harbors Lizenz, die zugrunde liegenden Projekte und die Menschen und Dienste, die es ermöglichen.",
   "Harbor's remote server isn't responding on port {WEB_PORT}. Check that the desktop server is running, or turn this setting off and on to restart it.":
     "Harbors entfernter Server antwortet nicht auf Port {WEB_PORT}. Prüfe, ob der Desktopserver läuft, oder schalte diese Einstellung aus und wieder ein, um ihn neu zu starten.",
-  "Harbor, with a few classics.": "Harbor mit ein paar Klassikern.",
+  "Harbor, with a few classics.": "HAVOC CINE mit ein paar Klassikern.",
   "Help & about": "Hilfe & Info",
   "Hex color": "Hex-Farbe",
   "Hide suspicious files, mismatched releases, likely camera recordings and trailers. Also check file sizes and season packs.":
@@ -329,9 +329,9 @@ const settingsRefinements: Record<string, string> = {
   "High loads sharper artwork. Choose Balanced if browsing feels slow. This does not affect video quality.":
     "Hoch lädt schärfere Bilder. Wähle Ausgewogen, wenn das Durchsuchen langsam ist. Die Videoqualität bleibt unverändert.",
   "How long Harbor waits for each addon to return results.":
-    "Wie lange Harbor auf Ergebnisse jedes Add-ons wartet.",
+    "Wie lange HAVOC CINE auf Ergebnisse jedes Add-ons wartet.",
   "How much does this affect your use of Harbor?":
-    "Wie stark beeinträchtigt das deine Nutzung von Harbor?",
+    "Wie stark beeinträchtigt das deine Nutzung von HAVOC CINE?",
   "How to connect Discord": "So verbindest du Discord",
   "How to connect Telegram": "So verbindest du Telegram",
   "How video plays, how it looks, and what happens between episodes.":
@@ -353,9 +353,9 @@ const settingsRefinements: Record<string, string> = {
   "Install SVP and check again before enabling it.":
     "Installiere SVP und prüfe erneut, bevor du es aktivierst.",
   "Install SVP with its VapourSynth components, then check again so Harbor can find them.":
-    "Installiere SVP mit den VapourSynth-Komponenten und prüfe erneut, damit Harbor sie findet.",
+    "Installiere SVP mit den VapourSynth-Komponenten und prüfe erneut, damit HAVOC CINE sie findet.",
   "Install icon packs or upload your own image for every award. Packs are hosted by their makers, not bundled with Harbor.":
-    "Installiere Symbolpakete oder lade für jede Auszeichnung ein eigenes Bild hoch. Die Pakete werden von ihren Erstellern gehostet und nicht mit Harbor ausgeliefert.",
+    "Installiere Symbolpakete oder lade für jede Auszeichnung ein eigenes Bild hoch. Die Pakete werden von ihren Erstellern gehostet und nicht mit HAVOC CINE ausgeliefert.",
   "Install updates, try beta builds, and keep a copy of your setup.":
     "Installiere Updates, teste Betaversionen und sichere deine Einrichtung.",
   "Instant starts the best-ranked stream straight away. Pick a source opens the stream list every time, so you choose the release, quality and provider yourself.":
@@ -363,7 +363,7 @@ const settingsRefinements: Record<string, string> = {
   "Jump past openings automatically the moment one starts. Seeking back into an intro replays it without skipping again. The Skip button follows the setting above.":
     "Überspringt Vorspänne automatisch beim Start. Wenn du in einen Vorspann zurückspulst, wird er ohne erneutes Überspringen abgespielt. Die Überspringen-Taste folgt der Einstellung oben.",
   "Keep Harbor fullscreen when you close the player.":
-    "Harbor im Vollbild belassen, wenn du den Player schließt.",
+    "HAVOC CINE im Vollbild belassen, wenn du den Player schließt.",
   "Keep code": "Code behalten",
   "Keep my shortcuts": "Meine Tastenkürzel behalten",
   "Keep rule": "Regel behalten",
@@ -387,7 +387,7 @@ const settingsRefinements: Record<string, string> = {
   "Leave this on Automatic unless Harbor's interface flickers or stutters. This controls the app window, not video playback.":
     "Lasse dies auf Automatisch, sofern Harbors Oberfläche nicht flackert oder ruckelt. Dies steuert das App-Fenster, nicht die Videowiedergabe.",
   "Let Harbor stream over P2P from this device when a debrid link is unavailable. Turn off to prevent local P2P playback. A configured remote server can still stream them.":
-    "Erlaubt Harbor, von diesem Gerät aus über P2P zu streamen, wenn kein Debrid-Link verfügbar ist. Deaktiviere dies, um lokale P2P-Wiedergabe zu verhindern. Ein eingerichteter entfernter Server kann sie weiterhin streamen.",
+    "Erlaubt HAVOC CINE, von diesem Gerät aus über P2P zu streamen, wenn kein Debrid-Link verfügbar ist. Deaktiviere dies, um lokale P2P-Wiedergabe zu verhindern. Ein eingerichteter entfernter Server kann sie weiterhin streamen.",
   Licence: "Lizenz",
   "Licenses & attribution": "Lizenzen & Urheber",
   "Lightens or darkens the whole picture.": "Hellt das gesamte Bild auf oder dunkelt es ab.",
@@ -418,7 +418,7 @@ const settingsRefinements: Record<string, string> = {
   "Move {name} down": "{name} nach unten verschieben",
   "Move {name} up": "{name} nach oben verschieben",
   "No custom options. Harbor uses your video settings.":
-    "Keine eigenen Optionen. Harbor verwendet deine Videoeinstellungen.",
+    "Keine eigenen Optionen. HAVOC CINE verwendet deine Videoeinstellungen.",
   "No default profile": "Kein Standardprofil",
   "No preferences selected. Edit this filter to choose the streams you prefer.":
     "Keine Vorlieben ausgewählt. Bearbeite diesen Filter, um deine bevorzugten Streams festzulegen.",
@@ -442,7 +442,7 @@ const settingsRefinements: Record<string, string> = {
     "Öffne dieses Profil beim Start. Zeitgesteuerte Abfragen können später weiterhin erscheinen. Profile mit PIN können nicht als Standard verwendet werden.",
   "Open {label} address": "Adresse für {label} öffnen",
   "Optional video effects downloaded from their authors. Harbor applies enabled shaders in the order shown below.":
-    "Optionale Videoeffekte, die von ihren Entwicklern heruntergeladen werden. Harbor wendet aktivierte Shader in der unten gezeigten Reihenfolge an.",
+    "Optionale Videoeffekte, die von ihren Entwicklern heruntergeladen werden. HAVOC CINE wendet aktivierte Shader in der unten gezeigten Reihenfolge an.",
   "Optional. Leave your contact details if we may follow up, and choose whether you want public credit.":
     "Optional. Hinterlasse Kontaktdaten, falls wir nachfragen dürfen, und wähle, ob du öffentlich genannt werden möchtest.",
   "Optional. Used to allow more watch time. Without a PIN, switch profiles when time is up.":
@@ -518,7 +518,7 @@ const settingsRefinements: Record<string, string> = {
     "Gleiche Bildschirmfläche, bleibt aber ein Fenster. So reagiert alt-tab sofort.",
   "Saturation {s}%, brightness {v}%": "Sättigung {s} %, Helligkeit {v} %",
   "Save the stream quality you prefer. Streams must match every category you set; leave a category blank to accept any value. If nothing matches, Harbor uses the next best available source.":
-    "Speichere deine bevorzugte Stream-Qualität. Streams müssen jede festgelegte Kategorie erfüllen; lasse eine Kategorie leer, um jeden Wert zuzulassen. Passt kein Stream, verwendet Harbor die nächstbeste verfügbare Quelle.",
+    "Speichere deine bevorzugte Stream-Qualität. Streams müssen jede festgelegte Kategorie erfüllen; lasse eine Kategorie leer, um jeden Wert zuzulassen. Passt kein Stream, verwendet HAVOC CINE die nächstbeste verfügbare Quelle.",
   "Save {name} as JSON": "{name} als JSON speichern",
   "Save {name} as SVG": "{name} als SVG speichern",
   "Saved {name}.": "{name} gespeichert.",
@@ -536,7 +536,7 @@ const settingsRefinements: Record<string, string> = {
   "See the resolution, HDR format and audio while you watch.":
     "Auflösung, HDR-Format und Audio während der Wiedergabe anzeigen.",
   "See what Harbor stores on this computer and clear caches when you want the space back.":
-    "Sieh dir an, was Harbor auf diesem Computer speichert, und leere Caches, wenn du den Platz brauchst.",
+    "Sieh dir an, was HAVOC CINE auf diesem Computer speichert, und leere Caches, wenn du den Platz brauchst.",
   "Send audio to specific speakers, headphones or a receiver. System default follows your system's audio output.":
     "Gib Audio über bestimmte Lautsprecher, Kopfhörer oder einen Receiver aus. Systemstandard folgt der Audioausgabe deines Systems.",
   "Services that record what you watch. Connect the ones you use and tune what each one sends.":
@@ -600,7 +600,7 @@ const settingsRefinements: Record<string, string> = {
   "Someone released that handle recently. It frees up 14 days after they dropped it.":
     "Jemand hat diesen Benutzernamen vor Kurzem aufgegeben. Er wird 14 Tage danach wieder verfügbar.",
   "Something behaves unexpectedly, but you can keep using Harbor.":
-    "Etwas verhält sich unerwartet, aber du kannst Harbor weiter nutzen.",
+    "Etwas verhält sich unerwartet, aber du kannst HAVOC CINE weiter nutzen.",
   "Something looks wrong, but the feature still works.":
     "Etwas sieht falsch aus, aber die Funktion funktioniert weiterhin.",
   "Something went wrong. Try again.": "Etwas ist schiefgelaufen. Versuche es erneut.",
@@ -679,7 +679,7 @@ const settingsRefinements: Record<string, string> = {
   "The same slow camera pan, with motion smoothing off and on.":
     "Derselbe langsame Kameraschwenk mit ausgeschalteter und eingeschalteter Bewegungsglättung.",
   "The saved JavaScript will be removed. Restart Harbor to clear any effects from scripts that already ran.":
-    "Das gespeicherte JavaScript wird entfernt. Starte Harbor neu, um die Auswirkungen bereits ausgeführter Skripte zu beseitigen.",
+    "Das gespeicherte JavaScript wird entfernt. Starte HAVOC CINE neu, um die Auswirkungen bereits ausgeführter Skripte zu beseitigen.",
   "The saved {name} will be removed and its changes will stop applying.":
     "Die gespeicherte Datei {name} wird entfernt und ihre Änderungen werden nicht mehr angewendet.",
   "The server responded in {ms} ms.": "Der Server hat nach {ms} ms geantwortet.",
@@ -688,7 +688,7 @@ const settingsRefinements: Record<string, string> = {
   "{count} entries": "{count} Einträge",
   "The volume pop-up is hidden.": "Die Lautstärkeanzeige ist ausgeblendet.",
   "Theme, the player's own layout, artwork, and what Harbor shows on a card.":
-    "Design, Player-Layout, Bilder und was Harbor auf einer Karte anzeigt.",
+    "Design, Player-Layout, Bilder und was HAVOC CINE auf einer Karte anzeigt.",
   "This account has been suspended. Reach out to support if you think that's wrong.":
     "Dieses Konto wurde gesperrt. Wende dich an den Support, wenn du das für einen Fehler hältst.",
   "This backup contained nothing restorable.":
@@ -733,7 +733,7 @@ const settingsRefinements: Record<string, string> = {
   "Used only if we need one more detail to reproduce the bug.":
     "Wird nur verwendet, wenn wir eine weitere Angabe benötigen, um den Fehler nachzustellen.",
   "Uses SVP to smooth motion inside Harbor's player. Install SVP once; Harbor uses its engine and opens SVP Manager when needed.":
-    "Nutzt SVP zur Bewegungsglättung im Harbor-Player. Installiere SVP einmal; Harbor verwendet dessen Engine und öffnet bei Bedarf den SVP Manager.",
+    "Nutzt SVP zur Bewegungsglättung im Harbor-Player. Installiere SVP einmal; HAVOC CINE verwendet dessen Engine und öffnet bei Bedarf den SVP Manager.",
   "Uses SVP's motion engine through VapourSynth. Restart playback to apply.":
     "Verwendet die Bewegungs-Engine von SVP über VapourSynth. Starte die Wiedergabe zum Anwenden neu.",
   "Uses the graphics card when supported, with a processor fallback. Recommended for most computers.":
@@ -752,9 +752,9 @@ const settingsRefinements: Record<string, string> = {
   "We tag this account on the issue so you see the fix land.":
     "Wir markieren dieses Konto im Fehlerbericht, damit du siehst, wenn die Korrektur verfügbar ist.",
   "What language Harbor speaks, and how subtitles behave.":
-    "Die Sprache von Harbor und das Verhalten der Untertitel.",
+    "Die Sprache von HAVOC CINE und das Verhalten der Untertitel.",
   "What language Harbor speaks, and which audio tracks it reaches for first.":
-    "Die Sprache von Harbor und welche Audiospuren bevorzugt werden.",
+    "Die Sprache von HAVOC CINE und welche Audiospuren bevorzugt werden.",
   "Where streams come from, how they are filtered, and the metadata behind them.":
     "Woher Streams kommen, wie sie gefiltert werden und welche Metadaten dahinterstecken.",
   "Where the laurel tab sits relative to the score chips on the poster.":
@@ -767,7 +767,7 @@ const settingsRefinements: Record<string, string> = {
   "Window behavior": "Fensterverhalten",
   "You can also turn off Rule is active to pause it without deleting it.":
     "Du kannst auch Regel ist aktiv deaktivieren, um sie zu pausieren, ohne sie zu löschen.",
-  "You cannot use Harbor.": "Du kannst Harbor nicht nutzen.",
+  "You cannot use Harbor.": "Du kannst HAVOC CINE nicht nutzen.",
   "You changed your handle recently. You can change it again after the cooldown.":
     "Du hast deinen Benutzernamen vor Kurzem geändert. Nach der Wartezeit kannst du ihn erneut ändern.",
   "You have unsaved changes that will be lost when switching player styles. Continue?":
@@ -854,19 +854,19 @@ const settingsRefinements: Record<string, string> = {
     "Lade die Harbor-Fernsteuerungsseite neu, um die Lesesteuerung zu aktualisieren.",
   "This remote isn't paired. Scan the QR code in Harbor's settings on your computer again.":
     "Diese Fernbedienung ist nicht gekoppelt. Scanne den QR-Code in den Harbor-Einstellungen auf deinem Computer erneut.",
-  "Pair {name} with this Harbor?": "{name} mit diesem Harbor koppeln?",
+  "Pair {name} with this Harbor?": "{name} mit diesem HAVOC CINE koppeln?",
   "Type this code on that computer. Only pair computers you trust.":
     "Gib diesen Code auf dem anderen Computer ein. Kopple nur Computer, denen du vertraust.",
   "Another computer": "Ein anderer Computer",
   "Paired computers": "Gekoppelte Computer",
   "These computers paired with this Harbor and can send it titles with Play on.":
-    "Diese Computer sind mit diesem Harbor gekoppelt und können ihm mit Play on Titel senden.",
+    "Diese Computer sind mit diesem HAVOC CINE gekoppelt und können ihm mit Play on Titel senden.",
   "No computer has paired with this Harbor yet.":
-    "Noch kein Computer ist mit diesem Harbor gekoppelt.",
+    "Noch kein Computer ist mit diesem HAVOC CINE gekoppelt.",
   "This theme's script is turned off": "Das Skript dieses Themes ist ausgeschaltet",
   "This theme's script is running": "Das Skript dieses Themes läuft",
   "Theme scripts get full access to Harbor and your files. Only run a script from a theme you trust.":
-    "Theme-Skripte erhalten vollen Zugriff auf Harbor und deine Dateien. Führe nur das Skript eines Themes aus, dem du vertraust.",
+    "Theme-Skripte erhalten vollen Zugriff auf HAVOC CINE und deine Dateien. Führe nur das Skript eines Themes aus, dem du vertraust.",
   "Run this theme's script": "Skript dieses Themes ausführen",
   "Turn off script": "Skript ausschalten",
   "Previous channel (Live TV)": "Vorheriger Sender (Live-TV)",
@@ -928,20 +928,20 @@ const settingsRefinements: Record<string, string> = {
   "End set": "Ende gesetzt",
   "Checking GitHub for a newer build.": "Auf GitHub wird nach einer neueren Version gesucht.",
   "Harbor checks its GitHub releases for new versions and installs them in place. Nothing installs until you choose to, and a dismissed update never nags you again.":
-    "Harbor sucht auf GitHub nach neuen Versionen und installiert sie direkt über die vorhandene Version. Es wird nichts installiert, bevor du dich dafür entscheidest, und ein abgelehntes Update wird dir nie wieder angeboten.",
+    "HAVOC CINE sucht auf GitHub nach neuen Versionen und installiert sie direkt über die vorhandene Version. Es wird nichts installiert, bevor du dich dafür entscheidest, und ein abgelehntes Update wird dir nie wieder angeboten.",
   "Harbor offers the newest build again on its next check. Dismiss that update to stay on the earlier one.":
-    "Harbor bietet bei der nächsten Suche erneut den neuesten Build an. Lehne dieses Update ab, um bei der früheren Version zu bleiben.",
+    "HAVOC CINE bietet bei der nächsten Suche erneut den neuesten Build an. Lehne dieses Update ab, um bei der früheren Version zu bleiben.",
   "Disk cache": "Festplatten-Cache",
   "Buffer streams in a folder on disk instead of memory. Useful on low-memory computers or for big remuxes. Off keeps buffering in memory.":
     "Streams in einem Ordner auf der Festplatte statt im Arbeitsspeicher puffern. Nützlich auf Computern mit wenig Arbeitsspeicher oder für große Remuxes. Aus puffert weiter im Arbeitsspeicher.",
   "Cache streams on disk": "Streams auf der Festplatte zwischenspeichern",
   "mpv writes buffered video to the cache folder, up to the size limit. The folder is emptied when Harbor closes and removed when you turn this off. Applies when playback restarts.":
-    "mpv schreibt gepuffertes Video bis zur Größengrenze in den Cache-Ordner. Der Ordner wird beim Schließen von Harbor geleert und beim Ausschalten entfernt. Gilt beim nächsten Start der Wiedergabe.",
+    "mpv schreibt gepuffertes Video bis zur Größengrenze in den Cache-Ordner. Der Ordner wird beim Schließen von HAVOC CINE geleert und beim Ausschalten entfernt. Gilt beim nächsten Start der Wiedergabe.",
   "Cache size limit": "Größengrenze des Caches",
   "Maximum disk space used for one video's cache, ahead and behind.":
     "Maximaler Speicherplatz für den Cache eines Videos, voraus und zurück.",
   "Pick a drive with room to spare. Harbor only writes inside its own subfolder.":
-    "Wähle ein Laufwerk mit genug freiem Platz. Harbor schreibt nur in seinen eigenen Unterordner.",
+    "Wähle ein Laufwerk mit genug freiem Platz. HAVOC CINE schreibt nur in seinen eigenen Unterordner.",
   "Disk cache folder": "Ordner für den Festplatten-Cache",
   "Local subtitles": "Lokale Untertitel",
   "Choose a folder to automatically load matching subtitles for movies and episodes.":
@@ -949,9 +949,9 @@ const settingsRefinements: Record<string, string> = {
   "Subtitle folder": "Untertitelordner",
   "No folder selected": "Kein Ordner ausgewählt",
   "Harbor can't read this folder, so no subtitles load from it. Choose it again or pick another folder.":
-    "Harbor kann diesen Ordner nicht lesen, daher werden keine Untertitel daraus geladen. Wähle ihn erneut oder einen anderen Ordner.",
+    "HAVOC CINE kann diesen Ordner nicht lesen, daher werden keine Untertitel daraus geladen. Wähle ihn erneut oder einen anderen Ordner.",
   "Harbor couldn't find this episode's file in this source. Pick another source.":
-    "Harbor konnte die Datei dieser Folge in dieser Quelle nicht finden. Wähle eine andere Quelle.",
+    "HAVOC CINE konnte die Datei dieser Folge in dieser Quelle nicht finden. Wähle eine andere Quelle.",
   "Your debrid couldn't serve the selected file from this source. Pick another source.":
     "Dein Debrid-Dienst konnte die ausgewählte Datei aus dieser Quelle nicht bereitstellen. Wähle eine andere Quelle.",
   "Send anyway": "Trotzdem senden",

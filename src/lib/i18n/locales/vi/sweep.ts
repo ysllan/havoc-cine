@@ -3,7 +3,7 @@ const sweep: Record<string, string> = {
   "1 day": "1 ngày",
   "1 hour": "1 giờ",
   "1 hr": "1 giờ",
-  "1 other Harbor": "1 Harbor khác",
+  "1 other Harbor": "1 HAVOC CINE khác",
   "10 GB": "10 GB",
   "100 GB": "100 GB",
   "10k+": "10k+",
@@ -43,7 +43,7 @@ const sweep: Record<string, string> = {
   "10 seconds": "10 giây",
   "8-0-4-1. Half the passes, kinder to weaker cards.":
     "8-0-4-1. Số lượt xử lý giảm một nửa, nhẹ hơn với card yếu.",
-  "A Harbor account": "Tài khoản Harbor",
+  "A Harbor account": "Tài khoản HAVOC CINE",
   "A classic neural edge-directed luma doubler. Very high quality, heavy on the GPU. More neurons means sharper and slower.":
     "Bộ nhân đôi độ phân giải độ chói cổ điển dùng mạng nơ-ron, định hướng theo cạnh. Chất lượng rất cao nhưng dùng nhiều GPU. Càng nhiều nơ-ron thì càng sắc nét và chậm.",
   "A dead source is dropped and the next one starts.":
@@ -51,7 +51,7 @@ const sweep: Record<string, string> = {
   "A direct .m3u or .m3u8 address from your provider":
     "Địa chỉ .m3u hoặc .m3u8 trực tiếp từ nhà cung cấp",
   "A filter applies everywhere Harbor picks a stream: the source picker, the instant pick, and Big Picture on TV.":
-    "Bộ lọc áp dụng ở mọi nơi Harbor chọn luồng: trình chọn nguồn, chọn tức thì và Big Picture trên TV.",
+    "Bộ lọc áp dụng ở mọi nơi HAVOC CINE chọn luồng: trình chọn nguồn, chọn tức thì và Big Picture trên TV.",
   "A hero up top, then Top 10, Trending, In Theaters and your service rows.":
     "Nội dung nổi bật ở trên cùng, tiếp theo là Top 10, Thịnh hành, Đang chiếu rạp và các hàng dịch vụ của bạn.",
   "A high quality chroma upscaler. Fixes the color blur and bleeding of default chroma scaling, most visible on saturated edges and subtitles.":
@@ -128,7 +128,7 @@ const sweep: Record<string, string> = {
   "All video": "Tất cả video",
   "All-time bests": "Hay nhất mọi thời đại",
   "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.":
-    "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.",
+    "Linking your Discord account also joins you to HAVOC CINE's Discord server, so the bot can send your Backup keys privately.",
   "Always re-encode when casting": "Luôn mã hóa lại khi truyền phát",
   "Always stream P2P": "Luôn phát trực tuyến P2P",
   Amber: "Hổ phách",
@@ -168,7 +168,7 @@ const sweep: Record<string, string> = {
   "Artwork and rows": "Hình ảnh và hàng nội dung",
   "Ask after": "Hỏi sau",
   "Ask if you are still watching": "Hỏi xem bạn còn đang xem không",
-  "Asking that Harbor to show a code": "Đang yêu cầu Harbor hiển thị mã",
+  "Asking that Harbor to show a code": "Đang yêu cầu HAVOC CINE hiển thị mã",
   "Asks first: carry on, or start over.": "Hỏi trước: xem tiếp hay xem lại từ đầu.",
   Aspect: "Tỷ lệ khung hình",
   "At least 6 characters.": "Ít nhất 6 ký tự.",
@@ -227,7 +227,7 @@ const sweep: Record<string, string> = {
   "Best {label}": "{label} xuất sắc nhất",
   "Beyond Hollywood": "Ngoài Hollywood",
   "Big Picture closes. Harbor keeps running behind it.":
-    "Big Picture đóng. Harbor tiếp tục chạy trong nền.",
+    "Big Picture đóng. HAVOC CINE tiếp tục chạy trong nền.",
   "Bigger buffer for slow connections": "Bộ đệm lớn hơn cho kết nối chậm",
   "Bingeing on the TV": "Cày phim trên TV",
   Black: "Đen",
@@ -253,7 +253,7 @@ const sweep: Record<string, string> = {
   Broadcast: "Truyền hình quảng bá",
   "Broadcast networks": "Các đài truyền hình",
   "Browse community themes": "Duyệt giao diện cộng đồng",
-  "Built into Harbor": "Tích hợp sẵn trong Harbor",
+  "Built into Harbor": "Tích hợp sẵn trong HAVOC CINE",
   "Buttons & sticks": "Nút bấm & cần điều khiển",
   "By year": "Theo năm",
   CONTENT: "NỘI DUNG",
@@ -278,9 +278,9 @@ const sweep: Record<string, string> = {
   "Change server": "Đổi máy chủ",
   "Change source, current source {name}": "Đổi nguồn, nguồn hiện tại là {name}",
   "Change the look": "Thay đổi giao diện",
-  "Changes not saved to your Harbor account yet": "Các thay đổi chưa được lưu vào tài khoản Harbor",
+  "Changes not saved to your Harbor account yet": "Các thay đổi chưa được lưu vào tài khoản HAVOC CINE",
   "Changes you make below will be saved on this computer, but they will not reach your TV. This is a fault in Harbor, not something you did.":
-    "Các thay đổi bên dưới sẽ được lưu trên máy tính này, nhưng không được chuyển đến TV. Đây là lỗi của Harbor, không phải do bạn.",
+    "Các thay đổi bên dưới sẽ được lưu trên máy tính này, nhưng không được chuyển đến TV. Đây là lỗi của HAVOC CINE, không phải do bạn.",
   "Character of the Year": "Nhân vật của năm",
   "Charities to give to instead": "Các tổ chức từ thiện khác để quyên góp",
   "Checking your connection": "Đang kiểm tra kết nối",
@@ -304,7 +304,7 @@ const sweep: Record<string, string> = {
   "Clears the URL from Harbor. The Worker keeps running on Cloudflare.":
     "Xóa URL khỏi Harbor. Worker vẫn tiếp tục chạy trên Cloudflare.",
   "Clears the saved URL so you can point Harbor at another relay.":
-    "Xóa URL đã lưu để Harbor có thể trỏ đến một relay khác.",
+    "Xóa URL đã lưu để HAVOC CINE có thể trỏ đến một relay khác.",
   "Close editor": "Đóng trình chỉnh sửa",
   Cloudflare: "Cloudflare",
   "Code expires in {left}": "Mã hết hạn sau {left}",
@@ -319,9 +319,9 @@ const sweep: Record<string, string> = {
   "Comparison by {credit}": "So sánh bởi {credit}",
   Configure: "Cấu hình",
   "Connect AniList in Harbor on your computer to see your lists here.":
-    "Kết nối AniList trong Harbor trên máy tính để xem danh sách tại đây.",
+    "Kết nối AniList trong HAVOC CINE trên máy tính để xem danh sách tại đây.",
   "Connect MyAnimeList in Harbor on your computer to see your lists here.":
-    "Kết nối MyAnimeList trong Harbor trên máy tính để xem danh sách tại đây.",
+    "Kết nối MyAnimeList trong HAVOC CINE trên máy tính để xem danh sách tại đây.",
   "Connect TMDB": "Kết nối TMDB",
   "Connected to your TV": "Đã kết nối với TV",
   Contender: "Ứng viên",
@@ -375,7 +375,7 @@ const sweep: Record<string, string> = {
   "Couldn't reach {name}. Try refreshing.": "Không thể kết nối với {name}. Hãy thử làm mới.",
   "Couldn't save the playlist. Free up storage space in Settings and try again.":
     "Không thể lưu danh sách phát. Hãy giải phóng dung lượng lưu trữ trong Cài đặt rồi thử lại.",
-  "Create a Harbor account": "Tạo tài khoản Harbor",
+  "Create a Harbor account": "Tạo tài khoản HAVOC CINE",
   "Create your account": "Tạo tài khoản",
   "Critics + audiences": "Giới phê bình + khán giả",
   "Crossfade when the backdrop changes. Turn it off if the TV stutters while browsing.":
@@ -448,7 +448,7 @@ const sweep: Record<string, string> = {
   "Drag a dial and watch the still update. Each dial resets on its own.":
     "Kéo núm xoay và xem ảnh tĩnh cập nhật. Mỗi núm tự đặt lại.",
   "Drift through cinematic backdrops while Harbor sits idle.":
-    "Trình chiếu các ảnh nền điện ảnh khi Harbor ở trạng thái chờ.",
+    "Trình chiếu các ảnh nền điện ảnh khi HAVOC CINE ở trạng thái chờ.",
   "Drops anything already finished out of the browse rows.":
     "Ẩn mọi nội dung đã xem xong khỏi các hàng duyệt.",
   "DualSense connected": "Đã kết nối DualSense",
@@ -456,7 +456,7 @@ const sweep: Record<string, string> = {
   "Each curve shows how much of the bright range it keeps before rolling off.":
     "Mỗi đường cong cho biết mức độ giữ lại dải sáng trước khi giảm dần.",
   "Each shader is hosted by its author, not bundled with Harbor. Download the ones you want; Harbor chains them in the right order and applies them in the player.":
-    "Mỗi shader do tác giả lưu trữ, không đi kèm Harbor. Hãy tải xuống những shader bạn muốn; Harbor sẽ xâu chuỗi chúng theo đúng thứ tự và áp dụng trong trình phát.",
+    "Mỗi shader do tác giả lưu trữ, không đi kèm Harbor. Hãy tải xuống những shader bạn muốn; HAVOC CINE sẽ xâu chuỗi chúng theo đúng thứ tự và áp dụng trong trình phát.",
   "Each style keeps its own arrangement, icons and profiles, so switching back and forth never loses work.":
     "Mỗi kiểu lưu riêng bố cục, biểu tượng và hồ sơ, nên chuyển đổi qua lại không bao giờ làm mất thiết lập.",
   "Edge colour": "Màu viền",
@@ -494,22 +494,22 @@ const sweep: Record<string, string> = {
   "Every 15 min": "Mỗi 15 phút",
   "Every 30 min": "Mỗi 30 phút",
   "Every Harbor that announces itself on this network appears here as it answers, with the theme it is wearing.":
-    "Mọi Harbor tự thông báo trên mạng này sẽ xuất hiện tại đây khi phản hồi, cùng với giao diện đang sử dụng.",
+    "Mọi HAVOC CINE tự thông báo trên mạng này sẽ xuất hiện tại đây khi phản hồi, cùng với giao diện đang sử dụng.",
   "Every addon": "Mọi tiện ích bổ sung",
   "Every episode of the season uses that same release.":
     "Mọi tập trong mùa đều dùng cùng bản phát hành đó.",
   "Every launch": "Mỗi lần khởi chạy",
   "Every saga, in order": "Mọi phần truyện, theo thứ tự",
   "Every source Harbor tried failed to start. Pick a different one, or try again in a moment.":
-    "Mọi nguồn Harbor đã thử đều không khởi chạy được. Hãy chọn nguồn khác hoặc thử lại sau giây lát.",
+    "Mọi nguồn HAVOC CINE đã thử đều không khởi chạy được. Hãy chọn nguồn khác hoặc thử lại sau giây lát.",
   "Every winner Harbor ships, browsable offline by year and category.":
-    "Mọi tác phẩm đoạt giải có sẵn trong Harbor, có thể duyệt ngoại tuyến theo năm và hạng mục.",
+    "Mọi tác phẩm đoạt giải có sẵn trong HAVOC CINE, có thể duyệt ngoại tuyến theo năm và hạng mục.",
   "Everyone else": "Mọi người khác",
-  "Everyone on this Harbor": "Mọi người trên Harbor này",
+  "Everyone on this Harbor": "Mọi người trên HAVOC CINE này",
   "Everything here took effect straight away, and it is saved on this device.":
     "Mọi thay đổi tại đây có hiệu lực ngay và được lưu trên thiết bị này.",
   "Everything on this page is written to your Harbor account. Your TV reads it on its next check-in, so you can set the whole thing up from here and never touch the remote.":
-    "Mọi nội dung trên trang này được lưu vào tài khoản Harbor của bạn. TV sẽ đọc chúng vào lần kiểm tra tiếp theo, nên bạn có thể thiết lập mọi thứ tại đây mà không cần dùng đến điều khiển từ xa.",
+    "Mọi nội dung trên trang này được lưu vào tài khoản HAVOC CINE của bạn. TV sẽ đọc chúng vào lần kiểm tra tiếp theo, nên bạn có thể thiết lập mọi thứ tại đây mà không cần dùng đến điều khiển từ xa.",
   "Everything on this page of {genre} is hidden by your anime filter.":
     "Mọi nội dung trên trang {genre} này đều bị bộ lọc anime của bạn ẩn.",
   "Everything you pick is saved into one file. Restoring it later only touches what is in the file. Your Stremio sign-in is always left out.":
@@ -578,7 +578,7 @@ const sweep: Record<string, string> = {
     "Miễn phí, mất hai phút. Mở khóa Thịnh hành, Đang chiếu tại rạp, Được đánh giá cao nhất và hàng của mọi dịch vụ.",
   "French cinema": "Điện ảnh Pháp",
   "Fresh from the studio": "Mới từ hãng phim",
-  "Fresh looks shared by the Harbor community": "Giao diện mới do cộng đồng Harbor chia sẻ",
+  "Fresh looks shared by the Harbor community": "Giao diện mới do cộng đồng HAVOC CINE chia sẻ",
   "Frightening & Intense Scenes": "Cảnh đáng sợ & căng thẳng",
   "From Japan": "Từ Nhật Bản",
   "From Korea": "Từ Hàn Quốc",
@@ -619,50 +619,50 @@ const sweep: Record<string, string> = {
   "Handles P2P playback and transcoding for this machine.":
     "Xử lý việc phát P2P và chuyển mã trên thiết bị này.",
   "Harbor accepted that but returned no session. Try again.":
-    "Harbor đã chấp nhận nhưng không trả về phiên. Hãy thử lại.",
-  "Harbor account linked as {name}": "Đã liên kết tài khoản Harbor với tên {name}",
-  "Harbor account signed in": "Đã đăng nhập tài khoản Harbor",
+    "HAVOC CINE đã chấp nhận nhưng không trả về phiên. Hãy thử lại.",
+  "Harbor account linked as {name}": "Đã liên kết tài khoản HAVOC CINE với tên {name}",
+  "Harbor account signed in": "Đã đăng nhập tài khoản HAVOC CINE",
   "Harbor asks your addons for titles and descriptions in this language. The TV menus stay in English.":
-    "Harbor yêu cầu các tiện ích bổ sung cung cấp tiêu đề và mô tả bằng ngôn ngữ này. Các menu TV vẫn bằng tiếng Anh.",
+    "HAVOC CINE yêu cầu các tiện ích bổ sung cung cấp tiêu đề và mô tả bằng ngôn ngữ này. Các menu TV vẫn bằng tiếng Anh.",
   "Harbor cannot find this TV's network address, so the phone hand-off is unavailable here.":
-    "Harbor không tìm thấy địa chỉ mạng của TV này nên không thể chuyển tiếp từ điện thoại tại đây.",
+    "HAVOC CINE không tìm thấy địa chỉ mạng của TV này nên không thể chuyển tiếp từ điện thoại tại đây.",
   "Harbor could not open its web server. Try again, or set this up on the TV.":
-    "Harbor không thể mở máy chủ web. Hãy thử lại hoặc thiết lập trên TV.",
-  "Harbor couldn't play this source": "Harbor không thể phát nguồn này",
+    "HAVOC CINE không thể mở máy chủ web. Hãy thử lại hoặc thiết lập trên TV.",
+  "Harbor couldn't play this source": "HAVOC CINE không thể phát nguồn này",
   "Harbor couldn't reach MyAnimeList or AniList. Check the connection and reopen Big Picture.":
-    "Harbor không thể kết nối với MyAnimeList hoặc AniList. Hãy kiểm tra kết nối rồi mở lại Chế độ màn hình lớn.",
-  "Harbor couldn't reach the catalog servers.": "Harbor không thể kết nối với máy chủ danh mục.",
-  "Harbor couldn't start any source": "Harbor không thể khởi chạy bất kỳ nguồn nào",
+    "HAVOC CINE không thể kết nối với MyAnimeList hoặc AniList. Hãy kiểm tra kết nối rồi mở lại Chế độ màn hình lớn.",
+  "Harbor couldn't reach the catalog servers.": "HAVOC CINE không thể kết nối với máy chủ danh mục.",
+  "Harbor couldn't start any source": "HAVOC CINE không thể khởi chạy bất kỳ nguồn nào",
   "Harbor creates a Cloudflare Worker on your own free account and saves the URL.":
-    "Harbor tạo một Cloudflare Worker trên tài khoản miễn phí của bạn và lưu URL.",
-  "Harbor default": "Mặc định của Harbor",
-  "Harbor identity (avatar / color)": "Danh tính Harbor (ảnh đại diện / màu)",
+    "HAVOC CINE tạo một Cloudflare Worker trên tài khoản miễn phí của bạn và lưu URL.",
+  "Harbor default": "Mặc định của HAVOC CINE",
+  "Harbor identity (avatar / color)": "Danh tính HAVOC CINE (ảnh đại diện / màu)",
   "Harbor is an independent client. It is not affiliated with or endorsed by Stremio.":
-    "Harbor là ứng dụng khách độc lập, không liên kết với Stremio và cũng không được Stremio chứng thực.",
+    "HAVOC CINE là ứng dụng khách độc lập, không liên kết với Stremio và cũng không được Stremio chứng thực.",
   "Harbor leads with one big title. Classic leads with rows.":
-    "Harbor ưu tiên một tiêu đề lớn. Cổ điển ưu tiên các hàng.",
+    "HAVOC CINE ưu tiên một tiêu đề lớn. Cổ điển ưu tiên các hàng.",
   "Harbor needs at least one streaming source before it can play {title}. Install a stream addon or add a debrid key in settings.":
-    "Harbor cần ít nhất một nguồn phát trực tuyến để phát {title}. Hãy cài đặt tiện ích bổ sung nguồn phát hoặc thêm khóa debrid trong Cài đặt.",
+    "HAVOC CINE cần ít nhất một nguồn phát trực tuyến để phát {title}. Hãy cài đặt tiện ích bổ sung nguồn phát hoặc thêm khóa debrid trong Cài đặt.",
   "Harbor needs to be serving on your network before a phone can reach it.":
-    "Harbor phải đang hoạt động trên mạng của bạn thì điện thoại mới có thể truy cập.",
-  "Harbor on other devices (web app)": "Harbor trên các thiết bị khác (ứng dụng web)",
-  "Harbor pick": "Harbor đề xuất",
+    "HAVOC CINE phải đang hoạt động trên mạng của bạn thì điện thoại mới có thể truy cập.",
+  "Harbor on other devices (web app)": "HAVOC CINE trên các thiết bị khác (ứng dụng web)",
+  "Harbor pick": "HAVOC CINE đề xuất",
   "Harbor reads the speech in the audio, then slides the subtitle track until the two line up.":
-    "Harbor nhận dạng lời thoại trong âm thanh, sau đó dịch chuyển rãnh phụ đề cho đến khi cả hai khớp nhau.",
+    "HAVOC CINE nhận dạng lời thoại trong âm thanh, sau đó dịch chuyển rãnh phụ đề cho đến khi cả hai khớp nhau.",
   "Harbor signed you up but returned no session. Try signing in instead.":
-    "Harbor đã đăng ký cho bạn nhưng không trả về phiên. Hãy thử đăng nhập.",
+    "HAVOC CINE đã đăng ký cho bạn nhưng không trả về phiên. Hãy thử đăng nhập.",
   "Harbor speaks this everywhere. You can change it later in Settings.":
-    "Harbor dùng ngôn ngữ này ở mọi nơi. Bạn có thể đổi sau trong Cài đặt.",
+    "HAVOC CINE dùng ngôn ngữ này ở mọi nơi. Bạn có thể đổi sau trong Cài đặt.",
   "Harbor tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.":
-    "Harbor đã thử {n} nguồn cho {title} nhưng không nguồn nào phát được. Thường là do khóa debrid đã hết hạn, chưa cài đặt tiện ích bổ sung nguồn phát hoặc chưa có nguồn nào lưu tiêu đề này trong bộ nhớ đệm.",
+    "HAVOC CINE đã thử {n} nguồn cho {title} nhưng không nguồn nào phát được. Thường là do khóa debrid đã hết hạn, chưa cài đặt tiện ích bổ sung nguồn phát hoặc chưa có nguồn nào lưu tiêu đề này trong bộ nhớ đệm.",
   "Harbor was built in English. Multi-language support is partial, so your addons usually catch what Harbor's own filters miss. If you speak another language and want to help, the source is open.":
-    "Harbor được xây dựng bằng tiếng Anh. Khả năng hỗ trợ đa ngôn ngữ còn hạn chế, vì vậy các tiện ích bổ sung thường tìm được nội dung mà bộ lọc riêng của Harbor bỏ sót. Nếu bạn dùng ngôn ngữ khác và muốn đóng góp, mã nguồn được công khai.",
+    "HAVOC CINE được xây dựng bằng tiếng Anh. Khả năng hỗ trợ đa ngôn ngữ còn hạn chế, vì vậy các tiện ích bổ sung thường tìm được nội dung mà bộ lọc riêng của HAVOC CINE bỏ sót. Nếu bạn dùng ngôn ngữ khác và muốn đóng góp, mã nguồn được công khai.",
   "Harbor's built-in HDR to SDR conversion is on. Turn it off in Video tuning to use this instead. Running both double-processes the picture.":
-    "Tính năng chuyển đổi HDR sang SDR tích hợp của Harbor đang bật. Hãy tắt tính năng này trong phần Tinh chỉnh video để dùng tùy chọn này. Bật cả hai sẽ khiến hình ảnh bị xử lý hai lần.",
-  "Harbor's own bar": "Thanh riêng của Harbor",
-  "Harbor's own community server": "Máy chủ cộng đồng riêng của Harbor",
-  "Harbor's public relay": "Relay công khai của Harbor",
-  "Harbors on your network": "Các Harbor trên mạng của bạn",
+    "Tính năng chuyển đổi HDR sang SDR tích hợp của HAVOC CINE đang bật. Hãy tắt tính năng này trong phần Tinh chỉnh video để dùng tùy chọn này. Bật cả hai sẽ khiến hình ảnh bị xử lý hai lần.",
+  "Harbor's own bar": "Thanh riêng của HAVOC CINE",
+  "Harbor's own community server": "Máy chủ cộng đồng riêng của HAVOC CINE",
+  "Harbor's public relay": "Relay công khai của HAVOC CINE",
+  "Harbors on your network": "Các HAVOC CINE trên mạng của bạn",
   "Hard outline": "Viền đậm",
   "Hardware acceleration (hwdec)": "Tăng tốc phần cứng (hwdec)",
   Head: "Đầu",
@@ -670,7 +670,7 @@ const sweep: Record<string, string> = {
   Health: "Tình trạng",
   Heavy: "Nặng",
   "Help & support": "Trợ giúp & hỗ trợ",
-  "Help translate Harbor": "Hỗ trợ dịch Harbor",
+  "Help translate Harbor": "Hỗ trợ dịch HAVOC CINE",
   "Hero trailer preview": "Xem trước trailer nổi bật",
   "Hero trailers": "Trailer nổi bật",
   "Hidden gems": "Phim hay ít người biết",
@@ -699,7 +699,7 @@ const sweep: Record<string, string> = {
   "How large a backdrop image the TV fetches. It does not change video quality. Balanced is the safe choice on older hardware.":
     "Kích thước ảnh nền mà TV tải. Cài đặt này không thay đổi chất lượng video. Cân bằng là lựa chọn an toàn cho thiết bị cũ.",
   "How long Harbor waits before drifting off.":
-    "Khoảng thời gian Harbor chờ trước khi chuyển sang trạng thái nghỉ.",
+    "Khoảng thời gian HAVOC CINE chờ trước khi chuyển sang trạng thái nghỉ.",
   "How long a saved frame sticks around before the oldest roll off.":
     "Khoảng thời gian giữ lại khung hình đã lưu trước khi khung hình cũ nhất bị xóa.",
   "How long files stay": "Thời gian lưu tệp",
@@ -796,7 +796,7 @@ const sweep: Record<string, string> = {
   "Leave setup": "Thoát thiết lập",
   "Leave setup?": "Thoát thiết lập?",
   "Leave this blank to use Harbor's own community server, or enter the address of a server you run yourself.":
-    "Để trống để dùng máy chủ cộng đồng của Harbor hoặc nhập địa chỉ máy chủ do bạn tự vận hành.",
+    "Để trống để dùng máy chủ cộng đồng của HAVOC CINE hoặc nhập địa chỉ máy chủ do bạn tự vận hành.",
   "Let the TV keep its own theme": "Giữ nguyên giao diện riêng của TV",
   "Letterboxd connection": "Kết nối Letterboxd",
   "Letterboxd, Trakt, Metacritic, and audience scores.":
@@ -808,13 +808,13 @@ const sweep: Record<string, string> = {
   "Link Discord": "Liên kết Discord",
   "Link a title": "Liên kết một tựa phim",
   "Linked as {username}": "Đã liên kết với tên {username}",
-  "Linked to your Harbor account.": "Đã liên kết với tài khoản Harbor của bạn.",
-  "Listening for Harbors": "Đang tìm Harbor",
+  "Linked to your Harbor account.": "Đã liên kết với tài khoản HAVOC CINE của bạn.",
+  "Listening for Harbors": "Đang tìm HAVOC CINE",
   "Live TV source": "Nguồn TV trực tiếp",
   "Live TV sources": "Nguồn TV trực tiếp",
   "Live action": "Người đóng",
   "Live state of Harbor's own P2P engine on this machine.":
-    "Trạng thái trực tiếp của công cụ P2P riêng của Harbor trên máy này.",
+    "Trạng thái trực tiếp của công cụ P2P riêng của HAVOC CINE trên máy này.",
   "Loading more collections...": "Đang tải thêm bộ sưu tập...",
   "Loads a backup file and restores exactly what it contains, without touching the rest of your setup. Your Stremio sign-in on this device stays as is.":
     "Tải tệp sao lưu và khôi phục chính xác nội dung trong đó mà không ảnh hưởng đến phần thiết lập còn lại. Trạng thái đăng nhập Stremio trên thiết bị này được giữ nguyên.",
@@ -854,7 +854,7 @@ const sweep: Record<string, string> = {
   Managers: "Quản lý",
   Marquee: "Chữ chạy",
   "Match this computer": "Khớp với máy tính này",
-  "Matching titles to Harbor": "Đang đối chiếu tựa phim với Harbor",
+  "Matching titles to Harbor": "Đang đối chiếu tựa phim với HAVOC CINE",
   Max: "Tối đa",
   "Max {n} GB": "Tối đa {n} GB",
   "Menu / Options": "Menu / Tùy chọn",
@@ -893,7 +893,7 @@ const sweep: Record<string, string> = {
   "NVIDIA NIS": "NVIDIA NIS",
   "NVIDIA NIS upscaler": "Bộ nâng cấp độ phân giải NVIDIA NIS",
   "Name each file after its award ID. Harbor resizes them and skips anything it cannot match.":
-    "Đặt tên từng tệp theo ID giải thưởng. Harbor sẽ đổi kích thước và bỏ qua mọi tệp không thể đối chiếu.",
+    "Đặt tên từng tệp theo ID giải thưởng. HAVOC CINE sẽ đổi kích thước và bỏ qua mọi tệp không thể đối chiếu.",
   "Name it, tick the resolutions, sources, codecs and audio you want, and leave the rest blank.":
     "Đặt tên, chọn độ phân giải, nguồn, codec và âm thanh mong muốn, rồi để trống phần còn lại.",
   "Needs an API key": "Cần khóa API",
@@ -913,7 +913,7 @@ const sweep: Record<string, string> = {
     "Đã có phiên bản mới cho các giao diện bạn đã lưu.",
   News: "Tin tức",
   "Next episode prompt & auto-play": "Lời nhắc tập tiếp theo và tự động phát",
-  "No Harbor account yet": "Chưa có tài khoản Harbor",
+  "No Harbor account yet": "Chưa có tài khoản HAVOC CINE",
   "No Label": "Không nhãn",
   "No channels here": "Không có kênh nào ở đây",
   "No entries on your AniList lists yet.": "Danh sách AniList của bạn chưa có mục nào.",
@@ -926,9 +926,9 @@ const sweep: Record<string, string> = {
   "No language matches that search.": "Không có ngôn ngữ nào khớp với nội dung tìm kiếm.",
   "No movies to show yet": "Chưa có phim để hiển thị",
   "No network address": "Không có địa chỉ mạng",
-  "No other Harbor answered": "Không có Harbor nào khác phản hồi",
+  "No other Harbor answered": "Không có HAVOC CINE nào khác phản hồi",
   "No other Harbor answered on this network. One shows up here a moment after it starts.":
-    "Không có Harbor nào khác phản hồi trên mạng này. Harbor sẽ xuất hiện ở đây ngay sau khi khởi động.",
+    "Không có HAVOC CINE nào khác phản hồi trên mạng này. HAVOC CINE sẽ xuất hiện ở đây ngay sau khi khởi động.",
   "No quality label": "Không có nhãn chất lượng",
   "No series to show yet": "Chưa có phim bộ để hiển thị",
   "No sources match your filter. Showing all sources.":
@@ -945,7 +945,7 @@ const sweep: Record<string, string> = {
   "Not signed in to Stremio. Your library stays local.":
     "Chưa đăng nhập Stremio. Thư viện vẫn được lưu cục bộ.",
   "Nothing else answered. A Harbor shows up here a moment after it starts on this network.":
-    "Không có thiết bị nào khác phản hồi. Harbor sẽ xuất hiện ở đây ngay sau khi khởi động trên mạng này.",
+    "Không có thiết bị nào khác phản hồi. HAVOC CINE sẽ xuất hiện ở đây ngay sau khi khởi động trên mạng này.",
   "Nothing has connected yet. Your phone may be on a guest network, or this TV may be on a different network from your phone.":
     "Chưa có thiết bị nào kết nối. Điện thoại có thể đang dùng mạng khách hoặc TV và điện thoại đang dùng hai mạng khác nhau.",
   "Nothing here yet.": "Chưa có gì ở đây.",
@@ -954,16 +954,16 @@ const sweep: Record<string, string> = {
   "Nothing on your TV changes until you confirm you have saved this.":
     "Nội dung trên TV sẽ không thay đổi cho đến khi bạn xác nhận đã lưu mục này.",
   "Nothing selected. Harbor will not load a subtitle on its own.":
-    "Chưa chọn gì. Harbor sẽ không tự tải phụ đề.",
+    "Chưa chọn gì. HAVOC CINE sẽ không tự tải phụ đề.",
   "Nothing sent yet. Change something and it goes up on its own.":
     "Chưa gửi gì. Thay đổi nội dung và nội dung đó sẽ tự được tải lên.",
   "Nothing to set up": "Không có gì cần thiết lập",
   "Nothing to show here yet.": "Chưa có gì để hiển thị ở đây.",
   "Nothing watched yet. Press play on something.": "Chưa xem gì. Hãy phát một nội dung.",
   "Nothing you have already set is lost. Harbor picks this back up where you left it.":
-    "Mọi thiết lập trước đó vẫn được giữ nguyên. Harbor sẽ tiếp tục từ nơi bạn đã dừng.",
+    "Mọi thiết lập trước đó vẫn được giữ nguyên. HAVOC CINE sẽ tiếp tục từ nơi bạn đã dừng.",
   "Now Playing card": "Thẻ Đang phát",
-  "Now on Harbor": "Hiện có trên Harbor",
+  "Now on Harbor": "Hiện có trên HAVOC CINE",
   "Nudge the daily Home rows toward your region and languages so local releases surface instead of the same worldwide list. Turn it off to see the unweighted picks.":
     "Ưu tiên khu vực và ngôn ngữ của bạn trong các hàng hằng ngày trên Trang chủ để nội dung phát hành tại địa phương xuất hiện thay vì cùng một danh sách toàn cầu. Tắt để xem các đề xuất không ưu tiên.",
   OMDb: "OMDb",
@@ -978,7 +978,7 @@ const sweep: Record<string, string> = {
   "On themoviedb.org, open Settings.": "Trên themoviedb.org, mở Cài đặt.",
   "Onboarding & hints": "Hướng dẫn ban đầu và gợi ý",
   "One @name that finds you across Harbor.": "Một @name để mọi người tìm thấy bạn trên Harbor.",
-  "One Harbor, every screen.": "Một Harbor, mọi màn hình.",
+  "One Harbor, every screen.": "Một HAVOC CINE, mọi màn hình.",
   "One release": "Một bản phát hành",
   "One-tap looks": "Giao diện một chạm",
   "Only on anime": "Chỉ với anime",
@@ -987,7 +987,7 @@ const sweep: Record<string, string> = {
   "Only when I press play": "Chỉ khi tôi nhấn phát",
   "Open Account": "Mở Tài khoản",
   "Open AniList profile": "Mở hồ sơ AniList",
-  "Open Harbor on desktop to link Discord.": "Mở Harbor trên máy tính để liên kết Discord.",
+  "Open Harbor on desktop to link Discord.": "Mở HAVOC CINE trên máy tính để liên kết Discord.",
   "Open MAL profile": "Mở hồ sơ MAL",
   "Open Setup": "Mở phần thiết lập",
   "Open Trakt profile": "Mở hồ sơ Trakt",
@@ -1013,14 +1013,14 @@ const sweep: Record<string, string> = {
   PBS: "PBS",
   Packs: "Gói",
   "Packs stay hosted by their maker. Harbor keeps the link, not the artwork.":
-    "Các gói vẫn do nhà tạo lập lưu trữ. Harbor chỉ giữ liên kết, không giữ hình ảnh.",
+    "Các gói vẫn do nhà tạo lập lưu trữ. HAVOC CINE chỉ giữ liên kết, không giữ hình ảnh.",
   "Page base.": "Nền trang.",
   "Paid. Bakes scores into the poster image itself.":
     "Có tính phí. Nhúng điểm số trực tiếp vào ảnh áp phích.",
   Pair: "Ghép nối",
   "Pair once from here and this Harbor will take commands.":
-    "Ghép nối một lần tại đây để Harbor này nhận lệnh.",
-  "Pair with this Harbor": "Ghép nối với Harbor này",
+    "Ghép nối một lần tại đây để HAVOC CINE này nhận lệnh.",
+  "Pair with this Harbor": "Ghép nối với HAVOC CINE này",
   Paired: "Đã ghép nối",
   "Paired with {name}": "Đã ghép nối với {name}",
   "Panel and play": "Bảng điều khiển và phát",
@@ -1058,7 +1058,7 @@ const sweep: Record<string, string> = {
     "Chọn bảng màu cho Big Picture trên TV. Nếu máy tính biết một chủ đề nhưng TV không có, toàn bộ chủ đề, gồm cả màu sắc, sẽ được gửi sang TV.",
   "Pick up exactly where you left off.": "Tiếp tục chính xác từ chỗ bạn đã dừng.",
   "Pick up to five. It shapes what Harbor surfaces first.":
-    "Chọn tối đa năm mục. Lựa chọn này quyết định nội dung Harbor ưu tiên hiển thị.",
+    "Chọn tối đa năm mục. Lựa chọn này quyết định nội dung HAVOC CINE ưu tiên hiển thị.",
   "Pick what to save, then everything you choose lands in one file: theme, home layout, settings, addons, profiles, watchlist, player layouts, watch progress, and more. Your Stremio sign-in is left out on purpose.":
     "Chọn nội dung cần lưu, sau đó mọi thứ đã chọn sẽ được đưa vào một tệp: chủ đề, bố cục trang chủ, cài đặt, tiện ích bổ sung, hồ sơ, danh sách xem, bố cục trình phát, tiến trình xem và nhiều nội dung khác. Thông tin đăng nhập Stremio được chủ động loại trừ.",
   "Picked for you": "Dành riêng cho bạn",
@@ -1106,7 +1106,7 @@ const sweep: Record<string, string> = {
     "Chuẩn bị tối đa hai nguồn debrid đã lưu vào bộ nhớ đệm và được nhà cung cấp xác nhận trong khi trình chọn đang mở để có thể bắt đầu phát sớm hơn. Thao tác này có thể tạo hoặc cập nhật tác vụ truyền trên tài khoản debrid trước khi bạn nhấn Phát. Tính năng không bao giờ tác động đến nguồn P2P hoặc nguồn chưa lưu vào bộ nhớ đệm, có giới hạn tần suất và chỉ giữ liên kết đã chuẩn bị trong bộ nhớ trong hai phút. Mặc định tắt.",
   Presets: "Cấu hình đặt sẵn",
   "Press Play and Harbor picks the source itself instead of opening the list.":
-    "Nhấn Phát để Harbor tự chọn nguồn thay vì mở danh sách.",
+    "Nhấn Phát để HAVOC CINE tự chọn nguồn thay vì mở danh sách.",
   "Press the star on any channel to keep it at the top of the guide.":
     "Nhấn biểu tượng ngôi sao trên bất kỳ kênh nào để giữ kênh đó ở đầu lịch phát sóng.",
   "Preview style": "Kiểu xem trước",
@@ -1169,11 +1169,11 @@ const sweep: Record<string, string> = {
   "Remap stream badges": "Ánh xạ lại huy hiệu luồng phát",
   "Remember your place on show pages": "Ghi nhớ vị trí trên trang phim bộ",
   "Remote control is off on that Harbor, so it cannot be driven from here.":
-    "Điều khiển từ xa đang tắt trên Harbor đó nên không thể điều khiển từ đây.",
+    "Điều khiển từ xa đang tắt trên HAVOC CINE đó nên không thể điều khiển từ đây.",
   "Remote control is off, so other Harbors can see this one but cannot drive it.":
-    "Điều khiển từ xa đang tắt nên các Harbor khác có thể thấy Harbor này nhưng không thể điều khiển.",
+    "Điều khiển từ xa đang tắt nên các HAVOC CINE khác có thể thấy HAVOC CINE này nhưng không thể điều khiển.",
   "Remote control is on, so other Harbors on this network can drive this one.":
-    "Điều khiển từ xa đang bật nên các Harbor khác trên mạng này có thể điều khiển Harbor này.",
+    "Điều khiển từ xa đang bật nên các HAVOC CINE khác trên mạng này có thể điều khiển HAVOC CINE này.",
   "Remote off": "Điều khiển từ xa tắt",
   Remotes: "Thiết bị điều khiển từ xa",
   "Reopening a title within this window resumes instead of re-downloading.":
@@ -1186,7 +1186,7 @@ const sweep: Record<string, string> = {
   "Reset subtitle style to defaults": "Đặt lại kiểu phụ đề về mặc định",
   "Restore + upscale. The best all-rounder for most anime.":
     "Khôi phục + nâng cấp độ phân giải. Lựa chọn toàn diện nhất cho hầu hết anime.",
-  "Restore Harbor's interface scale to 100%.": "Khôi phục tỷ lệ giao diện của Harbor về 100%.",
+  "Restore Harbor's interface scale to 100%.": "Khôi phục tỷ lệ giao diện của HAVOC CINE về 100%.",
   "Result order (ranking / addon order)": "Thứ tự kết quả (xếp hạng / thứ tự tiện ích bổ sung)",
   Revert: "Hoàn nguyên",
   "Rising Stars": "Ngôi sao đang lên",
@@ -1233,23 +1233,23 @@ const sweep: Record<string, string> = {
     "Đã lưu trên thiết bị đó. Bạn có thể đóng trang này hoặc dùng điện thoại này làm điều khiển từ xa.",
   "Saved on this device": "Đã lưu trên thiết bị này",
   "Saved on this device. Another Harbor install starts fresh.":
-    "Đã lưu trên thiết bị này. Bản cài đặt Harbor khác sẽ bắt đầu mới.",
+    "Đã lưu trên thiết bị này. Bản cài đặt HAVOC CINE khác sẽ bắt đầu mới.",
   "Saved {when} from Harbor {app}. Your Stremio sign-in stays as is.":
-    "Đã lưu {when} từ Harbor {app}. Trạng thái đăng nhập Stremio của bạn vẫn giữ nguyên.",
+    "Đã lưu {when} từ HAVOC CINE {app}. Trạng thái đăng nhập Stremio của bạn vẫn giữ nguyên.",
   "Saves the relay URL and your Cloudflare token to a file.":
     "Lưu URL chuyển tiếp và token Cloudflare của bạn vào một tệp.",
   "Saving to your profile": "Đang lưu vào hồ sơ của bạn",
   "Scales the whole interface live as you drag.":
     "Thay đổi tỷ lệ toàn bộ giao diện theo thời gian thực khi bạn kéo.",
   "Scan this with your phone camera to open the Harbor remote, then type straight into the search box.":
-    "Quét mã này bằng camera điện thoại để mở điều khiển Harbor, rồi nhập trực tiếp vào ô tìm kiếm.",
+    "Quét mã này bằng camera điện thoại để mở điều khiển HAVOC CINE, rồi nhập trực tiếp vào ô tìm kiếm.",
   "Sci-fi, fantasy & horror": "Khoa học viễn tưởng, kỳ ảo & kinh dị",
   "Search every source again": "Tìm kiếm lại mọi nguồn",
   "Search languages (Tamil, Telugu, ...)": "Tìm kiếm ngôn ngữ (Tamil, Telugu, ...)",
   "Search title": "Tìm kiếm tiêu đề",
   "Search your library": "Tìm kiếm trong thư viện",
   "Searching works without a key. A key lets Harbor line subtitles up with the audio automatically.":
-    "Có thể tìm kiếm mà không cần khóa. Khóa giúp Harbor tự động căn phụ đề khớp với âm thanh.",
+    "Có thể tìm kiếm mà không cần khóa. Khóa giúp HAVOC CINE tự động căn phụ đề khớp với âm thanh.",
   "Second line": "Dòng thứ hai",
   "Secondary copy.": "Bản sao phụ.",
   "See every TVDB list": "Xem mọi danh sách TVDB",
@@ -1265,7 +1265,7 @@ const sweep: Record<string, string> = {
   "Send to TV": "Gửi tới TV",
   "Send to TV now": "Gửi tới TV ngay",
   Sending: "Đang gửi",
-  "Sending to that Harbor": "Đang gửi đến Harbor đó",
+  "Sending to that Harbor": "Đang gửi đến HAVOC CINE đó",
   "Sending to your TV": "Đang gửi đến TV của bạn",
   Sent: "Đã gửi",
   "Sentient + Switzer": "Sentient + Switzer",
@@ -1275,7 +1275,7 @@ const sweep: Record<string, string> = {
   "Services you have": "Dịch vụ bạn có",
   "Session ID or v4 access token": "ID phiên hoặc mã truy cập v4",
   "Set up Anime4K": "Thiết lập Anime4K",
-  "Set up Harbor": "Thiết lập Harbor",
+  "Set up Harbor": "Thiết lập HAVOC CINE",
   "Set up my TV from this computer": "Thiết lập TV từ máy tính này",
   "Set up your own Cloudflare Worker rather than borrowing this one.":
     "Thiết lập Cloudflare Worker riêng thay vì dùng nhờ Worker này.",
@@ -1328,7 +1328,7 @@ const sweep: Record<string, string> = {
     "Đăng nhập bằng máy chủ, tên người dùng và mật khẩu",
   "Signed in. Your library is on the TV.": "Đã đăng nhập. Thư viện của bạn đã có trên TV.",
   "Signing in to your Harbor account. Your profiles will appear in a moment.":
-    "Đang đăng nhập vào tài khoản Harbor của bạn. Hồ sơ sẽ xuất hiện sau giây lát.",
+    "Đang đăng nhập vào tài khoản HAVOC CINE của bạn. Hồ sơ sẽ xuất hiện sau giây lát.",
   "Signing the TV in to Stremio, Trakt, AniList and the metadata keys. Scan the code with your phone from the TV itself.":
     "Đang đăng nhập TV vào Stremio, Trakt, AniList và các khóa siêu dữ liệu. Quét mã bằng điện thoại ngay trên TV.",
   "Silence notifications": "Tắt tiếng thông báo",
@@ -1341,9 +1341,9 @@ const sweep: Record<string, string> = {
   "Skip intros and credits": "Bỏ qua phần mở đầu và danh đề",
   "Skip these tracks": "Bỏ qua các bản nhạc này",
   "Skip this and Harbor runs on Cinemeta. You just see fewer rows.":
-    "Bỏ qua bước này và Harbor sẽ chạy trên Cinemeta. Bạn chỉ thấy ít hàng hơn.",
+    "Bỏ qua bước này và HAVOC CINE sẽ chạy trên Cinemeta. Bạn chỉ thấy ít hàng hơn.",
   "Skip this and Harbor still works. Your library just stays local.":
-    "Bỏ qua bước này và Harbor vẫn hoạt động. Thư viện chỉ được lưu cục bộ.",
+    "Bỏ qua bước này và HAVOC CINE vẫn hoạt động. Thư viện chỉ được lưu cục bộ.",
   "Skip, I can do this later": "Bỏ qua, tôi có thể làm sau",
   "Slightly lighter than background.": "Sáng hơn nền một chút.",
   "Slowly fade between a show's backdrop images while you read the page, instead of holding one still. Only runs when the show has more than one backdrop, and never when you have pinned one or asked for reduced motion.":
@@ -1449,7 +1449,7 @@ const sweep: Record<string, string> = {
   "TV Settings": "Cài đặt TV",
   "TV only": "Chỉ TV",
   "TV only. Older sets crop the outer edge of the picture. Nudge Harbor inward until nothing is cut off.":
-    "Chỉ dành cho TV. TV đời cũ sẽ cắt phần rìa ngoài của hình ảnh. Dịch Harbor vào trong cho đến khi không còn phần nào bị cắt.",
+    "Chỉ dành cho TV. TV đời cũ sẽ cắt phần rìa ngoài của hình ảnh. Dịch HAVOC CINE vào trong cho đến khi không còn phần nào bị cắt.",
   "TVDB list": "Danh sách TVDB",
   "TVDB lists are unavailable right now.": "Danh sách TVDB hiện không khả dụng.",
   Taiwanese: "Tiếng Đài Loan",
@@ -1465,7 +1465,7 @@ const sweep: Record<string, string> = {
   "Text colour": "Màu văn bản",
   "Text opacity": "Độ mờ văn bản",
   "That Harbor is on the network but is not answering, so it cannot be driven.":
-    "Harbor đó đang ở trên mạng nhưng không phản hồi nên không thể điều khiển được.",
+    "HAVOC CINE đó đang ở trên mạng nhưng không phản hồi nên không thể điều khiển được.",
   "That code has expired": "Mã đó đã hết hạn",
   "That code is no longer valid. Look at your TV for a new one.":
     "Mã đó không còn hợp lệ. Hãy xem mã mới trên TV.",
@@ -1474,7 +1474,7 @@ const sweep: Record<string, string> = {
   "That does not look like a YouTube link.": "Đây có vẻ không phải liên kết YouTube.",
   "That is five. Deselect one to swap it out.": "Đã đủ năm mục. Bỏ chọn một mục để thay thế.",
   'That looks like the v4 Read Access Token. Harbor needs the shorter "API Key (v3 auth)" from the same page.':
-    'Đây có vẻ là Read Access Token v4. Harbor cần "API Key (v3 auth)" ngắn hơn trên cùng trang.',
+    'Đây có vẻ là Read Access Token v4. HAVOC CINE cần "API Key (v3 auth)" ngắn hơn trên cùng trang.',
   "That's all of your collections.": "Đó là toàn bộ bộ sưu tập của bạn.",
   "That's every TVDB list we could find.": "Đó là tất cả danh sách TVDB chúng tôi tìm thấy.",
   "That's every TVDB list we could reach. Some are unavailable right now.":
@@ -1513,7 +1513,7 @@ const sweep: Record<string, string> = {
   "The provider's server could not be reached. It may be offline, or you have no connection.":
     "Không thể kết nối với máy chủ của nhà cung cấp. Máy chủ có thể đang ngoại tuyến hoặc bạn không có kết nối mạng.",
   "The provider's server returned an error. Nothing on Harbor's side can fix this. Pick another source.":
-    "Máy chủ của nhà cung cấp trả về lỗi. Harbor không thể khắc phục lỗi này. Hãy chọn nguồn khác.",
+    "Máy chủ của nhà cung cấp trả về lỗi. HAVOC CINE không thể khắc phục lỗi này. Hãy chọn nguồn khác.",
   "The same camera pan on each setting. The lit lane is what you get right now.":
     "Cùng một cảnh lia máy ở mỗi cài đặt. Dải sáng là kết quả bạn đang nhận được.",
   "The shape of the whole Home page. Everything below tunes the rows inside it.":
@@ -1543,7 +1543,7 @@ const sweep: Record<string, string> = {
   "They said the harbour would be quiet tonight.": "Họ nói tối nay bến cảng sẽ yên tĩnh.",
   "Things you still do on the TV itself": "Những việc bạn vẫn thực hiện trực tiếp trên TV",
   "This Harbor takes commands from this computer. Forget it to take that back.":
-    "Harbor này nhận lệnh từ máy tính này. Hãy quên thiết bị để thu hồi quyền đó.",
+    "HAVOC CINE này nhận lệnh từ máy tính này. Hãy quên thiết bị để thu hồi quyền đó.",
   "This browser blocked the copy. Long-press the code above, or write it down.":
     "Trình duyệt này đã chặn thao tác sao chép. Nhấn giữ mã ở trên hoặc ghi lại mã.",
   "This build cannot carry TV settings to the account yet. Everything on this page saves on this computer and will go up the moment the sync section names are enabled.":
@@ -1572,7 +1572,7 @@ const sweep: Record<string, string> = {
   "This source didn't respond": "Nguồn này không phản hồi",
   "This source is down": "Nguồn này đang ngừng hoạt động",
   "This source isn't cached on your debrid, so Harbor would pull it directly from peers. It can take a moment to start and may buffer on low-seed torrents.":
-    "Nguồn này chưa được lưu vào bộ nhớ đệm trên dịch vụ debrid của bạn, nên Harbor sẽ tải trực tiếp từ các peer. Quá trình phát có thể mất một lúc để bắt đầu và có thể bị gián đoạn với torrent có ít seeder.",
+    "Nguồn này chưa được lưu vào bộ nhớ đệm trên dịch vụ debrid của bạn, nên HAVOC CINE sẽ tải trực tiếp từ các peer. Quá trình phát có thể mất một lúc để bắt đầu và có thể bị gián đoạn với torrent có ít seeder.",
   "This source rejected the stream": "Nguồn này đã từ chối luồng phát",
   "This source stays quiet until you add a key.":
     "Nguồn này sẽ không hoạt động cho đến khi bạn thêm khóa.",
@@ -1613,7 +1613,7 @@ const sweep: Record<string, string> = {
   "Turn Anime4K upscaling on. Only active when shaders are available.":
     "Bật nâng cấp hình ảnh bằng Anime4K. Chỉ hoạt động khi có shader.",
   "Turn anime back on in Harbor's content settings to browse it here.":
-    "Bật lại anime trong cài đặt nội dung của Harbor để duyệt tại đây.",
+    "Bật lại anime trong cài đặt nội dung của HAVOC CINE để duyệt tại đây.",
   "Turn off mobile data so your phone uses Wi-Fi.":
     "Tắt dữ liệu di động để điện thoại sử dụng Wi-Fi.",
   "Turn off what you do not have": "Tắt những dịch vụ bạn không có",
@@ -1623,7 +1623,7 @@ const sweep: Record<string, string> = {
   "Turn this on to arm the four rules below.":
     "Bật tùy chọn này để kích hoạt bốn quy tắc bên dưới.",
   "Turning them on": "Bật chúng",
-  "Type the code showing on that Harbor.": "Nhập mã đang hiển thị trên Harbor đó.",
+  "Type the code showing on that Harbor.": "Nhập mã đang hiển thị trên HAVOC CINE đó.",
   Typeface: "Kiểu chữ",
   "Typography & custom fonts": "Kiểu chữ & phông chữ tùy chỉnh",
   "UFC / MMA": "UFC / MMA",
@@ -1636,7 +1636,7 @@ const sweep: Record<string, string> = {
   "Unsaved changes to your layout, time format and volume style.":
     "Các thay đổi về bố cục, định dạng thời gian và kiểu âm lượng chưa được lưu.",
   "Until you pair, that Harbor ignores anything this computer sends it.":
-    "Cho đến khi ghép nối, Harbor sẽ bỏ qua mọi dữ liệu máy tính này gửi đến.",
+    "Cho đến khi ghép nối, HAVOC CINE sẽ bỏ qua mọi dữ liệu máy tính này gửi đến.",
   Unverified: "Chưa xác minh",
   "Upcoming episodes and movies from your Simkl watching and plan-to-watch lists":
     "Các tập và phim sắp ra mắt trong danh sách đang xem và dự định xem trên Simkl",
@@ -1690,14 +1690,14 @@ const sweep: Record<string, string> = {
   "What's hot right now": "Nội dung đang thịnh hành",
   "What's new on the network": "Có gì mới trên mạng",
   "When playback starts, Harbor finds and loads a subtitle in one of these languages. The first available match wins, so put your main language first.":
-    "Khi bắt đầu phát, Harbor sẽ tìm và tải phụ đề bằng một trong các ngôn ngữ này. Bản khớp đầu tiên tìm thấy sẽ được dùng, vì vậy hãy đặt ngôn ngữ chính của bạn lên đầu.",
+    "Khi bắt đầu phát, HAVOC CINE sẽ tìm và tải phụ đề bằng một trong các ngôn ngữ này. Bản khớp đầu tiên tìm thấy sẽ được dùng, vì vậy hãy đặt ngôn ngữ chính của bạn lên đầu.",
   "When you open a profile": "Khi bạn mở hồ sơ",
   "When you press Play": "Khi bạn nhấn Phát",
   "Where files live": "Vị trí lưu tệp",
   "Where the bookmark sits on the poster.": "Vị trí dấu trang trên áp phích.",
   "Where to find the key": "Nơi tìm khóa",
   "Whether Harbor reports playback to Simkl while you watch.":
-    "Harbor có báo cáo hoạt động phát cho Simkl khi bạn xem hay không.",
+    "HAVOC CINE có báo cáo hoạt động phát cho Simkl khi bạn xem hay không.",
   "Whether finishing an episode updates your AniList progress.":
     "Việc xem hết một tập có cập nhật tiến độ AniList của bạn hay không.",
   "Whether subtitles are showing the moment a video starts.":
@@ -1714,7 +1714,7 @@ const sweep: Record<string, string> = {
   "Which service names the track when you tap Identify song in the player.":
     "Dịch vụ xác định tên bản nhạc khi bạn nhấn Nhận diện bài hát trong trình phát.",
   "Which subtitle Harbor lands on when more than one is available.":
-    "Phụ đề Harbor chọn khi có nhiều phụ đề.",
+    "Phụ đề HAVOC CINE chọn khi có nhiều phụ đề.",
   "Which subtitle languages, in order?": "Thứ tự ưu tiên ngôn ngữ phụ đề?",
   "While auto-sync is on": "Khi bật tự động đồng bộ",
   White: "Trắng",
@@ -1740,7 +1740,7 @@ const sweep: Record<string, string> = {
   "You are aboard.": "Bạn đã lên tàu.",
   "You are done.": "Bạn đã hoàn tất.",
   "You are not signed in to a Harbor account, so nothing here can reach the TV.":
-    "Bạn chưa đăng nhập tài khoản Harbor nên không nội dung nào ở đây có thể chuyển đến TV.",
+    "Bạn chưa đăng nhập tài khoản HAVOC CINE nên không nội dung nào ở đây có thể chuyển đến TV.",
   "You are set up": "Bạn đã thiết lập xong",
   "You have no lists yet.": "Bạn chưa có danh sách nào.",
   "You have not made a collection yet.": "Bạn chưa tạo bộ sưu tập nào.",
@@ -1749,9 +1749,9 @@ const sweep: Record<string, string> = {
     "Xem tiếp, danh sách xem và các tiện ích bổ sung của bạn trên TV này.",
   "Your Continue Watching, your watchlist and your addons.":
     "Xem tiếp, danh sách xem và các tiện ích bổ sung của bạn.",
-  "Your Harbor account": "Tài khoản Harbor của bạn",
+  "Your Harbor account": "Tài khoản HAVOC CINE của bạn",
   "Your Harbor account is signed in on the TV.":
-    "Tài khoản Harbor của bạn đã được đăng nhập trên TV.",
+    "Tài khoản HAVOC CINE của bạn đã được đăng nhập trên TV.",
   "Your Stremio password": "Mật khẩu Stremio của bạn",
   "Your TV could not use that. It may have been rejected on the TV's side.":
     "TV của bạn không thể sử dụng nội dung đó. Có thể TV đã từ chối.",
@@ -1815,7 +1815,7 @@ const sweep: Record<string, string> = {
   "{n} of {total} chosen": "Đã chọn {n} trên {total}",
   "{n} of {total} connected": "Đã kết nối {n} trên {total}",
   "{n} on": "Bật {n}",
-  "{n} other Harbors": "{n} Harbor khác",
+  "{n} other Harbors": "{n} HAVOC CINE khác",
   "{n} picks, refreshed daily": "{n} lựa chọn, làm mới hằng ngày",
   "{n} recorded winners": "{n} người thắng giải được ghi nhận",
   "{n} seeders": "{n} seeder",
@@ -1834,7 +1834,7 @@ const sweep: Record<string, string> = {
   "14s": "14 giây",
   "20s": "20 giây",
   "Changing the metadata language reloads Harbor so the new language takes effect. Apply when you're done with the options above.":
-    "Khi đổi ngôn ngữ siêu dữ liệu, Harbor sẽ tải lại để áp dụng ngôn ngữ mới. Hãy áp dụng sau khi hoàn tất các tùy chọn ở trên.",
+    "Khi đổi ngôn ngữ siêu dữ liệu, HAVOC CINE sẽ tải lại để áp dụng ngôn ngữ mới. Hãy áp dụng sau khi hoàn tất các tùy chọn ở trên.",
   Colored: "Có màu",
   "Content advisory style": "Kiểu cảnh báo nội dung",
   "Ignored titles": "Tựa phim đã bỏ qua",
@@ -1848,9 +1848,9 @@ const sweep: Record<string, string> = {
     "{count} tựa phim sẽ không bao giờ hiện lại cảnh báo nội dung.",
   "Cursor speed": "Tốc độ con trỏ",
   "Export your Harbor setup to a single file — pick exactly what goes in. Restore brings back only what the file contains. Your Stremio sign-in is always left out.":
-    "Xuất cấu hình Harbor vào một tệp duy nhất, với nội dung do bạn chọn. Khi khôi phục, chỉ những nội dung có trong tệp mới được phục hồi. Thông tin đăng nhập Stremio luôn bị loại trừ.",
+    "Xuất cấu hình HAVOC CINE vào một tệp duy nhất, với nội dung do bạn chọn. Khi khôi phục, chỉ những nội dung có trong tệp mới được phục hồi. Thông tin đăng nhập Stremio luôn bị loại trừ.",
   "How quickly the Harbor cursor moves with the right stick.":
-    "Tốc độ di chuyển của con trỏ Harbor bằng cần điều khiển bên phải.",
+    "Tốc độ di chuyển của con trỏ HAVOC CINE bằng cần điều khiển bên phải.",
   "Keyboard size": "Kích thước bàn phím",
   "Monochrome (White)": "Đơn sắc (Trắng)",
   "On shows titles in your metadata language (English by default). Off keeps titles in English.":
@@ -1914,7 +1914,7 @@ const sweep: Record<string, string> = {
     "TMDB xác nhận khóa đã được tạo. Mở liên kết được cung cấp để xem thông tin chi tiết về khóa API của bạn.",
   "Copy your API Key": "Sao chép khóa API",
   "Back on the API page, scroll to the bottom. Copy the value under API Key and paste it into Harbor. Harbor saves it on its own.":
-    "Quay lại trang API rồi cuộn xuống cuối trang. Sao chép giá trị trong mục Khóa API và dán vào Harbor. Harbor sẽ tự động lưu.",
+    "Quay lại trang API rồi cuộn xuống cuối trang. Sao chép giá trị trong mục Khóa API và dán vào Harbor. HAVOC CINE sẽ tự động lưu.",
   "Take the short API Key at the very bottom, not the long API Read Access Token above it.":
     "Hãy lấy khóa API ngắn ở cuối trang, không phải API Read Access Token dài ở phía trên.",
   "Get your free TMDB key": "Nhận khóa TMDB miễn phí",
@@ -1923,7 +1923,7 @@ const sweep: Record<string, string> = {
   "Bring your own keys": "Sử dụng khóa của riêng bạn",
   "Where you watch from": "Nơi bạn xem",
   "Sets streaming availability and the Now Playing release window. Pick a country and Harbor offers to match the interface, metadata, subtitle, and audio languages to it.":
-    "Đặt phạm vi nội dung phát trực tuyến có sẵn và thời gian phát hành của mục Đang chiếu. Chọn một quốc gia và Harbor sẽ đề xuất điều chỉnh ngôn ngữ giao diện, siêu dữ liệu, phụ đề và âm thanh cho phù hợp.",
+    "Đặt phạm vi nội dung phát trực tuyến có sẵn và thời gian phát hành của mục Đang chiếu. Chọn một quốc gia và HAVOC CINE sẽ đề xuất điều chỉnh ngôn ngữ giao diện, siêu dữ liệu, phụ đề và âm thanh cho phù hợp.",
   "repo.json identifies and versions the plugin. Filtering, title cleanup, volumes, chapters, dates, and views are returned by example.plugin.js.":
     "repo.json xác định và quản lý phiên bản của plugin. example.plugin.js trả về bộ lọc, tiêu đề đã tinh chỉnh, tập, chương, ngày tháng và chế độ xem.",
   "70s": "Thập niên 70",

@@ -53,6 +53,7 @@ export type ThemeButtonStyle = "flat" | "glossy" | "minui" | "crunch" | "noir" |
 export type ActiveThemeId = ThemePresetId | "midnight" | "custom" | `user:${string}`;
 
 export type FontPairId =
+  | "havoc-cine"
   | "sentient-switzer"
   | "fraunces-inter"
   | "general-sans"
@@ -135,23 +136,25 @@ export type FontPair = {
 export const THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
   "cool-grey": {
     id: "cool-grey",
-    name: "Harbor default",
-    blurb: "What ships out of the box.",
+    name: "HAVOC CINE",
+    blurb: "Deep black, graphite surfaces, and intense crimson highlights.",
     previewImage: harborPreview,
-    swatch: ["#2c2e36", "#3a3d47", "#dcdde4"],
+    swatch: ["#070709", "#16171d", "#e11d2e"],
     tokens: {
-      "--color-canvas": "oklch(0.18 0.004 260)",
-      "--color-surface": "oklch(0.22 0.004 260)",
-      "--color-elevated": "oklch(0.27 0.004 260)",
-      "--color-raised": "oklch(0.32 0.004 260)",
-      "--color-ink": "oklch(0.97 0.003 260)",
-      "--color-ink-muted": "oklch(0.72 0.003 260)",
-      "--color-ink-subtle": "oklch(0.50 0.003 260)",
-      "--color-edge": "oklch(0.36 0.004 260 / 0.55)",
-      "--color-edge-soft": "oklch(0.36 0.004 260 / 0.25)",
-      "--color-accent": "oklch(0.78 0.13 60)",
-      "--color-accent-soft": "oklch(0.78 0.13 60 / 0.18)",
-      "--color-danger": "oklch(0.55 0.18 25)",
+      "--color-canvas": "#070709",
+      "--color-surface": "#0f1014",
+      "--color-elevated": "#16171d",
+      "--color-raised": "#20222b",
+      "--color-ink": "#f4f4f6",
+      "--color-ink-muted": "#a3a6b3",
+      "--color-ink-subtle": "#686c7a",
+      "--color-edge": "rgba(255, 255, 255, 0.11)",
+      "--color-edge-soft": "rgba(255, 255, 255, 0.055)",
+      "--color-accent": "#e11d2e",
+      "--color-accent-deep": "#8b0f1b",
+      "--color-accent-soft": "rgba(225, 29, 46, 0.16)",
+      "--color-accent-glow": "rgba(225, 29, 46, 0.28)",
+      "--color-danger": "#ef4444",
     },
   },
   nord: {
@@ -1925,17 +1928,24 @@ export const TEMPLATE_THEMES: ThemePreset[] = [
 ];
 
 export const FONT_PAIRS: Record<FontPairId, FontPair> = {
+  "havoc-cine": {
+    id: "havoc-cine",
+    name: "HAVOC CINE",
+    blurb: "Official. Sharp display, modern geometric sans.",
+    display: '"Cabinet Grotesk", "Plus Jakarta Sans", "Inter", system-ui, sans-serif',
+    sans: '"Plus Jakarta Sans", "Inter", system-ui, sans-serif',
+  },
   "sentient-switzer": {
     id: "sentient-switzer",
     name: "Sentient + Switzer",
-    blurb: "Default. Humanist serif, warm sans.",
+    blurb: "Humanist serif, warm sans.",
     display: '"Sentient", "Iowan Old Style", "Georgia", serif',
     sans: '"Switzer", "Inter", system-ui, sans-serif',
   },
   "fraunces-inter": {
     id: "fraunces-inter",
     name: "Fraunces + Inter",
-    blurb: "Classic. Was Harbor's original pair.",
+    blurb: "Classic serif and clean UI sans.",
     display: '"Fraunces", "Iowan Old Style", "Georgia", serif',
     sans: '"Inter", system-ui, sans-serif',
   },
@@ -1999,23 +2009,23 @@ export type ThemeSettings = {
 };
 
 export const DEFAULT_CUSTOM_COLORS: CustomColors = {
-  canvas: "#1f2128",
-  surface: "#292c34",
-  elevated: "#34373f",
-  raised: "#3f424b",
-  ink: "#f6f6f8",
-  inkMuted: "#aaadb6",
-  inkSubtle: "#6e7079",
-  edge: "#70727b",
-  accent: "#d3a064",
-  danger: "#d35a3a",
+  canvas: "#070709",
+  surface: "#0f1014",
+  elevated: "#16171d",
+  raised: "#20222b",
+  ink: "#f4f4f6",
+  inkMuted: "#a3a6b3",
+  inkSubtle: "#686c7a",
+  edge: "#363844",
+  accent: "#e11d2e",
+  danger: "#ef4444",
 };
 
 export const DEFAULT_THEME: ThemeSettings = {
   preset: "cool-grey",
   backgroundImage: null,
   backgroundDim: 0.65,
-  fontPair: "sentient-switzer",
+  fontPair: "havoc-cine",
   customColors: null,
 };
 

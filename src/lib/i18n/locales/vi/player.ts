@@ -379,7 +379,7 @@ const player: Record<string, string> = {
   "Couldn't reload the stream. Try picking another source.":
     "Không thể tải lại luồng phát. Hãy thử chọn nguồn khác.",
   "Harbor's streaming server only runs in the desktop app.":
-    "Máy chủ phát trực tuyến của Harbor chỉ chạy trong ứng dụng máy tính.",
+    "Máy chủ phát trực tuyến của HAVOC CINE chỉ chạy trong ứng dụng máy tính.",
   "Restarting the streaming server…": "Đang khởi động lại máy chủ phát trực tuyến…",
   "Couldn't restart the streaming server.": "Không thể khởi động lại máy chủ phát trực tuyến.",
   "The streaming server didn't come back up.": "Máy chủ phát trực tuyến không hoạt động trở lại.",

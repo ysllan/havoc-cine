@@ -4,7 +4,7 @@ const extra: Record<string, string> = {
     "{count} оценок сообщества на stremio-addons.net",
   "{count} selected": "Выбрано: {count}",
   "{count} tracker request blocked this session. Harbor itself sends zero telemetry.":
-    "Заблокировано запросов трекеров за сеанс: {count}. Сам Harbor не отправляет телеметрию.",
+    "Заблокировано запросов трекеров за сеанс: {count}. Сам HAVOC CINE не отправляет телеметрию.",
   "{d}d ago": "{d} дн. назад",
   "{h}h ago": "{h} ч назад",
   "{langs} only": "Только {langs}",
@@ -55,9 +55,9 @@ const extra: Record<string, string> = {
   "4 digits": "4 цифры",
   "5s": "5s",
   "A browser tab opened on AniList. Approve Harbor there, then copy the text it shows and paste it below.":
-    "Открылась вкладка браузера с AniList. Подтвердите доступ для Harbor, затем скопируйте показанный текст и вставьте его ниже.",
+    "Открылась вкладка браузера с AniList. Подтвердите доступ для HAVOC CINE, затем скопируйте показанный текст и вставьте его ниже.",
   "A browser tab opened on MyAnimeList. Approve Harbor there, then copy the code or the page URL and paste it below.":
-    "Открылась вкладка браузера с MyAnimeList. Подтвердите доступ для Harbor, затем скопируйте код или URL страницы и вставьте его ниже.",
+    "Открылась вкладка браузера с MyAnimeList. Подтвердите доступ для HAVOC CINE, затем скопируйте код или URL страницы и вставьте его ниже.",
   "A debrid service is connected. You'll get instant, high-quality streams.":
     "Debrid-сервис подключён. Потоки будут мгновенными и в высоком качестве.",
   "A grown-up can enter the parent PIN to keep watching.":
@@ -72,9 +72,9 @@ const extra: Record<string, string> = {
   "Ad {n}": "Реклама {n}",
   Add: "Добавить",
   "Add {n} titles from your Harbor watchlist to Trakt? Trakt skips any it already has.":
-    "Добавить {n} названий из списка к просмотру Harbor в Trakt? Trakt пропустит те, что уже есть.",
+    "Добавить {n} названий из списка к просмотру HAVOC CINE в Trakt? Trakt пропустит те, что уже есть.",
   "Add {n} titles from your Trakt watchlist to Harbor?":
-    "Добавить {n} названий из списка к просмотру Trakt в Harbor?",
+    "Добавить {n} названий из списка к просмотру Trakt в HAVOC CINE?",
   "Add {title} to MyAnimeList": "Добавить {title} в MyAnimeList",
   "Add a profile for someone else and everyone keeps their own Continue Watching, watch history, and progress.":
     "Добавьте профиль для другого человека, и у каждого будет свой раздел «Продолжить просмотр», своя история и свой прогресс.",
@@ -88,7 +88,7 @@ const extra: Record<string, string> = {
   "Add to MAL": "Добавить в MAL",
   "Add to watchlist": "Добавить в список к просмотру",
   added: "добавлено",
-  "Added {n} to your Harbor watchlist": "Добавлено {n} в список к просмотру Harbor",
+  "Added {n} to your Harbor watchlist": "Добавлено {n} в список к просмотру HAVOC CINE",
   "Added to stremio-addons.net in the last 14 days":
     "Добавлено на stremio-addons.net за последние 14 дней",
   "Adds a blurred glass effect behind the stream picker panel.":
@@ -146,10 +146,10 @@ const extra: Record<string, string> = {
   "Gemini · in-player song ID": "Gemini · определение музыки в плеере",
   "Gemini API key": "Ключ API Gemini",
   "AudD API token": "Токен API AudD",
-  "Authorize Harbor on AniList": "Авторизовать Harbor в AniList",
-  "Authorize Harbor on MyAnimeList": "Авторизовать Harbor в MyAnimeList",
-  "Authorize Harbor on Simkl": "Авторизовать Harbor в Simkl",
-  "Authorize Harbor on Trakt": "Авторизовать Harbor в Trakt",
+  "Authorize Harbor on AniList": "Авторизовать HAVOC CINE в AniList",
+  "Authorize Harbor on MyAnimeList": "Авторизовать HAVOC CINE в MyAnimeList",
+  "Authorize Harbor on Simkl": "Авторизовать HAVOC CINE в Simkl",
+  "Authorize Harbor on Trakt": "Авторизовать HAVOC CINE в Trakt",
   "Authorized {when}": "Авторизовано {when}",
   "Auto is best for most people. mpv handles the trickiest 4K, HDR, and audio formats.":
     "«Авто» подходит большинству. mpv справляется с самыми сложными форматами 4K, HDR и аудио.",
@@ -203,7 +203,7 @@ const extra: Record<string, string> = {
   Calendar: "Календарь",
   Canceled: "Отменён",
   "Cap how much disk the cache can use. When it goes over, Harbor deletes the oldest files first. Enforced on launch and as streams close.":
-    "Ограничение места на диске под кэш. При превышении Harbor сначала удаляет самые старые файлы. Применяется при запуске и при закрытии потоков.",
+    "Ограничение места на диске под кэш. При превышении HAVOC CINE сначала удаляет самые старые файлы. Применяется при запуске и при закрытии потоков.",
   Catalog: "Каталог",
   categories: "категорий",
   category: "категория",
@@ -230,7 +230,7 @@ const extra: Record<string, string> = {
   "Click another": "Нажмите ещё одну",
   "Client ID": "ID клиента",
   "Client secret": "Секрет клиента",
-  "Close Harbor?": "Закрыть Harbor?",
+  "Close Harbor?": "Закрыть HAVOC CINE?",
   "Close image viewer": "Закрыть просмотр изображений",
   "Close match to host": "Почти совпадает с хостом",
   "Close overview": "Закрыть описание",
@@ -270,7 +270,7 @@ const extra: Record<string, string> = {
   "Copy diagnostics grabs the engine status and your P2P settings as JSON, handy to paste into a bug report. The engine folder holds the DHT cache (dht.json) and active transfer data.":
     "«Копировать диагностику» собирает состояние движка и ваши настройки P2P в JSON, удобно вставить в отчёт об ошибке. В папке движка хранятся кэш DHT (dht.json) и данные активных передач.",
   "Copy your Harbor watchlist over to Trakt, or pull your Trakt watchlist into Harbor. Safe to run again, Trakt skips anything it already has.":
-    "Скопируйте свой список к просмотру из Harbor в Trakt или загрузите список к просмотру из Trakt в Harbor. Можно запускать повторно: Trakt пропустит то, что уже есть.",
+    "Скопируйте свой список к просмотру из HAVOC CINE в Trakt или загрузите список к просмотру из Trakt в Harbor. Можно запускать повторно: Trakt пропустит то, что уже есть.",
   "Corner radius": "Скругление углов",
   "Could not identify this title on Trakt.": "Не удалось определить это название в Trakt.",
   "Could not send: {error}": "Не удалось отправить: {error}",
@@ -365,7 +365,7 @@ const extra: Record<string, string> = {
   "Episode ordering": "Порядок серий",
   "Esc exits fullscreen first": "Esc сначала выходит из полного экрана",
   "Everyone who uses this Harbor gets their own watch history, avatar, color, and optional PIN. Switch anytime.":
-    "У каждого, кто пользуется этим Harbor, своя история просмотра, аватар, цвет и PIN по желанию. Переключаться можно в любой момент.",
+    "У каждого, кто пользуется этим HAVOC CINE, своя история просмотра, аватар, цвет и PIN по желанию. Переключаться можно в любой момент.",
   "Exit sync mode": "Выйти из режима синхронизации",
   Experimental: "Экспериментально",
   Expiring: "Истекает",
@@ -425,9 +425,9 @@ const extra: Record<string, string> = {
   Grouped: "Сгруппировано",
   "Grown-ups only": "Только для взрослых",
   "Harbor keeps your MyAnimeList watch progress in sync.":
-    "Harbor синхронизирует ваш прогресс просмотра в MyAnimeList.",
+    "HAVOC CINE синхронизирует ваш прогресс просмотра в MyAnimeList.",
   "Harbor ranking puts the best-scoring sources first. Addon order follows your addon priority (organize it in Addons, Installed tab, Reorder) and keeps each addon's results in the order it returned them, like the Stremio and Vidi apps.":
-    "Ранжирование Harbor ставит источники с лучшей оценкой первыми. Порядок дополнений следует вашему приоритету дополнений (задайте его в разделе «Дополнения», вкладка «Установленные», «Изменить порядок») и сохраняет результаты каждого дополнения в том порядке, в котором оно их вернуло, как в приложениях Stremio и Vidi.",
+    "Ранжирование HAVOC CINE ставит источники с лучшей оценкой первыми. Порядок дополнений следует вашему приоритету дополнений (задайте его в разделе «Дополнения», вкладка «Установленные», «Изменить порядок») и сохраняет результаты каждого дополнения в том порядке, в котором оно их вернуло, как в приложениях Stremio и Vidi.",
   HDR: "HDR",
   "HDR to SDR: Off": "HDR в SDR: выкл.",
   "HDR to SDR: On": "HDR в SDR: вкл.",
@@ -497,7 +497,7 @@ const extra: Record<string, string> = {
   "Keeps fetching the full torrent in the background, even when paused, so you can pre-buffer big remuxes and scrub a finished file with no re-downloading. Uses more bandwidth and disk; cleaned up when you switch or close like normal.":
     "Продолжает качать торрент целиком в фоне, даже на паузе, чтобы заранее буферизовать большие remux и перематывать готовый файл без повторной загрузки. Расходует больше трафика и места на диске; очищается при переключении или закрытии, как обычно.",
   "Keeps HDR inside Harbor with the controls floating above the video. Subtitles render on the video. If the control bar does not appear, press Esc or use separate window.":
-    "Сохраняет HDR внутри Harbor, элементы управления накладываются поверх видео. Субтитры отрисовываются на видео. Если панель управления не появляется, нажмите Esc или используйте отдельное окно.",
+    "Сохраняет HDR внутри HAVOC CINE, элементы управления накладываются поверх видео. Субтитры отрисовываются на видео. Если панель управления не появляется, нажмите Esc или используйте отдельное окно.",
   "Kids profile": "Детский профиль",
   Language: "Язык",
   "Last updated {ago}": "Обновлено {ago}",
@@ -625,7 +625,7 @@ const extra: Record<string, string> = {
   "Opens Stremio in your browser. Works with email, Facebook, and Apple accounts.":
     "Открывает Stremio в браузере. Работает с аккаунтами email, Facebook и Apple.",
   "Options for the Library → Local tab: folders you scan from your own drive. When you export metadata, Harbor writes a Kodi-style .nfo and downloads artwork next to each file at the sizes below.":
-    "Настройки вкладки Библиотека → Локальные: папки, которые сканируются с вашего диска. При экспорте метаданных Harbor создаёт .nfo в стиле Kodi и загружает обложки рядом с каждым файлом в размерах, указанных ниже.",
+    "Настройки вкладки Библиотека → Локальные: папки, которые сканируются с вашего диска. При экспорте метаданных HAVOC CINE создаёт .nfo в стиле Kodi и загружает обложки рядом с каждым файлом в размерах, указанных ниже.",
   "or use email": "или по email",
   "out of 5": "из 5",
   "Output device": "Устройство вывода",
@@ -647,7 +647,7 @@ const extra: Record<string, string> = {
   "Pick a look. Every color and surface updates instantly.":
     "Выберите оформление. Все цвета и поверхности обновятся мгновенно.",
   "Pick a source once and Harbor keeps playing the rest of that season from the same release, no re-picking. Works best with a debrid season pack. Skipped for anime.":
-    "Выберите источник один раз, и Harbor продолжит воспроизводить весь сезон из того же релиза без повторного выбора. Лучше всего работает с сезонным паком debrid. Для аниме не применяется.",
+    "Выберите источник один раз, и HAVOC CINE продолжит воспроизводить весь сезон из того же релиза без повторного выбора. Лучше всего работает с сезонным паком debrid. Для аниме не применяется.",
   "Pick a video": "Выберите видео",
   "Pick a World": "Выберите мир",
   "Pick an avatar": "Выберите аватар",
@@ -656,7 +656,7 @@ const extra: Record<string, string> = {
   "Pick up partly-watched episodes and movies at your saved spot. Anything watched past 80% always restarts. Turn this off to always start from the beginning, handy if you rewatch shows.":
     "Продолжайте недосмотренные серии и фильмы с сохранённого места. Всё, просмотренное более чем на 80%, всегда начинается заново. Отключите, чтобы всегда начинать с начала, удобно при пересмотре сериалов.",
   "Pick which audio and subtitle languages Harbor reaches for first.":
-    "Выберите, какие языки аудио и субтитров Harbor будет искать в первую очередь.",
+    "Выберите, какие языки аудио и субтитров HAVOC CINE будет искать в первую очередь.",
   "Pick which score anime cards show. IMDb falls back to MAL when a title has no IMDb rating yet.":
     "Выберите, какую оценку показывать на карточках аниме. IMDb заменяется на MAL, если у названия ещё нет рейтинга IMDb.",
   "Pick your source": "Выберите источник",
@@ -676,7 +676,7 @@ const extra: Record<string, string> = {
   "Playing now": "Сейчас воспроизводится",
   Playlist: "Плейлист",
   "Plays + ratings sync from Harbor to Trakt.tv.":
-    "Просмотры и оценки синхронизируются из Harbor в Trakt.tv.",
+    "Просмотры и оценки синхронизируются из HAVOC CINE в Trakt.tv.",
   "Plays a muted trailer in the backdrop when you open a title. Click the speaker to unmute. Falls back to the image when no trailer is available.":
     "Проигрывает беззвучный трейлер на фоне при открытии названия. Нажмите на динамик, чтобы включить звук. Если трейлера нет, показывается изображение.",
   "Plays HDR in its own window so Windows shows real HDR and the SDR brightness slider stops dimming it. The most reliable way to get true HDR.":
@@ -838,7 +838,7 @@ const extra: Record<string, string> = {
   "Show a Skip button when a known injected ad plays, and a small report button on new releases so you can mark ads for review.":
     "Показывать кнопку «Пропустить», когда идёт известная встроенная реклама, и небольшую кнопку жалобы у новинок, чтобы отмечать рекламу для проверки.",
   "Show a Skip Intro / Skip Credits button when Harbor detects one. Turn this off to never show it. The button hides itself when the intro or credits end, or after the delay below.":
-    "Показывать кнопку «Пропустить заставку» / «Пропустить титры», когда Harbor их находит. Отключите, чтобы никогда её не показывать. Кнопка скрывается сама, когда заставка или титры заканчиваются, или после задержки ниже.",
+    "Показывать кнопку «Пропустить заставку» / «Пропустить титры», когда HAVOC CINE их находит. Отключите, чтобы никогда её не показывать. Кнопка скрывается сама, когда заставка или титры заканчиваются, или после задержки ниже.",
   "Show an “on disk” badge on cards": "Показывать значок «на диске» на карточках",
   "Show audience score on cards": "Показывать оценку зрителей на карточках",
   "Show comments on detail pages": "Показывать комментарии на страницах деталей",
@@ -888,7 +888,7 @@ const extra: Record<string, string> = {
   "Shows titles suitable up to age {age}.":
     "Показывает названия, подходящие для возраста до {age} лет.",
   "Sign in to Stremio first so Harbor knows which watchlist to sync.":
-    "Сначала войдите в Stremio, чтобы Harbor знал, какой список к просмотру синхронизировать.",
+    "Сначала войдите в Stremio, чтобы HAVOC CINE знал, какой список к просмотру синхронизировать.",
   "Sign in to Stremio first. This reads the active profile's library.":
     "Сначала войдите в Stremio. Читается библиотека активного профиля.",
   "Sign in to Stremio first. This scans the active profile's library.":
@@ -902,7 +902,7 @@ const extra: Record<string, string> = {
   "Skip injected ads automatically": "Автоматически пропускать встроенную рекламу",
   "Skip intros & credits": "Пропуск заставок и титров",
   "Skip the 'stream over peer-to-peer?' prompt and start uncached torrents immediately. Harbor remembers your choice after the first confirmation anyway.":
-    "Пропускать вопрос «Смотреть через peer-to-peer?» и сразу запускать некэшированные торренты. Harbor и так запоминает выбор после первого подтверждения.",
+    "Пропускать вопрос «Смотреть через peer-to-peer?» и сразу запускать некэшированные торренты. HAVOC CINE и так запоминает выбор после первого подтверждения.",
   "Skip Who's watching and always start as this profile. PIN-locked profiles can't be a default.":
     "Пропускать «Кто смотрит» и всегда входить в этот профиль. Профиль с PIN нельзя выбрать по умолчанию.",
   "skipped {n} anime": "пропущено {n} аниме",
@@ -934,7 +934,7 @@ const extra: Record<string, string> = {
   "Stream descriptions": "Описания потоков",
   "Stream quality in player": "Качество потока в плеере",
   "Stream torrents straight from Harbor's built-in engine when you have no debrid set up, or a torrent isn't cached. This connects to peers over your own connection. Turn off to only ever play debrid and direct links.":
-    "Воспроизводить торренты через встроенный движок Harbor, если debrid не настроен или торрент не в кэше. Подключение к пирам идёт через ваше соединение. Отключите, чтобы играли только debrid и прямые ссылки.",
+    "Воспроизводить торренты через встроенный движок HAVOC CINE, если debrid не настроен или торрент не в кэше. Подключение к пирам идёт через ваше соединение. Отключите, чтобы играли только debrid и прямые ссылки.",
   "Streaming quality": "Качество потока",
   Streams: "Потоки",
   Studio: "Студия",
@@ -993,7 +993,7 @@ const extra: Record<string, string> = {
     "Для этого списка нужен ваш API-ключ {key}. Добавьте его в Настройках и обновите.",
   "This trailer plays on YouTube.": "Этот трейлер воспроизводится на YouTube.",
   "This usually means antivirus removed the server file (stremio-server.exe). Add Harbor's install folder to your antivirus exclusions, then reinstall.":
-    "Обычно это значит, что антивирус удалил файл сервера (stremio-server.exe). Добавьте папку установки Harbor в исключения антивируса и переустановите.",
+    "Обычно это значит, что антивирус удалил файл сервера (stremio-server.exe). Добавьте папку установки HAVOC CINE в исключения антивируса и переустановите.",
   "Time's up!": "Время вышло!",
   title: "название",
   titles: "названий",

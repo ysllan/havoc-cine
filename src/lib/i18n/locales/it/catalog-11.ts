@@ -32,7 +32,7 @@ const catalog11: Record<string, string> = {
   "Add preset": "Aggiungi preimpostazione",
   "Add to My List": "Aggiungi alla mia lista",
   "Add to tile {n}": "Aggiungi al riquadro {n}",
-  "Added to Harbor": "Aggiunto a Harbor",
+  "Added to Harbor": "Aggiunto a HAVOC CINE",
   "Added to downloads": "Aggiunto ai download",
   "Added to library": "Aggiunto alla raccolta",
   "Adds Letterboxd and Trakt community ratings to detail pages, covering what OMDb misses.":
@@ -87,7 +87,7 @@ const catalog11: Record<string, string> = {
   "Community index": "Indice della community",
   "Compressing…": "Compressione in corso…",
   "Configure URL above first": "Prima configura l'URL qui sopra",
-  "Continue in Harbor": "Continua in Harbor",
+  "Continue in Harbor": "Continua in HAVOC CINE",
   "Continue in browser": "Continua nel browser",
   "Copy to clipboard": "Copia negli appunti",
   "Could not send: {message}": "Invio non riuscito: {message}",
@@ -123,7 +123,7 @@ const catalog11: Record<string, string> = {
   "Every color token, stable selector, {api} call, live hook (bell, account menu, avatar, status dot, unread badge), and copy-paste recipe.":
     "Ogni token colore, selettore stabile, chiamata {api}, hook in tempo reale (campanella, menu dell'account, avatar, indicatore di stato, badge dei non letti) e procedura pronta da copiare e incollare.",
   "Every theme you share gets a private owner token. On the device where you shared it, Harbor saved it automatically, so those themes show up right here to claim in one tap. To claim one from a different device, paste that token below. New shares now bind straight to your account, so you will not need this again.":
-    "Ogni tema che condividi riceve un token privato del proprietario. Harbor lo salva automaticamente sul dispositivo da cui lo hai condiviso, così il tema compare qui e puoi riscattarlo con un tocco. Per riscattarne uno da un altro dispositivo, incolla il token qui sotto. Ora le nuove condivisioni vengono collegate direttamente al tuo account, quindi non dovrai più farlo.",
+    "Ogni tema che condividi riceve un token privato del proprietario. HAVOC CINE lo salva automaticamente sul dispositivo da cui lo hai condiviso, così il tema compare qui e puoi riscattarlo con un tocco. Per riscattarne uno da un altro dispositivo, incolla il token qui sotto. Ora le nuove condivisioni vengono collegate direttamente al tuo account, quindi non dovrai più farlo.",
   "Experimental 1:1 ports of other apps. Rough edges expected.":
     "Versioni sperimentali 1:1 di altre app. Possibili imperfezioni.",
   "Explore, discover and earn stars": "Esplora, scopri e guadagna stelle",
@@ -140,20 +140,20 @@ const catalog11: Record<string, string> = {
   "Got one a friend shared? Drop it in.": "Ne hai uno condiviso da un amico? Inseriscilo qui.",
   HOME: "HOME",
   "Harbor couldn't reach MyAnimeList or AniList. Check your connection and try again.":
-    "Harbor non riesce a raggiungere MyAnimeList o AniList. Controlla la connessione e riprova.",
+    "HAVOC CINE non riesce a raggiungere MyAnimeList o AniList. Controlla la connessione e riprova.",
   "Harbor couldn't reach the catalog servers. Check your connection and try again.":
-    "Harbor non riesce a raggiungere i server dei cataloghi. Controlla la connessione e riprova.",
+    "HAVOC CINE non riesce a raggiungere i server dei cataloghi. Controlla la connessione e riprova.",
   "Harbor dropped {n} suspicious or mismatched result.":
-    "Harbor ha escluso {n} risultato sospetto o non corrispondente.",
+    "HAVOC CINE ha escluso {n} risultato sospetto o non corrispondente.",
   "Harbor dropped {n} suspicious or mismatched results.":
-    "Harbor ha escluso {n} risultati sospetti o non corrispondenti.",
-  "Harbor on the server display": "Harbor sullo schermo del server",
-  "Harbor opens 4 parallel requests to": "Harbor invia 4 richieste in parallelo a",
+    "HAVOC CINE ha escluso {n} risultati sospetti o non corrispondenti.",
+  "Harbor on the server display": "HAVOC CINE sullo schermo del server",
+  "Harbor opens 4 parallel requests to": "HAVOC CINE invia 4 richieste in parallelo a",
   "Have a file?": "Hai un file?",
   "Have a token from another device?": "Hai un token da un altro dispositivo?",
   "Hidden card": "Scheda nascosta",
   "Highly recommended. This is what gives you the full Harbor experience: Popular, Trending, In Theaters, and per-service rails. Free at":
-    "Fortemente consigliato. Offre l'esperienza Harbor completa: Popolari, Di tendenza, Al cinema e sezioni per ogni servizio. Gratis su",
+    "Fortemente consigliato. Offre l'esperienza HAVOC CINE completa: Popolari, Di tendenza, Al cinema e sezioni per ogni servizio. Gratis su",
   "How this is measured": "Come viene misurato",
   "IPTV lists": "Liste IPTV",
   "Identifies the song with Google Gemini (free tier, no usage cap). Get a key at":
@@ -293,7 +293,7 @@ const catalog11: Record<string, string> = {
   "Something blew up while rendering. Reload to recover, or send us the technical detail.":
     "Si è verificato un errore durante il rendering. Ricarica per ripristinare il funzionamento oppure inviaci i dettagli tecnici.",
   "Sorry, Harbor crashed the last time it was running. You can review the details and choose whether to send a report.":
-    "Spiacenti, Harbor si è arrestato in modo anomalo durante l'ultima esecuzione. Puoi esaminare i dettagli e scegliere se inviare una segnalazione.",
+    "Spiacenti, HAVOC CINE si è arrestato in modo anomalo durante l'ultima esecuzione. Puoi esaminare i dettagli e scegliere se inviare una segnalazione.",
   "Starting a show": "Avvio di una serie",
   "Stream offline": "Stream non disponibile",
   "Submit update": "Invia l'aggiornamento",
@@ -317,7 +317,7 @@ const catalog11: Record<string, string> = {
   "Theme link or ID": "Link o ID del tema",
   "They email an activation link the first time. Click it, then come back and save.":
     "La prima volta inviano un link di attivazione via email. Aprilo, poi torna qui e salva.",
-  "This Harbor": "Questo Harbor",
+  "This Harbor": "Questo HAVOC CINE",
   "This PC": "Questo PC",
   "This playlist hasn't been loaded yet, or it has no channels.":
     "Questa playlist non è ancora stata caricata oppure non contiene canali.",
@@ -340,12 +340,12 @@ const catalog11: Record<string, string> = {
     'Usa la chiave "personal", non quella del progetto.',
   "Use the v3 key, not the read access token.": "Usa la chiave v3, non il read access token.",
   "Used to check cache and unrestrict links. Harbor never adds or removes anything on your account on its own.":
-    "Serve per controllare la cache e rimuovere le restrizioni dai link. Harbor non aggiunge né rimuove mai nulla dal tuo account autonomamente.",
+    "Serve per controllare la cache e rimuovere le restrizioni dai link. HAVOC CINE non aggiunge né rimuove mai nulla dal tuo account autonomamente.",
   "Uses the directdl endpoint, which skips queueing for anything already cached.":
     "Usa l'endpoint directdl, che evita la coda per tutto ciò che è già nella cache.",
   "Uses up to 150 MB": "Utilizza fino a 150 MB",
   VS: "VS",
-  "Verified Harbor Staff": "Membro verificato dello staff di Harbor",
+  "Verified Harbor Staff": "Membro verificato dello staff di HAVOC CINE",
   Versions: "Versioni",
   "Versions ({count})": "Versioni ({count})",
   "View {title}": "Visualizza {title}",

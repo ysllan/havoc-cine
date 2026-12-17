@@ -29,7 +29,7 @@ export default {
     "Mở tệp lưu từ giả lập để sửa đội hình, hoặc nhập từng Pokémon vào bộ sưu tập.",
   "games.pokemon.guideSourceNote": "Đọc hướng dẫn gốc hoặc mở tại đây khi truy cập được nguồn.",
   "games.pokemon.readGuide": "Đọc trên Bulbapedia",
-  "games.pokemon.readInside": "Đọc trong Harbor",
+  "games.pokemon.readInside": "Đọc trong HAVOC CINE",
   "games.pokemon.closeReader": "Đóng trình đọc",
   "games.pokemon.downloadImage": "Tải ảnh {name}",
   "games.pokemon.imageSaved": "Đã lưu ảnh {name}",

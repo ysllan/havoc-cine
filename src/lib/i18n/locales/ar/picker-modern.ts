@@ -14,13 +14,13 @@ const pickerModern: Record<string, string> = {
   "None of the {n} sources match these filters.":
     "لا شيء من المصادر البالغ عددها {n} يطابق هذه المرشّحات.",
   "Harbor's pick is {name} in {resolution}, {size}.":
-    "اختيار Harbor هو {name}، {resolution}، {size}.",
+    "اختيار HAVOC CINE هو {name}، {resolution}، {size}.",
   "With these filters, Harbor's pick is {name} in {resolution}, {size}.":
-    "مع هذه المرشّحات، اختيار Harbor هو {name}، {resolution}، {size}.",
+    "مع هذه المرشّحات، اختيار HAVOC CINE هو {name}، {resolution}، {size}.",
   "Harbor's pick comes from {addon}, in {resolution}, {size}.":
-    "اختيار Harbor يأتي من {addon}، {resolution}، {size}.",
+    "اختيار HAVOC CINE يأتي من {addon}، {resolution}، {size}.",
   "With these filters, Harbor's pick comes from {addon}, in {resolution}, {size}.":
-    "مع هذه المرشّحات، اختيار Harbor يأتي من {addon}، {resolution}، {size}.",
+    "مع هذه المرشّحات، اختيار HAVOC CINE يأتي من {addon}، {resolution}، {size}.",
   "unknown quality": "جودة غير معروفة",
   "size unknown": "الحجم غير معروف",
   "Played last time.": "شُغِّل في المرة السابقة.",
@@ -48,20 +48,20 @@ const pickerModern: Record<string, string> = {
   "Sorted by seeders, fewest first.": "مرتّبة حسب الموزّعين، الأقل أولًا.",
   "Sorted by size, largest first.": "مرتّبة حسب الحجم، الأكبر أولًا.",
   "Sorted by size, smallest first.": "مرتّبة حسب الحجم، الأصغر أولًا.",
-  "Back to Harbor ranking": "العودة إلى ترتيب Harbor",
+  "Back to Harbor ranking": "العودة إلى ترتيب HAVOC CINE",
   "Back to addon order": "العودة إلى ترتيب الإضافات",
   "Back to Watch Together order": "العودة إلى ترتيب المشاهدة معاً",
   "The list has changed.": "تغيّرت القائمة.",
   Seeders: "الموزّعون",
-  "Harbor's pick": "اختيار Harbor",
-  "Harbor Modern": "Harbor Modern",
+  "Harbor's pick": "اختيار HAVOC CINE",
+  "Harbor Modern": "HAVOC CINE Modern",
   "Harbor Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
-    "Harbor Modern يضع الصورة والمرشّحات على الجانب وكل المصادر في قائمة واحدة ترتّبها من عناوين أعمدتها.",
+    "HAVOC CINE Modern يضع الصورة والمرشّحات على الجانب وكل المصادر في قائمة واحدة ترتّبها من عناوين أعمدتها.",
   "In Harbor Modern it shows file names in full, and the addon's whole description where there is no file name.":
-    "في Harbor Modern يعرض أسماء الملفات كاملة، ووصف الإضافة كاملًا حيث لا يوجد اسم ملف.",
+    "في HAVOC CINE Modern يعرض أسماء الملفات كاملة، ووصف الإضافة كاملًا حيث لا يوجد اسم ملف.",
   "Artwork behind the picker": "صورة العمل خلف المُنتقي",
   "Fades the title's artwork in behind the whole picker. Harbor Modern only.":
-    "يُظهر صورة العمل تدريجيًا خلف المُنتقي كله. في Harbor Modern فقط.",
+    "يُظهر صورة العمل تدريجيًا خلف المُنتقي كله. في HAVOC CINE Modern فقط.",
 };
 
 export default pickerModern;

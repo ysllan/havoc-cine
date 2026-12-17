@@ -393,7 +393,7 @@ const player: Record<string, string> = {
   "click to cancel": "zum Abbrechen klicken",
   left: "links",
   "mpv is required for recording. Install mpv and restart Harbor.":
-    "mpv ist für Aufnahmen erforderlich. Installiere mpv und starte Harbor neu.",
+    "mpv ist für Aufnahmen erforderlich. Installiere mpv und starte HAVOC CINE neu.",
   right: "rechts",
   "to close": "zum Schließen",
   "unsaved changes": "nicht gespeicherte Änderungen",

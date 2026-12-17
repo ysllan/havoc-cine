@@ -128,7 +128,7 @@ const live: Record<string, string> = {
     "الرابط صالح ولكن قائمة التشغيل فارغة. قد يكون المزود في وضع الصيانة، أو تم إعداد الرابط بشكل خاطئ.",
   "Playlist is too large": "قائمة التشغيل كبيرة جداً",
   "Harbor caps playlists at 80 MB to stay responsive. Most providers offer a filtered URL with fewer channels.":
-    "يحدد Harbor سعة قوائم التشغيل بـ 80 ميجابايت للحفاظ على سرعة الاستجابة. يقدم معظم المزودين رابطاً مُصفى بعدد أقل من القنوات.",
+    "يحدد HAVOC CINE سعة قوائم التشغيل بـ 80 ميجابايت للحفاظ على سرعة الاستجابة. يقدم معظم المزودين رابطاً مُصفى بعدد أقل من القنوات.",
   "Could not load this playlist": "تعذر تحميل قائمة التشغيل هذه",
 
   "No channels match": "لا توجد قنوات مطابقة",

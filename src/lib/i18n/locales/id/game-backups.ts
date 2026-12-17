@@ -8,7 +8,7 @@ export default {
   "games.backups.save_recovery":
     "Selesaikan pemulihan sebelum mencadangkan atau memulihkan folder ini.",
   "games.backups.save_recovery_scope":
-    "Buka pemulihan ini dari profil Harbor dan game yang memulainya.",
+    "Buka pemulihan ini dari profil HAVOC CINE dan game yang memulainya.",
   "games.backups.result.keptCurrent": "Simpanan saat ini tidak berubah",
   "games.backups.resultNote.keptCurrent":
     "Pemulihan selesai tanpa mengganti simpanan yang ada di folder ini.",
@@ -51,7 +51,7 @@ export default {
   "games.backups.identical": "Folder simpanan saat ini sudah sama dengan snapshot ini.",
   "games.backups.restore": "Pulihkan snapshot",
   "games.backups.recoveryNote":
-    "Harbor menyimpan snapshot pemulihan dan folder asli sebelum mengganti simpanan.",
+    "HAVOC CINE menyimpan snapshot pemulihan dan folder asli sebelum mengganti simpanan.",
   "games.backups.localNote": "Disimpan di folder pilihanmu, terpisah untuk setiap profil Harbor.",
   "games.backups.openRecovery": "Tampilkan folder asli",
   "games.backups.reviewUndo": "Tinjau pengembalian",
@@ -62,11 +62,11 @@ export default {
   "games.backups.resultNote.restored":
     "Folder simpananmu kini sama dengan snapshot ini. Salinan pemulihan tetap tersedia jika kamu ingin kembali ke keadaan sebelumnya.",
   "games.backups.resultNote.rolledBack":
-    "Pemulihan tidak dapat diselesaikan, jadi Harbor mengembalikan folder simpanan asli. Snapshot pemulihan juga tersedia di bawah.",
+    "Pemulihan tidak dapat diselesaikan, jadi HAVOC CINE mengembalikan folder simpanan asli. Snapshot pemulihan juga tersedia di bawah.",
   "games.backups.resultNote.recoveryNeeded":
-    "Harbor tidak dapat mengembalikan folder asli setelah pemulihan gagal. Biarkan game tertutup. File aslimu tersimpan di folder di bawah dan di snapshot pemulihan.",
+    "HAVOC CINE tidak dapat mengembalikan folder asli setelah pemulihan gagal. Biarkan game tertutup. File aslimu tersimpan di folder di bawah dan di snapshot pemulihan.",
   "games.backups.resultNote.notRestored":
-    "Harbor tidak dapat menempatkan snapshot di folder pilihan. Cadangannya masih tersedia.",
+    "HAVOC CINE tidak dapat menempatkan snapshot di folder pilihan. Cadangannya masih tersedia.",
   "games.backups.phase.scanning": "Membaca simpananmu…",
   "games.backups.phase.copying": "Menyalin file simpanan…",
   "games.backups.phase.verifying": "Memeriksa snapshot…",
@@ -80,9 +80,9 @@ export default {
   "games.backups.save_record":
     "Catatan cadangan tidak dapat dibaca dengan aman. File-nya tetap disimpan. Periksa folder cadangan yang dipilih.",
   "games.backups.save_read":
-    "Harbor tidak dapat membaca simpanan ini. Pastikan folder tersedia dan game sudah ditutup.",
+    "HAVOC CINE tidak dapat membaca simpanan ini. Pastikan folder tersedia dan game sudah ditutup.",
   "games.backups.save_write":
-    "Harbor tidak dapat menyelesaikan penulisan simpanan ini. Pastikan folder dapat ditulisi dan game sudah ditutup.",
+    "HAVOC CINE tidak dapat menyelesaikan penulisan simpanan ini. Pastikan folder dapat ditulisi dan game sudah ditutup.",
   "games.backups.save_name":
     "Sebuah nama file tidak dapat dipertahankan. Gunakan folder dengan nama file yang didukung.",
   "games.backups.save_changed":
@@ -103,9 +103,9 @@ export default {
   "games.backups.save_space":
     "Ruang kosong tidak cukup untuk menyimpan salinan lengkap. Pilih folder lain atau kosongkan ruang.",
   "games.backups.save_config":
-    "Harbor tidak dapat membaca pilihan folder yang tersimpan. Pilih lagi; cadangan yang ada tidak berubah.",
+    "HAVOC CINE tidak dapat membaca pilihan folder yang tersimpan. Pilih lagi; cadangan yang ada tidak berubah.",
   "games.backups.save_config_write":
-    "Harbor tidak dapat mengingat folder ini. Pilihan sebelumnya dan cadangan yang ada tidak berubah.",
+    "HAVOC CINE tidak dapat mengingat folder ini. Pilihan sebelumnya dan cadangan yang ada tidak berubah.",
   "games.backups.failed":
     "Operasi simpanan ini tidak dapat diselesaikan. File cadanganmu tetap disimpan. Periksa folder lalu coba lagi.",
   "games.backups.compare.title": "Perbandingan file",

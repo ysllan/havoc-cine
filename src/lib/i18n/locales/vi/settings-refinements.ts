@@ -27,7 +27,7 @@ const settingsRefinements: Record<string, string> = {
     "Hoạt động từ tiện ích người lớn không bao giờ được hiển thị trên Discord.",
   "Ad skipping": "Bỏ qua quảng cáo",
   "Add TMDB for more catalogs and artwork. Other providers add the features listed below. You can use Harbor with Cinemeta without adding a key.":
-    "Thêm TMDB để có thêm danh mục và hình ảnh. Các nhà cung cấp khác bổ sung những tính năng bên dưới. Bạn có thể dùng Harbor với Cinemeta mà không cần thêm khóa.",
+    "Thêm TMDB để có thêm danh mục và hình ảnh. Các nhà cung cấp khác bổ sung những tính năng bên dưới. Bạn có thể dùng HAVOC CINE với Cinemeta mà không cần thêm khóa.",
   "Add a timer beside Downloads. Pause playback after a set time or number of episodes.":
     "Thêm bộ hẹn giờ cạnh Tải xuống. Tạm dừng phát sau thời gian hoặc số tập đã đặt.",
   "Add an API key to use this source.": "Thêm khóa API để sử dụng nguồn này.",
@@ -86,13 +86,13 @@ const settingsRefinements: Record<string, string> = {
   "Between episodes": "Giữa các tập",
   "Between episodes on the TV": "Giữa các tập trên TV",
   "Bring your anime list into Harbor and update your episode count as you watch. Your existing progress is kept.":
-    "Đưa danh sách anime vào Harbor và cập nhật số tập khi xem. Tiến độ hiện có được giữ nguyên.",
+    "Đưa danh sách anime vào HAVOC CINE và cập nhật số tập khi xem. Tiến độ hiện có được giữ nguyên.",
   "Bringing your Stremio library?": "Muốn mang thư viện Stremio sang?",
   "Browse by story arc on supported shows, such as One Piece. Requires a TMDB key.":
     "Duyệt theo phần cốt truyện của các bộ phim được hỗ trợ, như One Piece. Cần khóa TMDB.",
   "Browse pages": "Duyệt các trang",
   "Browse your anime lists in Harbor and update your episode progress as you watch. Sign in to AniList to connect.":
-    "Duyệt danh sách anime trong Harbor và cập nhật tiến độ tập khi xem. Đăng nhập AniList để kết nối.",
+    "Duyệt danh sách anime trong HAVOC CINE và cập nhật tiến độ tập khi xem. Đăng nhập AniList để kết nối.",
   "Browser details": "Thông tin trình duyệt",
   "Build a named filter once, then apply it in the source picker to trim a noisy stream list down to exactly what you want.":
     "Tạo bộ lọc có tên một lần, rồi áp dụng trong bộ chọn nguồn để thu gọn danh sách luồng dài về đúng những gì bạn muốn.",
@@ -115,7 +115,7 @@ const settingsRefinements: Record<string, string> = {
     "Kiểm tra xem thiết bị này có truy cập được địa chỉ máy chủ đã lưu không.",
   "Checking SVP installation…": "Đang kiểm tra bản cài đặt SVP…",
   "Choose a Harbor backup and review what it contains before restoring. Your Stremio sign-in stays on this device.":
-    "Chọn bản sao lưu Harbor và xem nội dung trước khi khôi phục. Phiên đăng nhập Stremio vẫn được giữ trên thiết bị này.",
+    "Chọn bản sao lưu HAVOC CINE và xem nội dung trước khi khôi phục. Phiên đăng nhập Stremio vẫn được giữ trên thiết bị này.",
   "Choose a look or adjust each setting. Reset picture restores the original values.":
     "Chọn một kiểu hoặc điều chỉnh từng cài đặt. Đặt lại hình ảnh sẽ khôi phục các giá trị ban đầu.",
   "Choose a name, then select the resolutions, sources, codecs and audio you prefer.":
@@ -140,11 +140,11 @@ const settingsRefinements: Record<string, string> = {
   "Choose what happens when you close, minimize, or switch away from Harbor.":
     "Chọn điều xảy ra khi đóng, thu nhỏ hoặc chuyển khỏi Harbor.",
   "Choose when Harbor asks you to pick a profile. Timed prompts appear when you return to Harbor.":
-    "Chọn khi nào Harbor yêu cầu chọn hồ sơ. Lời nhắc theo thời gian xuất hiện khi bạn quay lại Harbor.",
+    "Chọn khi nào HAVOC CINE yêu cầu chọn hồ sơ. Lời nhắc theo thời gian xuất hiện khi bạn quay lại Harbor.",
   "Choose when the next episode starts and when Harbor checks that you are still watching.":
-    "Chọn khi nào tập tiếp theo bắt đầu và khi nào Harbor kiểm tra bạn còn đang xem không.",
+    "Chọn khi nào tập tiếp theo bắt đầu và khi nào HAVOC CINE kiểm tra bạn còn đang xem không.",
   "Choose where Harbor searches for subtitles. Results from enabled sources appear together, with duplicates removed.":
-    "Chọn nơi Harbor tìm phụ đề. Kết quả từ các nguồn đã bật được gộp lại và loại bỏ trùng lặp.",
+    "Chọn nơi HAVOC CINE tìm phụ đề. Kết quả từ các nguồn đã bật được gộp lại và loại bỏ trùng lặp.",
   "Choose where videos and eBooks are saved, and how their folders are organized.":
     "Chọn nơi lưu video và sách điện tử, cùng cách sắp xếp thư mục.",
   "Choose whether to block requests to known advertising, analytics, and tracking services.":
@@ -215,18 +215,18 @@ const settingsRefinements: Record<string, string> = {
   "Create my account": "Tạo tài khoản của tôi",
   "Create profiles for the people who use Harbor. Each can have its own appearance, settings, and PIN.":
     "Tạo hồ sơ cho những người dùng Harbor. Mỗi hồ sơ có thể có giao diện, cài đặt và mã PIN riêng.",
-  "Create your Harbor account": "Tạo tài khoản Harbor",
+  "Create your Harbor account": "Tạo tài khoản HAVOC CINE",
   "Create your first filter with the stream quality you prefer.":
     "Tạo bộ lọc đầu tiên với chất lượng luồng bạn muốn.",
   "Custom color": "Màu tùy chỉnh",
   "Customize Harbor with your own CSS, JavaScript, and HTML. Changes apply as you type.":
-    "Tùy chỉnh Harbor bằng CSS, JavaScript và HTML của bạn. Thay đổi được áp dụng khi bạn nhập.",
+    "Tùy chỉnh HAVOC CINE bằng CSS, JavaScript và HTML của bạn. Thay đổi được áp dụng khi bạn nhập.",
   "Default Downloads folder": "Thư mục Tải xuống mặc định",
   "Delete this rule?": "Xóa quy tắc này?",
   "Describe the problem in one sentence.": "Mô tả vấn đề trong một câu.",
   "Describe the result you were after.": "Mô tả kết quả bạn mong muốn.",
   "Describe what Harbor did instead, including any message on screen.":
-    "Mô tả điều Harbor thực sự đã làm, kể cả thông báo trên màn hình.",
+    "Mô tả điều HAVOC CINE thực sự đã làm, kể cả thông báo trên màn hình.",
   "Device compatibility": "Khả năng tương thích thiết bị",
   "Discovery languages": "Ngôn ngữ khám phá",
   "Down the river": "Xuôi dòng sông",
@@ -250,7 +250,7 @@ const settingsRefinements: Record<string, string> = {
   "Enter one mpv option per line, such as brightness=5. These override the video settings on other pages. Incorrect options can affect playback. Restart playback to apply changes.":
     "Nhập mỗi tùy chọn mpv trên một dòng, ví dụ brightness=5. Chúng ghi đè cài đặt video ở các trang khác. Tùy chọn sai có thể ảnh hưởng đến phát video. Phát lại để áp dụng thay đổi.",
   "Every icon and animation drawn for Harbor, who drew them, and how to take one with you.":
-    "Mọi biểu tượng và hoạt ảnh được vẽ cho Harbor, người tạo ra chúng và cách tải về.",
+    "Mọi biểu tượng và hoạt ảnh được vẽ cho HAVOC CINE, người tạo ra chúng và cách tải về.",
   "Example scores with your settings.": "Ví dụ điểm đánh giá theo cài đặt của bạn.",
   "Excludes streams with fewer seeders or no seeder count. Leave blank or enter 0 for any.":
     "Loại các luồng có ít người chia sẻ hơn hoặc không có số người chia sẻ. Để trống hoặc nhập 0 để chấp nhận tất cả.",
@@ -271,7 +271,7 @@ const settingsRefinements: Record<string, string> = {
   "Forget remote streaming server": "Quên máy chủ phát trực tuyến từ xa",
   "Forgot password?": "Quên mật khẩu?",
   "GPU shaders that reshape the picture as it plays: Anime4K upscaling, HDR tone-mapping, neural upscalers, and sharpeners. Download the ones you want and Harbor applies them in the mpv engine.":
-    "Bộ đổ bóng GPU xử lý hình ảnh khi phát: nâng độ phân giải Anime4K, ánh xạ tông HDR, nâng độ phân giải bằng mạng nơ-ron và làm sắc nét. Tải những bộ bạn muốn; Harbor sẽ áp dụng trong bộ máy mpv.",
+    "Bộ đổ bóng GPU xử lý hình ảnh khi phát: nâng độ phân giải Anime4K, ánh xạ tông HDR, nâng độ phân giải bằng mạng nơ-ron và làm sắc nét. Tải những bộ bạn muốn; HAVOC CINE sẽ áp dụng trong bộ máy mpv.",
   "Get SVP": "Tải SVP",
   "Get release alerts in Discord or Telegram. Connect a destination, then choose the sources and rules for your alerts.":
     "Nhận thông báo phát hành qua Discord hoặc Telegram. Kết nối nơi nhận, rồi chọn nguồn và quy tắc thông báo.",
@@ -288,27 +288,27 @@ const settingsRefinements: Record<string, string> = {
   "Handles need at least 3 characters.": "Tên định danh cần có ít nhất 3 ký tự.",
   "Handles need at least one letter.": "Tên định danh cần có ít nhất một chữ cái.",
   "Harbor Discover showing Steamboat Willie and The General":
-    "Trang Khám phá Harbor hiển thị Steamboat Willie và The General",
+    "Trang Khám phá HAVOC CINE hiển thị Steamboat Willie và The General",
   "Harbor checks the receiving device and uses ffmpeg when the stream needs conversion.":
-    "Harbor kiểm tra thiết bị nhận và dùng ffmpeg khi luồng cần chuyển đổi.",
+    "HAVOC CINE kiểm tra thiết bị nhận và dùng ffmpeg khi luồng cần chuyển đổi.",
   "Harbor could not apply the P2P setting. Reopen Harbor to try again.":
-    "Harbor không thể áp dụng cài đặt P2P. Mở lại Harbor để thử lại.",
+    "HAVOC CINE không thể áp dụng cài đặt P2P. Mở lại HAVOC CINE để thử lại.",
   "Harbor couldn't check the SVP installation. Try again.":
-    "Harbor không thể kiểm tra bản cài đặt SVP. Hãy thử lại.",
+    "HAVOC CINE không thể kiểm tra bản cài đặt SVP. Hãy thử lại.",
   "Harbor looks for subtitles in this order. Put your preferred language first.":
-    "Harbor tìm phụ đề theo thứ tự này. Đặt ngôn ngữ bạn muốn ở đầu.",
+    "HAVOC CINE tìm phụ đề theo thứ tự này. Đặt ngôn ngữ bạn muốn ở đầu.",
   "Harbor on your other devices: the web app, the phone remote, and the manga reader remote.":
-    "Harbor trên các thiết bị khác: ứng dụng web, điều khiển bằng điện thoại và điều khiển trình đọc manga.",
-  "Harbor profile showing watch statistics": "Hồ sơ Harbor hiển thị thống kê xem",
+    "HAVOC CINE trên các thiết bị khác: ứng dụng web, điều khiển bằng điện thoại và điều khiển trình đọc manga.",
+  "Harbor profile showing watch statistics": "Hồ sơ HAVOC CINE hiển thị thống kê xem",
   "Harbor uses its own community server. You can point it at a server you run yourself.":
-    "Harbor dùng máy chủ cộng đồng riêng. Bạn có thể đổi sang máy chủ do chính mình vận hành.",
+    "HAVOC CINE dùng máy chủ cộng đồng riêng. Bạn có thể đổi sang máy chủ do chính mình vận hành.",
   "Harbor's built-in peer-to-peer engine, its self-test, and any streaming server you point it at.":
-    "Bộ máy ngang hàng tích hợp của Harbor, tính năng tự kiểm tra và máy chủ phát trực tuyến bạn chỉ định.",
+    "Bộ máy ngang hàng tích hợp của HAVOC CINE, tính năng tự kiểm tra và máy chủ phát trực tuyến bạn chỉ định.",
   "Harbor's licence, the projects it is built on, and the people and services that make it possible.":
-    "Giấy phép Harbor, các dự án nền tảng cùng những người và dịch vụ giúp tạo nên ứng dụng.",
+    "Giấy phép HAVOC CINE, các dự án nền tảng cùng những người và dịch vụ giúp tạo nên ứng dụng.",
   "Harbor's remote server isn't responding on port {WEB_PORT}. Check that the desktop server is running, or turn this setting off and on to restart it.":
-    "Máy chủ từ xa của Harbor không phản hồi ở cổng {WEB_PORT}. Kiểm tra máy chủ trên máy tính có đang chạy không, hoặc tắt rồi bật lại cài đặt này để khởi động lại.",
-  "Harbor, with a few classics.": "Harbor cùng một vài tác phẩm kinh điển.",
+    "Máy chủ từ xa của HAVOC CINE không phản hồi ở cổng {WEB_PORT}. Kiểm tra máy chủ trên máy tính có đang chạy không, hoặc tắt rồi bật lại cài đặt này để khởi động lại.",
+  "Harbor, with a few classics.": "HAVOC CINE cùng một vài tác phẩm kinh điển.",
   "Help & about": "Trợ giúp và giới thiệu",
   "Hex color": "Màu thập lục phân",
   "Hide suspicious files, mismatched releases, likely camera recordings and trailers. Also check file sizes and season packs.":
@@ -317,9 +317,9 @@ const settingsRefinements: Record<string, string> = {
   "High loads sharper artwork. Choose Balanced if browsing feels slow. This does not affect video quality.":
     "Cao tải hình ảnh sắc nét hơn. Chọn Cân bằng nếu duyệt bị chậm. Tùy chọn này không ảnh hưởng đến chất lượng video.",
   "How long Harbor waits for each addon to return results.":
-    "Thời gian Harbor chờ từng tiện ích trả kết quả.",
+    "Thời gian HAVOC CINE chờ từng tiện ích trả kết quả.",
   "How much does this affect your use of Harbor?":
-    "Vấn đề này ảnh hưởng đến việc dùng Harbor của bạn ở mức nào?",
+    "Vấn đề này ảnh hưởng đến việc dùng HAVOC CINE của bạn ở mức nào?",
   "How to connect Discord": "Cách kết nối Discord",
   "How to connect Telegram": "Cách kết nối Telegram",
   "How video plays, how it looks, and what happens between episodes.":
@@ -340,7 +340,7 @@ const settingsRefinements: Record<string, string> = {
     "Kèm theo báo cáo: thông tin ứng dụng và thiết bị, số dịch vụ đã bật, kết quả kiểm tra trình phát và thông báo lỗi gần đây.",
   "Install SVP and check again before enabling it.": "Cài SVP và kiểm tra lại trước khi bật.",
   "Install SVP with its VapourSynth components, then check again so Harbor can find them.":
-    "Cài SVP cùng các thành phần VapourSynth, rồi kiểm tra lại để Harbor tìm thấy chúng.",
+    "Cài SVP cùng các thành phần VapourSynth, rồi kiểm tra lại để HAVOC CINE tìm thấy chúng.",
   "Install icon packs or upload your own image for every award. Packs are hosted by their makers, not bundled with Harbor.":
     "Cài bộ biểu tượng hoặc tải lên ảnh riêng cho từng giải thưởng. Các bộ biểu tượng do tác giả lưu trữ, không được đóng gói cùng Harbor.",
   "Install updates, try beta builds, and keep a copy of your setup.":
@@ -350,7 +350,7 @@ const settingsRefinements: Record<string, string> = {
   "Jump past openings automatically the moment one starts. Seeking back into an intro replays it without skipping again. The Skip button follows the setting above.":
     "Tự động bỏ qua phần mở đầu ngay khi bắt đầu. Tua lại vào phần mở đầu sẽ phát phần đó mà không bỏ qua lần nữa. Nút Bỏ qua tuân theo cài đặt ở trên.",
   "Keep Harbor fullscreen when you close the player.":
-    "Giữ Harbor ở chế độ toàn màn hình khi bạn đóng trình phát.",
+    "Giữ HAVOC CINE ở chế độ toàn màn hình khi bạn đóng trình phát.",
   "Keep code": "Giữ mã",
   "Keep my shortcuts": "Giữ phím tắt của tôi",
   "Keep rule": "Giữ quy tắc",
@@ -372,9 +372,9 @@ const settingsRefinements: Record<string, string> = {
   "Language preference order": "Thứ tự ưu tiên ngôn ngữ",
   "Larger artwork with the song title below it.": "Ảnh lớn hơn với tên bài hát bên dưới.",
   "Leave this on Automatic unless Harbor's interface flickers or stutters. This controls the app window, not video playback.":
-    "Giữ ở Tự động trừ khi giao diện Harbor nhấp nháy hoặc giật. Cài đặt này điều khiển cửa sổ ứng dụng, không ảnh hưởng đến phát video.",
+    "Giữ ở Tự động trừ khi giao diện HAVOC CINE nhấp nháy hoặc giật. Cài đặt này điều khiển cửa sổ ứng dụng, không ảnh hưởng đến phát video.",
   "Let Harbor stream over P2P from this device when a debrid link is unavailable. Turn off to prevent local P2P playback. A configured remote server can still stream them.":
-    "Cho phép Harbor phát qua P2P từ thiết bị này khi không có liên kết debrid. Tắt để ngăn phát P2P cục bộ. Máy chủ từ xa đã cấu hình vẫn có thể phát chúng.",
+    "Cho phép HAVOC CINE phát qua P2P từ thiết bị này khi không có liên kết debrid. Tắt để ngăn phát P2P cục bộ. Máy chủ từ xa đã cấu hình vẫn có thể phát chúng.",
   Licence: "Giấy phép",
   "Licenses & attribution": "Giấy phép và ghi công",
   "Lightens or darkens the whole picture.": "Làm sáng hoặc tối toàn bộ hình ảnh.",
@@ -405,7 +405,7 @@ const settingsRefinements: Record<string, string> = {
   "Move {name} down": "Chuyển {name} xuống",
   "Move {name} up": "Chuyển {name} lên",
   "No custom options. Harbor uses your video settings.":
-    "Không có tùy chọn riêng. Harbor dùng cài đặt video của bạn.",
+    "Không có tùy chọn riêng. HAVOC CINE dùng cài đặt video của bạn.",
   "No default profile": "Không có hồ sơ mặc định",
   "No preferences selected. Edit this filter to choose the streams you prefer.":
     "Chưa chọn tùy chọn ưu tiên. Chỉnh sửa bộ lọc này để chọn luồng bạn muốn.",
@@ -420,7 +420,7 @@ const settingsRefinements: Record<string, string> = {
   "Notification sources": "Nguồn thông báo",
   "On your local network": "Trên mạng cục bộ của bạn",
   "On-screen controls": "Nút điều khiển trên màn hình",
-  "Open Harbor account": "Mở tài khoản Harbor",
+  "Open Harbor account": "Mở tài khoản HAVOC CINE",
   "Open Stremio settings": "Mở cài đặt Stremio",
   "Open on YouTube": "Mở trên YouTube",
   "Open the cast while you watch and tap anyone for their bio and other titles. You can also enable on-device face matching to show who is on screen. Off by default.":
@@ -429,7 +429,7 @@ const settingsRefinements: Record<string, string> = {
     "Mở hồ sơ này khi khởi động. Lời nhắc theo thời gian vẫn có thể xuất hiện sau đó. Không thể đặt hồ sơ có mã PIN làm mặc định.",
   "Open {label} address": "Mở địa chỉ {label}",
   "Optional video effects downloaded from their authors. Harbor applies enabled shaders in the order shown below.":
-    "Hiệu ứng video tùy chọn được tải từ tác giả. Harbor áp dụng các shader đã bật theo thứ tự bên dưới.",
+    "Hiệu ứng video tùy chọn được tải từ tác giả. HAVOC CINE áp dụng các shader đã bật theo thứ tự bên dưới.",
   "Optional. Leave your contact details if we may follow up, and choose whether you want public credit.":
     "Không bắt buộc. Để lại thông tin liên hệ nếu bạn đồng ý để chúng tôi trao đổi thêm, và chọn có muốn được ghi công công khai hay không.",
   "Optional. Used to allow more watch time. Without a PIN, switch profiles when time is up.":
@@ -503,7 +503,7 @@ const settingsRefinements: Record<string, string> = {
     "Phủ cùng diện tích nhưng vẫn là cửa sổ, nên alt-tab vẫn chuyển ngay lập tức.",
   "Saturation {s}%, brightness {v}%": "Độ bão hòa {s}%, độ sáng {v}%",
   "Save the stream quality you prefer. Streams must match every category you set; leave a category blank to accept any value. If nothing matches, Harbor uses the next best available source.":
-    "Lưu chất lượng luồng bạn ưu tiên. Luồng phải khớp mọi danh mục bạn đặt; để trống danh mục để chấp nhận mọi giá trị. Nếu không có kết quả khớp, Harbor dùng nguồn tốt nhất tiếp theo hiện có.",
+    "Lưu chất lượng luồng bạn ưu tiên. Luồng phải khớp mọi danh mục bạn đặt; để trống danh mục để chấp nhận mọi giá trị. Nếu không có kết quả khớp, HAVOC CINE dùng nguồn tốt nhất tiếp theo hiện có.",
   "Save {name} as JSON": "Lưu {name} dưới dạng JSON",
   "Save {name} as SVG": "Lưu {name} dưới dạng SVG",
   "Saved {name}.": "Đã lưu {name}.",
@@ -521,7 +521,7 @@ const settingsRefinements: Record<string, string> = {
   "See the resolution, HDR format and audio while you watch.":
     "Xem độ phân giải, định dạng HDR và âm thanh trong khi xem.",
   "See what Harbor stores on this computer and clear caches when you want the space back.":
-    "Xem Harbor lưu gì trên máy tính này và xóa bộ nhớ đệm khi bạn cần lấy lại dung lượng.",
+    "Xem HAVOC CINE lưu gì trên máy tính này và xóa bộ nhớ đệm khi bạn cần lấy lại dung lượng.",
   "Send audio to specific speakers, headphones or a receiver. System default follows your system's audio output.":
     "Gửi âm thanh tới loa, tai nghe hoặc bộ thu cụ thể. Mặc định hệ thống dùng đầu ra âm thanh của hệ thống.",
   "Services that record what you watch. Connect the ones you use and tune what each one sends.":
@@ -532,7 +532,7 @@ const settingsRefinements: Record<string, string> = {
   "Set up rating providers": "Thiết lập nguồn điểm đánh giá",
   "Set up song identification": "Thiết lập nhận diện bài hát",
   "Set up your television from here. Everything on this page is written to your Harbor account and picked up by Big Picture on the TV, so you never have to type on a remote.":
-    "Thiết lập TV ngay tại đây. Mọi cài đặt trên trang này được lưu vào tài khoản Harbor và đồng bộ với Big Picture trên TV, nên bạn không cần nhập bằng điều khiển từ xa.",
+    "Thiết lập TV ngay tại đây. Mọi cài đặt trên trang này được lưu vào tài khoản HAVOC CINE và đồng bộ với Big Picture trên TV, nên bạn không cần nhập bằng điều khiển từ xa.",
   "Sets the age level for the kids space.": "Đặt độ tuổi cho không gian trẻ em.",
   "Setting up SVP…": "Đang thiết lập SVP…",
   "Share your style": "Chia sẻ phong cách của bạn",
@@ -621,7 +621,7 @@ const settingsRefinements: Record<string, string> = {
   "Text is enlarged in this preview so you can judge the style.":
     "Chữ được phóng to trong phần xem trước để bạn đánh giá kiểu hiển thị.",
   "That Stremio account is already linked to a different Harbor account. Unlink it there first.":
-    "Tài khoản Stremio đó đã liên kết với một tài khoản Harbor khác. Hãy hủy liên kết ở tài khoản đó trước.",
+    "Tài khoản Stremio đó đã liên kết với một tài khoản HAVOC CINE khác. Hãy hủy liên kết ở tài khoản đó trước.",
   "That Stremio sign-in did not go through. Try again.":
     "Đăng nhập Stremio không thành công. Hãy thử lại.",
   "That file could not be read as an image. Try a PNG, JPG, or WEBP.":
@@ -660,7 +660,7 @@ const settingsRefinements: Record<string, string> = {
   "The same slow camera pan, with motion smoothing off and on.":
     "Cùng một cảnh lia máy chậm, khi tắt và bật làm mượt chuyển động.",
   "The saved JavaScript will be removed. Restart Harbor to clear any effects from scripts that already ran.":
-    "JavaScript đã lưu sẽ bị xóa. Khởi động lại Harbor để xóa tác động của các tập lệnh đã chạy.",
+    "JavaScript đã lưu sẽ bị xóa. Khởi động lại HAVOC CINE để xóa tác động của các tập lệnh đã chạy.",
   "The saved {name} will be removed and its changes will stop applying.":
     "{name} đã lưu sẽ bị xóa và các thay đổi của nó sẽ ngừng áp dụng.",
   "The server responded in {ms} ms.": "Máy chủ đã phản hồi sau {ms} mili giây.",
@@ -669,7 +669,7 @@ const settingsRefinements: Record<string, string> = {
   "{count} entries": "{count} mục",
   "The volume pop-up is hidden.": "Bảng âm lượng đang ẩn.",
   "Theme, the player's own layout, artwork, and what Harbor shows on a card.":
-    "Chủ đề, bố cục trình phát, hình ảnh và nội dung Harbor hiển thị trên thẻ.",
+    "Chủ đề, bố cục trình phát, hình ảnh và nội dung HAVOC CINE hiển thị trên thẻ.",
   "This account has been suspended. Reach out to support if you think that's wrong.":
     "Tài khoản này đã bị đình chỉ. Hãy liên hệ bộ phận hỗ trợ nếu bạn cho rằng có nhầm lẫn.",
   "This backup contained nothing restorable.":
@@ -712,7 +712,7 @@ const settingsRefinements: Record<string, string> = {
   "Used only if we need one more detail to reproduce the bug.":
     "Chỉ dùng nếu chúng tôi cần thêm thông tin để tái hiện lỗi.",
   "Uses SVP to smooth motion inside Harbor's player. Install SVP once; Harbor uses its engine and opens SVP Manager when needed.":
-    "Dùng SVP để làm mượt chuyển động trong trình phát Harbor. Chỉ cần cài SVP một lần; Harbor dùng bộ máy của SVP và mở SVP Manager khi cần.",
+    "Dùng SVP để làm mượt chuyển động trong trình phát Harbor. Chỉ cần cài SVP một lần; HAVOC CINE dùng bộ máy của SVP và mở SVP Manager khi cần.",
   "Uses SVP's motion engine through VapourSynth. Restart playback to apply.":
     "Dùng bộ máy chuyển động của SVP thông qua VapourSynth. Khởi động lại phát để áp dụng.",
   "Uses the graphics card when supported, with a processor fallback. Recommended for most computers.":
@@ -731,9 +731,9 @@ const settingsRefinements: Record<string, string> = {
   "We tag this account on the issue so you see the fix land.":
     "Chúng tôi gắn thẻ tài khoản này trong báo cáo để bạn biết khi có bản sửa lỗi.",
   "What language Harbor speaks, and how subtitles behave.":
-    "Ngôn ngữ Harbor sử dụng và cách phụ đề hoạt động.",
+    "Ngôn ngữ HAVOC CINE sử dụng và cách phụ đề hoạt động.",
   "What language Harbor speaks, and which audio tracks it reaches for first.":
-    "Ngôn ngữ Harbor sử dụng và bản âm thanh được ưu tiên.",
+    "Ngôn ngữ HAVOC CINE sử dụng và bản âm thanh được ưu tiên.",
   "Where streams come from, how they are filtered, and the metadata behind them.":
     "Nguồn luồng, cách lọc và siêu dữ liệu đi kèm.",
   "Where the laurel tab sits relative to the score chips on the poster.":
@@ -828,21 +828,21 @@ const settingsRefinements: Record<string, string> = {
   "Show the playback speed when you change it with a shortcut or the speed menu.":
     "Hiển thị tốc độ phát khi bạn thay đổi bằng phím tắt hoặc menu tốc độ.",
   "Refresh the Harbor remote page to update the reader controls.":
-    "Tải lại trang điều khiển từ xa của Harbor để cập nhật các nút điều khiển trình đọc.",
+    "Tải lại trang điều khiển từ xa của HAVOC CINE để cập nhật các nút điều khiển trình đọc.",
   "This remote isn't paired. Scan the QR code in Harbor's settings on your computer again.":
-    "Điều khiển này chưa được ghép nối. Hãy quét lại mã QR trong phần cài đặt Harbor trên máy tính.",
-  "Pair {name} with this Harbor?": "Ghép nối {name} với Harbor này?",
+    "Điều khiển này chưa được ghép nối. Hãy quét lại mã QR trong phần cài đặt HAVOC CINE trên máy tính.",
+  "Pair {name} with this Harbor?": "Ghép nối {name} với HAVOC CINE này?",
   "Type this code on that computer. Only pair computers you trust.":
     "Nhập mã này trên máy tính đó. Chỉ ghép nối các máy tính bạn tin tưởng.",
   "Another computer": "Máy tính khác",
   "Paired computers": "Máy tính đã ghép nối",
   "These computers paired with this Harbor and can send it titles with Play on.":
-    "Các máy tính này đã ghép nối với Harbor này và có thể gửi nội dung đến nó bằng Play on.",
-  "No computer has paired with this Harbor yet.": "Chưa có máy tính nào ghép nối với Harbor này.",
+    "Các máy tính này đã ghép nối với HAVOC CINE này và có thể gửi nội dung đến nó bằng Play on.",
+  "No computer has paired with this Harbor yet.": "Chưa có máy tính nào ghép nối với HAVOC CINE này.",
   "This theme's script is turned off": "Tập lệnh của chủ đề này đang tắt",
   "This theme's script is running": "Tập lệnh của chủ đề này đang chạy",
   "Theme scripts get full access to Harbor and your files. Only run a script from a theme you trust.":
-    "Tập lệnh chủ đề có toàn quyền truy cập Harbor và tệp của bạn. Chỉ chạy tập lệnh từ chủ đề bạn tin tưởng.",
+    "Tập lệnh chủ đề có toàn quyền truy cập HAVOC CINE và tệp của bạn. Chỉ chạy tập lệnh từ chủ đề bạn tin tưởng.",
   "Run this theme's script": "Chạy tập lệnh của chủ đề này",
   "Turn off script": "Tắt tập lệnh",
   "Previous channel (Live TV)": "Kênh trước (TV trực tiếp)",
@@ -881,12 +881,12 @@ const settingsRefinements: Record<string, string> = {
     "Giữ phím bổ trợ này và nhấn 1-9 để mở mục đó trên thanh bên. Để thay đổi, nhấn một chữ số bất kỳ cùng phím bổ trợ bạn muốn, hoặc Delete để tắt. Tắt khi trình phát đang mở.",
   "Toggle window fullscreen": "Bật/tắt toàn màn hình cửa sổ",
   "Make Harbor's window fill the screen, or restore it.":
-    "Cho cửa sổ Harbor phủ kín màn hình hoặc khôi phục lại.",
+    "Cho cửa sổ HAVOC CINE phủ kín màn hình hoặc khôi phục lại.",
   "Toggle memory monitor": "Bật/tắt theo dõi bộ nhớ",
   "Show or hide the memory and cache monitor.": "Hiện hoặc ẩn bảng theo dõi bộ nhớ và bộ nhớ đệm.",
   "Show test error page": "Hiện trang lỗi thử nghiệm",
   "Open Harbor's error page with a sample error, to check how it looks.":
-    "Mở trang lỗi của Harbor với một lỗi mẫu để kiểm tra giao diện.",
+    "Mở trang lỗi của HAVOC CINE với một lỗi mẫu để kiểm tra giao diện.",
   "Jump through video 0-9": "Nhảy trong video 0-9",
   "Press 0-9 to jump to that tenth of the video (0 is the start, 5 the middle). When changing it, press any digit with the modifier you want, or Delete to turn it off.":
     "Nhấn 0-9 để nhảy đến phần mười đó của video (0 là đầu, 5 là giữa). Để thay đổi, nhấn một chữ số bất kỳ cùng phím bổ trợ bạn muốn, hoặc Delete để tắt.",
@@ -902,20 +902,20 @@ const settingsRefinements: Record<string, string> = {
   "End set": "Đã đặt điểm cuối",
   "Checking GitHub for a newer build.": "Đang kiểm tra bản dựng mới hơn trên GitHub.",
   "Harbor checks its GitHub releases for new versions and installs them in place. Nothing installs until you choose to, and a dismissed update never nags you again.":
-    "Harbor kiểm tra phiên bản mới trên GitHub và cài đặt trực tiếp. Không có gì được cài đặt cho đến khi bạn chọn, và bản cập nhật đã bỏ qua sẽ không nhắc lại.",
+    "HAVOC CINE kiểm tra phiên bản mới trên GitHub và cài đặt trực tiếp. Không có gì được cài đặt cho đến khi bạn chọn, và bản cập nhật đã bỏ qua sẽ không nhắc lại.",
   "Harbor offers the newest build again on its next check. Dismiss that update to stay on the earlier one.":
-    "Harbor sẽ đề xuất lại bản dựng mới nhất ở lần kiểm tra tiếp theo. Hãy bỏ qua bản cập nhật đó để giữ phiên bản trước.",
+    "HAVOC CINE sẽ đề xuất lại bản dựng mới nhất ở lần kiểm tra tiếp theo. Hãy bỏ qua bản cập nhật đó để giữ phiên bản trước.",
   "Disk cache": "Bộ nhớ đệm trên đĩa",
   "Buffer streams in a folder on disk instead of memory. Useful on low-memory computers or for big remuxes. Off keeps buffering in memory.":
     "Đệm luồng vào một thư mục trên đĩa thay vì bộ nhớ. Hữu ích cho máy ít bộ nhớ hoặc bản remux lớn. Khi tắt, việc đệm vẫn ở trong bộ nhớ.",
   "Cache streams on disk": "Lưu đệm luồng trên đĩa",
   "mpv writes buffered video to the cache folder, up to the size limit. The folder is emptied when Harbor closes and removed when you turn this off. Applies when playback restarts.":
-    "mpv ghi video đã đệm vào thư mục bộ nhớ đệm, tối đa đến giới hạn dung lượng. Thư mục được dọn trống khi đóng Harbor và bị xóa khi bạn tắt tùy chọn này. Áp dụng từ lần phát tiếp theo.",
+    "mpv ghi video đã đệm vào thư mục bộ nhớ đệm, tối đa đến giới hạn dung lượng. Thư mục được dọn trống khi đóng HAVOC CINE và bị xóa khi bạn tắt tùy chọn này. Áp dụng từ lần phát tiếp theo.",
   "Cache size limit": "Giới hạn dung lượng bộ nhớ đệm",
   "Maximum disk space used for one video's cache, ahead and behind.":
     "Dung lượng đĩa tối đa cho bộ nhớ đệm của một video, phía trước và phía sau.",
   "Pick a drive with room to spare. Harbor only writes inside its own subfolder.":
-    "Chọn ổ đĩa còn nhiều chỗ trống. Harbor chỉ ghi vào thư mục con của riêng nó.",
+    "Chọn ổ đĩa còn nhiều chỗ trống. HAVOC CINE chỉ ghi vào thư mục con của riêng nó.",
   "Disk cache folder": "Thư mục bộ nhớ đệm trên đĩa",
   "Local subtitles": "Phụ đề cục bộ",
   "Choose a folder to automatically load matching subtitles for movies and episodes.":
@@ -923,9 +923,9 @@ const settingsRefinements: Record<string, string> = {
   "Subtitle folder": "Thư mục phụ đề",
   "No folder selected": "Chưa chọn thư mục",
   "Harbor can't read this folder, so no subtitles load from it. Choose it again or pick another folder.":
-    "Harbor không thể đọc thư mục này nên sẽ không tải phụ đề nào từ đó. Hãy chọn lại hoặc chọn thư mục khác.",
+    "HAVOC CINE không thể đọc thư mục này nên sẽ không tải phụ đề nào từ đó. Hãy chọn lại hoặc chọn thư mục khác.",
   "Harbor couldn't find this episode's file in this source. Pick another source.":
-    "Harbor không tìm thấy tệp của tập này trong nguồn này. Hãy chọn nguồn khác.",
+    "HAVOC CINE không tìm thấy tệp của tập này trong nguồn này. Hãy chọn nguồn khác.",
   "Your debrid couldn't serve the selected file from this source. Pick another source.":
     "Dịch vụ debrid của bạn không thể cung cấp tệp đã chọn từ nguồn này. Hãy chọn nguồn khác.",
   "Send anyway": "Vẫn gửi",

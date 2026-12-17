@@ -64,7 +64,7 @@ const catalog: Record<string, string> = {
   "PNG, JPG, WebP, GIF, MP4, WebM, MOV. Up to {count} files, 100 MB each.":
     "PNG, JPG, WebP, GIF, MP4, WebM, MOV. Hingga {count} file, masing-masing 100 MB.",
   "PNG, WEBP, SVG or GIF. Harbor shrinks it to 128px so it stays small on disk.":
-    "PNG, WEBP, SVG, atau GIF. Harbor memperkecilnya menjadi 128px agar tetap kecil di penyimpanan.",
+    "PNG, WEBP, SVG, atau GIF. HAVOC CINE memperkecilnya menjadi 128px agar tetap kecil di penyimpanan.",
   PREVIEW: "PRATINJAU",
   "Pack name": "Nama paket",
   "Pack removed, badges back to default": "Paket dihapus, lencana kembali ke default",
@@ -72,7 +72,7 @@ const catalog: Record<string, string> = {
   Packs: "Paket",
   "Packs & import": "Paket & impor",
   "Packs stay hosted by their maker. Harbor keeps the link, not the artwork.":
-    "Paket tetap dihosting oleh pembuatnya. Harbor hanya menyimpan tautan, bukan gambar.",
+    "Paket tetap dihosting oleh pembuatnya. HAVOC CINE hanya menyimpan tautan, bukan gambar.",
   Page: "Halaman",
   "Page background": "Latar belakang halaman",
   "Page background color": "Warna latar belakang halaman",
@@ -91,8 +91,8 @@ const catalog: Record<string, string> = {
   "Painted Skies": "Painted Skies",
   Pair: "Hubungkan",
   "Pair once from here and this Harbor will take commands.":
-    "Hubungkan sekali dari sini agar Harbor ini dapat menerima perintah.",
-  "Pair with this Harbor": "Hubungkan dengan Harbor ini",
+    "Hubungkan sekali dari sini agar HAVOC CINE ini dapat menerima perintah.",
+  "Pair with this Harbor": "Hubungkan dengan HAVOC CINE ini",
   Paired: "Terhubung",
   "Paired with {name}": "Terhubung dengan {name}",
   Palette: "Palet",
@@ -127,7 +127,7 @@ const catalog: Record<string, string> = {
   "Paste a direct image link.": "Tempel tautan langsung ke gambar.",
   "Paste a direct video file link.": "Tempel tautan langsung ke file video.",
   "Paste a public list from Trakt, MDBList, TMDB, Letterboxd, IMDb, or MyAnimeList. Harbor pulls the titles in and keeps the artwork sharp.":
-    "Tempel daftar publik dari Trakt, MDBList, TMDB, Letterboxd, IMDb, atau MyAnimeList. Harbor akan mengambil judulnya dan menjaga gambar tetap tajam.",
+    "Tempel daftar publik dari Trakt, MDBList, TMDB, Letterboxd, IMDb, atau MyAnimeList. HAVOC CINE akan mengambil judulnya dan menjaga gambar tetap tajam.",
   "Paste a stremio:// link or an https://…/manifest.json URL.":
     "Tempel tautan stremio:// atau URL https://…/manifest.json.",
   "Paste a track, album or playlist link.": "Tempel tautan trek, album, atau playlist.",
@@ -149,7 +149,7 @@ const catalog: Record<string, string> = {
     "Tempel URL manifes, atau klik Instal di halaman konfigurasi addon di atas.",
   "Paste the text from AniList": "Tempel teks dari AniList",
   "Paste this code into Harbor to open the collection.":
-    "Tempel kode ini ke Harbor untuk membuka koleksi.",
+    "Tempel kode ini ke HAVOC CINE untuk membuka koleksi.",
   "Paste your API token first.": "Tempel token API Anda terlebih dahulu.",
   "Paste your OpenSubtitles API key": "Tempel kunci API OpenSubtitles Anda",
   "Paste your SUBDL API key": "Tempel kunci API SUBDL Anda",
@@ -247,9 +247,9 @@ const catalog: Record<string, string> = {
   "Pick a random title": "Pilih judul secara acak",
   "Pick a source": "Pilih sumber",
   "Pick a source once and Harbor keeps playing the rest of that season from the same release, no re-picking. Works best with a debrid season pack. For anime it locks the whole series to that release.":
-    "Pilih sumber sekali, lalu Harbor akan terus memutar sisa musim dari rilisan yang sama tanpa perlu memilih ulang. Paling cocok dengan paket musim debrid. Untuk anime, seluruh seri akan dikunci ke rilisan tersebut.",
+    "Pilih sumber sekali, lalu HAVOC CINE akan terus memutar sisa musim dari rilisan yang sama tanpa perlu memilih ulang. Paling cocok dengan paket musim debrid. Untuk anime, seluruh seri akan dikunci ke rilisan tersebut.",
   "Pick a source once and Harbor keeps playing the rest of that season from the same release, no re-picking. Works best with a debrid season pack. Skipped for anime.":
-    "Pilih sumber sekali, lalu Harbor akan terus memutar sisa musim dari rilisan yang sama tanpa perlu memilih ulang. Paling cocok dengan paket musim debrid. Tidak berlaku untuk anime.",
+    "Pilih sumber sekali, lalu HAVOC CINE akan terus memutar sisa musim dari rilisan yang sama tanpa perlu memilih ulang. Paling cocok dengan paket musim debrid. Tidak berlaku untuk anime.",
   "Pick a source to swap in place. Playback keeps running.":
     "Pilih sumber pengganti. Pemutaran tetap berjalan.",
   "Pick a star rating first": "Pilih rating bintang terlebih dahulu",
@@ -456,7 +456,7 @@ const catalog: Record<string, string> = {
   "Playlist is too large": "Daftar putar terlalu besar",
   Playlists: "Daftar putar",
   "Plays + ratings sync from Harbor to Trakt.tv.":
-    "Riwayat pemutaran + rating disinkronkan dari Harbor ke Trakt.tv.",
+    "Riwayat pemutaran + rating disinkronkan dari HAVOC CINE ke Trakt.tv.",
   "Plays HDR content in its own window so Windows treats it as true HDR (the SDR brightness slider stops dimming it). Turn off HDR-to-SDR tonemapping above to use this on an HDR display.":
     "Memutar konten HDR di jendela tersendiri agar Windows memperlakukannya sebagai HDR asli (penggeser kecerahan SDR tidak lagi meredupkannya). Nonaktifkan pemetaan rona HDR-ke-SDR di atas untuk menggunakannya pada layar HDR.",
   "Plays HDR in its own window so Windows shows real HDR and the SDR brightness slider stops dimming it. The most reliable way to get true HDR.":
@@ -474,13 +474,13 @@ const catalog: Record<string, string> = {
   "Plus Jakarta Sans": "Plus Jakarta Sans",
   "Pluto TV": "Pluto TV",
   "Point Harbor at a folder. We scan it for movies and shows, parse titles from filenames, and enrich them with TMDB so they look the same as everything else here. We just remember the path; nothing is copied or moved.":
-    "Arahkan Harbor ke sebuah folder. Kami akan memindainya untuk mencari film dan acara, mengurai judul dari nama file, lalu melengkapinya dengan TMDB agar tampil seragam dengan konten lain di sini. Kami hanya mengingat lokasinya; tidak ada yang disalin atau dipindahkan.",
+    "Arahkan HAVOC CINE ke sebuah folder. Kami akan memindainya untuk mencari film dan acara, mengurai judul dari nama file, lalu melengkapinya dengan TMDB agar tampil seragam dengan konten lain di sini. Kami hanya mengingat lokasinya; tidak ada yang disalin atau dipindahkan.",
   "Point Harbor at a streaming server on another machine, like the Stremio service on a home server. P2P streams download and play from that machine instead of this one.":
-    "Arahkan Harbor ke server streaming di perangkat lain, seperti layanan Stremio di server rumah. Stream P2P akan diunduh dan diputar dari perangkat tersebut, bukan perangkat ini.",
+    "Arahkan HAVOC CINE ke server streaming di perangkat lain, seperti layanan Stremio di server rumah. Stream P2P akan diunduh dan diputar dari perangkat tersebut, bukan perangkat ini.",
   "Point Harbor at your self-hosted library to browse and install sources":
-    "Arahkan Harbor ke perpustakaan yang Anda hosting sendiri untuk menjelajahi dan menginstal sumber",
+    "Arahkan HAVOC CINE ke perpustakaan yang Anda hosting sendiri untuk menjelajahi dan menginstal sumber",
   "Point Harbor's built-in scraper at any HTML site with a config":
-    "Arahkan scraper bawaan Harbor ke situs HTML mana pun dengan konfigurasi",
+    "Arahkan scraper bawaan HAVOC CINE ke situs HTML mana pun dengan konfigurasi",
   "Point Local folder at CBZ files or folders of images you already own.":
     "Arahkan Folder lokal ke file CBZ atau folder gambar yang sudah Anda miliki.",
   Pointer: "Penunjuk",
@@ -550,7 +550,7 @@ const catalog: Record<string, string> = {
   "Practise law in court for them": "Mewakili mereka sebagai pengacara di pengadilan",
   "Pre-paying the last month's rent": "Membayar di muka sewa bulan terakhir",
   "Prefer a server? Run every source through your own Suwayomi and point Harbor at it":
-    "Lebih suka menggunakan server? Jalankan setiap sumber melalui Suwayomi Anda sendiri dan arahkan Harbor ke sana",
+    "Lebih suka menggunakan server? Jalankan setiap sumber melalui Suwayomi Anda sendiri dan arahkan HAVOC CINE ke sana",
   "Prefer embedded subtitles": "Utamakan subtitle tertanam",
   "Prefer my installed metadata addon": "Utamakan addon metadata yang saya instal",
   "Preferred language for anime titles displayed on poster cards.":
@@ -572,10 +572,10 @@ const catalog: Record<string, string> = {
   Preset: "Preset",
   Presets: "Preset",
   "Press OK on a field to type, or use the Harbor remote on your phone.":
-    "Tekan OK pada kolom untuk mengetik, atau gunakan remote Harbor di ponsel Anda.",
+    "Tekan OK pada kolom untuk mengetik, atau gunakan remote HAVOC CINE di ponsel Anda.",
   "Press Play": "Tekan Play",
   "Press Play and Harbor picks the source itself instead of opening the list.":
-    "Tekan Play agar Harbor memilih sumber secara otomatis, bukan membuka daftar.",
+    "Tekan Play agar HAVOC CINE memilih sumber secara otomatis, bukan membuka daftar.",
   "Press T": "Tekan T",
   "Press a key…": "Tekan tombol…",
   "Press buttons and move the sticks. This mirrors your controller in real time.":
@@ -741,7 +741,7 @@ const catalog: Record<string, string> = {
   "Queued on {provider}": "Dalam antrean di {provider}",
   "Queued {queued} of {total} episodes.": "{queued} dari {total} episode masuk antrean.",
   "Queued {queued} of {total} episodes. Harbor could not match every episode in this package.":
-    "{queued} dari {total} episode masuk antrean. Harbor tidak dapat mencocokkan semua episode dalam paket ini.",
+    "{queued} dari {total} episode masuk antrean. HAVOC CINE tidak dapat mencocokkan semua episode dalam paket ini.",
   "Quick Watches Under 90": "Tontonan Singkat di Bawah 90 Menit",
   "Quick age check": "Pemeriksaan usia singkat",
   "Quick panel": "Panel cepat",
@@ -753,7 +753,7 @@ const catalog: Record<string, string> = {
     "Drama tenang, thriller tajam, dan serial yang Anda simpan untuk diri sendiri.",
   "Quiet favorites": "Favorit yang tenang",
   "Quietly great, {decade}": "Pilihan hebat yang tenang, {decade}",
-  "Quit Harbor": "Keluar dari Harbor",
+  "Quit Harbor": "Keluar dari HAVOC CINE",
   "Quiz time!": "Waktunya kuis!",
   Quote: "Kutipan",
   "RAVU Lite": "RAVU Lite",
@@ -816,7 +816,7 @@ const catalog: Record<string, string> = {
   Ratings: "Rating",
   "Ratings count from {movie}+ votes, {tv}+ for TV":
     "Jumlah rating dari {movie}+ suara, {tv}+ untuk TV",
-  "Ratings need a Harbor account": "Rating memerlukan akun Harbor",
+  "Ratings need a Harbor account": "Rating memerlukan akun HAVOC CINE",
   "Raw Nerve": "Raw Nerve",
   "Re-apply to the window and taskbar now": "Terapkan ulang ke jendela dan bilah tugas sekarang",
   "Re-authenticate": "Autentikasi ulang",
@@ -828,7 +828,7 @@ const catalog: Record<string, string> = {
   "Re-run deploy or paste the correct URL": "Jalankan ulang deploy atau tempel URL yang benar",
   "Re-runs the welcome flow and clears every dismissed tip.":
     "Menjalankan ulang alur sambutan dan menghapus semua tips yang ditutup.",
-  "Re-sync from your Harbor profile picture": "Sinkronkan ulang dari foto profil Harbor Anda",
+  "Re-sync from your Harbor profile picture": "Sinkronkan ulang dari foto profil HAVOC CINE Anda",
   "Re-test": "Uji ulang",
   Reach: "Jangkauan",
   "Reach HTTP sources with harbor.http(url, opts), binary gRPC sources with harbor.grpc(url, protobufBytes, opts), and parse HTML with harbor.parseHtml(html). There is no fetch, DOM, or storage in the sandbox.":
@@ -848,7 +848,7 @@ const catalog: Record<string, string> = {
   "Read here": "Baca di sini",
   "Read latest": "Baca terbaru",
   "Read manga files you already have": "Baca file manga yang sudah Anda miliki",
-  "Read manga in Harbor": "Baca manga di Harbor",
+  "Read manga in Harbor": "Baca manga di HAVOC CINE",
   "Read more": "Baca selengkapnya",
   "Read now": "Baca sekarang",
   "Read on": "Baca di",
@@ -946,7 +946,7 @@ const catalog: Record<string, string> = {
   Redeploy: "Deploy ulang",
   "Redeploy instructions": "Petunjuk deploy ulang",
   "Redeploy it to get the latest Watch Together fixes. Harbor's public relay updates on its own.":
-    "Deploy ulang untuk mendapatkan perbaikan Watch Together terbaru. Relay publik Harbor diperbarui secara otomatis.",
+    "Deploy ulang untuk mendapatkan perbaikan Watch Together terbaru. Relay publik HAVOC CINE diperbarui secara otomatis.",
   "Redeploy relay": "Deploy ulang relay",
   "Redeploy to pick up the latest Watch Together fixes. The in-app banner clears once the new version is live.":
     "Deploy ulang untuk mendapatkan perbaikan Watch Together terbaru. Banner dalam aplikasi akan hilang setelah versi baru aktif.",

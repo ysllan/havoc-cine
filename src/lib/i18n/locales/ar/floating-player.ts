@@ -1,6 +1,6 @@
 export default {
   "floatingPlayer.playbackSettings": "إعدادات التشغيل",
-  "floatingPlayer.restoreVideo": "العودة إلى Harbor",
+  "floatingPlayer.restoreVideo": "العودة إلى HAVOC CINE",
   "floatingPlayer.closeVideo": "إيقاف وإغلاق",
   "floatingPlayer.chapters": "الفصول",
   "floatingPlayer.subtitleDelay": "تأخير الترجمة",

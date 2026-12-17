@@ -51,7 +51,7 @@ const identityAudit: Record<string, string> = {
   of: "dari",
   orig: "asli",
   "Open the signed-in user's own Harbor profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.":
-    "Segera buka profil Harbor milik pengguna yang sedang masuk setelah handle-nya dimuat. Mengembalikan true saat navigasi dimulai dan false jika tidak.",
+    "Segera buka profil HAVOC CINE milik pengguna yang sedang masuk setelah handle-nya dimuat. Mengembalikan true saat navigasi dimulai dan false jika tidak.",
   "AI search failed.": "Pencarian AI gagal.",
   "Add a debrid provider in Settings first.":
     "Tambahkan penyedia debrid di Pengaturan terlebih dahulu.",
@@ -64,9 +64,9 @@ const identityAudit: Record<string, string> = {
     "Sumber P2P ini tidak dapat disiapkan. Mungkin tidak ada peer yang dapat dijangkau. Coba lagi atau pilih sumber lain.",
   "Direct torrent streaming is turned off. Turn it on in Settings > P2P & servers to stream torrents without a debrid.":
     "Streaming torrent langsung dinonaktifkan. Aktifkan di Pengaturan > P2P & server untuk melakukan streaming torrent tanpa debrid.",
-  "Harbor could not open your browser.": "Harbor tidak dapat membuka browser Anda.",
+  "Harbor could not open your browser.": "HAVOC CINE tidak dapat membuka browser Anda.",
   "Harbor's peer-to-peer engine is warming up. This clears on its own in a few seconds, then Play works.":
-    "Mesin peer-to-peer Harbor sedang dipersiapkan. Proses ini akan selesai dengan sendirinya dalam beberapa detik, lalu tombol Putar dapat digunakan.",
+    "Mesin peer-to-peer HAVOC CINE sedang dipersiapkan. Proses ini akan selesai dengan sendirinya dalam beberapa detik, lalu tombol Putar dapat digunakan.",
   Minus: "Minus",
   "None of your debrid services could deliver a working file. Pick another stream.":
     "Tidak ada layanan debrid Anda yang dapat menyediakan file yang berfungsi. Pilih stream lain.",
@@ -152,7 +152,7 @@ const identityAudit: Record<string, string> = {
     "Hubungkan Jellyfin, Emby, atau Plex di Sumber streaming.",
   "Connect and sync": "Hubungkan dan sinkronkan",
   "Connect books you own, reading sources, and metadata services. Harbor keeps the shelf coherent while every source stays under your control.":
-    "Hubungkan buku yang Anda miliki, sumber bacaan, dan layanan metadata. Harbor menjaga rak tetap tertata sementara setiap sumber tetap berada di bawah kendali Anda.",
+    "Hubungkan buku yang Anda miliki, sumber bacaan, dan layanan metadata. HAVOC CINE menjaga rak tetap tertata sementara setiap sumber tetap berada di bawah kendali Anda.",
   "Connect home server": "Hubungkan server rumah",
   "Connect now": "Hubungkan sekarang",
   "Connect server": "Hubungkan server",
@@ -171,11 +171,11 @@ const identityAudit: Record<string, string> = {
   "Every…": "Setiap…",
   "Featured book": "Buku unggulan",
   "Harbor does not host any books. Open a folder on this device, install a source extension, or connect your own server. Metadata can describe a book, but a source is what lets Harbor open it.":
-    "Harbor tidak menghosting buku apa pun. Buka folder di perangkat ini, instal ekstensi sumber, atau hubungkan server Anda sendiri. Metadata dapat mendeskripsikan buku, tetapi sumberlah yang memungkinkan Harbor membukanya.",
+    "HAVOC CINE tidak menghosting buku apa pun. Buka folder di perangkat ini, instal ekstensi sumber, atau hubungkan server Anda sendiri. Metadata dapat mendeskripsikan buku, tetapi sumberlah yang memungkinkan HAVOC CINE membukanya.",
   "Harbor opens Plex in your browser. Your Plex password is never entered in Harbor.":
-    "Harbor membuka Plex di browser Anda. Kata sandi Plex Anda tidak pernah dimasukkan ke Harbor.",
+    "HAVOC CINE membuka Plex di browser Anda. Kata sandi Plex Anda tidak pernah dimasukkan ke Harbor.",
   "Harbor tries HTTP, HTTPS, reverse proxies, and the provider’s default port. Credentials are stored separately.":
-    "Harbor mencoba HTTP, HTTPS, proksi balik, dan port bawaan penyedia. Kredensial disimpan secara terpisah.",
+    "HAVOC CINE mencoba HTTP, HTTPS, proksi balik, dan port bawaan penyedia. Kredensial disimpan secara terpisah.",
   "Home server": "Server rumah",
   "Home server quality": "Kualitas server rumah",
   "Home servers": "Server rumah",
@@ -201,7 +201,7 @@ const identityAudit: Record<string, string> = {
   "Prefer this device": "Prioritaskan perangkat ini",
   "Preferred home server": "Server rumah pilihan",
   "Preparing narration audio": "Menyiapkan audio narasi",
-  "Read eBooks in Harbor": "Baca eBook di Harbor",
+  "Read eBooks in Harbor": "Baca eBook di HAVOC CINE",
   "Refresh interval in days": "Interval penyegaran dalam hari",
   "Refresh policy": "Kebijakan penyegaran",
   "Remove folder?": "Hapus folder?",

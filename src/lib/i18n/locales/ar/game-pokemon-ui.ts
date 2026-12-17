@@ -29,7 +29,7 @@ export default {
     "افتح ملف حفظ من المحاكي لتعديل فريقك، أو استورد بوكيمون منفردًا إلى مجموعتك.",
   "games.pokemon.guideSourceNote": "اقرأ الدليل الأصلي، أو افتحه هنا عندما يكون المصدر متاحًا.",
   "games.pokemon.readGuide": "اقرأ على Bulbapedia",
-  "games.pokemon.readInside": "اقرأ في Harbor",
+  "games.pokemon.readInside": "اقرأ في HAVOC CINE",
   "games.pokemon.closeReader": "إغلاق القارئ",
   "games.pokemon.downloadImage": "تنزيل صورة {name}",
   "games.pokemon.imageSaved": "تم حفظ صورة {name}",

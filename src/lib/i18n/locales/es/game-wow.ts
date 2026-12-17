@@ -10,17 +10,17 @@ export default {
   "games.wow.manager.errorIdentity":
     "Las carpetas instaladas no coinciden con el paquete del autor. Vuelve a escanear y comprueba su origen.",
   "games.wow.manager.importInstalled": "Importar addons instalados",
-  "games.wow.manager.import": "Gestionar con Harbor",
+  "games.wow.manager.import": "Gestionar con HAVOC CINE",
   "games.wow.manager.importScope":
     "Addons instalados con identidad de WoWInterface. Los demás siguen en la lista de instalados.",
   "games.wow.manager.importNote":
-    "Conserva tus archivos instalados. Harbor comprueba el paquete del autor y guarda la versión anterior antes de futuras actualizaciones o eliminaciones.",
+    "Conserva tus archivos instalados. HAVOC CINE comprueba el paquete del autor y guarda la versión anterior antes de futuras actualizaciones o eliminaciones.",
   "games.wow.manager.keepVersion": "Conservar la versión instalada {version}",
   "games.wow.manager.keep": "Conservar",
-  "games.wow.manager.importSuccess": "Harbor ahora gestiona este addon.",
+  "games.wow.manager.importSuccess": "HAVOC CINE ahora gestiona este addon.",
 
   "games.wow.manager.browse": "Buscar addons",
-  "games.wow.manager.managed": "Gestionados por Harbor",
+  "games.wow.manager.managed": "Gestionados por HAVOC CINE",
   "games.wow.manager.backups": "Copias de seguridad",
   "games.wow.manager.catalogNote":
     "Explora WoWInterface. La compatibilidad con tu WoW instalado se comprueba antes de aplicar cambios.",
@@ -61,14 +61,14 @@ export default {
   "games.wow.manager.errorCompatibility":
     "Este paquete no coincide con tu edición o versión instalada de WoW.",
   "games.wow.manager.errorUnmanaged":
-    "Estas carpetas se instalaron fuera de Harbor y no se pueden sobrescribir aquí.",
+    "Estas carpetas se instalaron fuera de HAVOC CINE y no se pueden sobrescribir aquí.",
   "games.wow.manager.errorChanged":
     "Los archivos cambiaron o requieren atención. Vuelve a escanear.",
   "games.wow.manager.errorDependency":
     "Faltan dependencias necesarias u otro addon necesita estos archivos.",
   "games.wow.manager.errorExpired": "La revisión ha caducado. Revisa los cambios de nuevo.",
   "games.wow.manager.errorDesktop":
-    "La gestión de addons requiere la aplicación de escritorio actual de Harbor para Windows.",
+    "La gestión de addons requiere la aplicación de escritorio actual de HAVOC CINE para Windows.",
 
   "games.wow.addons.screenshots": "Capturas del autor",
   "games.wow.addons.screenshotsUnavailable": "No se pudieron cargar las capturas del autor.",

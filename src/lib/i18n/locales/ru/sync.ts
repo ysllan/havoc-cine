@@ -31,13 +31,13 @@ const sync: Record<string, string> = {
   "Prompts guests to choose instead of auto-matching":
     "Гостям предлагается выбрать вручную вместо автоподбора",
   "Harbor's public relay has not rolled out the latest protocol yet.":
-    "Публичный релей Harbor ещё не обновлён до последней версии протокола.",
+    "Публичный релей HAVOC CINE ещё не обновлён до последней версии протокола.",
   "It updates automatically; nothing to do.":
     "Он обновляется автоматически; делать ничего не нужно.",
   "Relay outdated. Your self-hosted relay is running an older version.":
     "Релей устарел. На вашем релее работает более старая версия.",
   "Redeploy it to get the latest Watch Together fixes. Harbor's public relay updates on its own.":
-    "Разверните его заново, чтобы получить свежие исправления совместного просмотра. Публичный релей Harbor обновляется сам.",
+    "Разверните его заново, чтобы получить свежие исправления совместного просмотра. Публичный релей HAVOC CINE обновляется сам.",
   "Open relay settings": "Открыть настройки релея",
   Dismiss: "Скрыть",
   "Start a room first.": "Сначала создайте комнату.",
@@ -143,13 +143,13 @@ const sync: Record<string, string> = {
   "About AniList": "Об AniList",
   Connected: "Подключено",
   "Harbor shows your AniList lists on the Anime page and keeps your progress in sync.":
-    "Harbor показывает ваши списки AniList на странице «Аниме» и синхронизирует прогресс.",
+    "HAVOC CINE показывает ваши списки AniList на странице «Аниме» и синхронизирует прогресс.",
   Authorized: "Авторизовано",
   "Open profile": "Открыть профиль",
   "Sync watch progress": "Синхронизировать прогресс просмотра",
   "Finishing an anime episode updates your AniList progress. Forward only: it never lowers a count you already have.":
     "Досмотренный эпизод аниме обновляет прогресс в AniList. Только вперёд: уже засчитанное количество никогда не уменьшается.",
-  "Use my AniList avatar as my Harbor avatar": "Использовать аватар AniList в Harbor",
+  "Use my AniList avatar as my Harbor avatar": "Использовать аватар AniList в HAVOC CINE",
   "Show your AniList profile picture as your Harbor avatar.":
     "Показывать фото профиля AniList как аватар в Harbor.",
   "Disconnect from AniList": "Отключить AniList",
@@ -164,15 +164,15 @@ const sync: Record<string, string> = {
   "{count} months ago": "{count} мес. назад",
   "Connect your Simkl account": "Подключите аккаунт Simkl",
   "Sync and track movies, shows, and anime across everything you use. Harbor marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
-    "Синхронизируйте и отслеживайте фильмы, сериалы и аниме во всех сервисах, которыми пользуетесь. Harbor отмечает досмотренное как просмотренное в Simkl и поддерживает список «Запланировано» в актуальном состоянии. Бесплатно на simkl.com.",
+    "Синхронизируйте и отслеживайте фильмы, сериалы и аниме во всех сервисах, которыми пользуетесь. HAVOC CINE отмечает досмотренное как просмотренное в Simkl и поддерживает список «Запланировано» в актуальном состоянии. Бесплатно на simkl.com.",
   "Connect Simkl": "Подключить Simkl",
   "About Simkl": "О Simkl",
   "Harbor will mark what you finish as watched on Simkl and sync your plan-to-watch list.":
-    "Harbor будет отмечать досмотренное как просмотренное в Simkl и синхронизировать список «Запланировано».",
+    "HAVOC CINE будет отмечать досмотренное как просмотренное в Simkl и синхронизировать список «Запланировано».",
   "Authorized on this device": "Авторизовано на этом устройстве",
-  "Use my Simkl avatar as my Harbor avatar": "Использовать аватар Simkl в Harbor",
+  "Use my Simkl avatar as my Harbor avatar": "Использовать аватар Simkl в HAVOC CINE",
   "Wear your Simkl profile picture across Harbor instead of the default.":
-    "Показывать фото профиля Simkl по всему Harbor вместо стандартного.",
+    "Показывать фото профиля Simkl по всему HAVOC CINE вместо стандартного.",
   "Disconnect from Simkl": "Отключить Simkl",
   "Disconnect Simkl? Syncing will stop until you reconnect.":
     "Отключить Simkl? Синхронизация остановится до повторного подключения.",

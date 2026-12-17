@@ -54,14 +54,14 @@ const pickerModern: Record<string, string> = {
   "The list has changed.": "Die Liste hat sich geändert.",
   Seeders: "Seeder",
   "Harbor's pick": "Harbors Empfehlung",
-  "Harbor Modern": "Harbor Modern",
+  "Harbor Modern": "HAVOC CINE Modern",
   "Harbor Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
-    "„Harbor Modern“ zeigt Bild und Filter an der Seite und alle Quellen in einer Liste, die du über ihre Spaltenüberschriften sortierst.",
+    "„HAVOC CINE Modern“ zeigt Bild und Filter an der Seite und alle Quellen in einer Liste, die du über ihre Spaltenüberschriften sortierst.",
   "In Harbor Modern it shows file names in full, and the addon's whole description where there is no file name.":
-    "In „Harbor Modern“ werden Dateinamen vollständig angezeigt und, wo es keinen Dateinamen gibt, die ganze Beschreibung des Add-ons.",
+    "In „HAVOC CINE Modern“ werden Dateinamen vollständig angezeigt und, wo es keinen Dateinamen gibt, die ganze Beschreibung des Add-ons.",
   "Artwork behind the picker": "Hintergrundbild hinter der Quellenauswahl",
   "Fades the title's artwork in behind the whole picker. Harbor Modern only.":
-    "Blendet das Bild des Titels hinter der gesamten Quellenauswahl ein. Nur in „Harbor Modern“.",
+    "Blendet das Bild des Titels hinter der gesamten Quellenauswahl ein. Nur in „HAVOC CINE Modern“.",
 };
 
 export default pickerModern;

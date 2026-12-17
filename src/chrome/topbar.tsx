@@ -270,7 +270,7 @@ function CloseConfirmKids({
           className="pointer-events-none absolute -bottom-2 -right-2 h-20 w-auto opacity-85"
           style={{ transform: "scaleX(-1)" }}
         />
-        <h2 className="relative font-display text-[32px] font-bold">{t("Close Harbor?")}</h2>
+        <h2 className="relative font-display text-[32px] font-bold">{t("Close HAVOC CINE?")}</h2>
         <p className="relative mt-2 text-[16px] font-medium text-white/85">
           {t("Ask a grown-up before you close.")}
         </p>
@@ -480,7 +480,7 @@ function SearchPill() {
       className={
         settings.liquidGlass
           ? "flex h-full w-full items-center gap-3 rounded-full bg-transparent px-5 text-start outline-none"
-          : "harbor-search-pill flex h-11 w-full items-center gap-3 rounded-full border border-edge-soft/60 bg-elevated/80 px-5 text-start outline-none transition-colors duration-200 hover:bg-elevated"
+          : "harbor-search-pill flex h-11 w-full items-center gap-3 rounded-full border border-edge bg-surface/90 px-5 text-start outline-none transition-all duration-200 hover:border-accent/45 hover:bg-elevated focus-within:border-accent/60 focus-within:shadow-[0_0_0_3px_var(--color-accent-soft)]"
       }
     >
       <Search size={16} strokeWidth={1.75} className="shrink-0 text-ink-subtle" />

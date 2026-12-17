@@ -102,7 +102,7 @@ const catalog: Record<string, string> = {
   "{n} options active": "{n} opsi aktif",
   "{n} options#few": "{n} opsi",
   "{n} options#one": "{n} opsi",
-  "{n} other Harbors": "{n} Harbor lainnya",
+  "{n} other Harbors": "{n} HAVOC CINE lainnya",
   "{n} pages": "{n} halaman",
   "{n} pages#few": "{n} halaman",
   "{n} pages#one": "{n} halaman",
@@ -188,13 +188,13 @@ const catalog: Record<string, string> = {
   "{n} titles#few": "{n} judul",
   "{n} titles#one": "{n} judul",
   "{n} tracker request blocked this session. Harbor itself sends zero telemetry.":
-    "{n} permintaan pelacak diblokir dalam sesi ini. Harbor sama sekali tidak mengirim telemetri.",
+    "{n} permintaan pelacak diblokir dalam sesi ini. HAVOC CINE sama sekali tidak mengirim telemetri.",
   "{n} tracker request blocked this session. Harbor itself sends zero telemetry.#few":
-    "{n} permintaan pelacak diblokir dalam sesi ini. Harbor sama sekali tidak mengirim telemetri.",
+    "{n} permintaan pelacak diblokir dalam sesi ini. HAVOC CINE sama sekali tidak mengirim telemetri.",
   "{n} tracker request blocked this session. Harbor itself sends zero telemetry.#one":
-    "{n} permintaan pelacak diblokir dalam sesi ini. Harbor sama sekali tidak mengirim telemetri.",
+    "{n} permintaan pelacak diblokir dalam sesi ini. HAVOC CINE sama sekali tidak mengirim telemetri.",
   "{n} tracker requests blocked this session. Harbor itself sends zero telemetry.":
-    "{n} permintaan pelacak diblokir dalam sesi ini. Harbor sama sekali tidak mengirim telemetri.",
+    "{n} permintaan pelacak diblokir dalam sesi ini. HAVOC CINE sama sekali tidak mengirim telemetri.",
   "{n} tracks": "{n} trek",
   "{n} uncached hidden": "{n} yang belum di-cache disembunyikan",
   "{n} versions": "{n} versi",
@@ -270,7 +270,7 @@ const catalog: Record<string, string> = {
   "{title} cover": "Sampul {title}",
   "{title} image viewer": "Penampil gambar {title}",
   "{title} internal cover": "Sampul internal {title}",
-  "{title} on Harbor": "{title} di Harbor",
+  "{title} on Harbor": "{title} di HAVOC CINE",
   "{title} overview": "Ringkasan {title}",
   "{title} poster": "Poster {title}",
   "{title} trailer": "Trailer {title}",

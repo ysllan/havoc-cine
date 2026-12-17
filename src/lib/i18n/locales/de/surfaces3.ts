@@ -64,22 +64,22 @@ const surfaces3: Record<string, string> = {
   "Great job!": "Gut gemacht!",
   H: "Std.",
   "HTTP {status}: {body}": "HTTP {status}: {body}",
-  "Harbor Relay Documentation": "Harbor Relay-Dokumentation",
-  "Harbor Relay docs": "Harbor Relay-Doku",
+  "Harbor Relay Documentation": "HAVOC CINE Relay-Dokumentation",
+  "Harbor Relay docs": "HAVOC CINE Relay-Doku",
   "Harbor blocks suspicious files and mismatched releases by default. For older shows and unusual titles this is sometimes too tight.":
-    "Harbor blockiert standardmäßig verdächtige Dateien und nicht übereinstimmende Releases. Bei älteren Serien und ungewöhnlichen Titeln ist das manchmal zu streng.",
+    "HAVOC CINE blockiert standardmäßig verdächtige Dateien und nicht übereinstimmende Releases. Bei älteren Serien und ungewöhnlichen Titeln ist das manchmal zu streng.",
   "Harbor can open only HTTP or HTTPS destinations.":
-    "Harbor kann nur HTTP- oder HTTPS-Ziele öffnen.",
+    "HAVOC CINE kann nur HTTP- oder HTTPS-Ziele öffnen.",
   "Harbor cannot open links that include embedded credentials.":
-    "Harbor kann keine Links mit eingebetteten Zugangsdaten öffnen.",
-  "Harbor could not verify this destination.": "Harbor konnte dieses Ziel nicht verifizieren.",
+    "HAVOC CINE kann keine Links mit eingebetteten Zugangsdaten öffnen.",
+  "Harbor could not verify this destination.": "HAVOC CINE konnte dieses Ziel nicht verifizieren.",
   "Harbor queried 1 addon and got nothing back":
-    "Harbor hat 1 Add-on abgefragt und nichts zurückbekommen",
+    "HAVOC CINE hat 1 Add-on abgefragt und nichts zurückbekommen",
   "Harbor queried {n} addons and got nothing back":
-    "Harbor hat {n} Add-ons abgefragt und nichts zurückbekommen",
+    "HAVOC CINE hat {n} Add-ons abgefragt und nichts zurückbekommen",
   "Harbor test message ({service}). If you can read this, your webhook is wired up.":
     "Harbor-Testnachricht ({service}). Wenn du das lesen kannst, ist dein Webhook korrekt eingerichtet.",
-  "Harbor's temporary viewer requires HTTPS.": "Die temporäre Ansicht von Harbor erfordert HTTPS.",
+  "Harbor's temporary viewer requires HTTPS.": "Die temporäre Ansicht von HAVOC CINE erfordert HTTPS.",
   "Hidden Gems from the {decade}": "Verborgene Schätze aus {decade}",
   "Hide all sources": "Alle Quellen ausblenden",
   "Hide controls": "Steuerelemente ausblenden",
@@ -185,7 +185,7 @@ const surfaces3: Record<string, string> = {
   "This file isn't a Harbor theme.": "Diese Datei ist kein gültiges Harbor-Design.",
   "This file isn't a readable theme.": "Diese Datei ist kein lesbares Theme.",
   "This link goes to an external site that Harbor does not control or vouch for. Triple-check the address before you continue, and never enter your Harbor password anywhere but Harbor.":
-    "Dieser Link führt zu einer externen Website, die Harbor weder kontrolliert noch für vertrauenswürdig erklärt. Prüfe die Adresse dreimal, bevor du fortfährst, und gib dein Harbor-Passwort ausschließlich bei Harbor ein.",
+    "Dieser Link führt zu einer externen Website, die HAVOC CINE weder kontrolliert noch für vertrauenswürdig erklärt. Prüfe die Adresse dreimal, bevor du fortfährst, und gib dein Harbor-Passwort ausschließlich bei HAVOC CINE ein.",
   "This theme file is missing a name.": "Dieser Theme-Datei fehlt ein Name.",
   "This theme file is missing its colors.": "In dieser Theme-Datei fehlen die Farben.",
   "This theme is missing a color ({color}).": "Diesem Theme fehlt eine Farbe ({color}).",
@@ -210,7 +210,7 @@ const surfaces3: Record<string, string> = {
   Won: "Gewonnen",
   Y: "J",
   "You got {score} of {total} right!": "Du hast {score} von {total} richtig!",
-  "You're leaving Harbor": "Du verlässt Harbor",
+  "You're leaving Harbor": "Du verlässt HAVOC CINE",
   "Your changes to this theme aren't saved yet. They'll be lost if you leave now.":
     "Deine Änderungen an diesem Theme sind noch nicht gespeichert. Wenn du jetzt gehst, gehen sie verloren.",
   "Your remote streaming server is not reachable. Check its address in Settings.":

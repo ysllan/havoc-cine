@@ -28,7 +28,7 @@ const settingsRefinements: Record<string, string> = {
     "Aktivitas dari addon dewasa tidak pernah ditampilkan di Discord.",
   "Ad skipping": "Lewati iklan",
   "Add TMDB for more catalogs and artwork. Other providers add the features listed below. You can use Harbor with Cinemeta without adding a key.":
-    "Tambahkan TMDB untuk lebih banyak katalog dan gambar. Penyedia lain menambahkan fitur yang tercantum di bawah. Harbor dapat digunakan dengan Cinemeta tanpa menambahkan kunci.",
+    "Tambahkan TMDB untuk lebih banyak katalog dan gambar. Penyedia lain menambahkan fitur yang tercantum di bawah. HAVOC CINE dapat digunakan dengan Cinemeta tanpa menambahkan kunci.",
   "Add a timer beside Downloads. Pause playback after a set time or number of episodes.":
     "Tambahkan pengatur waktu di samping Unduhan. Jeda pemutaran setelah waktu atau jumlah episode tertentu.",
   "Add an API key to use this source.": "Tambahkan kunci API untuk menggunakan sumber ini.",
@@ -87,13 +87,13 @@ const settingsRefinements: Record<string, string> = {
   "Between episodes": "Antar episode",
   "Between episodes on the TV": "Antar episode di TV",
   "Bring your anime list into Harbor and update your episode count as you watch. Your existing progress is kept.":
-    "Tampilkan daftar anime Anda di Harbor dan perbarui jumlah episode saat menonton. Progres yang sudah ada tetap tersimpan.",
+    "Tampilkan daftar anime Anda di HAVOC CINE dan perbarui jumlah episode saat menonton. Progres yang sudah ada tetap tersimpan.",
   "Bringing your Stremio library?": "Ingin membawa pustaka Stremio Anda?",
   "Browse by story arc on supported shows, such as One Piece. Requires a TMDB key.":
     "Jelajahi berdasarkan alur cerita pada acara yang didukung, seperti One Piece. Memerlukan kunci TMDB.",
   "Browse pages": "Jelajahi halaman",
   "Browse your anime lists in Harbor and update your episode progress as you watch. Sign in to AniList to connect.":
-    "Jelajahi daftar anime di Harbor dan perbarui progres episode sambil menonton. Masuk ke AniList untuk menghubungkan.",
+    "Jelajahi daftar anime di HAVOC CINE dan perbarui progres episode sambil menonton. Masuk ke AniList untuk menghubungkan.",
   "Browser details": "Detail browser",
   "Build a named filter once, then apply it in the source picker to trim a noisy stream list down to exactly what you want.":
     "Buat filter bernama sekali, lalu terapkan di pemilih sumber untuk menyaring daftar stream yang ramai sesuai keinginan Anda.",
@@ -116,7 +116,7 @@ const settingsRefinements: Record<string, string> = {
     "Periksa apakah perangkat ini dapat menjangkau alamat server yang disimpan.",
   "Checking SVP installation…": "Memeriksa instalasi SVP…",
   "Choose a Harbor backup and review what it contains before restoring. Your Stremio sign-in stays on this device.":
-    "Pilih cadangan Harbor dan tinjau isinya sebelum memulihkan. Sesi masuk Stremio Anda tetap ada di perangkat ini.",
+    "Pilih cadangan HAVOC CINE dan tinjau isinya sebelum memulihkan. Sesi masuk Stremio Anda tetap ada di perangkat ini.",
   "Choose a look or adjust each setting. Reset picture restores the original values.":
     "Pilih tampilan atau sesuaikan tiap pengaturan. Atur ulang gambar mengembalikan nilai semula.",
   "Choose a name, then select the resolutions, sources, codecs and audio you prefer.":
@@ -139,13 +139,13 @@ const settingsRefinements: Record<string, string> = {
     "Pilih layanan yang ingin ditampilkan saat menjelajah di TV.",
   "Choose the streams you prefer.": "Pilih stream yang Anda sukai.",
   "Choose what happens when you close, minimize, or switch away from Harbor.":
-    "Pilih apa yang terjadi saat Harbor ditutup, diminimalkan, atau saat Anda beralih ke aplikasi lain.",
+    "Pilih apa yang terjadi saat HAVOC CINE ditutup, diminimalkan, atau saat Anda beralih ke aplikasi lain.",
   "Choose when Harbor asks you to pick a profile. Timed prompts appear when you return to Harbor.":
-    "Pilih kapan Harbor meminta Anda memilih profil. Pengingat berkala muncul saat Anda kembali ke Harbor.",
+    "Pilih kapan HAVOC CINE meminta Anda memilih profil. Pengingat berkala muncul saat Anda kembali ke Harbor.",
   "Choose when the next episode starts and when Harbor checks that you are still watching.":
-    "Pilih kapan episode berikutnya dimulai dan kapan Harbor memastikan Anda masih menonton.",
+    "Pilih kapan episode berikutnya dimulai dan kapan HAVOC CINE memastikan Anda masih menonton.",
   "Choose where Harbor searches for subtitles. Results from enabled sources appear together, with duplicates removed.":
-    "Pilih tempat Harbor mencari subtitle. Hasil dari sumber aktif ditampilkan bersama tanpa duplikat.",
+    "Pilih tempat HAVOC CINE mencari subtitle. Hasil dari sumber aktif ditampilkan bersama tanpa duplikat.",
   "Choose where videos and eBooks are saved, and how their folders are organized.":
     "Pilih lokasi penyimpanan video dan eBook, serta susunan foldernya.",
   "Choose whether to block requests to known advertising, analytics, and tracking services.":
@@ -218,18 +218,18 @@ const settingsRefinements: Record<string, string> = {
   "Create my account": "Buat akun saya",
   "Create profiles for the people who use Harbor. Each can have its own appearance, settings, and PIN.":
     "Buat profil untuk orang yang menggunakan Harbor. Masing-masing dapat memiliki tampilan, pengaturan, dan PIN sendiri.",
-  "Create your Harbor account": "Buat akun Harbor Anda",
+  "Create your Harbor account": "Buat akun HAVOC CINE Anda",
   "Create your first filter with the stream quality you prefer.":
     "Buat filter pertama dengan kualitas stream pilihan Anda.",
   "Custom color": "Warna kustom",
   "Customize Harbor with your own CSS, JavaScript, and HTML. Changes apply as you type.":
-    "Sesuaikan Harbor dengan CSS, JavaScript, dan HTML Anda sendiri. Perubahan diterapkan saat Anda mengetik.",
+    "Sesuaikan HAVOC CINE dengan CSS, JavaScript, dan HTML Anda sendiri. Perubahan diterapkan saat Anda mengetik.",
   "Default Downloads folder": "Folder Unduhan bawaan",
   "Delete this rule?": "Hapus aturan ini?",
   "Describe the problem in one sentence.": "Jelaskan masalah dalam satu kalimat.",
   "Describe the result you were after.": "Jelaskan hasil yang Anda harapkan.",
   "Describe what Harbor did instead, including any message on screen.":
-    "Jelaskan apa yang justru dilakukan Harbor, termasuk pesan yang muncul di layar.",
+    "Jelaskan apa yang justru dilakukan HAVOC CINE, termasuk pesan yang muncul di layar.",
   "Device compatibility": "Kompatibilitas perangkat",
   "Discovery languages": "Bahasa penemuan",
   "Down the river": "Menyusuri sungai",
@@ -253,7 +253,7 @@ const settingsRefinements: Record<string, string> = {
   "Enter one mpv option per line, such as brightness=5. These override the video settings on other pages. Incorrect options can affect playback. Restart playback to apply changes.":
     "Masukkan satu opsi mpv per baris, misalnya brightness=5. Opsi ini menggantikan pengaturan video di halaman lain. Opsi yang salah dapat memengaruhi pemutaran. Mulai ulang pemutaran untuk menerapkan perubahan.",
   "Every icon and animation drawn for Harbor, who drew them, and how to take one with you.":
-    "Semua ikon dan animasi yang dibuat untuk Harbor, pembuatnya, dan cara mengunduhnya.",
+    "Semua ikon dan animasi yang dibuat untuk HAVOC CINE, pembuatnya, dan cara mengunduhnya.",
   "Example scores with your settings.": "Contoh penilaian dengan pengaturan Anda.",
   "Excludes streams with fewer seeders or no seeder count. Leave blank or enter 0 for any.":
     "Mengecualikan stream dengan seeder lebih sedikit atau tanpa jumlah seeder. Biarkan kosong atau isi 0 untuk menerima semua.",
@@ -274,7 +274,7 @@ const settingsRefinements: Record<string, string> = {
   "Forget remote streaming server": "Lupakan server streaming jarak jauh",
   "Forgot password?": "Lupa kata sandi?",
   "GPU shaders that reshape the picture as it plays: Anime4K upscaling, HDR tone-mapping, neural upscalers, and sharpeners. Download the ones you want and Harbor applies them in the mpv engine.":
-    "Shader GPU mengolah gambar saat diputar: peningkatan resolusi Anime4K, pemetaan nada HDR, peningkatan resolusi neural, dan penajaman. Unduh yang Anda inginkan dan Harbor akan menerapkannya dalam mesin mpv.",
+    "Shader GPU mengolah gambar saat diputar: peningkatan resolusi Anime4K, pemetaan nada HDR, peningkatan resolusi neural, dan penajaman. Unduh yang Anda inginkan dan HAVOC CINE akan menerapkannya dalam mesin mpv.",
   "Get SVP": "Dapatkan SVP",
   "Get release alerts in Discord or Telegram. Connect a destination, then choose the sources and rules for your alerts.":
     "Terima notifikasi rilis di Discord atau Telegram. Hubungkan tujuan, lalu pilih sumber dan aturan notifikasi.",
@@ -292,27 +292,27 @@ const settingsRefinements: Record<string, string> = {
   "Handles need at least 3 characters.": "Handle harus memiliki setidaknya 3 karakter.",
   "Handles need at least one letter.": "Handle harus mengandung setidaknya satu huruf.",
   "Harbor Discover showing Steamboat Willie and The General":
-    "Halaman Temukan Harbor menampilkan Steamboat Willie dan The General",
+    "Halaman Temukan HAVOC CINE menampilkan Steamboat Willie dan The General",
   "Harbor checks the receiving device and uses ffmpeg when the stream needs conversion.":
-    "Harbor memeriksa perangkat penerima dan menggunakan ffmpeg jika stream perlu dikonversi.",
+    "HAVOC CINE memeriksa perangkat penerima dan menggunakan ffmpeg jika stream perlu dikonversi.",
   "Harbor could not apply the P2P setting. Reopen Harbor to try again.":
-    "Harbor tidak dapat menerapkan pengaturan P2P. Buka ulang Harbor untuk mencoba lagi.",
+    "HAVOC CINE tidak dapat menerapkan pengaturan P2P. Buka ulang HAVOC CINE untuk mencoba lagi.",
   "Harbor couldn't check the SVP installation. Try again.":
-    "Harbor tidak dapat memeriksa instalasi SVP. Coba lagi.",
+    "HAVOC CINE tidak dapat memeriksa instalasi SVP. Coba lagi.",
   "Harbor looks for subtitles in this order. Put your preferred language first.":
-    "Harbor mencari subtitle dalam urutan ini. Tempatkan bahasa pilihan Anda di urutan pertama.",
+    "HAVOC CINE mencari subtitle dalam urutan ini. Tempatkan bahasa pilihan Anda di urutan pertama.",
   "Harbor on your other devices: the web app, the phone remote, and the manga reader remote.":
-    "Harbor di perangkat lain: aplikasi web, remote ponsel, dan remote pembaca manga.",
-  "Harbor profile showing watch statistics": "Profil Harbor yang menampilkan statistik tontonan",
+    "HAVOC CINE di perangkat lain: aplikasi web, remote ponsel, dan remote pembaca manga.",
+  "Harbor profile showing watch statistics": "Profil HAVOC CINE yang menampilkan statistik tontonan",
   "Harbor uses its own community server. You can point it at a server you run yourself.":
-    "Harbor menggunakan server komunitasnya sendiri. Anda dapat mengarahkannya ke server yang Anda kelola sendiri.",
+    "HAVOC CINE menggunakan server komunitasnya sendiri. Anda dapat mengarahkannya ke server yang Anda kelola sendiri.",
   "Harbor's built-in peer-to-peer engine, its self-test, and any streaming server you point it at.":
-    "Mesin peer-to-peer bawaan Harbor, uji mandirinya, dan server streaming yang Anda gunakan.",
+    "Mesin peer-to-peer bawaan HAVOC CINE, uji mandirinya, dan server streaming yang Anda gunakan.",
   "Harbor's licence, the projects it is built on, and the people and services that make it possible.":
-    "Lisensi Harbor, proyek yang menjadi fondasinya, serta orang dan layanan yang mendukungnya.",
+    "Lisensi HAVOC CINE, proyek yang menjadi fondasinya, serta orang dan layanan yang mendukungnya.",
   "Harbor's remote server isn't responding on port {WEB_PORT}. Check that the desktop server is running, or turn this setting off and on to restart it.":
-    "Server jarak jauh Harbor tidak merespons pada port {WEB_PORT}. Pastikan server desktop berjalan, atau nonaktifkan lalu aktifkan pengaturan ini untuk memulainya ulang.",
-  "Harbor, with a few classics.": "Harbor, dengan beberapa film klasik.",
+    "Server jarak jauh HAVOC CINE tidak merespons pada port {WEB_PORT}. Pastikan server desktop berjalan, atau nonaktifkan lalu aktifkan pengaturan ini untuk memulainya ulang.",
+  "Harbor, with a few classics.": "HAVOC CINE, dengan beberapa film klasik.",
   "Help & about": "Bantuan & tentang",
   "Hex color": "Warna heksadesimal",
   "Hide suspicious files, mismatched releases, likely camera recordings and trailers. Also check file sizes and season packs.":
@@ -321,9 +321,9 @@ const settingsRefinements: Record<string, string> = {
   "High loads sharper artwork. Choose Balanced if browsing feels slow. This does not affect video quality.":
     "Tinggi memuat gambar yang lebih tajam. Pilih Seimbang jika penjelajahan terasa lambat. Ini tidak memengaruhi kualitas video.",
   "How long Harbor waits for each addon to return results.":
-    "Lama waktu Harbor menunggu hasil dari setiap addon.",
+    "Lama waktu HAVOC CINE menunggu hasil dari setiap addon.",
   "How much does this affect your use of Harbor?":
-    "Seberapa besar pengaruhnya terhadap penggunaan Harbor Anda?",
+    "Seberapa besar pengaruhnya terhadap penggunaan HAVOC CINE Anda?",
   "How to connect Discord": "Cara menghubungkan Discord",
   "How to connect Telegram": "Cara menghubungkan Telegram",
   "How video plays, how it looks, and what happens between episodes.":
@@ -345,7 +345,7 @@ const settingsRefinements: Record<string, string> = {
   "Install SVP and check again before enabling it.":
     "Pasang SVP dan periksa lagi sebelum mengaktifkannya.",
   "Install SVP with its VapourSynth components, then check again so Harbor can find them.":
-    "Pasang SVP beserta komponen VapourSynth, lalu periksa lagi agar Harbor dapat menemukannya.",
+    "Pasang SVP beserta komponen VapourSynth, lalu periksa lagi agar HAVOC CINE dapat menemukannya.",
   "Install icon packs or upload your own image for every award. Packs are hosted by their makers, not bundled with Harbor.":
     "Pasang paket ikon atau unggah gambar Anda sendiri untuk setiap penghargaan. Paket dihosting oleh pembuatnya dan tidak disertakan dengan Harbor.",
   "Install updates, try beta builds, and keep a copy of your setup.":
@@ -355,7 +355,7 @@ const settingsRefinements: Record<string, string> = {
   "Jump past openings automatically the moment one starts. Seeking back into an intro replays it without skipping again. The Skip button follows the setting above.":
     "Lewati pembuka secara otomatis begitu dimulai. Kembali ke bagian pembuka akan memutarnya tanpa melewati lagi. Tombol Lewati mengikuti pengaturan di atas.",
   "Keep Harbor fullscreen when you close the player.":
-    "Pertahankan Harbor dalam layar penuh saat Anda menutup pemutar.",
+    "Pertahankan HAVOC CINE dalam layar penuh saat Anda menutup pemutar.",
   "Keep code": "Pertahankan kode",
   "Keep my shortcuts": "Pertahankan pintasan saya",
   "Keep rule": "Pertahankan aturan",
@@ -378,9 +378,9 @@ const settingsRefinements: Record<string, string> = {
   "Larger artwork with the song title below it.":
     "Gambar lebih besar dengan judul lagu di bawahnya.",
   "Leave this on Automatic unless Harbor's interface flickers or stutters. This controls the app window, not video playback.":
-    "Biarkan pada Otomatis kecuali antarmuka Harbor berkedip atau tersendat. Ini mengatur jendela aplikasi, bukan pemutaran video.",
+    "Biarkan pada Otomatis kecuali antarmuka HAVOC CINE berkedip atau tersendat. Ini mengatur jendela aplikasi, bukan pemutaran video.",
   "Let Harbor stream over P2P from this device when a debrid link is unavailable. Turn off to prevent local P2P playback. A configured remote server can still stream them.":
-    "Izinkan Harbor melakukan streaming melalui P2P dari perangkat ini jika tautan debrid tidak tersedia. Nonaktifkan untuk mencegah pemutaran P2P lokal. Server jarak jauh yang dikonfigurasi tetap dapat melakukan streaming.",
+    "Izinkan HAVOC CINE melakukan streaming melalui P2P dari perangkat ini jika tautan debrid tidak tersedia. Nonaktifkan untuk mencegah pemutaran P2P lokal. Server jarak jauh yang dikonfigurasi tetap dapat melakukan streaming.",
   Licence: "Lisensi",
   "Licenses & attribution": "Lisensi & atribusi",
   "Lightens or darkens the whole picture.": "Mencerahkan atau menggelapkan seluruh gambar.",
@@ -411,7 +411,7 @@ const settingsRefinements: Record<string, string> = {
   "Move {name} down": "Pindahkan {name} ke bawah",
   "Move {name} up": "Pindahkan {name} ke atas",
   "No custom options. Harbor uses your video settings.":
-    "Tidak ada opsi khusus. Harbor menggunakan pengaturan video Anda.",
+    "Tidak ada opsi khusus. HAVOC CINE menggunakan pengaturan video Anda.",
   "No default profile": "Tidak ada profil default",
   "No preferences selected. Edit this filter to choose the streams you prefer.":
     "Belum ada preferensi dipilih. Edit filter ini untuk memilih stream yang Anda inginkan.",
@@ -426,7 +426,7 @@ const settingsRefinements: Record<string, string> = {
   "Notification sources": "Sumber notifikasi",
   "On your local network": "Di jaringan lokal Anda",
   "On-screen controls": "Kontrol di layar",
-  "Open Harbor account": "Buka akun Harbor",
+  "Open Harbor account": "Buka akun HAVOC CINE",
   "Open Stremio settings": "Buka pengaturan Stremio",
   "Open on YouTube": "Buka di YouTube",
   "Open the cast while you watch and tap anyone for their bio and other titles. You can also enable on-device face matching to show who is on screen. Off by default.":
@@ -435,7 +435,7 @@ const settingsRefinements: Record<string, string> = {
     "Buka profil ini saat aplikasi dimulai. Permintaan terjadwal tetap dapat muncul nanti. Profil dengan PIN tidak dapat dijadikan default.",
   "Open {label} address": "Buka alamat {label}",
   "Optional video effects downloaded from their authors. Harbor applies enabled shaders in the order shown below.":
-    "Efek video opsional yang diunduh dari pembuatnya. Harbor menerapkan shader yang diaktifkan sesuai urutan di bawah.",
+    "Efek video opsional yang diunduh dari pembuatnya. HAVOC CINE menerapkan shader yang diaktifkan sesuai urutan di bawah.",
   "Optional. Leave your contact details if we may follow up, and choose whether you want public credit.":
     "Opsional. Tinggalkan informasi kontak jika Anda bersedia dihubungi, lalu pilih apakah nama Anda boleh dicantumkan secara publik.",
   "Optional. Used to allow more watch time. Without a PIN, switch profiles when time is up.":
@@ -509,7 +509,7 @@ const settingsRefinements: Record<string, string> = {
     "Memenuhi area yang sama, tetapi tetap berupa jendela sehingga alt-tab tetap langsung merespons.",
   "Saturation {s}%, brightness {v}%": "Saturasi {s}%, kecerahan {v}%",
   "Save the stream quality you prefer. Streams must match every category you set; leave a category blank to accept any value. If nothing matches, Harbor uses the next best available source.":
-    "Simpan kualitas stream pilihan Anda. Stream harus cocok dengan setiap kategori yang Anda atur; kosongkan kategori untuk menerima nilai apa pun. Jika tidak ada yang cocok, Harbor menggunakan sumber terbaik berikutnya yang tersedia.",
+    "Simpan kualitas stream pilihan Anda. Stream harus cocok dengan setiap kategori yang Anda atur; kosongkan kategori untuk menerima nilai apa pun. Jika tidak ada yang cocok, HAVOC CINE menggunakan sumber terbaik berikutnya yang tersedia.",
   "Save {name} as JSON": "Simpan {name} sebagai JSON",
   "Save {name} as SVG": "Simpan {name} sebagai SVG",
   "Saved {name}.": "{name} disimpan.",
@@ -527,7 +527,7 @@ const settingsRefinements: Record<string, string> = {
   "See the resolution, HDR format and audio while you watch.":
     "Lihat resolusi, format HDR, dan audio saat menonton.",
   "See what Harbor stores on this computer and clear caches when you want the space back.":
-    "Lihat data yang disimpan Harbor di komputer ini dan hapus cache saat Anda ingin mengosongkan ruang.",
+    "Lihat data yang disimpan HAVOC CINE di komputer ini dan hapus cache saat Anda ingin mengosongkan ruang.",
   "Send audio to specific speakers, headphones or a receiver. System default follows your system's audio output.":
     "Kirim audio ke speaker, headphone, atau receiver tertentu. Default sistem mengikuti keluaran audio sistem Anda.",
   "Services that record what you watch. Connect the ones you use and tune what each one sends.":
@@ -538,7 +538,7 @@ const settingsRefinements: Record<string, string> = {
   "Set up rating providers": "Siapkan penyedia rating",
   "Set up song identification": "Siapkan identifikasi lagu",
   "Set up your television from here. Everything on this page is written to your Harbor account and picked up by Big Picture on the TV, so you never have to type on a remote.":
-    "Atur televisi Anda dari sini. Semua pengaturan di halaman ini disimpan ke akun Harbor dan diterapkan oleh Big Picture di TV, sehingga Anda tidak perlu mengetik dengan remote.",
+    "Atur televisi Anda dari sini. Semua pengaturan di halaman ini disimpan ke akun HAVOC CINE dan diterapkan oleh Big Picture di TV, sehingga Anda tidak perlu mengetik dengan remote.",
   "Sets the age level for the kids space.": "Mengatur batas usia untuk ruang anak.",
   "Setting up SVP…": "Menyiapkan SVP…",
   "Share your style": "Bagikan gaya Anda",
@@ -627,7 +627,7 @@ const settingsRefinements: Record<string, string> = {
   "Text is enlarged in this preview so you can judge the style.":
     "Teks diperbesar dalam pratinjau ini agar Anda dapat menilai gayanya.",
   "That Stremio account is already linked to a different Harbor account. Unlink it there first.":
-    "Akun Stremio itu sudah ditautkan ke akun Harbor lain. Putuskan tautannya di akun tersebut terlebih dahulu.",
+    "Akun Stremio itu sudah ditautkan ke akun HAVOC CINE lain. Putuskan tautannya di akun tersebut terlebih dahulu.",
   "That Stremio sign-in did not go through. Try again.":
     "Proses masuk ke Stremio tidak berhasil. Coba lagi.",
   "That file could not be read as an image. Try a PNG, JPG, or WEBP.":
@@ -666,7 +666,7 @@ const settingsRefinements: Record<string, string> = {
   "The same slow camera pan, with motion smoothing off and on.":
     "Gerakan kamera menyamping yang sama dan perlahan, dengan penghalusan gerakan nonaktif dan aktif.",
   "The saved JavaScript will be removed. Restart Harbor to clear any effects from scripts that already ran.":
-    "JavaScript yang tersimpan akan dihapus. Mulai ulang Harbor untuk menghapus efek dari skrip yang sudah dijalankan.",
+    "JavaScript yang tersimpan akan dihapus. Mulai ulang HAVOC CINE untuk menghapus efek dari skrip yang sudah dijalankan.",
   "The saved {name} will be removed and its changes will stop applying.":
     "{name} yang tersimpan akan dihapus dan perubahannya tidak lagi diterapkan.",
   "The server responded in {ms} ms.": "Server merespons dalam {ms} ms.",
@@ -675,7 +675,7 @@ const settingsRefinements: Record<string, string> = {
   "{count} entries": "{count} entri",
   "The volume pop-up is hidden.": "Pop-up volume disembunyikan.",
   "Theme, the player's own layout, artwork, and what Harbor shows on a card.":
-    "Tema, tata letak pemutar, gambar, dan informasi yang ditampilkan Harbor pada kartu.",
+    "Tema, tata letak pemutar, gambar, dan informasi yang ditampilkan HAVOC CINE pada kartu.",
   "This account has been suspended. Reach out to support if you think that's wrong.":
     "Akun ini telah ditangguhkan. Hubungi dukungan jika menurut Anda ini keliru.",
   "This backup contained nothing restorable.":
@@ -720,7 +720,7 @@ const settingsRefinements: Record<string, string> = {
   "Used only if we need one more detail to reproduce the bug.":
     "Hanya digunakan jika kami membutuhkan detail tambahan untuk mereproduksi bug.",
   "Uses SVP to smooth motion inside Harbor's player. Install SVP once; Harbor uses its engine and opens SVP Manager when needed.":
-    "Menggunakan SVP untuk menghaluskan gerakan dalam pemutar Harbor. Cukup pasang SVP sekali; Harbor menggunakan mesinnya dan membuka SVP Manager bila diperlukan.",
+    "Menggunakan SVP untuk menghaluskan gerakan dalam pemutar Harbor. Cukup pasang SVP sekali; HAVOC CINE menggunakan mesinnya dan membuka SVP Manager bila diperlukan.",
   "Uses SVP's motion engine through VapourSynth. Restart playback to apply.":
     "Menggunakan mesin gerakan SVP melalui VapourSynth. Mulai ulang pemutaran untuk menerapkan.",
   "Uses the graphics card when supported, with a processor fallback. Recommended for most computers.":
@@ -739,9 +739,9 @@ const settingsRefinements: Record<string, string> = {
   "We tag this account on the issue so you see the fix land.":
     "Kami menandai akun ini pada laporan agar Anda tahu saat perbaikannya tersedia.",
   "What language Harbor speaks, and how subtitles behave.":
-    "Bahasa antarmuka Harbor dan perilaku subtitle.",
+    "Bahasa antarmuka HAVOC CINE dan perilaku subtitle.",
   "What language Harbor speaks, and which audio tracks it reaches for first.":
-    "Bahasa antarmuka Harbor dan trek audio yang diprioritaskan.",
+    "Bahasa antarmuka HAVOC CINE dan trek audio yang diprioritaskan.",
   "Where streams come from, how they are filtered, and the metadata behind them.":
     "Asal stream, cara memfilternya, dan metadata pendukungnya.",
   "Where the laurel tab sits relative to the score chips on the poster.":
@@ -834,22 +834,22 @@ const settingsRefinements: Record<string, string> = {
   "Show the playback speed when you change it with a shortcut or the speed menu.":
     "Tampilkan kecepatan putar saat Anda mengubahnya dengan pintasan atau menu kecepatan.",
   "Refresh the Harbor remote page to update the reader controls.":
-    "Muat ulang halaman remote Harbor untuk memperbarui kontrol pembaca.",
+    "Muat ulang halaman remote HAVOC CINE untuk memperbarui kontrol pembaca.",
   "This remote isn't paired. Scan the QR code in Harbor's settings on your computer again.":
-    "Remote ini belum dipasangkan. Pindai lagi kode QR di pengaturan Harbor pada komputer Anda.",
-  "Pair {name} with this Harbor?": "Pasangkan {name} dengan Harbor ini?",
+    "Remote ini belum dipasangkan. Pindai lagi kode QR di pengaturan HAVOC CINE pada komputer Anda.",
+  "Pair {name} with this Harbor?": "Pasangkan {name} dengan HAVOC CINE ini?",
   "Type this code on that computer. Only pair computers you trust.":
     "Ketik kode ini di komputer tersebut. Pasangkan hanya komputer yang Anda percayai.",
   "Another computer": "Komputer lain",
   "Paired computers": "Komputer yang dipasangkan",
   "These computers paired with this Harbor and can send it titles with Play on.":
-    "Komputer ini sudah dipasangkan dengan Harbor ini dan dapat mengirim judul dengan Play on.",
+    "Komputer ini sudah dipasangkan dengan HAVOC CINE ini dan dapat mengirim judul dengan Play on.",
   "No computer has paired with this Harbor yet.":
-    "Belum ada komputer yang dipasangkan dengan Harbor ini.",
+    "Belum ada komputer yang dipasangkan dengan HAVOC CINE ini.",
   "This theme's script is turned off": "Skrip tema ini dimatikan",
   "This theme's script is running": "Skrip tema ini sedang berjalan",
   "Theme scripts get full access to Harbor and your files. Only run a script from a theme you trust.":
-    "Skrip tema mendapat akses penuh ke Harbor dan file Anda. Jalankan skrip hanya dari tema yang Anda percayai.",
+    "Skrip tema mendapat akses penuh ke HAVOC CINE dan file Anda. Jalankan skrip hanya dari tema yang Anda percayai.",
   "Run this theme's script": "Jalankan skrip tema ini",
   "Turn off script": "Matikan skrip",
   "Previous channel (Live TV)": "Saluran sebelumnya (TV Langsung)",
@@ -890,13 +890,13 @@ const settingsRefinements: Record<string, string> = {
     "Tahan pengubah ini dan tekan 1-9 untuk membuka bagian bilah samping tersebut. Untuk mengubahnya, tekan angka apa saja dengan pengubah yang diinginkan, atau Delete untuk mematikannya. Nonaktif saat pemutar terbuka.",
   "Toggle window fullscreen": "Alihkan layar penuh jendela",
   "Make Harbor's window fill the screen, or restore it.":
-    "Membuat jendela Harbor memenuhi layar, atau memulihkannya.",
+    "Membuat jendela HAVOC CINE memenuhi layar, atau memulihkannya.",
   "Toggle memory monitor": "Alihkan monitor memori",
   "Show or hide the memory and cache monitor.":
     "Tampilkan atau sembunyikan monitor memori dan cache.",
   "Show test error page": "Tampilkan halaman galat uji",
   "Open Harbor's error page with a sample error, to check how it looks.":
-    "Buka halaman galat Harbor dengan galat contoh untuk melihat tampilannya.",
+    "Buka halaman galat HAVOC CINE dengan galat contoh untuk melihat tampilannya.",
   "Jump through video 0-9": "Lompat dalam video 0-9",
   "Press 0-9 to jump to that tenth of the video (0 is the start, 5 the middle). When changing it, press any digit with the modifier you want, or Delete to turn it off.":
     "Tekan 0-9 untuk melompat ke sepersepuluh video tersebut (0 adalah awal, 5 tengah). Untuk mengubahnya, tekan angka apa saja dengan pengubah yang diinginkan, atau Delete untuk mematikannya.",
@@ -912,20 +912,20 @@ const settingsRefinements: Record<string, string> = {
   "End set": "Akhir diatur",
   "Checking GitHub for a newer build.": "Memeriksa apakah ada build yang lebih baru di GitHub.",
   "Harbor checks its GitHub releases for new versions and installs them in place. Nothing installs until you choose to, and a dismissed update never nags you again.":
-    "Harbor memeriksa versi baru di GitHub dan menginstalnya langsung. Tidak ada yang diinstal sampai Anda memilihnya, dan pembaruan yang diabaikan tidak akan mengganggu Anda lagi.",
+    "HAVOC CINE memeriksa versi baru di GitHub dan menginstalnya langsung. Tidak ada yang diinstal sampai Anda memilihnya, dan pembaruan yang diabaikan tidak akan mengganggu Anda lagi.",
   "Harbor offers the newest build again on its next check. Dismiss that update to stay on the earlier one.":
-    "Harbor akan kembali menawarkan build terbaru pada pemeriksaan berikutnya. Abaikan pembaruan itu untuk tetap memakai build sebelumnya.",
+    "HAVOC CINE akan kembali menawarkan build terbaru pada pemeriksaan berikutnya. Abaikan pembaruan itu untuk tetap memakai build sebelumnya.",
   "Disk cache": "Cache disk",
   "Buffer streams in a folder on disk instead of memory. Useful on low-memory computers or for big remuxes. Off keeps buffering in memory.":
     "Buffer stream di folder pada disk, bukan di memori. Berguna untuk komputer bermemori kecil atau remux besar. Jika mati, buffer tetap di memori.",
   "Cache streams on disk": "Cache stream di disk",
   "mpv writes buffered video to the cache folder, up to the size limit. The folder is emptied when Harbor closes and removed when you turn this off. Applies when playback restarts.":
-    "mpv menulis video yang di-buffer ke folder cache hingga batas ukuran. Folder dikosongkan saat Harbor ditutup dan dihapus saat opsi ini dimatikan. Berlaku saat pemutaran dimulai ulang.",
+    "mpv menulis video yang di-buffer ke folder cache hingga batas ukuran. Folder dikosongkan saat HAVOC CINE ditutup dan dihapus saat opsi ini dimatikan. Berlaku saat pemutaran dimulai ulang.",
   "Cache size limit": "Batas ukuran cache",
   "Maximum disk space used for one video's cache, ahead and behind.":
     "Ruang disk maksimum untuk cache satu video, ke depan dan ke belakang.",
   "Pick a drive with room to spare. Harbor only writes inside its own subfolder.":
-    "Pilih drive dengan ruang yang cukup. Harbor hanya menulis di dalam subfoldernya sendiri.",
+    "Pilih drive dengan ruang yang cukup. HAVOC CINE hanya menulis di dalam subfoldernya sendiri.",
   "Disk cache folder": "Folder cache disk",
   "Local subtitles": "Subtitle lokal",
   "Choose a folder to automatically load matching subtitles for movies and episodes.":
@@ -933,9 +933,9 @@ const settingsRefinements: Record<string, string> = {
   "Subtitle folder": "Folder subtitle",
   "No folder selected": "Belum ada folder yang dipilih",
   "Harbor can't read this folder, so no subtitles load from it. Choose it again or pick another folder.":
-    "Harbor tidak dapat membaca folder ini, jadi tidak ada subtitle yang dimuat darinya. Pilih lagi atau pilih folder lain.",
+    "HAVOC CINE tidak dapat membaca folder ini, jadi tidak ada subtitle yang dimuat darinya. Pilih lagi atau pilih folder lain.",
   "Harbor couldn't find this episode's file in this source. Pick another source.":
-    "Harbor tidak menemukan file episode ini di sumber ini. Pilih sumber lain.",
+    "HAVOC CINE tidak menemukan file episode ini di sumber ini. Pilih sumber lain.",
   "Your debrid couldn't serve the selected file from this source. Pick another source.":
     "Layanan debrid Anda tidak dapat menyajikan file yang dipilih dari sumber ini. Pilih sumber lain.",
   "Send anyway": "Kirim saja",

@@ -34,7 +34,7 @@ export default {
   "games.dock.client": "In {launcher} öffnen",
   "games.dock.openClient": "{name} in {launcher} öffnen",
   "games.sidebar.menu": "Harbor-Menü",
-  "games.sidebar.harbor": "Zurück zu Harbor",
+  "games.sidebar.harbor": "Zurück zu HAVOC CINE",
   "games.sidebar.shelf": "Bibliotheksbereich",
   "games.sidebar.allGames": "Alle Spiele",
   "games.sidebar.expand": "Spieleliste erweitern",

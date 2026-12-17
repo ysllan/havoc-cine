@@ -28,9 +28,9 @@ const gameHub: Record<string, string> = {
   "games.hub.how": "كيفية لعب تعديل ROM",
   "games.hub.stepFind": "افتح التعديل للعثور على موقع المشروع واللعبة الأصلية المطلوبة.",
   "games.hub.stepPatch":
-    "اختر ملف ROM الأصلي ورقعة BPS أو IPS. يتحقق Harbor منهما ويحفظ نسخة منفصلة.",
+    "اختر ملف ROM الأصلي ورقعة BPS أو IPS. يتحقق HAVOC CINE منهما ويحفظ نسخة منفصلة.",
   "games.hub.stepPlay":
-    "أضف النسخة إلى مكتبتك. العب الأنظمة المدعومة في Harbor أو استخدم المحاكي الذي أعددته.",
+    "أضف النسخة إلى مكتبتك. العب الأنظمة المدعومة في HAVOC CINE أو استخدم المحاكي الذي أعددته.",
   "games.hub.byOriginal": "التعديلات حسب اللعبة الأصلية",
   "games.hub.allHacks": "تصفح جميع التعديلات",
   "games.hub.baseUnlisted": "اللعبة الأصلية غير مذكورة",

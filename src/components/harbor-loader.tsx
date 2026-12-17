@@ -2,8 +2,8 @@ import lottie, { type AnimationItem } from "lottie-web";
 import { useCallback, useEffect, useRef, useState } from "react";
 import whiteBoat from "@/assets/lottie/addons-boat-white.json";
 import darkBoat from "@/assets/lottie/addons-boat-dark.json";
-import harborBoat from "@/assets/lottie/harbor-loader.json";
 import { CustomArtwork } from "./custom-artwork";
+import { HarborMark } from "./icons/harbor-mark";
 import {
   prefetchTopAddonLogos,
   prefetchedTopAddonLogos,
@@ -76,10 +76,55 @@ export function HarborLoader({
         />
       )}
       {caption && (
-        <p className="harbor-loader-cap mt-1 text-[12.5px] font-medium uppercase tracking-[0.18em] text-white/70">
+        <p className="harbor-loader-cap mt-1 text-[12px] font-semibold uppercase tracking-[0.22em] text-ink-muted">
           {caption}
         </p>
       )}
+    </div>
+  );
+}
+
+function HavocCineSpinner({ size }: { size: Size }) {
+  const markSize =
+    size === "xs"
+      ? "h-3.5 w-3.5"
+      : size === "sm"
+        ? "h-7 w-7"
+        : size === "md"
+          ? "h-11 w-11"
+          : size === "lg"
+            ? "h-14 w-14"
+            : "h-16 w-16";
+  return (
+    <div
+      className={`harbor-loader-art relative flex items-center justify-center ${SIZE_CLASS[size]}`}
+      aria-hidden
+    >
+      <svg className="h-full w-full -rotate-90" viewBox="0 0 64 64" fill="none">
+        <circle
+          cx="32"
+          cy="32"
+          r="27"
+          stroke="currentColor"
+          strokeOpacity="0.1"
+          strokeWidth="2.5"
+          className="text-ink"
+        />
+        <circle
+          cx="32"
+          cy="32"
+          r="27"
+          stroke="var(--color-accent, #e11d2e)"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeDasharray="52 120"
+          className="origin-center animate-spin"
+          style={{ animationDuration: "1.1s" }}
+        />
+      </svg>
+      <HarborMark
+        className={`absolute ${markSize} text-ink drop-shadow-[0_0_12px_rgba(225,29,46,0.35)]`}
+      />
     </div>
   );
 }
@@ -116,13 +161,13 @@ function Boat({ size, keyed, logos }: { size: Size; keyed: boolean; logos?: stri
   }, []);
 
   useEffect(() => {
-    if (!ref.current) return;
+    if (!cargo || !ref.current) return;
     const anim: AnimationItem = lottie.loadAnimation({
       container: ref.current,
       renderer: "svg",
       loop: true,
       autoplay: true,
-      animationData: cargo ? (dark ? whiteBoat : darkBoat) : harborBoat,
+      animationData: dark ? whiteBoat : darkBoat,
     });
     const onLoaded = () => {
       cycleRef.current = 0;
@@ -142,8 +187,10 @@ function Boat({ size, keyed, logos }: { size: Size; keyed: boolean; logos?: stri
   }, [dark, paint, cargo]);
 
   useEffect(() => {
-    paint();
-  }, [effective, paint]);
+    if (cargo) paint();
+  }, [cargo, effective, paint]);
+
+  if (!cargo) return <HavocCineSpinner size={size} />;
 
   return <div ref={ref} className={`harbor-loader-art ${SIZE_CLASS[size]}`} aria-hidden />;
 }

@@ -117,7 +117,7 @@ const live: Record<string, string> = {
     "URL верный, но плейлист пуст. Возможно, у провайдера идут работы или URL настроен неправильно.",
   "Playlist is too large": "Плейлист слишком большой",
   "Harbor caps playlists at 80 MB to stay responsive. Most providers offer a filtered URL with fewer channels.":
-    "Harbor ограничивает плейлисты до 80 MB ради быстродействия. У большинства провайдеров есть отфильтрованный URL с меньшим числом каналов.",
+    "HAVOC CINE ограничивает плейлисты до 80 MB ради быстродействия. У большинства провайдеров есть отфильтрованный URL с меньшим числом каналов.",
   "Could not load this playlist": "Не удалось загрузить плейлист",
   "No channels match": "Нет подходящих каналов",
   "Reset filters": "Сбросить фильтры",

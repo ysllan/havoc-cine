@@ -56,7 +56,7 @@ export default {
   "games.shortcuts.storeError": "Não foi possível salvar estas configurações.",
   "games.shortcuts.shortcut_location": "Escolha a pasta do Steam ou sua pasta userdata.",
   "games.shortcuts.shortcut_account":
-    "Abra o Steam com a conta deste atalho e atualize. O Harbor precisa usar a mesma instalação do Steam.",
+    "Abra o Steam com a conta deste atalho e atualize. O HAVOC CINE precisa usar a mesma instalação do Steam.",
   "games.shortcuts.shortcut_missing": "Este atalho não existe mais. Atualize a biblioteca.",
   "games.shortcuts.shortcut_executable":
     "O executável está ausente ou o caminho absoluto não é compatível.",

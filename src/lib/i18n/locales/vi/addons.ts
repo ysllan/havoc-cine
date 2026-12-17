@@ -35,7 +35,7 @@ const addons: Record<string, string> = {
   "Sign in to sync your addons across devices":
     "Đăng nhập để đồng bộ tiện ích bổ sung trên các thiết bị",
   "Anything you install in Harbor pushes back to your Stremio account so it shows up on mobile too. Sign in via the avatar in the bottom-left of the sidebar.":
-    "Mọi tiện ích bạn cài trong Harbor đều được đồng bộ lại với tài khoản Stremio để cũng xuất hiện trên thiết bị di động. Đăng nhập qua ảnh đại diện ở góc dưới bên trái của thanh bên.",
+    "Mọi tiện ích bạn cài trong HAVOC CINE đều được đồng bộ lại với tài khoản Stremio để cũng xuất hiện trên thiết bị di động. Đăng nhập qua ảnh đại diện ở góc dưới bên trái của thanh bên.",
   "Common picks for a fresh setup.": "Các lựa chọn phổ biến cho thiết lập mới.",
   "Browse by category": "Duyệt theo danh mục",
   "Six places to start. Tap one and we'll filter the catalog for you.":
@@ -56,7 +56,7 @@ const addons: Record<string, string> = {
   "Click to open {name}'s setup page. Pick your options, then copy the install link it gives you and paste it below to update the addon.":
     "Nhấp để mở trang thiết lập của {name}. Chọn các tùy chọn, sau đó sao chép liên kết cài đặt được cung cấp và dán vào bên dưới để cập nhật tiện ích bổ sung.",
   "Click to open {name}'s setup page in Harbor's built-in browser. Pick your options. When you click Install on their page, Harbor catches the link automatically and updates the addon.":
-    "Nhấp để mở trang thiết lập của {name} trong trình duyệt tích hợp của Harbor. Chọn các tùy chọn. Khi bạn nhấp vào Cài đặt trên trang đó, Harbor sẽ tự động nhận liên kết và cập nhật tiện ích bổ sung.",
+    "Nhấp để mở trang thiết lập của {name} trong trình duyệt tích hợp của Harbor. Chọn các tùy chọn. Khi bạn nhấp vào Cài đặt trên trang đó, HAVOC CINE sẽ tự động nhận liên kết và cập nhật tiện ích bổ sung.",
   "Open setup page": "Mở trang thiết lập",
   'Heads-up: a few addons (like AIOStatus) don\'t pre-fill from the URL. If the form loads blank, paste the existing manifest URL into their "Import from URL" field to restore your settings.':
     'Lưu ý: một số tiện ích bổ sung (như AIOStatus) không tự điền dữ liệu từ URL. Nếu biểu mẫu trống, hãy dán URL manifest hiện có vào trường "Import from URL" để khôi phục cài đặt.',
@@ -135,7 +135,7 @@ const addons: Record<string, string> = {
     "Chưa có tiện ích bổ sung nào được đồng bộ với tài khoản này.",
   "On this device only": "Chỉ trên thiết bị này",
   "These live in Harbor on this computer and never touch your account.":
-    "Các tiện ích này được lưu trong Harbor trên máy tính này và không bao giờ được đồng bộ với tài khoản của bạn.",
+    "Các tiện ích này được lưu trong HAVOC CINE trên máy tính này và không bao giờ được đồng bộ với tài khoản của bạn.",
   "On this device": "Trên thiết bị này",
   "Sign in to Stremio to organize the addons synced to your account.":
     "Đăng nhập Stremio để sắp xếp các tiện ích bổ sung đã đồng bộ với tài khoản của bạn.",
@@ -149,7 +149,7 @@ const addons: Record<string, string> = {
   "The Backups button at the top keeps your last five orders. One click restores any of them.":
     "Nút Bản sao lưu ở trên cùng lưu năm thứ tự gần nhất. Chỉ cần một lần nhấp để khôi phục bất kỳ thứ tự nào.",
   "Harbor double-checks with Stremio after saving, so a half-written order can't slip through.":
-    "Harbor kiểm tra lại với Stremio sau khi lưu để đảm bảo không áp dụng thứ tự chưa được ghi đầy đủ.",
+    "HAVOC CINE kiểm tra lại với Stremio sau khi lưu để đảm bảo không áp dụng thứ tự chưa được ghi đầy đủ.",
   "{n} addon": "{n} tiện ích bổ sung",
   "{n} addons": "{n} tiện ích bổ sung",
   "Drag to reorder": "Kéo để sắp xếp lại",
@@ -162,11 +162,11 @@ const addons: Record<string, string> = {
   "Stremio didn't confirm the save. Your collection may be unchanged. Retry will re-check before writing again.":
     "Stremio chưa xác nhận việc lưu. Bộ sưu tập của bạn có thể chưa thay đổi. Thử lại sẽ kiểm tra lại trước khi ghi lần nữa.",
   "Saved, but Harbor couldn't confirm the new order. Retry to re-check.":
-    "Đã lưu, nhưng Harbor không thể xác nhận thứ tự mới. Hãy thử lại để kiểm tra lại.",
+    "Đã lưu, nhưng HAVOC CINE không thể xác nhận thứ tự mới. Hãy thử lại để kiểm tra lại.",
   "Stremio reports a different order than was saved.":
     "Stremio báo cáo thứ tự khác với thứ tự đã lưu.",
   "A safety copy of your addon order. One is saved automatically before Harbor writes any change, and you can save one yourself any time. The five most recent are kept.":
-    "Bản sao an toàn của thứ tự tiện ích bổ sung. Một bản sẽ tự động được lưu trước khi Harbor ghi bất kỳ thay đổi nào và bạn cũng có thể tự lưu bất cứ lúc nào. Năm bản gần nhất sẽ được giữ lại.",
+    "Bản sao an toàn của thứ tự tiện ích bổ sung. Một bản sẽ tự động được lưu trước khi HAVOC CINE ghi bất kỳ thay đổi nào và bạn cũng có thể tự lưu bất cứ lúc nào. Năm bản gần nhất sẽ được giữ lại.",
   "Back up current order": "Sao lưu thứ tự hiện tại",
   "No backups yet. Press the button above to save your first one.":
     "Chưa có bản sao lưu. Nhấn nút ở trên để lưu bản đầu tiên.",
@@ -180,7 +180,7 @@ const addons: Record<string, string> = {
   "Click below to open {name}'s setup page. Pick your options, then copy the install link it gives you and paste it below to update the addon.":
     "Nhấp bên dưới để mở trang thiết lập của {name}. Chọn các tùy chọn, sau đó sao chép liên kết cài đặt được cung cấp và dán vào bên dưới để cập nhật tiện ích bổ sung.",
   "Click below to open {name}'s setup page in Harbor's built-in browser. Pick your options. When you click Install on their page, Harbor catches the link automatically and updates the addon.":
-    "Nhấp bên dưới để mở trang thiết lập của {name} trong trình duyệt tích hợp của Harbor. Chọn các tùy chọn. Khi bạn nhấp vào Cài đặt trên trang đó, Harbor sẽ tự động nhận liên kết và cập nhật tiện ích bổ sung.",
+    "Nhấp bên dưới để mở trang thiết lập của {name} trong trình duyệt tích hợp của Harbor. Chọn các tùy chọn. Khi bạn nhấp vào Cài đặt trên trang đó, HAVOC CINE sẽ tự động nhận liên kết và cập nhật tiện ích bổ sung.",
   "Essential addons": "Tiện ích bổ sung thiết yếu",
   "Start here. The ones almost everyone has.":
     "Hãy bắt đầu tại đây. Những tiện ích mà hầu như ai cũng dùng.",

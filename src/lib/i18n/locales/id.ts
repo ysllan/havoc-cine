@@ -167,7 +167,7 @@ const id: Record<string, string> = {
   "games.download.storage.estimate":
     "Beberapa berkas yang ada belum diperiksa. Ruang yang diperlukan mungkin lebih sedikit.",
   "games.download.storage.unknown": "Ukuran tidak diketahui: {count} file",
-  "games.download.storage.other": "{size} dicadangkan untuk operasi Harbor lain",
+  "games.download.storage.other": "{size} dicadangkan untuk operasi HAVOC CINE lain",
   "games.download.storage.shortfall": "Perlu ruang tambahan {size}",
   "games.download.state.retrying": "Mencoba menghubungkan kembali",
   "games.download.queueOrder": "Urutan antrean {position}",
@@ -363,7 +363,7 @@ const id: Record<string, string> = {
   ...gameLaunchHealth,
   "games.torrent.share.title": "Bagikan torrent",
   "games.torrent.share.note":
-    "Bagikan berkas terverifikasi ke peer. Berhenti saat salah satu batas tercapai atau Harbor ditutup. Hentikan berbagi sebelum mengubah berkas.",
+    "Bagikan berkas terverifikasi ke peer. Berhenti saat salah satu batas tercapai atau HAVOC CINE ditutup. Hentikan berbagi sebelum mengubah berkas.",
   "games.torrent.share.upload": "Batas unggah (KB/dtk)",
   "games.torrent.share.ratio": "Rasio berbagi (1–10)",
   "games.torrent.share.minutes": "Batas waktu (menit)",
@@ -396,15 +396,15 @@ const id: Record<string, string> = {
   ...seekSteps,
   "Refract sync": "Sinkronisasi Refract",
   "Sync watched history and Harbor watchlist changes with Refract.":
-    "Sinkronkan riwayat tontonan dan perubahan daftar tontonan Harbor dengan Refract.",
+    "Sinkronkan riwayat tontonan dan perubahan daftar tontonan HAVOC CINE dengan Refract.",
   "Refract personal API key": "Kunci API pribadi Refract",
   "Verifying...": "Memverifikasi…",
   "Connect Refract": "Hubungkan Refract",
   "Refract key saved in Harbor's secret store":
-    "Kunci Refract tersimpan di penyimpanan rahasia Harbor",
+    "Kunci Refract tersimpan di penyimpanan rahasia HAVOC CINE",
   "Sync watched history and watchlist": "Sinkronkan riwayat dan daftar tontonan",
   "Send watched history and watchlist changes from Harbor to Refract. Only the primary Harbor profile is synced.":
-    "Kirim riwayat dan perubahan daftar tontonan dari Harbor ke Refract. Hanya profil utama Harbor yang disinkronkan.",
+    "Kirim riwayat dan perubahan daftar tontonan dari HAVOC CINE ke Refract. Hanya profil utama HAVOC CINE yang disinkronkan.",
   "Retry pending watches": "Coba lagi tontonan yang tertunda",
   "Disconnect Refract": "Putuskan koneksi Refract",
   "Connected to Refract ({identity}). Watched history sync is enabled.":
@@ -418,8 +418,8 @@ const id: Record<string, string> = {
   "After {count} minutes": "Setelah {count} menit",
   "{count}% (default)": "{count}% (bawaan)",
   "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Harbor's own completion threshold is unchanged.":
-    "Catat film atau episode di Refract saat pemutaran mencapai waktu atau persentase pilihan. Melompat melewati ambang juga dihitung. Pencatatan awal menandai konten sebagai sudah ditonton, bukan sebagian ditonton. Ambang penyelesaian Harbor tidak berubah.",
-  "Harbor → Refract Plan to Watch": "Harbor → Refract: rencana tontonan",
+    "Catat film atau episode di Refract saat pemutaran mencapai waktu atau persentase pilihan. Melompat melewati ambang juga dihitung. Pencatatan awal menandai konten sebagai sudah ditonton, bukan sebagian ditonton. Ambang penyelesaian HAVOC CINE tidak berubah.",
+  "Harbor → Refract Plan to Watch": "HAVOC CINE → Refract: rencana tontonan",
   "New watchlist additions and removals are sent automatically while sync is enabled. Requires library:write; reconnect with an updated key if needed. Existing Refract history and other library statuses are preserved.":
     "Penambahan dan penghapusan dalam daftar tontonan dikirim otomatis saat sinkronisasi aktif. Memerlukan library:write; hubungkan kembali dengan kunci terbaru jika perlu. Riwayat Refract dan status pustaka lainnya tetap tersimpan.",
   "{sent} sent · {pending} pending · {failed} unmatched":

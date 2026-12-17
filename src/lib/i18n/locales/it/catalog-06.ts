@@ -3,7 +3,7 @@ const catalog06: Record<string, string> = {
   "Open Range": "Apri Range",
   "Open SVP": "Apri SVP",
   "Open Settings": "Apri Impostazioni",
-  "Open Settings, then Harbor Relay.": "Apri Impostazioni, poi Harbor Relay.",
+  "Open Settings, then Harbor Relay.": "Apri Impostazioni, poi HAVOC CINE Relay.",
   "Open Settings, then System, then Advanced system settings.":
     "Apri Impostazioni, poi Sistema, quindi Impostazioni di sistema avanzate.",
   "Open Setup": "Apri Configurazione",
@@ -15,7 +15,7 @@ const catalog06: Record<string, string> = {
   "Open Voyages": "Apri Voyages",
   "Open a folder": "Apri una cartella",
   "Open a manga on Harbor to control the reader from here.":
-    "Apri un manga su Harbor per controllare da qui il lettore.",
+    "Apri un manga su HAVOC CINE per controllare da qui il lettore.",
   "Open a quick issue": "Apri una segnalazione rapida",
   "Open a terminal and run: brew install ffmpeg":
     "Apri un terminale ed esegui: brew install ffmpeg",
@@ -110,7 +110,7 @@ const catalog06: Record<string, string> = {
   "Opens Stremio in your browser. Works with email, Facebook, and Apple accounts.":
     "Apre Stremio nel browser. Funziona con account email, Facebook e Apple.",
   "Opens Stremio in your browser. Works with email, Facebook, and Apple. Harbor never sees your password.":
-    "Apre Stremio nel browser. Funziona con email, Facebook e Apple. Harbor non vede mai la tua password.",
+    "Apre Stremio nel browser. Funziona con email, Facebook e Apple. HAVOC CINE non vede mai la tua password.",
   "Opens the folder holding the DHT cache and active transfer data.":
     "Apre la cartella contenente la cache DHT e i dati dei trasferimenti attivi.",
   "Opens the free signup page": "Apre la pagina di registrazione gratuita",
@@ -123,7 +123,7 @@ const catalog06: Record<string, string> = {
     "Facoltativo. Aggiungine una per attivare la sincronizzazione automatica dei sottotitoli.",
   Options: "Opzioni",
   "Options for the Library → Local tab: folders you scan from your own drive. When you export metadata, Harbor writes a Kodi-style .nfo and downloads artwork next to each file at the sizes below.":
-    "Opzioni per la scheda Libreria → Locale: cartelle del tuo disco da analizzare. Quando esporti i metadati, Harbor crea un file .nfo in stile Kodi e scarica le immagini accanto a ogni file nelle dimensioni indicate qui sotto.",
+    "Opzioni per la scheda Libreria → Locale: cartelle del tuo disco da analizzare. Quando esporti i metadati, HAVOC CINE crea un file .nfo in stile Kodi e scarica le immagini accanto a ogni file nelle dimensioni indicate qui sotto.",
   "Or browse curated packs and import a link":
     "Oppure sfoglia i pacchetti selezionati e importa un link",
   "Or just zip up images": "Oppure comprimi semplicemente le immagini in un file zip",
@@ -198,7 +198,7 @@ const catalog06: Record<string, string> = {
   "PNG, JPG, WebP, GIF, MP4, WebM, MOV. Up to 6 files, 100 MB each.":
     "PNG, JPG, WebP, GIF, MP4, WebM, MOV. Fino a 6 file, 100 MB ciascuno.",
   "PNG, WEBP, SVG or GIF. Harbor shrinks it to 128px so it stays small on disk.":
-    "PNG, WEBP, SVG o GIF. Harbor la riduce a 128px per occupare poco spazio su disco.",
+    "PNG, WEBP, SVG o GIF. HAVOC CINE la riduce a 128px per occupare poco spazio su disco.",
   PREVIEW: "ANTEPRIMA",
   "Pack name": "Nome del pacchetto",
   "Pack removed, badges back to default":
@@ -207,7 +207,7 @@ const catalog06: Record<string, string> = {
   Packs: "Pacchetti",
   "Packs & import": "Pacchetti e importazione",
   "Packs stay hosted by their maker. Harbor keeps the link, not the artwork.":
-    "I pacchetti restano ospitati da chi li crea. Harbor conserva il link, non le immagini.",
+    "I pacchetti restano ospitati da chi li crea. HAVOC CINE conserva il link, non le immagini.",
   Page: "Pagina",
   "Page background": "Sfondo della pagina",
   "Page background color": "Colore di sfondo della pagina",
@@ -225,8 +225,8 @@ const catalog06: Record<string, string> = {
   "Painted Skies": "Cieli dipinti",
   Pair: "Abbina",
   "Pair once from here and this Harbor will take commands.":
-    "Esegui l'abbinamento una volta da qui e questo Harbor riceverà i comandi.",
-  "Pair with this Harbor": "Abbina a questo Harbor",
+    "Esegui l'abbinamento una volta da qui e questo HAVOC CINE riceverà i comandi.",
+  "Pair with this Harbor": "Abbina a questo HAVOC CINE",
   Paired: "Abbinato",
   "Paired with {name}": "Abbinato a {name}",
   Palette: "Tavolozza",
@@ -260,7 +260,7 @@ const catalog06: Record<string, string> = {
   "Paste a direct image link.": "Incolla un link diretto a un'immagine.",
   "Paste a direct video file link.": "Incolla un link diretto a un file video.",
   "Paste a public list from Trakt, MDBList, TMDB, Letterboxd, IMDb, or MyAnimeList. Harbor pulls the titles in and keeps the artwork sharp.":
-    "Incolla una Lista pubblica da Trakt, MDBList, TMDB, Letterboxd, IMDb o MyAnimeList. Harbor importa i titoli e mantiene nitide le immagini.",
+    "Incolla una Lista pubblica da Trakt, MDBList, TMDB, Letterboxd, IMDb o MyAnimeList. HAVOC CINE importa i titoli e mantiene nitide le immagini.",
   "Paste a stremio:// link or an https://…/manifest.json URL.":
     "Incolla un link stremio:// o un URL https://…/manifest.json.",
   "Paste a track, album or playlist link.": "Incolla il link di un brano, un album o una playlist.",
@@ -282,7 +282,7 @@ const catalog06: Record<string, string> = {
     "Incolla l'URL del manifest oppure fai clic su Installa nella pagina di configurazione dell'Add-on qui sopra.",
   "Paste the text from AniList": "Incolla il testo da AniList",
   "Paste this code into Harbor to open the collection.":
-    "Incolla questo codice in Harbor per aprire la raccolta.",
+    "Incolla questo codice in HAVOC CINE per aprire la raccolta.",
   "Paste your API token first.": "Prima incolla il token API.",
   "Paste your OpenSubtitles API key": "Incolla la tua chiave API OpenSubtitles",
   "Paste your SUBDL API key": "Incolla la tua chiave API SUBDL",
@@ -376,9 +376,9 @@ const catalog06: Record<string, string> = {
   "Pick a random title": "Scegli un titolo casuale",
   "Pick a source": "Scegli una fonte",
   "Pick a source once and Harbor keeps playing the rest of that season from the same release, no re-picking. Works best with a debrid season pack. For anime it locks the whole series to that release.":
-    "Scegli una fonte una sola volta e Harbor continuerà a riprodurre il resto della Stagione dalla stessa release, senza dover scegliere di nuovo. Funziona meglio con un pacchetto debrid della Stagione. Per gli anime, vincola l'intera Serie a quella release.",
+    "Scegli una fonte una sola volta e HAVOC CINE continuerà a riprodurre il resto della Stagione dalla stessa release, senza dover scegliere di nuovo. Funziona meglio con un pacchetto debrid della Stagione. Per gli anime, vincola l'intera Serie a quella release.",
   "Pick a source once and Harbor keeps playing the rest of that season from the same release, no re-picking. Works best with a debrid season pack. Skipped for anime.":
-    "Scegli una fonte una sola volta e Harbor continuerà a riprodurre il resto della Stagione dalla stessa release, senza dover scegliere di nuovo. Funziona meglio con un pacchetto debrid della Stagione. Non si applica agli anime.",
+    "Scegli una fonte una sola volta e HAVOC CINE continuerà a riprodurre il resto della Stagione dalla stessa release, senza dover scegliere di nuovo. Funziona meglio con un pacchetto debrid della Stagione. Non si applica agli anime.",
   "Pick a source to swap in place. Playback keeps running.":
     "Scegli una fonte con cui sostituire quella attuale. La riproduzione continua.",
   "Pick a star rating first": "Prima scegli una valutazione in stelle",
@@ -435,7 +435,7 @@ const catalog06: Record<string, string> = {
   "Pick up the manga at {label}.": "Riprendi il manga da {label}.",
   "Pick up the manga where the anime ends.": "Riprendi il manga da dove finisce l'anime.",
   "Pick up to five. It shapes what Harbor surfaces first.":
-    "Scegline fino a cinque. Determineranno cosa Harbor mostra per primo.",
+    "Scegline fino a cinque. Determineranno cosa HAVOC CINE mostra per primo.",
   "Pick up to {max} artists to show on your profile.":
     "Scegli fino a {max} artisti da mostrare sul tuo profilo.",
   "Pick up to {max} badges to show by your name. Tap in the order you want them to appear.":
@@ -456,7 +456,7 @@ const catalog06: Record<string, string> = {
   "Pick what you want in your calendar. Mix and match: tracked people, genres, streamers, countries, Trakt lists.":
     "Scegli cosa vuoi nel calendario. Combina liberamente persone seguite, generi, servizi di streaming, paesi e liste Trakt.",
   "Pick which audio and subtitle languages Harbor reaches for first.":
-    "Scegli le lingue di audio e sottotitoli che Harbor deve cercare per prime.",
+    "Scegli le lingue di audio e sottotitoli che HAVOC CINE deve cercare per prime.",
   "Pick which calendars feed your alerts. Items are deduped across sources before sending.":
     "Scegli quali calendari alimentano gli avvisi. Prima dell'invio, i duplicati tra le fonti vengono rimossi.",
   "Pick which calendars feed your webhook. Items are deduped across sources before sending.":
@@ -581,7 +581,7 @@ const catalog06: Record<string, string> = {
   "Playlist is too large": "La playlist è troppo grande",
   Playlists: "Playlist",
   "Plays + ratings sync from Harbor to Trakt.tv.":
-    "Le riproduzioni e le valutazioni vengono sincronizzate da Harbor a Trakt.tv.",
+    "Le riproduzioni e le valutazioni vengono sincronizzate da HAVOC CINE a Trakt.tv.",
   "Plays HDR content in its own window so Windows treats it as true HDR (the SDR brightness slider stops dimming it). Turn off HDR-to-SDR tonemapping above to use this on an HDR display.":
     "Riproduce i contenuti HDR in una finestra separata, così Windows li tratta come vero HDR e il cursore della luminosità SDR non li oscura più. Per usarlo su uno schermo HDR, disattiva qui sopra la mappatura tonale da HDR a SDR.",
   "Plays HDR in its own window so Windows shows real HDR and the SDR brightness slider stops dimming it. The most reliable way to get true HDR.":
@@ -599,13 +599,13 @@ const catalog06: Record<string, string> = {
   "Plus Jakarta Sans": "Plus Jakarta Sans",
   "Pluto TV": "Pluto TV",
   "Point Harbor at a folder. We scan it for movies and shows, parse titles from filenames, and enrich them with TMDB so they look the same as everything else here. We just remember the path; nothing is copied or moved.":
-    "Indica a Harbor una cartella. Harbor la analizzerà per trovare film e serie, ricaverà i titoli dai nomi dei file e li arricchirà con TMDB, così avranno lo stesso aspetto di tutti gli altri contenuti. Viene memorizzato solo il percorso: nulla viene copiato o spostato.",
+    "Indica a HAVOC CINE una cartella. HAVOC CINE la analizzerà per trovare film e serie, ricaverà i titoli dai nomi dei file e li arricchirà con TMDB, così avranno lo stesso aspetto di tutti gli altri contenuti. Viene memorizzato solo il percorso: nulla viene copiato o spostato.",
   "Point Harbor at a streaming server on another machine, like the Stremio service on a home server. P2P streams download and play from that machine instead of this one.":
-    "Collega Harbor a un server di streaming su un altro computer, ad esempio il servizio Stremio su un server domestico. Gli stream P2P vengono scaricati e riprodotti da quel computer anziché da questo.",
+    "Collega HAVOC CINE a un server di streaming su un altro computer, ad esempio il servizio Stremio su un server domestico. Gli stream P2P vengono scaricati e riprodotti da quel computer anziché da questo.",
   "Point Harbor at your self-hosted library to browse and install sources":
-    "Collega Harbor alla tua libreria self-hosted per sfogliare e installare fonti",
+    "Collega HAVOC CINE alla tua libreria self-hosted per sfogliare e installare fonti",
   "Point Harbor's built-in scraper at any HTML site with a config":
-    "Indirizza lo scraper integrato di Harbor verso qualsiasi sito HTML tramite una configurazione",
+    "Indirizza lo scraper integrato di HAVOC CINE verso qualsiasi sito HTML tramite una configurazione",
   "Point Local folder at CBZ files or folders of images you already own.":
     "In Cartella locale, seleziona file CBZ o cartelle di immagini che già possiedi.",
   Pointer: "Puntatore",
@@ -672,7 +672,7 @@ const catalog06: Record<string, string> = {
   "Practise law in court for them": "Rappresentarlo in tribunale come avvocato",
   "Pre-paying the last month's rent": "A pagare in anticipo l'ultimo mese di affitto",
   "Prefer a server? Run every source through your own Suwayomi and point Harbor at it":
-    "Preferisci un server? Fai passare tutte le fonti dal tuo Suwayomi e collegalo a Harbor",
+    "Preferisci un server? Fai passare tutte le fonti dal tuo Suwayomi e collegalo a HAVOC CINE",
   "Prefer embedded subtitles": "Preferisci i sottotitoli incorporati",
   "Prefer my installed metadata addon": "Preferisci il mio Add-on di metadati installato",
   "Preferred language for anime titles displayed on poster cards.":
@@ -694,10 +694,10 @@ const catalog06: Record<string, string> = {
   Preset: "Preimpostazione",
   Presets: "Preimpostazioni",
   "Press OK on a field to type, or use the Harbor remote on your phone.":
-    "Premi OK su un campo per digitare oppure usa il telecomando Harbor sul telefono.",
+    "Premi OK su un campo per digitare oppure usa il telecomando HAVOC CINE sul telefono.",
   "Press Play": "Premi Riproduci",
   "Press Play and Harbor picks the source itself instead of opening the list.":
-    "Premi Riproduci e Harbor sceglie automaticamente la fonte invece di aprire l'elenco.",
+    "Premi Riproduci e HAVOC CINE sceglie automaticamente la fonte invece di aprire l'elenco.",
   "Press T": "Premi T",
   "Press a key…": "Premi un tasto…",
   "Press buttons and move the sticks. This mirrors your controller in real time.":
@@ -854,7 +854,7 @@ const catalog06: Record<string, string> = {
   Queued: "In coda",
   "Queued {queued} of {total} episodes.": "{queued} episodi su {total} aggiunti alla coda.",
   "Queued {queued} of {total} episodes. Harbor could not match every episode in this package.":
-    "{queued} episodi su {total} aggiunti alla coda. Harbor non è riuscito ad abbinare tutti gli episodi di questo pacchetto.",
+    "{queued} episodi su {total} aggiunti alla coda. HAVOC CINE non è riuscito ad abbinare tutti gli episodi di questo pacchetto.",
   "Quick Watches Under 90": "Visioni rapide sotto i 90",
   "Quick age check": "Verifica rapida dell'età",
   "Quick panel": "Pannello rapido",
@@ -865,7 +865,7 @@ const catalog06: Record<string, string> = {
   "Quiet dramas, sharp thrillers, and series you save for yourself.":
     "Drammi intimi, thriller taglienti e serie da tenere tutte per te.",
   "Quiet favorites": "Preferiti tranquilli",
-  "Quit Harbor": "Esci da Harbor",
+  "Quit Harbor": "Esci da HAVOC CINE",
   Quote: "Citazione",
   "RAVU Lite": "RAVU Lite",
   "RAVU Lite prescaler": "Prescaler RAVU Lite",
@@ -925,7 +925,7 @@ const catalog06: Record<string, string> = {
   Ratings: "Valutazioni",
   "Ratings count from {movie}+ votes, {tv}+ for TV":
     "Conteggio delle valutazioni da {movie}+ voti, {tv}+ per la TV",
-  "Ratings need a Harbor account": "Per le valutazioni serve un account Harbor",
+  "Ratings need a Harbor account": "Per le valutazioni serve un account HAVOC CINE",
   "Raw Nerve": "Nervo scoperto",
   "Re-apply to the window and taskbar now":
     "Riapplica ora alla finestra e alla barra delle applicazioni",
@@ -936,7 +936,7 @@ const catalog06: Record<string, string> = {
   "Re-run deploy or paste the correct URL": "Esegui di nuovo il deploy o incolla l'URL corretto",
   "Re-runs the welcome flow and clears every dismissed tip.":
     "Ripete la procedura di benvenuto e ripristina tutti i suggerimenti ignorati.",
-  "Re-sync from your Harbor profile picture": "Risincronizza dalla tua immagine del profilo Harbor",
+  "Re-sync from your Harbor profile picture": "Risincronizza dalla tua immagine del profilo HAVOC CINE",
   Reach: "Portata",
   "Reach the network with harbor.http(url, opts) and parse HTML with harbor.parseHtml(html). There is no fetch, DOM, or storage in the sandbox.":
     "Accedi alla rete con harbor.http(url, opts) e analizza l'HTML con harbor.parseHtml(html). Nella sandbox non sono disponibili fetch, DOM o archiviazione.",
@@ -953,7 +953,7 @@ const catalog06: Record<string, string> = {
   "Read here": "Leggi qui",
   "Read latest": "Leggi l'ultimo capitolo",
   "Read manga files you already have": "Leggi i file manga che hai già",
-  "Read manga in Harbor": "Leggi manga su Harbor",
+  "Read manga in Harbor": "Leggi manga su HAVOC CINE",
   "Read more": "Leggi altro",
   "Read now": "Leggi ora",
   "Read on": "Leggi su",
@@ -1047,7 +1047,7 @@ const catalog06: Record<string, string> = {
   Redeploy: "Esegui di nuovo il deploy",
   "Redeploy instructions": "Istruzioni per il nuovo deploy",
   "Redeploy it to get the latest Watch Together fixes. Harbor's public relay updates on its own.":
-    "Esegui di nuovo il deploy per ottenere le ultime correzioni di Watch Together. Il relay pubblico di Harbor si aggiorna automaticamente.",
+    "Esegui di nuovo il deploy per ottenere le ultime correzioni di Watch Together. Il relay pubblico di HAVOC CINE si aggiorna automaticamente.",
   "Redeploy relay": "Esegui di nuovo il deploy del relay",
   "Redeploy to pick up the latest Watch Together fixes. The in-app banner clears once the new version is live.":
     "Esegui di nuovo il deploy per ottenere le ultime correzioni di Watch Together. Il banner nell'app scomparirà quando la nuova versione sarà online.",
@@ -1124,18 +1124,18 @@ const catalog06: Record<string, string> = {
   Reminders: "Promemoria",
   Remote: "Telecomando",
   "Remote control is off on that Harbor, so it cannot be driven from here.":
-    "Il controllo remoto è disattivato su quell'Harbor, quindi non è possibile controllarlo da qui.",
+    "Il controllo remoto è disattivato su quell'HAVOC CINE, quindi non è possibile controllarlo da qui.",
   "Remote control is off, so other Harbors can see this one but cannot drive it.":
-    "Il controllo remoto è disattivato, quindi gli altri Harbor possono vedere questo dispositivo ma non controllarlo.",
+    "Il controllo remoto è disattivato, quindi gli altri HAVOC CINE possono vedere questo dispositivo ma non controllarlo.",
   "Remote control is on, so other Harbors on this network can drive this one.":
-    "Il controllo remoto è attivo, quindi gli altri Harbor sulla rete possono controllare questo dispositivo.",
+    "Il controllo remoto è attivo, quindi gli altri HAVOC CINE sulla rete possono controllare questo dispositivo.",
   "Remote off": "Controllo remoto disattivato",
   "Remote server": "Server remoto",
   "Remote streaming server": "Server di streaming remoto",
   "Remote style": "Stile del telecomando",
   Remotes: "Dispositivi remoti",
   "Remotes are served by the desktop app. Open these settings on your computer's Harbor to get the links.":
-    "I collegamenti per i dispositivi remoti vengono forniti dall'app desktop. Apri queste Impostazioni in Harbor sul computer per ottenerli.",
+    "I collegamenti per i dispositivi remoti vengono forniti dall'app desktop. Apri queste Impostazioni in HAVOC CINE sul computer per ottenerli.",
   Remove: "Rimuovi",
   "Remove all": "Rimuovi tutto",
   "Remove all extensions ({n})": "Rimuovi tutti gli Add-on ({n})",

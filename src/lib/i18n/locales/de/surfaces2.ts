@@ -23,7 +23,7 @@ const surfaces2: Record<string, string> = {
   "Add image": "Bild hinzufügen",
   "Add preset": "Voreinstellung hinzufügen",
   "Add to My List": "Zur Merkliste hinzufügen",
-  "Added to Harbor": "Zu Harbor hinzugefügt",
+  "Added to Harbor": "Zu HAVOC CINE hinzugefügt",
   "Added to downloads": "Zu Downloads hinzugefügt",
   "Added to library": "Zur Mediathek hinzugefügt",
   "Adds Letterboxd and Trakt community ratings to detail pages, covering what OMDb misses.":
@@ -67,7 +67,7 @@ const surfaces2: Record<string, string> = {
   "Community index": "Community-Index",
   "Compressing…": "Wird komprimiert…",
   "Configure URL above first": "Zuerst oben die URL konfigurieren",
-  "Continue in Harbor": "In Harbor fortfahren",
+  "Continue in Harbor": "In HAVOC CINE fortfahren",
   "Continue in browser": "Im Browser fortfahren",
   "Copy to clipboard": "In die Zwischenablage kopieren",
   "Could not send: {message}": "Senden nicht möglich: {message}",
@@ -102,7 +102,7 @@ const surfaces2: Record<string, string> = {
   "Every color token, stable selector, {api} call, live hook (bell, account menu, avatar, status dot, unread badge), and copy-paste recipe.":
     "Jedes Farb-Token, jeder stabile Selektor, jeder {api}-Aufruf, jeder Live-Hook (Glocke, Kontomenü, Avatar, Statuspunkt, Ungelesen-Badge) und jede Anleitung zum Kopieren und Einfügen.",
   "Every theme you share gets a private owner token. On the device where you shared it, Harbor saved it automatically, so those themes show up right here to claim in one tap. To claim one from a different device, paste that token below. New shares now bind straight to your account, so you will not need this again.":
-    "Jedes Design, das du teilst, erhält ein privates Besitzer-Token. Auf dem Gerät, auf dem du es geteilt hast, speichert Harbor das Token automatisch. Deshalb werden diese Designs direkt hier angezeigt und du kannst sie mit einem Fingertipp beanspruchen. Um ein Design von einem anderen Gerät zu beanspruchen, füge das Token unten ein. Neu geteilte Designs werden jetzt direkt mit deinem Konto verknüpft, sodass du das nicht noch einmal tun musst.",
+    "Jedes Design, das du teilst, erhält ein privates Besitzer-Token. Auf dem Gerät, auf dem du es geteilt hast, speichert HAVOC CINE das Token automatisch. Deshalb werden diese Designs direkt hier angezeigt und du kannst sie mit einem Fingertipp beanspruchen. Um ein Design von einem anderen Gerät zu beanspruchen, füge das Token unten ein. Neu geteilte Designs werden jetzt direkt mit deinem Konto verknüpft, sodass du das nicht noch einmal tun musst.",
   "Experimental 1:1 ports of other apps. Rough edges expected.":
     "Experimentelle 1:1-Portierungen anderer Apps. Mit Ecken und Kanten ist zu rechnen.",
   "Explore, discover and earn stars": "Erkunden, entdecken und Sterne verdienen",
@@ -118,10 +118,10 @@ const surfaces2: Record<string, string> = {
   "Got one a friend shared? Drop it in.": "Hat dir ein Freund eins geschickt? Zieh es hierher.",
   HOME: "HEIM",
   "Harbor couldn't reach MyAnimeList or AniList. Check your connection and try again.":
-    "Harbor konnte MyAnimeList oder AniList nicht erreichen. Prüfe deine Verbindung und versuche es erneut.",
+    "HAVOC CINE konnte MyAnimeList oder AniList nicht erreichen. Prüfe deine Verbindung und versuche es erneut.",
   "Harbor couldn't reach the catalog servers. Check your connection and try again.":
-    "Harbor konnte die Katalogserver nicht erreichen. Prüfe deine Verbindung und versuche es erneut.",
-  "Harbor opens 4 parallel requests to": "Harbor stellt 4 parallele Anfragen an",
+    "HAVOC CINE konnte die Katalogserver nicht erreichen. Prüfe deine Verbindung und versuche es erneut.",
+  "Harbor opens 4 parallel requests to": "HAVOC CINE stellt 4 parallele Anfragen an",
   "Have a file?": "Hast du eine Datei?",
   "Have a token from another device?": "Hast du ein Token von einem anderen Gerät?",
   "Hidden card": "Ausgeblendete Karte",
@@ -229,7 +229,7 @@ const surfaces2: Record<string, string> = {
   "Something blew up while rendering. Reload to recover, or send us the technical detail.":
     "Beim Rendern ist etwas schiefgelaufen. Lade neu, um die App wiederherzustellen, oder sende uns die technischen Details.",
   "Sorry, Harbor crashed the last time it was running. You can review the details and choose whether to send a report.":
-    "Entschuldigung, Harbor ist bei der letzten Ausführung abgestürzt. Du kannst die Details prüfen und entscheiden, ob du einen Bericht senden möchtest.",
+    "Entschuldigung, HAVOC CINE ist bei der letzten Ausführung abgestürzt. Du kannst die Details prüfen und entscheiden, ob du einen Bericht senden möchtest.",
   "Submit update": "Update einreichen",
   "TMDB key": "TMDB-Schlüssel",
   "Take me back": "Zurück",
@@ -267,7 +267,7 @@ const surfaces2: Record<string, string> = {
   "Use the v3 key, not the read access token.":
     "Verwende den v3-Schlüssel, nicht das Token für den Lesezugriff.",
   "Used to check cache and unrestrict links. Harbor never adds or removes anything on your account on its own.":
-    "Wird zum Prüfen des Caches und Entsperren von Links verwendet. Harbor fügt deinem Konto niemals selbstständig etwas hinzu oder entfernt etwas daraus.",
+    "Wird zum Prüfen des Caches und Entsperren von Links verwendet. HAVOC CINE fügt deinem Konto niemals selbstständig etwas hinzu oder entfernt etwas daraus.",
   "Uses the directdl endpoint, which skips queueing for anything already cached.":
     "Verwendet den directdl-Endpunkt, der bei bereits zwischengespeicherten Inhalten die Warteschlange überspringt.",
   "Uses up to 150 MB": "Verwendet bis zu 150 MB",

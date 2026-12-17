@@ -2,17 +2,17 @@ const settings: Record<string, string> = {
   "Smooth scrolling": "Плавная прокрутка",
   "Eases mouse-wheel scrolling instead of jumping line by line. Turn off if you prefer an instant response or notice any lag.":
     "Плавная прокрутка колёсиком мыши вместо рывков по строкам. Отключите, если предпочитаете мгновенный отклик или заметили задержки.",
-  "Sign in to Harbor": "Вход в Harbor",
-  "Create Harbor account": "Создать аккаунт Harbor",
+  "Sign in to Harbor": "Вход в HAVOC CINE",
+  "Create Harbor account": "Создать аккаунт HAVOC CINE",
   "Claim your handle": "Занять свой ник",
   "Reset password (recovery key)": "Сброс пароля (ключ восстановления)",
-  "Sign out of Harbor account": "Выйти из аккаунта Harbor",
+  "Sign out of Harbor account": "Выйти из аккаунта HAVOC CINE",
   "Verified status": "Статус верификации",
   "Settings for this profile (shared or independent)":
     "Настройки этого профиля (общие или отдельные)",
   "PIN-locked profiles": "Профили с PIN-кодом",
   "Home style (Harbor curated / Classic Stremio)":
-    "Стиль главной (Подборка Harbor / Классический Stremio)",
+    "Стиль главной (Подборка HAVOC CINE / Классический Stremio)",
   "When the latest episode ends (Hide / Timer)":
     "Когда заканчивается последняя серия (Скрыть / Таймер)",
   "Remove shows once you're caught up": "Убирать сериалы, когда всё просмотрено",
@@ -105,7 +105,7 @@ const settings: Record<string, string> = {
   "After the current show's episodes, Next flows into your queue. Off keeps Next/Previous within the current show only.":
     "После серий текущего сериала «Далее» переходит к вашей очереди. Если выключено, «Далее»/«Предыдущее» работают только внутри текущего сериала.",
   "After you pick a source, show a subtitle picker so you can set the exact track and language before the video starts. Off by default, Harbor keeps picking one for you automatically.":
-    "После выбора источника показывать выбор субтитров, чтобы задать точную дорожку и язык до начала видео. По умолчанию выключено, Harbor подбирает их автоматически.",
+    "После выбора источника показывать выбор субтитров, чтобы задать точную дорожку и язык до начала видео. По умолчанию выключено, HAVOC CINE подбирает их автоматически.",
   Aired: "По эфиру",
   "All badges back to default": "Все значки возвращены к стандартным",
   "All custom rules removed": "Все пользовательские правила удалены",
@@ -165,7 +165,7 @@ const settings: Record<string, string> = {
   "Episode 3": "Серия 3",
   "Episode 4": "Серия 4",
   "Every format badge Harbor can show on streams. Click one to swap its art, hide it, or reset it. Changes apply everywhere badges appear.":
-    "Все значки форматов, которые Harbor может показывать на потоках. Нажмите на любой, чтобы заменить изображение, скрыть или сбросить его. Изменения действуют везде, где есть значки.",
+    "Все значки форматов, которые HAVOC CINE может показывать на потоках. Нажмите на любой, чтобы заменить изображение, скрыть или сбросить его. Изменения действуют везде, где есть значки.",
   "Export artwork": "Экспорт изображений",
   "Export my setup": "Экспортировать мои настройки",
   "Extra large": "Очень большой",
@@ -190,7 +190,7 @@ const settings: Record<string, string> = {
   "Group Refresh on the left beside Back instead of the far right of the header.":
     "Разместить «Обновить» слева рядом с «Назад», а не у правого края шапки.",
   "Harbor will not start the P2P engine, contact trackers, or run DHT. Use this if you only want debrid and direct links. Turn off to re-enable P2P streaming.":
-    "Harbor не будет запускать P2P-движок, обращаться к трекерам и использовать DHT. Включите, если нужны только debrid и прямые ссылки. Отключите, чтобы вернуть P2P-потоки.",
+    "HAVOC CINE не будет запускать P2P-движок, обращаться к трекерам и использовать DHT. Включите, если нужны только debrid и прямые ссылки. Отключите, чтобы вернуть P2P-потоки.",
   "Hide badge": "Скрыть значок",
   "Hide manga": "Скрыть мангу",
   "Hide pack instructions": "Скрыть инструкции по пакетам",
@@ -218,7 +218,7 @@ const settings: Record<string, string> = {
   "Logo & app icon": "Логотип и значок приложения",
   MB: "MB",
   "Make Harbor yours: swap the sidebar logo and the window/taskbar icon.":
-    "Сделайте Harbor своим: замените логотип на боковой панели и значок окна и панели задач.",
+    "Сделайте HAVOC CINE своим: замените логотип на боковой панели и значок окна и панели задач.",
   "Make your own": "Создать свой",
   "Max scores per card": "Макс. оценок на карточке",
   "Minimum file size": "Минимальный размер файла",
@@ -246,7 +246,7 @@ const settings: Record<string, string> = {
   "Packs & import": "Пакеты и импорт",
   "Paste an image URL (png, webp, svg)": "Вставьте URL изображения (png, webp, svg)",
   "Pick a source once and Harbor keeps playing the rest of that season from the same release, no re-picking. Works best with a debrid season pack. For anime it locks the whole series to that release.":
-    "Выберите источник один раз, и Harbor продолжит воспроизводить остальной сезон из того же релиза без повторного выбора. Лучше всего работает с сезонным пакетом debrid. Для аниме привязывает к этому релизу весь сериал.",
+    "Выберите источник один раз, и HAVOC CINE продолжит воспроизводить остальной сезон из того же релиза без повторного выбора. Лучше всего работает с сезонным пакетом debrid. Для аниме привязывает к этому релизу весь сериал.",
   "Play a short sound when changing the player volume. Off by default.":
     "Короткий звук при изменении громкости плеера. По умолчанию выключено.",
   "Play trailers in the hero": "Воспроизводить трейлеры в баннере",
@@ -281,7 +281,7 @@ const settings: Record<string, string> = {
   "Score position": "Положение оценки",
   "Search rules by name or pattern…": "Поиск правил по названию или шаблону…",
   "Serves this exact install of Harbor as a web app on your network. Open it on a phone, laptop, or TV browser, sign in there, and it streams through this computer. You can also use the phone remote to control playback and cast to another device on this machine.":
-    "Открывает эту копию Harbor как веб-приложение в вашей сети. Откройте её в браузере на телефоне, ноутбуке или телевизоре, войдите там, и поток пойдёт через этот компьютер. Также можно управлять воспроизведением с телефона и транслировать на другое устройство с этой машины.",
+    "Открывает эту копию HAVOC CINE как веб-приложение в вашей сети. Откройте её в браузере на телефоне, ноутбуке или телевизоре, войдите там, и поток пойдёт через этот компьютер. Также можно управлять воспроизведением с телефона и транслировать на другое устройство с этой машины.",
   "Set active": "Сделать активным",
   "Settings for this profile": "Настройки этого профиля",
   "Setup copied to clipboard as JSON": "Конфигурация скопирована в буфер обмена как JSON",
@@ -332,7 +332,7 @@ const settings: Record<string, string> = {
   "The ratings row on a title's detail page, next to runtime and genre.":
     "Строка рейтингов на странице названия, рядом с длительностью и жанром.",
   "The resolution Harbor downloads for each image when you export a title's metadata next to the file on disk.":
-    "Разрешение, в котором Harbor скачивает каждое изображение при экспорте метаданных названия рядом с файлом на диске.",
+    "Разрешение, в котором HAVOC CINE скачивает каждое изображение при экспорте метаданных названия рядом с файлом на диске.",
   "The window and taskbar icon updates right away. The installed shortcut refreshes on the next update.":
     "Значок окна и панели задач обновляется сразу. Установленный ярлык обновится при следующем обновлении.",
   "These badges are drawn on posters as you browse. RPDB, in the keys above, is a separate option that bakes scores into the poster image itself.":
@@ -348,7 +348,7 @@ const settings: Record<string, string> = {
   "Type what you want in plain language and let a model find it. Bring your own API key.":
     "Опишите обычными словами, что вы ищете, и модель это найдёт. Нужен свой API-ключ.",
   "Updating separated settings per profile, which may have reset your theme and keys. Harbor still has your old setup saved. Bring it back on this profile, then reload.":
-    "Обновление разделило настройки по профилям, поэтому тема и ключи могли сброситься. Harbor сохранил прежнюю конфигурацию. Восстановите её в этом профиле и перезагрузите.",
+    "Обновление разделило настройки по профилям, поэтому тема и ключи могли сброситься. HAVOC CINE сохранил прежнюю конфигурацию. Восстановите её в этом профиле и перезагрузите.",
   Upload: "Загрузить",
   "Upload image": "Загрузить изображение",
   "Upload multiple images": "Загрузить несколько изображений",
@@ -357,7 +357,7 @@ const settings: Record<string, string> = {
   "Use in Nuvio": "Использовать в Nuvio",
   "Use live web context": "Использовать актуальные данные из веба",
   "Use the arrow keys and Enter to move focus through Harbor. Turn this off to keep arrow keys free and disable focus navigation everywhere.":
-    "Перемещайте фокус по Harbor стрелками и Enter. Выключите, чтобы освободить стрелки и отключить навигацию по фокусу везде.",
+    "Перемещайте фокус по HAVOC CINE стрелками и Enter. Выключите, чтобы освободить стрелки и отключить навигацию по фокусу везде.",
   "Use your own image as the app icon": "Использовать своё изображение как значок приложения",
   "Watchlist bookmark": "Закладка списка к просмотру",
   "When off, a P2P transfer stops the moment you close or switch the stream, so nothing keeps downloading in the background. Turn on to let it keep going after you leave; manage or pause those from the Downloads tab.":
@@ -400,7 +400,7 @@ const settings: Record<string, string> = {
   "Region & language": "Регион и язык",
   "English (default)": "English (по умолчанию)",
   "Apply {language}": "Применить {language}",
-  "Switch Harbor to {language}?": "Переключить Harbor на {language}?",
+  "Switch Harbor to {language}?": "Переключить HAVOC CINE на {language}?",
   "Just change region": "Изменить только регион",
   "Translate titles": "Переводить названия",
   "If disabled, titles remain in their original language.":
@@ -424,7 +424,7 @@ const settings: Record<string, string> = {
   "Titles, overviews, and taglines from TMDB display in this language when a translation exists. Needs a TMDB key.":
     "Названия, описания и слоганы из TMDB отображаются на этом языке, если перевод существует. Нужен ключ TMDB.",
   "Used for streaming availability and the Now Playing release window. Pick a country and Harbor can match the interface, metadata, and subtitle languages to it.":
-    "Используется для доступности на стриминговых сервисах и окна премьер «Сейчас в прокате». Выберите страну, и Harbor подберёт под неё языки интерфейса, метаданных и субтитров.",
+    "Используется для доступности на стриминговых сервисах и окна премьер «Сейчас в прокате». Выберите страну, и HAVOC CINE подберёт под неё языки интерфейса, метаданных и субтитров.",
   "A free TMDB key is highly recommended. It unlocks the full Harbor experience. The rest are optional, and Cinemeta works out of the box without any.":
     "Бесплатный ключ TMDB настоятельно рекомендуется: он раскрывает все возможности Harbor. Остальные необязательны, а Cinemeta работает сразу и без ключей.",
   "TMDB asks for an app URL when you create the key. Put any URL at all, like https://harbor.app. The only thing you need back is the API key.":
@@ -478,7 +478,7 @@ const settings: Record<string, string> = {
   "Keep anime in the Anime room only": "Оставлять аниме только в разделе «Аниме»",
   "Start with subtitles off": "Запускать с выключенными субтитрами",
   "Harbor still finds and loads subtitles so they're one click away in the player, it just won't turn them on automatically.":
-    "Harbor всё равно найдёт и загрузит субтитры, чтобы они были в одном клике в плеере, просто не включит их автоматически.",
+    "HAVOC CINE всё равно найдёт и загрузит субтитры, чтобы они были в одном клике в плеере, просто не включит их автоматически.",
   "Prefer embedded subtitles": "Предпочитать встроенные субтитры",
   "When the file ships its own subtitle track, keep it selected instead of switching to a downloaded one. Embedded tracks are usually the best synced.":
     "Если в файле есть своя дорожка субтитров, оставлять её вместо загруженной. Встроенные дорожки обычно синхронизированы лучше всего.",
@@ -494,23 +494,23 @@ const settings: Record<string, string> = {
   "Streams in these languages rank first. Toggle below to drop everything else.":
     "Потоки на этих языках идут первыми. Переключатель ниже убирает все остальные.",
   "When playback starts, Harbor automatically finds and loads a subtitle in one of these languages, so you never have to search by hand. The first available match wins, so put your main language first.":
-    "При запуске воспроизведения Harbor сам находит и загружает субтитры на одном из этих языков, чтобы не искать вручную. Побеждает первое доступное совпадение, поэтому поставьте основной язык первым.",
+    "При запуске воспроизведения HAVOC CINE сам находит и загружает субтитры на одном из этих языков, чтобы не искать вручную. Побеждает первое доступное совпадение, поэтому поставьте основной язык первым.",
   "Never auto-select tracks containing": "Никогда не выбирать автоматически дорожки со словами",
   "commentary, descriptive": "комментарии, описание",
   "Comma-separated words. Audio or subtitle tracks whose name matches any of these are skipped during automatic selection. You can still pick them by hand in the player.":
     "Слова через запятую. Дорожки звука или субтитров, чьи названия совпадают с любым из них, пропускаются при автовыборе. Вручную их всё равно можно выбрать в плеере.",
   "When a release ships multiple audio tracks, Harbor selects the first match from this list.":
-    "Если в релизе несколько звуковых дорожек, Harbor выбирает первое совпадение из этого списка.",
+    "Если в релизе несколько звуковых дорожек, HAVOC CINE выбирает первое совпадение из этого списка.",
   "By default, addon rails that duplicate the built-in ones (Trending, Popular, Top Rated, etc.) are merged so you don't see the same row twice. Turn this on to show every one, duplicates and all.":
     "По умолчанию ряды дополнений, дублирующие встроенные («В тренде», «Популярное», «Лучшие» и т. д.), объединяются, чтобы один и тот же ряд не показывался дважды. Включите, чтобы показывать все ряды, включая дубликаты.",
   "When you back out of a title, Harbor saves a frame so the Continue Watching card looks like the spot you left. Tune how long they stick around, or wipe them all.":
-    "Когда вы выходите из просмотра, Harbor сохраняет кадр, чтобы карточка «Продолжить просмотр» показывала место остановки. Настройте срок их хранения или удалите все.",
+    "Когда вы выходите из просмотра, HAVOC CINE сохраняет кадр, чтобы карточка «Продолжить просмотр» показывала место остановки. Настройте срок их хранения или удалите все.",
   "When you finish an episode, the Home Continue Watching card moves on to the next episode instead of sitting at 0 minutes left.":
     "Когда вы досматриваете серию, карточка «Продолжить просмотр» на Главной переходит к следующей серии, а не остаётся на «осталось 0 минут».",
   "Keep the Library Watchlist tab limited to titles you added in Stremio. Turn this off to also include anything Stremio auto-added when you pressed play.":
     "Оставлять во вкладке «Список к просмотру» в Библиотеке только то, что вы добавили в Stremio. Выключите, чтобы включить и то, что Stremio добавил сам при запуске воспроизведения.",
   "Heads up: Harbor was built in English. Multi-language support is partial, so your addons usually catch what Harbor's own filters miss. If you speak another language and want to help fill the gaps, the source is open.":
-    "Обратите внимание: Harbor создавался на английском. Поддержка других языков неполная, поэтому ваши дополнения обычно ловят то, что упускают собственные фильтры Harbor. Если вы говорите на другом языке и хотите помочь заполнить пробелы, исходный код открыт.",
+    "Обратите внимание: HAVOC CINE создавался на английском. Поддержка других языков неполная, поэтому ваши дополнения обычно ловят то, что упускают собственные фильтры Harbor. Если вы говорите на другом языке и хотите помочь заполнить пробелы, исходный код открыт.",
   "Contribute on GitHub": "Внести вклад на GitHub",
   Settings: "Настройки",
   "Stremio account": "Аккаунт Stremio",
@@ -530,12 +530,12 @@ const settings: Record<string, string> = {
   Simkl: "Simkl",
   "Connect your Simkl account to mark what you finish as watched and sync your plan-to-watch list across apps.":
     "Подключите аккаунт Simkl, чтобы отмечать досмотренное как просмотренное и синхронизировать список «буду смотреть» между приложениями.",
-  "Harbor Relay": "Harbor Relay",
+  "Harbor Relay": "HAVOC CINE Relay",
   "A Cloudflare Worker on your own account that hosts your Watch Together rooms.":
     "Cloudflare Worker в вашем аккаунте, на котором работают комнаты «Смотреть вместе».",
   "Streaming sources": "Источники потоков",
   "How Harbor finds and resolves playable streams. Debrid keys and addon installs live here.":
-    "Как Harbor находит и открывает воспроизводимые потоки. Здесь же ключи debrid-сервисов и установка дополнений.",
+    "Как HAVOC CINE находит и открывает воспроизводимые потоки. Здесь же ключи debrid-сервисов и установка дополнений.",
   Languages: "Языки",
   "Which audio and subtitle languages rank first in stream lists.":
     "Какие языки звука и субтитров идут первыми в списках потоков.",
@@ -584,7 +584,7 @@ const settings: Record<string, string> = {
   Notifications: "Уведомления",
   Help: "Помощь",
   "When you back out of a title, Harbor saves a frame so the Continue Watching card looks like the spot you left.":
-    "Когда вы выходите из просмотра, Harbor сохраняет кадр, чтобы карточка «Продолжить просмотр» показывала место остановки.",
+    "Когда вы выходите из просмотра, HAVOC CINE сохраняет кадр, чтобы карточка «Продолжить просмотр» показывала место остановки.",
   "Used for streaming availability and the Now Playing release window.":
     "Используется для доступности на стриминговых сервисах и окна премьер «Сейчас в прокате».",
   "MyAnimeList scores for anime titles.": "Оценки MyAnimeList для аниме.",
@@ -592,15 +592,15 @@ const settings: Record<string, string> = {
     "Главная карусель, Топ-10, «В тренде», «В кинотеатрах», ряды по сервисам.",
   Updates: "Обновления",
   "Harbor checks harborcommunity.site for new versions and installs them in place.":
-    "Harbor проверяет новые версии на harborcommunity.site и устанавливает их на месте.",
+    "HAVOC CINE проверяет новые версии на harborcommunity.site и устанавливает их на месте.",
   "Backup & restore": "Резервная копия и восстановление",
   "Export your entire Harbor setup to a single file, then restore it on a new computer or keep it as a backup.":
-    "Экспортируйте все настройки Harbor в один файл, чтобы восстановить их на новом компьютере или сохранить как резервную копию.",
+    "Экспортируйте все настройки HAVOC CINE в один файл, чтобы восстановить их на новом компьютере или сохранить как резервную копию.",
   Privacy: "Конфиденциальность",
   "System tray": "Системный трей",
   "Stremio install links": "Ссылки установки Stremio",
   "Harbor catches stremio:// install links so the configure-and-install flow stays inside the app.":
-    "Harbor перехватывает ссылки stremio://, чтобы настройка и установка проходили внутри приложения.",
+    "HAVOC CINE перехватывает ссылки stremio://, чтобы настройка и установка проходили внутри приложения.",
   "Discord Rich Presence": "Discord Rich Presence",
   "Let your Discord friends see what you are watching, with the show poster and a live progress bar.":
     "Друзья в Discord увидят, что вы смотрите: постер и шкалу прогресса в реальном времени.",
@@ -619,7 +619,7 @@ const settings: Record<string, string> = {
   "Reveal the show or movie artwork.": "Показывать обложку сериала или фильма.",
   Legal: "Правовая информация",
   "Made with": "Сделано с",
-  "by Harbor contributors": "участниками Harbor",
+  "by Harbor contributors": "участниками HAVOC CINE",
   "Know more": "Подробнее",
   "A special thank you to the team at Stremio-Addons. Please consider supporting them.":
     "Отдельная благодарность команде Stremio-Addons. Поддержите их, если можете.",
@@ -640,7 +640,7 @@ const settings: Record<string, string> = {
     "Небольшие метки 4K · HDR · кодек · звук рядом с каждым потоком в окне выбора.",
   "Synced addons": "Синхронизированные дополнения",
   "How aggressively Harbor rejects shady or mismatched streams before showing them in the picker.":
-    "Насколько строго Harbor отсеивает подозрительные и несовпадающие потоки перед показом в окне выбора.",
+    "Насколько строго HAVOC CINE отсеивает подозрительные и несовпадающие потоки перед показом в окне выбора.",
   Strict: "Строгий",
   "Default. Rejects size outliers, suspicious extensions, year/episode mismatches, season packs (for episode requests), trailers, and likely cams.":
     "По умолчанию. Отсеивает аномальные размеры, подозрительные расширения, несовпадения года и серии, сезонные раздачи (при запросе серии), трейлеры и вероятные экранки.",
@@ -651,12 +651,12 @@ const settings: Record<string, string> = {
     "Без фильтрации. Показываются все потоки от всех дополнений, включая явный мусор. Разбираться придётся самостоятельно.",
   Condensed: "Компактно",
   "Default. Top pick at the top, quality tiles, and an All-Sources drawer. Harbor scores and ranks results.":
-    "По умолчанию. Лучший вариант сверху, плитки качества и панель «Все источники». Harbor оценивает и ранжирует результаты.",
+    "По умолчанию. Лучший вариант сверху, плитки качества и панель «Все источники». HAVOC CINE оценивает и ранжирует результаты.",
   "Flat list of sources grouped by addon, with a filter dropdown. No re-ranking. Closest match to the Stremio app's stream picker.":
     "Плоский список источников по дополнениям с фильтром. Без переранжирования. Ближе всего к окну выбора потоков в Stremio.",
-  "Harbor ranking": "Ранжирование Harbor",
+  "Harbor ranking": "Ранжирование HAVOC CINE",
   "Default. Harbor parses and scores every source and surfaces the best quality first.":
-    "По умолчанию. Harbor разбирает и оценивает каждый источник и ставит лучшее качество первым.",
+    "По умолчанию. HAVOC CINE разбирает и оценивает каждый источник и ставит лучшее качество первым.",
   "Addon order": "Порядок дополнений",
   "Show each addon's results in the order it returned them, grouped by your addon list. Matches the Stremio and Vidi apps.":
     "Показывать результаты каждого дополнения в исходном порядке, по вашему списку дополнений. Как в Stremio и Vidi.",
@@ -671,7 +671,7 @@ const settings: Record<string, string> = {
     "Ищет и транслирует напрямую с Easynews. Debrid не нужен, только ваш вход в Easynews.",
   Expired: "Истёк",
   "Harbor pulls your addon collection from Stremio. Manage individual addons in Streaming sources.":
-    "Harbor загружает коллекцию дополнений из Stremio. Отдельные дополнения настраиваются в разделе «Источники потоков».",
+    "HAVOC CINE загружает коллекцию дополнений из Stremio. Отдельные дополнения настраиваются в разделе «Источники потоков».",
   "A specific summary lands faster than a long paragraph. Steps to reproduce help most of all.":
     "Короткое конкретное описание полезнее длинного абзаца. Больше всего помогают шаги воспроизведения.",
   Summary: "Краткое описание",
@@ -775,12 +775,12 @@ const settings: Record<string, string> = {
   "Focus search": "Перейти к поиску",
   "Jump to the top-bar search from anywhere.": "Переход к поиску в верхней панели из любого места.",
   "Open Harbor's settings outside playback.":
-    "Открывайте настройки Harbor вне режима воспроизведения.",
+    "Открывайте настройки HAVOC CINE вне режима воспроизведения.",
   "Your face in Watch Together rooms, sessions, and chat. Sits on top of your Stremio account.":
     "Ваше лицо в комнатах Watch Together, сессиях и чате. Поверх вашего аккаунта Stremio.",
-  "Use my AniList avatar as my Harbor avatar": "Использовать аватар AniList как аватар Harbor",
-  "Use my Trakt avatar as my Harbor avatar": "Использовать аватар Trakt как аватар Harbor",
-  "Use my Simkl avatar as my Harbor avatar": "Использовать аватар Simkl как аватар Harbor",
+  "Use my AniList avatar as my Harbor avatar": "Использовать аватар AniList как аватар HAVOC CINE",
+  "Use my Trakt avatar as my Harbor avatar": "Использовать аватар Trakt как аватар HAVOC CINE",
+  "Use my Simkl avatar as my Harbor avatar": "Использовать аватар Simkl как аватар HAVOC CINE",
   "Not signed in": "Вход не выполнен",
   "addon synced": "дополнение синхронизировано",
   "addons synced": "дополнений синхронизировано",
@@ -807,7 +807,7 @@ const settings: Record<string, string> = {
   "Your relay URL": "Ваш URL релея",
   "Copied. Paste it to your friend.": "Скопировано. Отправьте другу.",
   "Send this to anyone you want to watch with. They paste it in their Settings → Harbor Relay. After that, share a 6-character room code from the people icon up top.":
-    "Отправьте это тем, с кем хотите смотреть вместе. Они вставят его в Настройки → Harbor Relay. После этого поделитесь кодом комнаты из 6 символов через значок с людьми сверху.",
+    "Отправьте это тем, с кем хотите смотреть вместе. Они вставят его в Настройки → HAVOC CINE Relay. После этого поделитесь кодом комнаты из 6 символов через значок с людьми сверху.",
   "One last thing on Cloudflare's side": "Последний шаг на стороне Cloudflare",
   "Click the button below to open Cloudflare's Workers page.":
     "Нажмите кнопку ниже, чтобы открыть страницу Cloudflare Workers.",
@@ -822,11 +822,11 @@ const settings: Record<string, string> = {
   "Connect Trakt": "Подключить Trakt",
   "About Trakt": "О Trakt",
   "Harbor will scrobble your playback to Trakt and sync your watchlist.":
-    "Harbor будет отправлять просмотры в Trakt и синхронизировать список к просмотру.",
+    "HAVOC CINE будет отправлять просмотры в Trakt и синхронизировать список к просмотру.",
   Authorized: "Авторизовано",
   "Open profile": "Открыть профиль",
   "Wear your Trakt profile picture across Harbor instead of the default.":
-    "Использовать фото профиля Trakt в Harbor вместо стандартного.",
+    "Использовать фото профиля Trakt в HAVOC CINE вместо стандартного.",
   "Disconnect from Trakt": "Отключить Trakt",
   "Disconnect Trakt? Scrobbles and syncs will stop until you reconnect.":
     "Отключить Trakt? Отправка просмотров и синхронизация прекратятся до повторного подключения.",
@@ -844,10 +844,10 @@ const settings: Record<string, string> = {
   "Connect Simkl": "Подключить Simkl",
   "About Simkl": "О Simkl",
   "Harbor will mark what you finish as watched on Simkl and sync your plan-to-watch list.":
-    "Harbor будет отмечать просмотренное в Simkl и синхронизировать список к просмотру.",
+    "HAVOC CINE будет отмечать просмотренное в Simkl и синхронизировать список к просмотру.",
   "Authorized on this device": "Авторизовано на этом устройстве",
   "Wear your Simkl profile picture across Harbor instead of the default.":
-    "Использовать фото профиля Simkl в Harbor вместо стандартного.",
+    "Использовать фото профиля Simkl в HAVOC CINE вместо стандартного.",
   "Disconnect from Simkl": "Отключить Simkl",
   "Disconnect Simkl? Syncing will stop until you reconnect.":
     "Отключить Simkl? Синхронизация прекратится до повторного подключения.",
@@ -855,7 +855,7 @@ const settings: Record<string, string> = {
   "Connect AniList": "Подключить AniList",
   "About AniList": "Об AniList",
   "Harbor shows your AniList lists on the Anime page and keeps your progress in sync.":
-    "Harbor показывает ваши списки AniList на странице Аниме и синхронизирует прогресс.",
+    "HAVOC CINE показывает ваши списки AniList на странице Аниме и синхронизирует прогресс.",
   "Sync watch progress": "Синхронизировать прогресс просмотра",
   "Finishing an anime episode updates your AniList progress. Forward only: it never lowers a count you already have.":
     "Завершение серии аниме обновляет прогресс в AniList. Только вперёд: счётчик никогда не уменьшается.",
@@ -892,7 +892,7 @@ const settings: Record<string, string> = {
   "No automations yet. Hit New rule to wire one up.":
     "Автоматизаций пока нет. Нажмите «Новое правило», чтобы добавить.",
   "Discord posts a message to a channel whenever Harbor pings it. Takes about a minute to set up.":
-    "Discord публикует сообщение в канале, когда Harbor его вызывает. Настройка занимает около минуты.",
+    "Discord публикует сообщение в канале, когда HAVOC CINE его вызывает. Настройка занимает около минуты.",
   "Open the Discord server where you want notifications to land.":
     "Откройте сервер Discord, куда должны приходить уведомления.",
   "Edit Channel": "Изменить канал",
@@ -917,7 +917,7 @@ const settings: Record<string, string> = {
   "Open Library settings": "Открыть настройки Библиотеки",
   "add one in settings": "добавьте его в настройках",
   "Using AIOStreams or another aggregator addon? Its own sorting and filtering happen inside the addon before Harbor ever sees the results, then Harbor applies the stream filter and result order above on top. If results look thinner than expected, keep one side permissive: either relax the addon's internal filters or set Harbor's stream filter to Balanced or Off.":
-    "Используете AIOStreams или другое дополнение-агрегатор? Его сортировка и фильтры работают внутри дополнения ещё до того, как Harbor увидит результаты, а затем Harbor применяет сверху фильтр потоков и порядок результатов, заданные выше. Если результатов меньше, чем ожидалось, оставьте одну сторону мягкой: ослабьте внутренние фильтры дополнения или переключите фильтр потоков Harbor на «Сбалансированный» или «Выкл.».",
+    "Используете AIOStreams или другое дополнение-агрегатор? Его сортировка и фильтры работают внутри дополнения ещё до того, как HAVOC CINE увидит результаты, а затем HAVOC CINE применяет сверху фильтр потоков и порядок результатов, заданные выше. Если результатов меньше, чем ожидалось, оставьте одну сторону мягкой: ослабьте внутренние фильтры дополнения или переключите фильтр потоков HAVOC CINE на «Сбалансированный» или «Выкл.».",
   "Easynews+": "Easynews+",
   "{n} services need attention": "{n} сервисов требуют внимания",
   "Health for {n} services below": "Состояние {n} сервисов ниже",
@@ -935,7 +935,7 @@ const settings: Record<string, string> = {
   "Add profile": "Добавить профиль",
   "Profile not found.": "Профиль не найден.",
   Back: "Назад",
-  "Harbor identity": "Аккаунт Harbor",
+  "Harbor identity": "Аккаунт HAVOC CINE",
   "Edit {name}": "Изменить {name}",
   "New profile": "Новый профиль",
   "Display name": "Отображаемое имя",
@@ -1027,7 +1027,7 @@ const settings: Record<string, string> = {
     "Ночной режим мягко сглаживает громкие моменты для просмотра поздно вечером. Профили применяются при загрузке следующей дорожки и работают вместе с нормализатором.",
   "Skip intros": "Пропуск заставок",
   "Harbor finds intro and credits timing from AniSkip, TheIntroDB, and the file's own chapters, then shows a Skip button at the right moment.":
-    "Harbor определяет тайминги заставки и титров по AniSkip, TheIntroDB и главам самого файла, а затем показывает кнопку «Пропустить» в нужный момент.",
+    "HAVOC CINE определяет тайминги заставки и титров по AniSkip, TheIntroDB и главам самого файла, а затем показывает кнопку «Пропустить» в нужный момент.",
   "Auto-skip intros": "Автопропуск заставок",
   "Jump past openings automatically the moment one starts. The Skip button still shows either way, and seeking back into an intro replays it without skipping again.":
     "Автоматически перематывает заставку, как только она начинается. Кнопка «Пропустить» показывается в любом случае, а при перемотке назад заставка проигрывается снова без пропуска.",
@@ -1047,7 +1047,7 @@ const settings: Record<string, string> = {
   "2 min": "2 мин",
   Downloads: "Загрузки",
   "Where Harbor saves videos when you hit Download in the player. Pick any folder, including one on a different drive.":
-    "Куда Harbor сохраняет видео при нажатии «Скачать» в плеере. Можно выбрать любую папку, в том числе на другом диске.",
+    "Куда HAVOC CINE сохраняет видео при нажатии «Скачать» в плеере. Можно выбрать любую папку, в том числе на другом диске.",
   HTML5: "HTML5",
   mpv: "mpv",
   "Anime4K upscaling": "Апскейлинг Anime4K",
@@ -1066,12 +1066,12 @@ const settings: Record<string, string> = {
   "Start server": "Запустить сервер",
   "Your streaming server address": "Адрес вашего потокового сервера",
   "Harbor runs a small streaming server right on this computer. This is where it lives. To stream from this machine on another device, copy the Wi-Fi address and paste it into Remote streaming server in Harbor over there.":
-    "Harbor запускает небольшой потоковый сервер прямо на этом компьютере. Вот его адрес. Чтобы смотреть с этого компьютера на другом устройстве, скопируйте адрес для Wi-Fi и вставьте его в поле «Удалённый потоковый сервер» в Harbor на том устройстве.",
+    "HAVOC CINE запускает небольшой потоковый сервер прямо на этом компьютере. Вот его адрес. Чтобы смотреть с этого компьютера на другом устройстве, скопируйте адрес для Wi-Fi и вставьте его в поле «Удалённый потоковый сервер» в HAVOC CINE на том устройстве.",
   "On this computer": "На этом компьютере",
   "From other devices on your Wi-Fi": "С других устройств в вашей сети Wi-Fi",
-  "Harbor in your browser": "Harbor в браузере",
+  "Harbor in your browser": "HAVOC CINE в браузере",
   "Serves this exact install of Harbor as a web app on your network. Open it on a phone, laptop, or TV browser, sign in there, and it streams through this computer.":
-    "Открывает доступ к этой копии Harbor как к веб-приложению в вашей сети. Откройте её в браузере телефона, ноутбука или телевизора, войдите там, и поток пойдёт через этот компьютер.",
+    "Открывает доступ к этой копии HAVOC CINE как к веб-приложению в вашей сети. Откройте её в браузере телефона, ноутбука или телевизора, войдите там, и поток пойдёт через этот компьютер.",
   "From any browser on your Wi-Fi": "Из любого браузера в вашей сети Wi-Fi",
   "Couldn't start on port {WEB_PORT}. Another app may be using it; toggle off and on to retry.":
     "Не удалось запустить на порту {WEB_PORT}. Возможно, его занимает другое приложение; выключите и включите снова, чтобы повторить.",
@@ -1143,12 +1143,12 @@ const settings: Record<string, string> = {
   "Back to relay": "Назад к релею",
   Documentation: "Документация",
   "Self-host": "Свой хостинг",
-  "Run your own Harbor Relay": "Запустите свой Harbor Relay",
+  "Run your own Harbor Relay": "Запустите свой HAVOC CINE Relay",
   "Two paths: Harbor handles the deploy for you, or you do it yourself with wrangler.":
-    "Два пути: Harbor разворачивает всё за вас или вы делаете это сами через wrangler.",
+    "Два пути: HAVOC CINE разворачивает всё за вас или вы делаете это сами через wrangler.",
   Overview: "Описание",
   "The Harbor relay is a Cloudflare Worker that hosts WebSocket rooms for Watch Together. Each user runs their own. There is no central Harbor server.":
-    "Релей Harbor работает как Cloudflare Worker и содержит WebSocket-комнаты для совместного просмотра. Каждый пользователь запускает свой. Центрального сервера Harbor нет.",
+    "Релей HAVOC CINE работает как Cloudflare Worker и содержит WebSocket-комнаты для совместного просмотра. Каждый пользователь запускает свой. Центрального сервера HAVOC CINE нет.",
   "Source: {code}. About 200 lines of JavaScript, no dependencies. Read it before deploying if you want to know what runs.":
     "Исходник: {code}. Около 200 строк JavaScript, без зависимостей. Прочитайте его перед развёртыванием, если хотите знать, что запускается.",
   Requirements: "Требования",
@@ -1157,10 +1157,10 @@ const settings: Record<string, string> = {
     "Около двух минут для автоматического развёртывания.",
   "For the manual path: {code} 20+ and {code} CLI.":
     "Для ручного способа: {code} 20+ и {code} CLI.",
-  "Auto-deploy from Harbor": "Автоматическое развёртывание из Harbor",
+  "Auto-deploy from Harbor": "Автоматическое развёртывание из HAVOC CINE",
   "Easiest path. Harbor uploads the worker, creates the Durable Object namespace, and stores the resulting URL.":
-    "Самый простой способ. Harbor загружает воркер, создаёт пространство имён Durable Object и сохраняет полученный URL.",
-  "Open Settings, then Harbor Relay.": "Откройте «Настройки», затем Harbor Relay.",
+    "Самый простой способ. HAVOC CINE загружает воркер, создаёт пространство имён Durable Object и сохраняет полученный URL.",
+  "Open Settings, then Harbor Relay.": "Откройте «Настройки», затем HAVOC CINE Relay.",
   "Click {kbd}.": "Нажмите {kbd}.",
   "Generate a Cloudflare API token with {code1} and {code2} permissions at {code3}. Paste it into Harbor.":
     "Создайте API-токен Cloudflare с правами {code1} и {code2} на {code3}. Вставьте его в Harbor.",
@@ -1172,15 +1172,15 @@ const settings: Record<string, string> = {
     "Для тех, кто хочет развернуть всё сам или уже работает с wrangler.",
   "Install wrangler and authenticate:": "Установите wrangler и войдите:",
   "Save the worker source. Copy {code1} from the Harbor repo into a new directory as {code2}.":
-    "Сохраните исходник воркера. Скопируйте {code1} из репозитория Harbor в новую папку под именем {code2}.",
+    "Сохраните исходник воркера. Скопируйте {code1} из репозитория HAVOC CINE в новую папку под именем {code2}.",
   "Save this {code} next to it:": "Сохраните рядом этот {code}:",
   "Deploy:": "Разверните:",
   "Note the URL Cloudflare returns. It looks like {code}.":
     "Запомните URL, который вернёт Cloudflare. Он выглядит так: {code}.",
   "In Harbor: Settings, Harbor Relay, then {kbd}. Paste the URL with {code1} as the scheme instead of {code2}.":
-    "В Harbor: «Настройки», Harbor Relay, затем {kbd}. Вставьте URL со схемой {code1} вместо {code2}.",
+    "В Harbor: «Настройки», HAVOC CINE Relay, затем {kbd}. Вставьте URL со схемой {code1} вместо {code2}.",
   "Verify it works": "Проверьте, что всё работает",
-  "Settings, Harbor Relay, then {kbd}.": "«Настройки», Harbor Relay, затем {kbd}.",
+  "Settings, Harbor Relay, then {kbd}.": "«Настройки», HAVOC CINE Relay, затем {kbd}.",
   "The test calls {code} and confirms the worker is reachable and running a current version. A passing test means Watch Together rooms will connect.":
     "Тест вызывает {code} и проверяет, что воркер доступен и работает на актуальной версии. Успешный тест означает, что комнаты совместного просмотра подключатся.",
   "If the Watch Together popover shows an outdated-relay banner, redeploying with the steps above is the fix. The banner clears automatically the next time you connect once the relay reports the current version.":
@@ -1189,7 +1189,7 @@ const settings: Record<string, string> = {
   "A relay URL is shareable. Anyone with the URL can join Watch Together rooms hosted on your relay. The unique {code} subdomain acts as the access token. There is no login.":
     "URL релея можно передавать другим. Любой, у кого есть этот URL, сможет входить в комнаты совместного просмотра на вашем релее. Уникальный поддомен {code} служит токеном доступа. Входа в аккаунт нет.",
   "To run a public relay, post the {code} URL on r/Stremio or wherever your community lives. Other Harbor users paste it into Settings, Harbor Relay, {kbd}.":
-    "Чтобы сделать релей публичным, опубликуйте URL {code} на r/Stremio или там, где живёт ваше сообщество. Другие пользователи Harbor вставят его в «Настройки», Harbor Relay, {kbd}.",
+    "Чтобы сделать релей публичным, опубликуйте URL {code} на r/Stremio или там, где живёт ваше сообщество. Другие пользователи HAVOC CINE вставят его в «Настройки», HAVOC CINE Relay, {kbd}.",
   Costs: "Стоимость",
   "Cloudflare Workers free tier:": "Бесплатный тариф Cloudflare Workers:",
   "100,000 requests per day.": "100 000 запросов в день.",
@@ -1234,7 +1234,7 @@ const settings: Record<string, string> = {
   "Create Custom Token": "Создать пользовательский токен",
   "Get started": "Начать",
   "Cloudflare token form filled with name 'Harbor Relay' and one permission row set to Account / Workers Scripts / Edit":
-    "Форма токена Cloudflare с именем «Harbor Relay» и одной строкой разрешений: Account / Workers Scripts / Edit",
+    "Форма токена Cloudflare с именем «HAVOC CINE Relay» и одной строкой разрешений: Account / Workers Scripts / Edit",
   "Token name can be anything. The permission row must be exactly {b1} + {b2} + {b3}.":
     "Имя токена может быть любым. Строка разрешений должна быть ровно {b1} + {b2} + {b3}.",
   "Workers Scripts": "Workers Scripts",
@@ -1369,7 +1369,7 @@ const settings: Record<string, string> = {
     "Упомянуть меня в примечаниях к выпуску, если по этому отчёту будет исправление.",
   "Want to fix it yourself?": "Хотите исправить сами?",
   "Harbor is open source. PRs that reference a bug get reviewed within 48h and ship with credit in the release notes.":
-    "Harbor с открытым исходным кодом. PR со ссылкой на баг рассматриваются в течение 48 часов, а автор упоминается в примечаниях к выпуску.",
+    "HAVOC CINE с открытым исходным кодом. PR со ссылкой на баг рассматриваются в течение 48 часов, а автор упоминается в примечаниях к выпуску.",
   "Open repo on GitHub": "Открыть репозиторий на GitHub",
   "Browse pull requests": "Просмотреть pull requests",
   "What gets sent": "Что отправляется",
@@ -1386,9 +1386,9 @@ const settings: Record<string, string> = {
   "Auto-included. No keys, no library, no URLs. Just structural flags so reproductions go faster.":
     "Добавляется автоматически. Без ключей, библиотеки и URL. Только структурные флаги, чтобы быстрее воспроизвести проблему.",
   "Harbor test message (Discord). If you can read this, your webhook is wired up.":
-    "Тестовое сообщение Harbor (Discord). Если вы это читаете, webhook настроен.",
+    "Тестовое сообщение HAVOC CINE (Discord). Если вы это читаете, webhook настроен.",
   "Harbor test message (Telegram). If you can read this, your webhook is wired up.":
-    "Тестовое сообщение Harbor (Telegram). Если вы это читаете, webhook настроен.",
+    "Тестовое сообщение HAVOC CINE (Telegram). Если вы это читаете, webhook настроен.",
   Failed: "Ошибка",
   Types: "Типы",
   Movies: "Фильмы",
@@ -1397,12 +1397,12 @@ const settings: Record<string, string> = {
   "Right-click a text channel, pick": "Нажмите правой кнопкой на текстовый канал и выберите",
   Click: "Нажмите",
   "on the left, then": "слева, затем",
-  "name it Harbor, hit": "назовите его Harbor и нажмите",
+  "name it Harbor, hit": "назовите его HAVOC CINE и нажмите",
   "Telegram sends through a bot you create. You need two things: a":
     "Telegram отправляет через бота, которого вы создаёте. Нужны две вещи:",
   "and your": "и ваш",
   "Both go in the boxes above. Harbor builds the URL for you.":
-    "Оба вставьте в поля выше. Harbor сам соберёт URL.",
+    "Оба вставьте в поля выше. HAVOC CINE сам соберёт URL.",
   Tap: "Нажмите",
   "below. In Telegram, send him": "ниже. В Telegram отправьте ему",
   "Pick any name. Pick a username ending in":
@@ -1453,7 +1453,7 @@ const settings: Record<string, string> = {
   "Only my favorited channels": "Только избранные каналы",
   "Heads up": "Обратите внимание",
   "Harbor scans your IPTV playlists' EPG every 30 min for programs about to start.":
-    "Harbor каждые 30 мин сканирует EPG ваших IPTV-плейлистов и находит программы, которые скоро начнутся.",
+    "HAVOC CINE каждые 30 мин сканирует EPG ваших IPTV-плейлистов и находит программы, которые скоро начнутся.",
   "Add people in the Custom calendar manager first, then come back here.":
     "Сначала добавьте людей в менеджере Своего календаря, затем вернитесь сюда.",
   "People (empty = all tracked)": "Люди (пусто = все отслеживаемые)",
@@ -1465,19 +1465,19 @@ const settings: Record<string, string> = {
   "Library, watch progress, and addon collection sync from this account.":
     "Библиотека, прогресс просмотра и набор Дополнений синхронизируются с этим аккаунтом.",
   "Export your entire Harbor setup to a single file, then restore it on a new computer or keep it as a backup. Everything is included except your Stremio sign-in.":
-    "Экспортируйте всю настройку Harbor в один файл, чтобы восстановить её на новом компьютере или хранить как резервную копию. Включено всё, кроме входа в Stremio.",
+    "Экспортируйте всю настройку HAVOC CINE в один файл, чтобы восстановить её на новом компьютере или хранить как резервную копию. Включено всё, кроме входа в Stremio.",
   "Harbor sends no telemetry. This also drops outbound ad, analytics, and tracker requests that addons or metadata providers try to make, before they leave your machine.":
-    "Harbor не отправляет телеметрию. Также блокируются исходящие рекламные, аналитические и трекерные запросы Дополнений и провайдеров метаданных ещё до выхода с вашего устройства.",
+    "HAVOC CINE не отправляет телеметрию. Также блокируются исходящие рекламные, аналитические и трекерные запросы Дополнений и провайдеров метаданных ещё до выхода с вашего устройства.",
   "Keep Harbor a click away. Close it to the system tray instead of quitting, and control it from the tray menu. These also mirror into the tray menu live.":
-    "Harbor всегда под рукой: при закрытии сворачивается в системный трей вместо выхода, а управлять им можно из меню трея. Эти пункты сразу отражаются в меню трея.",
+    "HAVOC CINE всегда под рукой: при закрытии сворачивается в системный трей вместо выхода, а управлять им можно из меню трея. Эти пункты сразу отражаются в меню трея.",
   "Your color": "Ваш цвет",
   "Used for your cursor in Watch Together, your draw color, and your name pill in chat.":
     "Используется для вашего курсора в Совместном просмотре, цвета рисования и плашки с именем в чате.",
   "Harbor catches stremio:// install links so the configure-and-install flow stays inside the app. Every install also syncs to your Stremio account, so the official app remains the canonical home for your library.":
-    "Harbor перехватывает ссылки stremio://, чтобы настройка и установка происходили внутри приложения. Каждая установка также синхронизируется с аккаунтом Stremio, поэтому официальное приложение остаётся основным местом хранения библиотеки.",
+    "HAVOC CINE перехватывает ссылки stremio://, чтобы настройка и установка происходили внутри приложения. Каждая установка также синхронизируется с аккаунтом Stremio, поэтому официальное приложение остаётся основным местом хранения библиотеки.",
   "Let your Discord friends see what you are watching, with the show poster and a live progress bar. Desktop only, and only your own Discord client is involved (nothing touches a Harbor server).":
-    "Друзья в Discord видят, что вы смотрите, вместе с постером и живой шкалой прогресса. Только на десктопе и только через ваш собственный клиент Discord (серверы Harbor не задействованы).",
-  "Saved {d} from Harbor {a}.": "Сохранено {d} из Harbor {a}.",
+    "Друзья в Discord видят, что вы смотрите, вместе с постером и живой шкалой прогресса. Только на десктопе и только через ваш собственный клиент Discord (серверы HAVOC CINE не задействованы).",
+  "Saved {d} from Harbor {a}.": "Сохранено {d} из HAVOC CINE {a}.",
   "MPV (native, recommended)": "MPV (нативный, рекомендуется)",
   "HTML5 (browser-based)": "HTML5 (в браузере)",
   "Player shell": "Оболочка плеера",
@@ -1578,9 +1578,9 @@ const settings: Record<string, string> = {
     "Воспроизведение средствами webview. Плавно и интегрировано, но поддержка кодеков ограничена.",
   "Bundled with Harbor. Plays anything you throw at it.":
     "Поставляется вместе с Harbor. Воспроизводит всё подряд.",
-  "Embed mpv inside Harbor window": "Встроить mpv в окно Harbor",
+  "Embed mpv inside Harbor window": "Встроить mpv в окно HAVOC CINE",
   "Renders mpv inline so playback lives in Harbor itself. Disable to open it in a separate window instead.":
-    "Отрисовывает mpv внутри Harbor, чтобы воспроизведение шло прямо в приложении. Отключите, чтобы открывать его в отдельном окне.",
+    "Отрисовывает mpv внутри HAVOC CINE, чтобы воспроизведение шло прямо в приложении. Отключите, чтобы открывать его в отдельном окне.",
   "HDR-to-SDR tonemapping": "Тонмаппинг HDR в SDR",
   "Maps HDR sources to SDR using bt.2446a. Recommended on SDR displays.":
     "Преобразует HDR-источники в SDR по bt.2446a. Рекомендуется для SDR-дисплеев.",
@@ -1589,7 +1589,7 @@ const settings: Record<string, string> = {
     "Воспроизводит HDR в собственном окне, чтобы Windows считала его настоящим HDR (ползунок яркости SDR перестаёт его приглушать). Для HDR-дисплея отключите тонмаппинг HDR в SDR выше.",
   "HDR display mode": "Режим отображения HDR",
   "Keeps Harbor embedded but lifts the HDR video onto its own opaque plane with the controls floating above, so Windows shows true HDR without the brightness slider dimming it. Needs HDR-to-SDR tonemapping off.":
-    "Оставляет Harbor встроенным, но выносит HDR-видео на отдельный непрозрачный слой, а элементы управления остаются поверх, поэтому Windows показывает настоящий HDR без приглушения ползунком яркости. Требуется отключить тонмаппинг HDR в SDR.",
+    "Оставляет HAVOC CINE встроенным, но выносит HDR-видео на отдельный непрозрачный слой, а элементы управления остаются поверх, поэтому Windows показывает настоящий HDR без приглушения ползунком яркости. Требуется отключить тонмаппинг HDR в SDR.",
   "Legacy compatibility option": "Устаревшая опция совместимости",
   "Line-free video mode": "Режим видео без полосы",
   "Forces a compatibility present mode that removes a thin bright line some monitors show at the screen edge. Side effects: 4K playback can drop to a slideshow and HDR content looks dimmer (this mode bypasses the HDR display path). Leave OFF unless you see that line. Restart playback to apply.":
@@ -1600,9 +1600,9 @@ const settings: Record<string, string> = {
   "Direct P2P streaming": "Прямой P2P-стриминг",
   "When you have no debrid set up, or a torrent isn't cached, stream it straight from the bundled engine on localhost:11470. This connects to peers over your own connection, the same way Stremio's built-in streaming does.":
     "Если debrid не настроен или торрент не закэширован, поток идёт напрямую со встроенного движка на localhost:11470. Подключение к пирам идёт через ваше соединение, как и во встроенном стриминге Stremio.",
-  "Use Harbor's built-in engine (beta)": "Использовать встроенный движок Harbor (бета)",
+  "Use Harbor's built-in engine (beta)": "Использовать встроенный движок HAVOC CINE (бета)",
   "Stream torrents through Harbor's own Rust peer-to-peer engine instead of the bundled Stremio Server. Falls back automatically if it can't connect. Status and a self-test live in the Local engine card below.":
-    "Стримить торренты через собственный peer-to-peer движок Harbor на Rust вместо встроенного Stremio Server. При сбое подключения автоматически используется запасной вариант. Состояние и самопроверка – в карточке «Локальный движок» ниже.",
+    "Стримить торренты через собственный peer-to-peer движок HAVOC CINE на Rust вместо встроенного Stremio Server. При сбое подключения автоматически используется запасной вариант. Состояние и самопроверка – в карточке «Локальный движок» ниже.",
   "Always re-encode when casting (recommended)":
     "Всегда перекодировать при трансляции (рекомендуется)",
   "On by default. Pipes every cast through ffmpeg as H.264 + AAC + MPEG-TS so Samsung, LG, Sony, and other DLNA TVs accept the stream regardless of source codec. Turn off only if you have a beefy receiver that handles raw HEVC/DTS and want max quality. Requires ffmpeg in PATH.":
@@ -1700,7 +1700,7 @@ const settings: Record<string, string> = {
   "Self-test": "Самопроверка",
   "Remote streaming server": "Удалённый стриминг-сервер",
   "Point Harbor at a streaming server on another machine, like the Stremio service on a home server. P2P streams download and play from that machine instead of this one.":
-    "Укажите Harbor стриминг-сервер на другой машине, например службу Stremio на домашнем сервере. P2P-потоки будут скачиваться и воспроизводиться с неё, а не с этого компьютера.",
+    "Укажите HAVOC CINE стриминг-сервер на другой машине, например службу Stremio на домашнем сервере. P2P-потоки будут скачиваться и воспроизводиться с неё, а не с этого компьютера.",
   "Use exclusively (never fall back to local)":
     "Использовать только его (не переключаться на локальный)",
   "If the server is unreachable, playback fails instead of streaming locally. Use this when your VPN runs on the server machine and torrent traffic must never leave this one.":
@@ -1713,7 +1713,7 @@ const settings: Record<string, string> = {
   "The server answered with status {status}. Is that a streaming server?":
     "Сервер ответил со статусом {status}. Это точно стриминг-сервер?",
   "Server reachable in {ms}ms. Harbor will use it for torrent streaming.":
-    "Сервер отвечает за {ms}ms. Harbor будет использовать его для торрент-стриминга.",
+    "Сервер отвечает за {ms}ms. HAVOC CINE будет использовать его для торрент-стриминга.",
   "Could not reach the server within 1.5 seconds. Check the address and that the server machine is online.":
     "Сервер не ответил за 1,5 секунды. Проверьте адрес и что сервер включён.",
   "No limit": "Без ограничений",
@@ -1725,7 +1725,7 @@ const settings: Record<string, string> = {
     "Потоки выше {cap} Mbps опускаются в списке, даже если закэшированы.",
   "Home layout": "Макет главной",
   "How the Home page assembles its rails.": "Как главная страница собирает свои ряды.",
-  "Harbor curated": "Подборка Harbor",
+  "Harbor curated": "Подборка HAVOC CINE",
   "Hero carousel, Top 10, Trending, In Theaters, per-service rails. Addon catalogs append underneath, deduped.":
     "Карусель-герой, Топ-10, В тренде, В кино, ряды по сервисам. Каталоги дополнений добавляются ниже, без повторов.",
   "Classic Stremio": "Классический Stremio",
@@ -1776,27 +1776,27 @@ const settings: Record<string, string> = {
     "Вверху плеера показывать название сериала вместо названия серии.",
   "Block ads & trackers": "Блокировать рекламу и трекеры",
   "{n} tracker request blocked this session. Harbor itself sends zero telemetry.":
-    "За сессию заблокирован {n} запрос трекеров. Сам Harbor не отправляет телеметрию.",
+    "За сессию заблокирован {n} запрос трекеров. Сам HAVOC CINE не отправляет телеметрию.",
   "{n} tracker requests blocked this session. Harbor itself sends zero telemetry.":
-    "За сессию заблокировано запросов трекеров: {n}. Сам Harbor не отправляет телеметрию.",
+    "За сессию заблокировано запросов трекеров: {n}. Сам HAVOC CINE не отправляет телеметрию.",
   "Watching for ad, analytics, and tracking requests. Harbor itself sends zero telemetry.":
-    "Отслеживаются рекламные, аналитические и трекинговые запросы. Сам Harbor не отправляет телеметрию.",
+    "Отслеживаются рекламные, аналитические и трекинговые запросы. Сам HAVOC CINE не отправляет телеметрию.",
   "Ad, analytics, and tracking requests pass through untouched.":
     "Рекламные, аналитические и трекинговые запросы проходят без ограничений.",
   "Close to the system tray": "Закрывать в системный трей",
   "Closing the window tucks Harbor into the tray instead of quitting, so it reopens instantly. Right-click the tray icon for quick controls, or pick Quit to exit fully.":
-    "При закрытии окна Harbor сворачивается в трей, а не завершается, и открывается мгновенно. Правый клик по значку в трее откроет быстрые команды, «Выход» закроет приложение полностью.",
+    "При закрытии окна HAVOC CINE сворачивается в трей, а не завершается, и открывается мгновенно. Правый клик по значку в трее откроет быстрые команды, «Выход» закроет приложение полностью.",
   "Always on top": "Поверх других окон",
-  "Keep the Harbor window above other windows.": "Держать окно Harbor поверх остальных окон.",
+  "Keep the Harbor window above other windows.": "Держать окно HAVOC CINE поверх остальных окон.",
   "Pause when minimized": "Пауза при сворачивании",
   "Stop playback when you minimize Harbor or send it to the tray.":
-    "Останавливать воспроизведение при сворачивании Harbor или уходе в трей.",
+    "Останавливать воспроизведение при сворачивании HAVOC CINE или уходе в трей.",
   "Pause when unfocused": "Пауза при потере фокуса",
   "Stop playback whenever another window takes focus.":
     "Останавливать воспроизведение, когда фокус переходит к другому окну.",
   "Export everything": "Экспортировать всё",
   "Saves your whole Harbor setup to one file: theme, home layout, settings, addons, profiles, watchlist, player layouts, watch progress, and more. Your Stremio sign-in is left out on purpose.":
-    "Сохраняет всю конфигурацию Harbor в один файл: тема, макет главной, настройки, дополнения, профили, список к просмотру, раскладки плеера, прогресс просмотра и другое. Вход в Stremio намеренно не включается.",
+    "Сохраняет всю конфигурацию HAVOC CINE в один файл: тема, макет главной, настройки, дополнения, профили, список к просмотру, раскладки плеера, прогресс просмотра и другое. Вход в Stremio намеренно не включается.",
   "Restore from a backup": "Восстановить из резервной копии",
   "Loads a backup file and replaces your current setup with it. Perfect for a new computer. Your Stremio sign-in on this device stays as is.":
     "Загружает файл резервной копии и заменяет ею текущую конфигурацию. Удобно при переезде на новый компьютер. Вход в Stremio на этом устройстве останется прежним.",
@@ -1805,8 +1805,8 @@ const settings: Record<string, string> = {
   "an unknown date": "дата неизвестна",
   "Restore this backup?": "Восстановить эту резервную копию?",
   "This replaces your current Harbor setup (theme, home layout, settings, addons, profiles, and more) with the {n} saved entries in this file. Your Stremio sign-in stays as is. Harbor reloads when it finishes.":
-    "Текущая конфигурация Harbor (тема, макет главной, настройки, дополнения, профили и другое) будет заменена данными из этого файла (записей: {n}). Вход в Stremio останется прежним. По завершении Harbor перезагрузится.",
-  "Saved {when} from Harbor {app}.": "Сохранено: {when}. Harbor {app}.",
+    "Текущая конфигурация HAVOC CINE (тема, макет главной, настройки, дополнения, профили и другое) будет заменена данными из этого файла (записей: {n}). Вход в Stremio останется прежним. По завершении HAVOC CINE перезагрузится.",
+  "Saved {when} from Harbor {app}.": "Сохранено: {when}. HAVOC CINE {app}.",
   "Restoring...": "Восстановление...",
   "Restore and reload": "Восстановить и перезагрузить",
   "Xtream credentials were left out of this backup.":
@@ -1814,29 +1814,29 @@ const settings: Record<string, string> = {
   "Get beta updates": "Получать бета-обновления",
   "Receive early builds with the newest fixes before they reach the stable release. Betas can be rough around the edges; switch this off to return to stable at the next update.":
     "Ранние сборки с самыми свежими исправлениями до выхода стабильной версии. Бета-версии бывают сырыми; отключите, чтобы вернуться на стабильную при следующем обновлении.",
-  "Catch stremio:// install links inside Harbor": "Перехватывать ссылки stremio:// в Harbor",
+  "Catch stremio:// install links inside Harbor": "Перехватывать ссылки stremio:// в HAVOC CINE",
   "Harbor's in-app installer animates the manifest install and keeps you in context. Anything Harbor installs is also synced to your Stremio account, so the official app stays the canonical library. Turn this off and Stremio becomes the only handler for stremio:// links; Harbor still installs anything you trigger from inside the app (Configure & install, paste, drag-and-drop).":
-    "Встроенный установщик Harbor показывает установку манифеста анимацией и не выбрасывает вас из контекста. Всё, что устанавливает Harbor, синхронизируется с вашим аккаунтом Stremio, поэтому официальное приложение остаётся основной библиотекой. Если отключить, ссылки stremio:// будет обрабатывать только Stremio; Harbor по-прежнему установит всё, что запущено изнутри приложения («Настроить и установить», вставка, перетаскивание).",
+    "Встроенный установщик HAVOC CINE показывает установку манифеста анимацией и не выбрасывает вас из контекста. Всё, что устанавливает HAVOC CINE, синхронизируется с вашим аккаунтом Stremio, поэтому официальное приложение остаётся основной библиотекой. Если отключить, ссылки stremio:// будет обрабатывать только Stremio; HAVOC CINE по-прежнему установит всё, что запущено изнутри приложения («Настроить и установить», вставка, перетаскивание).",
   "Heads up: if Stremio is also installed, Windows may ask which app to use the first time a stremio:// link fires. Pick Harbor to make it stick.":
-    "Обратите внимание: если Stremio тоже установлен, Windows может спросить, каким приложением открыть ссылку stremio:// в первый раз. Выберите Harbor, чтобы выбор запомнился.",
+    "Обратите внимание: если Stremio тоже установлен, Windows может спросить, каким приложением открыть ссылку stremio:// в первый раз. Выберите HAVOC CINE, чтобы выбор запомнился.",
   "stremio:// links now open in the Stremio app. Harbor will only install when you trigger it from inside Harbor.":
-    "Ссылки stremio:// теперь открываются в приложении Stremio. Harbor устанавливает только то, что запущено изнутри Harbor.",
+    "Ссылки stremio:// теперь открываются в приложении Stremio. HAVOC CINE устанавливает только то, что запущено изнутри Harbor.",
   "Downloading {pct}%": "Загрузка {pct}%",
   "Downloaded. Ready to install and restart.": "Загружено. Готово к установке и перезапуску.",
-  "Installing. Harbor will restart.": "Установка. Harbor перезапустится.",
+  "Installing. Harbor will restart.": "Установка. HAVOC CINE перезапустится.",
   "A new version is ready to download.": "Новая версия готова к загрузке.",
   "You're on the latest version.": "У вас последняя версия.",
   "Couldn't reach the update server. Try again in a moment.":
     "Не удалось связаться с сервером обновлений. Повторите попытку позже.",
   "Harbor checks automatically every few hours.":
-    "Harbor проверяет обновления автоматически каждые несколько часов.",
-  "Harbor {version} available": "Доступна версия Harbor {version}",
+    "HAVOC CINE проверяет обновления автоматически каждые несколько часов.",
+  "Harbor {version} available": "Доступна версия HAVOC CINE {version}",
   "Update now": "Обновить сейчас",
   "Check for updates": "Проверить обновления",
   "Show on Discord": "Показывать в Discord",
   "Show what you are listening to": "Показывать, что вы слушаете",
   "Share the track, artist and album art while music plays, with a Listen in Harbor button.":
-    "Показывает трек, исполнителя и обложку альбома во время прослушивания, вместе с кнопкой «Listen in Harbor».",
+    "Показывает трек, исполнителя и обложку альбома во время прослушивания, вместе с кнопкой «Listen in HAVOC CINE».",
   "Display what you are watching on your Discord profile, with the show poster and a live progress bar. Requires the Discord desktop app to be running.":
     "Показывать в профиле Discord, что вы смотрите, с постером и живым индикатором прогресса. Требуется запущенное приложение Discord.",
   "Hide the title": "Скрывать название",
@@ -1847,7 +1847,7 @@ const settings: Record<string, string> = {
     "Оставлять статус видимым, когда воспроизведение на паузе.",
   "Show while browsing": "Показывать при навигации",
   "Display 'Browsing Harbor' when nothing is playing.":
-    "Показывать «Просматривает Harbor», когда ничего не воспроизводится.",
+    "Показывать «Просматривает HAVOC CINE», когда ничего не воспроизводится.",
   "Show poster": "Показывать постер",
   "Reveal the show or movie artwork. Off keeps the title but hides the poster.":
     "Показывать обложку сериала или фильма. Если выключено, название остаётся, а постер скрыт.",
@@ -1896,10 +1896,10 @@ const settings: Record<string, string> = {
   "Web build": "Веб-версия",
   "Where your data lives": "Где хранятся ваши данные",
   "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Harbor servers never see any of it. Clearing your browser data wipes it.":
-    "Всё, что вы сохраняете здесь, остаётся в этом браузере: вход в Stremio, ключи API, прогресс просмотра, кэш подбора потоков, скрытые подсказки. Серверы Harbor не видят ничего из этого. Очистка данных браузера всё удалит.",
+    "Всё, что вы сохраняете здесь, остаётся в этом браузере: вход в Stremio, ключи API, прогресс просмотра, кэш подбора потоков, скрытые подсказки. Серверы HAVOC CINE не видят ничего из этого. Очистка данных браузера всё удалит.",
   "The web build can't run mpv, the trickplay generator, the local bandwidth probe, or your own Cloudflare relay. If you want HDR passthrough, TrueHD or DTS-HD audio, and smoother seeking, grab the desktop app.":
     "Веб-версия не может запускать mpv, генератор миниатюр перемотки, локальный замер скорости и ваш собственный ретранслятор Cloudflare. Если нужны прямая передача HDR, звук TrueHD или DTS-HD и более плавная перемотка, установите настольное приложение.",
-  "Get Harbor for desktop": "Скачать Harbor для компьютера",
+  "Get Harbor for desktop": "Скачать HAVOC CINE для компьютера",
   "Source code": "Исходный код",
   "Your relay is live": "Ваш ретранслятор работает",
   "Connected to relay": "Подключено к ретранслятору",
@@ -1914,7 +1914,7 @@ const settings: Record<string, string> = {
     "Версия ретранслятора {version}. Доступно обновление.",
   "Relay is current (v{version}).": "Ретранслятор актуален (v{version}).",
   "Harbor's public relay updates automatically; nothing to do.":
-    "Публичный ретранслятор Harbor обновляется автоматически, ничего делать не нужно.",
+    "Публичный ретранслятор HAVOC CINE обновляется автоматически, ничего делать не нужно.",
   "Redeploy to pick up the latest Watch Together fixes. The in-app banner clears once the new version is live.":
     "Разверните заново, чтобы получить свежие исправления совместного просмотра. Баннер в приложении исчезнет, когда новая версия заработает.",
   "Running the latest Watch Together protocol.":
@@ -1939,8 +1939,8 @@ const settings: Record<string, string> = {
   "Only enter URLs for relays you operate or trust. A relay only carries Watch Together sync messages (play, pause, seek). Nothing else passes through it.":
     "Указывайте URL только тех ретрансляторов, которыми вы управляете или которым доверяете. Через ретранслятор идут только сообщения синхронизации совместного просмотра (воспроизведение, пауза, перемотка). Больше ничего.",
   "Hit your daily quota? Use Harbor's public relay, or host your own.":
-    "Исчерпали дневную квоту? Используйте публичный ретранслятор Harbor или разместите свой.",
-  "Use Harbor's public relay": "Использовать публичный ретранслятор Harbor",
+    "Исчерпали дневную квоту? Используйте публичный ретранслятор HAVOC CINE или разместите свой.",
+  "Use Harbor's public relay": "Использовать публичный ретранслятор HAVOC CINE",
   "Documentation: run your own relay": "Документация: свой ретранслятор",
   "Install failed": "Не удалось установить",
   "Installed via {label}": "Установлено через {label}",
@@ -1953,7 +1953,7 @@ const settings: Record<string, string> = {
   "View all": "Показать все",
   "Where alerts go": "Куда приходят уведомления",
   "Connect Discord or Telegram and Harbor posts a message when something you follow is about to drop. Hit Test to send yourself a sample first.":
-    "Подключите Discord или Telegram, и Harbor пришлёт сообщение, когда выйдет что-то из отслеживаемого. Нажмите «Тест», чтобы сначала отправить себе пример.",
+    "Подключите Discord или Telegram, и HAVOC CINE пришлёт сообщение, когда выйдет что-то из отслеживаемого. Нажмите «Тест», чтобы сначала отправить себе пример.",
   "What to send": "Что отправлять",
   "Pick which calendars feed your alerts. Items are deduped across sources before sending.":
     "Выберите календари для уведомлений. Дубликаты из разных источников удаляются перед отправкой.",
@@ -1979,21 +1979,21 @@ const settings: Record<string, string> = {
     "Встроенная интерполяция кадров Harbor. Сглаживает панорамы, лучше всего на аниме. Нужна частота обновления экрана выше частоты кадров видео, на слабых видеокартах возможны рывки. Легче, чем SVP.",
   "SVP frame interpolation": "Интерполяция кадров SVP",
   "Genuine 48/60fps motion on anime, rendered right inside Harbor's player. SVP supplies the engine (VapourSynth + svpflow) and runs in your tray for licensing; Harbor's own player applies the interpolation, so it stays embedded and fully under your control. One-time install, then flip it on.":
-    "Настоящее движение 48/60fps в аниме прямо в плеере Harbor. SVP даёт движок (VapourSynth + svpflow) и работает в трее для лицензирования, а интерполяцию применяет сам плеер Harbor, поэтому она остаётся встроенной и полностью под вашим контролем. Установите один раз и включите.",
+    "Настоящее движение 48/60fps в аниме прямо в плеере Harbor. SVP даёт движок (VapourSynth + svpflow) и работает в трее для лицензирования, а интерполяцию применяет сам плеер HAVOC CINE, поэтому она остаётся встроенной и полностью под вашим контролем. Установите один раз и включите.",
   "SVP (free)": "SVP (бесплатно)",
   "Install SVP once (the free tier is enough). It bundles VapourSynth + svpflow; Harbor reuses them, no extra setup.":
-    "Установите SVP один раз, хватит бесплатной версии. В комплекте идут VapourSynth + svpflow, Harbor использует их, дополнительная настройка не нужна.",
+    "Установите SVP один раз, хватит бесплатной версии. В комплекте идут VapourSynth + svpflow, HAVOC CINE использует их, дополнительная настройка не нужна.",
   "Installed and detected. Harbor found its interpolation engine and will drive it directly.":
-    "Установлено и обнаружено. Harbor нашёл движок интерполяции и будет управлять им напрямую.",
+    "Установлено и обнаружено. HAVOC CINE нашёл движок интерполяции и будет управлять им напрямую.",
   "SVP is installed but Harbor couldn't find its engine files (svpflow + VapourSynth). Try repairing the SVP install, or reopen SVP once.":
-    "SVP установлен, но Harbor не нашёл файлы движка (svpflow + VapourSynth). Попробуйте восстановить установку SVP или запустить SVP ещё раз.",
+    "SVP установлен, но HAVOC CINE не нашёл файлы движка (svpflow + VapourSynth). Попробуйте восстановить установку SVP или запустить SVP ещё раз.",
   "Get SVP (free)": "Скачать SVP (бесплатно)",
   "Open SVP": "Открыть SVP",
   "Enable SVP": "Включить SVP",
   "Harbor's player applies the interpolation itself, embedded like normal playback, and starts SVP Manager in the tray for licensing. Restart playback to apply. If video goes black or won't start, turn this off.":
-    "Плеер Harbor применяет интерполяцию сам, встроенно, как при обычном воспроизведении, и запускает SVP Manager в трее для лицензирования. Перезапустите воспроизведение, чтобы применить. Если видео чёрное или не запускается, выключите это.",
+    "Плеер HAVOC CINE применяет интерполяцию сам, встроенно, как при обычном воспроизведении, и запускает SVP Manager в трее для лицензирования. Перезапустите воспроизведение, чтобы применить. Если видео чёрное или не запускается, выключите это.",
   "Finish the install above first. Flipping this on now won't do anything until Harbor can find SVP's engine.":
-    "Сначала завершите установку выше. Пока Harbor не найдёт движок SVP, включение ничего не даст.",
+    "Сначала завершите установку выше. Пока HAVOC CINE не найдёт движок SVP, включение ничего не даст.",
   "Couldn't start SVP Manager: {err}": "Не удалось запустить SVP Manager: {err}",
   "Couldn't set up SVP: {err}": "Не удалось настроить SVP: {err}",
   "Anime4K and smooth-motion run on the bundled mpv engine in the Harbor desktop app. They have no effect in the browser.":
@@ -2027,7 +2027,7 @@ const settings: Record<string, string> = {
   "Forces the graphics card on. Smoothest and coolest, but a few old or unusual files may refuse to play. Switch back to Auto if something won't start.":
     "Принудительно включает видеокарту. Самый плавный и холодный вариант, но некоторые старые или необычные файлы могут не запуститься. Вернитесь к «Авто», если что-то не запускается.",
   "Harbor uses the graphics card when it's safe and falls back to the CPU when it isn't. The right call for almost everyone.":
-    "Harbor использует видеокарту, когда это безопасно, и переключается на CPU, когда нет. Подходит почти всем.",
+    "HAVOC CINE использует видеокарту, когда это безопасно, и переключается на CPU, когда нет. Подходит почти всем.",
   "Picture adjustments": "Настройка изображения",
   "Nudge the image to taste. Start with a one-tap look below, then fine-tune with the dials. Everything resets cleanly, so you can't break anything.":
     "Подстройте картинку под себя. Начните с готового варианта ниже, затем доведите регуляторами. Всё сбрасывается начисто, сломать ничего нельзя.",
@@ -2050,7 +2050,7 @@ const settings: Record<string, string> = {
   "Reset picture": "Сбросить изображение",
   "Color & HDR": "Цвет и HDR",
   "How Harbor squeezes HDR movies onto a normal screen. Auto is right for almost everyone; the curves below just change the look (punchy vs soft). Only matters on HDR sources.":
-    "Как Harbor умещает HDR-фильмы на обычный экран. «Авто» подходит почти всем, кривые ниже меняют только вид (сочно или мягко). Важно только для HDR-источников.",
+    "Как HAVOC CINE умещает HDR-фильмы на обычный экран. «Авто» подходит почти всем, кривые ниже меняют только вид (сочно или мягко). Важно только для HDR-источников.",
   "Tone-mapping curve": "Кривая тональной компрессии",
   "Auto (recommended)": "Авто (рекомендуется)",
   "Reference (bt.2390)": "Эталонная (bt.2390)",
@@ -2063,7 +2063,7 @@ const settings: Record<string, string> = {
     "На HDR-дисплее растягивает обычные (не HDR) фильмы на расширенный диапазон яркости. На обычном экране оставьте выключенным; картинка может выглядеть блёклой.",
   "Slow or unstable connection": "Медленное или нестабильное соединение",
   "If video keeps pausing to buffer, or you're on spotty Wi-Fi or a far-away server, this gives Harbor a bigger head start so playback rides through the rough patches.":
-    "Если видео постоянно встаёт на буферизацию, у вас нестабильный Wi-Fi или далёкий сервер, Harbor заранее наберёт больший запас, чтобы воспроизведение переживало провалы.",
+    "Если видео постоянно встаёт на буферизацию, у вас нестабильный Wi-Fi или далёкий сервер, HAVOC CINE заранее наберёт больший запас, чтобы воспроизведение переживало провалы.",
   "Build a bigger buffer": "Увеличить буфер",
   "Loads more of the video ahead of time before playing. Smoother on weak connections, uses a little more memory and takes a moment longer to start.":
     "Загружает больше видео заранее, до начала воспроизведения. Плавнее на слабом соединении, но требует чуть больше памяти и дольше стартует.",
@@ -2077,7 +2077,7 @@ const settings: Record<string, string> = {
   "Holds up to {size} in memory while a video plays.":
     "Во время воспроизведения держит в памяти до {size}.",
   "Harbor sizes the head start for each title and grows it once playback settles. Right for almost everyone.":
-    "Harbor сам подбирает запас для каждого названия и увеличивает его, когда воспроизведение стабилизируется. Подходит почти всем.",
+    "HAVOC CINE сам подбирает запас для каждого названия и увеличивает его, когда воспроизведение стабилизируется. Подходит почти всем.",
   "The quickest start and the least memory used. Good on a fast, steady connection, or on a machine that is short on memory.":
     "Самый быстрый старт и минимум памяти. Хорошо при быстром стабильном соединении или на машине, где мало памяти.",
   "A couple of minutes of head start. Rides out a brief hiccup without much of a wait before playback begins.":
@@ -2093,7 +2093,7 @@ const settings: Record<string, string> = {
     "Включите, если смотрите на ноутбуке или в наушниках и диалоги кажутся слишком тихими на фоне эффектов. Оставьте выключенным, если у вас настоящая система объёмного звука или саундбар.",
   "Advanced (mpv.conf)": "Расширенные (mpv.conf)",
   "The escape hatch for power users. One mpv option per line as key=value, exactly like mpv.conf. These apply last, so they override every dial above. Anything Harbor can't read is skipped, so a typo won't break playback. Restart playback to apply.":
-    "Лазейка для продвинутых пользователей. По одной опции mpv в строке в виде key=value, ровно как в mpv.conf. Они применяются последними и переопределяют все настройки выше. Всё, что Harbor не сможет прочитать, пропускается, поэтому опечатка не сломает воспроизведение. Перезапустите воспроизведение, чтобы применить.",
+    "Лазейка для продвинутых пользователей. По одной опции mpv в строке в виде key=value, ровно как в mpv.conf. Они применяются последними и переопределяют все настройки выше. Всё, что HAVOC CINE не сможет прочитать, пропускается, поэтому опечатка не сломает воспроизведение. Перезапустите воспроизведение, чтобы применить.",
   "1 option active": "Активна 1 опция",
   "{n} options active": "Активно опций: {n}",
   "1 line skipped (not valid)": "Пропущена 1 строка (некорректная)",
@@ -2144,15 +2144,15 @@ const settings: Record<string, string> = {
     "Дождитесь окончания выгрузки. URL релея записывается в",
   "in Harbor settings.": "в настройках Harbor.",
   "Save the worker source. Copy": "Сохраните исходник воркера. Скопируйте",
-  "from the Harbor repo into a new directory as": "из репозитория Harbor в новый каталог как",
+  "from the Harbor repo into a new directory as": "из репозитория HAVOC CINE в новый каталог как",
   "Save this": "Сохраните этот",
   "next to it:": "рядом с ним:",
   "Note the URL Cloudflare returns. It looks like":
     "Запишите URL, который вернёт Cloudflare. Он выглядит как",
-  "In Harbor: Settings, Harbor Relay, then": "В Harbor: Настройки, Harbor Relay, затем",
+  "In Harbor: Settings, Harbor Relay, then": "В Harbor: Настройки, HAVOC CINE Relay, затем",
   "Paste the URL with": "Вставьте URL со схемой",
   "as the scheme instead of": "вместо",
-  "Settings, Harbor Relay, then": "Настройки, Harbor Relay, затем",
+  "Settings, Harbor Relay, then": "Настройки, HAVOC CINE Relay, затем",
   "The test calls": "Тест вызывает",
   "and confirms the worker is reachable and running a current version. A passing test means Watch Together rooms will connect.":
     "и проверяет, что воркер доступен и работает на актуальной версии. Успешный тест означает, что комнаты совместного просмотра будут подключаться.",
@@ -2162,7 +2162,7 @@ const settings: Record<string, string> = {
     "поддомен работает как токен доступа. Входа в аккаунт нет.",
   "To run a public relay, post the": "Чтобы сделать релей публичным, опубликуйте",
   "URL on r/Stremio or wherever your community lives. Other Harbor users paste it into Settings, Harbor Relay,":
-    "URL на r/Stremio или там, где живёт ваше сообщество. Другие пользователи Harbor вставляют его в Настройки, Harbor Relay,",
+    "URL на r/Stremio или там, где живёт ваше сообщество. Другие пользователи HAVOC CINE вставляют его в Настройки, HAVOC CINE Relay,",
   "returns JSON with the worker version. Used by the test button.":
     "возвращает JSON с версией воркера. Используется кнопкой проверки.",
   "with a WebSocket upgrade: opens a Watch Together room. State is held in a Durable Object, no persistence beyond the active session.":
@@ -2182,7 +2182,7 @@ const settings: Record<string, string> = {
   "Addon not installed": "Дополнение не установлено",
   "This section depends on the addon": "Этот раздел зависит от дополнения",
   "You must install this addon in your Stremio account first so Harbor can fetch its works.":
-    "Сначала установите это дополнение в аккаунте Stremio, чтобы Harbor мог получать его материалы.",
+    "Сначала установите это дополнение в аккаунте Stremio, чтобы HAVOC CINE мог получать его материалы.",
   "Missing TMDB Key": "Нет ключа TMDB",
   "This section relies on TMDB discovery features.": "Этот раздел использует функции обзора TMDB.",
   "Please add your TMDB API key in the Library & Metadata settings to view this folder.":
@@ -2190,7 +2190,7 @@ const settings: Record<string, string> = {
   OK: "ОК",
   "Loading...": "Загрузка...",
   "Bring your Letterboxd watchlist, diary, liked films and lists into Harbor via the Stremboxd bridge.":
-    "Перенесите свой список к просмотру, дневник, понравившиеся фильмы и списки Letterboxd в Harbor через мост Stremboxd.",
+    "Перенесите свой список к просмотру, дневник, понравившиеся фильмы и списки Letterboxd в HAVOC CINE через мост Stremboxd.",
   "Enable Letterboxd integration": "Включить интеграцию с Letterboxd",
   "Shows your Letterboxd catalogs on the home page and a Letterboxd panel on film pages.":
     "Показывает ваши каталоги Letterboxd на главной и панель Letterboxd на страницах фильмов.",
@@ -2200,7 +2200,7 @@ const settings: Record<string, string> = {
   "Public mode uses just your username: watchlist, liked films, popular and Top 250. No password needed.":
     "Публичный режим использует только имя пользователя: список к просмотру, понравившиеся фильмы, популярное и Топ-250. Пароль не нужен.",
   "Full mode signs in with your Letterboxd password to also unlock your diary, friends activity and your personal ratings. Your password is sent only to Stremboxd to obtain a token — Harbor never stores it.":
-    "Полный режим выполняет вход с паролем Letterboxd и дополнительно открывает дневник, активность друзей и ваши оценки. Пароль отправляется только в Stremboxd для получения токена – Harbor его не хранит.",
+    "Полный режим выполняет вход с паролем Letterboxd и дополнительно открывает дневник, активность друзей и ваши оценки. Пароль отправляется только в Stremboxd для получения токена – HAVOC CINE его не хранит.",
   "Letterboxd username": "Имя пользователя Letterboxd",
   "Letterboxd password": "Пароль Letterboxd",
   "Your Letterboxd password": "Ваш пароль Letterboxd",
@@ -2235,7 +2235,7 @@ const settings: Record<string, string> = {
   "{n} avatars across film, TV, and anime.": "{n} аватаров из фильмов, сериалов и аниме.",
   "Rights and usage": "Права и использование",
   "Fan-made avatars for personal use. Harbor claims no rights to these characters; they belong to their creators and studios, shown here under fair use. Every one is optimized down to a tiny WebP.":
-    "Фанатские аватары для личного использования. Harbor не претендует на права на этих персонажей; они принадлежат своим авторам и студиям и показаны здесь на условиях добросовестного использования. Каждый оптимизирован до крошечного WebP.",
+    "Фанатские аватары для личного использования. HAVOC CINE не претендует на права на этих персонажей; они принадлежат своим авторам и студиям и показаны здесь на условиях добросовестного использования. Каждый оптимизирован до крошечного WebP.",
   "or use one of our avatars": "или выберите один из наших аватаров",
   "Random avatar": "Случайный аватар",
   "More soon": "Скоро ещё",
@@ -2320,7 +2320,7 @@ const settings: Record<string, string> = {
     "Заново открыть текущий поток и продолжить с того места, где вы остановились.",
   "Restart streaming server": "Перезапустить стриминг-сервер",
   "Restart Harbor's own streaming server, then reload the stream once it is back. Desktop only.":
-    "Перезапустить собственный стриминг-сервер Harbor, а когда он снова заработает, перезагрузить поток. Только в десктопном приложении.",
+    "Перезапустить собственный стриминг-сервер HAVOC CINE, а когда он снова заработает, перезагрузить поток. Только в десктопном приложении.",
   "Cached source resolution and direct download links.":
     "Разрешение кэшированных источников и прямые ссылки на скачивание.",
   "Cached source resolution and cloud library access.":

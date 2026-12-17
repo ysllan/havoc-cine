@@ -468,7 +468,7 @@ const player: Record<string, string> = {
   "Couldn't reload the stream. Try picking another source.":
     "Não foi possível recarregar o stream. Tente escolher outra fonte.",
   "Harbor's streaming server only runs in the desktop app.":
-    "O servidor de streaming do Harbor só funciona no app para computador.",
+    "O servidor de streaming do HAVOC CINE só funciona no app para computador.",
   "Restarting the streaming server…": "Reiniciando o servidor de streaming…",
   "Couldn't restart the streaming server.": "Não foi possível reiniciar o servidor de streaming.",
   "The streaming server didn't come back up.": "O servidor de streaming não voltou a funcionar.",

@@ -119,7 +119,7 @@ const live: Record<string, string> = {
     "A URL é válida, mas a playlist está vazia. O provedor pode estar em manutenção, ou a URL está mal configurada.",
   "Playlist is too large": "A playlist é muito grande",
   "Harbor caps playlists at 80 MB to stay responsive. Most providers offer a filtered URL with fewer channels.":
-    "O Harbor limita playlists a 80 MB para manter a fluidez. A maioria dos provedores oferece uma URL filtrada com menos canais.",
+    "O HAVOC CINE limita playlists a 80 MB para manter a fluidez. A maioria dos provedores oferece uma URL filtrada com menos canais.",
   "Could not load this playlist": "Não foi possível carregar esta playlist",
   "No channels match": "Nenhum canal corresponde",
   "Reset filters": "Redefinir filtros",

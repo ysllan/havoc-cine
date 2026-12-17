@@ -22,12 +22,12 @@ export default {
     "Spielstände konnten nicht gesucht werden. Aktualisiere die Liste oder wähle eine Datei.",
   "games.pokemon.noDetectedSaves":
     "Noch kein Spielstand gefunden. Speichere zuerst im Spiel oder wähle eine Datei aus deinem Emulator.",
-  "games.pokemon.saveOrigin.harbor": "In Harbor gespeichert",
+  "games.pokemon.saveOrigin.harbor": "In HAVOC CINE gespeichert",
   "games.pokemon.saveOrigin.adjacent": "Neben deiner ROM",
   "games.pokemon.error.pokemon_hack_export":
     "Der Bankexport für diesen ROM-Hack ist noch nicht bereit: Die zusätzlichen Pokémon-Daten lassen sich noch nicht vollständig erhalten. Du kannst den Spielstand weiterhin ansehen und bearbeiten.",
   "games.pokemon.error.pokemon_save_running":
-    "Schließe dieses Spiel in Harbor, bevor du deine Änderungen speicherst. Deine Vorschau bleibt erhalten.",
+    "Schließe dieses Spiel in HAVOC CINE, bevor du deine Änderungen speicherst. Deine Vorschau bleibt erhalten.",
   "games.pokemon.title": "Dein Pokémon-Abenteuer",
   "games.pokemon.intro":
     "Finde deine nächste Route. Stelle dein Team zusammen. Nimm deine Pokémon mit.",
@@ -157,7 +157,7 @@ export default {
   "games.pokemon.error.pokemon_read": "Die ausgewählte Datei konnte nicht gelesen werden.",
   "games.pokemon.error.pokemon_file": "Wähle eine unterstützte Spielstand- oder Pokémon-Datei.",
   "games.pokemon.error.pokemon_save_changed":
-    "Der Spielstand wurde außerhalb von Harbor verändert. Öffne ihn erneut, bevor du fortfährst.",
+    "Der Spielstand wurde außerhalb von HAVOC CINE verändert. Öffne ihn erneut, bevor du fortfährst.",
   "games.pokemon.error.pokemon_review_changed":
     "Diese Vorschau ist veraltet. Prüfe die Änderungen erneut.",
   "games.pokemon.error.pokemon_write":

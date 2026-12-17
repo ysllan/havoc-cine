@@ -3,7 +3,7 @@ export default {
   "games.searchUi.rows": "Dạng hàng",
   "games.searchUi.aiPlaceholder": "Mô tả trò chơi, không khí hoặc điều bạn muốn chơi…",
   "games.searchUi.guide": "Tìm theo tên rồi thu hẹp kết quả bằng bộ lọc.",
-  "games.searchUi.aiGuide": "Mô tả điều bạn muốn. Harbor đối chiếu gợi ý AI với danh mục Steam.",
+  "games.searchUi.aiGuide": "Mô tả điều bạn muốn. HAVOC CINE đối chiếu gợi ý AI với danh mục Steam.",
   "games.searchUi.web": "Ngữ cảnh web",
   "games.searchUi.settings": "Cài đặt AI",
   "games.searchUi.setup": "Kết nối nhà cung cấp AI",

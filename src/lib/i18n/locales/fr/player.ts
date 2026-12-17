@@ -106,7 +106,7 @@ const player: Record<string, string> = {
   "Go to live": "Revenir au direct",
   "Got it": "Compris",
   "Harbor's streaming server only runs in the desktop app.":
-    "Le serveur de streaming de Harbor ne fonctionne que dans l’application de bureau.",
+    "Le serveur de streaming de HAVOC CINE ne fonctionne que dans l’application de bureau.",
   "HI/SDH": "Sourds et malentendants",
   "Hidden by filter: {reason}": "Masqué par le filtre : {reason}",
   "Hide details": "Masquer les détails",

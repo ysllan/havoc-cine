@@ -13,7 +13,7 @@ const catalog10: Record<string, string> = {
   "Powers the Identify-song button in the player. Get a token at":
     "Obsługuje przycisk rozpoznawania utworu w odtwarzaczu. Token uzyskasz na",
   "Prefer a server? Run every source through your own Suwayomi and point Harbor at it":
-    "Wolisz serwer? Uruchom każde źródło przez własny serwer Suwayomi i skieruj do niego Harbor",
+    "Wolisz serwer? Uruchom każde źródło przez własny serwer Suwayomi i skieruj do niego HAVOC CINE",
   "Prefer embedded subtitles": "Preferuj wbudowane napisy",
   "Prefer my installed metadata addon": "Preferuj mój zainstalowany dodatek metadanych",
   "Preferred language for anime titles displayed on poster cards.":
@@ -35,10 +35,10 @@ const catalog10: Record<string, string> = {
   Preset: "Ustawienie wstępne",
   Presets: "Ustawienia wstępne",
   "Press OK on a field to type, or use the Harbor remote on your phone.":
-    "Naciśnij OK na polu, aby wpisać tekst, albo użyj pilota Harbor w telefonie.",
+    "Naciśnij OK na polu, aby wpisać tekst, albo użyj pilota HAVOC CINE w telefonie.",
   "Press Play": "Włącz odtwarzanie",
   "Press Play and Harbor picks the source itself instead of opening the list.":
-    "Naciśnij Odtwórz, a Harbor sam wybierze źródło zamiast otwierać listę.",
+    "Naciśnij Odtwórz, a HAVOC CINE sam wybierze źródło zamiast otwierać listę.",
   "Press T": "Naciśnij T",
   "Press a key…": "Naciśnij klawisz…",
   "Press buttons and move the sticks. This mirrors your controller in real time.":
@@ -199,7 +199,7 @@ const catalog10: Record<string, string> = {
   "Queued on {provider}": "W kolejce w {provider}",
   "Queued {queued} of {total} episodes.": "Dodano do kolejki {queued} z {total} odcinków.",
   "Queued {queued} of {total} episodes. Harbor could not match every episode in this package.":
-    "W kolejce: {queued} z {total} odcinków. Harbor nie zdołał dopasować wszystkich odcinków w tym pakiecie.",
+    "W kolejce: {queued} z {total} odcinków. HAVOC CINE nie zdołał dopasować wszystkich odcinków w tym pakiecie.",
   "Quick Watches Under 90": "Szybkie seanse do 90 minut",
   "Quick panel": "Panel podręczny",
   Quiet: "Cicho",
@@ -267,7 +267,7 @@ const catalog10: Record<string, string> = {
   "Rating saved": "Ocena została zapisana",
   Ratings: "Oceny",
   "Ratings count from {movie}+ votes, {tv}+ for TV": "Oceny od {movie}+ głosów, dla TV od {tv}+",
-  "Ratings need a Harbor account": "Ocenianie wymaga konta Harbor",
+  "Ratings need a Harbor account": "Ocenianie wymaga konta HAVOC CINE",
   "Raw Nerve": "Żywy nerw",
   "Re-apply to the window and taskbar now": "Zastosuj ponownie do okna i paska zadań",
   "Re-authenticate": "Uwierzytelnij ponownie",
@@ -281,7 +281,7 @@ const catalog10: Record<string, string> = {
   "Re-runs the welcome flow and clears every dismissed tip.":
     "Ponownie uruchamia ekran powitalny i przywraca wszystkie odrzucone wskazówki.",
   "Re-sync from your Harbor profile picture":
-    "Zsynchronizuj ponownie ze zdjęciem profilowym Harbor",
+    "Zsynchronizuj ponownie ze zdjęciem profilowym HAVOC CINE",
   "Re-test": "Przetestuj ponownie",
   Reach: "Zasięg ramion",
   "Reach HTTP sources with harbor.http(url, opts), binary gRPC sources with harbor.grpc(url, protobufBytes, opts), and parse HTML with harbor.parseHtml(html). There is no fetch, DOM, or storage in the sandbox.":
@@ -301,7 +301,7 @@ const catalog10: Record<string, string> = {
   "Read here": "Czytaj tutaj",
   "Read latest": "Czytaj najnowszy",
   "Read manga files you already have": "Czytaj posiadane pliki mangi",
-  "Read manga in Harbor": "Czytaj mangę w Harbor",
+  "Read manga in Harbor": "Czytaj mangę w HAVOC CINE",
   "Read more": "Czytaj więcej",
   "Read now": "Czytaj teraz",
   "Read on": "Czytaj na",
@@ -391,7 +391,7 @@ const catalog10: Record<string, string> = {
   Redeploy: "Wdróż ponownie",
   "Redeploy instructions": "Instrukcja ponownego wdrożenia",
   "Redeploy it to get the latest Watch Together fixes. Harbor's public relay updates on its own.":
-    "Wdróż go ponownie, aby uzyskać najnowsze poprawki funkcji wspólnego oglądania. Publiczny przekaźnik Harbor aktualizuje się automatycznie.",
+    "Wdróż go ponownie, aby uzyskać najnowsze poprawki funkcji wspólnego oglądania. Publiczny przekaźnik HAVOC CINE aktualizuje się automatycznie.",
   "Redeploy relay": "Wdróż przekaźnik ponownie",
   "Redeploy to pick up the latest Watch Together fixes. The in-app banner clears once the new version is live.":
     "Wdróż ponownie, aby uzyskać najnowsze poprawki Watch Together. Baner w aplikacji zniknie, gdy nowa wersja zacznie działać.",
@@ -466,18 +466,18 @@ const catalog10: Record<string, string> = {
   Reminders: "Przypomnienia",
   Remote: "Pilot",
   "Remote control is off on that Harbor, so it cannot be driven from here.":
-    "Zdalne sterowanie jest wyłączone w tamtym Harbor, więc nie można nim sterować stąd.",
+    "Zdalne sterowanie jest wyłączone w tamtym HAVOC CINE, więc nie można nim sterować stąd.",
   "Remote control is off, so other Harbors can see this one but cannot drive it.":
-    "Zdalne sterowanie jest wyłączone, więc inne urządzenia Harbor widzą to urządzenie, ale nie mogą nim sterować.",
+    "Zdalne sterowanie jest wyłączone, więc inne urządzenia HAVOC CINE widzą to urządzenie, ale nie mogą nim sterować.",
   "Remote control is on, so other Harbors on this network can drive this one.":
-    "Zdalne sterowanie jest włączone, więc inne urządzenia Harbor w tej sieci mogą sterować tym urządzeniem.",
+    "Zdalne sterowanie jest włączone, więc inne urządzenia HAVOC CINE w tej sieci mogą sterować tym urządzeniem.",
   "Remote off": "Pilot wyłączony",
   "Remote server": "Serwer zdalny",
   "Remote streaming server": "Zdalny serwer strumieniowania",
   "Remote style": "Styl pilota",
   Remotes: "Piloty",
   "Remotes are served by the desktop app. Open these settings on your computer's Harbor to get the links.":
-    "Piloty są udostępniane przez aplikację komputerową. Otwórz te ustawienia w Harbor na komputerze, aby uzyskać łącza.",
+    "Piloty są udostępniane przez aplikację komputerową. Otwórz te ustawienia w HAVOC CINE na komputerze, aby uzyskać łącza.",
   "Remove all": "Usuń wszystko",
   "Remove all extensions ({n})": "Usuń wszystkie rozszerzenia ({n})",
   "Remove bookmark": "Usuń zakładkę",
@@ -662,7 +662,7 @@ const catalog10: Record<string, string> = {
   "Restart Harbor after the install completes.":
     "Po zakończeniu instalacji uruchom ponownie Harbor.",
   "Restart Harbor's own streaming server, then reload the stream once it is back. Desktop only.":
-    "Uruchom ponownie własny serwer strumieniowania Harbor, a następnie wczytaj strumień ponownie, gdy serwer wróci do działania. Tylko na komputerze.",
+    "Uruchom ponownie własny serwer strumieniowania HAVOC CINE, a następnie wczytaj strumień ponownie, gdy serwer wróci do działania. Tylko na komputerze.",
   "Restart engine": "Uruchom silnik ponownie",
   "Restart game": "Uruchom grę ponownie",
   "Restart streaming server": "Uruchom ponownie serwer strumieniowania",
@@ -671,7 +671,7 @@ const catalog10: Record<string, string> = {
   Restore: "Przywróć",
   "Restore + upscale. The best all-rounder for most anime.":
     "Przywracanie + skalowanie w górę. Najlepszy wszechstronny wybór do większości anime.",
-  "Restore Harbor's interface scale to 100%.": "Przywróć skalę interfejsu Harbor do 100%.",
+  "Restore Harbor's interface scale to 100%.": "Przywróć skalę interfejsu HAVOC CINE do 100%.",
   "Restore and reload": "Przywróć i uruchom ponownie",
   "Restore dismissed hints": "Przywróć odrzucone wskazówki",
   "Restore from a backup": "Przywróć z kopii zapasowej",

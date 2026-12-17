@@ -62,7 +62,7 @@ const catalog02: Record<string, string> = {
   "Both devices need to be on the same Wi-Fi network, and some guest networks block devices from seeing each other.":
     "Entrambi i dispositivi devono essere connessi alla stessa rete Wi-Fi e alcune reti per ospiti impediscono ai dispositivi di rilevarsi a vicenda.",
   "Both go in the boxes above. Harbor builds the URL for you.":
-    "Inseriscili entrambi nei campi qui sopra. Harbor creerà l'URL per te.",
+    "Inseriscili entrambi nei campi qui sopra. HAVOC CINE creerà l'URL per te.",
   Bottom: "In basso",
   "Bottom bar": "Barra inferiore",
   "Bottom center": "In basso al centro",
@@ -94,7 +94,7 @@ const catalog02: Record<string, string> = {
   "Bring trusted source packages aboard through Harbor’s isolated extension worker.":
     "Porta a bordo pacchetti di fonti affidabili tramite il worker isolato per le estensioni di Harbor.",
   "Bring your Letterboxd watchlist, diary, liked films and lists into Harbor via the Stremboxd bridge.":
-    "Importa in Harbor la lista di visione, il diario, i film che ti piacciono e le liste di Letterboxd tramite il bridge Stremboxd.",
+    "Importa in HAVOC CINE la lista di visione, il diario, i film che ti piacciono e le liste di Letterboxd tramite il bridge Stremboxd.",
   "Bring your lists with you": "Porta con te le tue liste",
   "Bring your own": "Usa i tuoi",
   "Bring your own avatars into the library.": "Importa i tuoi avatar nella raccolta.",
@@ -175,7 +175,7 @@ const catalog02: Record<string, string> = {
   "Built for desktop resolutions": "Progettato per risoluzioni desktop",
   "Built from IMDb's public datasets. Career ratings volume.":
     "Basato sui dataset pubblici di IMDb. Volume delle valutazioni nel corso della carriera.",
-  "Built into Harbor": "Integrato in Harbor",
+  "Built into Harbor": "Integrato in HAVOC CINE",
   "Built on Stremio": "Basato su Stremio",
   "Built-in peer-to-peer streaming, served from your own machine.":
     "Streaming peer-to-peer integrato, trasmesso dal tuo computer.",
@@ -216,7 +216,7 @@ const catalog02: Record<string, string> = {
   Caches: "Cache",
   Calendar: "Calendario",
   "Call these from onclick handlers or your theme JS. They are stable and safe: each one drives the real Harbor feature, so your chrome never goes stale when Harbor adds menu items.":
-    "Richiama queste funzioni dai gestori onclick o dal JS del tuo tema. Sono stabili e sicure: ognuna controlla una vera funzione di Harbor, così la tua interfaccia non diventa mai obsoleta quando Harbor aggiunge voci di menu.",
+    "Richiama queste funzioni dai gestori onclick o dal JS del tuo tema. Sono stabili e sicure: ognuna controlla una vera funzione di HAVOC CINE, così la tua interfaccia non diventa mai obsoleta quando HAVOC CINE aggiunge voci di menu.",
   "Cam-quality picture with audio plugged into the projector or a separate recorder. Sound is clean, but the image is still a theater capture. Better than CAM, far below a real release.":
     "Ripresa di qualità CAM con audio acquisito dal proiettore o da un registratore separato. Il suono è pulito, ma l'immagine è comunque ripresa in sala. Meglio di CAM, molto peggio di una vera versione.",
   "Camcorder rip": "Rip da videocamera",
@@ -242,7 +242,7 @@ const catalog02: Record<string, string> = {
   "Canvas height": "Altezza del canvas",
   "Canvas unavailable.": "Canvas non disponibile.",
   "Cap how much disk the cache can use. When it goes over, Harbor deletes the oldest files first. Enforced on launch and as streams close.":
-    "Limita lo spazio su disco utilizzabile dalla cache. Quando supera il limite, Harbor elimina prima i file meno recenti. Il limite viene applicato all'avvio e alla chiusura degli stream.",
+    "Limita lo spazio su disco utilizzabile dalla cache. Quando supera il limite, HAVOC CINE elimina prima i file meno recenti. Il limite viene applicato all'avvio e alla chiusura degli stream.",
   "Caps file size. Unknown sizes still pass.":
     "Limita le dimensioni dei file. Quelli di dimensioni sconosciute vengono comunque accettati.",
   "Captions in your language": "Sottotitoli nella tua lingua",
@@ -271,7 +271,7 @@ const catalog02: Record<string, string> = {
   "Catalogs & metadata": "Cataloghi e metadati",
   "Catalogs to show": "Cataloghi da mostrare",
   "Catch stremio:// install links inside Harbor":
-    "Intercetta in Harbor i link di installazione stremio://",
+    "Intercetta in HAVOC CINE i link di installazione stremio://",
   Categories: "Categorie",
   Cause: "Causa",
   "Celebrated actors": "Attori acclamati",
@@ -294,14 +294,14 @@ const catalog02: Record<string, string> = {
   "Change the order addons are tried in": "Cambia l'ordine in cui vengono provati gli Add-on",
   "Change your handle?": "Vuoi cambiare il tuo nome utente?",
   "Changes not saved to your Harbor account yet":
-    "Modifiche non ancora salvate nel tuo account Harbor",
+    "Modifiche non ancora salvate nel tuo account HAVOC CINE",
   "Changes you make below will be saved on this computer, but they will not reach your TV. This is a fault in Harbor, not something you did.":
-    "Le modifiche apportate qui sotto verranno salvate su questo computer, ma non arriveranno alla TV. È un problema di Harbor, non dipende da te.",
+    "Le modifiche apportate qui sotto verranno salvate su questo computer, ma non arriveranno alla TV. È un problema di HAVOC CINE, non dipende da te.",
   "Change…": "Cambia…",
   "Changing the location restarts the engine. Clearing removes all cached stream files right away; anything you reopen will re-fetch.":
     "Cambiando la posizione, il motore si riavvia. Lo svuotamento elimina subito tutti i file degli stream nella cache; quelli che riapri verranno scaricati di nuovo.",
   "Changing the metadata language reloads Harbor so the new language takes effect. Apply when you're done with the options above.":
-    "Cambiando la lingua dei metadati, Harbor si ricarica per applicarla. Applica le modifiche quando hai finito con le opzioni qui sopra.",
+    "Cambiando la lingua dei metadati, HAVOC CINE si ricarica per applicarla. Applica le modifiche quando hai finito con le opzioni qui sopra.",
   Channel: "Canale",
   "Channel categories": "Categorie dei canali",
   "Channel is taking a while": "Il canale sta impiegando più del previsto",
@@ -398,14 +398,14 @@ const catalog02: Record<string, string> = {
   "Choose manga download folder": "Scegli la cartella di download dei manga",
   "Choose manga folder": "Scegli la cartella dei manga",
   "Choose one season package. Harbor will match and download every available episode from it.":
-    "Scegli il pacchetto di una stagione. Harbor abbinerà e scaricherà tutti gli episodi disponibili al suo interno.",
+    "Scegli il pacchetto di una stagione. HAVOC CINE abbinerà e scaricherà tutti gli episodi disponibili al suo interno.",
   "Choose source": "Scegli sorgente",
   "Choose subtitles": "Scegli i sottotitoli",
   "Choose subtitles before playback": "Scegli i sottotitoli prima della riproduzione",
   "Choose the frame rate the subtitle was authored for.":
     "Scegli la frequenza dei fotogrammi per cui è stato creato il sottotitolo.",
   "Choose up to 5 movies or shows you already like. Harbor uses them to tune your featured picks and recommendations. Totally optional.":
-    "Scegli fino a 5 film o serie che ti piacciono già. Harbor li usa per personalizzare i contenuti in primo piano e i consigli. È del tutto facoltativo.",
+    "Scegli fino a 5 film o serie che ti piacciono già. HAVOC CINE li usa per personalizzare i contenuti in primo piano e i consigli. È del tutto facoltativo.",
   "Choose what happens when you hit Play on a title. Manual gives you full control over quality and source.":
     "Scegli cosa succede quando premi Riproduci su un titolo. La modalità manuale ti dà il pieno controllo su qualità e sorgente.",
   "Choose what shows, what stays hidden, and what sits up top.":
@@ -413,7 +413,7 @@ const catalog02: Record<string, string> = {
   "Choose where subtitle timing feedback appears and how large it is.":
     "Scegli dove visualizzare il feedback sulla sincronizzazione dei sottotitoli e quanto deve essere grande.",
   "Choose where you can grab Harbor to drag it around your screen.":
-    "Scegli da dove trascinare Harbor per spostarlo sullo schermo.",
+    "Scegli da dove trascinare HAVOC CINE per spostarlo sullo schermo.",
   "Choose which Simkl rails appear on your home screen.":
     "Scegli quali sezioni di Simkl mostrare nella schermata Home.",
   "Choose which badges appear by your name, and their order":
@@ -484,7 +484,7 @@ const catalog02: Record<string, string> = {
   "Clears the URL from Harbor. The Worker keeps running on Cloudflare.":
     "Rimuove l'URL da Harbor. Il Worker continua a funzionare su Cloudflare.",
   "Clears the saved URL so you can point Harbor at another relay.":
-    "Rimuove l'URL salvato per consentirti di collegare Harbor a un altro relay.",
+    "Rimuove l'URL salvato per consentirti di collegare HAVOC CINE a un altro relay.",
   Click: "Fai clic",
   "Click Activate in the email": "Fai clic su Attiva nell'email",
   "Click a line": "Fai clic su una riga",
@@ -499,7 +499,7 @@ const catalog02: Record<string, string> = {
   "Click any source to swap in place": "Fai clic su una sorgente per sostituirla direttamente",
   "Click anywhere to skip": "Fai clic ovunque per saltare",
   "Click below to open {name}'s setup page in Harbor's built-in browser. Pick your options. When you click Install on their page, Harbor catches the link automatically and updates the addon.":
-    "Fai clic qui sotto per aprire la pagina di configurazione di {name} nel browser integrato di Harbor. Scegli le opzioni. Quando fai clic su Installa nella pagina, Harbor intercetta automaticamente il link e aggiorna l'Add-on.",
+    "Fai clic qui sotto per aprire la pagina di configurazione di {name} nel browser integrato di Harbor. Scegli le opzioni. Quando fai clic su Installa nella pagina, HAVOC CINE intercetta automaticamente il link e aggiorna l'Add-on.",
   "Click below to open {name}'s setup page. Pick your options, then copy the install link it gives you and paste it below to update the addon.":
     "Fai clic qui sotto per aprire la pagina di configurazione di {name}. Scegli le opzioni, quindi copia il link di installazione fornito e incollalo qui sotto per aggiornare l'Add-on.",
   "Click the button below to open Cloudflare's Workers page.":
@@ -512,7 +512,7 @@ const catalog02: Record<string, string> = {
   "Click to copy": "Fai clic per copiare",
   "Click to cycle 100 / 75 / 50 / 25 / 0.": "Fai clic per passare tra 100 / 75 / 50 / 25 / 0.",
   "Click to open {name}'s setup page in Harbor's built-in browser. Pick your options. When you click Install on their page, Harbor catches the link automatically and updates the addon.":
-    "Fai clic per aprire la pagina di configurazione di {name} nel browser integrato di Harbor. Scegli le opzioni. Quando fai clic su Installa nella pagina, Harbor intercetta automaticamente il link e aggiorna l'Add-on.",
+    "Fai clic per aprire la pagina di configurazione di {name} nel browser integrato di Harbor. Scegli le opzioni. Quando fai clic su Installa nella pagina, HAVOC CINE intercetta automaticamente il link e aggiorna l'Add-on.",
   "Click to open {name}'s setup page. Pick your options, then copy the install link it gives you and paste it below to update the addon.":
     "Fai clic per aprire la pagina di configurazione di {name}. Scegli le opzioni, quindi copia il link di installazione fornito e incollalo qui sotto per aggiornare l'Add-on.",
   "Click to turn off": "Fai clic per disattivare",
@@ -532,7 +532,7 @@ const catalog02: Record<string, string> = {
   "Clock size": "Dimensioni dell'orologio",
   "Clock style": "Stile dell'orologio",
   Close: "Chiudi",
-  "Close Harbor?": "Chiudere Harbor?",
+  "Close Harbor?": "Chiudere HAVOC CINE?",
   "Close Manga selection": "Chiudi la selezione manga",
   "Close chapters": "Chiudi i capitoli",
   "Close eBook menu": "Chiudi il menu eBook",
@@ -555,7 +555,7 @@ const catalog02: Record<string, string> = {
   "Close zoom controls": "Chiudi i controlli dello zoom",
   "Close · Esc": "Chiudi · Esc",
   "Closing the window tucks Harbor into the tray instead of quitting, so it reopens instantly. Right-click the tray icon for quick controls, or pick Quit to exit fully.":
-    "Quando chiudi la finestra, Harbor viene ridotto nell'area di notifica anziché terminare, così si riapre all'istante. Fai clic con il pulsante destro sull'icona nell'area di notifica per accedere ai comandi rapidi oppure scegli Esci per chiuderlo del tutto.",
+    "Quando chiudi la finestra, HAVOC CINE viene ridotto nell'area di notifica anziché terminare, così si riapre all'istante. Fai clic con il pulsante destro sull'icona nell'area di notifica per accedere ai comandi rapidi oppure scegli Esci per chiuderlo del tutto.",
   Cloudflare: "Cloudflare",
   "Cloudflare Workers free tier:": "Piano gratuito di Cloudflare Workers:",
   "Cloudflare asks you to pick a name (this becomes {code}). Type any name (your first name works). Then click {b1}.":
@@ -563,7 +563,7 @@ const catalog02: Record<string, string> = {
   "Cloudflare shows API tokens only once. Save a copy now or you'll lose the ability to stop or redeploy this relay from Harbor.":
     "Cloudflare mostra i token API una sola volta. Salva subito una copia, altrimenti non potrai più arrestare o ridistribuire questo relay da Harbor.",
   "Cloudflare token form filled with name 'Harbor Relay' and one permission row set to Account / Workers Scripts / Edit":
-    'Modulo del token Cloudflare compilato con il nome "Harbor Relay" e una riga di autorizzazione impostata su Account / Workers Scripts / Edit',
+    'Modulo del token Cloudflare compilato con il nome "HAVOC CINE Relay" e una riga di autorizzazione impostata su Account / Workers Scripts / Edit',
   Code: "Codice",
   "Code expired": "Codice scaduto",
   "Code expires in {left}": "Il codice scade tra {left}",
@@ -586,7 +586,7 @@ const catalog02: Record<string, string> = {
   Combo: "Combinazione",
   "Come back here and hit {b1}. The Hello World can stay where it is. It's free and harmless.":
     "Torna qui e premi {b1}. Hello World può rimanere dov'è. È gratuito e innocuo.",
-  "Come back to Harbor and try casting again.": "Torna su Harbor e prova di nuovo a trasmettere.",
+  "Come back to Harbor and try casting again.": "Torna su HAVOC CINE e prova di nuovo a trasmettere.",
   "Come back tomorrow, or clear what you skipped in Settings.":
     "Torna domani oppure rimuovi nelle Impostazioni gli elementi che hai saltato.",
   Comedy: "Commedia",
@@ -605,10 +605,10 @@ const catalog02: Record<string, string> = {
   "Comments are hidden": "I commenti sono nascosti",
   "Hosted elsewhere": "Ospitato altrove",
   "A third party runs these plans. Harbor is not affiliated with them and receives nothing from a signup. Current pricing and terms are on their site.":
-    "Questi piani sono gestiti da terzi. Harbor non è affiliato e non riceve nulla da un’iscrizione. Prezzi e condizioni aggiornati sono sul loro sito.",
+    "Questi piani sono gestiti da terzi. HAVOC CINE non è affiliato e non riceve nulla da un’iscrizione. Prezzi e condizioni aggiornati sono sul loro sito.",
   "{name} can run on a hosted instance": "{name} può girare su un’istanza ospitata",
   "A third party operates this. Harbor is not affiliated with them, does not resell it, and receives nothing if you sign up. Whatever it costs and whatever it includes is on their site.":
-    "È gestito da terzi. Harbor non è affiliato, non lo rivende e non riceve nulla se ti iscrivi. Prezzo e contenuti sono sul loro sito.",
+    "È gestito da terzi. HAVOC CINE non è affiliato, non lo rivende e non riceve nulla se ti iscrivi. Prezzo e contenuti sono sul loro sito.",
   "Show comments": "Mostra i commenti",
   "Hide comments": "Nascondi i commenti",
   "Comments may take a moment to appear on Trakt":
@@ -670,12 +670,12 @@ const catalog02: Record<string, string> = {
   "Connect / Verify": "Collega / Verifica",
   "Connect AniList": "Collega AniList",
   "Connect AniList in Harbor on your computer to see your lists here.":
-    "Collega AniList in Harbor sul computer per vedere qui le tue liste.",
+    "Collega AniList in HAVOC CINE sul computer per vedere qui le tue liste.",
   "Connect Discord or Telegram and Harbor posts a message when something you follow is about to drop. Hit Test to send yourself a sample first.":
-    "Collega Discord o Telegram e Harbor pubblicherà un messaggio quando sta per uscire qualcosa che segui. Prima premi Test per inviarti un messaggio di prova.",
+    "Collega Discord o Telegram e HAVOC CINE pubblicherà un messaggio quando sta per uscire qualcosa che segui. Prima premi Test per inviarti un messaggio di prova.",
   "Connect MyAnimeList": "Collega MyAnimeList",
   "Connect MyAnimeList in Harbor on your computer to see your lists here.":
-    "Collega MyAnimeList in Harbor sul computer per vedere qui le tue liste.",
+    "Collega MyAnimeList in HAVOC CINE sul computer per vedere qui le tue liste.",
   "Connect Simkl": "Collega Simkl",
   "Connect TMDB": "Collega TMDB",
   "Connect Trakt": "Collega Trakt",
@@ -695,7 +695,7 @@ const catalog02: Record<string, string> = {
   "Connect any IPTV provider. Channels are sorted by category, EPG is pulled automatically when your provider supplies it, and playback runs through native libmpv.":
     "Collega qualsiasi provider IPTV. I canali vengono ordinati per categoria, i dati EPG vengono recuperati automaticamente se forniti dal provider e la riproduzione avviene tramite libmpv nativo.",
   "Connect books you own, trusted reading sources, and metadata services. Harbor keeps the shelf coherent while every source stays under your control.":
-    "Collega i libri che possiedi, fonti di lettura affidabili e servizi di metadati. Harbor mantiene lo scaffale coerente, mentre ogni fonte resta sotto il tuo controllo.",
+    "Collega i libri che possiedi, fonti di lettura affidabili e servizi di metadati. HAVOC CINE mantiene lo scaffale coerente, mentre ogni fonte resta sotto il tuo controllo.",
   "Connect to your computer to manage your library.":
     "Collegati al computer per gestire la tua raccolta.",
   "Connect your AniList account": "Collega il tuo account AniList",
@@ -791,7 +791,7 @@ const catalog02: Record<string, string> = {
   Controllers: "Controller",
   "Controllers / gamepad": "Controller / gamepad",
   "Controllers Harbor can see right now. Connect one over USB or Bluetooth and it shows up here.":
-    "I controller che Harbor rileva in questo momento. Collegane uno tramite USB o Bluetooth e apparirà qui.",
+    "I controller che HAVOC CINE rileva in questo momento. Collegane uno tramite USB o Bluetooth e apparirà qui.",
   Controls: "Comandi",
   "Controls & devices": "Comandi e dispositivi",
   "Convert your currency": "Convertire il denaro in un'altra valuta",
@@ -828,7 +828,7 @@ const catalog02: Record<string, string> = {
   "Copy theme": "Copia tema",
   "Copy your API Key": "Copia la tua API Key",
   "Copy your Harbor watchlist over to Trakt, or pull your Trakt watchlist into Harbor. Safe to run again, Trakt skips anything it already has.":
-    "Copia la tua Lista di Harbor su Trakt oppure importa la Lista di Trakt in Harbor. Puoi ripetere l'operazione in sicurezza: Trakt ignora gli elementi già presenti.",
+    "Copia la tua Lista di HAVOC CINE su Trakt oppure importa la Lista di Trakt in Harbor. Puoi ripetere l'operazione in sicurezza: Trakt ignora gli elementi già presenti.",
   "Copy {label} handle": "Copia l'handle di {label}",
   "Copy {text}": "Copia {text}",
   "Copy-paste starters for common customizations.":
@@ -1055,9 +1055,9 @@ const catalog02: Record<string, string> = {
   "Cozy Autumn Nights": "Accoglienti serate autunnali",
   Create: "Crea",
   "Create Custom Token": "Crea token personalizzato",
-  "Create Harbor account": "Crea un account Harbor",
+  "Create Harbor account": "Crea un account HAVOC CINE",
   "Create Token": "Crea token",
-  "Create a Harbor account": "Crea un account Harbor",
+  "Create a Harbor account": "Crea un account HAVOC CINE",
   "Create a folder by movie or series name": "Crea una cartella con il nome del Film o della Serie",
   "Create a free account to publish. No email required.":
     "Crea un account gratuito per pubblicare. Non serve un indirizzo email.",

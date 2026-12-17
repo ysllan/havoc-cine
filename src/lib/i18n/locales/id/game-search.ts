@@ -3,7 +3,7 @@ export default {
   "games.searchUi.rows": "Tampilan baris",
   "games.searchUi.aiPlaceholder": "Jelaskan game, suasana, atau yang ingin kamu mainkan…",
   "games.searchUi.guide": "Cari berdasarkan judul, lalu persempit hasil dengan filter.",
-  "games.searchUi.aiGuide": "Jelaskan yang kamu cari. Harbor memeriksa saran AI di katalog Steam.",
+  "games.searchUi.aiGuide": "Jelaskan yang kamu cari. HAVOC CINE memeriksa saran AI di katalog Steam.",
   "games.searchUi.web": "Konteks web",
   "games.searchUi.settings": "Pengaturan AI",
   "games.searchUi.setup": "Hubungkan penyedia AI",

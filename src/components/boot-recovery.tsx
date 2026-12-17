@@ -27,23 +27,26 @@ export function BootRecovery({
   );
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0a0a0a] px-6 text-white">
+    <div className="flex min-h-screen items-center justify-center bg-[#070709] px-6 text-[#f4f4f6]">
       <div
         role="alert"
-        className="w-full max-w-md rounded-2xl border border-white/10 bg-white/5 p-6 shadow-2xl"
+        className="w-full max-w-md rounded-2xl border border-white/10 bg-[#0f1014] p-6 shadow-[0_32px_80px_-20px_rgba(0,0,0,0.85),0_0_40px_-22px_rgba(225,29,46,0.28)]"
       >
-        <h1 className="text-lg font-semibold">Harbor could not finish starting</h1>
+        <div className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#e11d2e]">
+          HAVOC CINE
+        </div>
+        <h1 className="text-lg font-semibold">HAVOC CINE could not finish starting</h1>
         <p className="mt-2 text-sm leading-6 text-white/70">
           Your account data is still loading. Retry in a moment.
         </p>
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="mt-5 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-black hover:bg-white/90"
+          className="mt-5 rounded-lg bg-[#e11d2e] px-4 py-2 text-sm font-semibold text-white transition-all hover:brightness-110"
         >
           Retry
         </button>
-        <p className="mt-4 text-xs text-white/40">If this keeps happening, restart Harbor.</p>
+        <p className="mt-4 text-xs text-white/45">If this keeps happening, restart HAVOC CINE.</p>
       </div>
     </div>
   );

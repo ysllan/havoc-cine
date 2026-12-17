@@ -3,14 +3,14 @@ export default {
   "games.minecraft.discovery.searchCurseForge": "CurseForge durchsuchen",
   "games.minecraft.discovery.downloads": "Downloads",
   "games.minecraft.discovery.curseForgeBlocked":
-    "CurseForge lässt Harbor diesen Katalog derzeit nicht laden. Versuche es erneut oder öffne die Quelle.",
+    "CurseForge lässt HAVOC CINE diesen Katalog derzeit nicht laden. Versuche es erneut oder öffne die Quelle.",
   "games.minecraft.discovery.unavailable":
     "Dieses Verzeichnis konnte nicht geladen werden. Versuche es erneut.",
   "games.minecraft.discovery.openSource": "Quellwebsite öffnen",
   "games.minecraft.discovery.loadMore": "Mehr laden",
   "games.minecraft.discovery.servers": "Server",
   "games.minecraft.discovery.serverNote":
-    "Unabhängige Verzeichnisse. Harbor ist mit diesen Websites und Servern nicht verbunden. Zahlen stammen vom jeweiligen Verzeichnis.",
+    "Unabhängige Verzeichnisse. HAVOC CINE ist mit diesen Websites und Servern nicht verbunden. Zahlen stammen vom jeweiligen Verzeichnis.",
   "games.minecraft.discovery.searchServers": "Geladene Server durchsuchen",
   "games.minecraft.discovery.directory": "Verzeichnis",
   "games.minecraft.discovery.mode": "Spielmodus",
@@ -102,7 +102,7 @@ export default {
   "games.minecraft.update.chooseFile": ".mrpack-Datei wählen",
   "games.minecraft.update.restoreVersion": "{version} wiederherstellen",
   "games.minecraft.update.reviewNote":
-    "Prüfe alle Dateiänderungen vor dem Anwenden. Harbor bewahrt eine separate Kopie der vorherigen Instanz auf.",
+    "Prüfe alle Dateiänderungen vor dem Anwenden. HAVOC CINE bewahrt eine separate Kopie der vorherigen Instanz auf.",
   "games.minecraft.update.changeVersion": "Version ändern",
   "games.minecraft.update.download": "Download",
   "games.minecraft.update.recoveryCopy": "Sicherungskopie",
@@ -203,7 +203,7 @@ export default {
     "Schließe eine laufende Minecraft-Instanz, bevor du eine weitere startest.",
   "games.minecraft.java.title": "Java für diese Instanz",
   "games.minecraft.java.note": "Diese Minecraft-Version benötigt Java {version}.",
-  "games.minecraft.java.managed": "Mit Harbor installieren",
+  "games.minecraft.java.managed": "Mit HAVOC CINE installieren",
   "games.minecraft.java.installed": "Installiertes Java verwenden",
   "games.minecraft.java.manage": "Java verwalten",
 
@@ -223,7 +223,7 @@ export default {
   "games.minecraft.java.metadataError":
     "Ein passender Java-Download konnte nicht geprüft werden. Versuche es erneut.",
   "games.minecraft.java.managedNote":
-    "Harbor speichert diese Version in deiner Minecraft-Bibliothek.",
+    "HAVOC CINE speichert diese Version in deiner Minecraft-Bibliothek.",
   "games.minecraft.runtime.setup": "Spiel einrichten",
   "games.minecraft.runtime.note":
     "Installiere die offiziellen Spieldateien für diese Instanz. Deine Welten und Mods bleiben erhalten.",
@@ -245,7 +245,7 @@ export default {
   "games.minecraft.runtime.metadataError":
     "Diese Spieldateien konnten nicht geprüft werden. Versuche es später erneut.",
   "games.minecraft.runtime.legacyError":
-    "Diese Version verwendet ein Einrichtungs- oder Startformat, das Harbor noch nicht unterstützt.",
+    "Diese Version verwendet ein Einrichtungs- oder Startformat, das HAVOC CINE noch nicht unterstützt.",
   "games.minecraft.runtime.loaderError":
     "Das Einrichtungsformat dieses Loaders wird noch nicht unterstützt.",
   "games.minecraft.runtime.platformError":
@@ -259,7 +259,7 @@ export default {
   "games.minecraft.instances.import": "Paket importieren",
   "games.minecraft.instances.create": "Instanz erstellen",
   "games.minecraft.instances.desktop":
-    "Öffne Harbor auf dem Desktop, um lokale Instanzen zu erstellen und zu verwalten.",
+    "Öffne HAVOC CINE auf dem Desktop, um lokale Instanzen zu erstellen und zu verwalten.",
   "games.minecraft.instances.search": "Instanzen durchsuchen",
   "games.minecraft.instances.storage": "Speicherordner",
   "games.minecraft.instances.chooseFolder": "Speicherordner wählen",
@@ -328,7 +328,7 @@ export default {
   "games.minecraft.instances.loaderError":
     "Dieses Paket verwendet einen unbekannten oder widersprüchlichen Game-Loader.",
   "games.minecraft.instances.sourceError":
-    "Dieses Paket benötigt eine Downloadquelle, die Harbor nicht unterstützt.",
+    "Dieses Paket benötigt eine Downloadquelle, die HAVOC CINE nicht unterstützt.",
   "games.minecraft.instances.limitError":
     "Dieses Paket oder diese Bibliothek überschreitet die unterstützte Größe.",
   "games.minecraft.instances.busyError":
@@ -385,7 +385,7 @@ export default {
   "games.minecraft.account.title": "Dein Minecraft-Konto",
   "games.minecraft.account.intro":
     "Verbinde Microsoft, um deinen Skin und deine Umhänge zu sehen und eigene Designs anzuwenden.",
-  "games.minecraft.account.desktop": "Öffne Harbor Desktop, um dein Minecraft-Konto zu verbinden.",
+  "games.minecraft.account.desktop": "Öffne HAVOC CINE Desktop, um dein Minecraft-Konto zu verbinden.",
   "games.minecraft.account.setup":
     "Die Microsoft-Anmeldung ist in dieser Harbor-Version noch nicht eingerichtet. Skins kannst du weiterhin lokal bearbeiten.",
   "games.minecraft.account.codeNote": "Gib diesen Code auf der Microsoft-Anmeldeseite ein.",
@@ -418,7 +418,7 @@ export default {
   "games.minecraft.account.skinError":
     "Skin oder Umhang konnte nicht angewendet werden. Aktualisiere das Konto und versuche es erneut.",
   "games.minecraft.account.storeError":
-    "Harbor konnte das Konto auf diesem Gerät nicht sicher speichern.",
+    "HAVOC CINE konnte das Konto auf diesem Gerät nicht sicher speichern.",
   "games.minecraft.account.error": "Die Kontoanfrage ist fehlgeschlagen. Bitte erneut versuchen.",
   "games.minecraft.studio": "Skin-Studio",
   "games.minecraft.skinTitle": "Ganz dein Stil.",

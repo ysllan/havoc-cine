@@ -347,7 +347,7 @@ export const Hero = memo(function Hero({
         <div className="max-w-2xl">
           {rank && (
             <div className="group/rank relative mb-5 inline-flex self-start">
-              <div className="inline-flex cursor-help items-center gap-1.5 rounded-md bg-canvas/85 px-2.5 py-1 text-[12px] font-semibold text-ink">
+              <div className="inline-flex cursor-help items-center gap-1.5 rounded-md border border-accent/35 bg-canvas/90 px-2.5 py-1 text-[12px] font-semibold text-ink shadow-[0_6px_18px_-8px_rgba(225,29,46,0.35)]">
                 <TrendingUp size={12} className="text-accent" />
                 <span>
                   {t("#{position} in {label} Today", {
@@ -430,7 +430,7 @@ export const Hero = memo(function Hero({
                 e.stopPropagation();
                 openMeta({ ...meta, logo: logo ?? meta.logo });
               }}
-              className={`flex h-12 items-center gap-2.5 ${actionRadius} bg-ink px-7 text-[15px] font-semibold text-canvas transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]`}
+              className={`flex h-12 items-center gap-2.5 ${actionRadius} bg-accent px-7 text-[15px] font-semibold text-white shadow-[0_12px_30px_-8px_rgba(225,29,46,0.55)] transition-all duration-200 hover:scale-[1.03] hover:brightness-110 active:scale-[0.98]`}
             >
               <Play size={18} fill="currentColor" />
               {t("Play")}
@@ -441,7 +441,7 @@ export const Hero = memo(function Hero({
                   e.stopPropagation();
                   openMeta({ ...meta, logo: logo ?? meta.logo });
                 }}
-                className={`flex h-12 items-center gap-2.5 ${actionRadius} bg-canvas/80 px-6 text-[15px] font-medium text-ink transition-colors duration-200 hover:bg-canvas/95`}
+                className={`flex h-12 items-center gap-2.5 ${actionRadius} border border-edge bg-surface/85 px-6 text-[15px] font-medium text-ink backdrop-blur-md transition-all duration-200 hover:border-accent/45 hover:bg-elevated/95`}
               >
                 <Info size={18} strokeWidth={2} />
                 {t("More info")}
@@ -461,7 +461,7 @@ export const Hero = memo(function Hero({
                     videos: meta.videos,
                   });
                 }}
-                className={`flex h-12 items-center gap-2.5 ${actionRadius} bg-canvas/80 px-6 text-[15px] font-medium text-ink transition-colors duration-200 hover:bg-canvas/95`}
+                className={`flex h-12 items-center gap-2.5 ${actionRadius} border border-edge bg-surface/85 px-6 text-[15px] font-medium text-ink backdrop-blur-md transition-all duration-200 hover:border-accent/45 hover:bg-elevated/95`}
               >
                 {inWatchlist ? (
                   <Check size={18} strokeWidth={2.4} />

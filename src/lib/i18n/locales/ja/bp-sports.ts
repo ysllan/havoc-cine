@@ -17,7 +17,7 @@ const bpSports: Record<string, string> = {
   "Game finished": "試合終了",
   "Grand Prix weekend": "グランプリの週末",
   "Harbor couldn't reach the sports servers. Check the connection and open the event again.":
-    "Harborがスポーツのサーバーに接続できませんでした。接続を確認して、もう一度イベントを開いてください。",
+    "HAVOC CINEがスポーツのサーバーに接続できませんでした。接続を確認して、もう一度イベントを開いてください。",
   "Hide bench": "ベンチを非表示",
   "Hot right now": "いま話題のイベント",
   "If the broadcast asks you to sign in or confirm your age, open it in a browser.":
@@ -40,7 +40,7 @@ const bpSports: Record<string, string> = {
   "No matching addon listing yet. Browse every addon channel to look for the broadcast.":
     "一致するアドオンの項目はまだありません。すべてのアドオンチャンネルを表示して放送を探してください。",
   "No playlists yet. Add one in Live TV and Harbor will match its channels to fixtures.":
-    "プレイリストがまだありません。ライブTVで追加すると、Harborがそのチャンネルを試合日程と照合します。",
+    "プレイリストがまだありません。ライブTVで追加すると、HAVOC CINEがそのチャンネルを試合日程と照合します。",
   "No venue page published": "会場ページは公開されていません",
   "None of your channels match this fixture. Search your channels and pin the one that carries it.":
     "この試合に一致するチャンネルはありません。チャンネルを検索して、放送するチャンネルをピン留めしてください。",

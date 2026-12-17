@@ -71,7 +71,7 @@ const catalog12: Record<string, string> = {
   "Show on Discord": "Pokaż na Discordzie",
   "Show what you are listening to": "Pokaż, czego słuchasz",
   "Share the track, artist and album art while music plays, with a Listen in Harbor button.":
-    "Udostępniaj utwór, wykonawcę i okładkę albumu podczas odtwarzania muzyki wraz z przyciskiem «Listen in Harbor».",
+    "Udostępniaj utwór, wykonawcę i okładkę albumu podczas odtwarzania muzyki wraz z przyciskiem «Listen in HAVOC CINE».",
   "Show on home": "Pokaż na stronie głównej",
   "Show or hide the playback stats overlay.":
     "Pokaż lub ukryj nakładkę ze statystykami odtwarzania.",
@@ -139,7 +139,7 @@ const catalog12: Record<string, string> = {
   "Show your AniList profile picture as your Harbor avatar.":
     "Używaj zdjęcia profilowego AniList jako awatara Harbor.",
   "Show your Harbor profile picture on the community":
-    "Pokaż swoje zdjęcie profilowe Harbor w społeczności",
+    "Pokaż swoje zdjęcie profilowe HAVOC CINE w społeczności",
   "Show your Letterboxd card": "Pokaż swoją kartę Letterboxd",
   "Show your Simkl card": "Pokaż swoją kartę Simkl",
   "Show your favourite games, books and music on your profile":
@@ -206,11 +206,11 @@ const catalog12: Record<string, string> = {
     "Zaloguj się na karcie Moje motywy, aby dołączyć do rozmowy.",
   "Sign in from the sidebar after saving. Library and addons stay separate.":
     "Po zapisaniu zaloguj się z paska bocznego. Biblioteka i dodatki pozostaną oddzielne.",
-  "Sign in to Harbor": "Zaloguj się do Harbor",
-  "Sign in to Harbor to check availability.": "Zaloguj się do Harbor, aby sprawdzić dostępność.",
+  "Sign in to Harbor": "Zaloguj się do HAVOC CINE",
+  "Sign in to Harbor to check availability.": "Zaloguj się do HAVOC CINE, aby sprawdzić dostępność.",
   "Sign in to Stremio": "Zaloguj się do Stremio",
   "Sign in to Stremio first so Harbor knows which watchlist to sync.":
-    "Najpierw zaloguj się do Stremio, aby Harbor wiedział, którą listę do obejrzenia synchronizować.",
+    "Najpierw zaloguj się do Stremio, aby HAVOC CINE wiedział, którą listę do obejrzenia synchronizować.",
   "Sign in to Stremio first.": "Najpierw zaloguj się do Stremio.",
   "Sign in to Stremio first. The repair scans only the active profile's library.":
     "Najpierw zaloguj się do Stremio. Naprawa obejmuje tylko bibliotekę aktywnego profilu.",
@@ -233,7 +233,7 @@ const catalog12: Record<string, string> = {
   "Sign in to get a shareable link.": "Zaloguj się, aby uzyskać link do udostępnienia.",
   "Sign in to leave a comment": "Zaloguj się, aby dodać komentarz",
   "Sign in to mirror your Continue Watching, watchlist, and any addons you've already curated. Optional; Harbor works fully signed-out.":
-    "Zaloguj się, aby zsynchronizować sekcję Kontynuuj oglądanie, listę do obejrzenia oraz wszystkie wcześniej skonfigurowane dodatki. Jest to opcjonalne, Harbor działa w pełni bez logowania.",
+    "Zaloguj się, aby zsynchronizować sekcję Kontynuuj oglądanie, listę do obejrzenia oraz wszystkie wcześniej skonfigurowane dodatki. Jest to opcjonalne, HAVOC CINE działa w pełni bez logowania.",
   "Sign in to pick up where you left off.":
     "Zaloguj się, aby kontynuować od miejsca, w którym przerwano.",
   "Sign in to rate": "Zaloguj się, aby ocenić",
@@ -251,16 +251,16 @@ const catalog12: Record<string, string> = {
     "Zaloguj się przy użyciu serwera, nazwy użytkownika i hasła",
   "Sign in, or make an account": "Zaloguj się lub utwórz konto",
   "Sign out": "Wyloguj się",
-  "Sign out of Harbor": "Wyloguj się z Harbor",
-  "Sign out of Harbor account": "Wyloguj się z konta Harbor",
+  "Sign out of Harbor": "Wyloguj się z HAVOC CINE",
+  "Sign out of Harbor account": "Wyloguj się z konta HAVOC CINE",
   "Sign-in failed.": "Logowanie nie powiodło się.",
   "Signed in as {name}": "Zalogowano jako {name}",
   "Signed in as {username}": "Zalogowano jako {username}",
-  "Signed in to Harbor": "Zalogowano do Harbor",
-  "Signed in to your Harbor account": "Zalogowano na Twoje konto Harbor",
+  "Signed in to Harbor": "Zalogowano do HAVOC CINE",
+  "Signed in to your Harbor account": "Zalogowano na Twoje konto HAVOC CINE",
   "Signed in. Your library is on the TV.":
     "Zalogowano. Twoja biblioteka jest dostępna na telewizorze.",
-  "Signed out of Harbor": "Wylogowano z Harbor",
+  "Signed out of Harbor": "Wylogowano z HAVOC CINE",
   "Signing in to your Harbor account. Your profiles will appear in a moment.":
     "Logowanie do konta Harbor. Twoje profile pojawią się za chwilę.",
   "Signing in…": "Logowanie…",
@@ -307,7 +307,7 @@ const catalog12: Record<string, string> = {
   "Skip ad": "Pomiń reklamę",
   "Skip for now": "Pomiń na razie",
   "Skip if you'd rather just use Cinemeta. Harbor still works, you'll just see fewer rails.":
-    "Pomiń, jeśli wolisz korzystać tylko z Cinemeta. Harbor nadal będzie działać, ale zobaczysz mniej sekcji.",
+    "Pomiń, jeśli wolisz korzystać tylko z Cinemeta. HAVOC CINE nadal będzie działać, ale zobaczysz mniej sekcji.",
   "Skip injected ad": "Pomiń wstrzykniętą reklamę",
   "Skip injected ad?": "Pominąć wstawioną reklamę?",
   "Skip injected ads automatically": "Automatycznie pomijaj wstawione reklamy",
@@ -316,18 +316,18 @@ const catalog12: Record<string, string> = {
   "Skip intros and credits": "Pomijaj czołówki i napisy końcowe",
   "Skip setup": "Pomiń konfigurację",
   "Skip the 'stream over peer-to-peer?' prompt and start uncached torrents immediately. Harbor remembers your choice after the first confirmation anyway.":
-    "Pomijaj pytanie „Odtworzyć strumień przez sieć peer-to-peer?” i od razu uruchamiaj torrenty, których nie ma w pamięci podręcznej. Po pierwszym potwierdzeniu Harbor i tak zapamięta Twój wybór.",
+    "Pomijaj pytanie „Odtworzyć strumień przez sieć peer-to-peer?” i od razu uruchamiaj torrenty, których nie ma w pamięci podręcznej. Po pierwszym potwierdzeniu HAVOC CINE i tak zapamięta Twój wybór.",
   "Skip the launch": "Pomiń ekran startowy",
   "Skip these tracks": "Pomiń te ścieżki",
   "Skip this and Harbor runs on Cinemeta. You just see fewer rows.":
-    "Możesz to pominąć, a Harbor będzie korzystać z Cinemeta. Zobaczysz tylko mniej rzędów.",
+    "Możesz to pominąć, a HAVOC CINE będzie korzystać z Cinemeta. Zobaczysz tylko mniej rzędów.",
   "Skip this and Harbor still works. Your library just stays local.":
-    "Możesz to pominąć, a Harbor nadal będzie działać. Biblioteka pozostanie tylko lokalna.",
+    "Możesz to pominąć, a HAVOC CINE nadal będzie działać. Biblioteka pozostanie tylko lokalna.",
   "Skip to the next episode if available.": "Przejdź do następnego odcinka, jeśli jest dostępny.",
   "Skip to the previous episode if available.":
     "Przejdź do poprzedniego odcinka, jeśli jest dostępny.",
   "Skip, I can do this later": "Pomiń, mogę zrobić to później",
-  "Skip, let Harbor choose": "Pomiń, niech Harbor wybierze",
+  "Skip, let Harbor choose": "Pomiń, niech HAVOC CINE wybierze",
   "Skipped, not rated or not supported": "Pominięto, nie oceniono lub brak obsługi",
   "Sleep at end": "Uśpij po zakończeniu",
   "Sleep at end of episode": "Uśpij po zakończeniu odcinka",
@@ -367,7 +367,7 @@ const catalog12: Record<string, string> = {
   "Smooth motion": "Płynny ruch",
   "Smooth motion (interpolation) & SVP": "Płynny ruch (interpolacja) i SVP",
   "Smooth motion runs on the bundled mpv engine in the Harbor desktop app. It has no effect in the browser.":
-    "Płynny ruch działa w aplikacji komputerowej Harbor za pośrednictwem dołączonego silnika mpv. Nie ma wpływu na odtwarzanie w przeglądarce.",
+    "Płynny ruch działa w aplikacji komputerowej HAVOC CINE za pośrednictwem dołączonego silnika mpv. Nie ma wpływu na odtwarzanie w przeglądarce.",
   "Smooth on weak PCs": "Płynne odtwarzanie na słabszych komputerach",
   "Smooth scrolling": "Płynne przewijanie",
   "Smoothing off": "Wygładzanie wyłączone",
@@ -416,7 +416,7 @@ const catalog12: Record<string, string> = {
   "Sorry this one is not better. Tell us what went wrong and we will fix it for you.":
     "Przykro nam, że ta wersja nie jest lepsza. Opisz, co poszło nie tak, a postaramy się to naprawić.",
   "Sorry, Harbor crashed the last time it was running. You can review the details and choose whether to send a report.":
-    "Niestety podczas ostatniego uruchomienia Harbor uległ awarii. Możesz przejrzeć szczegóły i zdecydować, czy wysłać raport.",
+    "Niestety podczas ostatniego uruchomienia HAVOC CINE uległ awarii. Możesz przejrzeć szczegóły i zdecydować, czy wysłać raport.",
   Sort: "Sortuj",
   "Sort by": "Sortuj według",
   "Sort by source": "Sortuj według źródła",
@@ -447,7 +447,7 @@ const catalog12: Record<string, string> = {
   Sources: "Źródła",
   "Sources & library": "Źródła i biblioteka",
   "Sources Harbor flagged as broken. Clear to give them another chance.":
-    "Źródła oznaczone przez Harbor jako niedziałające. Wyczyść, aby dać im kolejną szansę.",
+    "Źródła oznaczone przez HAVOC CINE jako niedziałające. Wyczyść, aby dać im kolejną szansę.",
   "Sources are not cached for this title. Open the picker page to refresh.":
     "Źródła tego tytułu nie znajdują się w pamięci podręcznej. Otwórz stronę wyboru, aby je odświeżyć.",
   "Sources by addon": "Źródła według dodatku",
@@ -594,7 +594,7 @@ const catalog12: Record<string, string> = {
   "Stop feeding the hero carousel (back to automatic)":
     "Przestań zasilać główną karuzelę (powrót do trybu automatycznego)",
   "Stop playback when you minimize Harbor or send it to the tray.":
-    "Zatrzymuj odtwarzanie po zminimalizowaniu Harbor lub schowaniu go do zasobnika.",
+    "Zatrzymuj odtwarzanie po zminimalizowaniu HAVOC CINE lub schowaniu go do zasobnika.",
   "Stop playback whenever another window takes focus.":
     "Zatrzymuj odtwarzanie, gdy inne okno przejmie fokus.",
   "Stop recording": "Zatrzymaj nagrywanie",
@@ -612,7 +612,7 @@ const catalog12: Record<string, string> = {
     "Zapobiega odtwarzaniu przez telewizor przez całą noc w pustym pokoju.",
   Storage: "Pamięć",
   "Storage is full. Clear Harbor cache storage, then try saving again.":
-    "Pamięć jest pełna. Wyczyść pamięć podręczną Harbor, a następnie spróbuj zapisać ponownie.",
+    "Pamięć jest pełna. Wyczyść pamięć podręczną HAVOC CINE, a następnie spróbuj zapisać ponownie.",
   "Storage location": "Lokalizacja przechowywania",
   "Storage overview": "Przegląd pamięci",
   "Store each title in its own folder with its EPUB or PDF":
@@ -649,9 +649,9 @@ const catalog12: Record<string, string> = {
   "Stream switcher": "Przełącznik strumieni",
   "Stream this via peer-to-peer?": "Odtworzyć ten materiał przez sieć peer-to-peer?",
   "Stream torrents straight from Harbor's built-in engine when you have no debrid set up, or a torrent isn't cached. This connects to peers over your own connection. Turn off to only ever play debrid and direct links.":
-    "Odtwarzaj torrenty bezpośrednio z wbudowanego silnika Harbor, gdy nie masz skonfigurowanej usługi debrid lub torrent nie znajduje się w pamięci podręcznej. Powoduje to łączenie z peerami przez Twoje połączenie. Wyłącz tę opcję, aby odtwarzać wyłącznie linki debrid i bezpośrednie.",
+    "Odtwarzaj torrenty bezpośrednio z wbudowanego silnika HAVOC CINE, gdy nie masz skonfigurowanej usługi debrid lub torrent nie znajduje się w pamięci podręcznej. Powoduje to łączenie z peerami przez Twoje połączenie. Wyłącz tę opcję, aby odtwarzać wyłącznie linki debrid i bezpośrednie.",
   "Stream torrents through Harbor's own Rust peer-to-peer engine instead of the bundled Stremio Server. Falls back automatically if it can't connect. Status and a self-test live in the Local engine card below.":
-    "Strumieniuj torrenty przez własny silnik peer-to-peer Harbor napisany w języku Rust zamiast przez dołączony Stremio Server. Jeśli połączenie się nie powiedzie, automatycznie użyte zostanie rozwiązanie zapasowe. Stan i autotest znajdują się na karcie Silnik lokalny poniżej.",
+    "Strumieniuj torrenty przez własny silnik peer-to-peer HAVOC CINE napisany w języku Rust zamiast przez dołączony Stremio Server. Jeśli połączenie się nie powiedzie, automatycznie użyte zostanie rozwiązanie zapasowe. Stan i autotest znajdują się na karcie Silnik lokalny poniżej.",
   "Streamer release rule": "Reguła premiery dla serwisu streamingowego",
   Streamers: "Serwisy streamingowe",
   Streaming: "Streaming",

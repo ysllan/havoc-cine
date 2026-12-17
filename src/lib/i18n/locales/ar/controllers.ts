@@ -3,15 +3,15 @@ const controllers: Record<string, string> = {
   "Controllers / gamepad": "أذرع التحكم / ذراع الألعاب",
   "Controller support": "دعم ذراع التحكم",
   "Use a game controller to browse Harbor and control playback. Works with Xbox, PlayStation, and most USB or Bluetooth gamepads.":
-    "استخدم ذراع تحكم ألعاب لتصفح Harbor والتحكم في التشغيل. يعمل مع Xbox وPlayStation ومعظم أذرع التحكم عبر USB أو Bluetooth.",
+    "استخدم ذراع تحكم ألعاب لتصفح HAVOC CINE والتحكم في التشغيل. يعمل مع Xbox وPlayStation ومعظم أذرع التحكم عبر USB أو Bluetooth.",
   "Use a game controller to browse Harbor and control playback. Tune the sticks and see the button map.":
-    "استخدم ذراع تحكم ألعاب لتصفح Harbor والتحكم في التشغيل. اضبط العصي وراجع خريطة الأزرار.",
+    "استخدم ذراع تحكم ألعاب لتصفح HAVOC CINE والتحكم في التشغيل. اضبط العصي وراجع خريطة الأزرار.",
   "Enable controller": "تفعيل ذراع التحكم",
   "When on, a connected controller moves focus around Harbor and drives the player. Turn it off to ignore all controllers.":
-    "عند التفعيل، يحرّك ذراع التحكم المتصل التركيز داخل Harbor ويتحكم في المشغّل. أوقفه لتجاهل جميع أذرع التحكم.",
+    "عند التفعيل، يحرّك ذراع التحكم المتصل التركيز داخل HAVOC CINE ويتحكم في المشغّل. أوقفه لتجاهل جميع أذرع التحكم.",
   "Connected controllers": "أذرع التحكم المتصلة",
   "Controllers Harbor can see right now. Connect one over USB or Bluetooth and it shows up here.":
-    "أذرع التحكم التي يكتشفها Harbor الآن. وصّل واحدًا عبر USB أو Bluetooth وسيظهر هنا.",
+    "أذرع التحكم التي يكتشفها HAVOC CINE الآن. وصّل واحدًا عبر USB أو Bluetooth وسيظهر هنا.",
   "No controllers detected. Connect one over USB or Bluetooth.":
     "لم يتم اكتشاف أي ذراع تحكم. وصّل واحدًا عبر USB أو Bluetooth.",
   Connected: "متصل",

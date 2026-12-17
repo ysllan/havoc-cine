@@ -6,7 +6,7 @@ const musicCast: Record<string, string> = {
   "music.cast.empty":
     "Aucune enceinte compatible trouvée. Vérifiez le réseau et relancez la recherche.",
   "music.cast.compatibility":
-    "La compatibilité Sonos et Marantz dépend du modèle. Harbor utilise DLNA ou Chromecast ; AirPlay 2 n’est pas pris en charge.",
+    "La compatibilité Sonos et Marantz dépend du modèle. HAVOC CINE utilise DLNA ou Chromecast ; AirPlay 2 n’est pas pris en charge.",
   "music.cast.airplay": "L’audio AirPlay 2 n’est pas pris en charge dans Harbor.",
   "music.cast.unsupportedDevice":
     "Le protocole de cet appareil n’est pas pris en charge pour la musique.",
@@ -20,11 +20,11 @@ const musicCast: Record<string, string> = {
     "La recherche d’enceintes a échoué. Vérifiez votre réseau et réessayez.",
   "music.cast.controlFailed": "L’enceinte n’a pas confirmé la commande. Vérifiez-la et réessayez.",
   "music.cast.desktop":
-    "Utilisez l’application de bureau Harbor pour rechercher des enceintes réseau.",
+    "Utilisez l’application de bureau HAVOC CINE pour rechercher des enceintes réseau.",
   "music.cast.spotify":
     "L’audio protégé de Spotify ne peut pas être envoyé ainsi. Utilisez Spotify Connect dans Spotify.",
   "music.cast.local":
-    "Harbor ne peut pas encore partager de fichiers locaux avec des enceintes. Choisissez une source audio en ligne.",
+    "HAVOC CINE ne peut pas encore partager de fichiers locaux avec des enceintes. Choisissez une source audio en ligne.",
   "music.cast.unsupportedStream":
     "Cette source n’a pas fourni de flux audio compatible. Choisissez une autre source.",
   "music.cast.disconnected":
@@ -33,7 +33,7 @@ const musicCast: Record<string, string> = {
   "music.cast.stop": "Arrêter la diffusion",
   "music.cast.selected": "Sélectionné",
   "music.cast.eqHelp":
-    "L’égaliseur et le gain de Harbor ne concernent que cet ordinateur. Réglez le volume sur votre enceinte.",
+    "L’égaliseur et le gain de HAVOC CINE ne concernent que cet ordinateur. Réglez le volume sur votre enceinte.",
   "music.cast.loading": "Connexion à l’enceinte…",
   "music.cast.playing": "Lecture sur l’enceinte",
   "music.cast.paused": "En pause sur l’enceinte",

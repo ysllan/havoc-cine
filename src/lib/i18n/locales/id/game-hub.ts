@@ -29,9 +29,9 @@ const gameHub: Record<string, string> = {
   "games.hub.how": "Cara memainkan ROM hack",
   "games.hub.stepFind": "Buka hack untuk menemukan situs proyek dan game asli yang diperlukan.",
   "games.hub.stepPatch":
-    "Pilih ROM asli dan patch BPS atau IPS. Harbor memeriksa keduanya dan menyimpan salinan terpisah.",
+    "Pilih ROM asli dan patch BPS atau IPS. HAVOC CINE memeriksa keduanya dan menyimpan salinan terpisah.",
   "games.hub.stepPlay":
-    "Tambahkan salinan ke pustaka. Mainkan sistem yang didukung di Harbor atau gunakan emulator yang telah diatur.",
+    "Tambahkan salinan ke pustaka. Mainkan sistem yang didukung di HAVOC CINE atau gunakan emulator yang telah diatur.",
   "games.hub.byOriginal": "Hack menurut game asli",
   "games.hub.allHacks": "Jelajahi semua hack",
   "games.hub.baseUnlisted": "Game asli tidak dicantumkan",

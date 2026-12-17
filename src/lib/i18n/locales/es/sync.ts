@@ -38,7 +38,7 @@ const sync: Record<string, string> = {
   "Keep chat history open": "Mantener abierto el historial del chat",
   "Shows earlier messages over the video": "Muestra los mensajes anteriores sobre el vídeo",
   "Harbor's public relay has not rolled out the latest protocol yet.":
-    "El retransmisor público de Harbor aún no ha implementado el protocolo más reciente.",
+    "El retransmisor público de HAVOC CINE aún no ha implementado el protocolo más reciente.",
   "Invite link": "Enlace de invitación",
   "Invite via link": "Invitar mediante un enlace",
   "It updates automatically; nothing to do.":
@@ -73,7 +73,7 @@ const sync: Record<string, string> = {
     "Pide a los invitados que elijan en lugar de asignarlos automáticamente",
   "Ready to save": "Listo para guardar",
   "Redeploy it to get the latest Watch Together fixes. Harbor's public relay updates on its own.":
-    "Vuelve a implementarlo para obtener las correcciones más recientes de Ver juntos. El relé público de Harbor se actualiza automáticamente.",
+    "Vuelve a implementarlo para obtener las correcciones más recientes de Ver juntos. El relé público de HAVOC CINE se actualiza automáticamente.",
   "Relay outdated. Your self-hosted relay is running an older version.":
     "El retransmisor está desactualizado. Tu retransmisor autoalojado ejecuta una versión anterior.",
   "Remove from AniList": "Quitar de AniList",
@@ -100,7 +100,7 @@ const sync: Record<string, string> = {
   "Start a room first.": "Primero inicia una sala.",
   "Starting…": "Iniciando…",
   "Sync and track movies, shows, and anime across everything you use. Harbor marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
-    "Sincroniza y lleva un registro de películas, series y anime en todos tus dispositivos. Harbor marca en Simkl como visto lo que terminas y mantiene actualizada tu lista de pendientes. Gratis en simkl.com.",
+    "Sincroniza y lleva un registro de películas, series y anime en todos tus dispositivos. HAVOC CINE marca en Simkl como visto lo que terminas y mantiene actualizada tu lista de pendientes. Gratis en simkl.com.",
   "Sync subtitles via text": "Sincronizar subtítulos mediante texto",
   "Sync unavailable": "Sincronización no disponible",
   "Sync via text": "Sincronizar mediante texto",

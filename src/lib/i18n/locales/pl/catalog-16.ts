@@ -9,7 +9,7 @@ const catalog16: Record<string, string> = {
   "mpv on the desktop app, HTML5 in the browser. The right engine without thinking about it.":
     "mpv w aplikacji komputerowej, HTML5 w przeglądarce. Zawsze właściwy silnik, bez zastanawiania się.",
   "n/a": "nie dot.",
-  "name it Harbor, hit": "nazwij go Harbor i kliknij",
+  "name it Harbor, hit": "nazwij go HAVOC CINE i kliknij",
   "natural-harmonia-gropius/hdr-toys": "natural-harmonia-gropius/hdr-toys",
   new: "nowość",
   "next airs in {count}d": "następny odcinek za {count} dni",
@@ -93,7 +93,7 @@ const catalog16: Record<string, string> = {
   stats: "statystyki",
   "stremio:// link": "Link stremio://",
   "stremio:// links now open in the Stremio app. Harbor will only install when you trigger it from inside Harbor.":
-    "Łącza stremio:// otwierają się teraz w aplikacji Stremio. Harbor będzie instalować tylko wtedy, gdy uruchomisz instalację z poziomu Harbor.",
+    "Łącza stremio:// otwierają się teraz w aplikacji Stremio. HAVOC CINE będzie instalować tylko wtedy, gdy uruchomisz instalację z poziomu Harbor.",
   "stremio://… or https://…/manifest.json": "stremio://… lub https://…/manifest.json",
   "stub files": "pliki szczątkowe",
   "study, character, quote": "nauka, postać, cytat",
@@ -250,7 +250,7 @@ const catalog16: Record<string, string> = {
   "{count} slots reskinned": "Zmieniono wygląd {count} miejsc",
   "{count} sources": "{count} źródeł",
   "{count} tracker request blocked this session. Harbor itself sends zero telemetry.":
-    "W tej sesji zablokowano {count} żądań trackera. Sam Harbor nie wysyła żadnych danych telemetrycznych.",
+    "W tej sesji zablokowano {count} żądań trackera. Sam HAVOC CINE nie wysyła żadnych danych telemetrycznych.",
   "{count} views": "{count} wyświetleń",
   "{count} vols": "{count} tomów",
   "{count} volume": "{count} tomów",
@@ -270,13 +270,13 @@ const catalog16: Record<string, string> = {
   "{count}w ago": "{count} tyg. temu",
   "{count}y ago": "{count} lat temu",
   "{deviceLabel} can't decode this stream natively ({reasons}). Harbor uses ffmpeg to convert it into a format your TV understands.":
-    "{deviceLabel} nie może natywnie zdekodować tego strumienia ({reasons}). Harbor używa ffmpeg, aby przekonwertować go na format obsługiwany przez telewizor.",
+    "{deviceLabel} nie może natywnie zdekodować tego strumienia ({reasons}). HAVOC CINE używa ffmpeg, aby przekonwertować go na format obsługiwany przez telewizor.",
   "{deviceLabel} can't play this stream ({reasons}) and none of the {count} available alternatives match its capabilities.":
     "{deviceLabel} nie może odtworzyć tego strumienia ({reasons}), a żaden z {count} dostępnych wariantów nie odpowiada możliwościom urządzenia.",
   '{deviceLabel} can\'t play this stream ({reasons}). Click "Pick another" first to load alternatives, then try casting again.':
     "{deviceLabel} nie może odtworzyć tego strumienia ({reasons}). Najpierw kliknij „Wybierz inne”, aby wczytać alternatywy, a następnie spróbuj ponownie przesłać strumień.",
   "{deviceName} is an audio-only device. Harbor can't transcode video to audio yet, so this device can only stream audio files. Pick a TV, Chromecast, or display-equipped device to stream video.":
-    "{deviceName} jest urządzeniem obsługującym tylko dźwięk. Harbor nie potrafi jeszcze transkodować obrazu na dźwięk, dlatego to urządzenie może strumieniować wyłącznie pliki audio. Aby strumieniować wideo, wybierz telewizor, Chromecast lub urządzenie z wyświetlaczem.",
+    "{deviceName} jest urządzeniem obsługującym tylko dźwięk. HAVOC CINE nie potrafi jeszcze transkodować obrazu na dźwięk, dlatego to urządzenie może strumieniować wyłącznie pliki audio. Aby strumieniować wideo, wybierz telewizor, Chromecast lub urządzenie z wyświetlaczem.",
   "{done} of {total}": "{done} z {total}",
   "{done} of {total} films picked.": "Wybrano {done} z {total} filmów.",
   "{done} of {total} picked": "Wybrano {done} z {total}",
@@ -335,7 +335,7 @@ const catalog16: Record<string, string> = {
   "{name} is over 100 MB.": "Plik {name} przekracza 100 MB.",
   "{name} is taken": "Nazwa {name} jest zajęta",
   "{name} left the video": "{name} opuszcza film",
-  "{name} on Harbor": "{name} w Harbor",
+  "{name} on Harbor": "{name} w HAVOC CINE",
   "{name} reached {count} five-star ratings": "{name} ma już {count} pięciogwiazdkowych ocen",
   "{name} started watching": "{name} rozpoczął oglądanie",
   "{name} wants you here": "{name} zaprasza tutaj",
@@ -351,7 +351,7 @@ const catalog16: Record<string, string> = {
   "{n} / {max} lists": "{n} / {max} list",
   "{n} / {max} titles": "{n} / {max} tytułów",
   "{n} GB": "{n} GB",
-  "{n} Harbor icons": "{n} ikon Harbor",
+  "{n} Harbor icons": "{n} ikon HAVOC CINE",
   "{n} LIVE": "{n} NA ŻYWO",
   "{n} addon loading": "Ładowanie {n} dodatku",
   "{n} addons loading": "Wczytywanie {n} dodatków",
@@ -407,7 +407,7 @@ const catalog16: Record<string, string> = {
   "{n} on": "Włączonych: {n}",
   "{n} on Trakt": "{n} pozycji w Trakt",
   "{n} options active": "{n} aktywnych opcji",
-  "{n} other Harbors": "{n} innych Harborów",
+  "{n} other Harbors": "{n} innych HAVOC CINEów",
   "{n} picks, refreshed daily": "{n} propozycji, odświeżanych codziennie",
   "{n} px": "{n} pikseli",
   "{n} ratings were saved before you stopped.": "Przed zatrzymaniem zapisano {n} ocen.",
@@ -430,7 +430,7 @@ const catalog16: Record<string, string> = {
   "{n} titles together": "{n} wspólnych tytułów",
   "{n} titles you like": "{n} lubianych tytułów",
   "{n} tracker requests blocked this session. Harbor itself sends zero telemetry.":
-    "W tej sesji zablokowano {n} żądań elementów śledzących. Sam Harbor nie wysyła żadnych danych telemetrycznych.",
+    "W tej sesji zablokowano {n} żądań elementów śledzących. Sam HAVOC CINE nie wysyła żadnych danych telemetrycznych.",
   "{n} tracks": "{n} ścieżek",
   "{n} uncached hidden": "Ukryto {n} niebuforowanych pozycji",
   "{n} versions": "{n} wersji",
@@ -485,7 +485,7 @@ const catalog16: Record<string, string> = {
   "{title} cover": "Okładka „{title}”",
   "{title} image viewer": "Przeglądarka obrazów: {title}",
   "{title} internal cover": "Wewnętrzna okładka „{title}”",
-  "{title} on Harbor": "{title} w Harbor",
+  "{title} on Harbor": "{title} w HAVOC CINE",
   "{title} overview": "Opis: {title}",
   "{title} poster": "Plakat {title}",
   "{title} trailer": "Zwiastun: {title}",

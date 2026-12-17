@@ -112,17 +112,10 @@ export function DraculaSidebar() {
               <HarborMark className="harbor-dracula-moon h-7 w-7 shrink-0 text-accent drop-shadow-[0_0_10px_var(--color-accent-soft)] lg:h-[26px] lg:w-[26px]" />
               {!collapsed && (
                 <span
-                  className="hidden text-[40px] font-medium leading-none tracking-tight lg:inline"
-                  style={{ fontFamily: "var(--font-display)", transform: "translateY(1px)" }}
+                  className="hidden text-[18px] font-bold tracking-[0.08em] leading-none lg:inline"
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
-                  Harb
-                  <span
-                    className="inline-block"
-                    style={{ transform: "rotate(8deg)", transformOrigin: "50% 65%" }}
-                  >
-                    o
-                  </span>
-                  r
+                  HAVOC <span className="text-accent">CINE</span>
                 </span>
               )}
             </button>

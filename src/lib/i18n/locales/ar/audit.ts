@@ -11,7 +11,7 @@ const audit: Record<string, string> = {
   "Back on TMDB, click your avatar in the top right and choose Settings from the menu.":
     "بعد العودة إلى TMDB، اضغط صورتك الشخصية أعلى اليسار واختر «الإعدادات» من القائمة.",
   "Back on the API page, scroll to the bottom. Copy the value under API Key and paste it into Harbor. Harbor saves it on its own.":
-    "بعد العودة إلى صفحة API، مرّر إلى الأسفل. انسخ القيمة الموجودة تحت API Key والصقها في Harbor. سيحفظها Harbor تلقائيًا.",
+    "بعد العودة إلى صفحة API، مرّر إلى الأسفل. انسخ القيمة الموجودة تحت API Key والصقها في Harbor. سيحفظها HAVOC CINE تلقائيًا.",
   "Bring your own keys": "استخدم مفاتيح API الخاصة بك",
   "Choose API in the sidebar": "اختر API من الشريط الجانبي",
   "Click Activate in the email": "اضغط «تفعيل» في رسالة البريد الإلكتروني",
@@ -37,7 +37,7 @@ const audit: Record<string, string> = {
     "بعد التسجيل مباشرةً، يخبرك TMDB بأن الحساب لم يُفعّل بعد. لا توجد مشكلة، فرسالة التفعيل في طريقها إليك.",
   "Say it is for personal use": "حدّد أنه للاستخدام الشخصي",
   "Sets streaming availability and the Now Playing release window. Pick a country and Harbor offers to match the interface, metadata, subtitle, and audio languages to it.":
-    "يحدّد توفر خدمات البث ونافذة إصدارات «يُعرض الآن». اختر بلدًا وسيعرض Harbor مطابقة لغات الواجهة والبيانات الوصفية والترجمة والصوت معه.",
+    "يحدّد توفر خدمات البث ونافذة إصدارات «يُعرض الآن». اختر بلدًا وسيعرض HAVOC CINE مطابقة لغات الواجهة والبيانات الوصفية والترجمة والصوت معه.",
   "Sign in, or make an account": "سجّل الدخول أو أنشئ حسابًا",
   "TMDB Rating": "تقييم TMDB",
   "TMDB asks what the key is for. Choose Yes, this is for my own personal use only.":
@@ -69,12 +69,12 @@ const audit: Record<string, string> = {
     "يعرّف repo.json الإضافة وإصدارها. ويتولى example.plugin.js إرجاع التصفية وتنظيف العناوين والمجلدات والفصول والتواريخ والمشاهدات.",
 
   "Changing the metadata language reloads Harbor so the new language takes effect. Apply when you're done with the options above.":
-    "يؤدي تغيير لغة البيانات الوصفية إلى إعادة تحميل Harbor لتطبيق اللغة الجديدة. اضغط «تطبيق» بعد الانتهاء من الخيارات أعلاه.",
+    "يؤدي تغيير لغة البيانات الوصفية إلى إعادة تحميل HAVOC CINE لتطبيق اللغة الجديدة. اضغط «تطبيق» بعد الانتهاء من الخيارات أعلاه.",
   "Cursor speed": "سرعة المؤشر",
   "Export your Harbor setup to a single file — pick exactly what goes in. Restore brings back only what the file contains. Your Stremio sign-in is always left out.":
-    "صدّر إعداد Harbor إلى ملف واحد وحدّد بدقة ما يتضمنه. لا تستعيد عملية الاستعادة إلا ما يحتويه الملف، ولا تتضمن بيانات تسجيل الدخول إلى Stremio مطلقًا.",
+    "صدّر إعداد HAVOC CINE إلى ملف واحد وحدّد بدقة ما يتضمنه. لا تستعيد عملية الاستعادة إلا ما يحتويه الملف، ولا تتضمن بيانات تسجيل الدخول إلى Stremio مطلقًا.",
   "How quickly the Harbor cursor moves with the right stick.":
-    "سرعة تحرك مؤشر Harbor باستخدام العصا اليمنى.",
+    "سرعة تحرك مؤشر HAVOC CINE باستخدام العصا اليمنى.",
   "Keyboard size": "حجم لوحة المفاتيح",
   "On shows titles in your metadata language (English by default). Off keeps titles in English.":
     "عند التفعيل، تظهر العناوين بلغة البيانات الوصفية، وهي الإنجليزية افتراضيًا. وعند التعطيل، تبقى العناوين بالإنجليزية.",
@@ -107,19 +107,19 @@ const audit: Record<string, string> = {
   "System UI": "واجهة النظام",
   "Webhooks (Discord / Telegram)": "خطافات الويب (Discord / Telegram)",
 
-  "Finish updating Harbor": "إكمال تحديث Harbor",
+  "Finish updating Harbor": "إكمال تحديث HAVOC CINE",
   "Download and run the installer to finish updating. If it keeps failing, run it as administrator once.":
     "نزّل برنامج التثبيت وشغّله لإكمال التحديث. إذا استمر الفشل، فشغّله مرة واحدة بصلاحيات المسؤول.",
   "Restart to update": "إعادة التشغيل للتحديث",
   "Update ready": "التحديث جاهز",
   "Harbor {version} downloaded but did not install on its own.":
-    "تم تنزيل Harbor {version} لكنه لم يُثبّت تلقائيًا.",
+    "تم تنزيل HAVOC CINE {version} لكنه لم يُثبّت تلقائيًا.",
   "Big Picture": "وضع الشاشة الكبيرة",
   Dismiss: "تجاهل",
   "Download installer": "تنزيل برنامج التثبيت",
   "Install and reopen": "التثبيت وإعادة الفتح",
   "Harbor is closing. Harbor Shipyard will finish and reopen it.":
-    "جارٍ إغلاق Harbor. سيكمل Harbor Shipyard التثبيت ثم يعيد فتحه.",
+    "جارٍ إغلاق Harbor. سيكمل HAVOC CINE Shipyard التثبيت ثم يعيد فتحه.",
 
   "Broadcast networks": "شبكات البث",
   News: "الأخبار",
@@ -171,21 +171,21 @@ const audit: Record<string, string> = {
   "Advanced: build a plugin": "متقدم: إنشاء إضافة",
   "Also Known As": "يُعرف أيضًا باسم",
   "Back in Harbor: Manga > Set up a source > Your server, and paste your server address (for example {localUrl}, or your LAN IP if it runs on another machine, e.g. {lanUrl}).":
-    "ارجع إلى Harbor ثم انتقل إلى «المانغا > إعداد مصدر > خادمك»، والصق عنوان الخادم، مثل {localUrl}، أو عنوان IP على الشبكة المحلية إذا كان يعمل على جهاز آخر، مثل {lanUrl}.",
+    "ارجع إلى HAVOC CINE ثم انتقل إلى «المانغا > إعداد مصدر > خادمك»، والصق عنوان الخادم، مثل {localUrl}، أو عنوان IP على الشبكة المحلية إذا كان يعمل على جهاز آخر، مثل {lanUrl}.",
   "Controller preview": "معاينة جهاز التحكم",
   "Couldn't save that font. It may be invalid, or storage is full.":
     "تعذّر حفظ هذا الخط. قد يكون غير صالح أو قد تكون مساحة التخزين ممتلئة.",
   "Download and run Suwayomi Server:": "نزّل Suwayomi Server وشغّله:",
   "Every source you enable in Suwayomi then shows up in Harbor. Suwayomi keeps its extensions updated when a site changes, so they keep working.":
-    "سيظهر في Harbor كل مصدر تفعّله في Suwayomi. ويحدّث Suwayomi إضافاته عند تغيّر المواقع لتستمر في العمل.",
+    "سيظهر في HAVOC CINE كل مصدر تفعّله في Suwayomi. ويحدّث Suwayomi إضافاته عند تغيّر المواقع لتستمر في العمل.",
   "Everything else, through your own server (Suwayomi)":
     "كل المصادر الأخرى عبر خادمك الخاص (Suwayomi)",
   "Expand {title} image": "تكبير صورة {title}",
-  "Getting manga sources into Harbor": "إضافة مصادر المانغا إلى Harbor",
+  "Getting manga sources into Harbor": "إضافة مصادر المانغا إلى HAVOC CINE",
   "Harbor also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Harbor repository. Only install plugins from repositories you trust.":
-    "يتضمن Harbor أيضًا بيئة تشغيل تجريبية للإضافات. إذا أردت كتابة إضافة مصدر، فراجع {path} في مستودع Harbor. لا تثبّت إلا إضافات من مستودعات تثق بها.",
+    "يتضمن HAVOC CINE أيضًا بيئة تشغيل تجريبية للإضافات. إذا أردت كتابة إضافة مصدر، فراجع {path} في مستودع Harbor. لا تثبّت إلا إضافات من مستودعات تثق بها.",
   "Harbor ships no manga and no scrapers. It is a reader. You bring the sources, and what those sources contain belongs to whoever runs them, not to Harbor. There are two ways to add sources.":
-    "لا يأتي Harbor بأي مانغا أو أدوات كشط، فهو قارئ فقط. أنت تضيف المصادر، ومحتوى تلك المصادر يخص الجهات التي تديرها لا Harbor. توجد طريقتان لإضافة المصادر.",
+    "لا يأتي HAVOC CINE بأي مانغا أو أدوات كشط، فهو قارئ فقط. أنت تضيف المصادر، ومحتوى تلك المصادر يخص الجهات التي تديرها لا Harbor. توجد طريقتان لإضافة المصادر.",
   "Import failed": "فشل الاستيراد",
   "It serves a web UI at {url}": "يوفّر واجهة ويب على {url}",
   "Manga > Set up a source > Local folder, and choose a folder of manga you already own (CBZ files or folders of images).":
@@ -221,7 +221,7 @@ const audit: Record<string, string> = {
   "no way 😂": "غير معقول 😂",
   "this scene is wild": "هذا المشهد لا يُصدَّق",
   "Open the signed-in user's own Harbor profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.":
-    "يفتح الملف الشخصي للمستخدم المسجّل دخوله في Harbor فور تحميل معرّفه. ويُرجع true عند بدء الانتقال وfalse خلاف ذلك.",
+    "يفتح الملف الشخصي للمستخدم المسجّل دخوله في HAVOC CINE فور تحميل معرّفه. ويُرجع true عند بدء الانتقال وfalse خلاف ذلك.",
   "AI search failed.": "فشل البحث بالذكاء الاصطناعي.",
   "Add a debrid provider in Settings first.": "أضف أولًا موفّر خدمة debrid في الإعدادات.",
   "Cancelled.": "أُلغيت العملية.",
@@ -233,7 +233,7 @@ const audit: Record<string, string> = {
     "تعذّر تجهيز مصدر P2P هذا. قد لا تتوفر له أقران يمكن الاتصال بهم. حاول مجددًا أو اختر مصدرًا آخر.",
   "Direct torrent streaming is turned off. Turn it on in Settings > P2P & servers to stream torrents without a debrid.":
     "تم تعطيل البث المباشر للتورنت. فعّله من «الإعدادات > P2P والخوادم» لبث ملفات التورنت من دون خدمة debrid.",
-  "Harbor could not open your browser.": "تعذّر على Harbor فتح المتصفح.",
+  "Harbor could not open your browser.": "تعذّر على HAVOC CINE فتح المتصفح.",
   "Harbor's peer-to-peer engine is warming up. This clears on its own in a few seconds, then Play works.":
     "يجري تجهيز محرك الند للند في Harbor. سيزول هذا تلقائيًا خلال بضع ثوانٍ، ثم سيعمل زر التشغيل.",
   Minus: "ناقص",
@@ -280,7 +280,7 @@ const audit: Record<string, string> = {
   "Your debrid served a placeholder/error video instead of the real file. Pick another stream.":
     "قدّمت خدمة debrid مقطعًا مؤقتًا أو مقطع خطأ بدل الملف الحقيقي. اختر بثًا آخر.",
   "Your debrid service doesn't support queueing torrents from Harbor yet.":
-    "لا تدعم خدمة debrid لديك إضافة ملفات التورنت إلى قائمة الانتظار من Harbor حتى الآن.",
+    "لا تدعم خدمة debrid لديك إضافة ملفات التورنت إلى قائمة الانتظار من HAVOC CINE حتى الآن.",
   "Your debrid subscription has expired.": "انتهت صلاحية اشتراكك في خدمة debrid.",
   "Your debrid took too long to respond. Hit Play again, or try another stream.":
     "استغرقت خدمة debrid وقتًا أطول من اللازم للاستجابة. اضغط «تشغيل» مجددًا أو جرّب بثًا آخر.",
@@ -319,7 +319,7 @@ const audit: Record<string, string> = {
     "صِل Jellyfin أو Emby أو Plex من «مصادر البث».",
   "Connect and sync": "الاتصال والمزامنة",
   "Connect books you own, reading sources, and metadata services. Harbor keeps the shelf coherent while every source stays under your control.":
-    "صِل الكتب التي تملكها ومصادر القراءة وخدمات البيانات الوصفية. يحافظ Harbor على اتساق الرف، بينما يبقى كل مصدر تحت سيطرتك.",
+    "صِل الكتب التي تملكها ومصادر القراءة وخدمات البيانات الوصفية. يحافظ HAVOC CINE على اتساق الرف، بينما يبقى كل مصدر تحت سيطرتك.",
   "Connect home server": "توصيل خادم منزلي",
   "Connect now": "الاتصال الآن",
   "Connect server": "توصيل الخادم",
@@ -332,17 +332,17 @@ const audit: Record<string, string> = {
   "Download media": "تنزيل الوسائط",
   "Download selected ({n})": "تنزيل المحدد ({n})",
   "Edge voices need the Harbor desktop app. Reading with the device voice.":
-    "تتطلب أصوات Edge تطبيق Harbor لسطح المكتب. ستتم القراءة بصوت الجهاز.",
+    "تتطلب أصوات Edge تطبيق HAVOC CINE لسطح المكتب. ستتم القراءة بصوت الجهاز.",
   "Edit home server": "تعديل الخادم المنزلي",
   Enrichment: "إثراء البيانات",
   "Every…": "كل…",
   "Featured book": "كتاب مميز",
   "Harbor does not host any books. Open a folder on this device, install a source extension, or connect your own server. Metadata can describe a book, but a source is what lets Harbor open it.":
-    "لا يستضيف Harbor أي كتب. افتح مجلدًا على هذا الجهاز، أو ثبّت امتداد مصدر، أو صِل خادمك الخاص. يمكن للبيانات الوصفية أن تصف الكتاب، لكن المصدر هو ما يتيح لـ Harbor فتحه.",
+    "لا يستضيف HAVOC CINE أي كتب. افتح مجلدًا على هذا الجهاز، أو ثبّت امتداد مصدر، أو صِل خادمك الخاص. يمكن للبيانات الوصفية أن تصف الكتاب، لكن المصدر هو ما يتيح لـ HAVOC CINE فتحه.",
   "Harbor opens Plex in your browser. Your Plex password is never entered in Harbor.":
-    "يفتح Harbor موقع Plex في متصفحك. لا تُدخل كلمة مرور Plex الخاصة بك في Harbor مطلقًا.",
+    "يفتح HAVOC CINE موقع Plex في متصفحك. لا تُدخل كلمة مرور Plex الخاصة بك في HAVOC CINE مطلقًا.",
   "Harbor tries HTTP, HTTPS, reverse proxies, and the provider’s default port. Credentials are stored separately.":
-    "يجرّب Harbor بروتوكولي HTTP وHTTPS والوكلاء العكسيين والمنفذ الافتراضي للموفّر. تُخزّن بيانات الاعتماد بشكل منفصل.",
+    "يجرّب HAVOC CINE بروتوكولي HTTP وHTTPS والوكلاء العكسيين والمنفذ الافتراضي للموفّر. تُخزّن بيانات الاعتماد بشكل منفصل.",
   "Home server": "خادم منزلي",
   "Home server quality": "جودة الخادم المنزلي",
   "Home servers": "الخوادم المنزلية",
@@ -368,7 +368,7 @@ const audit: Record<string, string> = {
   "Prefer this device": "تفضيل هذا الجهاز",
   "Preferred home server": "الخادم المنزلي المفضّل",
   "Preparing narration audio": "جارٍ تجهيز صوت السرد",
-  "Read eBooks in Harbor": "قراءة الكتب الإلكترونية في Harbor",
+  "Read eBooks in Harbor": "قراءة الكتب الإلكترونية في HAVOC CINE",
   "Refresh interval in days": "الفاصل الزمني للتحديث بالأيام",
   "Refresh policy": "سياسة التحديث",
   "Remove folder?": "إزالة المجلد؟",

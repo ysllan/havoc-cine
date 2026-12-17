@@ -119,14 +119,14 @@ const contextActions: Record<string, string> = {
   "Could not check watched status: {providers}": "تعذّر التحقّق من حالة المشاهدة لدى: {providers}",
   "Delete local copy only": "حذف النسخة المحلية فقط",
   "Harbor will check your account and remove this collection there if it exists, then remove the local collection. Other account collections are preserved.":
-    "سيتحقّق Harbor من حسابك ويحذف هذه المجموعة منه إن كانت موجودة، ثم يحذف المجموعة المحلية. ستبقى المجموعات الأخرى في حسابك كما هي.",
+    "سيتحقّق HAVOC CINE من حسابك ويحذف هذه المجموعة منه إن كانت موجودة، ثم يحذف المجموعة المحلية. ستبقى المجموعات الأخرى في حسابك كما هي.",
   "Local-only deletion removes this collection from this device. Any copy in your Harbor account remains unchanged; its current status has not been verified.":
-    "يؤدي الحذف المحلي فقط إلى إزالة هذه المجموعة من هذا الجهاز. ستبقى أي نسخة في حسابك على Harbor كما هي؛ لم يتم التحقّق من حالتها الحالية.",
+    "يؤدي الحذف المحلي فقط إلى إزالة هذه المجموعة من هذا الجهاز. ستبقى أي نسخة في حسابك على HAVOC CINE كما هي؛ لم يتم التحقّق من حالتها الحالية.",
   "Retry account check": "إعادة التحقّق من الحساب",
   "The account collection data could not be read safely.":
     "تعذّرت قراءة بيانات مجموعات الحساب بأمان.",
   "The Harbor account changed while reading its collections.":
-    "تغيّر حساب Harbor أثناء قراءة مجموعاته.",
+    "تغيّر حساب HAVOC CINE أثناء قراءة مجموعاته.",
   "The Harbor account collections could not be read.": "تعذّرت قراءة مجموعات حساب Harbor.",
   "The Harbor account could not be verified.": "تعذّر التحقّق من حساب Harbor.",
   "The server did not confirm access to your complete account collections.":
@@ -135,7 +135,7 @@ const contextActions: Record<string, string> = {
     "تعذّر التحقّق من نسختك في حساب Harbor. لم يُحذف أي شيء. يمكنك إعادة المحاولة، أو حذف النسخة المحلية فقط والإبقاء على أي نسخة في الحساب كما هي.",
   "Updated: {providers}.": "تم التحديث لدى: {providers}.",
   "No changes were made.": "لم تُجرَ أي تغييرات.",
-  "Harbor watchlist cache": "ذاكرة قائمة المشاهدة المؤقتة في Harbor",
+  "Harbor watchlist cache": "ذاكرة قائمة المشاهدة المؤقتة في HAVOC CINE",
   "Stremio cleared this title's history for the previous account. The active profile or account changed; the current view was kept.":
     "مسح Stremio سجل هذا العمل للحساب السابق. تغيّر الملف الشخصي النشط أو الحساب؛ بقي العرض الحالي كما هو.",
   "Simkl removal also deletes watched history. Manage this title in Simkl.":
@@ -350,7 +350,7 @@ const contextActions: Record<string, string> = {
   "Remove {count} downloads and delete their saved or partial files? Folders are kept.\n\n{details}":
     "هل تريد إزالة {count} تنزيلًا وحذف ملفاتها المحفوظة أو غير المكتملة؟ ستبقى المجلدات.\n\n{details}",
   "Remove {count} PDF print records from Downloads? Harbor did not save these PDF files.":
-    "هل تريد إزالة {count} سجل طباعة PDF من التنزيلات؟ لم يحفظ Harbor ملفات PDF هذه.",
+    "هل تريد إزالة {count} سجل طباعة PDF من التنزيلات؟ لم يحفظ HAVOC CINE ملفات PDF هذه.",
   "Remove @{handle} from your friends?": "هل تريد إزالة @{handle} من أصدقائك؟",
   "Remove friend…": "إزالة الصديق…",
   'Remove from "{name}"': 'إزالة من "{name}"',
@@ -363,8 +363,8 @@ const contextActions: Record<string, string> = {
   "Shared copies on your profile are preserved.": "تبقى النسخ المشتركة على ملفك الشخصي محفوظة.",
   "Sign in and reopen the share dialog.": "سجّل الدخول ثم أعد فتح نافذة المشاركة.",
   "Sign in to Harbor to add items to your profile.":
-    "سجّل الدخول إلى Harbor لإضافة عناصر إلى ملفك الشخصي.",
-  "Sign in to Harbor to open your profile.": "سجّل الدخول إلى Harbor لفتح ملفك الشخصي.",
+    "سجّل الدخول إلى HAVOC CINE لإضافة عناصر إلى ملفك الشخصي.",
+  "Sign in to Harbor to open your profile.": "سجّل الدخول إلى HAVOC CINE لفتح ملفك الشخصي.",
   "Sign in to perform this action.": "سجّل الدخول لتنفيذ هذا الإجراء.",
   "Simkl did not confirm plan-to-watch status.": "لم يؤكّد Simkl حالة التخطيط للمشاهدة.",
   "Simkl disconnected.": "انقطع اتصال Simkl.",
@@ -468,7 +468,7 @@ const contextActions: Record<string, string> = {
   "This item is no longer available.": "لم يعد هذا العنصر متاحًا.",
   "This item is no longer in the source.": "لم يعد هذا العنصر موجودًا في المصدر.",
   "This item opened a PDF print dialog; Harbor has no saved file to open.":
-    "فتح هذا العنصر نافذة طباعة PDF؛ لا يملك Harbor ملفًا محفوظًا لفتحه.",
+    "فتح هذا العنصر نافذة طباعة PDF؛ لا يملك HAVOC CINE ملفًا محفوظًا لفتحه.",
   "This page is already refreshing.": "يجري تحديث هذه الصفحة بالفعل.",
   "This page refresh is no longer available.": "لم يعد تحديث هذه الصفحة متاحًا.",
   "This removes the collection and its title memberships.":
@@ -509,7 +509,7 @@ const contextActions: Record<string, string> = {
   "Open the menu again to continue playback.": "افتح القائمة مجددًا لاستئناف المشاهدة.",
   "Playback continuation is already opening.": "يجري فتح آخر مشاهدة بالفعل.",
   "Local playback requires the Harbor desktop application.":
-    "يتطلب تشغيل الملفات المحلية تطبيق Harbor لسطح المكتب.",
+    "يتطلب تشغيل الملفات المحلية تطبيق HAVOC CINE لسطح المكتب.",
   "The last video file could not be accessed.": "تعذّر الوصول إلى ملف الفيديو الأخير.",
   "Last playback changed. Open the menu again.": "تغيّرت آخر مشاهدة. افتح القائمة مجددًا.",
   "This playback has finished. Choose Play from beginning to restart it.":

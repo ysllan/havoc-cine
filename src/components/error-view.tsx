@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import snip404 from "@/assets/snip404.svg";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HarborMark, HavocWordmark } from "@/components/icons/harbor-mark";
 import { submitErrorReport } from "@/lib/bug-report";
 import { loadStartupCrashReport, startupCrashToHarborError } from "@/lib/startup-crash";
 import { isStaleTauriListenerError } from "@/lib/tauri-unlisten";
@@ -179,22 +179,10 @@ export function ErrorView() {
     >
       <div
         data-tauri-drag-region
-        className="pointer-events-none absolute start-5 top-4 z-10 flex select-none items-center gap-1 text-ink sm:start-7 sm:top-5"
+        className="pointer-events-none absolute start-5 top-4 z-10 flex select-none items-center gap-2 text-ink sm:start-7 sm:top-5"
       >
-        <HarborMark className="h-6 w-6 shrink-0 sm:h-7 sm:w-7" />
-        <span
-          className="font-display text-[24px] font-medium leading-none tracking-tight sm:text-[28px]"
-          style={{ transform: "translateY(1px)" }}
-        >
-          Harb
-          <span
-            className="inline-block"
-            style={{ transform: "rotate(7deg)", transformOrigin: "50% 65%" }}
-          >
-            o
-          </span>
-          r
-        </span>
+        <HarborMark className="h-6 w-6 shrink-0 drop-shadow-[0_0_12px_rgba(225,29,46,0.28)] sm:h-7 sm:w-7" />
+        <HavocWordmark size="md" />
       </div>
 
       <img
@@ -222,7 +210,7 @@ export function ErrorView() {
           <button
             type="button"
             onClick={goBack}
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-[13.5px] font-semibold text-canvas transition-colors hover:bg-accent/90"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-[13.5px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(225,29,46,0.5)] transition-all hover:brightness-110"
           >
             <ArrowLeftIcon className="dir-icon h-[16px] w-[16px]" />
             {t("Take me back")}

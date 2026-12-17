@@ -57,7 +57,7 @@ export default {
   "games.shortcuts.storeError": "No se pudieron guardar los ajustes.",
   "games.shortcuts.shortcut_location": "Elige la carpeta de Steam o su carpeta userdata.",
   "games.shortcuts.shortcut_account":
-    "Abre Steam con la cuenta de este acceso directo y actualiza. Harbor debe usar la misma instalación de Steam.",
+    "Abre Steam con la cuenta de este acceso directo y actualiza. HAVOC CINE debe usar la misma instalación de Steam.",
   "games.shortcuts.shortcut_missing": "Este acceso directo ya no existe. Actualiza la biblioteca.",
   "games.shortcuts.shortcut_executable": "Falta el ejecutable o su ruta absoluta no es compatible.",
   "games.shortcuts.shortcut_launch": "Steam no pudo abrir este acceso directo. Inténtalo de nuevo.",

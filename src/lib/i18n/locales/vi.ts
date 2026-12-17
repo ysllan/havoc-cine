@@ -186,7 +186,7 @@ const vi: Record<string, string> = {
   "games.download.storage.estimate":
     "Một số tệp hiện có chưa được kiểm tra. Dung lượng cần thiết có thể thấp hơn.",
   "games.download.storage.unknown": "Chưa rõ kích thước: {count} tệp",
-  "games.download.storage.other": "Đã dành {size} cho tác vụ Harbor khác",
+  "games.download.storage.other": "Đã dành {size} cho tác vụ HAVOC CINE khác",
   "games.download.storage.shortfall": "Cần thêm {size} dung lượng",
   "games.download.state.retrying": "Đang thử kết nối lại",
   "games.download.queueOrder": "Thứ tự hàng đợi: {position}",
@@ -433,15 +433,15 @@ const vi: Record<string, string> = {
   ...seekSteps,
   "Refract sync": "Đồng bộ Refract",
   "Sync watched history and Harbor watchlist changes with Refract.":
-    "Đồng bộ lịch sử xem và các thay đổi trong danh sách muốn xem của Harbor với Refract.",
+    "Đồng bộ lịch sử xem và các thay đổi trong danh sách muốn xem của HAVOC CINE với Refract.",
   "Refract personal API key": "Khóa API cá nhân của Refract",
   "Verifying...": "Đang xác minh…",
   "Connect Refract": "Kết nối Refract",
   "Refract key saved in Harbor's secret store":
-    "Khóa Refract đã được lưu trong kho bảo mật của Harbor",
+    "Khóa Refract đã được lưu trong kho bảo mật của HAVOC CINE",
   "Sync watched history and watchlist": "Đồng bộ lịch sử xem và danh sách muốn xem",
   "Send watched history and watchlist changes from Harbor to Refract. Only the primary Harbor profile is synced.":
-    "Gửi lịch sử xem và các thay đổi trong danh sách muốn xem từ Harbor đến Refract. Chỉ hồ sơ chính của Harbor được đồng bộ.",
+    "Gửi lịch sử xem và các thay đổi trong danh sách muốn xem từ HAVOC CINE đến Refract. Chỉ hồ sơ chính của HAVOC CINE được đồng bộ.",
   "Retry pending watches": "Thử gửi lại các lượt xem đang chờ",
   "Disconnect Refract": "Ngắt kết nối Refract",
   "Connected to Refract ({identity}). Watched history sync is enabled.":
@@ -455,8 +455,8 @@ const vi: Record<string, string> = {
   "After {count} minutes": "Sau {count} phút",
   "{count}% (default)": "{count}% (mặc định)",
   "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Harbor's own completion threshold is unchanged.":
-    "Ghi nhận phim hoặc tập phim trong Refract khi phát đến thời lượng hoặc tỷ lệ đã chọn. Tua qua ngưỡng cũng được tính. Ghi nhận sớm sẽ đánh dấu nội dung là đã xem, không phải xem một phần. Ngưỡng hoàn thành của Harbor không thay đổi.",
-  "Harbor → Refract Plan to Watch": "Harbor → Refract: dự định xem",
+    "Ghi nhận phim hoặc tập phim trong Refract khi phát đến thời lượng hoặc tỷ lệ đã chọn. Tua qua ngưỡng cũng được tính. Ghi nhận sớm sẽ đánh dấu nội dung là đã xem, không phải xem một phần. Ngưỡng hoàn thành của HAVOC CINE không thay đổi.",
+  "Harbor → Refract Plan to Watch": "HAVOC CINE → Refract: dự định xem",
   "New watchlist additions and removals are sent automatically while sync is enabled. Requires library:write; reconnect with an updated key if needed. Existing Refract history and other library statuses are preserved.":
     "Các mục thêm vào hoặc xóa khỏi danh sách muốn xem sẽ được gửi tự động khi bật đồng bộ. Cần quyền library:write; hãy kết nối lại bằng khóa mới nếu cần. Lịch sử Refract hiện có và các trạng thái thư viện khác được giữ nguyên.",
   "{sent} sent · {pending} pending · {failed} unmatched":

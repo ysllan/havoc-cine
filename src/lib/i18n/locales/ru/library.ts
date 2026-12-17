@@ -22,7 +22,7 @@ const library: Record<string, string> = {
     "Запустите что-нибудь. Как только начнёте смотреть, оно появится здесь.",
   "Your watchlist is empty": "Список просмотра пуст",
   'Right-click any title in Harbor or hit "Add to Watchlist" on its detail page to save it here.':
-    "Нажмите правой кнопкой на любой фильм или сериал в Harbor либо «Добавить в список просмотра» на его странице, чтобы сохранить его здесь.",
+    "Нажмите правой кнопкой на любой фильм или сериал в HAVOC CINE либо «Добавить в список просмотра» на его странице, чтобы сохранить его здесь.",
   "Loading favorites…": "Загрузка избранного…",
   "Loading favorites from other providers…": "Загрузка избранного из других сервисов…",
   "My Library shows upcoming episodes from the shows you've saved on Stremio. Sign in to wire it up.":

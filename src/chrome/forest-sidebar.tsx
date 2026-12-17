@@ -110,10 +110,10 @@ export function ForestSidebar() {
               <HarborMark className="h-[26px] w-[26px] shrink-0 drop-shadow-[0_0_11px_var(--color-accent-soft)]" />
               {!collapsed && (
                 <span
-                  className="hidden text-[27px] font-medium leading-none lg:inline"
-                  style={{ fontFamily: "var(--font-display)", letterSpacing: "-0.2px" }}
+                  className="hidden text-[18px] font-bold tracking-[0.08em] leading-none lg:inline"
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
-                  Harbor
+                  HAVOC <span className="text-accent">CINE</span>
                 </span>
               )}
             </button>

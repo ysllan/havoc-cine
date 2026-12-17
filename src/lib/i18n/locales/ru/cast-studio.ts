@@ -16,7 +16,7 @@ const castStudio: Record<string, string> = {
   "Keep the TV and this computer on the same Wi-Fi or router.":
     "Подключите телевизор и этот компьютер к одной сети Wi-Fi или роутеру.",
   "Allow Harbor through the Windows firewall on private networks.":
-    "Разрешите Harbor в брандмауэре Windows для частных сетей.",
+    "Разрешите HAVOC CINE в брандмауэре Windows для частных сетей.",
   "Set Streaming to MPEG-TS for older TVs, or HLS for TV boxes.":
     "Выберите MPEG-TS для старых телевизоров или HLS для ТВ-приставок.",
   "Turn on Force conversion if the picture or sound is missing.":
@@ -90,7 +90,7 @@ const castStudio: Record<string, string> = {
   "Converting {speed}×": "Преобразование {speed}×",
   Direct: "Напрямую",
   "The TV stopped answering. Harbor keeps looking for it.":
-    "Телевизор перестал отвечать. Harbor продолжает его искать.",
+    "Телевизор перестал отвечать. HAVOC CINE продолжает его искать.",
   "Playback stopped on the TV.": "Воспроизведение на телевизоре остановилось.",
   "Resume on TV": "Продолжить на телевизоре",
   "Not responding": "Не отвечает",

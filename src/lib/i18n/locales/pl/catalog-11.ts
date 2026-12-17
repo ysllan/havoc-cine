@@ -25,7 +25,7 @@ const catalog11: Record<string, string> = {
   "Right edge": "Prawa krawędź",
   "Right-click a text channel, pick": "Kliknij kanał tekstowy prawym przyciskiem myszy i wybierz",
   'Right-click any title in Harbor or hit "Add to Watchlist" on its detail page to save it here.':
-    "Kliknij prawym przyciskiem myszy dowolny tytuł w Harbor lub wybierz „Dodaj do listy do obejrzenia” na stronie jego szczegółów, aby zapisać go tutaj.",
+    "Kliknij prawym przyciskiem myszy dowolny tytuł w HAVOC CINE lub wybierz „Dodaj do listy do obejrzenia” na stronie jego szczegółów, aby zapisać go tutaj.",
   "Rights and usage": "Prawa i zasady użytkowania",
   Ring: "Okrąg",
   Rising: "Zyskuje popularność",
@@ -75,7 +75,7 @@ const catalog11: Record<string, string> = {
   "Run self-test": "Uruchom autotest",
   "Run speed test": "Uruchom test prędkości",
   "Run test": "Uruchom test",
-  "Run your own Harbor Relay": "Uruchom własny Harbor Relay",
+  "Run your own Harbor Relay": "Uruchom własny HAVOC CINE Relay",
   "Run your own server": "Uruchom własny serwer",
   Running: "Działa",
   "Running on Cinemeta for now. Add a TMDB key from Settings whenever you're ready.":
@@ -120,8 +120,8 @@ const catalog11: Record<string, string> = {
   "SVP is already handling frame interpolation. Turn off SVP below to use this instead. Running both delays the audio.":
     "SVP już obsługuje interpolację klatek. Wyłącz SVP poniżej, aby zamiast niego używać tej funkcji. Jednoczesne działanie obu funkcji powoduje opóźnienie dźwięku.",
   "SVP is installed but Harbor couldn't find its engine files (svpflow + VapourSynth). Try repairing the SVP install, or reopen SVP once.":
-    "SVP jest zainstalowany, ale Harbor nie znalazł plików jego silnika (svpflow + VapourSynth). Spróbuj naprawić instalację SVP lub ponownie otwórz SVP.",
-  "SVP is not supported by this Harbor package.": "Ten pakiet Harbor nie obsługuje SVP.",
+    "SVP jest zainstalowany, ale HAVOC CINE nie znalazł plików jego silnika (svpflow + VapourSynth). Spróbuj naprawić instalację SVP lub ponownie otwórz SVP.",
+  "SVP is not supported by this Harbor package.": "Ten pakiet HAVOC CINE nie obsługuje SVP.",
   "SVP's files are here but its VapourSynth engine won't load ({err}). This usually means a stale VapourSynth entry or a missing Microsoft VC++ runtime. Reinstall SVP, or install the latest \"Visual C++ Redistributable (x64)\" from Microsoft, then reopen Harbor.":
     "Pliki SVP są dostępne, ale nie można załadować jego silnika VapourSynth ({err}). Zwykle oznacza to nieaktualny wpis VapourSynth lub brak środowiska uruchomieniowego Microsoft VC++. Zainstaluj ponownie SVP albo zainstaluj najnowszy pakiet „Visual C++ Redistributable (x64)” firmy Microsoft, a następnie ponownie otwórz Harbor.",
   "SVP's files are here, but its VapourSynth engine won't load.":
@@ -190,7 +190,7 @@ const catalog11: Record<string, string> = {
     "Zapisz ostatnie 30 sekund jako klip wideo z dźwiękiem, z możliwością włączenia lub wyłączenia napisów. Plik zostanie zapisany w folderze Pictures/Harbor.",
   "Save the worker source. Copy": "Zapisz kod źródłowy workera. Skopiuj",
   "Save the worker source. Copy {code1} from the Harbor repo into a new directory as {code2}.":
-    "Zapisz kod źródłowy skryptu Worker. Skopiuj plik {code1} z repozytorium Harbor do nowego katalogu jako {code2}.",
+    "Zapisz kod źródłowy skryptu Worker. Skopiuj plik {code1} z repozytorium HAVOC CINE do nowego katalogu jako {code2}.",
   "Save theme": "Zapisz motyw",
   "Save this": "Zapisz ten plik",
   "Save this look": "Zapisz ten styl",
@@ -224,7 +224,7 @@ const catalog11: Record<string, string> = {
     "Zapisano na tym urządzeniu. Możesz zamknąć tę stronę lub używać tego telefonu jako pilota.",
   "Saved on this device": "Zapisano na tym urządzeniu",
   "Saved on this device. Another Harbor install starts fresh.":
-    "Zapisano na tym urządzeniu. Inna instalacja Harbor rozpocznie z ustawieniami domyślnymi.",
+    "Zapisano na tym urządzeniu. Inna instalacja HAVOC CINE rozpocznie z ustawieniami domyślnymi.",
   "Saved on your device, but it couldn't be uploaded for others to see. Try again.":
     "Zapisano na urządzeniu, ale nie udało się przesłać, aby inni mogli to zobaczyć. Spróbuj ponownie.",
   "Saved on your server": "Zapisano na Twoim serwerze",
@@ -238,17 +238,17 @@ const catalog11: Record<string, string> = {
   "Saved to your library.": "Zapisano w bibliotece.",
   "Saved to {folder} · open folder": "Zapisano w {folder} · otwórz folder",
   "Saved to {service} as {status}": "Zapisano w {service} ze statusem {status}",
-  "Saved {d} from Harbor {a}.": "Zapisano {d} z Harbor {a}.",
-  "Saved {when} from Harbor {app}.": "Zapisano {when} z Harbor {app}.",
+  "Saved {d} from Harbor {a}.": "Zapisano {d} z HAVOC CINE {a}.",
+  "Saved {when} from Harbor {app}.": "Zapisano {when} z HAVOC CINE {app}.",
   "Saved, but Harbor couldn't confirm the new order. Retry to re-check.":
-    "Zapisano, ale Harbor nie mógł potwierdzić nowej kolejności. Ponów, aby sprawdzić ponownie.",
+    "Zapisano, ale HAVOC CINE nie mógł potwierdzić nowej kolejności. Ponów, aby sprawdzić ponownie.",
   Saves: "Obrony",
   "Saves a .txt of your watched anime + series entries so we can see the exact shape and finish the fix. Just titles, ids, and episode numbers.":
     "Zapisuje plik .txt z obejrzanymi anime i wpisami seriali, abyśmy mogli sprawdzić dokładną strukturę danych i dokończyć poprawkę. Zawiera tylko tytuły, identyfikatory i numery odcinków.",
   "Saves the relay URL and your Cloudflare token to a file.":
     "Zapisuje adres URL przekaźnika i token Cloudflare do pliku.",
   "Saves your whole Harbor setup to one file: theme, home layout, settings, addons, profiles, watchlist, player layouts, watch progress, and more. Your Stremio sign-in is left out on purpose.":
-    "Zapisuje całą konfigurację Harbor w jednym pliku: motyw, układ strony głównej, ustawienia, dodatki, profile, listę do obejrzenia, układy odtwarzacza, postęp oglądania i inne dane. Logowanie do Stremio celowo nie jest uwzględniane.",
+    "Zapisuje całą konfigurację HAVOC CINE w jednym pliku: motyw, układ strony głównej, ustawienia, dodatki, profile, listę do obejrzenia, układy odtwarzacza, postęp oglądania i inne dane. Logowanie do Stremio celowo nie jest uwzględniane.",
   Saving: "Zapisywanie",
   "Saving EPUB": "Zapisywanie EPUB",
   "Saving GIF…": "Zapisywanie GIF-a…",
@@ -275,7 +275,7 @@ const catalog11: Record<string, string> = {
   "Scan again": "Skanuj ponownie",
   "Scan for corruption": "Skanuj w poszukiwaniu uszkodzeń",
   "Scan this with your phone camera to open the Harbor remote, then type straight into the search box.":
-    "Zeskanuj ten kod aparatem telefonu, aby otworzyć pilota Harbor, a następnie wpisuj tekst bezpośrednio w polu wyszukiwania.",
+    "Zeskanuj ten kod aparatem telefonu, aby otworzyć pilota HAVOC CINE, a następnie wpisuj tekst bezpośrednio w polu wyszukiwania.",
   "Scan who is on screen while playing": "Wykrywaj osoby na ekranie podczas odtwarzania",
   "Scan with your phone camera, or type the address above.":
     "Zeskanuj aparatem telefonu lub wpisz powyższy adres.",
@@ -324,7 +324,7 @@ const catalog11: Record<string, string> = {
   "Scroll to top": "Przewiń na górę",
   "Scroll up for the trailer": "Przewiń w górę, aby zobaczyć zwiastun",
   Search: "Szukaj",
-  "Search Harbor": "Przeszukaj Harbor",
+  "Search Harbor": "Przeszukaj HAVOC CINE",
   "Search TMDB…": "Przeszukaj TMDB…",
   "Search a line by its words": "Wyszukaj wiersz po jego słowach",
   "Search actors, directors…": "Szukaj aktorów, reżyserów…",
@@ -392,7 +392,7 @@ const catalog11: Record<string, string> = {
   "Searching sources…": "Wyszukiwanie źródeł…",
   "Searching titles…": "Wyszukiwanie tytułów…",
   "Searching works without a key. A key lets Harbor line subtitles up with the audio automatically.":
-    "Wyszukiwanie działa bez klucza. Klucz umożliwia Harbor automatyczne synchronizowanie napisów z dźwiękiem.",
+    "Wyszukiwanie działa bez klucza. Klucz umożliwia HAVOC CINE automatyczne synchronizowanie napisów z dźwiękiem.",
   "Searching...": "Wyszukiwanie...",
   "Searching…": "Wyszukiwanie…",
   Season: "Sezon",
@@ -471,14 +471,14 @@ const catalog11: Record<string, string> = {
   "Send test": "Wyślij test",
   "Send the theme you are looking at right now, exactly as it is here.":
     "Wyślij aktualnie wyświetlany motyw dokładnie w takiej postaci, w jakiej jest tutaj.",
-  "Send this title to your Harbor app": "Wyślij ten tytuł do aplikacji Harbor",
+  "Send this title to your Harbor app": "Wyślij ten tytuł do aplikacji HAVOC CINE",
   "Send this to anyone you want to watch with. They paste it in their Settings → Harbor Relay. After that, share a 6-character room code from the people icon up top.":
     "Wyślij ten adres każdej osobie, z którą chcesz oglądać. Osoba ta powinna wkleić go w sekcji Ustawienia → Przekaźnik Harbor. Następnie udostępnij 6-znakowy kod pokoju za pomocą ikony osoby u góry.",
   "Send to TV": "Wyślij na telewizor",
   "Send to TV now": "Wyślij teraz na telewizor",
   Sending: "Wysyłanie",
   "Sending to Trakt…": "Wysyłanie do Trakt…",
-  "Sending to that Harbor": "Wysyłanie do tego Harbor",
+  "Sending to that Harbor": "Wysyłanie do tego HAVOC CINE",
   "Sending to your TV": "Wysyłanie na telewizor",
   "Sending to {provider}": "Wysyłanie do {provider}",
   "Sending...": "Wysyłanie...",
@@ -513,7 +513,7 @@ const catalog11: Record<string, string> = {
   "Series · {n}": "Seriale · {n}",
   "Series, Critically Acclaimed": "Seriale docenione przez krytyków",
   Serif: "Szeryfowa",
-  "Serve Harbor on your network": "Udostępniaj Harbor w swojej sieci",
+  "Serve Harbor on your network": "Udostępniaj HAVOC CINE w swojej sieci",
   Server: "Serwer",
   "Server + login": "Serwer i dane logowania",
   "Server URL": "Adres URL serwera",
@@ -524,13 +524,13 @@ const catalog11: Record<string, string> = {
   "Server did not respond": "Serwer nie odpowiedział",
   "Server reachable": "Serwer jest osiągalny",
   "Server reachable in {ms}ms. Harbor will use it for torrent streaming.":
-    "Serwer osiągalny w ciągu {ms} ms. Harbor będzie go używać do strumieniowania torrentów.",
+    "Serwer osiągalny w ciągu {ms} ms. HAVOC CINE będzie go używać do strumieniowania torrentów.",
   "Server returned an empty response": "Serwer zwrócił pustą odpowiedź",
   Servers: "Serwery",
   "Serves this exact install of Harbor as a web app on your network. Open it on a phone, laptop, or TV browser, sign in there, and it streams through this computer.":
-    "Udostępnia tę konkretną instalację Harbor jako aplikację internetową w sieci lokalnej. Otwórz ją w przeglądarce na telefonie, laptopie lub telewizorze, zaloguj się, a treści będą przesyłane strumieniowo przez ten komputer.",
+    "Udostępnia tę konkretną instalację HAVOC CINE jako aplikację internetową w sieci lokalnej. Otwórz ją w przeglądarce na telefonie, laptopie lub telewizorze, zaloguj się, a treści będą przesyłane strumieniowo przez ten komputer.",
   "Serves this exact install of Harbor as a web app on your network. Open it on a phone, laptop, or TV browser, sign in there, and it streams through this computer. You can also use the phone remote to control playback and cast to another device on this machine.":
-    "Udostępnia dokładnie tę instalację Harbor jako aplikację internetową w Twojej sieci. Otwórz ją w przeglądarce na telefonie, laptopie lub telewizorze, zaloguj się, a materiały będą strumieniowane przez ten komputer. Możesz też użyć telefonu jako pilota do sterowania odtwarzaniem i przesyłania obrazu na inne urządzenie połączone z tym komputerem.",
+    "Udostępnia dokładnie tę instalację HAVOC CINE jako aplikację internetową w Twojej sieci. Otwórz ją w przeglądarce na telefonie, laptopie lub telewizorze, zaloguj się, a materiały będą strumieniowane przez ten komputer. Możesz też użyć telefonu jako pilota do sterowania odtwarzaniem i przesyłania obrazu na inne urządzenie połączone z tym komputerem.",
   "Service status": "Stan usługi",
   "Service-specific browsing needs a TMDB key. Pick All / Movies / Shows to browse via Cinemeta.":
     "Przeglądanie według serwisu wymaga klucza TMDB. Wybierz Wszystko, Filmy lub Seriale, aby przeglądać przez Cinemeta.",
@@ -540,7 +540,7 @@ const catalog11: Record<string, string> = {
   "Session ID or v4 access token": "Identyfikator sesji lub token dostępu v4",
   "Set PIN": "Ustaw PIN",
   "Set a 4-digit PIN": "Ustaw 4-cyfrowy PIN",
-  "Set a Harbor profile picture first": "Najpierw ustaw zdjęcie profilowe Harbor",
+  "Set a Harbor profile picture first": "Najpierw ustaw zdjęcie profilowe HAVOC CINE",
   "Set a PIN": "Ustaw PIN",
   "Set a PIN for {name}": "Ustaw PIN profilu {name}",
   "Set a course": "Wyznacz kurs",
@@ -566,14 +566,14 @@ const catalog11: Record<string, string> = {
   "Set to where the video is right now": "Ustaw na bieżącą pozycję filmu",
   "Set up": "Skonfiguruj",
   "Set up Anime4K": "Skonfiguruj Anime4K",
-  "Set up Harbor": "Skonfiguruj Harbor",
+  "Set up Harbor": "Skonfiguruj HAVOC CINE",
   "Set up Live TV": "Skonfiguruj telewizję na żywo",
   "Set up a Cloudflare relay for Watch Together":
     "Skonfiguruj przekaźnik Cloudflare dla Watch Together",
   "Set up a debrid": "Skonfiguruj usługę debrid",
   "Set up a source": "Skonfiguruj źródło",
   "Set up at least one readable eBook source to begin. Metadata can describe a book, but a folder, extension, or custom source is what lets Harbor open it.":
-    "Aby rozpocząć, skonfiguruj co najmniej jedno źródło e-booków umożliwiające ich odczyt. Metadane mogą opisywać książkę, ale Harbor może ją otworzyć dopiero z folderu, rozszerzenia lub niestandardowego źródła.",
+    "Aby rozpocząć, skonfiguruj co najmniej jedno źródło e-booków umożliwiające ich odczyt. Metadane mogą opisywać książkę, ale HAVOC CINE może ją otworzyć dopiero z folderu, rozszerzenia lub niestandardowego źródła.",
   "Set up eBooks": "Skonfiguruj e-booki",
   "Set up my TV from this computer": "Skonfiguruj mój telewizor z tego komputera",
   "Set up your own Cloudflare Worker rather than borrowing this one.":
@@ -584,9 +584,9 @@ const catalog11: Record<string, string> = {
   "Set. If the subtitles drift later on, play ahead and Sync from here again at a later line to fix the drift.":
     "Gotowe. Jeśli napisy później się rozjadą, odtwórz dalszy fragment i ponownie wybierz Synchronizuj od tego miejsca przy późniejszym wierszu, aby skorygować przesunięcie.",
   "Sets streaming availability and the Now Playing release window. Pick a country and Harbor offers to match the interface, metadata, subtitle, and audio languages to it.":
-    "Określa dostępność transmisji strumieniowej i przedział premier w sekcji „Teraz odtwarzane”. Wybierz kraj, a Harbor zaproponuje dostosowanie do niego języka interfejsu, metadanych, napisów i dźwięku.",
+    "Określa dostępność transmisji strumieniowej i przedział premier w sekcji „Teraz odtwarzane”. Wybierz kraj, a HAVOC CINE zaproponuje dostosowanie do niego języka interfejsu, metadanych, napisów i dźwięku.",
   "Sets the language of Harbor's own interface: menus, buttons, and labels. Arabic switches the layout to right to left. This is separate from subtitle and metadata languages below.":
-    "Ustawia język interfejsu Harbor, w tym menu, przycisków i etykiet. Język arabski przełącza układ na kierunek od prawej do lewej. To ustawienie jest niezależne od poniższych języków napisów i metadanych.",
+    "Ustawia język interfejsu HAVOC CINE, w tym menu, przycisków i etykiet. Język arabski przełącza układ na kierunek od prawej do lewej. To ustawienie jest niezależne od poniższych języków napisów i metadanych.",
   "Setting up Multiview": "Konfigurowanie widoku wielu strumieni",
   "Setting up an addon": "Konfigurowanie dodatku",
   "Setting up the hand-off…": "Konfigurowanie przekazania…",
@@ -595,9 +595,9 @@ const catalog11: Record<string, string> = {
     "Ustawienia tego profilu (współdzielone lub niezależne)",
   "Settings storage": "Dane ustawień",
   "Settings storage breakdown": "Zestawienie użycia pamięci przez ustawienia",
-  "Settings, Harbor Relay, then": "Ustawienia, Przekaźnik Harbor, a następnie",
+  "Settings, Harbor Relay, then": "Ustawienia, Przekaźnik HAVOC CINE, a następnie",
   "Settings, Harbor Relay, then {kbd}.":
-    "Wybierz kolejno Ustawienia, Przekaźnik Harbor, a następnie {kbd}.",
+    "Wybierz kolejno Ustawienia, Przekaźnik HAVOC CINE, a następnie {kbd}.",
   "Settings, lists and progress follow you between machines.":
     "Ustawienia, listy i postępy są synchronizowane między urządzeniami.",
   Setup: "Konfiguracja",
@@ -615,7 +615,7 @@ const catalog11: Record<string, string> = {
   "Shaders installed": "Shadery zainstalowane",
   Shadow: "Cień",
   "Shape the metadata and reading language Harbor uses without changing your original files.":
-    "Dostosuj metadane i język czytania używany przez Harbor bez zmieniania oryginalnych plików.",
+    "Dostosuj metadane i język czytania używany przez HAVOC CINE bez zmieniania oryginalnych plików.",
   "Shape the sound without touching your system EQ. Applies on the mpv engine; the HTML5 engine plays audio untouched.":
     "Dostosuj brzmienie bez zmieniania korektora systemowego. Ustawienie działa w silniku mpv, silnik HTML5 odtwarza dźwięk bez zmian.",
   Share: "Udostępnij",
@@ -649,7 +649,7 @@ const catalog11: Record<string, string> = {
   "Sharing your diagnostics": "Udostępnianie danych diagnostycznych",
   "Sharing your diagnostics for issue #{ticket}. Your session tokens, API keys, and passwords are removed before anything leaves your device.":
     "Udostępniasz dane diagnostyczne dotyczące zgłoszenia #{ticket}. Tokeny sesji, klucze API i hasła są usuwane, zanim jakiekolwiek dane opuszczą urządzenie.",
-  "Sharing your relay": "Udostępnianie Harbor Relay",
+  "Sharing your relay": "Udostępnianie HAVOC CINE Relay",
   "Sharp Wit": "Cięty dowcip",
   "Sharp comedies, sunny worlds, and the occasional binge bait.":
     "Błyskotliwe komedie, słoneczne światy i czasem coś, co kusi do maratonu.",
@@ -680,9 +680,9 @@ const catalog11: Record<string, string> = {
   "Short seek back": "Krótkie przewinięcie wstecz",
   "Short seek forward": "Krótkie przewinięcie do przodu",
   "Short version: don't. Harbor takes no donations and no cut of anything on this page.":
-    "W skrócie: nie rób tego. Harbor nie przyjmuje darowizn ani nie pobiera prowizji od niczego na tej stronie.",
+    "W skrócie: nie rób tego. HAVOC CINE nie przyjmuje darowizn ani nie pobiera prowizji od niczego na tej stronie.",
   "Short version: don't. Harbor takes no donations.":
-    "W skrócie: nie rób tego. Harbor nie przyjmuje darowizn.",
+    "W skrócie: nie rób tego. HAVOC CINE nie przyjmuje darowizn.",
   "Short {word} {n} seconds": "Krótkie {word}: {n} sekund",
   Shortcuts: "Skróty",
   Shots: "Strzały",
@@ -716,7 +716,7 @@ const catalog11: Record<string, string> = {
   "Show a Minecraft card with your username":
     "Wyświetlaj kartę Minecrafta z Twoją nazwą użytkownika",
   "Show a Skip Intro / Skip Credits button when Harbor detects one. Turn this off to never show it. The button hides itself when the intro or credits end, or after the delay below.":
-    "Pokazuj przycisk Pomiń intro / Pomiń napisy końcowe, gdy Harbor je wykryje. Wyłącz tę opcję, aby nigdy go nie wyświetlać. Przycisk sam się ukrywa, gdy intro lub napisy się skończą albo po opóźnieniu poniżej.",
+    "Pokazuj przycisk Pomiń intro / Pomiń napisy końcowe, gdy HAVOC CINE je wykryje. Wyłącz tę opcję, aby nigdy go nie wyświetlać. Przycisk sam się ukrywa, gdy intro lub napisy się skończą albo po opóźnieniu poniżej.",
   "Show a Skip button when a known injected ad plays, and a small report button on new releases so you can mark ads for review.":
     "Pokazuj przycisk Pomiń podczas odtwarzania znanej wstawionej reklamy oraz mały przycisk zgłaszania w nowych wydaniach, aby oznaczać reklamy do sprawdzenia.",
   "Show a bookmark on saved titles": "Pokazuj zakładkę na zapisanych tytułach",

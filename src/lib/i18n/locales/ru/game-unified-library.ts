@@ -14,7 +14,7 @@ export default {
   "games.battlenet.timeout": "Battle.net не ответил вовремя. Повторите попытку.",
   "games.battlenet.busy": "Операция с аккаунтом Battle.net уже выполняется.",
   "games.battlenet.update":
-    "Перезапустите обновлённое настольное приложение Harbor для подключения Battle.net.",
+    "Перезапустите обновлённое настольное приложение HAVOC CINE для подключения Battle.net.",
   "games.battlenet.error":
     "Не удалось обновить Battle.net. Последняя импортированная библиотека сохранена.",
   "games.battlenet.disconnect": "Отключить Battle.net",
@@ -27,7 +27,7 @@ export default {
   "games.launcherSession.unconfirmed": "Проверка состояния игры",
   "games.launcherSession.notStarted": "Игра не запустилась",
   "games.launcherSession.error":
-    "Не удалось записать игровую активность. Откройте Harbor заново, чтобы повторить попытку.",
+    "Не удалось записать игровую активность. Откройте HAVOC CINE заново, чтобы повторить попытку.",
 
   "games.steamImport.importedTitle": "Импортированные игры",
   "games.steamImport.excluded": "Пропущено по настройкам импорта",
@@ -93,11 +93,11 @@ export default {
   "games.unified.playtime.most": "Больше записанного времени",
   "games.unified.playtime.steam": "{time} в Steam",
   "games.unified.playtime.zeroSteam": "В Steam нет записанного времени игры",
-  "games.unified.playtime.zeroHarbor": "В Harbor нет записанного времени игры",
+  "games.unified.playtime.zeroHarbor": "В HAVOC CINE нет записанного времени игры",
   "games.unified.playtime.unknownHint":
     "Время игры аккаунта Steam недоступно или этот источник его не предоставляет.",
   "games.unified.playtime.note":
-    "Используются общее время Steam и время, записанное в Harbor, включая ваши исправления. Недоступные данные учитываются отдельно.",
+    "Используются общее время Steam и время, записанное в HAVOC CINE, включая ваши исправления. Недоступные данные учитываются отдельно.",
   "games.unified.note":
     "Ваша библиотека Steam, игры для ПК и импортированные ROM-файлы в одном месте.",
   "games.unified.allSources": "Все источники",

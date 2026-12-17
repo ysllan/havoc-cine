@@ -14,14 +14,14 @@ const sourceCoverage: Record<string, string> = {
   "14s": "14 s",
   "20s": "20 s",
   "Changing the metadata language reloads Harbor so the new language takes effect. Apply when you're done with the options above.":
-    "Alterar o idioma dos metadados recarrega o Harbor para aplicar o novo idioma. Faça a alteração depois de concluir as opções acima.",
+    "Alterar o idioma dos metadados recarrega o HAVOC CINE para aplicar o novo idioma. Faça a alteração depois de concluir as opções acima.",
   Colored: "Colorido",
   "Content advisory style": "Estilo do aviso de conteúdo",
   "Cursor speed": "Velocidade do cursor",
   "Export your Harbor setup to a single file — pick exactly what goes in. Restore brings back only what the file contains. Your Stremio sign-in is always left out.":
-    "Exporte a configuração do Harbor para um único arquivo e escolha exatamente o que incluir. A restauração recupera apenas o conteúdo desse arquivo. O login do Stremio nunca é incluído.",
+    "Exporte a configuração do HAVOC CINE para um único arquivo e escolha exatamente o que incluir. A restauração recupera apenas o conteúdo desse arquivo. O login do Stremio nunca é incluído.",
   "How quickly the Harbor cursor moves with the right stick.":
-    "Define a velocidade do cursor do Harbor ao usar o analógico direito.",
+    "Define a velocidade do cursor do HAVOC CINE ao usar o analógico direito.",
   "Keyboard size": "Tamanho do teclado",
   "Monochrome (White)": "Monocromático (branco)",
   "On shows titles in your metadata language (English by default). Off keeps titles in English.":
@@ -143,7 +143,7 @@ const sourceCoverage: Record<string, string> = {
     "O TMDB confirma a criação da chave. Siga o link exibido para ver os detalhes da sua chave de API.",
   "Copy your API Key": "Copie sua chave de API",
   "Back on the API page, scroll to the bottom. Copy the value under API Key and paste it into Harbor. Harbor saves it on its own.":
-    "De volta à página da API, role até o fim. Copie o valor em API Key e cole no Harbor. O Harbor salva automaticamente.",
+    "De volta à página da API, role até o fim. Copie o valor em API Key e cole no Harbor. O HAVOC CINE salva automaticamente.",
   "Take the short API Key at the very bottom, not the long API Read Access Token above it.":
     "Use a chave curta no fim da página, não o longo API Read Access Token exibido acima.",
   "Get your free TMDB key": "Obtenha sua chave gratuita do TMDB",
@@ -152,7 +152,7 @@ const sourceCoverage: Record<string, string> = {
   "Bring your own keys": "Use suas próprias chaves",
   "Where you watch from": "De onde você assiste",
   "Sets streaming availability and the Now Playing release window. Pick a country and Harbor offers to match the interface, metadata, subtitle, and audio languages to it.":
-    "Define a disponibilidade de streaming e a janela de lançamentos Em cartaz. Escolha um país e o Harbor poderá ajustar os idiomas da interface, dos metadados, das legendas e do áudio.",
+    "Define a disponibilidade de streaming e a janela de lançamentos Em cartaz. Escolha um país e o HAVOC CINE poderá ajustar os idiomas da interface, dos metadados, das legendas e do áudio.",
   "repo.json identifies and versions the plugin. Filtering, title cleanup, volumes, chapters, dates, and views are returned by example.plugin.js.":
     "O repo.json identifica e controla a versão do plugin. Filtros, limpeza de títulos, volumes, capítulos, datas e visualizações são retornados por example.plugin.js.",
   "70s": "Anos 70",
@@ -165,7 +165,7 @@ const sourceCoverage: Record<string, string> = {
   "No correction (default)": "Sem correção (padrão)",
   "Theme preset": "Tema predefinido",
   "No metadata addon detected. Harbor is falling back to Cinemeta so titles still load, but turn this back on unless you are installing one.":
-    "Nenhum addon de metadados foi detectado. O Harbor está usando o Cinemeta para continuar carregando os títulos, mas reative esta opção a menos que esteja instalando outro addon.",
+    "Nenhum addon de metadados foi detectado. O HAVOC CINE está usando o Cinemeta para continuar carregando os títulos, mas reative esta opção a menos que esteja instalando outro addon.",
   "Auto sync": "Sincronização automática",
   "Cancel sync": "Cancelar sincronização",
   "Choose where subtitle timing feedback appears and how large it is.":

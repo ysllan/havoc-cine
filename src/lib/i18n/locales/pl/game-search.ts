@@ -3,7 +3,7 @@ export default {
   "games.searchUi.rows": "Widok wierszy",
   "games.searchUi.aiPlaceholder": "Opisz grę, nastrój lub to, w co chcesz zagrać…",
   "games.searchUi.guide": "Szukaj według tytułu, a następnie zawęź wyniki filtrami.",
-  "games.searchUi.aiGuide": "Opisz, czego szukasz. Harbor sprawdzi propozycje AI w katalogu Steam.",
+  "games.searchUi.aiGuide": "Opisz, czego szukasz. HAVOC CINE sprawdzi propozycje AI w katalogu Steam.",
   "games.searchUi.web": "Kontekst z sieci",
   "games.searchUi.settings": "Ustawienia AI",
   "games.searchUi.setup": "Połącz dostawcę AI",

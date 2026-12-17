@@ -21,9 +21,9 @@ const dynamic: Record<string, string> = {
   "Add {n} titles from your Harbor watchlist to Trakt? Trakt skips any it already has.#one":
     "{n} Titel aus deiner Harbor-Merkliste zu Trakt hinzufügen? Titel, die bereits vorhanden sind, werden von Trakt übersprungen.",
   "Add {n} titles from your Trakt watchlist to Harbor?#few":
-    "{n} Titel aus deiner Trakt-Merkliste zu Harbor hinzufügen?",
+    "{n} Titel aus deiner Trakt-Merkliste zu HAVOC CINE hinzufügen?",
   "Add {n} titles from your Trakt watchlist to Harbor?#one":
-    "{n} Titel aus deiner Trakt-Merkliste zu Harbor hinzufügen?",
+    "{n} Titel aus deiner Trakt-Merkliste zu HAVOC CINE hinzufügen?",
   "After {n} episodes#few": "Nach {n} Folgen",
   "After {n} episodes#one": "Nach {n} Folge",
   "All playlists": "Alle Playlists",
@@ -43,14 +43,14 @@ const dynamic: Record<string, string> = {
     "Zurück auf TMDB klickst du oben rechts auf deinen Avatar und wählst im Menü „Einstellungen“.",
   "Back on display": "Wieder anzeigen",
   "Back on the API page, scroll to the bottom. Copy the value under API Key and paste it into Harbor. Harbor saves it on its own.":
-    "Scrolle auf der API-Seite ganz nach unten. Kopiere den Wert unter „API Key“ und füge ihn in Harbor ein. Harbor speichert ihn automatisch.",
+    "Scrolle auf der API-Seite ganz nach unten. Kopiere den Wert unter „API Key“ und füge ihn in HAVOC CINE ein. HAVOC CINE speichert ihn automatisch.",
   "Back to home": "Zur Startseite",
   "Back {n} seconds#few": "{n} Sekunden zurück",
   "Back {n} seconds#one": "{n} Sekunde zurück",
   "Bring your own keys": "Eigene Schlüssel verwenden",
   "Change channel": "Kanal wechseln",
   "Changing the metadata language reloads Harbor so the new language takes effect. Apply when you're done with the options above.":
-    "Wenn du die Metadatensprache änderst, wird Harbor neu geladen, damit die neue Sprache wirksam wird. Wende die Änderung an, wenn du mit den obigen Optionen fertig bist.",
+    "Wenn du die Metadatensprache änderst, wird HAVOC CINE neu geladen, damit die neue Sprache wirksam wird. Wende die Änderung an, wenn du mit den obigen Optionen fertig bist.",
   "Checking {n} items…#few": "{n} Elemente werden geprüft…",
   "Checking {n} items…#one": "{n} Element wird geprüft…",
   "Choose API in the sidebar": "API in der Seitenleiste auswählen",
@@ -74,10 +74,10 @@ const dynamic: Record<string, string> = {
     "Für die private Nutzung dauerhaft kostenlos. Du musst nie etwas bezahlen.",
   "Get your free TMDB key": "Kostenlosen TMDB-Schlüssel abrufen",
   "Harbor dropped {n} suspicious or mismatched result.":
-    "Harbor hat {n} verdächtiges oder unpassendes Ergebnis verworfen.",
+    "HAVOC CINE hat {n} verdächtiges oder unpassendes Ergebnis verworfen.",
   "Harbor dropped {n} suspicious or mismatched results.":
-    "Harbor hat {n} verdächtige oder unpassende Ergebnisse verworfen.",
-  "Harbor on the server display": "Harbor auf dem Serverbildschirm",
+    "HAVOC CINE hat {n} verdächtige oder unpassende Ergebnisse verworfen.",
+  "Harbor on the server display": "HAVOC CINE auf dem Serverbildschirm",
   "Health for {n} service#few": "Status von {n} Diensten",
   "Health for {n} service#one": "Status für {n} Dienst",
   "Health for {n} services below#few": "Status der folgenden {n} Dienste",
@@ -164,7 +164,7 @@ const dynamic: Record<string, string> = {
   "Seek forward 10 seconds": "10 Sekunden vorspulen",
   "Select renderer": "Renderer auswählen",
   "Sets streaming availability and the Now Playing release window. Pick a country and Harbor offers to match the interface, metadata, subtitle, and audio languages to it.":
-    "Legt die Streaming-Verfügbarkeit und das Veröffentlichungsfenster für „Läuft jetzt“ fest. Wähle ein Land aus, und Harbor bietet an, die bevorzugten Sprachen für Oberfläche, Metadaten, Untertitel und Tonspuren daran anzupassen.",
+    "Legt die Streaming-Verfügbarkeit und das Veröffentlichungsfenster für „Läuft jetzt“ fest. Wähle ein Land aus, und HAVOC CINE bietet an, die bevorzugten Sprachen für Oberfläche, Metadaten, Untertitel und Tonspuren daran anzupassen.",
   "Show a lock control in the player that blocks mouse, keyboard, remote, and media-key input until you unlock it.":
     "Zeige im Player eine Sperrschaltfläche an, die Eingaben per Maus, Tastatur, Fernbedienung und Medientasten blockiert, bis du sie entsperrst.",
   "Show {n} more addons#few": "{n} weitere Add-ons anzeigen",
@@ -357,9 +357,9 @@ const dynamic: Record<string, string> = {
   "{n} titles#few": "{n} Titel",
   "{n} titles#one": "{n} Titel",
   "{n} tracker request blocked this session. Harbor itself sends zero telemetry.#few":
-    "{n} Tracker-Anfragen wurden in dieser Sitzung blockiert. Harbor selbst sendet keinerlei Telemetriedaten.",
+    "{n} Tracker-Anfragen wurden in dieser Sitzung blockiert. HAVOC CINE selbst sendet keinerlei Telemetriedaten.",
   "{n} tracker request blocked this session. Harbor itself sends zero telemetry.#one":
-    "{n} Tracker-Anfrage wurde in dieser Sitzung blockiert. Harbor selbst sendet keinerlei Telemetriedaten.",
+    "{n} Tracker-Anfrage wurde in dieser Sitzung blockiert. HAVOC CINE selbst sendet keinerlei Telemetriedaten.",
   "{n} votes#few": "{n} Stimmen",
   "{n} votes#one": "{n} Stimme",
   "{n} winner#few": "{n} Gewinner",

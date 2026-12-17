@@ -1,7 +1,7 @@
 import { useContextMenu } from "@/lib/context-menu";
 import { ChevronDown, ChevronUp, Lock } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { HarborMark } from "@/components/icons/harbor-mark";
+import { HarborMark, HavocWordmark } from "@/components/icons/harbor-mark";
 import { ProfileChip } from "@/chrome/sidebar/profile-chip";
 import { useT } from "@/lib/i18n";
 import { useSettings } from "@/lib/settings";
@@ -55,8 +55,8 @@ export function Sidebar() {
         <div
           data-tauri-drag-region
           data-harbor-sidebar-brand
-          className={`flex shrink-0 items-center justify-center gap-0.5 px-3 text-ink ${
-            collapsed ? "" : "lg:justify-start lg:px-7"
+          className={`flex shrink-0 items-center justify-center gap-2.5 px-3 text-ink ${
+            collapsed ? "" : "lg:justify-start lg:px-6"
           } ${hybridBar ? "h-12" : "h-20"}`}
         >
           {!hybridBar && (
@@ -66,10 +66,12 @@ export function Sidebar() {
                   src={customMark}
                   alt=""
                   draggable={false}
-                  className={`h-9 w-9 shrink-0 object-contain ${collapsed ? "" : "lg:h-10 lg:w-10"}`}
+                  className={`h-8 w-8 shrink-0 object-contain ${collapsed ? "" : "lg:h-9 lg:w-9"}`}
                 />
               ) : (
-                <HarborMark className={`h-9 w-9 shrink-0 ${collapsed ? "" : "lg:h-10 lg:w-10"}`} />
+                <HarborMark
+                  className={`h-8 w-8 shrink-0 drop-shadow-[0_0_14px_rgba(225,29,46,0.22)] ${collapsed ? "" : "lg:h-9 lg:w-9"}`}
+                />
               )}
             </span>
           )}
@@ -88,45 +90,20 @@ export function Sidebar() {
               <span
                 data-harbor-sidebar-label
                 aria-hidden={collapsed || undefined}
-                className="hidden whitespace-nowrap text-[42px] font-bold leading-none tracking-tight lg:inline-flex lg:items-center"
+                className="hidden whitespace-nowrap text-[24px] font-bold leading-none tracking-tight lg:inline-flex lg:items-center lg:gap-1.5"
                 style={{
                   fontFamily: '"Fredoka", "Baloo 2", system-ui, sans-serif',
-                  transform: "translateY(1px)",
                 }}
               >
-                Harb
-                <img
-                  src="/kids/wheel.png"
-                  alt="o"
-                  draggable={false}
-                  className="inline-block h-[0.92em] w-auto"
-                  style={{
-                    transform: "translateY(0.08em)",
-                    marginLeft: "-5px",
-                    marginRight: "-5px",
-                  }}
-                />
-                r
+                <span>HAVOC</span>
+                <span className="text-accent">KIDS</span>
               </span>
             ) : (
-              <span
+              <HavocWordmark
                 data-harbor-sidebar-label
                 aria-hidden={collapsed || undefined}
-                className="hidden whitespace-nowrap text-[44px] font-medium leading-none tracking-tight lg:inline"
-                style={{
-                  fontFamily: '"Fraunces", "Iowan Old Style", "Georgia", serif',
-                  transform: "translateY(2px)",
-                }}
-              >
-                Harb
-                <span
-                  className="inline-block"
-                  style={{ transform: "rotate(7deg)", transformOrigin: "50% 65%" }}
-                >
-                  o
-                </span>
-                r
-              </span>
+                className="hidden lg:inline-flex"
+              />
             ))}
         </div>
         <ScrollableNav
@@ -411,18 +388,18 @@ function NavItem({
         data-nav-drop-id={id}
         aria-label={gated ? t("chrome.lockedRequiresPin", { label: text }) : text}
         title={gated ? t("chrome.lockedShort", { label: text }) : text}
-        className={`group relative flex items-center justify-center gap-4 transition-colors duration-150 ${
-          big ? "h-[68px] rounded-2xl text-[20px] font-bold" : "h-14 rounded-lg text-[16px]"
-        } ${collapsed ? "" : big ? "lg:justify-start lg:px-5" : "lg:justify-start lg:px-4"} ${
+        className={`group relative flex items-center justify-center gap-3.5 transition-all duration-150 ${
+          big ? "h-[64px] rounded-xl text-[19px] font-bold" : "h-12 rounded-lg text-[14.5px] font-medium"
+        } ${collapsed ? "" : big ? "lg:justify-start lg:px-5" : "lg:justify-start lg:px-3.5"} ${
           drag.over ? "ring-2 ring-accent" : ""
         } ${
           collapsed
             ? active
-              ? "text-accent"
-              : "text-ink-muted hover:text-ink"
+              ? "bg-accent/12 text-accent ring-1 ring-accent/35"
+              : "text-ink-muted hover:bg-elevated/60 hover:text-ink"
             : active
-              ? "bg-elevated text-ink ring-1 ring-edge"
-              : "text-ink-muted hover:bg-elevated/50 hover:text-ink"
+              ? "bg-elevated text-ink ring-1 ring-accent/35 shadow-[inset_3px_0_0_var(--color-accent),0_6px_18px_-10px_rgba(225,29,46,0.35)]"
+              : "text-ink-muted hover:bg-elevated/55 hover:text-ink"
         }`}
       >
         <span

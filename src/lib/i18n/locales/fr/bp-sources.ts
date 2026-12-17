@@ -8,7 +8,7 @@ const bpSources: Record<string, string> = {
   "Stream over P2P?": "Diffuser en P2P ?",
   "Switch source": "Changer de source",
   "This source is not cached. Harbor will stream it peer to peer, which shares data with other peers.":
-    "Cette source n’est pas en cache. Harbor la diffusera en pair à pair, ce qui implique de partager des données avec d’autres pairs.",
+    "Cette source n’est pas en cache. HAVOC CINE la diffusera en pair à pair, ce qui implique de partager des données avec d’autres pairs.",
   Unavailable: "Indisponible",
   "Your debrid service is not responding. Try a different source.":
     "Votre service de débridage ne répond pas. Essayez une autre source.",

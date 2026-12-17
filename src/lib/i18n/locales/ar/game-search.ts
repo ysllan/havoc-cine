@@ -4,7 +4,7 @@ export default {
   "games.searchUi.aiPlaceholder": "صف لعبة أو أجواءً أو ما تود لعبه…",
   "games.searchUi.guide": "ابحث بالعنوان ثم ضيّق النتائج باستخدام المرشحات.",
   "games.searchUi.aiGuide":
-    "صف ما تبحث عنه. يتحقق Harbor من اقتراحات الذكاء الاصطناعي في كتالوج Steam.",
+    "صف ما تبحث عنه. يتحقق HAVOC CINE من اقتراحات الذكاء الاصطناعي في كتالوج Steam.",
   "games.searchUi.web": "سياق الويب",
   "games.searchUi.settings": "إعدادات الذكاء الاصطناعي",
   "games.searchUi.setup": "اربط مزوّد الذكاء الاصطناعي",

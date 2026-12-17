@@ -55,7 +55,7 @@ export default {
   "games.shortcuts.storeError": "Nie można zapisać ustawień.",
   "games.shortcuts.shortcut_location": "Wybierz folder Steam lub jego folder userdata.",
   "games.shortcuts.shortcut_account":
-    "Otwórz Steam na koncie tego skrótu i odśwież. Harbor musi używać tej samej instalacji Steam.",
+    "Otwórz Steam na koncie tego skrótu i odśwież. HAVOC CINE musi używać tej samej instalacji Steam.",
   "games.shortcuts.shortcut_missing": "Ten skrót już nie istnieje. Odśwież bibliotekę.",
   "games.shortcuts.shortcut_executable":
     "Brakuje pliku wykonywalnego lub jego ścieżka bezwzględna nie jest obsługiwana.",

@@ -126,7 +126,7 @@ export default {
   "Coverage varies by league. Streams depend on your available sources.":
     "Die Abdeckung variiert je nach Liga. Streams hängen von deinen verfügbaren Quellen ab.",
   "Delivery failed. Retrying while Harbor is open.":
-    "Zustellung fehlgeschlagen. Erneuter Versuch, solange Harbor geöffnet ist.",
+    "Zustellung fehlgeschlagen. Erneuter Versuch, solange HAVOC CINE geöffnet ist.",
   Driver: "Fahrer",
   Drivers: "Fahrer",
   "Entrants and starting positions appear when the feed publishes them.":
@@ -162,7 +162,7 @@ export default {
   "Inside the paddock": "Im Fahrerlager",
   "Jump to today": "Zu heute springen",
   "Keep Harbor open to deliver reminders.":
-    "Lass Harbor geöffnet, damit Erinnerungen gesendet werden.",
+    "Lass HAVOC CINE geöffnet, damit Erinnerungen gesendet werden.",
   "Last saved score": "Zuletzt gespeicherter Spielstand",
   "Last update": "Letzte Aktualisierung",
   "Latest saved scores": "Zuletzt gespeicherte Spielstände",
@@ -287,9 +287,9 @@ export default {
   "Up to date": "Aktuell",
   "Updating schedules…": "Spielpläne werden aktualisiert…",
   "Use only sources you are authorized to access. Harbor does not bypass subscriptions or access restrictions.":
-    "Verwende nur Quellen, für die du zugriffsberechtigt bist. Harbor umgeht weder Abonnements noch Zugriffsbeschränkungen.",
+    "Verwende nur Quellen, für die du zugriffsberechtigt bist. HAVOC CINE umgeht weder Abonnements noch Zugriffsbeschränkungen.",
   "Use streams, M3U playlists and Xtream accounts you are authorized to access. Harbor does not provide subscriptions or bypass paywalls, DRM or access restrictions.":
-    "Verwende Streams, M3U-Playlists und Xtream-Konten, für die du zugriffsberechtigt bist. Harbor bietet keine Abonnements an und umgeht weder Paywalls noch DRM oder Zugriffsbeschränkungen.",
+    "Verwende Streams, M3U-Playlists und Xtream-Konten, für die du zugriffsberechtigt bist. HAVOC CINE bietet keine Abonnements an und umgeht weder Paywalls noch DRM oder Zugriffsbeschränkungen.",
   "View match statistics": "Spielstatistiken ansehen",
   "Watch with your sources": "Mit deinen Quellen ansehen",
   "Your authorized IPTV, M3U and Xtream channels, in one place.":

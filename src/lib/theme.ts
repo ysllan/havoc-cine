@@ -139,7 +139,7 @@ export const THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
     name: "HAVOC CINE",
     blurb: "Deep black, graphite surfaces, and intense crimson highlights.",
     previewImage: havocPreview,
-    swatch: ["#070709", "#16171d", "#00ff87"],
+    swatch: ["#070709", "#16171d", "#ff2d3f"],
     tokens: {
       "--color-canvas": "#070709",
       "--color-surface": "#0f1014",
@@ -150,10 +150,10 @@ export const THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
       "--color-ink-subtle": "#686c7a",
       "--color-edge": "rgba(255, 255, 255, 0.11)",
       "--color-edge-soft": "rgba(255, 255, 255, 0.055)",
-      "--color-accent": "#00ff87",
+      "--color-accent": "#ff2d3f",
       "--color-accent-deep": "#7c3aed",
-      "--color-accent-soft": "rgba(0, 255, 135, 0.16)",
-      "--color-accent-glow": "rgba(0, 255, 135, 0.28)",
+      "--color-accent-soft": "rgba(255, 45, 63, 0.16)",
+      "--color-accent-glow": "rgba(255, 45, 63, 0.28)",
       "--color-danger": "#ef4444",
     },
   },
@@ -2017,7 +2017,7 @@ export const DEFAULT_CUSTOM_COLORS: CustomColors = {
   inkMuted: "#a3a6b3",
   inkSubtle: "#686c7a",
   edge: "#363844",
-  accent: "#00ff87",
+  accent: "#ff2d3f",
   danger: "#ef4444",
 };
 

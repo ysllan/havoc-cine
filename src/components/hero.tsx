@@ -347,7 +347,7 @@ export const Hero = memo(function Hero({
         <div className="max-w-2xl">
           {rank && (
             <div className="group/rank relative mb-5 inline-flex self-start">
-              <div className="inline-flex cursor-help items-center gap-1.5 rounded-md border border-accent/35 bg-canvas/90 px-2.5 py-1 text-[12px] font-semibold text-ink shadow-[0_6px_18px_-8px_rgba(0,255,135,0.35)]">
+              <div className="inline-flex cursor-help items-center gap-1.5 rounded-md border border-accent/35 bg-canvas/90 px-2.5 py-1 text-[12px] font-semibold text-ink shadow-[0_6px_18px_-8px_rgba(255, 45, 63,0.35)]">
                 <TrendingUp size={12} className="text-accent" />
                 <span>
                   {t("#{position} in {label} Today", {
@@ -430,7 +430,7 @@ export const Hero = memo(function Hero({
                 e.stopPropagation();
                 openMeta({ ...meta, logo: logo ?? meta.logo });
               }}
-              className={`flex h-12 items-center gap-2.5 ${actionRadius} bg-accent px-7 text-[15px] font-semibold text-white shadow-[0_12px_30px_-8px_rgba(0,255,135,0.55)] transition-all duration-200 hover:scale-[1.03] hover:brightness-110 active:scale-[0.98]`}
+              className={`flex h-12 items-center gap-2.5 ${actionRadius} bg-accent px-7 text-[15px] font-semibold text-white shadow-[0_12px_30px_-8px_rgba(255, 45, 63,0.55)] transition-all duration-200 hover:scale-[1.03] hover:brightness-110 active:scale-[0.98]`}
             >
               <Play size={18} fill="currentColor" />
               {t("Play")}

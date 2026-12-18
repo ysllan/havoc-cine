@@ -9,6 +9,7 @@ import {
   startNuvioWebAuth,
 } from "@/lib/nuvio/nuvio-auth";
 import { NUVIO_OFFICIAL_WEB_URL } from "@/lib/nuvio/nuvio-client";
+import { HavocMark, HavocWordmark } from "@/components/icons/havoc-mark";
 
 export function NuvioAuthModal({
   onClose,
@@ -84,6 +85,10 @@ export function NuvioAuthModal({
         onSubmit={submit}
         className="animate-dialog-in flex w-[min(92vw,420px)] flex-col gap-5 rounded-md bg-surface p-7 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]"
       >
+        <div className="flex flex-col items-center gap-3 pb-1 text-center">
+          <HavocMark className="h-16 w-16 drop-shadow-[0_0_28px_rgba(255,45,63,0.35)]" />
+          <HavocWordmark size="md" />
+        </div>
         <div className="flex flex-col gap-1.5">
           <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-ink-subtle">
             {t("Nuvio")}

@@ -65,7 +65,7 @@ export function SplashStep({ onAdvance }: { onAdvance: () => void }) {
           className="h-44 w-64"
           fallback={
             <h1 className="animate-splash-title flex items-center gap-4 font-display leading-none text-ink">
-              <HavocMark className="h-16 w-16 shrink-0 drop-shadow-[0_0_28px_rgba(0,255,135,0.35)] sm:h-20 sm:w-20" />
+              <HavocMark className="h-16 w-16 shrink-0 drop-shadow-[0_0_28px_rgba(255, 45, 63,0.35)] sm:h-20 sm:w-20" />
               <HavocWordmark size="xl" />
             </h1>
           }

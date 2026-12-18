@@ -114,7 +114,7 @@ function HavocCineSpinner({ size }: { size: Size }) {
           cx="32"
           cy="32"
           r="27"
-          stroke="var(--color-accent, #00ff87)"
+          stroke="var(--color-accent, #ff2d3f)"
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeDasharray="52 120"
@@ -123,7 +123,7 @@ function HavocCineSpinner({ size }: { size: Size }) {
         />
       </svg>
       <HavocMark
-        className={`absolute ${markSize} text-ink drop-shadow-[0_0_12px_rgba(0,255,135,0.35)]`}
+        className={`absolute ${markSize} text-ink drop-shadow-[0_0_12px_rgba(255, 45, 63,0.35)]`}
       />
     </div>
   );

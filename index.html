@@ -86,7 +86,7 @@
         width: 84px;
         height: auto;
         color: #f4f4f6;
-        filter: drop-shadow(0 12px 32px rgba(0, 255, 135, 0.28));
+        filter: drop-shadow(0 12px 32px rgba(255, 45, 63, 0.28));
         transform-origin: center;
         animation:
           havocBootBob 2400ms cubic-bezier(0.22, 1, 0.36, 1) infinite,
@@ -101,7 +101,7 @@
         opacity: 0.88;
       }
       .havoc-boot-wordmark span {
-        color: #00ff87;
+        color: #ff2d3f;
         margin-left: 6px;
       }
       @keyframes havocBootBob {
@@ -165,15 +165,19 @@
   <body>
     <div id="havoc-boot">
       <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <path
-          fill="currentColor"
-          d="M11 10H22V54H11C9.89543 54 9 53.1046 9 52V12C9 10.8954 9.89543 10 11 10Z"
-        />
-        <path
-          fill="currentColor"
-          d="M42 10H53C54.1046 10 55 10.8954 55 12V52C55 53.1046 54.1046 54 53 54H42V10Z"
-        />
-        <path fill="#00ff87" d="M22 22.5L42 30.2V33.8L22 41.5V22.5Z" />
+        <defs>
+    <linearGradient id="havocBootPlay" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff5a4e"/>
+      <stop offset="0.55" stop-color="#ff2d3f"/>
+      <stop offset="1" stop-color="#d61f4b"/>
+    </linearGradient>
+    <linearGradient id="havocTile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#15151d"/>
+      <stop offset="1" stop-color="#0a0a0f"/>
+    </linearGradient>
+  </defs>
+  <rect x="5" y="5" width="54" height="54" rx="15" fill="url(#havocTile)" stroke="#2c2c36" stroke-width="1.25"/>
+  <path fill="url(#havocBootPlay)" d="M27.2 21.6c0-1.7 1.9-2.8 3.4-1.9l15.6 9c1.5.9 1.5 3 0 3.9l-15.6 9c-1.5.9-3.4-.2-3.4-1.9V21.6Z"/>
       </svg>
       <div class="havoc-boot-wordmark" aria-hidden="true">HAVOC<span>CINE</span></div>
     </div>

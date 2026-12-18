@@ -181,7 +181,7 @@ export function ErrorView() {
         data-tauri-drag-region
         className="pointer-events-none absolute start-5 top-4 z-10 flex select-none items-center gap-2 text-ink sm:start-7 sm:top-5"
       >
-        <HavocMark className="h-6 w-6 shrink-0 drop-shadow-[0_0_12px_rgba(0,255,135,0.28)] sm:h-7 sm:w-7" />
+        <HavocMark className="h-6 w-6 shrink-0 drop-shadow-[0_0_12px_rgba(255, 45, 63,0.28)] sm:h-7 sm:w-7" />
         <HavocWordmark size="md" />
       </div>
 
@@ -210,7 +210,7 @@ export function ErrorView() {
           <button
             type="button"
             onClick={goBack}
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-[13.5px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(0,255,135,0.5)] transition-all hover:brightness-110"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-[13.5px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(255, 45, 63,0.5)] transition-all hover:brightness-110"
           >
             <ArrowLeftIcon className="dir-icon h-[16px] w-[16px]" />
             {t("Take me back")}

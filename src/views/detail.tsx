@@ -3093,7 +3093,7 @@ function DetailContent({
                         e.preventDefault();
                         void trackPlaybackLaunch(() => smartPlay(true));
                       }}
-                      className="flex h-12 items-center gap-2.5 rounded-full bg-accent px-7 text-[15px] font-semibold text-white shadow-[0_12px_30px_-8px_rgba(0,255,135,0.55)] transition-all duration-300 hover:scale-[1.03] hover:brightness-110 active:scale-[0.98]"
+                      className="flex h-12 items-center gap-2.5 rounded-full bg-accent px-7 text-[15px] font-semibold text-white shadow-[0_12px_30px_-8px_rgba(255, 45, 63,0.55)] transition-all duration-300 hover:scale-[1.03] hover:brightness-110 active:scale-[0.98]"
                     >
                       <Play size={18} fill="currentColor" />
                       <span

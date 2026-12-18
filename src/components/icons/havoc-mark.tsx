@@ -1,28 +1,34 @@
 export function HavocMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" fill="none" aria-hidden className={className}>
-      {/* Left architectural pillar */}
-      <path
+      <defs>
+        <linearGradient id="havocPlay" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ff5a4e" />
+          <stop offset="0.55" stopColor="#ff2d3f" />
+          <stop offset="1" stopColor="#d61f4b" />
+        </linearGradient>
+        <linearGradient id="havocTile" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#15151d" />
+          <stop offset="1" stopColor="#0a0a0f" />
+        </linearGradient>
+      </defs>
+      {/* Havoc Cine tile */}
+      <rect
         className="havoc-mark-hull"
-        fill="currentColor"
-        d="M11 10H22V54H11C9.89543 54 9 53.1046 9 52V12C9 10.8954 9.89543 10 11 10Z"
+        x="5"
+        y="5"
+        width="54"
+        height="54"
+        rx="15"
+        fill="url(#havocTile)"
+        stroke="#2c2c36"
+        strokeWidth="1.25"
       />
-      {/* Right architectural pillar */}
-      <path
-        className="havoc-mark-hull"
-        fill="currentColor"
-        d="M42 10H53C54.1046 10 55 10.8954 55 12V52C55 53.1046 54.1046 54 53 54H42V10Z"
-      />
-      {/* Kinetic crimson cinema play-beam */}
-      <path
-        className="havoc-mark-sail"
-        fill="var(--color-accent, #00ff87)"
-        d="M22 22.5L42 30.2V33.8L22 41.5V22.5Z"
-      />
+      {/* Play */}
+      <path className="havoc-mark-sail" fill="url(#havocPlay)" d="M27.2 21.6c0-1.7 1.9-2.8 3.4-1.9l15.6 9c1.5.9 1.5 3 0 3.9l-15.6 9c-1.5.9-3.4-.2-3.4-1.9V21.6Z" />
     </svg>
   );
 }
-
 
 export function HavocWordmark({
   className = "",

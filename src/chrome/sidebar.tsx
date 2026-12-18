@@ -70,7 +70,7 @@ export function Sidebar() {
                 />
               ) : (
                 <HavocMark
-                  className={`h-8 w-8 shrink-0 drop-shadow-[0_0_14px_rgba(0,255,135,0.22)] ${collapsed ? "" : "lg:h-9 lg:w-9"}`}
+                  className={`h-8 w-8 shrink-0 drop-shadow-[0_0_14px_rgba(255, 45, 63,0.22)] ${collapsed ? "" : "lg:h-9 lg:w-9"}`}
                 />
               )}
             </span>
@@ -398,7 +398,7 @@ function NavItem({
               ? "bg-accent/12 text-accent ring-1 ring-accent/35"
               : "text-ink-muted hover:bg-elevated/60 hover:text-ink"
             : active
-              ? "bg-elevated text-ink ring-1 ring-accent/35 shadow-[inset_3px_0_0_var(--color-accent),0_6px_18px_-10px_rgba(0,255,135,0.35)]"
+              ? "bg-elevated text-ink ring-1 ring-accent/35 shadow-[inset_3px_0_0_var(--color-accent),0_6px_18px_-10px_rgba(255, 45, 63,0.35)]"
               : "text-ink-muted hover:bg-elevated/55 hover:text-ink"
         }`}
       >

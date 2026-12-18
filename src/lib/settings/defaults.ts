@@ -205,7 +205,7 @@ export const DEFAULT: Settings = {
   tvdbSeasonExplorer: true,
   tvdbPin: "",
   havocAvatar: null,
-  havocColor: "#00ff87",
+  havocColor: "#ff2d3f",
   anilistAutoSync: true,
   malAutoSync: true,
   anilistCountRewatches: true,

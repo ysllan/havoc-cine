@@ -7,7 +7,7 @@ export function WelcomeStep() {
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-4">
         <div className="flex items-center gap-3 text-ink">
-          <HavocMark className="h-11 w-11 shrink-0 drop-shadow-[0_0_16px_rgba(0,255,135,0.3)]" />
+          <HavocMark className="h-11 w-11 shrink-0 drop-shadow-[0_0_16px_rgba(255, 45, 63,0.3)]" />
           <HavocWordmark size="lg" />
         </div>
         <p className="text-[15.5px] leading-relaxed text-ink-muted">

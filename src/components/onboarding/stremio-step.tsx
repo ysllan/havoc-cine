@@ -1,6 +1,7 @@
 import { Check, ChevronLeft, ExternalLink, Loader2 } from "lucide-react";
 import { useState } from "react";
 import stremioLogo from "@/assets/stremio-wordmark.png";
+import { HavocMark, HavocWordmark } from "@/components/icons/havoc-mark";
 import { useAuth } from "@/lib/auth";
 import { useT } from "@/lib/i18n";
 import { openUrl } from "@/lib/window";
@@ -102,6 +103,10 @@ export function StremioStep() {
           <ChevronLeft size={14} strokeWidth={2.2} className="dir-icon" />
           {t("Back")}
         </button>
+        <div className="flex flex-col items-center gap-3">
+          <HavocMark className="h-14 w-14 drop-shadow-[0_0_24px_rgba(255,45,63,0.35)]" />
+          <HavocWordmark size="md" />
+        </div>
         <div className="flex justify-center">
           <img
             src={stremioLogo}
@@ -165,6 +170,10 @@ export function StremioStep() {
 
   return (
     <div key="intro" className={`flex flex-col gap-6 ${animClass}`}>
+      <div className="flex items-center gap-3">
+        <HavocMark className="h-10 w-10 drop-shadow-[0_0_18px_rgba(255,45,63,0.3)]" />
+        <HavocWordmark size="lg" />
+      </div>
       <span className="text-[12.5px] font-medium uppercase tracking-[0.16em] text-ink-subtle">
         {t("Step 2 · Stremio")}
       </span>

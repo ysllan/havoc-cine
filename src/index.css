@@ -44,10 +44,10 @@
   --color-ink-subtle: #686c7a;
   --color-edge: rgba(255, 255, 255, 0.11);
   --color-edge-soft: rgba(255, 255, 255, 0.055);
-  --color-accent: #00ff87;
+  --color-accent: #ff2d3f;
   --color-accent-deep: #7c3aed;
-  --color-accent-soft: rgba(0, 255, 135, 0.16);
-  --color-accent-glow: rgba(0, 255, 135, 0.28);
+  --color-accent-soft: rgba(255, 45, 63, 0.16);
+  --color-accent-glow: rgba(255, 45, 63, 0.28);
   --color-danger: #ef4444;
   --color-success: #22c55e;
 
